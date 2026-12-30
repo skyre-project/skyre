@@ -82,9 +82,9 @@ __forceinline void ReleaseGFxString(unsigned long long s) {
 
 }  // namespace
 
-extern "C" void sub_140e5b2d0(GFxAmpMovieFunctionStats* a1) {
+extern "C" void sub_140e5b2d0(GFxAmpMovieFunctionStats* stats /* src: GUESS (medium) */) {
     unsigned long long idx = 0;
-    if (((unsigned long long*)a1)[3] == 0)
+    if (((unsigned long long*)stats)[3] == 0)
         return;
 
     unsigned long long offset = 0;
@@ -96,9 +96,9 @@ extern "C" void sub_140e5b2d0(GFxAmpMovieFunctionStats* a1) {
         GString_ctor_fc9d0(&s_out);
         GString_ctor_fc9d0(&s_first);
 
-        HashTable* tbl1 = (HashTable*)((unsigned long long*)a1)[5];
+        HashTable* tbl1 = (HashTable*)((unsigned long long*)stats)[5];
         if (tbl1) {
-            const unsigned char* entry = (const unsigned char*)(((unsigned long long*)a1)[2] + offset);
+            const unsigned char* entry = (const unsigned char*)(((unsigned long long*)stats)[2] + offset);
             unsigned long long h = HashBytes8(entry) & tbl1->mask;
             long long cur = h;
             HashNode* node = &tbl1->nodes[h];
@@ -119,9 +119,9 @@ extern "C" void sub_140e5b2d0(GFxAmpMovieFunctionStats* a1) {
 
         GString_ctor_fc9d0(&s_second);
 
-        HashTable* tbl2 = (HashTable*)((unsigned long long*)a1)[5];
+        HashTable* tbl2 = (HashTable*)((unsigned long long*)stats)[5];
         if (tbl2) {
-            const Struct_140e5b2d0_entry* entry = (Struct_140e5b2d0_entry*)(((unsigned long long*)a1)[2] + offset);
+            const Struct_140e5b2d0_entry* entry = (Struct_140e5b2d0_entry*)(((unsigned long long*)stats)[2] + offset);
             unsigned long long h = HashBytes8((const unsigned char*)&entry->unk08) & tbl2->mask;
             long long cur = h;
             HashNode* node = &tbl2->nodes[h];
@@ -140,7 +140,7 @@ extern "C" void sub_140e5b2d0(GFxAmpMovieFunctionStats* a1) {
         }
     skip_second:
 
-        Struct_140e5b2d0_entryPtr* entryPtr = (Struct_140e5b2d0_entryPtr*)(((unsigned long long*)a1)[2] + offset);
+        Struct_140e5b2d0_entryPtr* entryPtr = (Struct_140e5b2d0_entryPtr*)(((unsigned long long*)stats)[2] + offset);
         FmtInitArg initArg;
         initArg.flags = 0;
         unsigned long long cstr_second = (s_second & ~3ULL) + 0xC;
@@ -164,5 +164,5 @@ extern "C" void sub_140e5b2d0(GFxAmpMovieFunctionStats* a1) {
 
         ++idx;
         offset += 0x20;
-    } while (idx < ((unsigned long long*)a1)[3]);
+    } while (idx < ((unsigned long long*)stats)[3]);
 }

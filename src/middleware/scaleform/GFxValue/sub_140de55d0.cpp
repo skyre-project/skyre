@@ -14,11 +14,12 @@ static_assert(sizeof(Struct_140de55d0_self) == 0x148, "Struct_140de55d0_self lay
 extern "C" void GASObject_Finalize_GC(void* self);  // 140d125c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140de55d0(Struct_140de55d0_self* self) {
-    void** v1 = (void**)self->unk140;
-    if (v1) {
+    void** sharedBlock = (void**)self->unk140;
+    if (sharedBlock) {
         GMemoryHeap* mgr = GMemory_pGlobalHeap;
-        mgr->vtbl->Free(mgr, *v1);
+        mgr->vtbl->Free(mgr, *sharedBlock);
         mgr = GMemory_pGlobalHeap;
         mgr->vtbl->Free(mgr, self->unk140);
     }

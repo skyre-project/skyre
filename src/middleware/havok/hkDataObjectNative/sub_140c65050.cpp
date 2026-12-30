@@ -51,43 +51,44 @@ extern "C" char* getVariantWithMostDerivedClass(char* out, unsigned long long b,
 extern "C" unsigned long long hkNativeDataObjectImplCreate(char* a, unsigned long long b);  // 140c65980
 
 struct Opaque_140c65050_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c65050(Struct_140c65050_a1* self /* src: GUESS (medium) */, Opaque_140c65050_a2* handle /* name src: FO4_PDB */) {
-    unsigned long long v16[2];
-    unsigned long long v15[2];
+    unsigned long long accessor[2];
+    unsigned long long resolvedPair[2];
     char variantStorage[16];
-    Struct_140c65050_v3* v3;
-    unsigned long long unk10, unk18, v10, v11;
+    Struct_140c65050_v3* classMember;
+    unsigned long long unk10, unk18, declaredClass, address;
     Struct_140c65050_v5* resolvedVariant;
-    unsigned int v4;
+    unsigned int memberType;
 
-    hkClassMemberAccessor_ctor_b0160((char*)v16, (char*)&self->unk10, handle);
-    v3 = (Struct_140c65050_v3*)hkClassMemberAccessor_getClassMember((char*)v16);
-    v15[0] = 0;
-    v15[1] = 0;
-    v4 = v3->unk18;
-    if (v4 == 0x14) {
+    hkClassMemberAccessor_ctor_b0160((char*)accessor, (char*)&self->unk10, handle);
+    classMember = (Struct_140c65050_v3*)hkClassMemberAccessor_getClassMember((char*)accessor);
+    resolvedPair[0] = 0;
+    resolvedPair[1] = 0;
+    memberType = classMember->unk18;
+    if (memberType == 0x14) {
         Struct_140c65050_b* b = (Struct_140c65050_b*)self->unk20;
         unk10 = b->unk10;
         unk18 = b->unk18;
-        char* pointerArray = hkClassMemberAccessor_asPointer((char*)v16, 0);
-        v10 = hkClassMember_getClass((char*)v3);
-        v11 = *(unsigned long long*)pointerArray;
-        resolvedVariant = (Struct_140c65050_v5*)getVariantWithMostDerivedClass(variantStorage, v10, v11, unk18, unk10);
-    } else if (v4 == 0x19) {
+        char* pointerArray = hkClassMemberAccessor_asPointer((char*)accessor, 0);
+        declaredClass = hkClassMember_getClass((char*)classMember);
+        address = *(unsigned long long*)pointerArray;
+        resolvedVariant = (Struct_140c65050_v5*)getVariantWithMostDerivedClass(variantStorage, declaredClass, address, unk18, unk10);
+    } else if (memberType == 0x19) {
         Struct_140c65050_b* b = (Struct_140c65050_b*)self->unk20;
         unk10 = b->unk10;
         unk18 = b->unk18;
-        v11 = hkClassMemberAccessor_getAddress((char*)v16);
-        v10 = hkClassMember_getClass((char*)v3);
-        resolvedVariant = (Struct_140c65050_v5*)getVariantWithMostDerivedClass(variantStorage, v10, v11, unk18, unk10);
-    } else if (v4 == 0x1c) {
-        resolvedVariant = (Struct_140c65050_v5*)sub_140ab03f0((char*)v16, 0);
+        address = hkClassMemberAccessor_getAddress((char*)accessor);
+        declaredClass = hkClassMember_getClass((char*)classMember);
+        resolvedVariant = (Struct_140c65050_v5*)getVariantWithMostDerivedClass(variantStorage, declaredClass, address, unk18, unk10);
+    } else if (memberType == 0x1c) {
+        resolvedVariant = (Struct_140c65050_v5*)sub_140ab03f0((char*)accessor, 0);
     } else {
         return nullptr;
     }
-    v15[0] = resolvedVariant->unk00;
-    v15[1] = resolvedVariant->unk08;
-    if (v15[0] && v15[1])
-        return (hkDataObjectImpl*)hkNativeDataObjectImplCreate((char*)v15, (unsigned long long)self->unk20);
+    resolvedPair[0] = resolvedVariant->unk00;
+    resolvedPair[1] = resolvedVariant->unk08;
+    if (resolvedPair[0] && resolvedPair[1])
+        return (hkDataObjectImpl*)hkNativeDataObjectImplCreate((char*)resolvedPair, (unsigned long long)self->unk20);
     return nullptr;
 }

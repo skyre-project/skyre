@@ -4,7 +4,8 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_DownloadToFileRequest_ctor_78020(void*, long long, long long);  // 141378020
 
-extern "C" long long sub_1412ee1a0(long long download /* src: GUESS (medium) */, long long a2) {
-    void* v4 = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_DownloadToFileRequest_ctor_78020(v4, download, a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412ee1a0(long long download /* src: GUESS (medium) */, long long factory /* src: GUESS (medium) */) {
+    void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
+    return bnet_DownloadToFileRequest_ctor_78020(requestMem, download, factory);
 }

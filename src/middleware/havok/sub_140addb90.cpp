@@ -6,17 +6,17 @@ extern "C" char DAT_1419c0800[];
 extern "C" char DAT_1419dec30[];
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 
-extern "C" void** sub_140addb90(hkbAttachmentModifier* a1) {
-    if (a1) {
-        a1->cachedBindables.capacityAndFlags = 0x80000000;
-        a1->cachedBindables.data = 0;
-        a1->cachedBindables.size = 0;
-        a1->areBindablesCached = 0;
-        *(void**)a1 = hkbNode_vftable;
-        hkStringPtr_ctor_a77c0((char*)&a1->name);
-        a1->id = -1;
-        *(void**)a1 = hkbAttachmentModifier_vftable;
+extern "C" void** sub_140addb90(hkbAttachmentModifier* self /* src: GUESS (high) */) {
+    if (self) {
+        self->cachedBindables.capacityAndFlags = 0x80000000;
+        self->cachedBindables.data = 0;
+        self->cachedBindables.size = 0;
+        self->areBindablesCached = 0;
+        *(void**)self = hkbNode_vftable;
+        hkStringPtr_ctor_a77c0((char*)&self->name);
+        self->id = -1;
+        *(void**)self = hkbAttachmentModifier_vftable;
         return (void**)hkbAttachmentModifier_vftable;
     }
-    return (void**)a1;
+    return (void**)self;
 }

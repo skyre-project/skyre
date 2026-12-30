@@ -11,9 +11,9 @@ static_assert(sizeof(Struct_1405fdd90_a1) == 0x10, "Struct_1405fdd90_a1 layout")
 }
 typedef long long (*sub_1405fdd90_fn)(unsigned int, long long, long long);
 
-extern "C" long long sub_1405fdd90(Struct_1405fdd90_a1* self /* src: GUESS (medium) */, unsigned int* a2, long long* a3, long long a4) {
+extern "C" long long sub_1405fdd90(Struct_1405fdd90_a1* self /* src: GUESS (medium) */, unsigned int* keyArg /* src: GUESS (low) */, long long* countArg /* src: GUESS (low) */, long long flagArg /* src: GUESS (low) */) {
     try {
-        return ((*(sub_1405fdd90_fn*)&self->unk08))(*a2, *a3, a4);
+        return ((*(sub_1405fdd90_fn*)&self->unk08))(*keyArg, *countArg, flagArg);
     } catch (...) {
         throw;
     }

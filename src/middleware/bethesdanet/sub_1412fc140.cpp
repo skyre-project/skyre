@@ -27,11 +27,11 @@ struct SharedLockGuard {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_1412fc140(Struct_1412fc140_a1* a1) {
+extern "C" unsigned int sub_1412fc140(Struct_1412fc140_a1* task /* src: GUESS (medium) */) {
     unsigned char v;
     {
-        SharedLockGuard g((char*)&a1->unkE0);
-        v = bnet_Task_IsFinished(a1);
+        SharedLockGuard g((char*)&task->unkE0);
+        v = bnet_Task_IsFinished(task);
     }
     return (unsigned int)(unsigned char)(v);
 }

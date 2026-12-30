@@ -86,41 +86,42 @@ __forceinline void SetMetricProp(
 }
 }  // namespace
 
-extern "C" void sub_140d8a600(GASFnCall* a1) {
-    GASObjectInterface* thisPtr = (GASObjectInterface*)a1->ThisPtr;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d8a600(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
     if (!thisPtr)
         return;
 
     if (((unsigned int (*)(GASObjectInterface*))thisPtr->vtbl->GASObjectInterface_02)(thisPtr) != 4)
         return;
 
-    Struct_140d8a600_tf* tf = (Struct_140d8a600_tf*)a1->ThisPtr;
-    if (a1->NArgs < 1)
+    Struct_140d8a600_tf* tf = (Struct_140d8a600_tf*)fnCall->ThisPtr;
+    if (fnCall->NArgs < 1)
         return;
 
-    Val* arg0 = GASFnCall_Arg((char*)a1, 0);
-    int lineIdx = GASValue_ToInt32(arg0, (char*)a1->Env);
+    Val* lineArgument = GASFnCall_Arg((char*)fnCall, 0);
+    int lineIdx = GASValue_ToInt32(lineArgument, (char*)fnCall->Env);
     if (lineIdx >= 0) {
         char* pDocAddr = tf ? (char*)&tf->unk80 : (char*)0x118;
         LineMetrics metrics;
         if (GFxTextDocView_GetLineMetrics(*(long long*)pDocAddr, lineIdx, (int*)&metrics)) {
-            GASEnvironment* env = a1->Env;
+            GASEnvironment* env = fnCall->Env;
             GMemoryHeap* heap = (GMemoryHeap*)env->StringContext_pContext->pHeap;
             void** mem = (void**)heap->vtbl->Alloc_A(heap, 0x68, 0);
-            GASObject* obj = (GASObject*)(mem ? (char*)GASObject_ctor_10f50(mem, (char*)a1->Env) : nullptr);
+            GASObject* obj = (GASObject*)(mem ? (char*)GASObject_ctor_10f50(mem, (char*)fnCall->Env) : nullptr);
 
             unsigned char propFlags;
             Obj* strObj;
             NumberValue propVal;
 
-            SetMetricProp((char*)a1, (char*)obj, "ascent", 6, (double)metrics.ascent / 20.0, &strObj, &propVal, &propFlags);
-            SetMetricProp((char*)a1, (char*)obj, "descent", 7, (double)metrics.descent / 20.0, &strObj, &propVal, &propFlags);
-            SetMetricProp((char*)a1, (char*)obj, "width", 5, (double)metrics.width / 20.0, &strObj, &propVal, &propFlags);
-            SetMetricProp((char*)a1, (char*)obj, "height", 6, (double)metrics.height / 20.0, &strObj, &propVal, &propFlags);
-            SetMetricProp((char*)a1, (char*)obj, "leading", 7, (double)metrics.leading / 20.0, &strObj, &propVal, &propFlags);
-            SetMetricProp((char*)a1, (char*)obj, "x", 1, (double)metrics.x / 20.0, &strObj, &propVal, &propFlags);
+            SetMetricProp((char*)fnCall, (char*)obj, "ascent", 6, (double)metrics.ascent / 20.0, &strObj, &propVal, &propFlags);
+            SetMetricProp((char*)fnCall, (char*)obj, "descent", 7, (double)metrics.descent / 20.0, &strObj, &propVal, &propFlags);
+            SetMetricProp((char*)fnCall, (char*)obj, "width", 5, (double)metrics.width / 20.0, &strObj, &propVal, &propFlags);
+            SetMetricProp((char*)fnCall, (char*)obj, "height", 6, (double)metrics.height / 20.0, &strObj, &propVal, &propFlags);
+            SetMetricProp((char*)fnCall, (char*)obj, "leading", 7, (double)metrics.leading / 20.0, &strObj, &propVal, &propFlags);
+            SetMetricProp((char*)fnCall, (char*)obj, "x", 1, (double)metrics.x / 20.0, &strObj, &propVal, &propFlags);
 
-            GASValue_SetAsObject((char*)a1->Result, (char*)obj);
+            GASValue_SetAsObject((char*)fnCall->Result, (char*)obj);
             if (obj) {
                 int rc = obj->RefCount;
                 if ((rc & 0x3FFFFFF) != 0) {
@@ -132,7 +133,7 @@ extern "C" void sub_140d8a600(GASFnCall* a1) {
         }
     }
 
-    Struct_140d15060* res = (Struct_140d15060*)a1->Result;
+    Struct_140d15060* res = (Struct_140d15060*)fnCall->Result;
     GASValue_DropRefs((unsigned char*)res);
     res->unk00 = 0;
 }

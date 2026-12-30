@@ -9,4 +9,4 @@ struct Struct_140e87400_a2 {
 };
 static_assert(sizeof(Struct_140e87400_a2) == 0x8, "Struct_140e87400_a2 layout");
 }
-extern "C" void sub_140e87400(void* a1, Struct_140e87400_a2* a2, unsigned a3) { a2->unk04 = a3; }
+extern "C" void sub_140e87400(void* a1, Struct_140e87400_a2* targetRec /* src: GUESS (high) */, unsigned newValue /* src: GUESS (high) */) { targetRec->unk04 = newValue; }

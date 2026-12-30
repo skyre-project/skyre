@@ -33,22 +33,23 @@ extern "C" char* sub_141153d10(char* a);
 extern "C" void hkgpTriangulatorBase_EdgeData_Remove_AtOffset_0x460(char* a);  // 141152830
 extern "C" void hkArray_assign(char* dst, char* src);  // 141150e90
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_14114fda0(void* unusedArg /* src: GUESS (low) */, char* triangulator /* name src: FO4_PDB */, Struct_14114fda0_a3* edge /* name src: FO4_PDB */, char* state /* name src: FO4_PDB */) {
     unsigned long long result;
     int index;
     char* cursor;
-    char* v9;
+    char* found;
     long long idx;
-    unsigned long long v12[2];
+    unsigned long long edgeWords[2];
     (void)unusedArg;
     *state = 0;
     state[0x28] = 0;
     index = 0;
     cursor = state;
     do {
-        v9 = ((char* (*)(char*, char*))sub_141153d10)(triangulator, (char*)edge);
-        if (v9) {
-            hkArray_assign((char*)&ARRAY_ELEMENT(Struct_14114fda0_state_el, state, index)->unk08[0], v9);
+        found = ((char* (*)(char*, char*))sub_141153d10)(triangulator, (char*)edge);
+        if (found) {
+            hkArray_assign((char*)&ARRAY_ELEMENT(Struct_14114fda0_state_el, state, index)->unk08[0], found);
             *cursor = 1;
             ((void (*)(char*, char*))hkgpTriangulatorBase_EdgeData_Remove_AtOffset_0x460)(triangulator, (char*)edge);
         }
@@ -58,10 +59,10 @@ extern "C" unsigned long long sub_14114fda0(void* unusedArg /* src: GUESS (low) 
             break;
         ++index;
         result &= 0xFFFFFFFFFFFFFFFCull;
-        ((unsigned*)v12)[2] = (unsigned)(((unsigned long long*)((Struct_14114fda0_unk00_h*)edge->unk00)->unk28)[idx]) & 3u;
+        ((unsigned*)edgeWords)[2] = (unsigned)(((unsigned long long*)((Struct_14114fda0_unk00_h*)edge->unk00)->unk28)[idx]) & 3u;
         cursor += 0x28;
-        v12[0] = result;
-        _mm_storeu_si128((__m128i*)edge, *(__m128i*)v12);
+        edgeWords[0] = result;
+        _mm_storeu_si128((__m128i*)edge, *(__m128i*)edgeWords);
     } while (index < 2);
     return result;
 }

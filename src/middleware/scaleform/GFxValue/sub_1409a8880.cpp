@@ -6,7 +6,7 @@
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p) throw(...);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" bool GDelegatedFile_IsValid_f96c0(char* self, int idx, unsigned int a3, void* a4);  // 140cf96c0
+extern "C" bool GDelegatedFile_IsValid_f96c0(char* self, int idx, unsigned int buttonId, void* nameBuffer);  // 140cf96c0
 extern "C" float BSFixedString_Release(void);  // 140eb1100
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 

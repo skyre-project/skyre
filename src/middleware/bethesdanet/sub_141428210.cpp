@@ -8,8 +8,8 @@
 extern "C" void bnet_JsonValue_FreeCallback(char* a);  // 1414261c0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_141428210(void** self, void*** a2) {
-    uint64_t* sourceImpl = (uint64_t*)*a2;
+extern "C" void* sub_141428210(void** self, void*** source /* src: GUESS (high) */) {
+    uint64_t* sourceImpl = (uint64_t*)*source;
     uint64_t* newImpl = (uint64_t*)g_bnet_ModDetails_dtor_pItem(0x10);
     newImpl[0] = sourceImpl[0];
     newImpl[1] = sourceImpl[1];

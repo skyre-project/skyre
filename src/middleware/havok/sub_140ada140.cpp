@@ -81,11 +81,11 @@ extern "C" unsigned long long sub_140ada140(Struct_140ada140_a1* self, hkbCharac
     if (unk20 && behaviorGraph) {
         int index = 0;
         char buffer[80];
-        // splitlocal_fix: retail stack record rsp+0x40..0x49 {v22 +0x0, v23 +0x8} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x40..0x49 {outputRec +0x0, v23 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v22[0x0 + 0x10];
         using slf_v22_t0 = unsigned long long;
-        slf_v22_t0& v22 = *reinterpret_cast<slf_v22_t0*>(slf_v22 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v22_t0) <= 0x8, "splitlocal_fix: v22 overruns its retail slot");
+        slf_v22_t0& outputRec = *reinterpret_cast<slf_v22_t0*>(slf_v22 + 0x0 + 0x0);
+        static_assert(sizeof(slf_v22_t0) <= 0x8, "splitlocal_fix: outputRec overruns its retail slot");
         using slf_v22_t1 = char;
         slf_v22_t1& ownsOutput = *reinterpret_cast<slf_v22_t1*>(slf_v22 + 0x0 + 0x8);
         static_assert(sizeof(slf_v22_t1) <= 0x1, "splitlocal_fix: v23 overruns its retail slot");
@@ -111,16 +111,16 @@ extern "C" unsigned long long sub_140ada140(Struct_140ada140_a1* self, hkbCharac
         }
         int numAttributes = hkbBehaviorGraph_getNumAttributes(behaviorGraph);
         hkbCharacterData* p = (hkbCharacterData*)*(char**)&character->setup->data;
-        hkbGeneratorOutput_hkbGeneratorOutput_ForSkeleton((void**)&v22, unk30, numPoses, numAttributes,
+        hkbGeneratorOutput_hkbGeneratorOutput_ForSkeleton((void**)&outputRec, unk30, numPoses, numAttributes,
                                                           (unsigned)(int)(short)p->numHands, 0x15,
                                                           (unsigned)(int)(short)p->numFloatSlots);
         if (ragdollDriver)
             hkbRagdollDriver_preGenerate(ragdollDriver);
-        hkbBehaviorGraph_generate(behaviorGraph, buffer, (char*)&v22, 0, 0.0f, false);
-        hkbWorld_applySceneModifiers((char*)self, buffer, (char*)&v22, 0.0f, 1);
-        result = (Struct_140ada140_result*)hkbWorld_copyPoseToCharacters((char*)self, buffer, (char*)&v22, deltaTime, 1);
+        hkbBehaviorGraph_generate(behaviorGraph, buffer, (char*)&outputRec, 0, 0.0f, false);
+        hkbWorld_applySceneModifiers((char*)self, buffer, (char*)&outputRec, 0.0f, 1);
+        result = (Struct_140ada140_result*)hkbWorld_copyPoseToCharacters((char*)self, buffer, (char*)&outputRec, deltaTime, 1);
         if (ownsOutput) {
-            unsigned long long text = v22;
+            unsigned long long text = outputRec;
             hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             result = (Struct_140ada140_result*)hkMemoryAllocator_SizedHeaderFree((unsigned long long)Value->heap, text);
         }

@@ -52,9 +52,9 @@ extern "C" char DAT_141ae7a98[];
 extern "C" char DAT_141ae7aa0[];
 extern "C" long long DAT_1433513f0;
 
-extern "C" void* sub_14138d840(long long* a1, void** a2) {
+extern "C" void* sub_14138d840(long long* seconds /* src: GUESS (medium) */, void** sessionPair /* src: GUESS (medium) */) {
     Struct_14138d840_p* p = (Struct_14138d840_p*)g_bnet_ModDetails_dtor_pItem(0x80);
-    long long unk18 = 0x3B9ACA00LL * *a1;
+    long long unk18 = 0x3B9ACA00LL * *seconds;
     p->unk08 = 0;
     p->unk10 = 0;
     p->unk00 = DAT_141b00598;
@@ -65,18 +65,18 @@ extern "C" void* sub_14138d840(long long* a1, void** a2) {
     p->unk28 = bnet_Operation_vftable;
     p->unk30 = 0;
     p->unk38 = 0;
-    Struct_14138d840_v6* sessionBlock = (Struct_14138d840_v6*)a2[2];
+    Struct_14138d840_v6* sessionBlock = (Struct_14138d840_v6*)sessionPair[2];
     if (sessionBlock)
         _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
-    *(void**)&p->unk30 = a2[1];
-    *(void**)&p->unk38 = a2[2];
+    *(void**)&p->unk30 = sessionPair[1];
+    *(void**)&p->unk38 = sessionPair[2];
     p->unk40 = 0;
     p->unk48 = 0;
-    Struct_14138d840_v7* runnerBlock = (Struct_14138d840_v7*)a2[4];
+    Struct_14138d840_v7* runnerBlock = (Struct_14138d840_v7*)sessionPair[4];
     if (runnerBlock)
         _InterlockedIncrement((volatile long*)&runnerBlock->unk08);
-    *(void**)&p->unk40 = a2[3];
-    *(void**)&p->unk48 = a2[4];
+    *(void**)&p->unk40 = sessionPair[3];
+    *(void**)&p->unk48 = sessionPair[4];
     bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)&p->unk50);
     p->unk78 = 0;
     return p;

@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_141487fa0_a3) == 0x38, "Struct_141487fa0_a3 layout")
 struct Q;
 extern "C" char DAT_141afaa60[];
 extern "C" char str_141af2398[];
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void sub_1413d4070();
 extern "C" void bnet_Request_AddHeader_d4890(void* a, void* b);  // 1413d4890

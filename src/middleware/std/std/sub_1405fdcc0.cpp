@@ -19,17 +19,18 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1405fdcc0(Struct_1405fdcc0_a1* p) {
-    Struct_1405fdcc0_a1* a1 = p;
+    Struct_1405fdcc0_a1* self = p;
     try {
-        if (a1->unk48) {
-            BSTArrayHeapAllocator_Deallocate(&a1->unk48);
-            a1->unk58 = 0;
+        if (self->unk48) {
+            BSTArrayHeapAllocator_Deallocate(&self->unk48);
+            self->unk58 = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a1->unk58);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a1->unk48);
-        FreeBlockAndNull((void**)&a1->unk38);
-        FreeBlockAndNull((void**)&a1->unk18);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->unk58);
+        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->unk48);
+        FreeBlockAndNull((void**)&self->unk38);
+        FreeBlockAndNull((void**)&self->unk18);
     } catch (...) {
         throw;
     }

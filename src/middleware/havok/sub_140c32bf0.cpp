@@ -40,7 +40,7 @@ struct Lifo {
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" int hkpCollectionCollectionAgent3_process_gatherShapeKeys(void* a1, void* shapes, void* a3, void* a4);  // 140c32100
+extern "C" int hkpCollectionCollectionAgent3_process_gatherShapeKeys(void* collPair, void* shapes, void* shapeFirst, void* pairsOut);  // 140c32100
 
 extern "C" uint32_t DAT_14325a8e0;
 extern "C" uint32_t DAT_14325a844;
@@ -110,13 +110,13 @@ __forceinline void WriteShapeKeys(KeyStream* stream, const uint32_t* src, int co
 
 }  // namespace
 
-extern "C" int32_t* sub_140c32bf0(hkpCollectionCollectionAgent3* a1, int32_t* a2, KeyStream* a3) {
+extern "C" int32_t* sub_140c32bf0(hkpCollectionCollectionAgent3* agent /* src: GUESS (medium) */, int32_t* keyCountOut /* src: GUESS (medium) */, KeyStream* keyStream /* src: GUESS (medium) */) {
     WriteTimer(str_TtProcessCollCollMid);
 
-    void* obj0 = *(void**)a1->unk00;
+    void* obj0 = *(void**)agent->unk00;
     void* res0 = (*(void* (**)(void*))(*(char**)obj0 + 0x20))(obj0);
 
-    void* obj1 = *(void**)a1->unk08;
+    void* obj1 = *(void**)agent->unk08;
     void* res1 = (*(void* (**)(void*))(*(char**)obj1 + 0x20))(obj1);
 
     Lifo* lifo1 = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -128,13 +128,13 @@ extern "C" int32_t* sub_140c32bf0(hkpCollectionCollectionAgent3* a1, int32_t* a2
         lifo1->cur = next1;
     }
 
-    int count = hkpCollectionCollectionAgent3_process_gatherShapeKeys(a1, res0, res1, buf1);
+    int count = hkpCollectionCollectionAgent3_process_gatherShapeKeys(agent, res0, res1, buf1);
     int64_t count64 = count;
 
-    if (a1->unk10 == nullptr) {
+    if (agent->unk10 == nullptr) {
         int total = count * 2;
-        *a2 = total;
-        WriteShapeKeys(a3, (const uint32_t*)buf1, total);
+        *keyCountOut = total;
+        WriteShapeKeys(keyStream, (const uint32_t*)buf1, total);
     } else {
         Lifo* lifo2 = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int allocSize = ((int)count64 * 4 + 0x83) & ~0x7F;
@@ -155,8 +155,8 @@ extern "C" int32_t* sub_140c32bf0(hkpCollectionCollectionAgent3* a1, int32_t* a2
             }
         }
 
-        *a2 = count64;
-        WriteShapeKeys(a3, (const uint32_t*)buf2, count64);
+        *keyCountOut = count64;
+        WriteShapeKeys(keyStream, (const uint32_t*)buf2, count64);
 
         Lifo* lifo3 = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int freeSize = (allocSize + 0xF) & ~0xF;
@@ -175,5 +175,5 @@ extern "C" int32_t* sub_140c32bf0(hkpCollectionCollectionAgent3* a1, int32_t* a2
     }
 
     WriteTimer(str_Et);
-    return a2 + 8;
+    return keyCountOut + 8;
 }

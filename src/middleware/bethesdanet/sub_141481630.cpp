@@ -15,14 +15,14 @@ static_assert(sizeof(Struct_141481630_a1) == 0x38, "Struct_141481630_a1 layout")
 extern "C" char DAT_141b20a08[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_141481630(Struct_141481630_a1* a1) {
+extern "C" void* sub_141481630(Struct_141481630_a1* self /* src: GUESS (high) */) {
     try {
-        *(void**)a1 = bnet_BaseCallbackJob_SecureSocket_vftable;
-        void (*fn)(void*) = *(void (**)(void*))(&a1->unk30);
+        *(void**)self = bnet_BaseCallbackJob_SecureSocket_vftable;
+        void (*fn)(void*) = *(void (**)(void*))(&self->unk30);
         if (fn)
-            fn(a1->unk28);
-        a1->unk28 = nullptr;
-        *(void**)a1 = bnet_Job_vftable;
+            fn(self->unk28);
+        self->unk28 = nullptr;
+        *(void**)self = bnet_Job_vftable;
         return bnet_Job_vftable;
     } catch (...) {
         throw;

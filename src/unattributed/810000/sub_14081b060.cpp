@@ -168,8 +168,8 @@ extern "C" ResultArray* sub_14081b060(Struct_14081b060_searchList* searchList /*
                     temp.z = pz;
                     float extraRadius = fMovementTargetAvoidRadius;
                     temp.f18 = extraRadius;
-                    float v1c = fMovementTargetAvoidCost;
-                    temp.f1c = v1c;
+                    float avoidCost = fMovementTargetAvoidCost;
+                    temp.f1c = avoidCost;
 
                     unsigned idx;
                     {
@@ -183,7 +183,7 @@ extern "C" ResultArray* sub_14081b060(Struct_14081b060_searchList* searchList /*
                     dst->pad0c = 0;
                     dst->pad14 = 0;
                     dst->f18 = extraRadius;
-                    dst->f1c = v1c;
+                    dst->f1c = avoidCost;
                     dst->pad20 = 0;
                 }
             }

@@ -64,7 +64,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** rootHandle, void* arrayObj, int index, void* tag);  // 140cf5820
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" float BSFixedString_Release(void* a);  // 140eb1100

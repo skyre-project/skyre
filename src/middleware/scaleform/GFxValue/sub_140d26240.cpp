@@ -166,17 +166,18 @@ __forceinline void SetMember(char* obj, char* fnCall, const char* name, float fv
 }
 }  // namespace
 
-extern "C" void sub_140d26240(GASFnCall* a1) {
-    if (a1->NArgs != 1)
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140d26240(GASFnCall* fnCall /* src: GUESS (high) */) {
+    if (fnCall->NArgs != 1)
         return;
 
-    GASEnvironment* env = a1->Env;
+    GASEnvironment* env = fnCall->Env;
     char* target = (char*)env->Target;
     typedef char*(__fastcall * GetDispObjFn)(char*);
     Struct_140d26240_dispObj* dispObj = (Struct_140d26240_dispObj*)(*(GetDispObjFn*)(*(char**)target + 0xA8))(target);
 
-    char* arg0 = GASFnCall_Arg(a1, 0);
-    Struct_140d26240_obj* obj = (Struct_140d26240_obj*)GASValue_ToObject(arg0, (long long*)a1->Env);
+    char* textSlot = GASFnCall_Arg(fnCall, 0);
+    Struct_140d26240_obj* obj = (Struct_140d26240_obj*)GASValue_ToObject(textSlot, (long long*)fnCall->Env);
     if (!obj)
         return;
 
@@ -188,14 +189,14 @@ extern "C" void sub_140d26240(GASFnCall* a1) {
         float x;
         float y;
 
-        if (GetMember((char*)obj, (char*)a1, "x", &propVal)) {
-            double d = GASValue_ToNumber(&propVal, (char*)a1->Env);
+        if (GetMember((char*)obj, (char*)fnCall, "x", &propVal)) {
+            double d = GASValue_ToNumber(&propVal, (char*)fnCall->Env);
             hasCoord = true;
             x = ((float)d - dispObj->unkB8) / dispObj->unkB0;
         }
 
-        if (GetMember((char*)obj, (char*)a1, "y", &propVal)) {
-            double d = GASValue_ToNumber(&propVal, (char*)a1->Env);
+        if (GetMember((char*)obj, (char*)fnCall, "y", &propVal)) {
+            double d = GASValue_ToNumber(&propVal, (char*)fnCall->Env);
             y = ((float)d - dispObj->unkBC) / dispObj->unkB4;
             hasCoord = true;
         }
@@ -205,9 +206,9 @@ extern "C" void sub_140d26240(GASFnCall* a1) {
             typedef bool(__fastcall * TransformFn)(char*, float*, float, float, int);
             TransformFn tf = *(TransformFn*)(dispObj->unk00)->unk188;
             if (tf((char*)dispObj, outPt, x, y, 0)) {
-                SetMember((char*)obj, (char*)a1, "x", outPt[0]);
-                SetMember((char*)obj, (char*)a1, "y", outPt[1]);
-                SetMember((char*)obj, (char*)a1, "z", outPt[2]);
+                SetMember((char*)obj, (char*)fnCall, "x", outPt[0]);
+                SetMember((char*)obj, (char*)fnCall, "y", outPt[1]);
+                SetMember((char*)obj, (char*)fnCall, "z", outPt[2]);
             }
         }
     }

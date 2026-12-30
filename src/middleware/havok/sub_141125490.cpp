@@ -130,7 +130,8 @@ struct AlignedQueryCtx {
 }  // namespace
 
 struct Opaque_141125490_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_141125490(Opaque_141125490_lpCriticalSection* lpCriticalSection, Struct_141125490_a2_2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_141125490(Opaque_141125490_lpCriticalSection* lpCriticalSection, Struct_141125490_a2_2* mopJob /* src: GUESS (medium) */) {
     Struct_141125490_tls* tls = (Struct_141125490_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141125490_ptr* ptr = (Struct_141125490_ptr*)tls->unk08;
     if ((unsigned __int64)ptr < tls->unk18) {
@@ -141,11 +142,11 @@ extern "C" unsigned int sub_141125490(Opaque_141125490_lpCriticalSection* lpCrit
 
     char rawCtx[0x50];
     AlignedQueryCtx* ctx = (AlignedQueryCtx*)(((uintptr_t)rawCtx + 0xF) & ~(uintptr_t)0xF);
-    __m128 v0 = *(__m128*)a2->unk30;
-    __int64 v1 = (((Struct_141125490_a2_3*)a2)->unk40);
+    __m128 queryCenter = *(__m128*)mopJob->unk30;
+    __int64 queryFlags = (((Struct_141125490_a2_3*)mopJob)->unk40);
     int idx = 0;
-    ctx->field10 = v0;
-    ctx->field20 = v1;
+    ctx->field10 = queryCenter;
+    ctx->field20 = queryFlags;
     ctx->field28 = 0x200;
     ctx->field2C = 0x200;
     ctx->field30 = 2;
@@ -153,10 +154,10 @@ extern "C" unsigned int sub_141125490(Opaque_141125490_lpCriticalSection* lpCrit
     ArrData arr;
     char workBuf[80];
 
-    if ((((Struct_141125490_a2_3*)a2)->unk58) > 0) {
+    if ((((Struct_141125490_a2_3*)mopJob)->unk58) > 0) {
         __int64 offset = 0;
         do {
-            Struct_141125490_entry* entry = (Struct_141125490_entry*)((char*)(((Struct_141125490_a2_3*)a2)->unk50) + offset);
+            Struct_141125490_entry* entry = (Struct_141125490_entry*)((char*)(((Struct_141125490_a2_3*)mopJob)->unk50) + offset);
             arr.size = 0;
             arr.capacityAndFlags = 0x80000800;
             arr.data = entry->unk20;
@@ -184,7 +185,7 @@ extern "C" unsigned int sub_141125490(Opaque_141125490_lpCriticalSection* lpCrit
             arr.data = nullptr;
             offset += 0x30;
             arr.capacityAndFlags = 0x80000000;
-        } while (idx < (((Struct_141125490_a2_3*)a2)->unk58));
+        } while (idx < (((Struct_141125490_a2_3*)mopJob)->unk58));
     }
 
     Struct_141125490_tls2* tls2 = (Struct_141125490_tls2*)TlsGetValue(hkMonitorStream_m_instance);
@@ -195,5 +196,5 @@ extern "C" unsigned int sub_141125490(Opaque_141125490_lpCriticalSection* lpCrit
         tls2->unk08 = (unsigned long long)&ptr2->unk10;
     }
 
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)a2, a2, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)mopJob, mopJob, 0);
 }

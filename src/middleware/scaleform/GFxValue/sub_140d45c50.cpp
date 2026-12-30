@@ -63,7 +63,7 @@ extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
-extern "C" long long GFxCharacter_GetWorldCxform(char* self, void* a2);  // 140d357c0
+extern "C" long long GFxCharacter_GetWorldCxform(char* self, void* dest);  // 140d357c0
 extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* product);  // 140d35810
 extern "C" unsigned long long GFxMeshCacheManager_EndDisplay(void* self);  // 140df1d00
 extern "C" long long GFxDisplayContext_dtor(void* self);  // 140def990
@@ -179,15 +179,15 @@ extern "C" void sub_140d45c50(GFxMovieRoot* self) {
             do {
                 Struct_140d45c50_v27* topmostCharacter = (Struct_140d45c50_v27*)((char**)self->TopmostLevelCharacters)[index];
                 alignas(16) char buffer[0x40];
-                alignas(16) char v34[0x40];
+                alignas(16) char childMatrix[0x40];
                 alignas(16) char matrix[0x20];
                 GFxMatrix2D_SetIdentity(matrix);
                 GFxCharacter_GetWorldMatrix_35960((char*)topmostCharacter->unk30, (unsigned*)matrix);
                 GRenderer_Cxform_ctor(buffer);
                 GFxCharacter_GetWorldCxform((char*)topmostCharacter->unk30, buffer);
-                NiMatrix4_SetIdentity(v34);
-                GFxCharacter_GetWorldMatrix3D(topmostCharacter->unk30, v34);
-                *(void**)&S_->pParentMatrix3D = v34;
+                NiMatrix4_SetIdentity(childMatrix);
+                GFxCharacter_GetWorldMatrix3D(topmostCharacter->unk30, childMatrix);
+                *(void**)&S_->pParentMatrix3D = childMatrix;
                 *(void**)&S_->pParentMatrix = matrix;
                 *(void**)&S_->pParentCxform = buffer;
                 ((PFN_set)vf(topmostCharacter, 0xE8))(topmostCharacter, S_);

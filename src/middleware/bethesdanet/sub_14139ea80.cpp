@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_14139ea80_a1) == 0x10, "Struct_14139ea80_a1 layout")
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14139ea80(Struct_14139ea80_a1* self /* src: GUESS (medium) */, void* a2) {
-    if (self == a2) return a2;
+extern "C" void* sub_14139ea80(Struct_14139ea80_a1* self /* src: GUESS (medium) */, void* end /* src: GUESS (medium) */) {
+    if (self == end) return end;
     char* base = (char*)self;
     try {
         Struct_14139ea80_rbx* rbx = (Struct_14139ea80_rbx*)&self->unk08;
@@ -42,7 +42,7 @@ extern "C" void* sub_14139ea80(Struct_14139ea80_a1* self /* src: GUESS (medium) 
             }
             ++rbx;
             base = (char*)rbx - 8;
-        } while (base != (char*)a2);
+        } while (base != (char*)end);
     } catch (...) {
         throw;
     }

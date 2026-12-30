@@ -43,23 +43,24 @@ extern "C" char DAT_141add9a8[];
 extern "C" char DAT_141add9c8[];
 extern "C" void* bnet_DeleteObject_baca0(void* p);  // 1412baca0
 
-extern "C" long long* sub_1412bc6d0(long long* a1, long long* out /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_1412bc6d0(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_1412bc6d0_obj* obj = (Struct_1412bc6d0_obj*)g_bnet_ModDetails_dtor_pItem(0x4C8);
     obj->unk00 = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     long long* movedPair;
     unsigned char cleanupFlags;
     long long unk08;
-    Pair p12;
-    Pair p10;
-    long long callable = a1[1];
+    Pair tempPair;
+    Pair emptyPair;
+    long long callable = source[1];
     if (callable) {
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)callable + 0x10))(
-            (void*)callable, &p12, &obj->unk18, 0x60u, 0);
+            (void*)callable, &tempPair, &obj->unk18, 0x60u, 0);
         cleanupFlags = 4;
         unk08 = *movedPair;
     } else {
-        p10.f = 0;
-        movedPair = (long long*)&p10;
+        emptyPair.f = 0;
+        movedPair = (long long*)&emptyPair;
         cleanupFlags = 8;
         unk08 = 0;
     }
@@ -69,9 +70,9 @@ extern "C" long long* sub_1412bc6d0(long long* a1, long long* out /* src: GUESS 
     movedPair[1] = 0;
     if (cleanupFlags & 8) {
         cleanupFlags &= ~8u;
-        if (p10.f) p10.f(p10.a);
+        if (emptyPair.f) emptyPair.f(emptyPair.a);
     }
-    if ((cleanupFlags & 4) && p12.f) p12.f(p12.a);
+    if ((cleanupFlags & 4) && tempPair.f) tempPair.f(tempPair.a);
     obj->unk78 = -1;
     obj->unk80 = 0;
     obj->unk88 = 0;
@@ -83,8 +84,8 @@ extern "C" long long* sub_1412bc6d0(long long* a1, long long* out /* src: GUESS 
     obj->unk4B8 = 0;
     obj->unk4C0 = 0;
     _ReadWriteBarrier();
-    obj->unk78 = a1[0xF];
-    obj->unk4B8 = a1[0x97];
+    obj->unk78 = source[0xF];
+    obj->unk4B8 = source[0x97];
     obj->unk00 = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     *(char**)out = (char*)obj;
     ((void**)out)[1] = (void*)&bnet_DeleteObject_baca0;

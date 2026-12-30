@@ -7,10 +7,11 @@ extern "C" void EHVectorConstructorIterator(void* ptr, unsigned long long size, 
 extern "C" void std_vector_ctor_4f4c0(void*);  // 14134f4c0
 extern "C" void std_vector_dtor_6e7a0(void*);  // 14126e7a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14135b140() {
-    void* v0;
-    v0 = g_bnet_ModDetails_dtor_pItem(0x120);
-    crt_memset(v0, 0, 0x120);
-    EHVectorConstructorIterator(v0, 0x18, 0xC, std_vector_ctor_4f4c0, std_vector_dtor_6e7a0);
-    return v0;
+    void* vectorStorage;
+    vectorStorage = g_bnet_ModDetails_dtor_pItem(0x120);
+    crt_memset(vectorStorage, 0, 0x120);
+    EHVectorConstructorIterator(vectorStorage, 0x18, 0xC, std_vector_ctor_4f4c0, std_vector_dtor_6e7a0);
+    return vectorStorage;
 }

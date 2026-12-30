@@ -10,18 +10,19 @@ extern "C" void* hkMemoryStreamReader_dtor_ba570(void* p);  // 140cba570
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkMemoryStreamReader* sub_140cba7d0(hkMemoryStreamReader* a1, char a2) {
-    hkMemoryStreamReader_dtor_ba570(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x28);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkMemoryStreamReader* sub_140cba7d0(hkMemoryStreamReader* readerObj /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+    hkMemoryStreamReader_dtor_ba570(readerObj);
+    if ((freeFlags & 1) == 0)
+        return readerObj;
+    if ((freeFlags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(readerObj, 0x28);
+        return readerObj;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v5 = (w == 0xFFFF) ? 0x28u : (unsigned int)w;
+    unsigned short w = readerObj->memSizeAndFlags;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x28u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v5);
-    return a1;
+    obj->blockFree(readerObj, allocSize);
+    return readerObj;
 }

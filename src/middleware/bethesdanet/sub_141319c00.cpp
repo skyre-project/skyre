@@ -24,21 +24,22 @@ struct Holder {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void** sub_141319c00(void** object /* src: GUESS (low) */, int a2, int a3, __int64 a4, char includeAccepted /* src: GUESS (medium) */, __int64* callback /* src: GUESS (medium) */) {
-    Pair p20;
+    Pair callbackPair;
     if (!bnet_Library_IsRunning()) {
-        void* copy = (*(void* (**)(void*, Pair*))(*(char**)callback + 0x18))(callback, &p20);
+        void* copy = (*(void* (**)(void*, Pair*))(*(char**)callback + 0x18))(callback, &callbackPair);
         bnet_client_MakeErrorResult_19700(object, 0x1000000000006ULL, copy);
-        if (p20.fn) p20.fn(p20.val);
+        if (callbackPair.fn) callbackPair.fn(callbackPair.val);
     } else {
-        __int64 taskCallback = (*(__int64 (**)(void*, Pair*))(*(char**)callback + 0x18))(callback, &p20);
+        __int64 taskCallback = (*(__int64 (**)(void*, Pair*))(*(char**)callback + 0x18))(callback, &callbackPair);
         __int64 requestList = *(__int64*)((char*)bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
         void* memory = g_bnet_ModDetails_dtor_pItem(0x170);
         Holder h;
         h.val = bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor_a4ac0(memory, a2, a3, a4, includeAccepted, &requestList, taskCallback);
         h.fn = (void (*)(__int64))bnet_DeleteObject_193b0;
-        if (p20.fn) p20.fn(p20.val);
-        p20.val = 0;
+        if (callbackPair.fn) callbackPair.fn(callbackPair.val);
+        callbackPair.val = 0;
         bnet_Client_QueueTask_19670(*(void**)((char*)bnet_GetGlobalContext() + 0x1a70), object, &h.val);
     }
     return object;

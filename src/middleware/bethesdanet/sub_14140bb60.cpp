@@ -26,12 +26,12 @@ __forceinline long long perf_ns() {
 }
 }
 
-extern "C" long long sub_14140bb60(Struct_14140bb60_a1* self, long long* out /* src: GUESS (medium) */, int a3) {
+extern "C" long long sub_14140bb60(Struct_14140bb60_a1* self, long long* out /* src: GUESS (medium) */, int kind /* src: GUESS (medium) */) {
     self->unk00 = (long long)out;
-    self->unk08 = a3;
+    self->unk08 = kind;
     self->unk10 = 0;
-    if (a3) {
-        int fromFirstKind = a3 - 1;
+    if (kind) {
+        int fromFirstKind = kind - 1;
         if (!fromFirstKind) {
             out[2] = perf_ns();
             return (long long)self;

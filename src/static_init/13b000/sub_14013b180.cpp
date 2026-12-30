@@ -23,23 +23,24 @@ static_assert(sizeof(Struct_14013b180_a) == 0x78, "Struct_14013b180_a layout");
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_14013b180(void* p) {
     Struct_14013b180_a* a = (Struct_14013b180_a*)p;
     if (a->unk70 & 1) {
-        long long* p40 = (long long*)a->unk40;
-        long long v2 = *p40;
-        long long v3;
-        if (v2)
-            v3 = v2 + *(int*)a->unk58;
+        long long* countSlot = (long long*)a->unk40;
+        long long headCount = *countSlot;
+        long long endPos;
+        if (headCount)
+            endPos = headCount + *(int*)a->unk58;
         else
-            v3 = *(long long*)a->unk38 + *(int*)a->unk50;
-        long long v4 = *(long long*)a->unk18;
-        if ((unsigned long long)(v3 - v4) >= 0x1000) {
-            if ((unsigned long long)(v4 - *(long long*)(v4 - 8) - 8) > 0x1f)
+            endPos = *(long long*)a->unk38 + *(int*)a->unk50;
+        long long bufferBase = *(long long*)a->unk18;
+        if ((unsigned long long)(endPos - bufferBase) >= 0x1000) {
+            if ((unsigned long long)(bufferBase - *(long long*)(bufferBase - 8) - 8) > 0x1f)
                 _invalid_parameter_noinfo_noreturn();
-            v4 = *(long long*)(v4 - 8);
+            bufferBase = *(long long*)(bufferBase - 8);
         }
-        ((void (*)(long long))operator_delete_sized)(v4);
+        ((void (*)(long long))operator_delete_sized)(bufferBase);
     }
     *(long long*)a->unk18 = 0;
     *(long long*)a->unk38 = 0;

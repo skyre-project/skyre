@@ -102,12 +102,13 @@ __int64 hkpSimpleConstraintContactMgr::createContactMgr(__int64 collidableA /* s
     char* bodyB = (char*)collidableB + ((Struct_140b7de60_a2*)collidableB)->unk20;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
-    Struct_140b7de60_v7* v7 = (Struct_140b7de60_v7*)mm->blockAlloc(0xF0);
-    v7->unk08 = 0xF0;
-    return hkpSimpleConstraintContactMgr_ctor(v7, contactMgrFactory->world, bodyA, bodyB);
+    Struct_140b7de60_v7* agentMem = (Struct_140b7de60_v7*)mm->blockAlloc(0xF0);
+    agentMem->unk08 = 0xF0;
+    return hkpSimpleConstraintContactMgr_ctor(agentMem, contactMgrFactory->world, bodyA, bodyB);
 }
 
 // sub_140b7df70  name: hkpSimpleConstraintContactMgr::Factory::~Factory  // src: EXE (RTTI: slot 0 of hkpSimpleConstraintContactMgr::Factory's vtable, the deleting destructor)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Sets hkBaseObject vtable; if flag&1, dispatches to TLS-held allocator (flag&4 -> sub_141177a80 path).
 void* hkpSimpleConstraintContactMgr::Destruct_140b7df70(char flags) {
     SKD_FN(140b7df70);
@@ -120,20 +121,20 @@ void* hkpSimpleConstraintContactMgr::Destruct_140b7df70(char flags) {
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4 = (w == 0xFFFF) ? 0x18u : (unsigned int)w;
+    unsigned int bucketSize = (w == 0xFFFF) ? 0x18u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    tls->heap->blockFree(self, v4);
+    tls->heap->blockFree(self, bucketSize);
     return self;
 }
 
 // sub_140b7e370  name: hkpSimpleConstraintContactMgr::setContactPointProperties  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.726))
 // sub_140b7e370: sqrt-scaled float setup into output record, then fills int array from two linked-list walks.
 // locals: src: GUESS (confidence: medium) (named from their use)
-long long hkpSimpleConstraintContactMgr::setContactPointProperties(char* collidableA /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, int a4, char* a5) {
+long long hkpSimpleConstraintContactMgr::setContactPointProperties(char* collidableA /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, int maxDatas /* src: GUESS (medium) */, char* propsOut /* src: GUESS (medium) */) {
     SKD_FN(140b7e370);
     hkpEntity* entity = this->constraint.entities[1];
     hkpEntity* otherEntity = this->constraint.entities[0];
-    char* copy = a5;
+    char* copy = propsOut;
     float combinedFriction = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(entity->material.friction * otherEntity->material.friction)));
     QuantizeFloatToByte((char*)&((Struct_140b7e370_copy_h*)copy)->unk10[0], (int*)&combinedFriction);
     float restitutionProduct = entity->material.restitution * otherEntity->material.restitution;
@@ -155,10 +156,10 @@ long long hkpSimpleConstraintContactMgr::setContactPointProperties(char* collida
             result = (long long)entity;
             object = collidableA;
         }
-        int v20 = a4;
-        if (numUserDatasForBodyA < a4)
-            v20 = numUserDatasForBodyA;
-        int curNumUserDatasForBodyB = a4 - v20;
+        int userDataCount = maxDatas;
+        if (numUserDatasForBodyA < maxDatas)
+            userDataCount = numUserDatasForBodyA;
+        int curNumUserDatasForBodyB = maxDatas - userDataCount;
         if (numUserDatasForBodyB < curNumUserDatasForBodyB)
             curNumUserDatasForBodyB = numUserDatasForBodyB;
         if (hierarchyCollidable->unk08 == -1 && hierarchyCollidable->unk18)
@@ -167,7 +168,7 @@ long long hkpSimpleConstraintContactMgr::setContactPointProperties(char* collida
         if (hierarchyCollidable) {
             int k = 0;
             do {
-                if (k >= v20)
+                if (k >= userDataCount)
                     break;
                 ((int*)((Struct_140b7e370_copy_h*)copy)->unk20)[k] = hierarchyCollidable->unk08;
                 k++;
@@ -179,7 +180,7 @@ long long hkpSimpleConstraintContactMgr::setContactPointProperties(char* collida
         for (; object; object = ((Struct_140b7e370_a3_2*)object)->unk18) {
             if (index >= curNumUserDatasForBodyB)
                 break;
-            *(int*)(copy + 0x20 + 4 * v20 + 4 * index) = ((Struct_140b7e370_a3_2*)object)->unk08;
+            *(int*)(copy + 0x20 + 4 * userDataCount + 4 * index) = ((Struct_140b7e370_a3_2*)object)->unk08;
             index++;
         }
     }

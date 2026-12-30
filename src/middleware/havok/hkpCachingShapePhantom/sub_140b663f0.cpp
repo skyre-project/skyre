@@ -11,11 +11,12 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkpWorldObject_copyProperties(void* rcx, hkpWorldObject* rdx);  // 140b4de90
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkpCachingShapePhantom* sub_140b663f0(hkpCachingShapePhantom* self) {
     hkpCachingShapePhantom* a = (hkpCachingShapePhantom*)self;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* p58 = tls->heap;
-    hkpCachingShapePhantom* cachingShapePhantom = (hkpCachingShapePhantom*)p58->blockAlloc(0x1c0);
+    hkMemoryAllocator* allocator = tls->heap;
+    hkpCachingShapePhantom* cachingShapePhantom = (hkpCachingShapePhantom*)allocator->blockAlloc(0x1c0);
     cachingShapePhantom->memSizeAndFlags = 0x1c0;
     hkpCachingShapePhantom* result = (hkpCachingShapePhantom*)cachingShapePhantom->ctor((void*)a->collidable.shape, (char*)&a->motionState, a->collidable.broadPhaseHandle.collisionFilterInfo);
     int capacityAndFlags = result->overlapListeners.capacityAndFlags;
@@ -26,14 +27,14 @@ extern "C" hkpCachingShapePhantom* sub_140b663f0(hkpCachingShapePhantom* self) {
         result->overlapListeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteCount);
         result->overlapListeners.capacityAndFlags = byteCount / 8;
     }
-    unsigned long long* p6 = (unsigned long long*)result->overlapListeners.data;
+    unsigned long long* overlapCursor = (unsigned long long*)result->overlapListeners.data;
     int size = a->overlapListeners.size;
     result->overlapListeners.size = size;
     if (size > 0) {
-        long long overlapOffset = (long long)a->overlapListeners.data - (long long)p6;
+        long long overlapOffset = (long long)a->overlapListeners.data - (long long)overlapCursor;
         do {
-            *p6 = *(unsigned long long*)((char*)p6 + overlapOffset);
-            ++p6;
+            *overlapCursor = *(unsigned long long*)((char*)overlapCursor + overlapOffset);
+            ++overlapCursor;
             --size;
         } while (size);
     }
@@ -44,14 +45,14 @@ extern "C" hkpCachingShapePhantom* sub_140b663f0(hkpCachingShapePhantom* self) {
         result->phantomListeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteCount);
         result->phantomListeners.capacityAndFlags = byteCount / 8;
     }
-    unsigned long long* p9 = (unsigned long long*)result->phantomListeners.data;
+    unsigned long long* listenerCursor = (unsigned long long*)result->phantomListeners.data;
     int reloadedSize = a->phantomListeners.size;
     result->phantomListeners.size = reloadedSize;
     if (reloadedSize > 0) {
-        long long listenerOffset = (long long)a->phantomListeners.data - (long long)p9;
+        long long listenerOffset = (long long)a->phantomListeners.data - (long long)listenerCursor;
         do {
-            *p9 = *(unsigned long long*)((char*)p9 + listenerOffset);
-            ++p9;
+            *listenerCursor = *(unsigned long long*)((char*)listenerCursor + listenerOffset);
+            ++listenerCursor;
             --reloadedSize;
         } while (reloadedSize);
     }

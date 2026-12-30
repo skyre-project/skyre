@@ -25,22 +25,22 @@ __forceinline void LerpVec3(__m128* dst, const __m128* p0, const __m128* p1, flo
 extern "C" void* DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
-extern "C" void sub_140b3eb20(const __m128* a1, const __m128* a2, const __m128* a3, const __m128* a4, ArrData* a5, float a6) {
-    __m128 plane = *a4;
-    __m128 m1 = _mm_mul_ps(*a1, plane);
+extern "C" void sub_140b3eb20(const __m128* vertA /* src: GUESS (medium) */, const __m128* vertB /* src: GUESS (medium) */, const __m128* vertC /* src: GUESS (medium) */, const __m128* planeIn /* src: GUESS (medium) */, ArrData* outVerts /* src: GUESS (medium) */, float eps /* src: GUESS (medium) */) {
+    __m128 plane = *planeIn;
+    __m128 m1 = _mm_mul_ps(*vertA, plane);
     float d0 = (_mm_shuffle_ps(m1, m1, 0xAA).m128_f32[0] + _mm_shuffle_ps(plane, plane, 0xFF).m128_f32[0]) + (_mm_shuffle_ps(m1, m1, 0x55).m128_f32[0] + m1.m128_f32[0]);
 
-    __m128 m2 = _mm_mul_ps(*a2, plane);
-    float d1 = (_mm_shuffle_ps(m2, m2, 0xAA).m128_f32[0] + _mm_shuffle_ps(*a4, *a4, 0xFF).m128_f32[0]) + (_mm_shuffle_ps(m2, m2, 0x55).m128_f32[0] + m2.m128_f32[0]);
+    __m128 m2 = _mm_mul_ps(*vertB, plane);
+    float d1 = (_mm_shuffle_ps(m2, m2, 0xAA).m128_f32[0] + _mm_shuffle_ps(*planeIn, *planeIn, 0xFF).m128_f32[0]) + (_mm_shuffle_ps(m2, m2, 0x55).m128_f32[0] + m2.m128_f32[0]);
 
-    __m128 m3 = _mm_mul_ps(*a3, plane);
+    __m128 m3 = _mm_mul_ps(*vertC, plane);
     float d2 = (_mm_shuffle_ps(m3, m3, 0xAA).m128_f32[0] + _mm_shuffle_ps(plane, plane, 0xFF).m128_f32[0]) + (_mm_shuffle_ps(m3, m3, 0x55).m128_f32[0] + m3.m128_f32[0]);
 
-    if (fabsf(d0) < a6)
+    if (fabsf(d0) < eps)
         d0 = 0.0f;
-    if (fabsf(d1) < a6)
+    if (fabsf(d1) < eps)
         d1 = 0.0f;
-    if (fabsf(d2) < a6)
+    if (fabsf(d2) < eps)
         d2 = 0.0f;
 
     int s0 = (d0 < 0.0f) ? 1 : ((d0 > 0.0f) ? 2 : 0);
@@ -49,101 +49,101 @@ extern "C" void sub_140b3eb20(const __m128* a1, const __m128* a2, const __m128* 
 
     int mask = (((s0 << 4) | s1) << 4) | s2;
     if (mask == 0) {
-        int idx = a5->size;
-        int cap = a5->capAndFlags & 0x3FFFFFFF;
+        int idx = outVerts->size;
+        int cap = outVerts->capAndFlags & 0x3FFFFFFF;
         int needed = idx + 6;
         if (cap < needed) {
             int grow = cap * 2;
             if (needed < grow)
                 needed = grow;
-            hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, a5, needed, 0x10);
+            hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, outVerts, needed, 0x10);
         }
-        a5->size += 6;
-        __m128* out = a5->data + idx;
-        out[0] = *a1;
-        out[1] = *a2;
-        out[2] = *a2;
-        out[3] = *a3;
-        out[4] = *a3;
-        out[5] = *a1;
+        outVerts->size += 6;
+        __m128* out = outVerts->data + idx;
+        out[0] = *vertA;
+        out[1] = *vertB;
+        out[2] = *vertB;
+        out[3] = *vertC;
+        out[4] = *vertC;
+        out[5] = *vertA;
         return;
     }
 
     if (mask == 0x111 || mask == 0x222)
         return;
 
-    int idx = a5->size;
-    int cap = a5->capAndFlags & 0x3FFFFFFF;
+    int idx = outVerts->size;
+    int cap = outVerts->capAndFlags & 0x3FFFFFFF;
     int needed = idx + 2;
     if (cap < needed) {
         int grow = cap * 2;
         if (needed < grow)
             needed = grow;
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, a5, needed, 0x10);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, outVerts, needed, 0x10);
     }
-    a5->size += 2;
-    __m128* out = a5->data + idx;
+    outVerts->size += 2;
+    __m128* out = outVerts->data + idx;
 
     switch (mask) {
     case 0x001:
     case 0x002:
-        out[0] = *a1;
-        out[1] = *a2;
+        out[0] = *vertA;
+        out[1] = *vertB;
         break;
     case 0x010:
     case 0x020:
-        out[0] = *a1;
-        out[1] = *a3;
+        out[0] = *vertA;
+        out[1] = *vertC;
         break;
     case 0x011:
     case 0x022:
-        out[0] = *a1;
-        out[1] = *a1;
+        out[0] = *vertA;
+        out[1] = *vertA;
         break;
     case 0x012:
     case 0x021:
-        out[0] = *a1;
-        LerpVec3(&out[1], a2, a3, d1 / (d1 - d2));
+        out[0] = *vertA;
+        LerpVec3(&out[1], vertB, vertC, d1 / (d1 - d2));
         break;
     case 0x100:
     case 0x200:
-        out[0] = *a2;
-        out[1] = *a3;
+        out[0] = *vertB;
+        out[1] = *vertC;
         break;
     case 0x101:
     case 0x202:
-        out[0] = *a2;
-        out[1] = *a2;
+        out[0] = *vertB;
+        out[1] = *vertB;
         break;
     case 0x102:
     case 0x201:
-        out[0] = *a2;
-        LerpVec3(&out[1], a1, a3, d0 / (d0 - d2));
+        out[0] = *vertB;
+        LerpVec3(&out[1], vertA, vertC, d0 / (d0 - d2));
         break;
     case 0x110:
     case 0x220:
-        out[0] = *a3;
-        out[1] = *a3;
+        out[0] = *vertC;
+        out[1] = *vertC;
         break;
     case 0x112:
     case 0x221:
-        LerpVec3(&out[0], a1, a3, d0 / (d0 - d2));
-        LerpVec3(&out[1], a2, a3, d1 / (d1 - d2));
+        LerpVec3(&out[0], vertA, vertC, d0 / (d0 - d2));
+        LerpVec3(&out[1], vertB, vertC, d1 / (d1 - d2));
         break;
     case 0x120:
     case 0x210:
-        LerpVec3(&out[0], a1, a2, d0 / (d0 - d1));
-        out[1] = *a3;
+        LerpVec3(&out[0], vertA, vertB, d0 / (d0 - d1));
+        out[1] = *vertC;
         break;
     case 0x121:
     case 0x212:
-        LerpVec3(&out[0], a1, a2, d0 / (d0 - d1));
-        LerpVec3(&out[1], a2, a3, d1 / (d1 - d2));
+        LerpVec3(&out[0], vertA, vertB, d0 / (d0 - d1));
+        LerpVec3(&out[1], vertB, vertC, d1 / (d1 - d2));
         break;
     case 0x122:
     case 0x211:
-        LerpVec3(&out[0], a1, a2, d0 / (d0 - d1));
-        LerpVec3(&out[1], a1, a3, d0 / (d0 - d2));
+        LerpVec3(&out[0], vertA, vertB, d0 / (d0 - d1));
+        LerpVec3(&out[1], vertA, vertC, d0 / (d0 - d2));
         break;
     default:
         break;

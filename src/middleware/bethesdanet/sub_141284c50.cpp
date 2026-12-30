@@ -20,9 +20,9 @@ struct Tmp {
 };
 }
 // Moves the 16-byte handle returned by sub_14127f6b0 into *a2, clears the source, and releases the temporary's deleter.
-extern "C" long long* sub_141284c50(Struct_141284c50_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, long long a3, unsigned long long a4) {
+extern "C" long long* sub_141284c50(Struct_141284c50_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, long long source /* src: GUESS (medium) */, unsigned long long roomSize /* src: GUESS (medium) */) {
     Tmp t;
-    long long* v = bnet_std_Functional_ctor_7f6b0(&t, &self->unk08, a3, a4);
+    long long* v = bnet_std_Functional_ctor_7f6b0(&t, &self->unk08, source, roomSize);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

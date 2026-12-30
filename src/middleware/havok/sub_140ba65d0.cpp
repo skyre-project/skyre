@@ -27,14 +27,15 @@ extern "C" void sub_140b7ab70(void*, void*);
 extern "C" char DAT_1420bce08[];
 
 // Resize-and-copy of a qword array between two containers (dst=dst, src=src).
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140ba65d0(Struct_140ba65d0_a1* dst /* src: GUESS (medium) */, Struct_140ba65d0_a2* src /* src: GUESS (medium) */) {
     sub_140b7ab70(dst, src);
     if ((dst->unk74 & 0x3FFFFFFF) < src->unk70) {
         if (dst->unk74 >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(dst->unk68, (unsigned int)(8 * (dst->unk74 & 0x3FFFFFFF)));
-        int v7 = 8 * src->unk70;
-        dst->unk68 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v7);
-        dst->unk74 = v7 / 8;
+        int allocBytes = 8 * src->unk70;
+        dst->unk68 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
+        dst->unk74 = allocBytes / 8;
     }
     unsigned long long* result = (unsigned long long*)dst->unk68;
     long long n = src->unk70;

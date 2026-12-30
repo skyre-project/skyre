@@ -8,14 +8,15 @@ extern "C" char DAT_1433563a0[];
 extern "C" char DAT_143356568[];
 extern "C" char DAT_141b58020[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1412ed260(char* String1) {
     char* cursor = g_BSPlatform_LanguageTable;
     int i = 0;
     for (;;) {
-        char* v4 = str_Empty_19;
+        char* entryName = str_Empty_19;
         if (*(char**)cursor)
-            v4 = *(char**)cursor;
-        if (_stricmp(String1, v4) == 0)
+            entryName = *(char**)cursor;
+        if (_stricmp(String1, entryName) == 0)
             break;
         cursor += 0x18;
         i++;

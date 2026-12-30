@@ -75,7 +75,7 @@ extern "C" unsigned char Actor_GetRagdollPenetrationUtil(char* a);  // 140675330
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" unsigned int hkpEntity_getNumConstraints(char* a);  // 140b4b270
 extern "C" void* sub_140b4b3d0(char* a, unsigned int idx);
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0

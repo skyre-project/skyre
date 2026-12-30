@@ -32,7 +32,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" long long ReleaseSharedControlBlock_75800(void* self);  // 140575800
 extern "C" void* sub_14059dac0(void* self);
 extern "C" bool sub_14059e320(void* name, void* a2, unsigned int a3, unsigned int a4);
-extern "C" void ImageCreationThread_Queue(void* a1, unsigned int imageIndex, const void* a3);  // 14059ef30
+extern "C" void ImageCreationThread_Queue(void* sharedRef, unsigned int imageIndex, const void* entryRef);  // 14059ef30
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" char DAT_141b58020;

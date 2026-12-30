@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1414786a0_a2) == 0x290, "Struct_1414786a0_a2 layout"
 }
 
 extern "C" int _stricmp(const char*, const char*);
-extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* str, long long* a3, char a4, char a5);  // 141448370
+extern "C" char bnet_Json_ReadNumberMember(void** context, const char* str, long long* a3, char optional, char nullable);  // 141448370
 extern "C" char ReadJsonFlag(char** context, const char* name, bool* out, char optional);  // 141448430
 extern "C" char ReadJsonUInt64(void** context, char* name, unsigned long long* out, char optional, char nullable);  // 141448b90
 extern "C" char ReadJsonString_4ea40(void** context, char* name, unsigned long long* out, char optional, char nullable);  // 14144ea40
@@ -50,7 +50,7 @@ struct DynStr {
 };
 }  // namespace
 
-extern "C" void sub_1414786a0(void* a1, Struct_1414786a0_a2* a2, void* a3, void* a4) {
+extern "C" void sub_1414786a0(void* context /* src: GUESS (low) */, Struct_1414786a0_a2* item /* src: GUESS (low) */, void* result /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
     unsigned long long disp_prio;
     void* ctx11[4];
     void* ctx12[4];
@@ -60,45 +60,45 @@ extern "C" void sub_1414786a0(void* a1, Struct_1414786a0_a2* a2, void* a3, void*
 
     const char* name = "ConvertItem";
     ctx14[0] = const_cast<char*>(name);
-    ctx14[1] = a1;
-    ctx14[2] = a3;
-    ctx14[3] = a4;
+    ctx14[1] = context;
+    ctx14[2] = result;
+    ctx14[3] = extra;
 
     ctx13[0] = const_cast<char*>(name);
-    ctx13[1] = static_cast<char*>(a1);
-    ctx13[2] = static_cast<char*>(a3);
-    ctx13[3] = static_cast<char*>(a4);
+    ctx13[1] = static_cast<char*>(context);
+    ctx13[2] = static_cast<char*>(result);
+    ctx13[3] = static_cast<char*>(extra);
 
     ctx11[0] = const_cast<char*>(name);
-    ctx11[1] = a1;
-    ctx11[2] = a3;
-    ctx11[3] = a4;
+    ctx11[1] = context;
+    ctx11[2] = result;
+    ctx11[3] = extra;
 
     ctx15[0] = const_cast<char*>(name);
-    ctx15[1] = a1;
-    ctx15[2] = a3;
-    ctx15[3] = a4;
+    ctx15[1] = context;
+    ctx15[2] = result;
+    ctx15[3] = extra;
 
-    *static_cast<unsigned long long*>(a3) = 0;
+    *static_cast<unsigned long long*>(result) = 0;
 
     ctx12[0] = const_cast<char*>(name);
-    ctx12[1] = a1;
-    ctx12[2] = a3;
-    ctx12[3] = a4;
+    ctx12[1] = context;
+    ctx12[2] = result;
+    ctx12[3] = extra;
 
-    if (ReadJsonUInt64(ctx12, "fulfillment_id", reinterpret_cast<unsigned long long*>(a2), 0, 0) &&
-        ReadJsonString_4ea40(ctx11, "deliverable_id", reinterpret_cast<unsigned long long*>((char*)&a2->unk08), 0, 0) &&
-        ReadJsonFlag(ctx13, "repeatable", reinterpret_cast<bool*>((char*)&a2->unk280), 0) &&
-        bnet_Json_ReadNumberMember(ctx14, "quantity", reinterpret_cast<long long*>((char*)&a2->unk278), 0, 0)) {
+    if (ReadJsonUInt64(ctx12, "fulfillment_id", reinterpret_cast<unsigned long long*>(item), 0, 0) &&
+        ReadJsonString_4ea40(ctx11, "deliverable_id", reinterpret_cast<unsigned long long*>((char*)&item->unk08), 0, 0) &&
+        ReadJsonFlag(ctx13, "repeatable", reinterpret_cast<bool*>((char*)&item->unk280), 0) &&
+        bnet_Json_ReadNumberMember(ctx14, "quantity", reinterpret_cast<long long*>((char*)&item->unk278), 0, 0)) {
         if (ReadJsonUInt64(ctx15, "display_priority", &disp_prio, 1, 1)) {
-            bool z = (((char*)a2)[0x290] == 0);
-            *(unsigned long long*)&a2->unk288 = disp_prio;
+            bool z = (((char*)item)[0x290] == 0);
+            *(unsigned long long*)&item->unk288 = disp_prio;
             if (z) {
-                ((char*)a2)[0x290] = 1;
+                ((char*)item)[0x290] = 1;
             }
         }
 
-        ((char*)a2)[0x281] = 0;
+        ((char*)item)[0x281] = 0;
         {
             DynStr type_str;
             if (ReadJsonString_77a50(ctx11, "type", &type_str, 0, 0)) {
@@ -107,11 +107,11 @@ extern "C" void sub_1414786a0(void* a1, Struct_1414786a0_a2* a2, void* a3, void*
                     s = type_str.ptr;
                 }
                 if (!_stricmp(s, "CURRENCY_EXPIRING")) {
-                    ((char*)a2)[0x281] = 1;
+                    ((char*)item)[0x281] = 1;
                 }
             }
         }
 
-        ConvertDetails_FromJson(a1, (char*)&a2->unk38, a3, a4);
+        ConvertDetails_FromJson(context, (char*)&item->unk38, result, extra);
     }
 }

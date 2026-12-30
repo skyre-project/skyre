@@ -54,7 +54,7 @@ struct Tab140ab5b10;
 extern "C" void* DAT_1420bce00[];
 
 extern "C" long long hkContainerTempAllocator_Allocator_bufAlloc(long long a1, long long reqNumBytesInOut);  // 140aa3b00
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" long long hkOArchive_write8u(char* self, char byteValue);  // 140ab7940
@@ -65,7 +65,7 @@ extern "C" int sub_140c5b410(char* a);
 extern "C" char* hkDataClass_getParent(char** self, char* parentOut);  // 140c5b420
 extern "C" int sub_140c5b490(char* a);
 extern "C" long long hkDataClass_getAllDeclaredMemberInfo(void** self, void** minfos);  // 140c5b4c0
-extern "C" __int64 Writer_writeInt(__int64 a1, __int64 a2);  // 140c6d4a0
+extern "C" __int64 Writer_writeInt(__int64 a1, __int64 number);  // 140c6d4a0
 extern "C" long long hkBinaryTagfileWriter_Writer_writeString(char* a1, long long a2, __int64 aw3);  // 140c6d840
 
 namespace {

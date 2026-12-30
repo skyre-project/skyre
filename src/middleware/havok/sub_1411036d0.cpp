@@ -87,7 +87,8 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_1411036d0(hkPointToPathConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, Struct_1411036d0_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1411036d0(hkPointToPathConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, Struct_1411036d0_a3* cloneOpts /* src: GUESS (medium) */) {
     Struct_1411036d0_v6* tlsBlock = (Struct_1411036d0_v6*)((void**)__readgsqword(0x58))[g_tls_index];
     TagScope tag((unsigned*)&tlsBlock->unk768, 0x32);
     Struct_1411036d0_v8* unk08 = (Struct_1411036d0_v8*)self->unk08;
@@ -107,14 +108,14 @@ extern "C" void sub_1411036d0(hkPointToPathConstraintCinfo* self /* src: GUESS (
     _mm_storeu_ps((float*)&pathConstraintData->unk80, _mm_loadu_ps((float*)&unk08->unk80));
     _mm_storeu_ps((float*)&pathConstraintData->unk90, _mm_loadu_ps((float*)&unk08->unk90));
     _mm_storeu_ps((float*)&pathConstraintData->unkA0, _mm_loadu_ps((float*)&unk08->unkA0));
-    __m128 v11 = _mm_loadu_ps((float*)&unk08->unkB0);
-    _mm_storeu_ps((float*)&pathConstraintData->unkB0, v11);
-    float f = a3->unk68;
+    __m128 pivotVec = _mm_loadu_ps((float*)&unk08->unkB0);
+    _mm_storeu_ps((float*)&pathConstraintData->unkB0, pivotVec);
+    float f = cloneOpts->unk68;
     if (f != 1.0f) {
         __m128 x = _mm_set_ss(f);
         __m128 s = _mm_shuffle_ps(x, x, 0);
         _mm_storeu_ps((float*)&pathConstraintData->unk70, _mm_mul_ps(_mm_loadu_ps((float*)&pathConstraintData->unk70), s));
-        _mm_storeu_ps((float*)&pathConstraintData->unkB0, _mm_mul_ps(v11, s));
+        _mm_storeu_ps((float*)&pathConstraintData->unkB0, _mm_mul_ps(pivotVec, s));
     }
-    hkConstraintCinfo_CloneData(self, pathConstraintData, a3);
+    hkConstraintCinfo_CloneData(self, pathConstraintData, cloneOpts);
 }

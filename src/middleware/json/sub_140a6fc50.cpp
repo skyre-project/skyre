@@ -17,7 +17,7 @@ extern "C" __declspec(dllimport) int atoi(const char*);
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void SplitStringIntoArray(const char* src, const char* delim, char* arr, bool keepEmpty);  // 140a70300
-extern "C" JsonValueNode* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* other);  // 140a7bad0
+extern "C" JsonValueNode* Json_Value_ctor_7bad0(unsigned long long* valueOut, unsigned long long* other);  // 140a7bad0
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" unsigned long long* Json_Value_at_7d8b0(void* dst, const char* key);  // 140a7d8b0
 extern "C" const char* Json_Value_asCString(JVal* v);  // 140a801c0

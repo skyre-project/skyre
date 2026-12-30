@@ -106,59 +106,60 @@ __forceinline void Prof1(QWORD* v, const char* a) {
 }
 }
 
-extern "C" QWORD* sub_140c7a4f0(QWORD* a1, QWORD* a2, QWORD* a3, QWORD* a4, QWORD* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" QWORD* sub_140c7a4f0(QWORD* agent /* src: GUESS (medium) */, QWORD* bodyPair /* src: GUESS (medium) */, QWORD* bodyB /* src: GUESS (medium) */, QWORD* input /* src: GUESS (medium) */, QWORD* output /* src: GUESS (medium) */) {
     QWORD* value = (QWORD*)TlsGetValue(hkMonitorStream_m_instance);
     Prof2(value, "LthkpBvAgent", "StcheckBvShape");
 
-    QWORD v12 = *a2;
+    QWORD bodyRoot = *bodyPair;
     Ctx c;
     Coll co;
-    c.v29 = a2[2];
-    c.v30 = (QWORD)a2;
-    c.v27 = *(QWORD*)((Struct_140c7a4f0_v12*)v12)->unk20;
+    c.v29 = bodyPair[2];
+    c.v30 = (QWORD)bodyPair;
+    c.v27 = *(QWORD*)((Struct_140c7a4f0_v12*)bodyRoot)->unk20;
     co.vt = vtbl_141a19bb0;
     c.v28 = 0xFFFFFFFF;
     co.done = 0;
 
-    hkpCollisionAgent* o = (hkpCollisionAgent*)a1[3];
-    o->getPenetrations((hkpCdBody*)&c, (hkpCdBody*)a3, (hkpCollisionInput*)a4, (hkpCdBodyPairCollector*)&co);
+    hkpCollisionAgent* o = (hkpCollisionAgent*)agent[3];
+    o->getPenetrations((hkpCdBody*)&c, (hkpCdBody*)bodyB, (hkpCollisionInput*)input, (hkpCdBodyPairCollector*)&co);
 
     if (co.done) {
-        QWORD* v14 = (QWORD*)TlsGetValue(hkMonitorStream_m_instance);
-        Prof1(v14, "Stchild");
-        bool zf = a1[4] == 0;
-        QWORD v18 = *(QWORD*)((Struct_140c7a4f0_v12*)v12)->unk30;
-        c.v27 = v18;
+        QWORD* childStream = (QWORD*)TlsGetValue(hkMonitorStream_m_instance);
+        Prof1(childStream, "Stchild");
+        bool zf = agent[4] == 0;
+        QWORD childShape = *(QWORD*)((Struct_140c7a4f0_v12*)bodyRoot)->unk30;
+        c.v27 = childShape;
         c.v28 = 0;
         if (zf) {
-            QWORD v19 = *a4;
-            QWORD v20 = v19 + 0x6B0;
-            if (!((Struct_140c7a4f0_a4*)a4)->unk28)
-                v20 = v19 + 0x2B0;
-            int ix = ((Struct_140c7a4f0_v18*)v18)->unk18;
-            int iy = ((Struct_140c7a4f0_a3*)(*(QWORD*)a3))->unk18;
-            unsigned char idx = *(unsigned char*)(iy + v20 + 0x20 * ix);
-            QWORD fn = *(QWORD*)&((Struct_140c7a4f0_v19_el*)((Struct_140c7a4f0_v19_h*)v19)->unkAB0)[idx].unk00;
-            a1[4] = ((QWORD(*)(void*, void*, void*, QWORD))fn)(&c, a3, a4, a1[2]);
+            QWORD dispatcher = *input;
+            QWORD typeTable = dispatcher + 0x6B0;
+            if (!((Struct_140c7a4f0_a4*)input)->unk28)
+                typeTable = dispatcher + 0x2B0;
+            int ix = ((Struct_140c7a4f0_v18*)childShape)->unk18;
+            int iy = ((Struct_140c7a4f0_a3*)(*(QWORD*)bodyB))->unk18;
+            unsigned char idx = *(unsigned char*)(iy + typeTable + 0x20 * ix);
+            QWORD fn = *(QWORD*)&((Struct_140c7a4f0_v19_el*)((Struct_140c7a4f0_v19_h*)dispatcher)->unkAB0)[idx].unk00;
+            agent[4] = ((QWORD(*)(void*, void*, void*, QWORD))fn)(&c, bodyB, input, agent[2]);
         }
-        hkpCollisionAgent* o4 = (hkpCollisionAgent*)a1[4];
-        o4->processCollision((hkpCdBody*)&c, (hkpCdBody*)a3, (hkpProcessCollisionInput*)a4, (hkpProcessCollisionOutput*)a5);
+        hkpCollisionAgent* o4 = (hkpCollisionAgent*)agent[4];
+        o4->processCollision((hkpCdBody*)&c, (hkpCdBody*)bodyB, (hkpProcessCollisionInput*)input, (hkpProcessCollisionOutput*)output);
     } else {
-        QWORD v21 = a1[4];
-        if (v21) {
-            ((hkpCollisionAgent*)v21)->cleanup((hkpConstraintOwner*)(a5[1]));
-            a1[4] = 0;
+        QWORD cachedAgent = agent[4];
+        if (cachedAgent) {
+            ((hkpCollisionAgent*)cachedAgent)->cleanup((hkpConstraintOwner*)(output[1]));
+            agent[4] = 0;
         }
     }
 
     QWORD* result = (QWORD*)TlsGetValue(hkMonitorStream_m_instance);
-    QWORD* v23 = result;
-    QWORD cur = v23[1];
-    if (cur < v23[3]) {
+    QWORD* streamPtr = result;
+    QWORD cur = streamPtr[1];
+    if (cur < streamPtr[3]) {
         *(const char**)cur = "lt";
         result = (QWORD*)__rdtsc();
         ((Struct_140c7a4f0_cur*)cur)->unk08 = (unsigned)(QWORD)result;
-        v23[1] = cur + 0x10;
+        streamPtr[1] = cur + 0x10;
     }
     return result;
 }

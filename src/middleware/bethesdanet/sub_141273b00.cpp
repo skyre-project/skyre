@@ -5,17 +5,17 @@ extern "C" void std_Destroy_range_64e70(void*, void*, void*);  // 141264e70
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" __int64 sub_141273b00(void** a1) {
+extern "C" __int64 sub_141273b00(void** self /* src: GUESS (medium) */) {
     __int64 result;
-    if (a1[0]) {
-        std_Destroy_range_64e70(a1[0], a1[1], a1);
+    if (self[0]) {
+        std_Destroy_range_64e70(self[0], self[1], self);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(a1[0]);
+                g_bnet_ModDetails_dtor_ptr(self[0]);
         }
-        a1[0] = 0;
-        a1[1] = 0;
-        a1[2] = 0;
+        self[0] = 0;
+        self[1] = 0;
+        self[2] = 0;
         return 0;
     }
     return result;

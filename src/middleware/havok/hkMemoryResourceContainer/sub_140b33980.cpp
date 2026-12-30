@@ -33,7 +33,7 @@ extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770: hkRefe
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90: hkErrStream ctor
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000: operator<<(const char*)
-extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(void* p1, void* text);  // 140aaf270: operator<<(const hkStringPtr&)
+extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(void* ostream, void* text);  // 140aaf270: operator<<(const hkStringPtr&)
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0: hkOstream dtor
 
 extern "C" int sub_140b33980(hkMemoryResourceContainer* self, Struct_140b33980_newParent* newParent) {

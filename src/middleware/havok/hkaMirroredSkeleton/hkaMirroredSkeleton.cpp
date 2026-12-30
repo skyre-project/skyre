@@ -71,50 +71,50 @@ long long hkaMirroredSkeleton::setAllBoneInvariantsFromReferencePose(void* world
     t.a3.size = 0;
     t.a3.cap = 0x80000000u;
 
-    int v4 = ((Struct_140bfc170_obj*)t.obj)->unk30;
-    int v5 = (v4 + 3) & ~3;
-    if (v5 > 0)
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a1, v5, 0x30);
-    if ((int)(t.a0.cap & 0x3FFFFFFFu) < v5)
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a0, v5, 0x30);
-    if ((int)(t.a2.cap & 0x3FFFFFFFu) < v5)
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a2, v5, 4);
-    if ((int)(t.a1.cap & 0x3FFFFFFFu) < v4) {
-        int r8 = v4;
-        if (v4 < (int)(2 * (t.a1.cap & 0x3FFFFFFFu)))
+    int boneCount = ((Struct_140bfc170_obj*)t.obj)->unk30;
+    int paddedCount = (boneCount + 3) & ~3;
+    if (paddedCount > 0)
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a1, paddedCount, 0x30);
+    if ((int)(t.a0.cap & 0x3FFFFFFFu) < paddedCount)
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a0, paddedCount, 0x30);
+    if ((int)(t.a2.cap & 0x3FFFFFFFu) < paddedCount)
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a2, paddedCount, 4);
+    if ((int)(t.a1.cap & 0x3FFFFFFFu) < boneCount) {
+        int r8 = boneCount;
+        if (boneCount < (int)(2 * (t.a1.cap & 0x3FFFFFFFu)))
             r8 = 2 * (int)(t.a1.cap & 0x3FFFFFFFu);
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a1, r8, 0x30);
     }
-    t.a1.size = v4;
-    if ((int)(t.a0.cap & 0x3FFFFFFFu) < v4) {
-        int r7 = v4;
-        if (v4 < (int)(2 * (t.a0.cap & 0x3FFFFFFFu)))
+    t.a1.size = boneCount;
+    if ((int)(t.a0.cap & 0x3FFFFFFFu) < boneCount) {
+        int r7 = boneCount;
+        if (boneCount < (int)(2 * (t.a0.cap & 0x3FFFFFFFu)))
             r7 = 2 * (int)(t.a0.cap & 0x3FFFFFFFu);
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a0, r7, 0x30);
     }
-    t.a0.size = v4;
-    if ((int)(t.a2.cap & 0x3FFFFFFFu) < v4) {
-        int r8 = v4;
-        if (v4 < (int)(2 * (t.a2.cap & 0x3FFFFFFFu)))
+    t.a0.size = boneCount;
+    if ((int)(t.a2.cap & 0x3FFFFFFFu) < boneCount) {
+        int r8 = boneCount;
+        if (boneCount < (int)(2 * (t.a2.cap & 0x3FFFFFFFu)))
             r8 = 2 * (int)(t.a2.cap & 0x3FFFFFFFu);
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a2, r8, 4);
     }
-    t.a2.size = v4;
-    int v9 = ((Struct_140bfc170_obj*)t.obj)->unk60;
-    int count = (v9 + 3) & ~3;
+    t.a2.size = boneCount;
+    int transformCount = ((Struct_140bfc170_obj*)t.obj)->unk60;
+    int count = (transformCount + 3) & ~3;
     if ((int)(t.a3.cap & 0x3FFFFFFFu) < count)
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a3, count, 4);
-    if ((int)(t.a3.cap & 0x3FFFFFFFu) < v9) {
-        int r11 = v9;
-        if (v9 < (int)(2 * (t.a3.cap & 0x3FFFFFFFu)))
+    if ((int)(t.a3.cap & 0x3FFFFFFFu) < transformCount) {
+        int r11 = transformCount;
+        if (transformCount < (int)(2 * (t.a3.cap & 0x3FFFFFFFu)))
             r11 = 2 * (int)(t.a3.cap & 0x3FFFFFFFu);
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &t.a3, r11, 4);
     }
     int* p = (int*)(&((unsigned int*)t.a3.data)[(intptr_t)t.a3.size]);
-    int cnt = v9 - t.a3.size;
+    int cnt = transformCount - t.a3.size;
     if (cnt > 0)
         __stosd((unsigned long*)p, 0, cnt);
-    t.a3.size = v9;
+    t.a3.size = transformCount;
 
     hkaPose_setToReferencePose(&t);
     void* r = hkaPose_getSyncedPoseModelSpace(&t);
@@ -127,9 +127,9 @@ long long hkaMirroredSkeleton::setAllBoneInvariantsFromReferencePose(void* world
 // sub_140bfbf60: tail-call wrapper for sub_140bfbf80 with a3=0, a4=true
 void* hkaMirroredSkeleton::mirrorExtractedMotion(void* a2__p) {
     SKD_FN(140bfbf60);
-    Opaque_140bfbf60_a1* a1 = (Opaque_140bfbf60_a1*)this;
+    Opaque_140bfbf60_a1* self = (Opaque_140bfbf60_a1*)this;
     __m128* transform = (__m128*)a2__p;
-    return hkaMirroredSkeleton_mirrorPairedBone((char*)a1, transform, 0, true);
+    return hkaMirroredSkeleton_mirrorPairedBone((char*)self, transform, 0, true);
 }
 
 // sub_140bfc670  name: hkaMirroredSkeleton::getBoneInvariant  // src: FO4_PDB (order: between 140bfc170 and 140bfc690; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 14, here 14)

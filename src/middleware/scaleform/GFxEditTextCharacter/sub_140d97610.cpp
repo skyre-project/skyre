@@ -130,7 +130,7 @@ extern "C" void GASEnvironment_LogScriptWarning(char* self, const char* pfmt, ..
 extern "C" GASBitmapData* GFx_LoadBitmap_GString(GASEnvironment* environment, unsigned long long* srcStr);  // 140dabe60
 extern "C" char* GFxShapeWithStyles_ctor_249e0(void* p, unsigned int flags);  // 140e249e0
 extern "C" long long GFxShapeWithStyles_SetToImage(char* self, char* pimage, char bilinear);  // 140e2b960
-extern "C" long GFxResource_AddRef_26370(void* a1);  // 140e26370
+extern "C" long GFxResource_AddRef_26370(void* self);  // 140e26370
 extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 
@@ -143,19 +143,20 @@ inline void release_str(unsigned long long h) {
 }
 }
 
-extern "C" void sub_140d97610(GFxEditTextCharacter* a1, Struct_140d97610_a2* a2) {
-    GASEnvironment* loader = (GASEnvironment*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)a1->__vftable)->GetASEnvironment_1C)((char*)a1);  // src: GUESS (low)
-    unsigned long long cnt = a2->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (medium) */, Struct_140d97610_a2* images /* src: GUESS (medium) */) {
+    GASEnvironment* loader = (GASEnvironment*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetASEnvironment_1C)((char*)textField);  // src: GUESS (low)
+    unsigned long long cnt = images->unk08;
     if (!cnt)
         return;
     {
-        Struct_140d97610_menuRoot* menuRoot = (Struct_140d97610_menuRoot*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)a1->__vftable)->GetMovieRoot)((char*)a1);  // src: GUESS (low)
+        Struct_140d97610_menuRoot* menuRoot = (Struct_140d97610_menuRoot*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)((char*)textField);  // src: GUESS (low)
         if (menuRoot)
             menuRoot->unk25E0 |= 0x400u;
     }
     long long off = 0;
     do {
-        char* base = (char*)a2->unk00;
+        char* base = (char*)images->unk00;
         unsigned long long resourceRef[2] = {0, 0};  // src: GUESS (low)
         char* obj;
         {
@@ -202,9 +203,9 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* a1, Struct_140d97610_a2* a2)
                     GFxResource_Release_07fb0((void**)obj);
                     goto next;
                 }
-                GString* v50o = (GString*)resourceRef[0];
-                if (((*(unsigned int (**)(void*))((Struct_140d97610_unk00*)v50o->_dataDesc.unk00)->unk10)(v50o) & 0xFF00) != 0x100) {
-                    (*(unsigned int (**)(void*))((Struct_140d97610_unk00*)v50o->_dataDesc.unk00)->unk10)(v50o);
+                GString* exported = (GString*)resourceRef[0];
+                if (((*(unsigned int (**)(void*))((Struct_140d97610_unk00*)exported->_dataDesc.unk00)->unk10)(exported) & 0xFF00) != 0x100) {
+                    (*(unsigned int (**)(void*))((Struct_140d97610_unk00*)exported->_dataDesc.unk00)->unk10)(exported);
                     GFxResource_Release_07fb0((void**)obj);
                     goto next;
                 }
@@ -272,7 +273,7 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* a1, Struct_140d97610_a2* a2)
                 dst->unk40 = n40;
                 dst->unk38 = n38;
                 dst->unk44 = n44;
-                ((Struct_140d97610_unk118*)a1->unk118)->unk1C8 |= 2;
+                ((Struct_140d97610_unk118*)textField->unk118)->unk1C8 |= 2;
                 if (shape)
                     GFxResource_Release_2b2b0(shape);
                 unsigned int rc = img->unk10;

@@ -17,15 +17,16 @@ extern "C" char DAT_141a992d0[];
 extern "C" char DAT_141a9226c[];
 extern "C" char DAT_141a99250[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141149950(hkgpMesh* self, char raiseError) {
     char savedRaiseError = raiseError;
-    unsigned v4 = hkgpAbstractMesh_checkTopology(self, 1);
-    if (savedRaiseError && v4) {
+    unsigned topoErrors = hkgpAbstractMesh_checkTopology(self, 1);
+    if (savedRaiseError && topoErrors) {
         void* errorStream[4];
         char buffer[520];
         hkErrStream_ctor(errorStream, buffer, 0x200);
         void* messageStream = hkOstream_write_char_const((char*)errorStream, str_InvalidMeshTopology);
-        Struct_140aaf000* numberStream = hkOstream_write_int((char*)messageStream, v4);
+        Struct_140aaf000* numberStream = hkOstream_write_int((char*)messageStream, topoErrors);
         hkOstream_write_char_const((char*)numberStream, DAT_141a9226c);
         void* obj = hkSingleton_hkError_s_instance;
         if (((hkError*)obj)->message(3, 0x4C5C2AFA, buffer, str_GeometryProcessingMeshHkgpMeshCpp, 0x922)) {
@@ -33,5 +34,5 @@ extern "C" bool sub_141149950(hkgpMesh* self, char raiseError) {
         }
         hkOstream_dtor_aeed0(errorStream);
     }
-    return v4 == 0;
+    return topoErrors == 0;
 }

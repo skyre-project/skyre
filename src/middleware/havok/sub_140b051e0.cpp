@@ -7,19 +7,19 @@ extern "C" char DAT_1419c0800[];
 extern "C" char DAT_1419dea60[];
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 
-extern "C" hkbReferencePoseGenerator* sub_140b051e0(hkbReferencePoseGenerator* a1) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1FFFF;
-    a1->variableBindingSet = 0;
-    a1->cachedBindables.data = 0;
-    a1->cachedBindables.size = 0;
-    a1->cachedBindables.capacityAndFlags = 0x80000000u;
-    a1->areBindablesCached = 0;
-    *(char**)a1 = hkbNode_vftable;
-    *(void**)&a1->userData = 0;
-    char* r = hkStringPtr_ctor_a76c0((char*)&a1->name);
-    a1->id = (unsigned)(uintptr_t)r | 0xFFFFFFFFu;
-    a1->cloneState = 0;
-    *(char**)a1 = hkbReferencePoseGenerator_vftable;
-    a1->skeleton = 0;
-    return a1;
+extern "C" hkbReferencePoseGenerator* sub_140b051e0(hkbReferencePoseGenerator* self /* src: GUESS (high) */) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
+    self->variableBindingSet = 0;
+    self->cachedBindables.data = 0;
+    self->cachedBindables.size = 0;
+    self->cachedBindables.capacityAndFlags = 0x80000000u;
+    self->areBindablesCached = 0;
+    *(char**)self = hkbNode_vftable;
+    *(void**)&self->userData = 0;
+    char* r = hkStringPtr_ctor_a76c0((char*)&self->name);
+    self->id = (unsigned)(uintptr_t)r | 0xFFFFFFFFu;
+    self->cloneState = 0;
+    *(char**)self = hkbReferencePoseGenerator_vftable;
+    self->skeleton = 0;
+    return self;
 }

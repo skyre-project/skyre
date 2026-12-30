@@ -28,12 +28,13 @@ __forceinline void release_mem(void* p) {
 }
 }
 
-extern "C" char* sub_140139610(UI_MarkdownText* a1, char a2) {
-    Struct_140139610_self* self = (Struct_140139610_self*)a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_140139610(UI_MarkdownText* markdown /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+    Struct_140139610_self* self = (Struct_140139610_self*)markdown;
     self->unk00 = (void*)UI_MarkdownText_vftable;
     UI_MarkdownText_ClearRecordEntries((char*)self);
 
-    unsigned long long cap = a1->unk88;
+    unsigned long long cap = markdown->unk88;
     if (cap >= 0x10) {
         char* p = self->unk70;
         if (cap + 1 >= 0x1000) {
@@ -45,34 +46,34 @@ extern "C" char* sub_140139610(UI_MarkdownText* a1, char a2) {
         release_mem(p);
     }
 
-    a1->unk88 = 0xf;
-    a1->unk80 = 0;
+    markdown->unk88 = 0xf;
+    markdown->unk80 = 0;
     *((char*)&self->unk70) = 0;
 
     {
-        char* first = *(char**)&a1->unk58;
+        char* first = *(char**)&markdown->unk58;
         if (!first)
             goto skip;
-        UI_MarkdownText_DestroyRecordRange(first, *(char**)&a1->unk60);
-        char* v7 = *(char**)&a1->unk58;
-        long long n = (*(long long*)&a1->unk68 - (long long)v7) / 0x58;
+        UI_MarkdownText_DestroyRecordRange(first, *(char**)&markdown->unk60);
+        char* recordBuf = *(char**)&markdown->unk58;
+        long long n = (*(long long*)&markdown->unk68 - (long long)recordBuf) / 0x58;
         if ((unsigned long long)(0x58 * n) >= 0x1000) {
-            if ((unsigned long long)((char*)v7 - *(char**)(v7 - 8) - 8) <= 0x1f) {
-                v7 = *(char**)(v7 - 8);
+            if ((unsigned long long)((char*)recordBuf - *(char**)(recordBuf - 8) - 8) <= 0x1f) {
+                recordBuf = *(char**)(recordBuf - 8);
                 goto free_vec;
             }
             goto bad;
         }
     free_vec:
-        release_mem(v7);
-        a1->unk58 = 0;
-        a1->unk60 = 0;
-        *(void**)&a1->unk68 = 0;
+        release_mem(recordBuf);
+        markdown->unk58 = 0;
+        markdown->unk60 = 0;
+        *(void**)&markdown->unk68 = 0;
     }
 
 skip:
     UI_element_dtor((long long*)self);
-    if ((a2 & 1) != 0)
+    if ((freeFlag & 1) != 0)
         release_mem(self);
     return (char*)self;
 

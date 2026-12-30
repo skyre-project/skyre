@@ -104,7 +104,7 @@ extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
 extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" char* GFxCharacter_GetLocalMatrix3D(char* self, char* a2);  // 140d33d30
 extern "C" char GFxMovieRoot_IsFocused(char* self, char* ch);  // 140d4b5c0
-extern "C" char GFxTextDocView_Display(void* a1p, void* a2, void* a3, void* a4, char nextFrame);  // 140e48d20
+extern "C" char GFxTextDocView_Display(void* docView, void* a2, void* a3, void* a4, char nextFrame);  // 140e48d20
 extern "C" long long GFxTextDocView_GetViewRect(long long self);  // 140e4df10
 extern "C" void sub_140e4f7f0(char* a);
 extern "C" void sub_140e4f800(char* a, char* b, char* c, char* d, unsigned char e);
@@ -218,7 +218,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     union {
         Mat2x4 mat;
         int16_t w[10];
-    } v41;
+    } outlineVerts;
 
     if (((Struct_140d90880_self*)self)->unk133 > 0 || ((Struct_140d90880_self*)self)->unk12F > 0) {
         renderer->vtbl->SetCxform(renderer, &colorTransform);
@@ -235,37 +235,37 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
         int16_t bottomY = (int16_t)(int)fitRect[3];
         rect54.w[5] = bottomY;
         rect54.w[7] = bottomY;
-        v41.w[5] = bottomY;
-        v41.w[7] = bottomY;
+        outlineVerts.w[5] = bottomY;
+        outlineVerts.w[7] = bottomY;
 
         uint32_t col = self->unk12C;
 
         int16_t topY = (int16_t)(int)fitRect[1];
         rect54.w[1] = topY;
         rect54.w[3] = topY;
-        v41.w[1] = topY;
-        v41.w[3] = topY;
-        v41.w[9] = topY;
+        outlineVerts.w[1] = topY;
+        outlineVerts.w[3] = topY;
+        outlineVerts.w[9] = topY;
 
         int16_t rightX = (int16_t)(int)fitRect[2];
         rect54.w[2] = rightX;
         rect54.w[6] = rightX;
-        v41.w[2] = rightX;
-        v41.w[4] = rightX;
+        outlineVerts.w[2] = rightX;
+        outlineVerts.w[4] = rightX;
 
         int16_t leftX = (int16_t)(int)fitRect[0];
         rect54.w[0] = leftX;
         rect54.w[4] = leftX;
-        v41.w[0] = leftX;
-        v41.w[6] = leftX;
-        v41.w[8] = leftX;
+        outlineVerts.w[0] = leftX;
+        outlineVerts.w[6] = leftX;
+        outlineVerts.w[8] = leftX;
 
         ((void (*)(void*, unsigned int*))renderer->vtbl->FillStyleColor)(renderer, &col);
         ((void (*)(void*, void*, int, int, void*))renderer->vtbl->SetVertexData)(renderer, &rect54, 4, 1, nullptr);
         ((void (*)(void*, void*, int, int, void*))renderer->vtbl->SetIndexData)(renderer, Table_GFxEditTextCharacter_Display, 6, 1, nullptr);
         renderer->vtbl->DrawIndexedTriList(renderer, 0, 0, 4, 0, 2);
         ((void (*)(void*, void*, int, int, void*))renderer->vtbl->SetVertexData)(renderer, nullptr, 0, 0, nullptr);
-        ((void (*)(void*, void*, int, int, void*))renderer->vtbl->SetVertexData)(renderer, &v41, 5, 1, nullptr);
+        ((void (*)(void*, void*, int, int, void*))renderer->vtbl->SetVertexData)(renderer, &outlineVerts, 5, 1, nullptr);
         col = self->unk130;
         ((void (*)(void*, unsigned int*))renderer->vtbl->LineStyleColor)(renderer, &col);
         renderer->vtbl->DrawLineStrip(renderer, 0, 4);
@@ -300,12 +300,12 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 float scaleY = mat39.m[4];
                 float transY = mat39.m[5];
 
-                v41.mat.m[0] = scaleX;
-                v41.mat.m[3] = skewY;
-                v41.mat.m[1] = skewX;
-                v41.mat.m[2] = transX;
-                v41.mat.m[4] = scaleY;
-                v41.mat.m[5] = transY;
+                outlineVerts.mat.m[0] = scaleX;
+                outlineVerts.mat.m[3] = skewY;
+                outlineVerts.mat.m[1] = skewX;
+                outlineVerts.mat.m[2] = transX;
+                outlineVerts.mat.m[4] = scaleY;
+                outlineVerts.mat.m[5] = transY;
 
                 dstCx[0] = 0.0f;
                 dstCx[1] = fi->unk02;
@@ -317,10 +317,10 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 float py = pts[idx * 2 + 1];
                 float px = pts[idx * 2];
 
-                v41.mat.m[2] = (scaleX * px + skewX * py) + transX;
-                v41.mat.m[5] = (skewY * px + scaleY * py) + transY;
+                outlineVerts.mat.m[2] = (scaleX * px + skewX * py) + transX;
+                outlineVerts.mat.m[5] = (skewY * px + scaleY * py) + transY;
 
-                GFxTextDocView_Display(docView, pass, &v41.mat, dstCx, bit6);
+                GFxTextDocView_Display(docView, pass, &outlineVerts.mat, dstCx, bit6);
                 filterInfo = (Struct_140d8e180*)self->unk198;
                 ++i;
                 idx = i;
@@ -339,22 +339,22 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
                 float transY = mat39.m[5];
 
                 Struct_140d90880_fi* fi = (Struct_140d90880_fi*)self->unk198;
-                v41.mat.m[0] = scaleX;
-                v41.mat.m[3] = skewY;
-                v41.mat.m[1] = skewX;
-                v41.mat.m[2] = transX;
-                v41.mat.m[4] = scaleY;
-                v41.mat.m[5] = transY;
+                outlineVerts.mat.m[0] = scaleX;
+                outlineVerts.mat.m[3] = skewY;
+                outlineVerts.mat.m[1] = skewX;
+                outlineVerts.mat.m[2] = transX;
+                outlineVerts.mat.m[4] = scaleY;
+                outlineVerts.mat.m[5] = transY;
 
                 const float* pts = (const float*)fi->unk28;
                 float py = pts[idx * 2 + 1];
                 float px = pts[idx * 2];
                 void* docView = self->unk118;
 
-                v41.mat.m[2] = (scaleX * px + skewX * py) + transX;
-                v41.mat.m[5] = (skewY * px + scaleY * py) + transY;
+                outlineVerts.mat.m[2] = (scaleX * px + skewX * py) + transX;
+                outlineVerts.mat.m[5] = (skewY * px + scaleY * py) + transY;
 
-                GFxTextDocView_Display(docView, pass, &v41.mat, &colorTransform, bit6);
+                GFxTextDocView_Display(docView, pass, &outlineVerts.mat, &colorTransform, bit6);
                 ++j;
                 idx = j;
             } while (idx < ((Struct_140d90880_unk198*)self->unk198)->unk30);

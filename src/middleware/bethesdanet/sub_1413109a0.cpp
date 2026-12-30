@@ -19,15 +19,15 @@ struct Owned {
 };
 }
 
-extern "C" char* sub_1413109a0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long mask /* src: GUESS (low) */, void** a3) {
+extern "C" char* sub_1413109a0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long mask /* src: GUESS (low) */, void** pending /* src: GUESS (medium) */) {
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((char*)self, (void*)mask);
-    *(long long*)((char*)a3[0] + 0x90) = mask;
-    *(long long*)((char*)a3[0] + 0x78) = self->operation;
+    *(long long*)((char*)pending[0] + 0x90) = mask;
+    *(long long*)((char*)pending[0] + 0x78) = self->operation;
     Owned rec;
-    rec.payload = (long long)a3[0];
-    rec.release = (void (*)(long long))a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    rec.payload = (long long)pending[0];
+    rec.release = (void (*)(long long))pending[1];
+    pending[0] = 0;
+    pending[1] = 0;
     char tmp[8];
     long long* callbackQueue = bnet_GetCallbackQueue(tmp);
     bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, &rec.payload);

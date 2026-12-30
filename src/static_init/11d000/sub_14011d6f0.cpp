@@ -16,13 +16,13 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14011d6f0(void* a1, unsigned long long* a2) {
+extern "C" unsigned sub_14011d6f0(void* a1, unsigned long long* source /* src: GUESS (medium) */) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.data = &g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator;
     unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)g_StaticInit_TeardownHolder_BSTArrayBase, &f, g_BSTArray_PushBackU64_int, 8);
     if (idx != 0xFFFFFFFFu) {
-        *(unsigned long long*)(g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator + 8ull * idx) = *a2;
+        *(unsigned long long*)(g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator + 8ull * idx) = *source;
     }
     return idx;
 }

@@ -53,14 +53,14 @@ struct Tmp {
 };
 }
 
-extern "C" void* sub_1412bb630(unsigned long long* a1) {
+extern "C" void* sub_1412bb630(unsigned long long* source /* src: GUESS (medium) */) {
     Struct_1412bb630_self* self = (Struct_1412bb630_self*)g_bnet_ModDetails_dtor_pItem(0x4C8);
     self->unk00 = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     {
         Tmp t;
         unsigned long long* copiedOwner;
         unsigned long long unk08;
-        void* obj = (void*)a1[1];
+        void* obj = (void*)source[1];
         if (obj) {
             copiedOwner = (unsigned long long*)(*(void* (**)(void*, void*, void*, unsigned long long))(*(char**)obj + 0x10))(
                 obj, &t.s2.a, &self->unk18, 0x60);
@@ -87,8 +87,8 @@ extern "C" void* sub_1412bb630(unsigned long long* a1) {
     self->unk2B8 = 0;
     self->unk4B8 = 0;
     self->unk4C0 = 0;
-    self->unk78 = a1[0xF];
-    self->unk4B8 = a1[0x97];
+    self->unk78 = source[0xF];
+    self->unk4B8 = source[0x97];
     self->unk00 = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     return self;
 }

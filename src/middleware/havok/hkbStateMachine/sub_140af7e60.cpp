@@ -45,7 +45,7 @@ extern "C" char DAT_1419c09c0[];
 
 extern "C" int hkbStateMachine_getStateIndex(char* self, unsigned int stateId, unsigned long long a3);  // 140af4a30
 extern "C" void hkbStateMachine_reserveTransitionIntervals(char* self, char* a, char* b);  // 140af4f70
-extern "C" void hkbStateMachine_initTransitionIntervals(void* p1, char* transitionInfoArray, unsigned char** a3);  // 140af83e0
+extern "C" void hkbStateMachine_initTransitionIntervals(void* p1, char* transitionInfoArray, unsigned char** outClasses);  // 140af83e0
 extern "C" void hkbStateMachine_sendCurrentStateOnExit(char* self, void* arContext);  // 140af9570
 extern "C" char* hkbStateMachine_getNestedStateMachineInfo(void* a, void* b, int idx);  // 140af8bc0
 extern "C" void* hkbBehaviorGraph_getNodeClone_ce3b0(char* self, char* o);  // 140ace3b0

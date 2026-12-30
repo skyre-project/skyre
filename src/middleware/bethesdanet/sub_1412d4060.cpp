@@ -22,12 +22,12 @@ struct OutputRecord {
     ~OutputRecord();
 };
 
-extern "C" bool BSPlatform_BSUploadRequest_ReadAndHashChunk(StreamChunkReader* a1, OutputRecord* a2);  // 1412d3ac0
+extern "C" bool BSPlatform_BSUploadRequest_ReadAndHashChunk(StreamChunkReader* reader, OutputRecord* chunkRecord);  // 1412d3ac0
 extern "C" void DestroyObject_d3a80(void*** a);  // 1412d3a80
 extern "C" void sub_1412b71c0();
 extern "C" void sub_1412e9a40(void* out, long long ctx, unsigned long long arg, OutputRecord* rec, void* cb);
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" long long BSPlatform_OnUploadStarted(unsigned long long a1, int a2, char* a3);  // 1412d3900
+extern "C" long long BSPlatform_OnUploadStarted(unsigned long long requestId, int status, char* uploadTask);  // 1412d3900
 
 extern "C" char vtbl_141ae1980[];
 extern "C" char vtbl_141ae1778[];
@@ -93,12 +93,12 @@ struct CallbackFixedStr {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1412d4060(unsigned long long* a1) {
+extern "C" void sub_1412d4060(unsigned long long* uploadTask /* src: GUESS (medium) */) {
     OutputRecord rec;
-    if (BSPlatform_BSUploadRequest_ReadAndHashChunk((StreamChunkReader*)a1[0], &rec)) {
+    if (BSPlatform_BSUploadRequest_ReadAndHashChunk((StreamChunkReader*)uploadTask[0], &rec)) {
         RetObj ret;
         CallbackFixedStr cb;
-        cb.captured_a1 = a1;
+        cb.captured_a1 = uploadTask;
         cb.callable_vtbl = vtbl_141ae1980;
         cb.target = &cb.callable_vtbl;
         cb.deleter = &DestroyObject_d3a80;
@@ -119,10 +119,10 @@ extern "C" void sub_1412d4060(unsigned long long* a1) {
         cb.f_c90 = 0;
         cb.vtbl = vtbl_141ae1778;
 
-        unsigned long long parameter = a1[1];
+        unsigned long long parameter = uploadTask[1];
         long long* globalContext = ((long long* (*)())sub_1412b71c0)();
         sub_1412e9a40(&ret, *globalContext, parameter, &rec, &cb);
     } else {
-        BSPlatform_OnUploadStarted(a1[3], 0, (char*)a1);
+        BSPlatform_OnUploadStarted(uploadTask[3], 0, (char*)uploadTask);
     }
 }

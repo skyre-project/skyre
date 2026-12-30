@@ -71,8 +71,8 @@ struct hkpExtendedMeshShape : public hkpShapeCollection {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* ctor(float radius, int numBitsForSubpartIndex); // sub_140c56dc0
     SKD_METHOD void setWeldingInfo(int key, short weldingInfo); // sub_140c57830
-    SKD_METHOD void initWeldingInfo(int a2);            // sub_140c57980
-    SKD_METHOD int calcSizeForSpu_140c58580(void* a2);  // sub_140c58580
+    SKD_METHOD void initWeldingInfo(int newType /* src: GUESS (medium) */);            // sub_140c57980
+    SKD_METHOD int calcSizeForSpu_140c58580(void* sizeInput /* src: GUESS (medium) */);  // sub_140c58580
 };
 
 static_assert(sizeof(hkpExtendedMeshShape) == 0x150, "hkpExtendedMeshShape layout");

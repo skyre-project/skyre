@@ -23,6 +23,7 @@ extern "C" char DAT_141a9ca28[];
 extern "C" char DAT_141a2a6e0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141180870(GVClass_141a9ca20* self) {
     ScaleformMovieLoadState* unk18 = self->unk18;
     *(void**)self = GFxDrawTextImpl_vftable;
@@ -43,9 +44,9 @@ extern "C" void sub_141180870(GVClass_141a9ca20* self) {
         void* unk20 = unk18->unk20;
         if (unk20)
             GRefCountNTSImpl_Release(unk20);
-        void* v7 = unk18->unk18;
-        if (v7)
-            GRefCountNTSImpl_Release(v7);
+        void* ntsRef = unk18->unk18;
+        if (ntsRef)
+            GRefCountNTSImpl_Release(ntsRef);
         void* unk10 = unk18->unk10;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);

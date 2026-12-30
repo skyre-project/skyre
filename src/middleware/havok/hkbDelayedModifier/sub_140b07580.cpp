@@ -14,10 +14,11 @@ static_assert(sizeof(Struct_140b07580_a1) == 0x68, "Struct_140b07580_a1 layout")
 }
 extern "C" unsigned char hkbDelayedModifier_isChildActive(void* self);  // 140b07770
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_140b07580(hkbDelayedModifier* self) {
-    hkbDelayedModifier* a1 = self;
-    *(unsigned int*)&a1->secondsElapsed = 0;
+    hkbDelayedModifier* delayed = self;
+    *(unsigned int*)&delayed->secondsElapsed = 0;
     unsigned char result = hkbDelayedModifier_isChildActive(self);
-    *(unsigned char*)&a1->isActive = result;
+    *(unsigned char*)&delayed->isActive = result;
     return result;
 }

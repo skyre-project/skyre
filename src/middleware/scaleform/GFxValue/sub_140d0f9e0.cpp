@@ -50,6 +50,7 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(char* a, __int64 b);  // 140d0bc90
 extern "C" void* GASValue_GetCharacterNamePath(void* a, void* b);  // 140d0cf70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d0f9e0(GASFnCall* fnCall) {
     if (((unsigned (*)(GASObjectInterface*))fnCall->ThisPtr->vtbl->GASObjectInterface_02)(fnCall->ThisPtr) == 0x17) {
         Struct_140d0f9e0_rbx* rbx = (Struct_140d0f9e0_rbx*)fnCall->Result;
@@ -70,9 +71,9 @@ extern "C" void sub_140d0f9e0(GASFnCall* fnCall) {
     } else {
         char buf[40];
         __int64 thisObject = (long long)fnCall->ThisPtr;
-        __int64 v7 = thisObject - 0x98;
-        if (!thisObject) v7 = 0;
-        GFxTaggedValueSlot* value = GASValue_ctor_0bc90(buf, v7);
+        __int64 characterBase = thisObject - 0x98;
+        if (!thisObject) characterBase = 0;
+        GFxTaggedValueSlot* value = GASValue_ctor_0bc90(buf, characterBase);
         Struct_140d0d0d0* characterNamePath = (Struct_140d0d0d0*)GASValue_GetCharacterNamePath(value, fnCall->Env);
         GASValue* rb = fnCall->Result;
         if ((unsigned char)(char)rb->T >= 5) GASValue_DropRefs(rb);

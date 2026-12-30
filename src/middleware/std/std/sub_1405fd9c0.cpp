@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1405fd9c0_a1) == 0x50, "Struct_1405fd9c0_a1 layout")
 extern "C" void BSTArray_DestroyElementsAndFree(void* p);  // 1405fbfe0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void sub_1405fd9c0(Struct_1405fd9c0_a1* a1) {
-    BSTArray_DestroyElementsAndFree(&a1->unk48);
-    FreeBlockAndNull((void**)&a1->unk38);
-    return FreeBlockAndNull((void**)&a1->unk18);
+extern "C" void sub_1405fd9c0(Struct_1405fd9c0_a1* self /* src: GUESS (medium) */) {
+    BSTArray_DestroyElementsAndFree(&self->unk48);
+    FreeBlockAndNull((void**)&self->unk38);
+    return FreeBlockAndNull((void**)&self->unk18);
 }

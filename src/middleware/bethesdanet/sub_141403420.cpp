@@ -11,9 +11,9 @@ extern "C" void sub_141404690(char* a, char* b);
 extern "C" void std_Uninitialized_move_f86c0(char* b, char* e, char* buf, char* allocator);  // 1413f86c0
 extern "C" void std_Destroy_range_f4370(char* b, char* e, char* a1);  // 1413f4370
 
-extern "C" char* sub_141403420(void** allocator /* src: GUESS (medium) */, long long a2) {
+extern "C" char* sub_141403420(void** allocator /* src: GUESS (medium) */, long long capacity /* src: GUESS (medium) */) {
     long long usedCount = ((long long)((char*)allocator[1] - (char*)allocator[0])) / 0x2B40;
-    long long byteCount = 0x2B40 * a2;
+    long long byteCount = 0x2B40 * capacity;
     char* newBuffer = (char*)((void* (*)(long long))g_bnet_ModDetails_dtor_pItem)(byteCount);
     char* newBlock = newBuffer;
     try {

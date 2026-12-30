@@ -114,14 +114,14 @@ struct Ctx {
     unsigned char a2c;
 };
 }
-extern "C" void sub_140aff450(hkbVariableBindingSet* self, Struct_140aff450_p2* p2, unsigned char flagRead /* src: GUESS (medium) */, hkpParametricCurve* p4) {
+extern "C" void sub_140aff450(hkbVariableBindingSet* self, Struct_140aff450_p2* bindCtx /* src: GUESS (low) */, unsigned char flagRead /* src: GUESS (medium) */, hkpParametricCurve* instanceBase /* src: GUESS (low) */) {
     unsigned long long z = 0;
-    Struct_140aff450_l7* l7 = p2->unk08;
-    Struct_140aff450_l5* l5 = (Struct_140aff450_l5*)(p2->unk00)->unk58;
+    Struct_140aff450_l7* l7 = bindCtx->unk08;
+    Struct_140aff450_l5* l5 = (Struct_140aff450_l5*)(bindCtx->unk00)->unk58;
     if (l5->unk88 != 0) {
         Ctx c;
         c.f0 = l5->unkD8;
-        Struct_140aff450_l1* l1 = (Struct_140aff450_l1*)(p2->unk00)->unk50;
+        Struct_140aff450_l1* l1 = (Struct_140aff450_l1*)(bindCtx->unk00)->unk50;
         long long l98;
         bool b3, b2;
         if (l1 == 0 || (l1 = l1->unk40) == 0) {
@@ -140,7 +140,7 @@ extern "C" void sub_140aff450(hkbVariableBindingSet* self, Struct_140aff450_p2* 
         c.f2 = l7->unkC8;
         c.f3 = l5->unkC8;
         c.f4 = l7->unkD0;
-        c.f5 = hkbCharacterSetup_GetCharacterPropertyIdMap(p2->unk00->unk50);
+        c.f5 = hkbCharacterSetup_GetCharacterPropertyIdMap(bindCtx->unk00->unk50);
         c.f6 = z;
         if (l7->unk88 != 0) c.f6 = l7->unk88->unk20;
         c.f7 = z;
@@ -163,14 +163,14 @@ extern "C" void sub_140aff450(hkbVariableBindingSet* self, Struct_140aff450_p2* 
         if (0 < cnt) {
             do {
                 Struct_140aff450_e* e = (Struct_140aff450_e*)((long long)self->bindings.data + off);
-                if (0 < e->unk10) hkbVariableBindingSet_CopyValue(&c, e, (int)idx == self->indexOfBindingToEnable, (long long)p4, flagRead);
+                if (0 < e->unk10) hkbVariableBindingSet_CopyValue(&c, e, (int)idx == self->indexOfBindingToEnable, (long long)instanceBase, flagRead);
                 off += 0x28;
                 cnt--;
                 idx++;
                 acc = c.a2c;
             } while (cnt != 0);
         }
-        ((Struct_140aff450_unk58*)p2->unk00->unk58)->unk12E =
-            (((Struct_140aff450_unk58*)p2->unk00->unk58)->unk12E != '\0') | acc;
+        ((Struct_140aff450_unk58*)bindCtx->unk00->unk58)->unk12E =
+            (((Struct_140aff450_unk58*)bindCtx->unk00->unk58)->unk12E != '\0') | acc;
     }
 }

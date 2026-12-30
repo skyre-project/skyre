@@ -33,26 +33,27 @@ struct Struct_140b7b5d0_v3 {
 };
 static_assert(sizeof(Struct_140b7b5d0_v3) == 0x8, "Struct_140b7b5d0_v3 layout");
 }
-extern "C" __int64 sub_140b7b5d0(hkpBroadPhaseBorderListener* a1 /* src: LE_MAP */, Struct_140b7b5d0_a2* a2) {
-    Struct_140b7b5d0_v3* v3 = (Struct_140b7b5d0_v3*)a2->unk00;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140b7b5d0(hkpBroadPhaseBorderListener* a1 /* src: LE_MAP */, Struct_140b7b5d0_a2* pairIn /* src: GUESS (medium) */) {
+    Struct_140b7b5d0_v3* headA = (Struct_140b7b5d0_v3*)pairIn->unk00;
     __int64 result;
-    if (v3->unk04 == 3) {
-        Struct_140b7b5d0_p* p = (Struct_140b7b5d0_p*)a2->unk08;
+    if (headA->unk04 == 3) {
+        Struct_140b7b5d0_p* p = (Struct_140b7b5d0_p*)pairIn->unk08;
         result = (__int64)p;
         if (p->unk04 == 3)
             return result;
-        char* v5 = (char*)v3 + (signed char)v3->unk05;
-        char* obj = v5 + (signed char)v5[0x20];
+        char* rootA = (char*)headA + (signed char)headA->unk05;
+        char* obj = rootA + (signed char)rootA[0x20];
         char* arg = (char*)p + (signed char)p->unk05;
         result = (*(__int64 (**)(void*, void*))(*(char**)obj + 0x40))(obj, arg);
     }
-    Struct_140b7b5d0_p* q = (Struct_140b7b5d0_p*)a2->unk08;
+    Struct_140b7b5d0_p* q = (Struct_140b7b5d0_p*)pairIn->unk08;
     if (q->unk04 == 3) {
-        char* v7a = (char*)q + (signed char)q->unk05;
-        char* obj2 = v7a + (signed char)v7a[0x20];
-        char* arg2 = (char*)a2->unk00;
-        arg2 = arg2 + (signed char)arg2[5];
-        return (*(__int64 (**)(void*, void*))(*(char**)obj2 + 0x40))(obj2, arg2);
+        char* rootB = (char*)q + (signed char)q->unk05;
+        char* obj2 = rootB + (signed char)rootB[0x20];
+        char* targetArg = (char*)pairIn->unk00;
+        targetArg = targetArg + (signed char)targetArg[5];
+        return (*(__int64 (**)(void*, void*))(*(char**)obj2 + 0x40))(obj2, targetArg);
     }
     return result;
 }

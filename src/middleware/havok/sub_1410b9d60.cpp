@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_1410b9d60_src) == 0xC8, "Struct_1410b9d60_src layout
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned DAT_14325a844;
-extern "C" void* hkpRagdollLimitsData_ctor_775b0(void* a1, bool a2);  // 140b775b0
+extern "C" void* hkpRagdollLimitsData_ctor_775b0(void* self, bool a2);  // 140b775b0
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
 
 namespace {

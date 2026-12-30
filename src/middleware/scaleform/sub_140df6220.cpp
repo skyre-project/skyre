@@ -47,52 +47,52 @@ struct TempArray {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140df6220(Struct_140df6220_a1* a1, Struct_140d271d0* a2, unsigned int tag /* src: GUESS (low) */) {
-    int availEnd = a2->unk50;
-    a2->unk29 = 0;
-    uint32_t pos = a2->unk4C;
+extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (medium) */, Struct_140d271d0* stream /* src: GUESS (medium) */, unsigned int tag /* src: GUESS (low) */) {
+    int availEnd = stream->unk50;
+    stream->unk29 = 0;
+    uint32_t pos = stream->unk4C;
     uint32_t flags = 0;
 
     if ((int)(availEnd - pos) < 2) {
-        GFxStream_PopulateBuffer(a2, 2);
-        pos = a2->unk4C;
-        availEnd = a2->unk50;
+        GFxStream_PopulateBuffer(stream, 2);
+        pos = stream->unk4C;
+        availEnd = stream->unk50;
     }
-    uint8_t* buf = (uint8_t*)a2->unk60;
+    uint8_t* buf = (uint8_t*)stream->unk60;
     uint16_t hi = buf[pos + 1];
     uint16_t ver = buf[pos] | (hi << 8);
     pos += 2;
-    a2->unk4C = pos;
+    stream->unk4C = pos;
 
     if (ver >= 0x10Au) {
-        a2->unk29 = 0;
+        stream->unk29 = 0;
         if ((int)(availEnd - pos) < 4) {
-            GFxStream_PopulateBuffer(a2, 4);
-            pos = a2->unk4C;
-            buf = (uint8_t*)a2->unk60;
-            availEnd = a2->unk50;
+            GFxStream_PopulateBuffer(stream, 4);
+            pos = stream->unk4C;
+            buf = (uint8_t*)stream->unk60;
+            availEnd = stream->unk50;
         }
         flags = (uint32_t)buf[pos] | (((uint32_t)buf[pos + 1] | (((uint32_t)buf[pos + 2] | ((uint32_t)buf[pos + 3] << 8)) << 8)) << 8);
         pos += 4;
-        a2->unk4C = pos;
+        stream->unk4C = pos;
     }
 
-    a2->unk29 = 0;
+    stream->unk29 = 0;
     if ((int)(availEnd - pos) < 2) {
-        GFxStream_PopulateBuffer(a2, 2);
-        pos = a2->unk4C;
-        buf = (uint8_t*)a2->unk60;
+        GFxStream_PopulateBuffer(stream, 2);
+        pos = stream->unk4C;
+        buf = (uint8_t*)stream->unk60;
     }
     uint8_t b1 = buf[pos + 1];
     uint8_t b0 = buf[pos];
-    a2->unk4C = pos + 2;
+    stream->unk4C = pos + 2;
 
     unsigned long long str1;
     unsigned long long str2;
     GString_ctor_fc9d0(&str1);
     GString_ctor_fc9d0(&str2);
-    GFxStream_ReadStringWithLength_79810(a2, &str1);
-    GFxStream_ReadStringWithLength_79810(a2, &str2);
+    GFxStream_ReadStringWithLength_79810(stream, &str1);
+    GFxStream_ReadStringWithLength_79810(stream, &str2);
 
     TempArray arr;
     arr.data = nullptr;
@@ -106,33 +106,33 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* a1, Struct_140d271d0* a2, uns
     uint32_t* finalData = nullptr;
 
     if (ver >= 0x36Fu) {
-        uint32_t p = a2->unk4C;
-        int rem = a2->unk50 - p;
-        a2->unk29 = 0;
+        uint32_t p = stream->unk4C;
+        int rem = stream->unk50 - p;
+        stream->unk29 = 0;
         if (rem < 2) {
-            GFxStream_PopulateBuffer(a2, 2);
-            p = a2->unk4C;
+            GFxStream_PopulateBuffer(stream, 2);
+            p = stream->unk4C;
         }
-        uint8_t* b = (uint8_t*)a2->unk60;
+        uint8_t* b = (uint8_t*)stream->unk60;
         finalSize = 0;
         uint16_t count = b[p] | (b[p + 1] << 8);
-        a2->unk4C = p + 2;
+        stream->unk4C = p + 2;
         if (count) {
             uint64_t prevSize = 0;
             uint64_t remCount = count;
             uint64_t savedSize = 0;
             for (;;) {
-                uint32_t p2 = a2->unk4C;
-                int rem2 = a2->unk50 - p2;
-                a2->unk29 = 0;
+                uint32_t swfNameRaw = stream->unk4C;
+                int rem2 = stream->unk50 - swfNameRaw;
+                stream->unk29 = 0;
                 if (rem2 < 4) {
-                    GFxStream_PopulateBuffer(a2, 4);
-                    p2 = a2->unk4C;
+                    GFxStream_PopulateBuffer(stream, 4);
+                    swfNameRaw = stream->unk4C;
                     prevSize = savedSize;
                 }
-                uint8_t* b2 = (uint8_t*)a2->unk60;
-                uint32_t val = (uint32_t)b2[p2] | (((uint32_t)b2[p2 + 1] | (((uint32_t)b2[p2 + 2] | ((uint32_t)b2[p2 + 3] << 8)) << 8)) << 8);
-                a2->unk4C = p2 + 4;
+                uint8_t* b2 = (uint8_t*)stream->unk60;
+                uint32_t val = (uint32_t)b2[swfNameRaw] | (((uint32_t)b2[swfNameRaw + 1] | (((uint32_t)b2[swfNameRaw + 2] | ((uint32_t)b2[swfNameRaw + 3] << 8)) << 8)) << 8);
+                stream->unk4C = swfNameRaw + 4;
                 ++curSize;
                 if (curSize >= prevSize) {
                     if (curSize >= curCap) {
@@ -163,7 +163,7 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* a1, Struct_140d271d0* a2, uns
     const char* s1 = ((GString__DataDesc*)(str1 & ~3ULL))->Data;
     const char* s2 = ((GString__DataDesc*)(str2 & ~3ULL))->Data;
     GFxLogBase_LogParse_634c0(
-        a2,
+        stream,
         str_ExportInfoTagTypeToolVerImgfmtPrefix,
         tag,
         (unsigned int)(ver >> 8),
@@ -173,25 +173,25 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* a1, Struct_140d271d0* a2, uns
         s2,
         flags);
 
-    a1->unk00 = combined;
-    a1->unk18 = ver;
+    exportInfo->unk00 = combined;
+    exportInfo->unk18 = ver;
 
-    uintptr_t p1 = (str1 & ~3ULL) + 0xC;
-    const char* str = p1 ? (const char*)p1 : str_Empty_19;
-    BSFixedString_Set(&a1->Prefix, str);
+    uintptr_t prefixRaw = (str1 & ~3ULL) + 0xC;
+    const char* str = prefixRaw ? (const char*)prefixRaw : str_Empty_19;
+    BSFixedString_Set(&exportInfo->Prefix, str);
 
-    uintptr_t p2 = (str2 & ~3ULL) + 0xC;
-    const char* arg2 = p2 ? (const char*)p2 : str_Empty_19;
-    BSFixedString_Set(&a1->SWFName, arg2);
+    uintptr_t swfNameRaw = (str2 & ~3ULL) + 0xC;
+    const char* swfName = swfNameRaw ? (const char*)swfNameRaw : str_Empty_19;
+    BSFixedString_Set(&exportInfo->SWFName, swfName);
 
-    a1->unk1C = flags;
-    a1->unk10 = (a1->SWFName & ~3ULL) + 0xC;
-    a1->unk08 = (a1->Prefix & ~3ULL) + 0xC;
+    exportInfo->unk1C = flags;
+    exportInfo->unk10 = (exportInfo->SWFName & ~3ULL) + 0xC;
+    exportInfo->unk08 = (exportInfo->Prefix & ~3ULL) + 0xC;
 
-    GArrayData_Resize_f6770((unsigned long long*)&a1->unk30, finalSize);
-    uint64_t outCount = a1->unk38;
+    GArrayData_Resize_f6770((unsigned long long*)&exportInfo->unk30, finalSize);
+    uint64_t outCount = exportInfo->unk38;
     for (uint64_t i = 0; i < outCount; ++i) {
-        ((uint32_t*)a1->unk30)[i] = finalData[i];
+        ((uint32_t*)exportInfo->unk30)[i] = finalData[i];
     }
 
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, dataPtr);

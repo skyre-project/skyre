@@ -12,8 +12,8 @@ static_assert(sizeof(Struct_1412c3420_a1) == 0x18, "Struct_1412c3420_a1 layout")
 }
 extern "C" void BSTArray_CopyTo_c1b50(void* a, void* b);  // 1412c1b50
 
-extern "C" void sub_1412c3420(Struct_1412c3420_a1* self /* src: GUESS (medium) */, unsigned* a2, void* unusedArg /* src: GUESS (low) */, void* object /* src: GUESS (low) */) {
-    unsigned v = *a2;
+extern "C" void sub_1412c3420(Struct_1412c3420_a1* self /* src: GUESS (medium) */, unsigned* flagCode /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, void* object /* src: GUESS (low) */) {
+    unsigned v = *flagCode;
     if (!v)
         BSTArray_CopyTo_c1b50(object, self->unk08);
     int* r = (int*)self->unk10;

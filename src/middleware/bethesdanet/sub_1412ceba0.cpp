@@ -72,10 +72,10 @@ struct HeapAllocFunctor : IAllocatorFunctor {
 };
 }
 
-extern "C" void sub_1412ceba0(char* a1, Struct_1412ceba0_a2* a2) {
-    if (!a1)
+extern "C" void sub_1412ceba0(char* source /* src: GUESS (medium) */, Struct_1412ceba0_a2* dest /* src: GUESS (medium) */) {
+    if (!source)
         return;
-    Struct_1412ceba0_cur* cur = (Struct_1412ceba0_cur*)a1;
+    Struct_1412ceba0_cur* cur = (Struct_1412ceba0_cur*)source;
     do {
         const char* src = &str_Empty_19;
         if (cur->unk00)
@@ -86,11 +86,11 @@ extern "C" void sub_1412ceba0(char* a1, Struct_1412ceba0_a2* a2) {
 
         unsigned int idx;
         {
-            HeapAllocFunctor fn(((char*)a2));
-            idx = BSTArrayBase_AddUninitialized((unsigned int*)&a2->unk10, &fn, a2->unk08, 0x10u);
+            HeapAllocFunctor fn(((char*)dest));
+            idx = BSTArrayBase_AddUninitialized((unsigned int*)&dest->unk10, &fn, dest->unk08, 0x10u);
         }
 
-        BSStr* elem = (BSStr*)(*(char**)a2 + 0x10ULL * idx);
+        BSStr* elem = (BSStr*)(*(char**)dest + 0x10ULL * idx);
         elem->data = nullptr;
         elem->lenCap = 0;
 

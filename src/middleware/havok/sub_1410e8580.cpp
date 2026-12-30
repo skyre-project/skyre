@@ -38,9 +38,9 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" int hkpCompressedMeshShapeBuilder_getSideOfTriangle(void* self, __m128* v0, __m128* v1, __m128* v2, float tol, int axis);  // 1410ea4c0
-extern "C" long long hkpCompressedMeshShapeBuilder_addLeftOverTriangle(void* self, void* a2, __int64 vertexB, __int64 vertexC, int material, char* map);  // 1410eabf0
+extern "C" long long hkpCompressedMeshShapeBuilder_addLeftOverTriangle(void* self, void* vertexA, __int64 vertexB, __int64 vertexC, int material, char* map);  // 1410eabf0
 extern "C" __m128* hkpCompressedMeshShapeBuilder_addTriangleWithMap(int indexA, int indexB, int indexC, int triangleMaterial, __m128* vertexA, __m128* vertexB, __m128* vertexC, ArrData* a8, int** vertexMap);  // 1410eae30
 
 namespace {
@@ -69,14 +69,14 @@ struct MeshInput {
 struct Opaque_1410e8580_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410e8580(
-    Opaque_1410e8580_a1* a1,
-    MeshInput* a2,
-    ArrData* a3,
-    ArrData* a4,
+    Opaque_1410e8580_a1* builder /* src: GUESS (low) */,
+    MeshInput* meshIn /* src: GUESS (low) */,
+    ArrData* posArr /* src: GUESS (low) */,
+    ArrData* negArr /* src: GUESS (low) */,
     int axis /* src: GUESS (medium) */,
     float place /* src: GUESS (medium) */,
-    SplitNode* a7) {
-    int numVerts = a2->numVerts;
+    SplitNode* splitNode /* src: GUESS (low) */) {
+    int numVerts = meshIn->numVerts;
 
     ArrData map0;
     map0.data = nullptr;
@@ -101,16 +101,16 @@ extern "C" void sub_1410e8580(
     }
     map1.size = numVerts;
 
-    int* p0 = (int*)map0.data;
-    int* p1 = (int*)map1.data;
+    int* remapA = (int*)map0.data;
+    int* remapB = (int*)map1.data;
     for (int i = 0; i < numVerts; ++i) {
-        p0[i] = -1;
-        p1[i] = -1;
+        remapA[i] = -1;
+        remapB[i] = -1;
     }
 
     SplitNode* node0 = nullptr;
     SplitNode* node1 = nullptr;
-    if (a7) {
+    if (splitNode) {
         hkMemoryRouter* tls0 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* alloc0 = tls0->heap;
         node0 = (SplitNode*)alloc0->blockAlloc(0x20);
@@ -137,37 +137,37 @@ extern "C" void sub_1410e8580(
             node1 = nullptr;
         }
 
-        a7->child0 = node0;
-        a7->child1 = node1;
+        splitNode->child0 = node0;
+        splitNode->child1 = node1;
     }
 
     int triIdx = 0;
-    if (a2->numTris > 0) {
+    if (meshIn->numTris > 0) {
         intptr_t triByteOff = 0;
         intptr_t elemByteOff = 0;
         do {
-            int* triPtr = (int*)((char*)a2->tris + triByteOff);
+            int* triPtr = (int*)((char*)meshIn->tris + triByteOff);
             int i0 = triPtr[0];
             int i1 = triPtr[1];
             int i2 = triPtr[2];
             int i3 = triPtr[3];
 
-            __m128* verts = a2->verts;
+            __m128* verts = meshIn->verts;
             __m128* vertexA = verts + i0;
             __m128* vertexB = verts + i1;
             __m128* vertexC = verts + i2;
 
-            int side = hkpCompressedMeshShapeBuilder_getSideOfTriangle(a1, vertexA, vertexB, vertexC, place, axis);
+            int side = hkpCompressedMeshShapeBuilder_getSideOfTriangle(builder, vertexA, vertexB, vertexC, place, axis);
             if (side == -1) {
                 char* extra = nullptr;
-                if (a7) {
-                    extra = (char*)(a7->arr.data)[(intptr_t)triIdx].unk00;
+                if (splitNode) {
+                    extra = (char*)(splitNode->arr.data)[(intptr_t)triIdx].unk00;
                 }
-                hkpCompressedMeshShapeBuilder_addLeftOverTriangle(a1, vertexA, (__int64)vertexB, (__int64)vertexC, i3, extra);
+                hkpCompressedMeshShapeBuilder_addLeftOverTriangle(builder, vertexA, (__int64)vertexB, (__int64)vertexC, i3, extra);
             } else if (side == 1) {
-                hkpCompressedMeshShapeBuilder_addTriangleWithMap(i0, i1, i2, i3, vertexA, vertexB, vertexC, a3, (int**)&map0);
+                hkpCompressedMeshShapeBuilder_addTriangleWithMap(i0, i1, i2, i3, vertexA, vertexB, vertexC, posArr, (int**)&map0);
                 if (node0) {
-                    char* srcBase = (char*)a7->arr.data;
+                    char* srcBase = (char*)splitNode->arr.data;
                     if (node0->arr.size == (node0->arr.capAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &node0->arr, 0x14);
                     }
@@ -180,9 +180,9 @@ extern "C" void sub_1410e8580(
                     ++node0->arr.size;
                 }
             } else if (side == 0) {
-                hkpCompressedMeshShapeBuilder_addTriangleWithMap(i0, i1, i2, i3, vertexA, vertexB, vertexC, a4, (int**)&map1);
+                hkpCompressedMeshShapeBuilder_addTriangleWithMap(i0, i1, i2, i3, vertexA, vertexB, vertexC, negArr, (int**)&map1);
                 if (node1) {
-                    char* srcBase = (char*)a7->arr.data;
+                    char* srcBase = (char*)splitNode->arr.data;
                     if (node1->arr.size == (node1->arr.capAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &node1->arr, 0x14);
                     }
@@ -199,11 +199,11 @@ extern "C" void sub_1410e8580(
             elemByteOff += 0x14;
             ++triIdx;
             triByteOff += 0x10;
-        } while (triIdx < a2->numTris);
+        } while (triIdx < meshIn->numTris);
     }
 
-    if (a7) {
-        a7->arr.size = 0;
+    if (splitNode) {
+        splitNode->arr.size = 0;
     }
 
     map1.size = 0;

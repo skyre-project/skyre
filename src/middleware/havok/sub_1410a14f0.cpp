@@ -34,8 +34,8 @@ struct InitE {
 };
 }
 
-extern "C" bhkMemorySystem* sub_1410a14f0(bhkMemorySystem* a1) {
-    bhkMemorySystem* self = a1;
+extern "C" bhkMemorySystem* sub_1410a14f0(bhkMemorySystem* memSys /* src: GUESS (medium) */) {
+    bhkMemorySystem* self = memSys;
     *(void**)self = bhkMemorySystem_vftable;
     {
         InitA t((char*)&self->threadMemorySource, 0x20000000);

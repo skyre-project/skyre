@@ -30,10 +30,10 @@ static_assert(sizeof(Struct_140bfc720_self) == 0x40, "Struct_140bfc720_self layo
 struct Tab140ab5b10;
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 // sub_140bfc720: swaps the two tagged-key entries into the table at self+0x38 (two calls, second is tail).
-extern "C" void sub_140bfc720(Struct_140bfc720_self* self, Struct_140bfc720_a2* a2, Struct_140bfc720_a3* a3) {
+extern "C" void sub_140bfc720(Struct_140bfc720_self* self, Struct_140bfc720_a2* firstEntry /* src: GUESS (high) */, Struct_140bfc720_a3* secondEntry /* src: GUESS (high) */) {
     Tab140ab5b10* t = (Tab140ab5b10*)&self->annotationNameMap;
-    hkCachedHashMap_insert_b5b10(t, (const char*)(*(uintptr_t*)&a2->unk08 & ~(uintptr_t)1),
-                                 (void*)(*(uintptr_t*)&a3->unk08 & ~(uintptr_t)1));
-    hkCachedHashMap_insert_b5b10(t, (const char*)(*(uintptr_t*)&a3->unk08 & ~(uintptr_t)1),
-                                 (void*)(*(uintptr_t*)&a2->unk08 & ~(uintptr_t)1));
+    hkCachedHashMap_insert_b5b10(t, (const char*)(*(uintptr_t*)&firstEntry->unk08 & ~(uintptr_t)1),
+                                 (void*)(*(uintptr_t*)&secondEntry->unk08 & ~(uintptr_t)1));
+    hkCachedHashMap_insert_b5b10(t, (const char*)(*(uintptr_t*)&secondEntry->unk08 & ~(uintptr_t)1),
+                                 (void*)(*(uintptr_t*)&firstEntry->unk08 & ~(uintptr_t)1));
 }

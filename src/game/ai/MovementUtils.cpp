@@ -733,15 +733,16 @@ void MovementUtils::ComputeTimeAndDistanceToStop(float offset /* src: GUESS (low
 }
 
 // sub_1412100d0  name: MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance  // src: LE_MAP (?ComputeSpeedToReachMaxSpeedOnCurveAtDistance@MovementUtils@@YAMMMMMMMABVNiPoint3@@0@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 4.7 above the next one)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1412100d0: float-pair solver step (sqrt/min/clamp) returning a float in xmm0
 // static
 float MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(float maxDist /* src: GUESS (low) */, float baseVal /* src: GUESS (low) */, float scale /* src: GUESS (low) */, float radius /* src: GUESS (low) */, float coeff /* src: GUESS (low) */, float k /* src: GUESS (low) */, float* p /* src: GUESS (medium) */, float* q /* src: GUESS (medium) */) {
     SKD_FN(1412100d0);
     unsigned fmaxb = 0x7F7FFFFFu;  // FLT_MAX bit pattern
     float fmax = *(float*)&fmaxb;  // src: GUESS (high)
-    float p1y = p[1];  // src: GUESS (medium)
-    float lenSq = (p[0] * p[0]) + (p1y * p1y);  // src: GUESS (medium)
-    float cross = (p1y * q[0]) - (p[0] * q[1]);  // src: GUESS (medium)
+    float pointY = p[1];  // src: GUESS (medium)
+    float lenSq = (p[0] * p[0]) + (pointY * pointY);  // src: GUESS (medium)
+    float cross = (pointY * q[0]) - (p[0] * q[1]);  // src: GUESS (medium)
     if (fabs_s(cross) > 0.1f) {
         float t = (sqrt_s(lenSq) * lenSq) / cross;  // src: GUESS (low)
         float reach = fabs_s(t) * radius;  // src: GUESS (low)

@@ -22,23 +22,23 @@ struct Struct_140c2fb50_a1 {
 static_assert(sizeof(Struct_140c2fb50_a1) == 0x78, "Struct_140c2fb50_a1 layout");
 }
 
-extern "C" long long hkPredGskAgent3_create(long long** a1, char* out, char* a3);  // 140c2f390
-extern "C" uint8_t* hkPredGskAgent3_process(float* a1, uint8_t* entry, uint8_t* cache, float* separatingNormal, uint64_t* output);  // 140c2f410
-extern "C" float** hkPredGskAgent3_sepNormal(float*** self, int64_t a2, unsigned char* cache, __m128* a4);  // 140c2f850
+extern "C" long long hkPredGskAgent3_create(long long** shapePair, char* out, char* a3);  // 140c2f390
+extern "C" uint8_t* hkPredGskAgent3_process(float* agentInput, uint8_t* entry, uint8_t* cache, float* separatingNormal, uint64_t* output);  // 140c2f410
+extern "C" float** hkPredGskAgent3_sepNormal(float*** self, int64_t a2, unsigned char* cache, __m128* contactOut);  // 140c2f850
 extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* simpleConstraintContactMgr, void* simulationIsland);  // 140c2f990
 extern "C" void hkpGskManifold_findPointByKey();  // 140c2fa00
 extern "C" void hkPredGskAgent3_commitPotential();  // 140c2fa40
 extern "C" void hkPredGskAgent3_createZombie();  // 140c2fa90
 extern "C" void hkPredGskAgent3_cleanup_Jump();  // 140c2fac0
 
-extern "C" void sub_140c2fb50(Struct_140c2fb50_a1* a1) {
-    a1->unk00 = (void*)&hkPredGskAgent3_create;
-    a1->unk58 = (void*)&hkPredGskAgent3_process;
-    a1->unk50 = (void*)&hkPredGskAgent3_sepNormal;
-    a1->unk10 = (void*)&hkPredGskAgent3_cleanup;
-    a1->unk18 = (void*)&hkpGskManifold_findPointByKey;
-    a1->unk20 = (void*)&hkPredGskAgent3_commitPotential;
-    a1->unk28 = (void*)&hkPredGskAgent3_createZombie;
-    a1->unk08 = (void*)&hkPredGskAgent3_cleanup_Jump;
-    a1->unk70 = 1;
+extern "C" void sub_140c2fb50(Struct_140c2fb50_a1* funcTable /* src: GUESS (medium) */) {
+    funcTable->unk00 = (void*)&hkPredGskAgent3_create;
+    funcTable->unk58 = (void*)&hkPredGskAgent3_process;
+    funcTable->unk50 = (void*)&hkPredGskAgent3_sepNormal;
+    funcTable->unk10 = (void*)&hkPredGskAgent3_cleanup;
+    funcTable->unk18 = (void*)&hkpGskManifold_findPointByKey;
+    funcTable->unk20 = (void*)&hkPredGskAgent3_commitPotential;
+    funcTable->unk28 = (void*)&hkPredGskAgent3_createZombie;
+    funcTable->unk08 = (void*)&hkPredGskAgent3_cleanup_Jump;
+    funcTable->unk70 = 1;
 }

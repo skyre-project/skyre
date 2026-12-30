@@ -335,13 +335,13 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
     case 2:
     case 4: {
         float A[3] = {0, 0, 0}, B[3] = {0, 0, 0}, C[3] = {0, 0, 0};
-        float faceAxisAx, p1, p2, faceAxisBx, q1, faceAxisBz, faceAxisCx, r1, faceAxisCz;
+        float faceAxisAx, faceAxisAy, faceAxisAz, faceAxisBx, q1, faceAxisBz, faceAxisCx, r1, faceAxisCz;
         if (mode == 4) {
             if (!this->RotateToCenter(camera, (float*)&this->world.translate, A, B, C))
                 goto done;
             faceAxisAx = A[0];
-            p1 = A[1];
-            p2 = A[2];
+            faceAxisAy = A[1];
+            faceAxisAz = A[2];
             faceAxisBx = B[0];
             q1 = B[1];
             faceAxisBz = B[2];
@@ -350,8 +350,8 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
             faceAxisCz = C[2];
         } else {
             faceAxisAx = -camera->world.rotate.entry[0][0];
-            p1 = -camera->world.rotate.entry[1][0];
-            p2 = -camera->world.rotate.entry[2][0];
+            faceAxisAy = -camera->world.rotate.entry[1][0];
+            faceAxisAz = -camera->world.rotate.entry[2][0];
             faceAxisBx = camera->world.rotate.entry[0][1];
             q1 = camera->world.rotate.entry[1][1];
             faceAxisBz = camera->world.rotate.entry[2][1];
@@ -365,10 +365,10 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         M[1] = (q1 * W3 + faceAxisBx * W0) + faceAxisBz * W6;
         M[6] = (W5 * r1 + W2 * faceAxisCx) + W8 * faceAxisCz;
         M[7] = (W5 * q1 + W2 * faceAxisBx) + W8 * faceAxisBz;
-        M[2] = (p1 * W3 + faceAxisAx * W0) + p2 * W6;
-        M[5] = (p1 * W4 + faceAxisAx * W1) + p2 * W7;
+        M[2] = (faceAxisAy * W3 + faceAxisAx * W0) + faceAxisAz * W6;
+        M[5] = (faceAxisAy * W4 + faceAxisAx * W1) + faceAxisAz * W7;
         M[4] = (W4 * q1 + W1 * faceAxisBx) + W7 * faceAxisBz;
-        M[8] = (p1 * W5 + faceAxisAx * W2) + p2 * W8;
+        M[8] = (faceAxisAy * W5 + faceAxisAx * W2) + faceAxisAz * W8;
         break;
     }
     case 5: {

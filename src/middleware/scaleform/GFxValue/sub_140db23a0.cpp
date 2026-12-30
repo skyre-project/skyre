@@ -59,37 +59,37 @@ extern "C" void sub_140db23a0(GASFnCall* self) {
     if (GASFnCall_CheckThisPtr(self, 8)) {
         long long thisPtr = (long long)self->ThisPtr;
         long long delimiterNode = 0;
-        Struct_140db23a0_v4* v4 = (Struct_140db23a0_v4*)*(char**)&self->Env->StringContext_pContext->Builtins;
-        ++v4->unk10;
-        int v5 = self->NArgs;
-        if (v5 >= 1) {
+        Struct_140db23a0_v4* stringProto = (Struct_140db23a0_v4*)*(char**)&self->Env->StringContext_pContext->Builtins;
+        ++stringProto->unk10;
+        int argCount = self->NArgs;
+        if (argCount >= 1) {
             GASEnvironment* env = self->Env;
-            char* v7 = GASFnCall_Arg((char*)self, 0);
-            Struct_140db23a0_v16* v16 = 0;
-            GASValue_ToStringImpl(v7, (long long*)&v16, (long long)env, -1, 0);
-            char* copy = (char*)v16;
-            ++v16->unk10;
-            if (--v4->unk10 == 0)
-                GASStringNode_ReleaseNode((Obj*)v4);
-            Struct_140db23a0_v10* heldNode = (Struct_140db23a0_v10*)v16;
-            v4 = (Struct_140db23a0_v4*)copy;
+            char* delimiterArg = GASFnCall_Arg((char*)self, 0);
+            Struct_140db23a0_v16* delimiterText = 0;
+            GASValue_ToStringImpl(delimiterArg, (long long*)&delimiterText, (long long)env, -1, 0);
+            char* copy = (char*)delimiterText;
+            ++delimiterText->unk10;
+            if (--stringProto->unk10 == 0)
+                GASStringNode_ReleaseNode((Obj*)stringProto);
+            Struct_140db23a0_v10* heldNode = (Struct_140db23a0_v10*)delimiterText;
+            stringProto = (Struct_140db23a0_v4*)copy;
             if (--heldNode->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)heldNode);
             delimiterNode = *(long long*)copy;
-            v5 = self->NArgs;
+            argCount = self->NArgs;
         }
-        int v11 = 0x3fffffff;
+        int limitValue = 0x3fffffff;
         if (self->NArgs >= 2) {
-            char* v12 = GASFnCall_Arg((char*)self, 1);
-            v11 = GASValue_ToNumber((Val*)v12, (char*)self->Env);
-            if (v11 < 0)
-                v11 = 0;
+            char* limitArg = GASFnCall_Arg((char*)self, 1);
+            limitValue = GASValue_ToNumber((Val*)limitArg, (char*)self->Env);
+            if (limitValue < 0)
+                limitValue = 0;
         }
         long long r8 = (thisPtr != 0) ? thisPtr + 0x48 : 0x68;
-        long long v17 = 0;
-        GASStringProto_StringSplit_Impl(&v17, (char*)self->Env, r8, delimiterNode, v11);
-        Struct_140db23a0_v14* heldArray = (Struct_140db23a0_v14*)v17;
-        GASValue_SetAsObject((char*)self->Result, (char*)v17);
+        long long splitArray = 0;
+        GASStringProto_StringSplit_Impl(&splitArray, (char*)self->Env, r8, delimiterNode, limitValue);
+        Struct_140db23a0_v14* heldArray = (Struct_140db23a0_v14*)splitArray;
+        GASValue_SetAsObject((char*)self->Result, (char*)splitArray);
         if (heldArray) {
             int unk10 = heldArray->unk10;
             if ((unk10 & 0x3ffffff) != 0) {
@@ -97,8 +97,8 @@ extern "C" void sub_140db23a0(GASFnCall* self) {
                 GRefCountBaseGC_323_ReleaseInternal((char*)heldArray);
             }
         }
-        if (--v4->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v4);
+        if (--stringProto->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)stringProto);
     } else {
         GASFnCall_ThisPtrError((char*)self, str_String, 0, 0);
     }

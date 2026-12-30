@@ -25,18 +25,19 @@ extern "C" unsigned int sub_140aa68c0(char* a);
 extern "C" unsigned hkStatisticsCollector_getAllocatedSize(void* p, unsigned v);  // 140ab0710
 extern "C" void hkStatisticsCollector_addNormalChunk(void* a, const char* name, void* data, int size, int flags);  // 140ab05c0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140af4e40(hkbStateMachine* self, hkStatisticsCollector* collector) {
     hkStatisticsCollectorUtil_addClassContents(self, hkbStateMachineClass, collector);
     int capacityAndFlags = self->activeTransitions.capacityAndFlags;
     if (capacityAndFlags >= 0 || (char)collector->includeUnmanagedArrayMemory) {
-        unsigned v5 = hkStatisticsCollector_getAllocatedSize(self->activeTransitions.data, 0x28 * (capacityAndFlags & 0x3FFFFFFF));
-        collector->addChunk(3, "activeTransitionsInfos", self->activeTransitions.data, 0x28 * self->activeTransitions.size, v5);
+        unsigned allocBytes = hkStatisticsCollector_getAllocatedSize(self->activeTransitions.data, 0x28 * (capacityAndFlags & 0x3FFFFFFF));
+        collector->addChunk(3, "activeTransitionsInfos", self->activeTransitions.data, 0x28 * self->activeTransitions.size, allocBytes);
     }
     for (int i = 0; i < self->activeTransitions.size; ++i)
         hkStatisticsCollector_addNormalChunk(collector, "activeTransitionInfo", (char*)ARRAY_ELEMENT(Struct_140af4e40_activeTransitions_data_el, self->activeTransitions.data, i), 0x28, 0);
     Struct_140af1980* stateIdToIndexMap = (Struct_140af1980*)self->stateIdToIndexMap;
-    unsigned v8 = sub_140aa68c0((char*)stateIdToIndexMap);
-    unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize((char*)stateIdToIndexMap->unk00, v8);
-    collector->addChunk(1, "stateIdToIndexMap", (char*)stateIdToIndexMap->unk00, v8, allocatedSize);
+    unsigned mapBytes = sub_140aa68c0((char*)stateIdToIndexMap);
+    unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize((char*)stateIdToIndexMap->unk00, mapBytes);
+    collector->addChunk(1, "stateIdToIndexMap", (char*)stateIdToIndexMap->unk00, mapBytes, allocatedSize);
     self->hkReferencedObject::calcContentStatistics(collector, hkbGeneratorClass);
 }

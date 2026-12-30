@@ -11,8 +11,8 @@ struct Struct_1405ae330_a1 {
 static_assert(sizeof(Struct_1405ae330_a1) == 0x10, "Struct_1405ae330_a1 layout");
 }
 extern "C" void sub_1405ad450(void*, int, long long, long long);
-extern "C" void sub_1405ae330(Struct_1405ae330_a1* self /* src: GUESS (medium) */, int* a2, long long* entries /* src: GUESS (medium) */, long long a4) {
+extern "C" void sub_1405ae330(Struct_1405ae330_a1* self /* src: GUESS (medium) */, int* keyId /* src: GUESS (low) */, long long* entries /* src: GUESS (medium) */, long long extraArg /* src: GUESS (low) */) {
     try {
-        sub_1405ad450(&self->unk08, *a2, *entries, a4);
+        sub_1405ad450(&self->unk08, *keyId, *entries, extraArg);
     } catch (...) { throw; }
 }

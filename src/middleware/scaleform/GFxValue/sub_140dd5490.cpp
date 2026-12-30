@@ -31,13 +31,14 @@ extern "C" void GString_ctor_fc9d0(void* p);  // 140cfc9d0
 extern "C" void GFxMovieRoot_GetLevel0Path(void* a, void* b);  // 140d485e0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140dd5490(GVClass_141a38b00* self /* src: GUESS (medium) */, void* unusedArg1 /* src: GUESS (low) */, void* unusedArg2 /* src: GUESS (low) */, const char* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140dd5490(GVClass_141a38b00* self /* src: GUESS (medium) */, void* unusedArg1 /* src: GUESS (low) */, void* unusedArg2 /* src: GUESS (low) */, const char* suffixText /* src: GUESS (medium) */) {
     unsigned long long ppath;
-    // splitlocal_fix: retail stack record rsp+0x20..0x2c {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x20..0x2c {errorValue +0x0, v9 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v8[0x0 + 0x18];
     using slf_v8_t0 = unsigned long long;
-    slf_v8_t0& v8 = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+    slf_v8_t0& errorValue = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: errorValue overruns its retail slot");
     using slf_v8_t1 = int;
     slf_v8_t1& valueType = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);
     static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
@@ -51,21 +52,21 @@ extern "C" void sub_140dd5490(GVClass_141a38b00* self /* src: GUESS (medium) */,
         GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, " at ", -1);
         GString_add((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, &ppath);
         numberValue = -1.0;
-        v8 = 0;
+        errorValue = 0;
         valueType = 3;
         {
             char* p = *(char**)self->unk78;
             (*(void (**)(void*, const char*, unsigned long long*, int))(*(char**)p + 0x80))(
-                p, "_global.gfx_ime_candidate_list_state", &v8, 1);
+                p, "_global.gfx_ime_candidate_list_state", &errorValue, 1);
         }
         if ((valueType >> 6) & 1) {
-            GFxValue_ObjectInterface_ObjectRelease((void*)v8, (char*)&v8, (int*)*(void**)&numberValue);
-            v8 = 0;
+            GFxValue_ObjectInterface_ObjectRelease((void*)errorValue, (char*)&errorValue, (int*)*(void**)&numberValue);
+            errorValue = 0;
         }
         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dd5490_xFFFFFFFFFFFFFFFCULL*)(ppath & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(ppath & 0xFFFFFFFFFFFFFFFCULL));
         }
     }
     GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, ": ", -1);
-    GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, a4, -1);
+    GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->unk20, suffixText, -1);
 }

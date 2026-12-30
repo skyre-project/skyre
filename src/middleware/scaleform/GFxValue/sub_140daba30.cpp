@@ -68,29 +68,30 @@ struct Struct_140daba30_node {
 };
 static_assert(sizeof(Struct_140daba30_node) == 0x20, "Struct_140daba30_node layout");
 }
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, GRefCountCollector_323* p2);  // 140d10210
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
 
-extern "C" void sub_140daba30(Struct_140daba30_a1* a1, GRefCountCollector_323* a2) {
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)a1, a2);
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)((Struct_140daba30_a1_2*)a1)->unk80, (long long)a2);
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)((Struct_140daba30_a1_2*)a1)->unk98, (long long)a2);
-    if (a1->unkB0) {
-        unsigned long long n = a1->unkB0->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140daba30(Struct_140daba30_a1* self /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)self, collector);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)((Struct_140daba30_a1_2*)self)->unk80, (long long)collector);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)((Struct_140daba30_a1_2*)self)->unk98, (long long)collector);
+    if (self->unkB0) {
+        unsigned long long n = self->unkB0->unk08;
         for (unsigned long long i = 0; i < n; ++i) {
-            Struct_140daba30_node* node = (Struct_140daba30_node*)((char**)(*(char**)(a1->unkB0)))[i];
+            Struct_140daba30_node* node = (Struct_140daba30_node*)((char**)(*(char**)(self->unkB0)))[i];
             if (node) {
                 unsigned v = ++node->unk10;
                 if (v & 0x70000000) {
-                    unsigned v9 = v & 0x8fffffff;
-                    node->unk10 = v9;
-                    if (v9 & 0x8000000) {
+                    unsigned nodeFlags = v & 0x8fffffff;
+                    node->unk10 = nodeFlags;
+                    if (nodeFlags & 0x8000000) {
                         ((Struct_140daba30_unk18*)node->unk18)->unk08 = (char*)node->unk08;
                         ((Struct_140daba30_unk08*)node->unk08)->unk18 = (char*)node->unk18;
-                        node->unk18 = ((Struct_140daba30_pLastPtr*)(*(char**)(a2->pLastPtr)))->unk08 + 0x18 ? (char*)((GRefCountBaseGC_323*)((char*)a2->pLastPtr->pNext))->pPrev : 0;
-                        node->unk08 = (char*)a2->pLastPtr->pNext;
-                        *(char**)&((GRefCountBaseGC_323*)((char*)a2->pLastPtr->pNext))->pPrev = (char*)node;
-                        *(char**)&a2->pLastPtr->pNext = (char*)node;
+                        node->unk18 = ((Struct_140daba30_pLastPtr*)(*(char**)(collector->pLastPtr)))->unk08 + 0x18 ? (char*)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev : 0;
+                        node->unk08 = (char*)collector->pLastPtr->pNext;
+                        *(char**)&((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev = (char*)node;
+                        *(char**)&collector->pLastPtr->pNext = (char*)node;
                     }
                 }
             }

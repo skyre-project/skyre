@@ -25,12 +25,13 @@ extern "C" void* DAT_143356370;
 extern "C" long long DAT_143356368;
 
 }  // namespace
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_14137d6a0(char* object /* src: GUESS (low) */) {
     typedef void* (*fn_t)(void*);
     unsigned long long agentStorage[1008];
     HdrRec hdrRec;
     WOut* agentText;
-    unsigned long long v3;
+    unsigned long long nameLength;
     void* result;
 
     agentText = bnet_Request_BuildAgentText((WOut*)agentStorage);
@@ -39,8 +40,8 @@ extern "C" void* sub_14137d6a0(char* object /* src: GUESS (low) */) {
     hdrRec.p2 = 0;
     hdrRec.p3 = 0;
     hdrRec.p4 = 0;
-    v3 = wcslen16((const unsigned short*)L"X-BNET-Agent");
-    FixedStringW_48_Append((long long*)&hdrRec, (const unsigned short*)L"X-BNET-Agent", v3);
+    nameLength = wcslen16((const unsigned short*)L"X-BNET-Agent");
+    FixedStringW_48_Append((long long*)&hdrRec, (const unsigned short*)L"X-BNET-Agent", nameLength);
     bnet_Request_AddHeader_49860(object, &hdrRec, agentText);
     result = g_bnet_ModDetails_dtor_ptr;
     if (hdrRec.p0) {

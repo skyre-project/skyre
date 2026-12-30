@@ -162,104 +162,105 @@ extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int newCap, int elem
 extern "C" void hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140b5eef0(hkpWorld* self, hkpSimulationIsland* a2, hkpSimulationIsland* a3) {
-    int v3 = a2->entities.unk08;
-    int v5 = a3->entities.unk08;
-    Struct_140b5eef0_v6* v6 = (Struct_140b5eef0_v6*)a3;
-    Struct_140b5eef0_v7* v7 = (Struct_140b5eef0_v7*)a2;
-    if (v3 <= v5 && (v3 < v5 || a2->storageIndex > a3->storageIndex)) {
-        v7 = (Struct_140b5eef0_v7*)a3;
-        v6 = (Struct_140b5eef0_v6*)a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b5eef0(hkpWorld* self, hkpSimulationIsland* islandA /* src: GUESS (medium) */, hkpSimulationIsland* islandB /* src: GUESS (medium) */) {
+    int entityCountA = islandA->entities.unk08;
+    int entityCountB = islandB->entities.unk08;
+    Struct_140b5eef0_v6* mergedIsland = (Struct_140b5eef0_v6*)islandB;
+    Struct_140b5eef0_v7* keepIsland = (Struct_140b5eef0_v7*)islandA;
+    if (entityCountA <= entityCountB && (entityCountA < entityCountB || islandA->storageIndex > islandB->storageIndex)) {
+        keepIsland = (Struct_140b5eef0_v7*)islandB;
+        mergedIsland = (Struct_140b5eef0_v6*)islandA;
     }
     ++self->criticalOperationsLockCount;
-    unsigned char v8 = v7->unk32;
-    bool v9 = (v8 & 3) != 0 || (v6->unk32 & 3) != 0;
-    bool v10 = (v8 & 0xc) != 0 || (v6->unk32 & 0xc) != 0;
-    if (v9) {
-        char* v11;
-        if ((v8 & 3) != 0) {
-            unsigned char v12 = v6->unk32;
-            if ((v12 & 3) != 0)
+    unsigned char keepState = keepIsland->unk32;
+    bool needsActivate = (keepState & 3) != 0 || (mergedIsland->unk32 & 3) != 0;
+    bool hasConstraints = (keepState & 0xc) != 0 || (mergedIsland->unk32 & 0xc) != 0;
+    if (needsActivate) {
+        char* activateIsland;
+        if ((keepState & 3) != 0) {
+            unsigned char otherState = mergedIsland->unk32;
+            if ((otherState & 3) != 0)
                 goto merged;
-            v11 = (char*)v6;
-            v6->unk32 = (v12 & 0xf3) | 4;
+            activateIsland = (char*)mergedIsland;
+            mergedIsland->unk32 = (otherState & 0xf3) | 4;
         } else {
-            v11 = (char*)v7;
-            v7->unk32 = (v8 & 0xf3) | 4;
+            activateIsland = (char*)keepIsland;
+            keepIsland->unk32 = (keepState & 0xf3) | 4;
         }
-        hkpWorldOperationUtil_internalActivateIsland(self, v11, 0);
+        hkpWorldOperationUtil_internalActivateIsland(self, activateIsland, 0);
     }
 merged:
-    v7->unk31 |= v6->unk31 & 0xc;
-    EmptyFunction_7c140(v7);
-    EmptyFunction_7c140(v6);
+    keepIsland->unk31 |= mergedIsland->unk31 & 0xc;
+    EmptyFunction_7c140(keepIsland);
+    EmptyFunction_7c140(mergedIsland);
     EmptyFunction_7c140(self->fixedIsland);
-    hkAgentNnMachine_AppendTrack(&v7->unk98, &v6->unk98);
-    hkAgentNnMachine_AppendTrack(&v7->unk78, &v6->unk78);
+    hkAgentNnMachine_AppendTrack(&keepIsland->unk98, &mergedIsland->unk98);
+    hkAgentNnMachine_AppendTrack(&keepIsland->unk78, &mergedIsland->unk78);
 
     // entities
-    int cap = v7->unk6C & 0x3fffffff;
-    int total = v7->unk68 + v6->unk68;
-    unsigned short idx = *(unsigned short*)&v7->unk68;
+    int cap = keepIsland->unk6C & 0x3fffffff;
+    int total = keepIsland->unk68 + mergedIsland->unk68;
+    unsigned short idx = *(unsigned short*)&keepIsland->unk68;
     if (cap < total) {
         int dbl = 2 * cap;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &v7->unk60, total < dbl ? dbl : total, 8);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &keepIsland->unk60, total < dbl ? dbl : total, 8);
     }
-    v7->unk68 = total;
-    for (int i = 0; i < v6->unk68; ++i) {
-        char* ent = ((char**)v6->unk60)[i];
-        ((char**)v7->unk60)[idx] = ent;
-        ((Struct_140b5eef0_i*)(((char**)v6->unk60)[i]))->unk130 = (char*)v7;
-        ((Struct_140b5eef0_i*)(((char**)v6->unk60)[i]))->unkFC = idx;
+    keepIsland->unk68 = total;
+    for (int i = 0; i < mergedIsland->unk68; ++i) {
+        char* ent = ((char**)mergedIsland->unk60)[i];
+        ((char**)keepIsland->unk60)[idx] = ent;
+        ((Struct_140b5eef0_i*)(((char**)mergedIsland->unk60)[i]))->unk130 = (char*)keepIsland;
+        ((Struct_140b5eef0_i*)(((char**)mergedIsland->unk60)[i]))->unkFC = idx;
         ++idx;
     }
 
     // constraints
-    long long n = v7->unk50;
-    int total2 = (int)n + v6->unk50;
-    int cap2 = v7->unk54 & 0x3fffffff;
+    long long n = keepIsland->unk50;
+    int total2 = (int)n + mergedIsland->unk50;
+    int cap2 = keepIsland->unk54 & 0x3fffffff;
     if (cap2 < total2) {
         int dbl = 2 * cap2;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &v7->unk48, total2 < dbl ? dbl : total2, 8);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &keepIsland->unk48, total2 < dbl ? dbl : total2, 8);
     }
-    v7->unk50 = total2;
+    keepIsland->unk50 = total2;
     {
         long long off = 8 * n;
-        for (int i = 0; i < v6->unk50; ++i) {
-            char* c = ((char**)v6->unk48)[i];
+        for (int i = 0; i < mergedIsland->unk50; ++i) {
+            char* c = ((char**)mergedIsland->unk48)[i];
             if (c) {
                 ++n;
-                *(char**)((char*)v7->unk48 + off) = c;
-                Struct_140b5eef0_c2* c2 = (Struct_140b5eef0_c2*)*(char**)((char*)v7->unk48 + off);
+                *(char**)((char*)keepIsland->unk48 + off) = c;
+                Struct_140b5eef0_c2* c2 = (Struct_140b5eef0_c2*)*(char**)((char*)keepIsland->unk48 + off);
                 off += 8;
-                c2->unk18 = (char*)v7;
+                c2->unk18 = (char*)keepIsland;
             }
         }
     }
-    int cap3 = v7->unk54 & 0x3fffffff;
+    int cap3 = keepIsland->unk54 & 0x3fffffff;
     if (cap3 < (int)n) {
         int dbl = 2 * cap3;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &v7->unk48, (int)n < dbl ? dbl : (int)n, 8);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &keepIsland->unk48, (int)n < dbl ? dbl : (int)n, 8);
     }
-    v7->unk50 = n;
+    keepIsland->unk50 = n;
 
     // re-parent the moved entities' collision records
     long long r8 = 0;
-    for (int i = 0; i < v6->unk68; ++i) {
-        Struct_140b5eef0_ent* ent = (Struct_140b5eef0_ent*)((char**)v6->unk60)[i];
+    for (int i = 0; i < mergedIsland->unk68; ++i) {
+        Struct_140b5eef0_ent* ent = (Struct_140b5eef0_ent*)((char**)mergedIsland->unk60)[i];
         r8 = (unsigned)ent->unk108 - 1;
         long long* p = (long long*)ent->unk100;
         for (; (int)r8 >= 0; p += 8) {
             r8 = (unsigned)(r8 - 1);
-            ((Struct_140b5eef0_140b5eef0*)(*p))->unk10 = (char*)v7;
+            ((Struct_140b5eef0_140b5eef0*)(*p))->unk10 = (char*)keepIsland;
         }
     }
-    sub_140b7c160((char*)v7, (char*)v6, r8, 0);
+    sub_140b7c160((char*)keepIsland, (char*)mergedIsland, r8, 0);
 
-    v7->unk28 += v6->unk28;
-    bool dead = (v6->unk32 & 3) == 0;
-    unsigned short slot = v6->unk2C;
-    v6->unk28 = 0;
+    keepIsland->unk28 += mergedIsland->unk28;
+    bool dead = (mergedIsland->unk32 & 3) == 0;
+    unsigned short slot = mergedIsland->unk2C;
+    mergedIsland->unk28 = 0;
     Struct_140b5eef0_list* list = (Struct_140b5eef0_list*)&self->activeSimulationIslands;
     if (dead)
         list = (Struct_140b5eef0_list*)&self->inactiveSimulationIslands;
@@ -271,37 +272,37 @@ merged:
     }
     --list->unk08;
 
-    unsigned char b = v7->unk31;
-    bool f1 = (b & 3) != 0 || (v6->unk31 & 3) != 0;
+    unsigned char b = keepIsland->unk31;
+    bool f1 = (b & 3) != 0 || (mergedIsland->unk31 & 3) != 0;
     unsigned char c1 = b ^ ((f1 ^ b) & 3);
-    v7->unk31 = c1;
-    bool f2 = (c1 & 0x30) != 0 || (v6->unk31 & 0x30) != 0;
-    v7->unk32 &= 0xf3;
-    v7->unk31 = c1 ^ ((c1 ^ (0x10 * f2)) & 0x30);
-    v7->unk32 |= 4 * v10;
+    keepIsland->unk31 = c1;
+    bool f2 = (c1 & 0x30) != 0 || (mergedIsland->unk31 & 0x30) != 0;
+    keepIsland->unk32 &= 0xf3;
+    keepIsland->unk31 = c1 ^ ((c1 ^ (0x10 * f2)) & 0x30);
+    keepIsland->unk32 |= 4 * hasConstraints;
 
-    if (v6->unk2E != 0xffff && v7->unk2E == 0xffff) {
-        v7->unk2E = *(unsigned short*)&self->dirtySimulationIslands.size;
+    if (mergedIsland->unk2E != 0xffff && keepIsland->unk2E == 0xffff) {
+        keepIsland->unk2E = *(unsigned short*)&self->dirtySimulationIslands.size;
         if (self->dirtySimulationIslands.size == (self->dirtySimulationIslands.capacityAndFlags & 0x3fffffff))
             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->dirtySimulationIslands, 8);
-        ((char**)self->dirtySimulationIslands.data)[(self->dirtySimulationIslands.size)++] = (char*)v7;
+        ((char**)self->dirtySimulationIslands.data)[(self->dirtySimulationIslands.size)++] = (char*)keepIsland;
     }
-    sub_140b61f30((char*)self, (char*)v6);
-    (*(void (**)(char*, int))(v6->unk00))((char*)v6, 1);
+    sub_140b61f30((char*)self, (char*)mergedIsland);
+    (*(void (**)(char*, int))(mergedIsland->unk00))((char*)mergedIsland, 1);
 
-    if ((v7->unk32 & 3) != 0) {
-        long long v47 = v7->unk2C;
-        if (v7->unk2C) {
-            Struct_140b5eef0_v48* v48 = (Struct_140b5eef0_v48*)*(char**)self->activeSimulationIslands.data;
-            if (v7->unk68 > v48->unk68) {
-                v7->unk2C = 0;
-                v48->unk2C = v47;
-                *(char**)self->activeSimulationIslands.data = (char*)v7;
-                ((char**)self->activeSimulationIslands.data)[v47] = (char*)v48;
+    if ((keepIsland->unk32 & 3) != 0) {
+        long long oldSlot = keepIsland->unk2C;
+        if (keepIsland->unk2C) {
+            Struct_140b5eef0_v48* activeIsland = (Struct_140b5eef0_v48*)*(char**)self->activeSimulationIslands.data;
+            if (keepIsland->unk68 > activeIsland->unk68) {
+                keepIsland->unk2C = 0;
+                activeIsland->unk2C = oldSlot;
+                *(char**)self->activeSimulationIslands.data = (char*)keepIsland;
+                ((char**)self->activeSimulationIslands.data)[oldSlot] = (char*)activeIsland;
             }
         }
     }
-    EmptyFunction_58af0((char*)self, (char*)v7);
+    EmptyFunction_58af0((char*)self, (char*)keepIsland);
     if ((self->criticalOperationsLockCount)-- == 1 && !*(unsigned char*)&self->blockExecutingPendingOperations) {
         if (self->pendingOperationsCount)
             hkpWorld_executePendingOperations((char*)self);

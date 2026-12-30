@@ -110,13 +110,13 @@ __forceinline long long NowNs() {
 }
 }
 
-extern "C" void sub_141348180(Struct_141348180_a1* a1) {
+extern "C" void sub_141348180(Struct_141348180_a1* self /* src: GUESS (medium) */) {
     {
-        ScopedCs lock((char*)&a1->unk680);
-        while (a1->unk30) {
-            Struct_141348180_rec* rec = (Struct_141348180_rec*)a1->unk18;
-            if ((char*)rec == a1->unk20)
-                rec = (Struct_141348180_rec*)&a1->unk38;
+        ScopedCs lock((char*)&self->unk680);
+        while (self->unk30) {
+            Struct_141348180_rec* rec = (Struct_141348180_rec*)self->unk18;
+            if ((char*)rec == self->unk20)
+                rec = (Struct_141348180_rec*)&self->unk38;
             EventCopy ev;
             ev.id = rec->unk00;
             ev.payload = rec->unk08;
@@ -125,49 +125,49 @@ extern "C" void sub_141348180(Struct_141348180_a1* a1) {
             FixedString_Append_47460(&ev.fn, &rec->unk20, rec->unk18);
             rec->unk18 = 0;
             rec->unk20 = 0;
-            char* first = a1->unk18;
-            char* last = a1->unk20;
+            char* first = self->unk18;
+            char* last = self->unk20;
             if (first == last) {
-                bnet_FixedVector_erase(&a1->unk18, &a1->unk38, &a1->unk250);
+                bnet_FixedVector_erase(&self->unk18, &self->unk38, &self->unk250);
             } else {
                 char* base = first;
-                if (!a1->unk30)
-                    base = (char*)&a1->unk38;
+                if (!self->unk30)
+                    base = (char*)&self->unk38;
                 char* cur = first + 0x218 * ((first - base) / 0x218);
                 std_Uninitialized_move_44ff0(cur + 0x218, last, cur);
-                a1->unk20 -= 0x218;
-                a1->unk30 = (a1->unk20 - a1->unk18) / 0x218;
+                self->unk20 -= 0x218;
+                self->unk30 = (self->unk20 - self->unk18) / 0x218;
             }
-            void** listener = (void**)a1->unkB490;
+            void** listener = (void**)self->unkB490;
             if (listener)
                 (*(void (**)(void*, EventCopy*))((char*)*listener + 8))(listener, &ev);
         }
     }
 
-    bnet_CriticalSection_Lock(&a1->unk6C0);
-    long long q0b = a1->unk6E8;
-    long long q0e = a1->unk6F0;
-    bnet_CriticalSection_Unlock(&a1->unk6C0);
+    bnet_CriticalSection_Lock(&self->unk6C0);
+    long long q0b = self->unk6E8;
+    long long q0e = self->unk6F0;
+    bnet_CriticalSection_Unlock(&self->unk6C0);
     bool work = q0b != q0e;
     if (!work) {
-        bnet_CriticalSection_Lock(&a1->unk700);
-        long long q1b = a1->unk728;
-        long long q1e = a1->unk730;
-        bnet_CriticalSection_Unlock(&a1->unk700);
+        bnet_CriticalSection_Lock(&self->unk700);
+        long long q1b = self->unk728;
+        long long q1e = self->unk730;
+        bnet_CriticalSection_Unlock(&self->unk700);
         work = q1b != q1e;
     }
     if (work) {
         long long start = NowNs();
-        int cur = a1->unk6B8;
-        if (*(long long*)((char*)a1 + (((long long)cur ^ 1) << 6) + 0x6E8) == *(long long*)((char*)a1 + (((long long)cur ^ 1) << 6) + 0x6F0)) {
-            bnet_CriticalSection_Lock(&a1->unk6C0);
-            bnet_CriticalSection_Lock(&a1->unk700);
-            a1->unk6B8 ^= 1;
-            bnet_CriticalSection_Unlock(&a1->unk700);
-            bnet_CriticalSection_Unlock(&a1->unk6C0);
-            cur = a1->unk6B8;
+        int cur = self->unk6B8;
+        if (*(long long*)((char*)self + (((long long)cur ^ 1) << 6) + 0x6E8) == *(long long*)((char*)self + (((long long)cur ^ 1) << 6) + 0x6F0)) {
+            bnet_CriticalSection_Lock(&self->unk6C0);
+            bnet_CriticalSection_Lock(&self->unk700);
+            self->unk6B8 ^= 1;
+            bnet_CriticalSection_Unlock(&self->unk700);
+            bnet_CriticalSection_Unlock(&self->unk6C0);
+            cur = self->unk6B8;
         }
-        Struct_141348180_list* list = (Struct_141348180_list*)((char*)((Struct_141348180_a1_2*)a1)->unk6B0 + (((long long)cur ^ 1) << 6));
+        Struct_141348180_list* list = (Struct_141348180_list*)((char*)((Struct_141348180_a1_2*)self)->unk6B0 + (((long long)cur ^ 1) << 6));
         long long** it = (long long**)list->unk38;
         if (it != (long long**)list->unk40) {
             for (;;) {
@@ -205,7 +205,7 @@ extern "C" void sub_141348180(Struct_141348180_a1* a1) {
                 *(char**)&list->unk40 -= 0x10;
                 (*(void (**)(void*))((char*)*obj + 8))(obj);
                 long long elapsedMs = (NowNs() - start) / 1000000;
-                if (elapsedMs >= a1->unkB648) {
+                if (elapsedMs >= self->unkB648) {
                     if (fin)
                         fin(obj);
                     break;
@@ -219,9 +219,9 @@ extern "C" void sub_141348180(Struct_141348180_a1* a1) {
         }
     }
 
-    if (a1->unkB570) {
+    if (self->unkB570) {
         long long v31 = 0;
-        void** sink = (void**)a1->unkB500;
+        void** sink = (void**)self->unkB500;
         (*(void (**)(void*, long long*))((char*)*sink + 8))(sink, &v31);
     }
 }

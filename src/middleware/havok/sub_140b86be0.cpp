@@ -69,7 +69,8 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" short* hkpConstraintInstance_FindModifierAtom(hkpConstraintInstance* a, unsigned int b);  // 140b83270
 extern "C" void hkpWorldConstraintUtil_addModifier(hkpConstraintInstance* self, long long* constraintOwner, short* param_3);  // 140b82f10
 
-extern "C" void* sub_140b86be0(void* contactManager /* src: GUESS (medium) */, long long a2, long long unusedArg /* src: GUESS (low) */, void* constraintOwner, void* massFactorsA /* src: GUESS (medium) */, void* massFactorsB /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140b86be0(void* contactManager /* src: GUESS (medium) */, long long entPtr /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, void* constraintOwner, void* massFactorsA /* src: GUESS (medium) */, void* massFactorsB /* src: GUESS (medium) */) {
     void* result = (*(void* (**)(void*))(*(char**)contactManager + 0x80))(contactManager);
     hkpConstraintInstance* instance = (hkpConstraintInstance*)result;
     if (result) {
@@ -95,16 +96,16 @@ extern "C" void* sub_140b86be0(void* contactManager /* src: GUESS (medium) */, l
             }
             hkpWorldConstraintUtil_addModifier(instance, (long long*)constraintOwner, (short*)modifierAtom);
         }
-        __m128i v16;
+        __m128i massVec;
         char* otherFactors;
-        if (a2 == (long long)instance->entities[0]) {
-            v16 = *(__m128i*)massFactorsA;
+        if (entPtr == (long long)instance->entities[0]) {
+            massVec = *(__m128i*)massFactorsA;
             otherFactors = (char*)massFactorsB;
         } else {
-            v16 = *(__m128i*)massFactorsB;
+            massVec = *(__m128i*)massFactorsB;
             otherFactors = (char*)massFactorsA;
         }
-        *(__m128i*)modifierAtom->unk30 = v16;
+        *(__m128i*)modifierAtom->unk30 = massVec;
         *(__m128i*)modifierAtom->unk40 = *(__m128i*)otherFactors;
         Struct_140b86be0_v18* monitorStream = (Struct_140b86be0_v18*)TlsGetValue(hkMonitorStream_m_instance);
         result = monitorStream;

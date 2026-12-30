@@ -14,10 +14,11 @@ struct Struct_140d728d0_a2 {
 };
 static_assert(sizeof(Struct_140d728d0_a2) == 0x10, "Struct_140d728d0_a2 layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140d728d0(GDoubleFormatter* self, Struct_140d728d0_a2* out /* src: GUESS (medium) */) {
-    Opaque_140d728d0_v4* v4 = (Opaque_140d728d0_v4*)(((void* (*)(void*))self->vtbl->GetSize)(self));
+    Opaque_140d728d0_v4* sizeOut = (Opaque_140d728d0_v4*)(((void* (*)(void*))self->vtbl->GetSize)(self));
     Opaque_140d728d0_v5* valueStr = (Opaque_140d728d0_v5*)(self->ValueStr);
-    out->unk08 = v4;
+    out->unk08 = sizeOut;
     out->unk00 = valueStr;
     return (void**)out;
 }

@@ -4,14 +4,14 @@ typedef unsigned long long u64;
 extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" void DestroyStringRange(long long* first, long long* last);  // 14010ea70
 
-extern "C" long long* sub_14011b850(long long* begin /* src: GUESS (medium) */, long long* a2, long long* object /* src: GUESS (low) */, long long* allocator /* src: GUESS (medium) */) {
+extern "C" long long* sub_14011b850(long long* begin /* src: GUESS (medium) */, long long* srcEnd /* src: GUESS (medium) */, long long* object /* src: GUESS (low) */, long long* allocator /* src: GUESS (medium) */) {
     long long* i = begin;
-    if (i != a2) {
+    if (i != srcEnd) {
         do {
             std_string_ctor_0cbc0((u64*)object, (u64*)i);
             object += 4;
             i += 4;
-        } while (i != a2);
+        } while (i != srcEnd);
     }
     DestroyStringRange(object, object);
     return object;

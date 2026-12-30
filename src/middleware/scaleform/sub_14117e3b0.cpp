@@ -7,10 +7,11 @@
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long GZLibFile_ctor(long long a, long long b);  // 1411959a0
 
-extern "C" GFile* /* src: LE_MAP */ sub_14117e3b0(s64 a1, s64 psourceFile) {
-    int v4 = 2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFile* /* src: LE_MAP */ sub_14117e3b0(s64 heapOwner /* src: GUESS (medium) */, s64 psourceFile) {
+    int statId = 2;
     GMemoryHeap* obj = GMemory_pGlobalHeap;
-    s64 result = (long long)obj->vtbl->AllocAutoHeap_E(obj, (const void*)a1, 0x18, &v4);
+    s64 result = (long long)obj->vtbl->AllocAutoHeap_E(obj, (const void*)heapOwner, 0x18, &statId);
     if (result)
         return (GFile*)GZLibFile_ctor(result, psourceFile);
     return (GFile*)result;

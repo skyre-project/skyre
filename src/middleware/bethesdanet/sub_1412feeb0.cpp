@@ -22,16 +22,16 @@ extern "C" bool bnet_Logger_GoesToReport(int, unsigned int);  // 14128c1a0
 extern "C" void bnet_ReportLog_bdk_engine_state(int, const char*);  // 1412f81b0
 extern "C" void bnet_Network_Update(char*);  // 141348180
 
-extern "C" long long sub_1412feeb0(Struct_1412feeb0_a1* a1) {
+extern "C" long long sub_1412feeb0(Struct_1412feeb0_a1* self /* src: GUESS (medium) */) {
     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 0)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkEngineState) <= 0)
             bnet_Log_BDK_Engine_State(0, "BDK Terminating User Processors");
         if (bnet_Logger_GoesToReport(0, g_bnet_LogCategory_BdkEngineState))
             bnet_ReportLog_bdk_engine_state(0, "BDK Terminating User Processors");
     }
-    bnet_Network_Update((char*)a1);
-    long long result = (*(long long (**)(char*))(a1->unkB7C0 + 0x30))((char*)&a1->unkB7C0);
+    bnet_Network_Update((char*)self);
+    long long result = (*(long long (**)(char*))(self->unkB7C0 + 0x30))((char*)&self->unkB7C0);
     if ((char)result)
-        a1->unkB960 = 3;
+        self->unkB960 = 3;
     return result;
 }

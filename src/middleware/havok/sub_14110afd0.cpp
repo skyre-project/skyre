@@ -118,7 +118,7 @@ extern "C" void hkpConstraintAtoms_BuildJacobian(void* p, unsigned int n, void* 
 
 struct Opaque_14110afd0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14110afd0(__m128i* a1, Opaque_14110afd0_a2* object /* src: GUESS (low) */, Struct_1410db0c0* oldJob) {
+extern "C" long long sub_14110afd0(__m128i* solverIn /* src: GUESS (low) */, Opaque_14110afd0_a2* object /* src: GUESS (low) */, Struct_1410db0c0* oldJob) {
     Struct_14110afd0_Value* Value = (Struct_14110afd0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110afd0_v7* unk08 = (Struct_14110afd0_v7*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
@@ -128,14 +128,14 @@ extern "C" long long sub_14110afd0(__m128i* a1, Opaque_14110afd0_a2* object /* s
         Value->unk08 = (unsigned long long)&unk08->unk18;
     }
     bool writesEndMark = oldJob->unk40 != 0;
-    // splitlocal_fix: retail stack record rsp+0x20..0xc0 {v34 +0x0, v35 +0x30, v36 +0x40, v37 +0x50, v38 +0x60, v39 +0x70, v40 +0x80, v41 +0x90} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x20..0xc0 {v34 +0x0, seedVec +0x30, v36 +0x40, v37 +0x50, v38 +0x60, v39 +0x70, v40 +0x80, v41 +0x90} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v34[0x0 + 0xa0];
     using slf_v34_t0 = __m128i[3];
     slf_v34_t0& jacobianInput = *reinterpret_cast<slf_v34_t0*>(slf_v34 + 0x0 + 0x0);
     static_assert(sizeof(slf_v34_t0) <= 0x30, "splitlocal_fix: v34 overruns its retail slot");
     using slf_v34_t1 = __m128i;
-    slf_v34_t1& v35 = *reinterpret_cast<slf_v34_t1*>(slf_v34 + 0x0 + 0x30);
-    static_assert(sizeof(slf_v34_t1) <= 0x10, "splitlocal_fix: v35 overruns its retail slot");
+    slf_v34_t1& seedVec = *reinterpret_cast<slf_v34_t1*>(slf_v34 + 0x0 + 0x30);
+    static_assert(sizeof(slf_v34_t1) <= 0x10, "splitlocal_fix: seedVec overruns its retail slot");
     using slf_v34_t2 = __m128i;
     slf_v34_t2& transformA = *reinterpret_cast<slf_v34_t2*>(slf_v34 + 0x0 + 0x40);
     static_assert(sizeof(slf_v34_t2) <= 0x10, "splitlocal_fix: v36 overruns its retail slot");
@@ -154,16 +154,16 @@ extern "C" long long sub_14110afd0(__m128i* a1, Opaque_14110afd0_a2* object /* s
     using slf_v34_t7 = __m128i;
     slf_v34_t7& instanceInput = *reinterpret_cast<slf_v34_t7*>(slf_v34 + 0x0 + 0x90);
     static_assert(sizeof(slf_v34_t7) <= 0x10, "splitlocal_fix: v41 overruns its retail slot");
-    jacobianInput[0] = a1[1];
-    jacobianInput[1] = a1[2];
-    jacobianInput[2] = a1[3];
-    v35 = a1[4];
-    transformA = a1[5];
-    transformB = a1[6];
-    accumulatorInput = a1[7];
-    solverInput = a1[8];
-    writeInput = a1[9];
-    instanceInput = a1[10];
+    jacobianInput[0] = solverIn[1];
+    jacobianInput[1] = solverIn[2];
+    jacobianInput[2] = solverIn[3];
+    seedVec = solverIn[4];
+    transformA = solverIn[5];
+    transformB = solverIn[6];
+    accumulatorInput = solverIn[7];
+    solverInput = solverIn[8];
+    writeInput = solverIn[9];
+    instanceInput = solverIn[10];
     Struct_14110afd0* rec = (Struct_14110afd0*)oldJob->unk30;
     unsigned long long unk10 = (unsigned long long)rec->unk10;
     char* unk30 = (char*)((Struct_14110afd0_rec*)rec)->unk30;
@@ -176,18 +176,18 @@ extern "C" long long sub_14110afd0(__m128i* a1, Opaque_14110afd0_a2* object /* s
             Struct_14110afd0_p_2* p = (Struct_14110afd0_p_2*)unk30;
             unk30 += 0x30;
             transformA = *(__m128i*)p->unk18;
-            ((unsigned long long*)&v35)[0] = unk10 + ((unsigned long long)(((Struct_14110afd0_p_3*)p)->unk2C) << 7);
-            ((unsigned long long*)&v35)[1] = unk10 + ((unsigned long long)(((Struct_14110afd0_p_3*)p)->unk2E) << 7);
+            ((unsigned long long*)&seedVec)[0] = unk10 + ((unsigned long long)(((Struct_14110afd0_p_3*)p)->unk2C) << 7);
+            ((unsigned long long*)&seedVec)[1] = unk10 + ((unsigned long long)(((Struct_14110afd0_p_3*)p)->unk2E) << 7);
             ((unsigned int*)&writeInput)[2] = (((Struct_14110afd0_p_3*)p)->unk2C);
             ((unsigned int*)&writeInput)[3] = (((Struct_14110afd0_p_3*)p)->unk2E);
             solverInput = *(__m128i*)p->unk08;
             ((unsigned long long*)&instanceInput)[0] = (((Struct_14110afd0_p_3*)p)->unk10);
             unsigned short size = (((Struct_14110afd0_p_3*)p)->unk28);
-            void* v27 = (*(void**)p);
-            if (*(unsigned short*)v27 == 0x19)
-                hkSimpleContactConstraintDataBuildJacobian(v27, &jacobianInput[0], true, &unk18);
+            void* shapeRec = (*(void**)p);
+            if (*(unsigned short*)shapeRec == 0x19)
+                hkSimpleContactConstraintDataBuildJacobian(shapeRec, &jacobianInput[0], true, &unk18);
             else
-                hkpConstraintAtoms_BuildJacobian(v27, size, &jacobianInput[0], &unk18);
+                hkpConstraintAtoms_BuildJacobian(shapeRec, size, &jacobianInput[0], &unk18);
             --unk28;
         } while (unk28);
     }

@@ -36,13 +36,13 @@ template <unsigned Off, typename R, typename... A> inline R vcall(void* o, A... 
 }
 }
 
-extern "C" void sub_140147790(Struct_140147790_param_1* param_1, Struct_140147790_param_2* param_2) {
-    if (param_2 == 0) return;
-    long long settingName = param_2->unk10;
+extern "C" void sub_140147790(Struct_140147790_param_1* table /* src: GUESS (medium) */, Struct_140147790_param_2* setting /* src: GUESS (medium) */) {
+    if (setting == 0) return;
+    long long settingName = setting->unk10;
     if (settingName == 0) return;
-    char* hashTable = (char*)&param_1->unk118;
+    char* hashTable = (char*)&table->unk118;
     unsigned int bucket = vcall<8, unsigned int>(hashTable, settingName);
-    void** vtable = ((void***)param_1->unk128)[(unsigned long long)bucket];
+    void** vtable = ((void***)table->unk128)[(unsigned long long)bucket];
     if (vtable == 0) return;
     char isEqual = vcall<0x10, char>(hashTable, settingName, ((Struct_140147790_vtable*)vtable)->unk08);
     void** copy;
@@ -60,9 +60,9 @@ extern "C" void sub_140147790(Struct_140147790_param_1* param_1, Struct_14014779
         *copy = *vtable;
         vcall<0x20, void>(hashTable, vtable);
     } else {
-        ((void**)param_1->unk128)[(unsigned long long)bucket] = *vtable;
+        ((void**)table->unk128)[(unsigned long long)bucket] = *vtable;
         vcall<0x20, void>(hashTable, vtable);
     }
     vcall<0x30, void>(hashTable, vtable);
-    param_1->unk130 = param_1->unk130 + -1;
+    table->unk130 = table->unk130 + -1;
 }

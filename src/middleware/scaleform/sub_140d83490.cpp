@@ -18,12 +18,12 @@ extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 extern "C" void GWaitCondition_Wait(char* a, char* b, int c);  // 140e14ef0
 
 // sub_140d83490: guarded update loop on this+0xE8 sub-object, then finalize
-extern "C" void sub_140d83490(GFxMovieDataDef__LoadTaskData* self, unsigned int a2) {
-    if ((int)self->LoadState <= 1 && self->LoadingFrame <= a2) {
+extern "C" void sub_140d83490(GFxMovieDataDef__LoadTaskData* self, unsigned int targetFrame /* src: GUESS (high) */) {
+    if ((int)self->LoadState <= 1 && self->LoadingFrame <= targetFrame) {
         GFxLoadUpdateSync* e = self->pFrameUpdate;
         GMutex_Lock((char*)&e->Mutex);
         while ((int)self->LoadState <= 1) {
-            if (self->LoadingFrame > a2)
+            if (self->LoadingFrame > targetFrame)
                 break;
             GWaitCondition_Wait((char*)&self->pFrameUpdate->WC, (char*)&self->pFrameUpdate->Mutex, -1);  // retail rdx = p+0x10, r8d = -1
         }

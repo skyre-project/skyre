@@ -32,17 +32,18 @@ extern "C" unsigned long long* std_string_ctor_0cbc0(unsigned long long* self, u
 extern "C" char* std_vector_std_string_Emplace_reallocate_0e7e0(void* v, char* where, const void* val);  // 14010e7e0
 extern "C" void* std_Insert_string(void* self, const void* s, unsigned long long n);  // 140a7a870
 
-extern "C" unsigned long long* sub_140a89760(Struct_140a89760_a1* self, Struct_140a89760_a2* a2) {
-    Struct_140a89760_a1* a1 = self;
-    if (a1->unk68 & 1) {
-        if (a1->unk10 == (unsigned long long)a1->unk08)
-            return (unsigned long long*)std_vector_std_string_Emplace_reallocate_0e7e0(a1, (char*)a1->unk08, a2);
-        unsigned long long* r = std_string_ctor_0cbc0((unsigned long long*)a1->unk08, (unsigned long long*)a2);
-        *(unsigned long long*)&a1->unk08 += 0x20;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long* sub_140a89760(Struct_140a89760_a1* self, Struct_140a89760_a2* key /* src: GUESS (medium) */) {
+    Struct_140a89760_a1* table = self;
+    if (table->unk68 & 1) {
+        if (table->unk10 == (unsigned long long)table->unk08)
+            return (unsigned long long*)std_vector_std_string_Emplace_reallocate_0e7e0(table, (char*)table->unk08, key);
+        unsigned long long* r = std_string_ctor_0cbc0((unsigned long long*)table->unk08, (unsigned long long*)key);
+        *(unsigned long long*)&table->unk08 += 0x20;
         return r;
     }
-    unsigned long long n = a2->unk10;
-    if (a2->unk18 >= 0x10)
-        a2 = (Struct_140a89760_a2*)a2->unk00;
-    return (unsigned long long*)std_Insert_string(a1->unk18, a2, n);
+    unsigned long long n = key->unk10;
+    if (key->unk18 >= 0x10)
+        key = (Struct_140a89760_a2*)key->unk00;
+    return (unsigned long long*)std_Insert_string(table->unk18, key, n);
 }

@@ -31,43 +31,44 @@ extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
 extern "C" void TESCondition_Copy(void* dst, void* src, char*);  // 1404a6ab0
 
-extern "C" __int64 sub_140148530(Effect* self, __int64 a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __int64 sub_140148530(Effect* self, __int64 srcEffect /* src: GUESS (low) */) {
     Effect* dst = self;  // src: GUESS (confidence: low) (read off the code: dst -> Effect)
-    Struct_140148530_src* src = (Struct_140148530_src*)a2;
+    Struct_140148530_src* src = (Struct_140148530_src*)srcEffect;
 
     *(void**)&self->baseEffect = (void*)src->effectSetting;
     EffectItem_RecalculateRawCost(dst);
 
     Struct_140148530_n2* n2 = (Struct_140148530_n2*)src->effectSetting;
-    float v5;
+    float magnitude;
     if ((n2->unk68 & 0x400) != 0)
-        v5 = 0.0f;
+        magnitude = 0.0f;
     else
-        v5 = src->unk00;
+        magnitude = src->unk00;
 
     EffectSetting* n1 = self->baseEffect;
-    if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x400) == 0 && !(v5 < 0.0f)) {
-        *(float*)dst = v5;
+    if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x400) == 0 && !(magnitude < 0.0f)) {
+        *(float*)dst = magnitude;
         EffectItem_RecalculateRawCost(dst);
         n2 = (Struct_140148530_n2*)src->effectSetting;
         n1 = self->baseEffect;
     }
 
-    int v7 = 0;
-    int v8 = 0;
+    int durationTime = 0;
+    int areaSize = 0;
     if ((n2->unk68 & 0x800) == 0)
-        v8 = src->unk04;
-    if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x800) == 0 && v8 >= 0) {
-        *(int*)&dst->effectItem.area = v8;
+        areaSize = src->unk04;
+    if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x800) == 0 && areaSize >= 0) {
+        *(int*)&dst->effectItem.area = areaSize;
         EffectItem_RecalculateRawCost(dst);
         n2 = (Struct_140148530_n2*)src->effectSetting;
         n1 = self->baseEffect;
     }
 
     if ((n2->unk68 & 0x200) == 0)
-        v7 = src->unk08;
-    if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x200) == 0 && v7 >= 0) {
-        *(int*)&dst->effectItem.duration = v7;
+        durationTime = src->unk08;
+    if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x200) == 0 && durationTime >= 0) {
+        *(int*)&dst->effectItem.duration = durationTime;
         EffectItem_RecalculateRawCost(dst);
     }
 

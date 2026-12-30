@@ -11,13 +11,13 @@ struct Struct_1412f46b0_a2 {
 static_assert(sizeof(Struct_1412f46b0_a2) == 0x40, "Struct_1412f46b0_a2 layout");
 }
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void sub_1412f46b0(void* unusedArg /* src: GUESS (low) */, Struct_1412f46b0_a2* a2, char* a3) {
-    if ((char*)a2 != a3) {
-        char* p = (char*)&a2->unk38;
+extern "C" void sub_1412f46b0(void* unusedArg /* src: GUESS (low) */, Struct_1412f46b0_a2* begin /* src: GUESS (medium) */, char* end /* src: GUESS (medium) */) {
+    if ((char*)begin != end) {
+        char* p = (char*)&begin->unk38;
         do {
             FreeBlockAndNull((void**)(p + 0x10));
             FreeBlockAndNull((void**)p);
             p += 0x58;
-        } while (p - 0x38 != a3);
+        } while (p - 0x38 != end);
     }
 }

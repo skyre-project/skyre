@@ -891,7 +891,7 @@ extern "C" void* Actor_GetCharController(char* a);  // 140675310
 extern "C" void Actor_GetCurrentActorMover_Thunk(void* a1, void* a2);  // 1406b5150
 extern "C" unsigned short ActorState_DoGetMoveMode(char* a);  // 1406e14f0
 extern "C" void* AIProcess_SetRefreshFlareFlags(void* a);  // 140727200
-extern "C" void hkpWorld_getPenetrations(hkpWorld* self, void* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
+extern "C" void hkpWorld_getPenetrations(hkpWorld* self, void* a2, hkpCollisionInput* cdInput, void* a4);  // 140b5a960
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0

@@ -111,6 +111,7 @@ struct Frame {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c7ab10(void** a1, hkpCdBody* a2, char** a3, hkpCollisionInput* a4, hkpCdPointCollector* a5 /* src: LE_MAP */) {
     Struct_140c7ab10_t* tv = (Struct_140c7ab10_t*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7ab10_cur* cur = (Struct_140c7ab10_cur*)tv->unk08;
@@ -120,16 +121,16 @@ extern "C" void* sub_140c7ab10(void** a1, hkpCdBody* a2, char** a3, hkpCollision
         cur->unk08 = __rdtsc();
         tv->unk08 = &cur->unk18;
     }
-    Struct_140c7ab10_v12* v12 = (Struct_140c7ab10_v12*)a2->shape;
-    char* v13 = (char*)a1[3];
+    Struct_140c7ab10_v12* bodyShape = (Struct_140c7ab10_v12*)a2->shape;
+    char* boundingAgent = (char*)a1[3];
     Frame f;
     f.ref.q = a2->motion;
     f.ref.r = a2;
-    f.ref.p = v12->unk20;
+    f.ref.p = bodyShape->unk20;
     f.vt = (void**)hkpFlagCdBodyPairCollector_vftable;
     f.ref.state = 0xFFFFFFFFu;
     f.flag = 0;
-    (*(void (**)(void*, void*, void*, void*, void*))(*(char**)v13 + 0x18))(v13, &f.ref, a3, a4, &f);
+    (*(void (**)(void*, void*, void*, void*, void*))(*(char**)boundingAgent + 0x18))(boundingAgent, &f.ref, a3, a4, &f);
     if (f.flag) {
         Struct_140c7ab10_t* t = (Struct_140c7ab10_t*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c7ab10_c2* c2 = (Struct_140c7ab10_c2*)t->unk08;
@@ -139,17 +140,17 @@ extern "C" void* sub_140c7ab10(void** a1, hkpCdBody* a2, char** a3, hkpCollision
             t->unk08 = &c2->unk10;
         }
         bool z = (a1[4] == 0);
-        Struct_140c7ab10_v18* v18 = (Struct_140c7ab10_v18*)v12->unk30;
-        f.ref.p = v18;
+        Struct_140c7ab10_v18* childShape = (Struct_140c7ab10_v18*)bodyShape->unk30;
+        f.ref.p = childShape;
         f.ref.state = 0;
         if (z) {
             hkpCollisionDispatcher* v19 = a4->dispatcher;
-            char* v20 = (char*)&v19->agent2TypesPred[0];
+            char* typeTable = (char*)&v19->agent2TypesPred[0];
             if (!a4->createPredictiveAgents)
-                v20 = (char*)&v19->agent2Types[0];
-            int idxA = v18->unk18;
+                typeTable = (char*)&v19->agent2Types[0];
+            int idxA = childShape->unk18;
             int idxB = ((Struct_140c7ab10_a3*)(*a3))->unk18;
-            unsigned char code = *(unsigned char*)(v20 + ((long long)idxA << 5) + idxB);
+            unsigned char code = *(unsigned char*)(typeTable + ((long long)idxA << 5) + idxB);
             void* fn = ((Struct_140c7ab10_v19_el*)&v19->agent2Func)[(long long)code].unk00;
             a1[4] = ((void* (*)(void*, void*, void*, void*))fn)(&f.ref, a3, a4, a1[2]);
         }

@@ -24,20 +24,20 @@ struct Struct_140d417f0_a1 {
 };
 static_assert(sizeof(Struct_140d417f0_a1) == 0x7E0, "Struct_140d417f0_a1 layout");
 }
-extern "C" long long sub_140d417f0(Struct_140d417f0_a1* a1, int wch, unsigned char ctrl) {
-    long long n = a1->unk7D8;
+extern "C" long long sub_140d417f0(Struct_140d417f0_a1* eventRing /* src: GUESS (medium) */, int wch, unsigned char ctrl) {
+    long long n = eventRing->unk7D8;
     if (n == 0x64) {
-        ++a1->unk7D0;
+        ++eventRing->unk7D0;
         n = 0x63;
-        if (a1->unk7D0 == 0x64)
-            a1->unk7D0 = 0;
+        if (eventRing->unk7D0 == 0x64)
+            eventRing->unk7D0 = 0;
     }
-    unsigned long long head = a1->unk7D0;
-    a1->unk7D8 = n + 1;
+    unsigned long long head = eventRing->unk7D0;
+    eventRing->unk7D8 = n + 1;
     unsigned long long s = head + n;
     unsigned long long slot = s < 0x64 ? s : s - 0x64;
     long long r = 5 * (long long)slot;
-    Struct_140d417f0_e* e = (Struct_140d417f0_e*)(&((unsigned int*)a1)[r]);
+    Struct_140d417f0_e* e = (Struct_140d417f0_e*)(&((unsigned int*)eventRing)[r]);
     *(int*)e = 1;
     e->unk08 = 0x80000000u;
     e->unk04 = wch;

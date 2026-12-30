@@ -226,7 +226,7 @@ struct Xf {
 }
 // Opaque_140a9f000_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a9f000_arg2;
-extern "C" void hkaPose_init(Struct_140a9f000* a1, int space, long long skeleton, void** pose);
+extern "C" void hkaPose_init(Struct_140a9f000* poseState, int space, long long skeleton, void** pose);
 namespace {
 // Struct_140a9f060_outRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a9f060_outRecord {

@@ -29,9 +29,9 @@ struct Context {
 }  // namespace
 
 extern "C" void hkpGsk_getClosestFeature(Context* self, float* shapeA, float* shapeB, char* bToA, __m128* separatingNormal);  // 140c95a90
-extern "C" long long hkpGsk_exitAndExportCacheImpl(int* a1, hkpGskCache* a2);  // 140c980d0
+extern "C" long long hkpGsk_exitAndExportCacheImpl(int* keyCounts, hkpGskCache* a2);  // 140c980d0
 
-extern "C" float** sub_140c2f850(float*** self /* src: GUESS (medium) */, int64_t unusedArg /* src: GUESS (low) */, hkpGskCache* cache, __m128* a4) {
+extern "C" float** sub_140c2f850(float*** self /* src: GUESS (medium) */, int64_t unusedArg /* src: GUESS (low) */, hkpGskCache* cache, __m128* contactOut /* src: GUESS (medium) */) {
     (void)unusedArg;
     __m128 separatingNormalOut;
     Context ctx;
@@ -63,7 +63,7 @@ extern "C" float** sub_140c2f850(float*** self /* src: GUESS (medium) */, int64_
     __m128 z = _mm_shuffle_ps(separatingNormalOut, separatingNormalOut, 0xAA);
     __m128 w = _mm_shuffle_ps(separatingNormalOut, separatingNormalOut, 0xFF);
 
-    *a4 = _mm_add_ps(_mm_add_ps(_mm_mul_ps(y, mat[1]), _mm_mul_ps(x, mat[0])), _mm_mul_ps(z, mat[2]));
-    ((float*)a4)[3] = _mm_cvtss_f32(w) - (shapeB[8] + shapeA[8]);
+    *contactOut = _mm_add_ps(_mm_add_ps(_mm_mul_ps(y, mat[1]), _mm_mul_ps(x, mat[0])), _mm_mul_ps(z, mat[2]));
+    ((float*)contactOut)[3] = _mm_cvtss_f32(w) - (shapeB[8] + shapeA[8]);
     return result;
 }

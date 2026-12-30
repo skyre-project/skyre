@@ -33,10 +33,10 @@ struct Struct_140e1af10_e {
 };
 static_assert(sizeof(Struct_140e1af10_e) == 0x18, "Struct_140e1af10_e layout");
 }
-extern "C" float sub_140e1af10(GFxFontData* self, unsigned a2, unsigned a3) {
+extern "C" float sub_140e1af10(GFxFontData* self, unsigned leftChar /* src: GUESS (medium) */, unsigned rightChar /* src: GUESS (medium) */) {
     Struct_140e1af10_t* t = (Struct_140e1af10_t*)self->KerningPairs;
     if (!t) return 0.0f;
-    unsigned short k1 = a2, k2 = a3;
+    unsigned short k1 = leftChar, k2 = rightChar;
     const unsigned long long K = 0x1003f;
     unsigned long long h = ((unsigned long long)(k2 >> 8) * K + (k2 & 0xff)) * K + (k1 >> 8);
     h = h * K + 0xb8908ffcb768f005ULL + (k1 & 0xff);

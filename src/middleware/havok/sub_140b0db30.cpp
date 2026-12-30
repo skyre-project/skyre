@@ -70,6 +70,7 @@ void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);
 void hkQuaternion_setMul_a2410(__m128* a1, __m128* a2, __m128* a3);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b0db30(__m128* self, void** context /* src: GUESS (medium) */, long long raycastUp /* src: GUESS (medium) */, int64_t* output /* src: GUESS (medium) */, float alignWorlFromModelGain /* src: GUESS (medium) */) {
     if (alignWorlFromModelGain <= 0.0f) {
         return;
@@ -81,25 +82,25 @@ extern "C" void sub_140b0db30(__m128* self, void** context /* src: GUESS (medium
 
     sub_140b0de50(self, context, worldFromModel, raycastUp, &axis);
 
-    __m128 v10 = worldFromModel[1];
-    __m128 splatScalar = _mm_shuffle_ps(v10, v10, 0xFF);
+    __m128 rotQuat = worldFromModel[1];
+    __m128 splatScalar = _mm_shuffle_ps(rotQuat, rotQuat, 0xFF);
 
-    Struct_140b0db30_p0* p0 = (Struct_140b0db30_p0*)*context;
-    Struct_140b0db30_p1* p1 = (Struct_140b0db30_p1*)p0->unk50;
-    Struct_140b0db30_p2* p2 = (Struct_140b0db30_p2*)p1->unk40;
-    __m128 upAxis = *(__m128*)&p2->unk30[0];
+    Struct_140b0db30_p0* charRoot = (Struct_140b0db30_p0*)*context;
+    Struct_140b0db30_p1* charSetup = (Struct_140b0db30_p1*)charRoot->unk50;
+    Struct_140b0db30_p2* skelRef = (Struct_140b0db30_p2*)charSetup->unk40;
+    __m128 upAxis = *(__m128*)&skelRef->unk30[0];
 
-    __m128 rotationProducts = _mm_mul_ps(v10, upAxis);
+    __m128 rotationProducts = _mm_mul_ps(rotQuat, upAxis);
     __m128 partialProjection = _mm_add_ss(_mm_shuffle_ps(rotationProducts, rotationProducts, 0x55), rotationProducts);
     __m128 projection = _mm_add_ss(_mm_shuffle_ps(rotationProducts, rotationProducts, 0xAA), partialProjection);
     projection = _mm_shuffle_ps(projection, projection, 0x00);
 
-    __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(v10, v10, 0xC9), _mm_shuffle_ps(upAxis, upAxis, 0xD2));
-    __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(v10, v10, 0xD2), _mm_shuffle_ps(upAxis, upAxis, 0xC9));
+    __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(rotQuat, rotQuat, 0xC9), _mm_shuffle_ps(upAxis, upAxis, 0xD2));
+    __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(rotQuat, rotQuat, 0xD2), _mm_shuffle_ps(upAxis, upAxis, 0xC9));
     __m128 cross = _mm_mul_ps(_mm_sub_ps(c1, c2), splatScalar);
 
     __m128 wSq = _mm_add_ps(_mm_mul_ps(splatScalar, splatScalar), kVec4_Neg0p5);
-    __m128 term = _mm_add_ps(_mm_mul_ps(wSq, upAxis), _mm_mul_ps(projection, v10));
+    __m128 term = _mm_add_ps(_mm_mul_ps(wSq, upAxis), _mm_mul_ps(projection, rotQuat));
     __m128 halfRotated = _mm_add_ps(cross, term);
     __m128 rotatedUp = _mm_add_ps(halfRotated, halfRotated);
 
@@ -116,26 +117,26 @@ extern "C" void sub_140b0db30(__m128* self, void** context /* src: GUESS (medium
     __m128 eqZero1 = _mm_cmpeq_ss(splatLength, zero);
     __m128 nr1 = _mm_mul_ss(_mm_mul_ss(half, rsqrt1), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(splatLength, rsqrt1), rsqrt1)));
     __m128 invLen1 = _mm_andnot_ps(eqZero1, nr1);
-    __m128 v40 = _mm_mul_ps(rotatedUp, _mm_shuffle_ps(invLen1, invLen1, 0x00));
+    __m128 upNorm = _mm_mul_ps(rotatedUp, _mm_shuffle_ps(invLen1, invLen1, 0x00));
 
-    __m128 diff = _mm_and_ps(_mm_sub_ps(axis, v40), kMask_AllA_copy2);
+    __m128 diff = _mm_and_ps(_mm_sub_ps(axis, upNorm), kMask_AllA_copy2);
     if ((_mm_movemask_ps(_mm_cmple_ps(diff, kVec4_0p1)) & 7) != 7) {
-        __m128 v39;
-        hkQuaternionf_setShortestRotation(&v39, &v40, &axis);
+        __m128 shortQuat;
+        hkQuaternionf_setShortestRotation(&shortQuat, &upNorm, &axis);
 
-        __m128 wVec = _mm_and_ps(_mm_shuffle_ps(v39, v39, 0xFF), kMask_AllA);
-        float v28 = _mm_cvtss_f32(wVec);
+        __m128 wVec = _mm_and_ps(_mm_shuffle_ps(shortQuat, shortQuat, 0xFF), kMask_AllA);
+        float realPart = _mm_cvtss_f32(wVec);
         float absW = _mm_cvtss_f32(_mm_and_ps(wVec, kMask_AllA));
 
         float angle1;
         if (absW < kFloat_1_copy10) {
-            angle1 = acosf(v28);
+            angle1 = acosf(realPart);
         } else {
-            angle1 = (v28 <= 0.0f) ? kFloat_3p141593 : 0.0f;
+            angle1 = (realPart <= 0.0f) ? kFloat_3p141593 : 0.0f;
         }
 
         if ((angle1 * kFloat_2_copy2) > 0.0f) {
-            __m128 rotationSquares = _mm_mul_ps(v39, v39);
+            __m128 rotationSquares = _mm_mul_ps(shortQuat, shortQuat);
             __m128 partialRotation = _mm_add_ss(_mm_shuffle_ps(rotationSquares, rotationSquares, 0x55), rotationSquares);
             __m128 secondLengthSquared = _mm_add_ss(_mm_shuffle_ps(rotationSquares, rotationSquares, 0xAA), partialRotation);
             __m128 secondSplatLength = _mm_shuffle_ps(secondLengthSquared, secondLengthSquared, 0x00);
@@ -144,9 +145,9 @@ extern "C" void sub_140b0db30(__m128* self, void** context /* src: GUESS (medium
             __m128 eqZero2 = _mm_cmpeq_ss(secondSplatLength, zero);
             __m128 nr2 = _mm_mul_ss(_mm_mul_ss(half, rsqrt2), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(secondSplatLength, rsqrt2), rsqrt2)));
             __m128 invLen2 = _mm_andnot_ps(eqZero2, nr2);
-            __m128 normalizedRotation = _mm_mul_ps(_mm_shuffle_ps(invLen2, invLen2, 0x00), v39);
+            __m128 normalizedRotation = _mm_mul_ps(_mm_shuffle_ps(invLen2, invLen2, 0x00), shortQuat);
 
-            if ((_mm_movemask_ps(_mm_cmplt_ps(v39, _mm_setzero_ps())) & 8) != 0) {
+            if ((_mm_movemask_ps(_mm_cmplt_ps(shortQuat, _mm_setzero_ps())) & 8) != 0) {
                 normalizedRotation = _mm_xor_ps(normalizedRotation, kMask_AllS);
             }
             axis = normalizedRotation;
@@ -154,17 +155,17 @@ extern "C" void sub_140b0db30(__m128* self, void** context /* src: GUESS (medium
             float absW2 = _mm_cvtss_f32(_mm_and_ps(wVec, kMask_AllA));
             float angle2;
             if (absW2 < kFloat_1_copy10) {
-                angle2 = acosf(v28);
+                angle2 = acosf(realPart);
             } else {
-                angle2 = (v28 <= 0.0f) ? kFloat_3p141593 : 0.0f;
+                angle2 = (realPart <= 0.0f) ? kFloat_3p141593 : 0.0f;
             }
             angle2 = (angle2 * kFloat_2_copy2) * alignWorlFromModelGain;
 
             hkQuaternion_setAxisAngle((float*)(self + 0xB), &axis, angle2);
 
             Struct_140b0db30_v8_end* v8_end = (Struct_140b0db30_v8_end*)*output;
-            __m128* v37 = (__m128*)((int64_t)v8_end + 0x10 + (int16_t)v8_end->unk14);
-            hkQuaternion_setMul_a2410(v37, self + 0xB, v37);
+            __m128* outQuat = (__m128*)((int64_t)v8_end + 0x10 + (int16_t)v8_end->unk14);
+            hkQuaternion_setMul_a2410(outQuat, self + 0xB, outQuat);
         }
     }
 }

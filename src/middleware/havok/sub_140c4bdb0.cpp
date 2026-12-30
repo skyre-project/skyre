@@ -17,6 +17,7 @@ static_assert(sizeof(Struct_140c4bdb0_a1) == 0x20, "Struct_140c4bdb0_a1 layout")
 }
 extern "C" __int64 hkaQuantizedAnimation_sampleFullPose_4bef0(void* header, char* frame0, char* frame1, __int64 poseOut, __int64 floatsOut, __int64 transformWeights, __int64 floatWeights, __int64 refPose, __int64 refFloats, __int64 poseA, __int64 poseB, __int64 floatsA, __int64 floatsB, float t, char normalize, int threshold);  // 140c4bef0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140c4bdb0(Struct_140c4bdb0_a1* self /* src: GUESS (medium) */, char* bonesOut, __int64 floatsOut, __int64 boneWeightsOut, __int64 floatWeightsOut, __int64 referencePose, __int64 referenceFloats, __int64 bonesScratch0, __int64 bonesScratch1, __int64 floatsScratch0, __int64 floatsScratch1, float value /* src: GUESS (low) */, char useSlerp, int frameSteppingTolerance) {
     unsigned int curIv = self->unk06 - 2;
     float frameTime = (value / self->unk08) * (float)(self->unk06 - 1);
@@ -33,7 +34,7 @@ extern "C" __int64 sub_140c4bdb0(Struct_140c4bdb0_a1* self /* src: GUESS (medium
     }
     unsigned short w0 = self->unk00;
     unsigned short stride = self->unk1C;
-    char* p1 = (char*)self + (int)(curIv * stride + w0);
-    char* p2 = (char*)self + (int)((curIv + 1) * stride + w0);
-    return hkaQuantizedAnimation_sampleFullPose_4bef0(self, p1, p2, (__int64)bonesOut, floatsOut, boneWeightsOut, floatWeightsOut, referencePose, referenceFloats, bonesScratch0, bonesScratch1, floatsScratch0, floatsScratch1, delta, useSlerp, frameSteppingTolerance);
+    char* poseFirst = (char*)self + (int)(curIv * stride + w0);
+    char* poseSecond = (char*)self + (int)((curIv + 1) * stride + w0);
+    return hkaQuantizedAnimation_sampleFullPose_4bef0(self, poseFirst, poseSecond, (__int64)bonesOut, floatsOut, boneWeightsOut, floatWeightsOut, referencePose, referenceFloats, bonesScratch0, bonesScratch1, floatsScratch0, floatsScratch1, delta, useSlerp, frameSteppingTolerance);
 }

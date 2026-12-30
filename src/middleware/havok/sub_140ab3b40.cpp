@@ -24,6 +24,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce00[];
 extern "C" char DAT_14325b800[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ab3b40() {
     ArrData a;
     Struct_140ab3b40* unk10;
@@ -32,7 +33,7 @@ extern "C" void sub_140ab3b40() {
     void* createdObject;
     Struct_140ab3b40* initNode;
     void* createdLater;
-    int count, v5, reloadedCount;
+    int count, lastIndex, reloadedCount;
     long long nodeIndex;
 
     unk10 = (Struct_140ab3b40*)*(char**)hkSingletonInitList;
@@ -70,9 +71,9 @@ extern "C" void sub_140ab3b40() {
 
     if (count) {
         for (;;) {
-            v5 = count - 1;
-            nodeIndex = v5;
-            if (v5 >= 0) break;
+            lastIndex = count - 1;
+            nodeIndex = lastIndex;
+            if (lastIndex >= 0) break;
         LABEL_15:
             if (!count) goto L16;
         }
@@ -85,7 +86,7 @@ extern "C" void sub_140ab3b40() {
                 listTail = &initNode->unk10;
                 count = a.count - 1;
                 a.count = count;
-                if (count != v5) {
+                if (count != lastIndex) {
                     a.data[nodeIndex] = a.data[count];
                     goto L13;
                 }
@@ -93,7 +94,7 @@ extern "C" void sub_140ab3b40() {
             L13:
                 count = a.count;
             }
-            --v5;
+            --lastIndex;
             if (--nodeIndex < 0) goto LABEL_15;
         }
     }

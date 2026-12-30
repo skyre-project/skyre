@@ -152,19 +152,20 @@ __forceinline void fillViewport(char* a2, Viewport* vp) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140ddcc60(char* self, Struct_140ddcc60* environment, long long* name, unsigned char* value) {
     Var var;
     Viewport vp;
 
     if (environment->unkF8 > 6) {
-        const char* v8 = **(const char***)name;
-        if (!crt_strcmp(v8, "screenResolutionX"))
+        const char* nameText = **(const char***)name;
+        if (!crt_strcmp(nameText, "screenResolutionX"))
             goto L3;
-        if (!crt_strcmp(v8, "screenResolutionY"))
+        if (!crt_strcmp(nameText, "screenResolutionY"))
             goto L28;
-        if (!crt_strcmp(v8, "hasIME"))
+        if (!crt_strcmp(nameText, "hasIME"))
             goto L10;
-        if (crt_strcmp(v8, "serverString") == 0)
+        if (crt_strcmp(nameText, "serverString") == 0)
             goto L43yes;
         goto L43no;
     }
@@ -198,16 +199,16 @@ L10: {
     goto L5;
 }
 L43yes: {
-    Struct_140ddcc60_v52* v52;
-    unsigned long long** r = GFxCapabilities_ServerString((unsigned long long**)&v52, environment);
+    Struct_140ddcc60_v52* stringNode;
+    unsigned long long** r = GFxCapabilities_ServerString((unsigned long long**)&stringNode, environment);
     var.type = 5;
     var.v.node = (unsigned long long)*r;
     ++((Struct_140ddcc60_node*)var.v.node)->unk10;
     GASValue_assign(value, (unsigned char*)&var);
     GASValue_dtor((char*)&var);
-    int* rc = &v52->unk10;
+    int* rc = &stringNode->unk10;
     if ((*rc)-- == 1)
-        GASStringNode_ReleaseNode(v52);
+        GASStringNode_ReleaseNode(stringNode);
     return 1;
 }
 L43no:

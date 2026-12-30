@@ -14,16 +14,16 @@ static_assert(sizeof(Struct_140a876b0_a1) == 0x9, "Struct_140a876b0_a1 layout");
 extern "C" char Json_Value_isInt64(void* p);  // 140a87060
 extern "C" char Json_Value_isUInt64(void* p);  // 140a87730
 
-extern "C" char sub_140a876b0(Struct_140a876b0_a1* a1) {
-    if (Json_Value_isInt64(a1))
+extern "C" char sub_140a876b0(Struct_140a876b0_a1* self /* src: GUESS (high) */) {
+    if (Json_Value_isInt64(self))
         return 1;
-    if (Json_Value_isUInt64(a1))
+    if (Json_Value_isUInt64(self))
         return 1;
-    if (a1->unk08 == 3)
+    if (self->unk08 == 3)
         return 1;
-    if (Json_Value_isInt64(a1))
+    if (Json_Value_isInt64(self))
         return 1;
-    char r = Json_Value_isUInt64(a1);
+    char r = Json_Value_isUInt64(self);
     if (r)
         return 1;
     return r;

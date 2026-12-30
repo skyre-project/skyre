@@ -46,7 +46,7 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
 extern "C" char* std_vector_Emplace_reallocate_f6b40(char** vector, char* where);  // 1413f6b40
-extern "C" long long* std_vector_0x1C8_Reallocate(long long* a1, long long a2);  // 141403e40
+extern "C" long long* std_vector_0x1C8_Reallocate(long long* items, long long capacity);  // 141403e40
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;
@@ -73,14 +73,14 @@ struct OutVec {
 }
 
 extern "C" bool sub_1413ec400(
-    char** a1,
-    char* a2,
+    char** context /* src: GUESS (medium) */,
+    char* path /* src: GUESS (medium) */,
     void (*a3)(void*, char*, char*, char*),
     OutVec* vector /* src: GUESS (medium) */,
-    bool a5,
-    bool a6) {
+    bool optional /* src: GUESS (medium) */,
+    bool allowNull /* src: GUESS (medium) */) {
     TempVec v;
-    unsigned int err = ReadJsonArray_f1f30(a1[1], a2, (long long*)&v);
+    unsigned int err = ReadJsonArray_f1f30(context[1], path, (long long*)&v);
     if (err == 0) {
         void** end = v.last;
         intptr_t count = end - v.first;
@@ -126,8 +126,8 @@ extern "C" bool sub_1413ec400(
             } else {
                 std_vector_Emplace_reallocate_f6b40((char**)vector, (char*)cur);
             }
-            a3(*i, vector->last - 0x1C8, a1[2], a1[3]);
-            if (*(uint64_t*)a1[2] != 0) {
+            a3(*i, vector->last - 0x1C8, context[2], context[3]);
+            if (*(uint64_t*)context[2] != 0) {
                 return false;
             }
         }
@@ -135,28 +135,28 @@ extern "C" bool sub_1413ec400(
     }
 
     if (err == 0x22) {
-        if (!a6) {
-            FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], a2);
-            *(uint64_t*)a1[2] = 0x1000000010002ULL;
+        if (!allowNull) {
+            FixedText512_Format(context[3], "%s: \"%s\" was null in JSON", context[0], path);
+            *(uint64_t*)context[2] = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", context[3] + 0x10);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", context[3] + 0x10);
                 }
             }
         }
     } else {
-        if (!a5) {
-            FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], a2);
-            *(uint64_t*)a1[2] = 0x1000000010001ULL;
+        if (!optional) {
+            FixedText512_Format(context[3], "%s: \"%s\" not found in JSON", context[0], path);
+            *(uint64_t*)context[2] = 0x1000000010001ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", context[0], path);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", context[0], path);
                 }
             }
         }

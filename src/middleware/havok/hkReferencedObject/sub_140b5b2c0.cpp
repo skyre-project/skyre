@@ -8,12 +8,12 @@ extern "C" void hkpWorld_lock(hkpWorld* a);  // 140b58b50
 extern "C" void hkpWorldMemoryUtil_watchHeapMemory(ahkpWorld* a);  // 140b7c220
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
-extern "C" __int64 sub_140b5b2c0(ahkpWorld* a1, hkJobQueue* a2, float a3) {
-    if (a1->memoryWatchDog) {
-        hkpWorld_lock(a1);
-        hkpWorldMemoryUtil_watchHeapMemory(a1);
-        hkpWorld_unlock((char*)a1);
+extern "C" __int64 sub_140b5b2c0(ahkpWorld* self /* src: GUESS (medium) */, hkJobQueue* jobQueue /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */) {
+    if (self->memoryWatchDog) {
+        hkpWorld_lock(self);
+        hkpWorldMemoryUtil_watchHeapMemory(self);
+        hkpWorld_unlock((char*)self);
     }
-    hkpSimulation* obj = a1->simulation;
-    return ((__int64 (*)(hkpSimulation*, hkJobQueue*, float))(*(const hkpSimulation_vtbl**)obj)->stepBeginSt)(obj, a2, a3);
+    hkpSimulation* obj = self->simulation;
+    return ((__int64 (*)(hkpSimulation*, hkJobQueue*, float))(*(const hkpSimulation_vtbl**)obj)->stepBeginSt)(obj, jobQueue, deltaTime);
 }

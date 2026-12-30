@@ -75,28 +75,28 @@ extern "C" void** DAT_1420bce08;
 
 extern "C" void sub_14111c4f0(
     Struct_14111b210* tolerances /* src: GUESS (medium) */,
-    Struct_14111c4f0_a2* a2,
-    clib::hkVector4f* a3,
-    uint16_t a4,
-    Struct_14111c4f0_a5* a5,
-    clib::hkVector4f* a6,
-    clib::hkVector4f* a7,
+    Struct_14111c4f0_a2* hullCtx /* src: GUESS (medium) */,
+    clib::hkVector4f* tangentPlane /* src: GUESS (medium) */,
+    uint16_t pivotVert /* src: GUESS (medium) */,
+    Struct_14111c4f0_a5* edgeRec /* src: GUESS (medium) */,
+    clib::hkVector4f* tangentStart /* src: GUESS (medium) */,
+    clib::hkVector4f* tangentEnd /* src: GUESS (medium) */,
     ArrData* neighboursOut /* src: GUESS (medium) */) {
-    if (a2->unk10 == 1)
+    if (hullCtx->unk10 == 1)
         return;
 
-    long long verts = a2->unk00;
-    long long edges = a2->unk08;
-    uint16_t* startEdge = (uint16_t*)&((Struct_14111c4f0_edges_el*)edges)[a5->unk02];
+    long long verts = hullCtx->unk00;
+    long long edges = hullCtx->unk08;
+    uint16_t* startEdge = (uint16_t*)&((Struct_14111c4f0_edges_el*)edges)[edgeRec->unk02];
     uint16_t* curEdge = startEdge;
     float defaultScore = kFloat_4;
 
     do {
         float score;
-        if (curEdge[0] == a4) {
+        if (curEdge[0] == pivotVert) {
             score = defaultScore;
         } else {
-            score = ComputePseudoAngleAroundNormal(tolerances, (void*)&((Struct_14111c4f0_a1_el*)verts)[curEdge[0]], a3, (long long)a6, (long long)a7);
+            score = ComputePseudoAngleAroundNormal(tolerances, (void*)&((Struct_14111c4f0_a1_el*)verts)[curEdge[0]], tangentPlane, (long long)tangentStart, (long long)tangentEnd);
         }
 
         int64_t idx = neighboursOut->size;
@@ -123,5 +123,5 @@ extern "C" void sub_14111c4f0(
         hkAlgorithm_quickSortRecursive_WeightedNeighbour(neighboursOut->data, 0, count - 1, WeightedNeighbourLess);
     }
 
-    hkGeomConvexHullBuilder_removeCoPlanarNeighbours(tolerances, (long long*)a2, (long long)a3, (long long)a5, (long long)a6, (long long)a7, neighboursOut);
+    hkGeomConvexHullBuilder_removeCoPlanarNeighbours(tolerances, (long long*)hullCtx, (long long)tangentPlane, (long long)edgeRec, (long long)tangentStart, (long long)tangentEnd, neighboursOut);
 }

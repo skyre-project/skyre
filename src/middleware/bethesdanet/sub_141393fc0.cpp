@@ -32,40 +32,41 @@ extern "C" char DAT_141b00400[];
 extern "C" char DAT_141b00418[];
 extern "C" void* bnet_DeleteObject_8bb10(void* p);  // 14138bb10
 
-extern "C" long long* sub_141393fc0(long long* a1, long long* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_141393fc0(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     struct Pair {
         long long a;
         void (*f)(long long);
     };
-    Pair p1;
-    Pair p2;
-    long long* v6;
-    unsigned char v7;
-    long long v8;
+    Pair fallbackPair;
+    Pair callResult;
+    long long* pairPointer;
+    unsigned char cleanupFlags;
+    long long savedCallable;
     Struct_141393fc0_obj* obj = (Struct_141393fc0_obj*)g_bnet_ModDetails_dtor_pItem(0xAB0);
     obj->unk00 = bnet_detail_CallbackImpl_1_NotificationResponse_vftable;
-    void* src = (void*)a1[1];
+    void* src = (void*)source[1];
     if (src) {
-        v6 = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)src + 0x10))(src, &p2, &obj->unk18, 0x60, 0);
-        v7 = 4;
-        v8 = *v6;
+        pairPointer = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)src + 0x10))(src, &callResult, &obj->unk18, 0x60, 0);
+        cleanupFlags = 4;
+        savedCallable = *pairPointer;
     } else {
-        p1.f = 0;
-        v6 = &p1.a;
-        v7 = 8;
-        v8 = 0;
+        fallbackPair.f = 0;
+        pairPointer = &fallbackPair.a;
+        cleanupFlags = 8;
+        savedCallable = 0;
     }
-    obj->unk08 = v8;
-    obj->unk10 = v6[1];
-    v6[0] = 0;
-    v6[1] = 0;
-    if ((v7 & 8) != 0) {
-        v7 &= ~8u;
-        if (p1.f)
-            p1.f(p1.a);
+    obj->unk08 = savedCallable;
+    obj->unk10 = pairPointer[1];
+    pairPointer[0] = 0;
+    pairPointer[1] = 0;
+    if ((cleanupFlags & 8) != 0) {
+        cleanupFlags &= ~8u;
+        if (fallbackPair.f)
+            fallbackPair.f(fallbackPair.a);
     }
-    if ((v7 & 4) != 0 && p2.f)
-        p2.f(p2.a);
+    if ((cleanupFlags & 4) != 0 && callResult.f)
+        callResult.f(callResult.a);
     *(volatile long long*)&obj->unk78 = -1;
     *(volatile int*)&obj->unk80 = -1;
     *(volatile long long*)&obj->unk88 = 0;
@@ -83,10 +84,10 @@ extern "C" long long* sub_141393fc0(long long* a1, long long* a2) {
     *(volatile long long*)&obj->unk888 = *(volatile long long*)&obj->unk880;
     *(volatile long long*)&obj->unkAA0 = 0;
     *(volatile unsigned char*)&obj->unkAA8 = 0;
-    *(volatile long long*)&obj->unk78 = a1[0xF];
-    *(volatile long long*)&obj->unkAA0 = a1[0x154];
+    *(volatile long long*)&obj->unk78 = source[0xF];
+    *(volatile long long*)&obj->unkAA0 = source[0x154];
     obj->unk00 = bnet_Callback_NotificationResponse_vftable;
-    a2[0] = (long long)obj;
-    a2[1] = (long long)(void*)bnet_DeleteObject_8bb10;
-    return a2;
+    out[0] = (long long)obj;
+    out[1] = (long long)(void*)bnet_DeleteObject_8bb10;
+    return out;
 }

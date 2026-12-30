@@ -1020,10 +1020,10 @@ void NiAVObject::sub_1402f7090(NiAVObject* nodeRef /* src: GUESS (medium) */, fl
                 if (notify) {
                     this->UpdateWorldLoc();
                     long long vtablePtr = *((long long*)this);
-                    float v32o[2];
-                    v32o[0] = 0.0f;
-                    *(int*)&v32o[1] = 0;
-                    (*(void (**)(void*, void*))(*(char**)vtablePtr + 0x180))(this, v32o);
+                    float notifyPayload[2];
+                    notifyPayload[0] = 0.0f;
+                    *(int*)&notifyPayload[1] = 0;
+                    (*(void (**)(void*, void*))(*(char**)vtablePtr + 0x180))(this, notifyPayload);
                 }
             } else {
                 __m128 rotBlockLo = _mm_loadu_ps((float*)((long long)nodeRef + 0x7C));
@@ -1048,10 +1048,10 @@ void NiAVObject::sub_1402f7090(NiAVObject* nodeRef /* src: GUESS (medium) */, fl
                 if (notify) {
                     this->UpdateWorldLoc();
                     long long vtablePtr = *((long long*)this);
-                    float v32o[2];
-                    v32o[0] = 0.0f;
-                    *(int*)&v32o[1] = 0;
-                    (*(void (**)(void*, void*))(*(char**)vtablePtr + 0x180))(this, v32o);
+                    float notifyPayload[2];
+                    notifyPayload[0] = 0.0f;
+                    *(int*)&notifyPayload[1] = 0;
+                    (*(void (**)(void*, void*))(*(char**)vtablePtr + 0x180))(this, notifyPayload);
                 }
             }
         }

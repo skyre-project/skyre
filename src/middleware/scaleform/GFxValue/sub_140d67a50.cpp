@@ -36,9 +36,10 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, long long c, long long d);  // 140d0dd80
 extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
-extern "C" long long GASArrayObject_Concat(Struct_140cf42d0* self, long long* a2, char* environment, UnusedArg value);  // 140d6ba50
+extern "C" long long GASArrayObject_Concat(Struct_140cf42d0* self, long long* scriptEnv, char* environment, UnusedArg value);  // 140d6ba50
 extern "C" void* GASFnCall_Arg(char* self, int i);  // 140d0c7f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d67a50(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 7)) {
         GASFnCall_ThisPtrError((char*)fnCall, "Array", 0, 0);
@@ -46,16 +47,16 @@ extern "C" void sub_140d67a50(GASFnCall* fnCall) {
     }
     char* thisObject = (char*)(*(int64_t*)&fnCall->ThisPtr);
     int index = 0;
-    Struct_140d67a50_v4* v4 = (Struct_140d67a50_v4*)(thisObject - 0x20);
+    Struct_140d67a50_v4* arrayBase = (Struct_140d67a50_v4*)(thisObject - 0x20);
     if (!thisObject)
-        v4 = 0;
-    v4->unk94 = 0;
+        arrayBase = 0;
+    arrayBase->unk94 = 0;
     GASEnvironment* ctx = (GASEnvironment*)(*(void**)&fnCall->Env);
     GASGlobalContext* owner = ctx->StringContext_pContext;
     GASObject* object = GASEnvironment_OperatorNew_2c5e0(ctx, (char*)(void*)owner->pGlobal, ((Struct_140d67a50_owner*)owner)->unk20, 0, 0xFFFFFFFF);
     if (object) {
         unsigned char environment[32];
-        GASValue_ctor_0bb00(environment, (char*)v4);
+        GASValue_ctor_0bb00(environment, (char*)arrayBase);
         GASArrayObject_Concat((Struct_140cf42d0*)object, (long long*)(*(void**)&fnCall->Env), (char*)environment, UnusedArg());
         GASValue_dtor((char*)environment);
         if (fnCall->NArgs > 0) {

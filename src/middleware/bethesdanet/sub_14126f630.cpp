@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" void* std_Destroy_range_0x910(void* a1, void* a2);  // 141264fd0
+extern "C" void* std_Destroy_range_0x910(void* self, void* rangeEnd);  // 141264fd0
 extern "C" char std_vector_Buy_735a0(void** self, unsigned long long capacity);  // 1412735a0
 extern "C" void std_vector_Xlen_741e0();  // 1412741e0
 extern "C" char* std_vector_Ucopy_68a10(void* self, void* first, void* last, void* to);  // 141268a10
@@ -20,26 +20,27 @@ struct Elem910 {
 };
 }
 
-extern "C" Elem910** sub_14126f630(Elem910** object /* src: GUESS (low) */, Elem910** a2) {
-    if (object != a2) {
-        Elem910* v3 = a2[1];
-        Elem910* v4 = a2[0];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Elem910** sub_14126f630(Elem910** object /* src: GUESS (low) */, Elem910** source /* src: GUESS (medium) */) {
+    if (object != source) {
+        Elem910* sourceEnd = source[1];
+        Elem910* sourceBegin = source[0];
         Elem910* oldEnd = object[1];
         Elem910* oldBegin = object[0];
-        unsigned __int64 v7 = v3 - v4;
+        unsigned __int64 sourceCount = sourceEnd - sourceBegin;
         unsigned __int64 oldSize = oldEnd - oldBegin;
         unsigned __int64 oldCapacity = object[2] - oldBegin;
-        if (v7 > oldCapacity) {
-            if (v7 > 0x1C3F8F01C3F8F0ULL) {
+        if (sourceCount > oldCapacity) {
+            if (sourceCount > 0x1C3F8F01C3F8F0ULL) {
                 std_vector_Xlen_741e0();
             }
             unsigned __int64 halfCapacity = oldCapacity >> 1;
             if (oldCapacity <= 0x1C3F8F01C3F8F0ULL - halfCapacity) {
                 unsigned __int64 copy = halfCapacity + oldCapacity;
-                if (copy < v7) {
-                    copy = v7;
+                if (copy < sourceCount) {
+                    copy = sourceCount;
                 }
-                v7 = copy;
+                sourceCount = copy;
             }
             if (oldBegin) {
                 std_Destroy_range_0x910(oldBegin, oldEnd);
@@ -47,15 +48,15 @@ extern "C" Elem910** sub_14126f630(Elem910** object /* src: GUESS (low) */, Elem
                     g_bnet_ModDetails_dtor_ptr(object[0]);
                 }
             }
-            std_vector_Buy_735a0((void**)object, v7);
-            object[1] = (Elem910*)std_vector_Ucopy_68a10(object, v4, v3, object[0]);
-        } else if (v7 > oldSize) {
-            Elem910* mid = v4 + oldSize;
-            std_Uninitialized_copy_64ae0(v4, mid, oldBegin);
-            object[1] = (Elem910*)std_vector_Ucopy_68a10(object, mid, v3, object[1]);
+            std_vector_Buy_735a0((void**)object, sourceCount);
+            object[1] = (Elem910*)std_vector_Ucopy_68a10(object, sourceBegin, sourceEnd, object[0]);
+        } else if (sourceCount > oldSize) {
+            Elem910* mid = sourceBegin + oldSize;
+            std_Uninitialized_copy_64ae0(sourceBegin, mid, oldBegin);
+            object[1] = (Elem910*)std_vector_Ucopy_68a10(object, mid, sourceEnd, object[1]);
         } else {
-            Elem910* newEnd = oldBegin + v7;
-            std_Uninitialized_copy_64ae0(v4, v3, oldBegin);
+            Elem910* newEnd = oldBegin + sourceCount;
+            std_Uninitialized_copy_64ae0(sourceBegin, sourceEnd, oldBegin);
             std_Destroy_range_0x910(newEnd, object[1]);
             object[1] = newEnd;
         }

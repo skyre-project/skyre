@@ -14,6 +14,7 @@ struct Struct_140df66d0_a1 {
 static_assert(sizeof(Struct_140df66d0_a1) == 0x18, "Struct_140df66d0_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140df66d0(Struct_140df66d0_a1* self, long long pheapAddr, long long newCapacity) {
     long long unk00 = self->unk00;
     unsigned long long unk10;
@@ -32,8 +33,8 @@ extern "C" void sub_140df66d0(Struct_140df66d0_a1* self, long long pheapAddr, lo
             self->unk10 = unk10;
             return;
         }
-        int v6 = 2;
-        self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 4 * unk10, &v6);
+        int statId = 2;
+        self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 4 * unk10, &statId);
     }
     self->unk10 = unk10;
 }

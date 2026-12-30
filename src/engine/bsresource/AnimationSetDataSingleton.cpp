@@ -105,7 +105,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" void BSFixedString_Release(char** str);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, char* outPath);
 extern "C" unsigned long long AnimationSystemUtils_BuildFileArrayFromDirectoryFile(const char* a1, char* a2);
 extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);
 extern "C" bool ReadSetData(char* stream, char* rec, void* out);

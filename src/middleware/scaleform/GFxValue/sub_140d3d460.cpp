@@ -145,8 +145,9 @@ struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" GFxMovieRoot__InvokeAliasInfo* GFxMovieRoot_InvokeAliasInfo_ctor(char* self, long long* a2);  // 140d3f080
 extern "C" long long* GFxMovieRoot_InvokeAliasInfo_assign(long long* self, long long* invokeAliasInfo);  // 140d404f0
-extern "C" void* GHashSetBase_setRawCapacity_55800(void** a1, void* pmemAddr, unsigned long long a3);  // 140d55800
+extern "C" void* GHashSetBase_setRawCapacity_55800(void** tableSlot, void* pmemAddr, unsigned long long bucketCount);  // 140d55800
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d3d460(long long* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140d3d460_a3* key /* src: GUESS (medium) */, long long hashValue /* src: GUESS (medium) */) {
     Struct_140d3d460_v4* initialTable = (Struct_140d3d460_v4*)*self;
     if (initialTable) {
@@ -187,9 +188,9 @@ L6: {
         GFxMovieRoot_InvokeAliasInfo_ctor((char*)&freeEntry->unk20, (long long*)&unk00->unk20);
         Struct_140d3d460_v21* storedNode = (Struct_140d3d460_v21*)*(long long*)key->unk00;
         ++storedNode->unk10;
-        Struct_140d3d460_v22* v22 = (Struct_140d3d460_v22*)unk00->unk18;
-        if (--v22->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v22);
+        Struct_140d3d460_v22* dropNodeA = (Struct_140d3d460_v22*)unk00->unk18;
+        if (--dropNodeA->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)dropNodeA);
         *(long long*)&unk00->unk18 = (long long)storedNode;
         result = (long long)GFxMovieRoot_InvokeAliasInfo_assign((long long*)&unk00->unk20, (long long*)key->unk08);
         unk00->unk10 = freeIndex;
@@ -208,9 +209,9 @@ L6: {
         *chainLink = freeIndex;
         Struct_140d3d460_v27* saved = (Struct_140d3d460_v27*)*(long long*)key->unk00;
         ++saved->unk10;
-        Struct_140d3d460_v28* v28 = (Struct_140d3d460_v28*)unk00->unk18;
-        if (--v28->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v28);
+        Struct_140d3d460_v28* dropNodeB = (Struct_140d3d460_v28*)unk00->unk18;
+        if (--dropNodeB->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)dropNodeB);
         *(long long*)&unk00->unk18 = (long long)saved;
         result = (long long)GFxMovieRoot_InvokeAliasInfo_assign((long long*)&unk00->unk20, (long long*)key->unk08);
         unk00->unk10 = -1;

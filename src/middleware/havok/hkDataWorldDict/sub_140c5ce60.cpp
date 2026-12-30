@@ -3,7 +3,7 @@
 #include "types/hkDataWorldDict.h"
 extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 
-extern "C" void* sub_140c5ce60(hkDataWorldDict* a1, void* a2, void** a3) {
-    hkRefPtr_ctor((char*)a2, (char*)*a3);
-    return a2;
+extern "C" void* sub_140c5ce60(hkDataWorldDict* a1, void* refOut /* src: GUESS (medium) */, void** sourceRef /* src: GUESS (medium) */) {
+    hkRefPtr_ctor((char*)refOut, (char*)*sourceRef);
+    return refOut;
 }

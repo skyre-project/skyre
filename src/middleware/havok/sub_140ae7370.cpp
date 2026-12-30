@@ -33,6 +33,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkbClipTriggerArray* sub_140ae7370(hkbClipTriggerArray* self, hkbClipTriggerArray* clipTriggerArray) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = hkbClipTriggerArray_vftable;
@@ -46,9 +47,9 @@ extern "C" hkbClipTriggerArray* sub_140ae7370(hkbClipTriggerArray* self, hkbClip
     int capacity = self->triggers.capacityAndFlags & 0x3fffffff;
     if (capacity < n) {
         int doubledCapacity = 2 * capacity;
-        int v8 = n;
-        if (n < doubledCapacity) v8 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->triggers, v8, 0x20);
+        int reserveCount = n;
+        if (n < doubledCapacity) reserveCount = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->triggers, reserveCount, 0x20);
     }
     int lastIndex = -n - 1;
     long long remaining = lastIndex;
@@ -70,10 +71,10 @@ extern "C" hkbClipTriggerArray* sub_140ae7370(hkbClipTriggerArray* self, hkbClip
         do {
             *(int*)(rb - 0x10) = *(int*)(rb + off - 0x10);
             *(int*)(rb - 8) = *(int*)(rb + off - 8);
-            void* v16 = *(void**)(rb + off);
-            if (v16) hkReferencedObject_AddReference((char*)v16);
+            void* newRef = *(void**)(rb + off);
+            if (newRef) hkReferencedObject_AddReference((char*)newRef);
             if (*(void**)rb) hkReferencedObject_RemoveReference((RefObj*)*(void**)rb);
-            *(void**)rb = v16;
+            *(void**)rb = newRef;
             rb[8] = (rb + off)[8];
             rb[9] = (rb + off)[9];
             rb[10] = (rb + off)[10];
@@ -92,12 +93,12 @@ extern "C" hkbClipTriggerArray* sub_140ae7370(hkbClipTriggerArray* self, hkbClip
                 *(int*)(rb - 0x10) = *(int*)(rb + off - 0x10);
                 *(int*)(rb - 8) = *(int*)(rb + off - 8);
                 *(void**)rb = 0;
-                void* v20 = *(void**)(rb + off);
-                if (v20) {
-                    hkReferencedObject_AddReference((char*)v20);
+                void* incomingRef = *(void**)(rb + off);
+                if (incomingRef) {
+                    hkReferencedObject_AddReference((char*)incomingRef);
                     if (*(void**)rb) hkReferencedObject_RemoveReference((RefObj*)*(void**)rb);
                 }
-                *(void**)rb = v20;
+                *(void**)rb = incomingRef;
                 rb[8] = (rb + off)[8];
                 rb[9] = (rb + off)[9];
                 rb[10] = (rb + off)[10];

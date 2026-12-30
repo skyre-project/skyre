@@ -79,50 +79,50 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Ma
 extern "C" void* DAT_1420bce08;
 
 }  // namespace
-extern "C" void sub_1411440d0(Struct_1411440d0_a1* a1, hkGeometry* a2, bool a3) {
-    if (a1->unk38 <= 0)
+extern "C" void sub_1411440d0(Struct_1411440d0_a1* patch /* src: GUESS (medium) */, hkGeometry* geom /* src: GUESS (medium) */, bool flip /* src: GUESS (medium) */) {
+    if (patch->unk38 <= 0)
         return;
 
-    int cap1 = a2->vertices.capacityAndFlags & 0x3FFFFFFF;
-    int add1 = a1->unk20;
-    int64_t cnt1 = a2->vertices.size;
+    int cap1 = geom->vertices.capacityAndFlags & 0x3FFFFFFF;
+    int add1 = patch->unk20;
+    int64_t cnt1 = geom->vertices.size;
     int req1 = (int)cnt1 + add1;
     if (cap1 < req1) {
         int dbl = cap1 * 2;
         if (req1 < dbl)
             req1 = dbl;
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)a2, req1, 0x10);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)geom, req1, 0x10);
     }
-    a2->vertices.size += add1;
+    geom->vertices.size += add1;
 
-    int add2 = a1->unk38;
-    int64_t cnt2 = a2->triangles.size;
-    int cap2 = a2->triangles.capacityAndFlags & 0x3FFFFFFF;
-    __m128* dstV = &((__m128*)a2->vertices.data)[cnt1];
+    int add2 = patch->unk38;
+    int64_t cnt2 = geom->triangles.size;
+    int cap2 = geom->triangles.capacityAndFlags & 0x3FFFFFFF;
+    __m128* dstV = &((__m128*)geom->vertices.data)[cnt1];
     int req2 = (int)cnt2 + add2;
     if (cap2 < req2) {
         int dbl = cap2 * 2;
         if (req2 < dbl)
             req2 = dbl;
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&a2->triangles.data, req2, 0x10);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&geom->triangles.data, req2, 0x10);
     }
-    a2->triangles.size += add2;
+    geom->triangles.size += add2;
 
-    int vCount = a1->unk20;
+    int vCount = patch->unk20;
     Map map;
     map.mask = 0xFFFFFFFF;
-    Struct_1411440d0_dstF* dstF = (Struct_1411440d0_dstF*)&((Struct_1411440d0_unk10_el*)a2->triangles.data)[cnt2];
+    Struct_1411440d0_dstF* dstF = (Struct_1411440d0_dstF*)&((Struct_1411440d0_unk10_el*)geom->triangles.data)[cnt2];
     map.table = 0;
     map.count = 0;
     hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&map, &hkContainerHeapAllocator_s_alloc, vCount + 1);
 
-    for (Struct_1411440d0_v* v = (Struct_1411440d0_v*)a1->unk18; v; v = (Struct_1411440d0_v*)v->unk00) {
+    for (Struct_1411440d0_v* v = (Struct_1411440d0_v*)patch->unk18; v; v = (Struct_1411440d0_v*)v->unk00) {
         int idx = (map.count & 0x7FFFFFFF) + (int)cnt1;
         hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, (unsigned long long)v, (unsigned long long)(int64_t)idx);
         *dstV++ = *(__m128*)&v->unk20;
     }
 
-    Struct_1411440d0_f* f = (Struct_1411440d0_f*)a1->unk30;
+    Struct_1411440d0_f* f = (Struct_1411440d0_f*)patch->unk30;
     if (f) {
         int32_t* p = &dstF->unk04;
         do {
@@ -131,7 +131,7 @@ extern "C" void sub_1411440d0(Struct_1411440d0_a1* a1, hkGeometry* a2, bool a3) 
             int i2 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, f->unk20, ~0ULL);
             p[1] = i2;
             p[2] = f->unk58;
-            if (a3) {
+            if (flip) {
                 int32_t t = p[0];
                 p[0] = i2;
                 p[1] = t;

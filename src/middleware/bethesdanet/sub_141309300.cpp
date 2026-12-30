@@ -33,10 +33,10 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_141309300(Struct_141309300_a1* self /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */, int a3) {
+extern "C" void sub_141309300(Struct_141309300_a1* self /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */, int state /* src: GUESS (medium) */) {
     LockGuard g((char*)&self->unk18);
     if (g.p) ((void (*)(void*))bnet_SharedMutex_lock)(g.p);
     Struct_141309300_ptr* ptr = (Struct_141309300_ptr*)self->unk20;
     FixedString_assign_080c0(ptr, text);
-    ptr->unk7F0 = a3;
+    ptr->unk7F0 = state;
 }

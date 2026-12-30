@@ -31,7 +31,7 @@ struct Struct_141152370_v6 {
 static_assert(sizeof(Struct_141152370_v6) == 0xC10, "Struct_141152370_v6 layout");
 }
 extern "C" char DAT_1420bce08[];
-extern "C" Struct_141151fd0* sub_141152370(__int64* a1) {
+extern "C" Struct_141151fd0* sub_141152370(__int64* poolHead /* src: GUESS (medium) */) {
     void* unkC00 = 0;
     void* alloc_fn = ((Struct_141152370_hkContainerHeapAllocator_s_alloc*)(*(char**)hkContainerHeapAllocator_s_alloc))->unk08;
     Struct_141151fd0* base = (Struct_141151fd0*)((void* (*)(void*, unsigned))alloc_fn)(hkContainerHeapAllocator_s_alloc, 0xC20);
@@ -46,8 +46,8 @@ extern "C" Struct_141151fd0* sub_141152370(__int64* a1) {
     base->unkC18 = 0;
     base->unkC00 = unkC00;
     base->unkC08 = 0;
-    *(long long*)&base->unkC10 = *a1;
-    *a1 = (__int64)base;
+    *(long long*)&base->unkC10 = *poolHead;
+    *poolHead = (__int64)base;
     Struct_141152370_v6* unkC10 = (Struct_141152370_v6*)base->unkC10;
     if (unkC10)
         unkC10->unkC08 = (char*)base;

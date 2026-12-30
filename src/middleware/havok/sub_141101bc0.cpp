@@ -27,7 +27,7 @@ extern "C" void* hkpTransformCollapseUtil_collapseTransform(void* a, void* b, vo
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char DAT_1420bce08[];
 
-extern "C" int sub_141101bc0(hkpShape* shape /* src: GUESS (medium) */, hkpTransformCollapseUtil__Options* options /* src: GUESS (medium) */, hkpTransformCollapseUtil__Results* results /* src: GUESS (medium) */, void** a4) {
+extern "C" int sub_141101bc0(hkpShape* shape /* src: GUESS (medium) */, hkpTransformCollapseUtil__Options* options /* src: GUESS (medium) */, hkpTransformCollapseUtil__Results* results /* src: GUESS (medium) */, void** resultOut /* src: GUESS (medium) */) {
     ArrHdr v;
     v.data = 0;
     v.count = 0;
@@ -36,7 +36,7 @@ extern "C" int sub_141101bc0(hkpShape* shape /* src: GUESS (medium) */, hkpTrans
     crt_SharedShapeData_removeSingleReferencedShapeData(&v);
     void* r = hkpTransformCollapseUtil_collapseTransform(shape, options, &v, results);
     int i = 0;
-    *a4 = r;
+    *resultOut = r;
     if (v.count > 0) {
         size_t off = 0;
         do {

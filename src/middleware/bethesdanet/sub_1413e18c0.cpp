@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_1413e18c0_a1) == 0x250, "Struct_1413e18c0_a1 layout"
 extern "C" long long bnet_CountChar(const char* str, char ch);  // 14128ee10
 extern "C" void bnet_FindChar(char* a, char* b, char* c);  // 14128ee70
 extern "C" void bnet_StrStr();  // 14128eea0
-extern "C" void* std_vector_bnet_HttpHeader_Emplace_reallocate(void** a1, long long capacity);  // 1413e2410
+extern "C" void* std_vector_bnet_HttpHeader_Emplace_reallocate(void** self, long long capacity);  // 1413e2410
 extern "C" void std_vector_Xlen_e24f0(void);  // 1413e24f0
 extern "C" void FixedVector_push_back_e2570(void* self, const void* item);  // 1413e2570
 extern "C" void HttpResponse_SetHeaderParseError(char* self, const char* text);  // 1413e1680
-extern "C" void std_Partition_by_median_guess_unchecked_bnet_HttpHeader(void* a1, void* a2, long long a3, unsigned char pred);  // 1413dfaa0
+extern "C" void std_Partition_by_median_guess_unchecked_bnet_HttpHeader(void* begin, void* end, long long depth, unsigned char pred);  // 1413dfaa0
 
 extern "C" char DAT_1418024a0[];
 
@@ -43,12 +43,12 @@ struct SmallVec {
 };
 }
 
-extern "C" void sub_1413e18c0(Struct_1413e18c0_a1* a1, char* text /* src: GUESS (medium) */) {
+extern "C" void sub_1413e18c0(Struct_1413e18c0_a1* self /* src: GUESS (high) */, char* text /* src: GUESS (medium) */) {
     if (!text)
         return;
 
     long long nl = bnet_CountChar(text, '\n');
-    SmallVec* vec = (SmallVec*)&a1->unk228;
+    SmallVec* vec = (SmallVec*)&self->unk228;
     char* first = vec->first;
     unsigned long long need = nl + 1;
     unsigned long long cap = (first == vec->last) ? 0x20ULL : (unsigned long long)((vec->end - first) >> 5);
@@ -70,7 +70,7 @@ extern "C" void sub_1413e18c0(Struct_1413e18c0_a1* a1, char* text /* src: GUESS 
             unsigned long long off = vec->count << 5;
             char* end_ptr = (v_first == v_last) ? (vec->inline_buf + off) : (v_first + off);
             if (v_first == v_last)
-                v_first = (char*)&a1->unk248;
+                v_first = (char*)&self->unk248;
             std_Partition_by_median_guess_unchecked_bnet_HttpHeader(v_first, end_ptr, (end_ptr - v_first) >> 5, cmp_arg);
             return;
         }
@@ -127,5 +127,5 @@ extern "C" void sub_1413e18c0(Struct_1413e18c0_a1* a1, char* text /* src: GUESS 
     if (vec->first != vec->last)
         vec->last = vec->first;
     vec->count = 0;
-    HttpResponse_SetHeaderParseError((char*)a1, text);
+    HttpResponse_SetHeaderParseError((char*)self, text);
 }

@@ -33,11 +33,12 @@ struct ShGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141308e30(Struct_141308e30_a1* session /* src: GUESS (medium) */) {
-    char* v2 = (char*)&session->unk18;
-    if (v2)
-        ((void (*)(void*))bnet_SharedMutex_lock_shared)(v2);
-    ShGuard g{v2};
+    char* lock = (char*)&session->unk18;
+    if (lock)
+        ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
+    ShGuard g{lock};
     Struct_141308e30_ptr* ptr = (Struct_141308e30_ptr*)session->unk20;
     bool r;
     if (ptr)

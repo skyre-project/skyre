@@ -52,7 +52,7 @@ struct RetBuf {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140e0d0c0(GFxLoadProcess* process /* src: GUESS (medium) */, unsigned* a2) {
+extern "C" void sub_140e0d0c0(GFxLoadProcess* process /* src: GUESS (medium) */, unsigned* tagInfo /* src: GUESS (medium) */) {
     Struct_140d271d0* stream = (Struct_140d271d0*)(char*)process->pAltStream;
     char* fallbackStream = (char*)&process->ProcessInfo_Stream___vftable;
     char* movieDef = (char*)process->pLoadData + 0x78;
@@ -108,7 +108,7 @@ extern "C" void sub_140e0d0c0(GFxLoadProcess* process /* src: GUESS (medium) */,
     GFxLogBase_LogParse_634c0(
         stream,
         str_DefineExternalImage2TagInfoTagTypeId0x,
-        *a2,
+        *tagInfo,
         gradId,
         (unsigned)format,
         ((GString__DataDesc*)(str2 & ~3ULL))->Data,
@@ -132,15 +132,15 @@ extern "C" void sub_140e0d0c0(GFxLoadProcess* process /* src: GUESS (medium) */,
     if (res.type == 0 && res.ptr != nullptr)
         GFxResource_Release_07fb0(res.ptr);
 
-    GString__DataDesc* p2 = (GString__DataDesc*)(str2 & ~3ULL);
-    if (_InterlockedExchangeAdd((volatile long*)(int*)&p2->RefCount, -1) == 1) {
+    GString__DataDesc* fileDesc = (GString__DataDesc*)(str2 & ~3ULL);
+    if (_InterlockedExchangeAdd((volatile long*)(int*)&fileDesc->RefCount, -1) == 1) {
         void* alloc = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)alloc)->vtbl->Free((GMemoryHeap*)alloc, p2);
+        ((GMemoryHeap*)alloc)->vtbl->Free((GMemoryHeap*)alloc, fileDesc);
     }
 
-    GString__DataDesc* p1 = (GString__DataDesc*)(str1 & ~3ULL);
-    if (_InterlockedExchangeAdd((volatile long*)(int*)&p1->RefCount, -1) == 1) {
+    GString__DataDesc* exportDesc = (GString__DataDesc*)(str1 & ~3ULL);
+    if (_InterlockedExchangeAdd((volatile long*)(int*)&exportDesc->RefCount, -1) == 1) {
         void* alloc = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)alloc)->vtbl->Free((GMemoryHeap*)alloc, p1);
+        ((GMemoryHeap*)alloc)->vtbl->Free((GMemoryHeap*)alloc, exportDesc);
     }
 }

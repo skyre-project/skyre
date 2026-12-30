@@ -22,11 +22,11 @@ struct RotHitObj {
 }
 
 // fwdwidth fix: retail forwards rcx/rdx/r8 untouched (no 32-bit op) into sub_140b47110 (mov rdi,rcx; mov rbx,rdx -> movaps [rbx]), which uses it as a 64-bit pointer -- widened from int.
-extern "C" __int64 sub_140b470c0(__m128* object /* src: GUESS (low) */, __m128* input, long long cdBody, Struct_140b470c0_a4* a4) {
+extern "C" __int64 sub_140b470c0(__m128* object /* src: GUESS (low) */, __m128* input, long long cdBody, Struct_140b470c0_a4* hitCtx /* src: GUESS (medium) */) {
     RotHitObj o;
-    float v = a4->unk08;
+    float v = hitCtx->unk08;
     o.vt = RotateNormalHitCollector_vftable;
     o.f = v;
-    o.p = (__int64)a4;
+    o.p = (__int64)hitCtx;
     return hkpSampledHeightFieldShape_castRayInternal(object, input, cdBody, 0, 0.0f, &o);
 }

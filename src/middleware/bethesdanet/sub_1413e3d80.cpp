@@ -4,8 +4,8 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1413e3d80(void** a1) {
-    void* v = *a1;
+extern "C" void sub_1413e3d80(void** self /* src: GUESS (medium) */) {
+    void* v = *self;
     if (v) {
         try {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -13,8 +13,8 @@ extern "C" void sub_1413e3d80(void** a1) {
         } catch (...) {
             throw;
         }
-        a1[0] = 0;
-        a1[1] = 0;
-        a1[2] = 0;
+        self[0] = 0;
+        self[1] = 0;
+        self[2] = 0;
     }
 }

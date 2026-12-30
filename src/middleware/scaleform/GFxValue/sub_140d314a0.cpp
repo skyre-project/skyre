@@ -89,18 +89,19 @@ static_assert(offsetof(Desc60, f50) == 0x50, "Desc60 layout");
 static_assert(offsetof(Desc60, w5e) == 0x5e, "Desc60 layout");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d314a0(GFxSprite* self, void* newname /* src: GUESS (medium) */, unsigned int depth /* src: GUESS (medium) */, void* psource /* src: GUESS (medium) */) {
-    void** v8 = GASObjectInterface_ToSprite_14810(&self->pParent->unk98);
-    if (!v8 || depth > 0x7EFFFFFDu)
+    void** parentSprite = GASObjectInterface_ToSprite_14810(&self->pParent->unk98);
+    if (!parentSprite || depth > 0x7EFFFFFDu)
         return 0;
 
     Desc60 desc;
-    __m128i v9 = _mm_loadu_si128((const __m128i*)((unsigned char*)&self->unk48));
+    __m128i matrixCopy = _mm_loadu_si128((const __m128i*)((unsigned char*)&self->unk48));
     uint16_t clipDepth = self->ClipDepth;
     uint32_t id = self->Id;
     _mm_storeu_si128((__m128i*)&desc.ptr0, _mm_setzero_si128());
     __m128i colorTransform = _mm_loadu_si128((const __m128i*)((Struct_140d314a0_a1*)self)->unk38);
-    _mm_storeu_si128((__m128i*)&desc.o28, v9);
+    _mm_storeu_si128((__m128i*)&desc.o28, matrixCopy);
     desc.u58 = id;
     float f6c = self->unk6C;
     _mm_storeu_si128((__m128i*)&desc.o18, colorTransform);
@@ -114,7 +115,7 @@ extern "C" void* sub_140d314a0(GFxSprite* self, void* newname /* src: GUESS (med
     desc.w5e = 0xC00;
     desc.u54 = depth;
 
-    GFxSprite* sprite = GFxSprite_AddDisplayObject(v8, &desc, newname, 0, psource, 0xFFFFFFFFu, 1, 0, self);
+    GFxSprite* sprite = GFxSprite_AddDisplayObject(parentSprite, &desc, newname, 0, psource, 0xFFFFFFFFu, 1, 0, self);
     if (sprite) {
         if ((*(unsigned char*)&sprite->Flags >> 7) & 1)
             result = sprite;

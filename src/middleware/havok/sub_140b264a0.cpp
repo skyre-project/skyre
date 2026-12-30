@@ -65,7 +65,7 @@ extern "C" Alloc140aa66b0 DAT_1420bce08;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkMapBase_dtor(void* m);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
@@ -74,9 +74,10 @@ extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_ge
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(Map* m, void* ptr, unsigned int size);  // 140aa69f0
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
-extern "C" __int64 sub_140b264a0(char** infos /* src: GUESS (medium) */, int numInfos /* src: GUESS (medium) */, int* a3) {
-    char** v3 = infos;
-    int64_t v4 = numInfos;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140b264a0(char** infos /* src: GUESS (medium) */, int numInfos /* src: GUESS (medium) */, int* outArr /* src: GUESS (medium) */) {
+    char** cursor = infos;
+    int64_t count = numInfos;
 
     Map map;
     unsigned int reqBytes = hkMapBase_getSizeInBytesFor(0x10);
@@ -119,9 +120,9 @@ extern "C" __int64 sub_140b264a0(char** infos /* src: GUESS (medium) */, int num
     int* curData = mem2;
     int curSize = 0;
 
-    if ((int)v4 > 0) {
-        for (int64_t i = 0; i < v4; ++i) {
-            char* item = v3[i];
+    if ((int)count > 0) {
+        for (int64_t i = 0; i < count; ++i) {
+            char* item = cursor[i];
             curSize = 0;
             arr.size = 0;
             signed char* countPtr = (signed char*)(item + 0x4C);
@@ -163,14 +164,14 @@ extern "C" __int64 sub_140b264a0(char** infos /* src: GUESS (medium) */, int num
                     ++j;
                     item += 8;
                 } while (j < *countPtr);
-                v3 = infos;
+                cursor = infos;
             }
         }
     } else {
         curSize = arr.size;
     }
 
-    char* firstItem = *v3;
+    char* firstItem = *cursor;
     unsigned int matchCount = 0;
     signed char* firstCountPtr = (signed char*)(firstItem + 0x4C);
     if (*firstCountPtr > 0) {
@@ -179,7 +180,7 @@ extern "C" __int64 sub_140b264a0(char** infos /* src: GUESS (medium) */, int num
             int64_t val = *(int*)firstItem;
             if ((unsigned int)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, val, ~0ULL) == (unsigned int)numInfos) {
                 ++matchCount;
-                *a3++ = val;
+                *outArr++ = val;
             }
             ++j;
             firstItem += 8;

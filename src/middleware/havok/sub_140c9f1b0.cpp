@@ -389,10 +389,10 @@ inline void fetchShapes(ShapeCache& c, CdBody& cdA, CdBody& cdB, ShapeBuf& bufA,
 extern "C" __m128** hkAgentMachine_processTransformedShapes(__m128** body, char* bodies, __m128* motions, long long maxBodies, char* flag);  // 140c07230
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
 extern "C" void ContactPair_CopyFlipped(void* src, void* dst);  // 140c9d180
-extern "C" void hkAgent1nMachine_CalcTransformsAtTime(void** input, __m128* a2, void** bodiesOut);  // 140c9d0a0
+extern "C" void hkAgent1nMachine_CalcTransformsAtTime(void** input, __m128* outXf, void** bodiesOut);  // 140c9d0a0
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkMemUtil_MemMove(void* dst, void* src, unsigned long long n);  // 140aaaa10
-extern "C" void hkGskCache_FlipBodies(void* a1);  // 140ca0ac0
+extern "C" void hkGskCache_FlipBodies(void* packedRec);  // 140ca0ac0
 
 extern "C" void* sub_140c9f1b0(ArrData* a1, AgentInput* a2, void* a3, void* a4, unsigned long long* a5, Struct_140c9f1b0_a6* a6) {
     Struct_140c9f1b0_srcSector* srcSector = (Struct_140c9f1b0_srcSector*)a1->data;

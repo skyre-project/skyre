@@ -40,14 +40,15 @@ struct CbFunctor {
 };
 }
 
-extern "C" unsigned sub_1412a5bf0(void* a1, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned sub_1412a5bf0(void* owner /* src: GUESS (medium) */, void* a2) {
     Struct_1412a5bf0_self* self = (Struct_1412a5bf0_self*)a2;
-    unsigned v14 = 2;
-    Struct_1412a5bf0_v3* v3 = (Struct_1412a5bf0_v3*)self->unk00;
-    if (v3) {
+    unsigned status = 2;
+    Struct_1412a5bf0_v3* entries = (Struct_1412a5bf0_v3*)self->unk00;
+    if (entries) {
         unsigned long long n = self->unk10;
         if (n) {
-            char* p = (char*)&v3->unk18;
+            char* p = (char*)&entries->unk18;
             do {
                 FreeBlockAndNull((void**)(p + 0x10));
                 FreeBlockAndNull((void**)p);
@@ -58,15 +59,15 @@ extern "C" unsigned sub_1412a5bf0(void* a1, void* a2) {
         BSTArrayHeapAllocator_Deallocate((void**)self);
         self->unk10 = 0;
     }
-    char* ga = *(char**)a1;
+    char* ga = *(char**)owner;
     if (!ga || !ga[0xa] || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         return 5;
     }
     CbFunctor f;
     f.vt = std_Func_impl_no_alloc_lambda_a728a0d653b4ad9c1fa81f08c34fde92_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-    f.out = &v14;
+    f.out = &status;
     f.self = a2;
-    void* r = BSPlatform_Entitlements_List(a1, &f);
+    void* r = BSPlatform_Entitlements_List(owner, &f);
     BSPlatform_BSAsyncRequestMap_Wait((unsigned long long)r);
-    return v14;
+    return status;
 }

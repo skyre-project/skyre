@@ -90,7 +90,7 @@ extern "C" char str_141988c70[];
 extern "C" char DAT_1418f4a30[];
 extern "C" void UISaveLoadManager_RegisterCallbacks(void* self, void* a2);  // 1409908a0
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" long long Journal_SystemTab_Accept_Settings(Journal_SystemTab* self, FxDelegateHandler__CallbackProcessor* a2);  // 1409a8dd0
+extern "C" long long Journal_SystemTab_Accept_Settings(Journal_SystemTab* self, FxDelegateHandler__CallbackProcessor* processor);  // 1409a8dd0
 extern "C" __int64 Journal_SystemTab_RegisterFxCallbacks(Journal_SystemTab* self, FxDelegateHandler__CallbackProcessor* processor);  // 1409a81d0
 extern "C" void Journal_SystemTab_RespondTrue();  // 1409a76a0
 extern "C" long long FadeThenMainMenuCallback_Create();  // 1409a6470

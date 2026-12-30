@@ -20,16 +20,16 @@ extern "C" unsigned char sub_140ceee40(ControlMap* self, Opaque_140ceee40_a2* ev
     Guard g;
     g.p = 0;
     int newKey = 0xff;
-    int v6 = 0;
+    int swapDevice = 0;
     unsigned char result;
     if (device <= 1) {
-        v6 = (device == 0);
+        swapDevice = (device == 0);
         result = ControlMap_DoRemapButton(self, eventID, device, size, &g, &newKey);
         if (result) {
-            ControlMap_DoRemapButton(self, eventID, v6, 0xFF, &g, &newKey);
+            ControlMap_DoRemapButton(self, eventID, swapDevice, 0xFF, &g, &newKey);
             if ((int)BSFixedString_length((char* const*)&g.p)) {
                 if (newKey != 0xFF)
-                    ControlMap_DoRemapButton(self, &g, v6, newKey, &g, &newKey);
+                    ControlMap_DoRemapButton(self, &g, swapDevice, newKey, &g, &newKey);
             }
         }
     } else {

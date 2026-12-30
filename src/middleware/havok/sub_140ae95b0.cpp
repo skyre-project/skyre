@@ -45,19 +45,20 @@ extern "C" char str_1419e36c4[];
 extern "C" char str_1419e36cc[];
 extern "C" char str_1419e36d8[];
 
-extern "C" void sub_140ae95b0(hkbClipGenerator* a1, Struct_140ae95b0_a2* collector /* src: GUESS (medium) */) {
-    hkStatisticsCollectorUtil_addClassContents(a1, hkbClipGeneratorClass, collector);
-    int v4 = a1->echos.capacityAndFlags;
-    if (v4 >= 0 || collector->includeUnmanagedArrayMemory) {
-        if (v4 < 0)
-            v4 &= 0x3fffffff;
-        unsigned v5 = hkStatisticsCollector_getAllocatedSize(a1->echos.data, (unsigned)v4 << 4);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140ae95b0(hkbClipGenerator* self /* src: GUESS (high) */, Struct_140ae95b0_a2* collector /* src: GUESS (medium) */) {
+    hkStatisticsCollectorUtil_addClassContents(self, hkbClipGeneratorClass, collector);
+    int echoCap = self->echos.capacityAndFlags;
+    if (echoCap >= 0 || collector->includeUnmanagedArrayMemory) {
+        if (echoCap < 0)
+            echoCap &= 0x3fffffff;
+        unsigned allocBytes = hkStatisticsCollector_getAllocatedSize(self->echos.data, (unsigned)echoCap << 4);
         (*(void (**)(char*, int, const char*, void*, unsigned, unsigned))((char*)(collector->unk00)->unk28))(
-            (char*)collector, 3, str_Echos, a1->echos.data, (unsigned int)a1->echos.size << 4, v5);
+            (char*)collector, 3, str_Echos, self->echos.data, (unsigned int)self->echos.size << 4, allocBytes);
     }
-    for (int i = 0; i < a1->echos.size; ++i)
-        hkStatisticsCollector_addNormalChunk(collector, str_Echo, (char*)ARRAY_ELEMENT(Struct_hkbClipGenerator_echos_data_el, a1->echos.data, i), 16, 0);
+    for (int i = 0; i < self->echos.size; ++i)
+        hkStatisticsCollector_addNormalChunk(collector, str_Echo, (char*)ARRAY_ELEMENT(Struct_hkbClipGenerator_echos_data_el, self->echos.data, i), 16, 0);
     (*(void (**)(char*, const char*, void*, int))((char*)(collector->unk00)->unk18))(
-        (char*)collector, str_hkDefaultAnimationControl, (void*)a1->animationControl, 0);
-    return a1->hkReferencedObject::calcContentStatistics(collector, hkbGeneratorClass);
+        (char*)collector, str_hkDefaultAnimationControl, (void*)self->animationControl, 0);
+    return self->hkReferencedObject::calcContentStatistics(collector, hkbGeneratorClass);
 }

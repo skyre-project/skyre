@@ -77,6 +77,7 @@ struct Out {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* graph /* src: GUESS (medium) */) {
     if (graph->globalTransitionData.unk00 == 0) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -99,9 +100,9 @@ extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* graph /* src: GUES
         ((Struct_140ace8e0_b*)b)->unk50 = 0;
         ((Struct_140ace8e0_b*)b)->unk58 = 0;
         ((Struct_140ace8e0_b*)b)->unk5C = 0xFFFFFFFF;
-        void* v4 = graph->globalTransitionData.unk00;
-        if (v4 && v4 != (void*)b)
-            hkReferencedObject_RemoveReference((RefObj*)v4);
+        void* oldData = graph->globalTransitionData.unk00;
+        if (oldData && oldData != (void*)b)
+            hkReferencedObject_RemoveReference((RefObj*)oldData);
         graph->globalTransitionData.unk00 = b;
     }
 
@@ -111,25 +112,25 @@ extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* graph /* src: GUES
     out.cap = 0x80000000;
     hkbUtils_collectNodesLeafFirst(graph->rootGenerator, graph, 0, &out, 0);
 
-    int v6 = out.n;
-    int v7 = 0;
-    if (v6 > 0) {
-        long long v8 = 0;
+    int nodeCount = out.n;
+    int nodeId = 0;
+    if (nodeCount > 0) {
+        long long nodeOffset = 0;
         do {
-            Struct_140ace8e0_v9* v9 = (Struct_140ace8e0_v9*)((Struct_140ace8e0_p*)((char*)out.p + v8))->unk50;
-            v9->unk40 = v7;
-            char* v10 = (char*)(*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
-            if ((char*)(*(void* (**)(void*, void*))(*(char**)v10 + 0x20))(v10, v9) == hkbStateMachineClass)
+            Struct_140ace8e0_v9* entry = (Struct_140ace8e0_v9*)((Struct_140ace8e0_p*)((char*)out.p + nodeOffset))->unk50;
+            entry->unk40 = nodeId;
+            char* typeInfo = (char*)(*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
+            if ((char*)(*(void* (**)(void*, void*))(*(char**)typeInfo + 0x20))(typeInfo, entry) == hkbStateMachineClass)
                 hkMapBase_insert_a6a60((Map*)((Struct_140ace8e0_unk00*)graph->globalTransitionData.unk00)->unk50, hkContainerHeapAllocator_s_alloc,
-                                       (unsigned long long)(long long)v9->unk40, (unsigned long long)v9);
-            ++v7;
-            v8 += 0x90;
-        } while (v7 < v6);
+                                       (unsigned long long)(long long)entry->unk40, (unsigned long long)entry);
+            ++nodeId;
+            nodeOffset += 0x90;
+        } while (nodeId < nodeCount);
     }
 
     unsigned long long result = out.cap;
-    graph->numStaticNodes = v6;
-    graph->nextUniqueID = v6;
+    graph->numStaticNodes = nodeCount;
+    graph->nextUniqueID = nodeCount;
     graph->uniqueIDPool.size = 0;
     out.n = 0;
     if ((int)result >= 0) {

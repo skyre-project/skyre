@@ -10,14 +10,15 @@ struct Arr {
 };
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e8d350(Arr* a) {
     if (a->cnt) {
-        void** v3 = a->data + (a->cnt - 1);
+        void** pagePtr = a->data + (a->cnt - 1);
         do {
             --a->cnt;
             void* o = GMemory_pGlobalHeap;
-            ((GMemoryHeap*)o)->vtbl->Free((GMemoryHeap*)o, *v3);
-            v3 -= 1;
+            ((GMemoryHeap*)o)->vtbl->Free((GMemoryHeap*)o, *pagePtr);
+            pagePtr -= 1;
         } while (a->cnt);
         void** d = a->data;
         a->cnt = -1;

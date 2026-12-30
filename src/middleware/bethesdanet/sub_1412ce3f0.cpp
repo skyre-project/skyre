@@ -25,22 +25,23 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 
-extern "C" __int64 sub_1412ce3f0(char* src /* src: GUESS (medium) */, __int64 a2) {
-    Struct_1412ce3f0_n* n = (Struct_1412ce3f0_n*)a2;
-    if (!a2) return 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1412ce3f0(char* src /* src: GUESS (medium) */, __int64 listHead /* src: GUESS (medium) */) {
+    Struct_1412ce3f0_n* n = (Struct_1412ce3f0_n*)listHead;
+    if (!listHead) return 0;
     for (;;) {
         BSStr s;
         s.data = 0;
         s.len = 0;
         BSString_Set_0d710(&s, src, 0);
         char* data = s.data;
-        const char* v4 = str_Empty_19;
-        if (data) v4 = data;
+        const char* keyText = str_Empty_19;
+        if (data) keyText = data;
         const char* unk10 = str_Empty_19;
         if (n->unk10) unk10 = n->unk10;
         int order;
-        if (v4)
-            order = _stricmp(unk10, v4);
+        if (keyText)
+            order = _stricmp(unk10, keyText);
         else
             order = n->unk10 != 0;
         if (data) {

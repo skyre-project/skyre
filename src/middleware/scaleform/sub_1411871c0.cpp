@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1411871c0_a2) == 0x628, "Struct_1411871c0_a2 layout"
 }
 extern "C" void GRendererNode_LinkIntoList(void* self, void* p);  // 1411a3d60
 extern "C" char DAT_141ab7618[];
-extern "C" GVClass_141ab7618* sub_1411871c0(GVClass_141ab7618* self, Struct_1411871c0_a2* a2) {
-    GRendererNode_LinkIntoList(self, &a2->unk620);
-    self->unk68 = (GVClass_141ab7768*)a2;
+extern "C" GVClass_141ab7618* sub_1411871c0(GVClass_141ab7618* self, Struct_1411871c0_a2* textureOwner /* src: GUESS (low) */) {
+    GRendererNode_LinkIntoList(self, &textureOwner->unk620);
+    self->unk68 = (GVClass_141ab7768*)textureOwner;
     *(char**)self = GTextureD3D1x_vftable;
     self->unk70 = 0;
     self->unk78 = 0;

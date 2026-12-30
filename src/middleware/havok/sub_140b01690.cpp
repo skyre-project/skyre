@@ -27,6 +27,7 @@ __forceinline void FreeBlk(void* p, unsigned int bytes) {
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140b01690(hkbBlenderGenerator* self) {
     hkbBlenderGenerator* blenderGenerator = self;
     *(void**)blenderGenerator = hkbBlenderGenerator_vftable;
@@ -66,10 +67,10 @@ extern "C" void** sub_140b01690(hkbBlenderGenerator* self) {
     blenderGenerator->children.data = 0;
     blenderGenerator->children.capacityAndFlags = 0x80000000;
     hkStringPtr_dtor(&blenderGenerator->name);
-    int v12 = blenderGenerator->cachedBindables.capacityAndFlags;
+    int bindCap = blenderGenerator->cachedBindables.capacityAndFlags;
     blenderGenerator->cachedBindables.size = 0;
-    if (v12 >= 0)
-        FreeBlk(blenderGenerator->cachedBindables.data, 16u * ((unsigned int)v12 & 0x3fffffffu));
+    if (bindCap >= 0)
+        FreeBlk(blenderGenerator->cachedBindables.data, 16u * ((unsigned int)bindCap & 0x3fffffffu));
     blenderGenerator->cachedBindables.data = 0;
     blenderGenerator->cachedBindables.capacityAndFlags = 0x80000000;
     hkbVariableBindingSet* variableBindingSet = blenderGenerator->variableBindingSet;

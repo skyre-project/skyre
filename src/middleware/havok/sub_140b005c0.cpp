@@ -17,13 +17,14 @@ __forceinline void release_arr(char* p, unsigned int n, unsigned int elemMul, un
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b005c0(hkbBehaviorGraphData* self) {
     hkbBehaviorGraphData* p = self;
     *(void**)p = hkbBehaviorGraphData_vftable;
     hkReferencedObject_RemoveReference((RefObj*)self->variableInitialValues);
-    void* v2 = self->stringData;
-    if (v2)
-        hkReferencedObject_RemoveReference((RefObj*)v2);
+    void* stringRef = self->stringData;
+    if (stringRef)
+        hkReferencedObject_RemoveReference((RefObj*)stringRef);
     self->stringData = nullptr;
     int capacityAndFlags = p->wordMaxVariableValues.capacityAndFlags;
     p->wordMaxVariableValues.size = 0;
@@ -41,11 +42,11 @@ extern "C" void* sub_140b005c0(hkbBehaviorGraphData* self) {
     }
     (*(clib::hkArray*)&self->wordMinVariableValues).data = 0;
     (*(clib::hkArray*)&self->wordMinVariableValues).capacityAndFlags = 0x80000000;
-    int v5 = (*(clib::hkArray*)&self->eventInfos).capacityAndFlags;
+    int eventCap = (*(clib::hkArray*)&self->eventInfos).capacityAndFlags;
     (*(clib::hkArray*)&self->eventInfos).size = 0;
-    if (v5 >= 0) {
+    if (eventCap >= 0) {
         void** vt = *(void***)hkContainerHeapAllocator_s_alloc;
-        ((void (*)(void*, void*, unsigned int))vt[4])(hkContainerHeapAllocator_s_alloc, (*(clib::hkArray*)&self->eventInfos).data, 4 * v5);
+        ((void (*)(void*, void*, unsigned int))vt[4])(hkContainerHeapAllocator_s_alloc, (*(clib::hkArray*)&self->eventInfos).data, 4 * eventCap);
     }
     (*(clib::hkArray*)&self->eventInfos).data = 0;
     (*(clib::hkArray*)&self->eventInfos).capacityAndFlags = 0x80000000;

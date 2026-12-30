@@ -21,11 +21,12 @@ static_assert(sizeof(Struct_14014f130_a2) == 0x18, "Struct_14014f130_a2 layout")
 }
 extern "C" char DAT_1420766c8[];
 extern "C" char BSTScatterTable_Insert_4f8c0(long long param_1, long long* param_2);  // 14014f8c0
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14014f130(Struct_14014f130_a1* formA /* src: GUESS (medium) */, Struct_14014f130_a2* formB /* src: GUESS (medium) */) {
     unsigned int unk14 = formA->unk14;
     unsigned int idB = formB->unk14;
     unsigned long long hi = (unk14 >= idB) ? unk14 : idB;
     unsigned int lo = (unk14 >= idB) ? idB : unk14;
-    unsigned long long v8 = (hi << 0x20) | lo;
-    return BSTScatterTable_Insert_4f8c0((long long)DAT_1420766c8, (long long*)&v8);
+    unsigned long long pairKey = (hi << 0x20) | lo;
+    return BSTScatterTable_Insert_4f8c0((long long)DAT_1420766c8, (long long*)&pairKey);
 }

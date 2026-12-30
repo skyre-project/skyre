@@ -31,19 +31,20 @@ extern "C" char GASDate_UpdateGMT(Struct_140dba5c0* self);  // 140dbdbe0
 
 extern "C" int DAT_141a34d80[];
 
-extern "C" void sub_140dba5c0(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x23)) {
-        GASFnCall_ThisPtrError((char*)a1, "Date", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140dba5c0(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x23)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Date", 0, 0);
         return;
     }
 
-    char* p = (char*)a1->ThisPtr;
+    char* p = (char*)fnCall->ThisPtr;
     int prevDays = 0;
     Struct_140dba5c0* dateObj = (Struct_140dba5c0*)(p ? (p - 0x20) : nullptr);
 
-    if (a1->NArgs >= 1) {
-        Val* arg0 = GASFnCall_Arg((char*)a1, 0);
-        double d = GASValue_ToNumber(arg0, (char*)a1->Env);
+    if (fnCall->NArgs >= 1) {
+        Val* firstArgument = GASFnCall_Arg((char*)fnCall, 0);
+        double d = GASValue_ToNumber(firstArgument, (char*)fnCall->Env);
         int year = dateObj->unk8C;
         int month = 0;
         int dayOfYear = dateObj->unk90;

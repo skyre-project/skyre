@@ -48,24 +48,24 @@ extern "C" void JournalSettings_SendGameplayOptions();  // 1409aa0f0
 extern "C" void Journal_Settings_FillAudioOptions();  // 1409aaf70
 extern "C" void UIMessageQueue_SettingChangeCallback();  // 1409ab260
 
-extern "C" long long sub_1409a8dd0(Journal_SystemTab* self, FxDelegateHandler__CallbackProcessor* a2) {
+extern "C" long long sub_1409a8dd0(Journal_SystemTab* self, FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (medium) */) {
     unsigned long long h1, h2, h3, h4;
     long long result;
     (void)((void*)self);
     GString_ctor_fc860((void**)&h1, str_RequestGameplayOptions);
-    a2->Process(&h1, (void*)Journal_Settings_FillGameplayOptions);
+    processor->Process(&h1, (void*)Journal_Settings_FillGameplayOptions);
     if (_InterlockedExchangeAdd((long*)&((Struct_1409a8dd0_xFFFFFFFFFFFFFFFCULL*)(h1 & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(h1 & 0xFFFFFFFFFFFFFFFCULL));
     GString_ctor_fc860((void**)&h2, str_RequestDisplayOptions);
-    a2->Process(&h2, (void*)JournalSettings_SendGameplayOptions);
+    processor->Process(&h2, (void*)JournalSettings_SendGameplayOptions);
     if (_InterlockedExchangeAdd((long*)&((Struct_1409a8dd0_xFFFFFFFFFFFFFFFCULL_b*)(h2 & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(h2 & 0xFFFFFFFFFFFFFFFCULL));
     GString_ctor_fc860((void**)&h3, str_RequestAudioOptions);
-    a2->Process(&h3, (void*)Journal_Settings_FillAudioOptions);
+    processor->Process(&h3, (void*)Journal_Settings_FillAudioOptions);
     if (_InterlockedExchangeAdd((long*)&((Struct_1409a8dd0_xFFFFFFFFFFFFFFFCULL_c*)(h3 & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(h3 & 0xFFFFFFFFFFFFFFFCULL));
     GString_ctor_fc860((void**)&h4, str_OptionChange);
-    result = ((long long (*)(void*, void*, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(a2))->Process)(a2, &h4, (void*)UIMessageQueue_SettingChangeCallback);
+    result = ((long long (*)(void*, void*, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &h4, (void*)UIMessageQueue_SettingChangeCallback);
     if (_InterlockedExchangeAdd((long*)&((Struct_1409a8dd0_xFFFFFFFFFFFFFFFCULL_d*)(h4 & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
         return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(h4 & 0xFFFFFFFFFFFFFFFCULL));
     return result;

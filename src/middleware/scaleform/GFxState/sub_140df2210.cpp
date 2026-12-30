@@ -15,12 +15,12 @@ struct Struct_140df2210_obj {
 };
 static_assert(sizeof(Struct_140df2210_obj) == 0x30, "Struct_140df2210_obj layout");
 }
-extern "C" long long sub_140df2210(GFxMeshCacheManager* a1, long long a2) {
-    GFxMeshCache* obj = a1->pMeshCache;
+extern "C" long long sub_140df2210(GFxMeshCacheManager* manager /* src: GUESS (high) */, long long limit /* src: GUESS (high) */) {
+    GFxMeshCache* obj = manager->pMeshCache;
     long long result;
     if (obj) {
         GMemoryHeap* x = (GMemoryHeap*)obj->pHeap;
-        *(long long*)&obj->MemLimit = a2;
+        *(long long*)&obj->MemLimit = limit;
         obj->LimHandler_CachePtr = obj;
         x->vtbl->SetLimitHandler(x, &(*(unsigned char(*)[8])(&obj->LimHandler)));
         GMemoryHeap* y = (GMemoryHeap*)obj->pHeap;

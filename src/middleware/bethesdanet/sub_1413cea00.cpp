@@ -17,11 +17,11 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void std_allocator_construct_cec10(void* self, char* dst, void* src);  // 1413cec10
 extern "C" char* UninitializedCopyRange_0x760(char* first, char* last, char* dst, void* alloc);  // 1413ceb90
 extern "C" __int64 std_vector_Change_array_d04d0(__int64 self, __int64 items, __int64 size, __int64 capacity);  // 1413d04d0
-extern "C" void std_Destroy_range_0x760(void* a1, char* a2, char* a3);  // 1413d0580
+extern "C" void std_Destroy_range_0x760(void* a1, char* begin, char* end);  // 1413d0580
 extern "C" __declspec(noreturn) void std_vector_Xlen_d06d0();
 extern "C" void sub_1413d0720(char* a, char* b);
 
-extern "C" char* sub_1413cea00(char** allocator /* src: GUESS (medium) */, char* place /* src: GUESS (low) */, void* a3) {
+extern "C" char* sub_1413cea00(char** allocator /* src: GUESS (medium) */, char* place /* src: GUESS (low) */, void* source /* src: GUESS (medium) */) {
     char* first = allocator[0];
     int64_t idx = (place - first) / 0x760;
     int64_t old_size = (allocator[1] - first) / 0x760;
@@ -49,7 +49,7 @@ extern "C" char* sub_1413cea00(char** allocator /* src: GUESS (medium) */, char*
     char* destroy_start = after_ins;
 
     try {
-        std_allocator_construct_cec10(allocator, (char*)ins_ptr, a3);
+        std_allocator_construct_cec10(allocator, (char*)ins_ptr, source);
         destroy_start = (char*)ins_ptr;
         char* old_last = allocator[1];
         char* old_first = allocator[0];

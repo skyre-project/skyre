@@ -40,10 +40,10 @@ extern "C" const char* GetGlobal_34220();  // 140b34220
 extern "C" int hkString_strCmp(const unsigned char* a, const char* b);  // 140aa58f0
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, const char* s, int unused);  // 140aa77f0
-extern "C" void* hkIstream_ctor(void* self, void* a2, unsigned int memSize);  // 140c59da0
+extern "C" void* hkIstream_ctor(void* self, void* buffer, unsigned int memSize);  // 140c59da0
 extern "C" void* hkIstream_dtor(char* self);  // 140c59eb0
 extern "C" char* hkSerializeUtil_AreClassesUpToDate(char* packfileHeader, char* classReg);  // 140c2c180
-extern "C" void* hkBinaryPackfileReader_LoadOnHeap(char* a1, int a2, void* a3);  // 140c3c770
+extern "C" void* hkBinaryPackfileReader_LoadOnHeap(char* a1, int sectionFlags, void* a3);  // 140c3c770
 extern "C" char DAT_1420c2888[];
 extern "C" char DAT_1420bce00[];
 extern "C" void* DAT_1432738e0;
@@ -66,16 +66,17 @@ __forceinline void growDoubling(HkArr& a, int want) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkResource* /* src: FO4_PDB */ sub_140c2c5e0(void** streamIn /* name src: FO4_PDB */, Struct_140c2c5e0_details* details /* name src: FO4_PDB */, int* errorOut /* name src: FO4_PDB */, hkTypeInfoRegistry* typeReg /* name src: FO4_PDB */, char options /* name src: FO4_PDB */) {
     HkArr arr;
     arr.data = 0;
     arr.size = 0;
     arr.capFlags = 0x80000000;
-    void* v49;
+    void* loaded;
 
     if (*(int*)details != 2) {
     L43:
-        v49 = (*(void* (**)(void*, void**, int*, int*))(*(char**)hkSingleton_hkSerializeDeprecated_s_instance + 0x28))(hkSingleton_hkSerializeDeprecated_s_instance, streamIn, (int*)details, errorOut);
+        loaded = (*(void* (**)(void*, void**, int*, int*))(*(char**)hkSingleton_hkSerializeDeprecated_s_instance + 0x28))(hkSingleton_hkSerializeDeprecated_s_instance, streamIn, (int*)details, errorOut);
         goto L45;
     }
     if (hkString_memCmp((int*)details + 4, hkStructureLayout_HostLayoutRules, 4)) {
@@ -83,26 +84,26 @@ extern "C" hkResource* /* src: FO4_PDB */ sub_140c2c5e0(void** streamIn /* name 
             *errorOut = 3;
             hkStringPtr_ctor_a77f0(errorOut + 2, "Wrong platform for packfile", 0);
         }
-        v49 = 0;
+        loaded = 0;
         goto L45;
     }
     {
-        const char* v11 = GetGlobal_34220();
+        const char* factoryName = GetGlobal_34220();
         unsigned long long p = details->unk08 & ~1ULL;
-        int v12;
+        int nameCmp;
         if (p) {
-            if (!v11)
+            if (!factoryName)
                 goto L38;
-            v12 = hkString_strCmp((const unsigned char*)p, v11);
+            nameCmp = hkString_strCmp((const unsigned char*)p, factoryName);
         } else {
-            v12 = -(v11 != 0);
+            nameCmp = -(factoryName != 0);
         }
-        if (v12) {
+        if (nameCmp) {
         L38:
             if (arr.size) {
                 char strm[0x20];
                 hkIstream_ctor(strm, arr.data, arr.size);
-                v49 = (*(void* (**)(void*, void*, int*, int*))(*(char**)hkSingleton_hkSerializeDeprecated_s_instance + 0x28))(
+                loaded = (*(void* (**)(void*, void*, int*, int*))(*(char**)hkSingleton_hkSerializeDeprecated_s_instance + 0x28))(
                     hkSingleton_hkSerializeDeprecated_s_instance, ((Struct_140c2c5e0_strm*)strm)->unk10, (int*)details, errorOut);
                 hkIstream_dtor(strm);
                 goto L45;
@@ -120,24 +121,24 @@ extern "C" hkResource* /* src: FO4_PDB */ sub_140c2c5e0(void** streamIn /* name 
     }
     // section headers
     long long nsec = ((Struct_140c2c5e0_data*)arr.data)->unk14;
-    unsigned v21 = 0x30 * (int)nsec;
-    growDoubling(arr, arr.size + (int)v21);
+    unsigned sectionHdrBytes = 0x30 * (int)nsec;
+    growDoubling(arr, arr.size + (int)sectionHdrBytes);
     char* secs = arr.data + 0x40;
-    arr.size += (int)v21;
-    (*(void (**)(void**, char*, unsigned))((char*)*streamIn + 0x20))(streamIn, secs, v21);
+    arr.size += (int)sectionHdrBytes;
+    (*(void (**)(void**, char*, unsigned))((char*)*streamIn + 0x20))(streamIn, secs, sectionHdrBytes);
     // total size of the section data: sum of the 0x2c fields of the section headers
-    unsigned v17 = 0;
+    unsigned sectionBytes = 0;
     for (long long i = 0; i < nsec; ++i)
-        v17 += *(unsigned*)(secs + 0x30 * i + 0x2C);
-    unsigned v41 = v21 + 0x40;
+        sectionBytes += *(unsigned*)(secs + 0x30 * i + 0x2C);
+    unsigned dataOffset = sectionHdrBytes + 0x40;
     // section data
     {
-        int want = arr.size + (int)v17;
+        int want = arr.size + (int)sectionBytes;
         if ((arr.capFlags & 0x3FFFFFFF) < want)
             hkArrayUtil_reserve(hkContainerTempAllocator_s_alloc, &arr, want, 1);
-        growDoubling(arr, arr.size + (int)v17);
-        arr.size += (int)v17;
-        (*(void (**)(void**, char*, unsigned))((char*)*streamIn + 0x20))(streamIn, arr.data + (int)v41, v17);
+        growDoubling(arr, arr.size + (int)sectionBytes);
+        arr.size += (int)sectionBytes;
+        (*(void (**)(void**, char*, unsigned))((char*)*streamIn + 0x20))(streamIn, arr.data + (int)dataOffset, sectionBytes);
     }
     {
         char flag[8];
@@ -147,17 +148,17 @@ extern "C" hkResource* /* src: FO4_PDB */ sub_140c2c5e0(void** streamIn /* name 
                     *errorOut = 4;
                     hkStringPtr_ctor_a77f0(errorOut + 2, "Class signatures not up to date.", 0);
                 }
-                v49 = 0;
+                loaded = 0;
                 goto L45;
             }
             goto L38;
         }
     }
-    v49 = hkBinaryPackfileReader_LoadOnHeap(arr.data, arr.size, typeReg);
+    loaded = hkBinaryPackfileReader_LoadOnHeap(arr.data, arr.size, typeReg);
 
 L45:
     arr.size = 0;
     if (arr.capFlags >= 0)
         ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(arr.data, (unsigned)(arr.capFlags & 0x3FFFFFFF));
-    return (hkResource*)v49;
+    return (hkResource*)loaded;
 }

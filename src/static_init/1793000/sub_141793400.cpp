@@ -19,6 +19,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void* DAT_143220b48;
 extern "C" unsigned int DAT_143220b58;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141793400(void) {
   try {
     Struct_141793400_rbx* rbx = (Struct_141793400_rbx*)g_BNetLogin_Waiters;
@@ -26,10 +27,10 @@ extern "C" void sub_141793400(void) {
       unsigned int n = g_BNetLogin_WaitersSize;
       if (n) {
         do {
-          void* v4 = rbx->unk38;
-          if (v4) {
-            bool b = v4 != (void*)rbx;
-            ((void (*)(void *, bool))(*(StdFunctionImpl_vtbl**)v4)->DeleteThis)(v4, b);  // class: GUESS (confidence: medium) (read, not recorded)
+          void* waiterFn = rbx->unk38;
+          if (waiterFn) {
+            bool b = waiterFn != (void*)rbx;
+            ((void (*)(void *, bool))(*(StdFunctionImpl_vtbl**)waiterFn)->DeleteThis)(waiterFn, b);  // class: GUESS (confidence: medium) (read, not recorded)
             rbx->unk38 = 0;
           }
           ++rbx;

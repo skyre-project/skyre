@@ -5,8 +5,8 @@
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
-extern "C" void sub_140ab7eb0(hkOArchive* a1, hkStreamWriter* a2) {
-    a2->AddReference();
-    hkReferencedObject_RemoveReference((RefObj*)a1->writer);
-    a1->writer = a2;
+extern "C" void sub_140ab7eb0(hkOArchive* archive /* src: GUESS (high) */, hkStreamWriter* newWriter /* src: GUESS (high) */) {
+    newWriter->AddReference();
+    hkReferencedObject_RemoveReference((RefObj*)archive->writer);
+    archive->writer = newWriter;
 }

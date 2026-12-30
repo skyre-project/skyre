@@ -23,18 +23,18 @@ static_assert(sizeof(Struct_1414103a0_a2) == 0x970, "Struct_1414103a0_a2 layout"
 
 extern "C" void bnet_Messages_MessagePart_MessagePart_MoveMembers(void* dst, void* src);  // 14137ce20
 
-extern "C" void* sub_1414103a0(Struct_1414103a0_a1* self /* src: GUESS (medium) */, Struct_1414103a0_a2* a2, char* a3) {
-    char* cursor = a3;
-    if ((char*)self != (char*)a2) {
+extern "C" void* sub_1414103a0(Struct_1414103a0_a1* self /* src: GUESS (medium) */, Struct_1414103a0_a2* source /* src: GUESS (medium) */, char* dest /* src: GUESS (medium) */) {
+    char* cursor = dest;
+    if ((char*)self != (char*)source) {
         char* unk96C = (char*)&self->unk96C;
-        ptrdiff_t destOffset = a3 - (char*)self;
+        ptrdiff_t destOffset = dest - (char*)self;
         do {
             bnet_Messages_MessagePart_MessagePart_MoveMembers(cursor, unk96C - 0x96c);
             cursor += 0x970;
             *(unsigned int*)(unk96C + destOffset - 4) = *(unsigned int*)(unk96C - 4);
             *(unsigned int*)(unk96C + destOffset) = *(unsigned int*)unk96C;
             unk96C += 0x970;
-        } while (unk96C != (char*)&a2->unk96C);
+        } while (unk96C != (char*)&source->unk96C);
     }
     return cursor;
 }

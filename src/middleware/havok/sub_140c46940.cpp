@@ -18,28 +18,29 @@ static_assert(sizeof(Struct_140c46940_a1) == 0x10, "Struct_140c46940_a1 layout")
 
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c46940(Struct_140c46940_a1* self) {
-    Struct_140c46940_a1* a1 = self;
-    if (a1->unk0C & 0x80000000u)
+    Struct_140c46940_a1* vec = self;
+    if (vec->unk0C & 0x80000000u)
         return;
-    int ebx = a1->unk08;
+    int ebx = vec->unk08;
     if (ebx <= 0)
         return;
-    char* src = (char*)a1->unk00;
-    int v4 = (ebx + 3) >> 2;
+    char* src = (char*)vec->unk00;
+    int quadCount = (ebx + 3) >> 2;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    char* dst = (char*)obj->blockAlloc(0x10 * v4);
-    long long v7 = v4;
-    if (v4 > 0) {
-        char* v8 = dst;
+    char* dst = (char*)obj->blockAlloc(0x10 * quadCount);
+    long long quadRemain = quadCount;
+    if (quadCount > 0) {
+        char* dstCursor = dst;
         ptrdiff_t v9 = src - dst;
         do {
-            *(__m128*)v8 = *(__m128*)(v8 + v9);
-            v8 += 0x10;
-            --v7;
-        } while (v7);
+            *(__m128*)dstCursor = *(__m128*)(dstCursor + v9);
+            dstCursor += 0x10;
+            --quadRemain;
+        } while (quadRemain);
     }
-    a1->unk0C |= 0x80000000u;
-    a1->unk00 = dst;
+    vec->unk0C |= 0x80000000u;
+    vec->unk00 = dst;
 }

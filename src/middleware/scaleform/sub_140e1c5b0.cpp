@@ -63,12 +63,12 @@ extern "C" void* GFxConstShapeNoStyles_Read(void* self, void* a2, int tagType, i
 extern "C" void GFxSwfPathData_PathsIterator_ReadNextEdge(char* self);  // 140e2b210
 extern "C" void sub_140e7d120(void* self, void* a2);
 extern "C" void GFxFontCompactor_dtor(void** a);  // 140e7d410
-extern "C" unsigned long long sub_140e7d780(__int64 a1, unsigned short a2, unsigned short a3, int a4);
+extern "C" unsigned long long sub_140e7d780(__int64 compactor, unsigned short leftCode, unsigned short rightCode, int kernValue);
 extern "C" void sub_140e7d920(char* a, char* b, char* c);
 extern "C" void GFxFontCompactor_AssignGlyphCode(long long* self, unsigned int glyphIndex, short glyphCode);  // 140e7d950
 extern "C" void GFxFontCompactor_EndFont(void* self);  // 140e7ddc0
-extern "C" void GFxFontCompactor_SerializeGlyph(void* self, unsigned char a2);  // 140e7e310
-extern "C" void GFxFontCompactor_LineTo(void* a1, int a2, int a3);  // 140e7ec50
+extern "C" void GFxFontCompactor_SerializeGlyph(void* self, unsigned char dedupe);  // 140e7e310
+extern "C" void GFxFontCompactor_LineTo(void* shape, int pointX, int pointY);  // 140e7ec50
 extern "C" void GFxFontCompactor_MoveTo(void* self, int a2, int a3);  // 140e7ed30
 extern "C" void ShapePacker_AddQuadraticSegment(void* self, int controlX, int controlY, int anchorX, short anchorY);  // 140e7efa0
 extern "C" unsigned long long GFxFontCompactor_StartFont(char* self, char* name, unsigned int flags, unsigned int nominalSize, unsigned int ascent, unsigned int descent, unsigned int leading);  // 140e7f1b0

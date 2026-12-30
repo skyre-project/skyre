@@ -66,10 +66,10 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, Struct_140d3db60* pqueueEntry, unsigned long long pmovieRoot) {
-    unsigned long long v22;
+    unsigned long long fileName;
     char buffer[0x20];
     unsigned long long unk30;
-    void* v5;
+    void* statesMem;
     GFxLoadStates* loadStates;
     Struct_140d3e230_v13* loadTask;
 
@@ -81,13 +81,13 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
     ((unsigned long long*)self)[5] = 0;
     ((unsigned long long*)self)[6] = 0;
 
-    v5 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x98, 0);
-    if (v5) {
+    statesMem = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x98, 0);
+    if (statesMem) {
         GFxMovieRoot* r8 = (GFxMovieRoot*)((unsigned long long*)self)[3];
         Struct_140d3e230_r* r = (Struct_140d3e230_r*)(void*)r8->pLevel0Def;
         void* ploader = r->unk28;
         void* pstates = (*(void* (**)(void*))(r8->unk10))(&r8->unk10);
-        loadStates = GFxLoadStates_ctor_f71d0(v5, ploader, pstates, 0);
+        loadStates = GFxLoadStates_ctor_f71d0(statesMem, ploader, pstates, 0);
     } else {
         loadStates = 0;
     }
@@ -98,18 +98,18 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
     }
     ((unsigned long long*)self)[6] = (unsigned long long)loadStates;
 
-    GString_ctor_fc9d0(&v22);
+    GString_ctor_fc9d0(&fileName);
     {
         GFxMovieRoot* queueEntry = (GFxMovieRoot*)((unsigned long long*)self)[3];
         bool ok = false;
         if ((void*)queueEntry->pLevel0Movie) {
             GFxMovieDefImpl* o = (GFxMovieDefImpl*)queueEntry->pLevel0Def;
             void* str = ((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)o)->vfC)(o);
-            BSFixedString_Set(&v22, (const char*)str);
-            ok = StripFilenameFromPath(&v22) != 0;
+            BSFixedString_Set(&fileName, (const char*)str);
+            ok = StripFilenameFromPath(&fileName) != 0;
         }
         if (!ok)
-            GString_Clear(&v22);
+            GString_Clear(&fileName);
     }
 
     loadTask = (Struct_140d3e230_v13*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
@@ -131,7 +131,7 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
         if (unk18)
             RefCountImpl_AddRef(unk18);
         loadTask->unk18 = unk18;
-        GString_ctor_fc640(&loadTask->unk20, &v22);
+        GString_ctor_fc640(&loadTask->unk20, &fileName);
         GString_ctor_fc640(&loadTask->unk28, &pqueueEntry->unk10);
         if (unk30) {
             RefCountImpl_AddRef((void*)unk30);
@@ -146,20 +146,20 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
     }
 
     {
-        GFxLoadXMLTask* v17 = (GFxLoadXMLTask*)((unsigned long long*)self)[5];
-        if (v17)
-            RefCountImpl_Release(v17);
+        GFxLoadXMLTask* oldLoadTask = (GFxLoadXMLTask*)((unsigned long long*)self)[5];
+        if (oldLoadTask)
+            RefCountImpl_Release(oldLoadTask);
     }
     ((unsigned long long*)self)[5] = (unsigned long long)loadTask;
 
     {
-        void* v18 = (*(void* (**)(void*, unsigned int))(*(char**)&((GFxMovieRoot*)(((unsigned long long*)self)[3]))->unk10 + 0x18))((void*)&((GFxMovieRoot*)(((unsigned long long*)self)[3]))->unk10, 0x17);
-        (*(void (**)(void*, void*))(*(char**)v18 + 8))(v18, (void*)((unsigned long long*)self)[5]);
-        RefCountImpl_Release(v18);
+        void* taskInterface = (*(void* (**)(void*, unsigned int))(*(char**)&((GFxMovieRoot*)(((unsigned long long*)self)[3]))->unk10 + 0x18))((void*)&((GFxMovieRoot*)(((unsigned long long*)self)[3]))->unk10, 0x17);
+        (*(void (**)(void*, void*))(*(char**)taskInterface + 8))(taskInterface, (void*)((unsigned long long*)self)[5]);
+        RefCountImpl_Release(taskInterface);
     }
 
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3e230_xFFFFFFFFFFFFFFFCull*)(v22 & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v22 & 0xFFFFFFFFFFFFFFFCull));
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3e230_xFFFFFFFFFFFFFFFCull*)(fileName & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(fileName & 0xFFFFFFFFFFFFFFFCull));
 
     return (unsigned long long*)self;
 }

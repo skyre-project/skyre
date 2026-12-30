@@ -53,16 +53,17 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 
-extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* a1, char** a2, Struct_140da2da0_a3* dst /* src: GUESS (medium) */) {
-    char* v3 = (char*)&a1->unk20;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* objectBase /* src: GUESS (medium) */, char** contextRef /* src: GUESS (medium) */, Struct_140da2da0_a3* dst /* src: GUESS (medium) */) {
+    char* interfacePtr = (char*)&objectBase->unk20;
     GFxVal val;
     Obj* strObj;
 
     typedef bool(__fastcall * GetMemberFn)(char*, char**, Obj**, unsigned char*);
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*a2))->unk4F8, "a", 1, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->unk4F8, "a", 1, 0);
     ++strObj->refCount;
-    bool r1 = (*(GetMemberFn*)(*(char**)v3 + 0x58))(v3, a2, &strObj, (unsigned char*)dst);
+    bool r1 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)dst);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
     if (!r1) {
@@ -72,9 +73,9 @@ extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* a1, char** a2, Stru
         GASValue_dtor((char*)&val);
     }
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*a2))->unk4F8, "b", 1, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->unk4F8, "b", 1, 0);
     ++strObj->refCount;
-    bool r2 = (*(GetMemberFn*)(*(char**)v3 + 0x58))(v3, a2, &strObj, (unsigned char*)&dst->unk20);
+    bool r2 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)&dst->unk20);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
     if (!r2) {
@@ -84,9 +85,9 @@ extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* a1, char** a2, Stru
         GASValue_dtor((char*)&val);
     }
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*a2))->unk4F8, "c", 1, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->unk4F8, "c", 1, 0);
     ++strObj->refCount;
-    bool r3 = (*(GetMemberFn*)(*(char**)v3 + 0x58))(v3, a2, &strObj, (unsigned char*)&dst->unk40);
+    bool r3 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)&dst->unk40);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
     if (!r3) {
@@ -96,9 +97,9 @@ extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* a1, char** a2, Stru
         GASValue_dtor((char*)&val);
     }
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*a2))->unk4F8, "d", 1, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->unk4F8, "d", 1, 0);
     ++strObj->refCount;
-    bool r4 = (*(GetMemberFn*)(*(char**)v3 + 0x58))(v3, a2, &strObj, (unsigned char*)&dst->unk60);
+    bool r4 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)&dst->unk60);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
     if (!r4) {
@@ -108,9 +109,9 @@ extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* a1, char** a2, Stru
         GASValue_dtor((char*)&val);
     }
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*a2))->unk4F8, "tx", 2, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->unk4F8, "tx", 2, 0);
     ++strObj->refCount;
-    bool r5 = (*(GetMemberFn*)(*(char**)v3 + 0x58))(v3, a2, &strObj, (unsigned char*)&dst->unk80);
+    bool r5 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)&dst->unk80);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
     if (!r5) {
@@ -120,9 +121,9 @@ extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* a1, char** a2, Stru
         GASValue_dtor((char*)&val);
     }
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*a2))->unk4F8, "ty", 2, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->unk4F8, "ty", 2, 0);
     ++strObj->refCount;
-    bool r6 = (*(GetMemberFn*)(*(char**)v3 + 0x58))(v3, a2, &strObj, (unsigned char*)&dst->unkA0);
+    bool r6 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)&dst->unkA0);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
     if (!r6) {

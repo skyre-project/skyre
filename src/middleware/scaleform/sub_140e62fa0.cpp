@@ -13,23 +13,23 @@ struct PagedPointArray {
 };
 }  // namespace
 
-extern "C" void sub_140e62fa0(const PagedPointArray* a1, float* minX, float* minY, float* maxX, float* maxY) {
+extern "C" void sub_140e62fa0(const PagedPointArray* points /* src: GUESS (medium) */, float* minX, float* minY, float* maxX, float* maxY) {
     *minX = 1.0f;
     *minY = 1.0f;
     *maxX = 0.0f;
     *maxY = 0.0f;
-    if (a1->count != 0) {
-        float x0 = a1->pages[0][0];
+    if (points->count != 0) {
+        float x0 = points->pages[0][0];
         *maxX = x0;
         *minX = x0;
-        float y0 = a1->pages[0][1];
+        float y0 = points->pages[0][1];
         *maxY = y0;
         *minY = y0;
         uint32_t i = 1;
-        if (a1->count > 1) {
+        if (points->count > 1) {
             uint64_t idx = 1;
             do {
-                float* pt = a1->pages[idx >> 8] + 2 * (uint8_t)idx;
+                float* pt = points->pages[idx >> 8] + 2 * (uint8_t)idx;
                 float x = pt[0];
                 if (*minX > x) {
                     *minX = x;
@@ -48,7 +48,7 @@ extern "C" void sub_140e62fa0(const PagedPointArray* a1, float* minX, float* min
                 }
                 ++i;
                 idx = i;
-            } while (idx < a1->count);
+            } while (idx < points->count);
         }
     }
 }

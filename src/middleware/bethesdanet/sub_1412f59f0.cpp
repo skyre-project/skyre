@@ -31,11 +31,12 @@ extern "C" void sub_1412f4df0(Q* self, const char* key, unsigned long long v);
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void* DAT_141ae93f8;
 
-extern "C" void sub_1412f59f0(Q* object /* src: GUESS (low) */, void* a2, char* a3, void* ticks /* src: GUESS (medium) */) {
-    unsigned long long v13;
-    bnet_ToMilliseconds(ticks, &v13);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1412f59f0(Q* object /* src: GUESS (low) */, void* eventType /* src: GUESS (medium) */, char* info /* src: GUESS (medium) */, void* ticks /* src: GUESS (medium) */) {
+    unsigned long long milliseconds;
+    bnet_ToMilliseconds(ticks, &milliseconds);
     JsonWriter_BeginObject_Named(object, "metadata");
-    JsonWriter_WriteTextMember((void*)object, "eventType", a2);
+    JsonWriter_WriteTextMember((void*)object, "eventType", eventType);
     Struct_1412f59f0_v8* globalContext = (Struct_1412f59f0_v8*)bnet_GetGlobalContext();
     Struct_1412f59f0_p* p = (Struct_1412f59f0_p*)globalContext->unk1A70;
     unsigned int id = p->unkD9C0;
@@ -44,9 +45,9 @@ extern "C" void sub_1412f59f0(Q* object /* src: GUESS (low) */, void* a2, char* 
     void* librarySettings = bnet_GetLibrarySettings();
     char* gameVersion = sub_1412fc9f0((char*)librarySettings);
     JsonWriter_WriteTextMember((void*)object, "gameVersion", gameVersion);
-    if (a3 && *a3)
-        JsonWriter_WriteTextMember((void*)object, "info", a3);
-    sub_1412f4df0(object, "timestamp", v13);
+    if (info && *info)
+        JsonWriter_WriteTextMember((void*)object, "info", info);
+    sub_1412f4df0(object, "timestamp", milliseconds);
     JsonWriter_WriteTextMember((void*)object, "bdkVersion", (void*)"2.13.1.001");
     JsonWriter_EndObject(object);
 }

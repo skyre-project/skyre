@@ -64,7 +64,7 @@ extern "C" void* bnet_MakeErrorResult_AndQueueCallback_da290(void* result, long 
 extern "C" void* bnet_UserRegistry_Find(Struct_1412e0380_sharedPtr* result, void* account);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(Struct_1412e0380_sharedPtr* p);  // 141305bc0
 extern "C" void* UGCCollectionRequest_ctor_51f00(void* self, Struct_1412e0380_sharedPtr* pair, const char* collectionId, Struct_1412e0380_owned* callback);  // 141351f00
-extern "C" void* bnet_DeleteObject_d6fc0(void* a1);  // 1412d6fc0
+extern "C" void* bnet_DeleteObject_d6fc0(void* self);  // 1412d6fc0
 extern "C" Struct_1412e0380_engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(void* self, void* result, Struct_1412e0380_owned* request);  // 1413485b0
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360

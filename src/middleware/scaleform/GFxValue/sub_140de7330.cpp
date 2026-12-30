@@ -25,14 +25,14 @@ static_assert(sizeof(Struct_140de7330_hdr) == 0x10, "Struct_140de7330_hdr layout
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140de7330(void** a1) {
-    Struct_140de7330_hdr* hdr = (Struct_140de7330_hdr*)*a1;
+extern "C" long long sub_140de7330(void** tableRef /* src: GUESS (medium) */) {
+    Struct_140de7330_hdr* hdr = (Struct_140de7330_hdr*)*tableRef;
     if (!hdr)
         return 0;
     unsigned long long n = hdr->unk08 + 1;
     unsigned long long i = 0;
     do {
-        char* base = (char*)*a1;
+        char* base = (char*)*tableRef;
         if (((Struct_140de7330_base*)((char*)base + i))->unk10 != -2) {
             void* p = ((Struct_140de7330_base*)((char*)base + i))->unk28;
             if (p)
@@ -42,7 +42,7 @@ extern "C" long long sub_140de7330(void** a1) {
         i += 0x20;
         --n;
     } while (n);
-    long long r = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1);
-    *a1 = 0;
+    long long r = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableRef);
+    *tableRef = 0;
     return r;
 }

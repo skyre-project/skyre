@@ -23,41 +23,42 @@ extern "C" unsigned long long DAT_1420da488;
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14141aaf0(Struct_14141aaf0_a1* left /* src: GUESS (low) */, void* right /* src: GUESS (low) */) {
-    long long v5[9];
-    // splitlocal_fix: retail stack record rsp+0x78..0x90 {v6 +0x0, v7 +0x8} as ONE object (were separate locals)
+    long long scratch[9];
+    // splitlocal_fix: retail stack record rsp+0x78..0x90 {payload +0x0, pairSlot +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v6[0x8 + 0x70];
     using slf_v6_t0 = long long;
-    slf_v6_t0& v6 = *reinterpret_cast<slf_v6_t0*>(slf_v6 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v6_t0) <= 0x8, "splitlocal_fix: v6 overruns its retail slot");
+    slf_v6_t0& payload = *reinterpret_cast<slf_v6_t0*>(slf_v6 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v6_t0) <= 0x8, "splitlocal_fix: payload overruns its retail slot");
     using slf_v6_t1 = long long[2];
-    slf_v6_t1& v7 = *reinterpret_cast<slf_v6_t1*>(slf_v6 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v6_t1) <= 0x10, "splitlocal_fix: v7 overruns its retail slot");
-    // slf_extend: v8 [rsp+0xd8] = record slf_v6 + 0x60 (retail); was a stand-alone local outside the record
+    slf_v6_t1& pairSlot = *reinterpret_cast<slf_v6_t1*>(slf_v6 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v6_t1) <= 0x10, "splitlocal_fix: pairSlot overruns its retail slot");
+    // slf_extend: tag [rsp+0xd8] = record slf_v6 + 0x60 (retail); was a stand-alone local outside the record
     using slf_v6_t2 = unsigned short;
-    slf_v6_t2& v8 = *reinterpret_cast<slf_v6_t2*>(slf_v6 + 0x8 + 0x60);
-    static_assert(sizeof(slf_v6_t2) <= 0x2, "slf_extend: v8 overruns its retail slot");
-    unsigned long long cookie = security_cookie ^ (unsigned long long)(&v5[0]);
+    slf_v6_t2& tag = *reinterpret_cast<slf_v6_t2*>(slf_v6 + 0x8 + 0x60);
+    static_assert(sizeof(slf_v6_t2) <= 0x2, "slf_extend: tag overruns its retail slot");
+    unsigned long long cookie = security_cookie ^ (unsigned long long)(&scratch[0]);
     void* result;
 
-    FixedString_FixedString_Move_0c6e0(v5, (long long*)left);
-    FixedString_FixedString_Move_7c470(&v6, &left->unk48);
-    v8 = left->unkA8;
+    FixedString_FixedString_Move_0c6e0(scratch, (long long*)left);
+    FixedString_FixedString_Move_7c470(&payload, &left->unk48);
+    tag = left->unkA8;
     bnet_SystemName_assign_Move(left, right);
-    bnet_SystemName_assign_Move(right, v5);
+    bnet_SystemName_assign_Move(right, scratch);
     result = g_bnet_ModDetails_dtor_ptr;
-    if (v6) {
+    if (payload) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
-            ((void (*)(long long))g_bnet_ModDetails_dtor_ptr)(v6);
+            ((void (*)(long long))g_bnet_ModDetails_dtor_ptr)(payload);
             result = g_bnet_ModDetails_dtor_ptr;
         }
-        v6 = 0;
-        v7[0] = 0;
-        v7[1] = 0;
+        payload = 0;
+        pairSlot[0] = 0;
+        pairSlot[1] = 0;
     }
-    if (v5[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (scratch[0] && g_bnet_ModDetails_dtor_pItem) {
         if (result) {
-            return ((void* (*)(long long))result)(v5[0]);
+            return ((void* (*)(long long))result)(scratch[0]);
         }
     }
     crt_security_check_cookie(cookie);

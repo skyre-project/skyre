@@ -41,16 +41,16 @@ extern "C" void* MemoryManager_Allocate_0b9f0(u64 size);  // 14010b9f0
 extern "C" JsonNode* std_Tree_Json_Value_CZString_Json_Value_Buyheadnode(void* self);  // 140a7e4d0
 extern "C" char* GetLastSegmentedElement(char* container);  // 140a81a30
 extern "C" char Json_Reader_readToken(char* a1, char* tok);  // 140a8c060
-extern "C" char Json_Reader_readValue(char* a1);  // 140a8cae0
+extern "C" char Json_Reader_readValue(char* self);  // 140a8cae0
 extern "C" char Json_Reader_recoverFromError(char* self, int skipUntilToken);  // 140a8d260
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, u64 n);  // 14010d1b0
 extern "C" long long* std_string_ctor_0cb60(long long* self, const char* s);  // 14010cb60
-extern "C" char Json_Reader_decodeString_831d0(char* a1, char* tok, void* decoded);  // 140a831d0
+extern "C" char Json_Reader_decodeString_831d0(char* self, char* tok, void* decoded);  // 140a831d0
 extern "C" char Json_Reader_decodeNumber_828b0(char* parser, char* tok, void* decoded);  // 140a828b0
 extern "C" long long* Json_Value_asString(char* value, long long* out);  // 140a80c60
 extern "C" void* Json_Value_find(void* value, const char* key, const char* end);  // 140a844e0
 extern "C" void* Json_Value_resolveReference_8e340(void* value, const char* key, const char* end);  // 140a8e340
-extern "C" char Json_Reader_addError(char* a1, void* msg, void* tok, long long a4);  // 140a7fd90
+extern "C" char Json_Reader_addError(char* a1, void* msg, void* tok, long long extraLocation);  // 140a7fd90
 extern "C" void Json_throwLogicError(void* msg);  // 140a8f520
 extern "C" void std_deque_Json_Value_Growmap(void* deque, u64 n);  // 140a7ef90
 extern "C" void Json_Value_dtor(char* v);  // 140a7cbd0

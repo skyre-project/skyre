@@ -16,19 +16,19 @@ extern "C" unsigned int GetAllocationBucketSize(unsigned int);  // 140b8cc40
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140b7ded0(hkpSimpleContactConstraintData* self) {
-    hkpSimpleContactConstraintAtom* v1 = self->atom;
+    hkpSimpleContactConstraintAtom* atomPtr = self->atom;
     *(void**)self = hkpSimpleContactConstraintData_vftable;
-    if (v1) {
-        unsigned int allocationBucketSize = GetAllocationBucketSize(v1->sizeOfAllAtoms);
+    if (atomPtr) {
+        unsigned int allocationBucketSize = GetAllocationBucketSize(atomPtr->sizeOfAllAtoms);
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = value->heap;
-        obj->blockFree(v1, allocationBucketSize);
+        obj->blockFree(atomPtr, allocationBucketSize);
     }
-    int v5 = self->idMgrA.values.capacityAndFlags;
+    int idCap = self->idMgrA.values.capacityAndFlags;
     self->idMgrA.values.size = 0;
-    if (v5 >= 0) {
+    if (idCap >= 0) {
         char* g = hkContainerHeapAllocator_s_alloc;
-        ((hkMemoryAllocator*)g)->bufFree(*(void**)&self->idMgrA, (unsigned int)v5 & 0x3FFFFFFFu);
+        ((hkMemoryAllocator*)g)->bufFree(*(void**)&self->idMgrA, (unsigned int)idCap & 0x3FFFFFFFu);
     }
     *(void**)&self->idMgrA = 0;
     self->idMgrA.values.capacityAndFlags = 0x80000000u;

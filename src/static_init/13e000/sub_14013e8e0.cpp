@@ -59,37 +59,38 @@ struct OutGuard {
 };
 }
 
-extern "C" char* sub_14013e8e0(int* a1, int* a2, char* a3, char* a4) {
-    OutGuard g(a3, a4);
-    Struct_14013e8e0_p* p = (Struct_14013e8e0_p*)a3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_14013e8e0(int* srcBegin /* src: GUESS (medium) */, int* srcEnd /* src: GUESS (medium) */, char* dstBegin /* src: GUESS (medium) */, char* dstEnd /* src: GUESS (medium) */) {
+    OutGuard g(dstBegin, dstEnd);
+    Struct_14013e8e0_p* p = (Struct_14013e8e0_p*)dstBegin;
     try {
-        if (a1 != a2) {
-            int* v5 = a1 + 3;
+        if (srcBegin != srcEnd) {
+            int* srcCursor = srcBegin + 3;
             do {
-                *(int*)p = v5[-3];
-                float f2 = *(float*)&v5[1];
-                float f1 = *(float*)&v5[0];
-                float f0 = *(float*)&v5[-1];
-                p->unk04 = v5[-2];
+                *(int*)p = srcCursor[-3];
+                float f2 = *(float*)&srcCursor[1];
+                float f1 = *(float*)&srcCursor[0];
+                float f0 = *(float*)&srcCursor[-1];
+                p->unk04 = srcCursor[-2];
                 p->unk08 = f0;
                 p->unk0C = f1;
                 p->unk10 = f2;
-                float f3 = *(float*)&v5[5];
-                float f1b = *(float*)&v5[4];
-                float f0b = *(float*)&v5[3];
-                p->unk14 = v5[2];
+                float f3 = *(float*)&srcCursor[5];
+                float f1b = *(float*)&srcCursor[4];
+                float f0b = *(float*)&srcCursor[3];
+                p->unk14 = srcCursor[2];
                 p->unk18 = f0b;
                 p->unk1C = f1b;
                 p->unk20 = f3;
-                p->unk24 = v5[6];
-                std_vector_T8_ctor((Vec8*)((Struct_14013e8e0_p_2*)p)->unk28, (Vec8*)(v5 + 7));
-                p->unk40 = *((unsigned char*)((Struct_14013e8e0_v5*)v5)->unk34);
-                *(int64_t*)&p->unk48 = *(int64_t*)((Struct_14013e8e0_v5*)v5)->unk3C;
-                p->unk50 = v5[0x11];
+                p->unk24 = srcCursor[6];
+                std_vector_T8_ctor((Vec8*)((Struct_14013e8e0_p_2*)p)->unk28, (Vec8*)(srcCursor + 7));
+                p->unk40 = *((unsigned char*)((Struct_14013e8e0_v5*)srcCursor)->unk34);
+                *(int64_t*)&p->unk48 = *(int64_t*)((Struct_14013e8e0_v5*)srcCursor)->unk3C;
+                p->unk50 = srcCursor[0x11];
                 ++p;
                 g.end = (char*)p;
-                v5 += 0x16;
-            } while (v5 - 3 != a2);
+                srcCursor += 0x16;
+            } while (srcCursor - 3 != srcEnd);
         }
         UI_MarkdownText_DestroyRecordRange((char*)p, (char*)p);
     } catch (...) {

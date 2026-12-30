@@ -21,37 +21,38 @@ struct StrOut {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1401542e0(GetMagicItemDescriptionFunctor* self, Effect* apItem /* name src: FO4_PDB */) {
     StrOut s;
     s.p = 0;
     s.n = 0;
     EffectItem_GetDescription(apItem, &s, self->beginTagFormat, self->endTagFormat);
-    char* v3 = s.p;
+    char* descText = s.p;
     unsigned long long index;
     if ((unsigned short)s.n == 0xFFFF) {
         index = 0xFFFFFFFFFFFFFFFFULL;
         do {
             ++index;
-        } while (v3[index]);
+        } while (descText[index]);
     } else {
         index = (unsigned short)s.n;
     }
     if ((unsigned int)index) {
         if (self->hitDescription) {
             BSString_Append_497e0(self->buffer, " ");
-            v3 = s.p;
+            descText = s.p;
         }
-        const char* v5 = str_Empty_19;
-        if (v3)
-            v5 = v3;
-        BSString_Append_497e0(self->buffer, v5);
+        const char* fallbackText = str_Empty_19;
+        if (descText)
+            fallbackText = descText;
+        BSString_Append_497e0(self->buffer, fallbackText);
         self->hitDescription = 1;
-        v3 = s.p;
+        descText = s.p;
     }
-    if (v3) {
+    if (descText) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v3, false);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(descText, false);
     }
     return 1;
 }

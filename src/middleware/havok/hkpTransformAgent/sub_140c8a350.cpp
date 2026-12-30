@@ -15,7 +15,7 @@ struct Struct_140c8a350_v5 {
 static_assert(sizeof(Struct_140c8a350_v5) == 0x58, "Struct_140c8a350_v5 layout");
 }
 
-extern "C" void hkTransform_setMul(void* out, void* p2, void* p3);  // 140aa43a0
+extern "C" void hkTransform_setMul(void* out, void* rotation, void* transform);  // 140aa43a0
 
 namespace {
 struct Frame140c8a350 {

@@ -20,11 +20,11 @@ struct Blob240 {
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
 extern "C" long long sub_14145b5b0(long long* self, long long* v);
 
-extern "C" long long sub_141468790(Struct_141468790_a1* self /* src: GUESS (medium) */, long long* a2) {
+extern "C" long long sub_141468790(Struct_141468790_a1* self /* src: GUESS (medium) */, long long* frame /* src: GUESS (medium) */) {
     Blob240 v;
-    v.h[0] = a2[0];
-    v.h[2] = a2[2];
-    FixedString_FixedString_Move_60320(v.mid, a2 + 3);
-    v.tail = a2[0x47];
+    v.h[0] = frame[0];
+    v.h[2] = frame[2];
+    FixedString_FixedString_Move_60320(v.mid, frame + 3);
+    v.tail = frame[0x47];
     return sub_14145b5b0(&self->unk08, v.h);
 }

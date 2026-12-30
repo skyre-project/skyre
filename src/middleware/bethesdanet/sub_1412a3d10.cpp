@@ -10,7 +10,7 @@
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
-extern "C" void** BSPlatform_MakeSteamAuthInfo(char* a1, void** a2);  // 1412a6b80
+extern "C" void** BSPlatform_MakeSteamAuthInfo(char* a1, void** authOut);  // 1412a6b80
 extern "C" void bnet_DocumentStatus_ctor_abc90(void* self);  // 1412abc90
 extern "C" void DestroyObject_b1180(void*** a);  // 1412b1180
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -137,12 +137,12 @@ struct AuthContinuation {
 
 }  // namespace
 
-extern "C" unsigned long long sub_1412a3d10(char* a1, void** onResult /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1412a3d10(char* credentials /* src: GUESS (low) */, void** onResult /* src: GUESS (low) */) {
     InFuncCleanup in_guard{(char*)onResult};
     uint64_t result = ~0ULL;
 
     SharedPtrPair sp;
-    BSPlatform_MakeSteamAuthInfo(a1, &sp.ptr);
+    BSPlatform_MakeSteamAuthInfo(credentials, &sp.ptr);
 
     if (sp.ptr) {
         {
@@ -167,7 +167,7 @@ extern "C" unsigned long long sub_1412a3d10(char* a1, void** onResult /* src: GU
         FutureResult fut2;
         {
             AuthCallback cb2;
-            cb2.callable[1] = a1;
+            cb2.callable[1] = credentials;
             cb2.callable[0] = &vtbl_141ad8860;
             cb2.fn1_data = &cb2.callable[0];
             cb2.fn1_dtor = &DestroyObject_b1180;

@@ -64,7 +64,7 @@ extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" short GFxPathData_PathsIterator_AddForTessellation(char* self, unsigned long long* compoundShape);  // 140e25d80
 extern "C" short GFxPathData_PathsIterator_SkipComplex(void* self);  // 140e2bc10
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
-extern "C" void GCompoundShape_PerceiveCoherence(char* a1, float tol);  // 140e632a0
+extern "C" void GCompoundShape_PerceiveCoherence(char* shape, float tol);  // 140e632a0
 extern "C" void GCompoundShape_SetCurveTolerance(char* dst, float value);  // 140e636a0
 extern "C" GFxMeshSet* GFxMeshSet_ctor(char* self, float screenPixelSize, float curveError, char edgeAADisabled, char optTriangles);  // 140e63af0
 extern "C" long long GFxMeshSet_AddTessellatedShape(char* a1, char* shape, char* styles, unsigned long long numStyles, char* a5, char* a6);  // 140e646c0
@@ -91,14 +91,15 @@ struct PathIter {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */, float masterScale /* src: GUESS (low) */, Struct_140e22ec0_a3* config /* src: GUESS (low) */, float maxStrokeExtent /* src: GUESS (low) */) {
     if (shape->unk30 != nullptr)
         return;
 
     bool flag = true;
     if ((config->unk24 & 0x10) != 0) {
-        uint32_t v6 = config->unk2C;
-        if ((v6 & 0x100) != 0 && (((v6 >> 9) & 1) != 0 || (shape->unk38 & 1) == 0))
+        uint32_t configFlags = config->unk2C;
+        if ((configFlags & 0x100) != 0 && (((configFlags >> 9) & 1) != 0 || (shape->unk38 & 1) == 0))
             flag = false;
     }
 

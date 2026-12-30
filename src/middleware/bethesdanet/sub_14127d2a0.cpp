@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_14127d2a0_a1) == 0x10, "Struct_14127d2a0_a1 layout")
 extern "C" bool BSPlatform_IsForCurrentPlatform(void* p);  // 1412b4de0
 extern "C" void SetContentVersion(void* a, long long q, void* p);  // 140ce7e10
 
-extern "C" void sub_14127d2a0(Struct_14127d2a0_a1* a1, void* a2) {
-    Struct_14127d2a0_e* e = (Struct_14127d2a0_e*)a1->unk00;
-    char* end = (char*)e + 0x38 * a1->unk08;
+extern "C" void sub_14127d2a0(Struct_14127d2a0_a1* self /* src: GUESS (medium) */, void* versionOut /* src: GUESS (medium) */) {
+    Struct_14127d2a0_e* e = (Struct_14127d2a0_e*)self->unk00;
+    char* end = (char*)e + 0x38 * self->unk08;
     long long mx = 0;
     if ((char*)e != end) {
         do {
@@ -59,7 +59,7 @@ extern "C" void sub_14127d2a0(Struct_14127d2a0_a1* a1, void* a2) {
                             char* ptr = (char*)rec;
                             if (*(long long*)((char*)rec - 0x10) != *(long long*)((char*)rec - 0x20))
                                 ptr = *(char**)((char*)rec - 0x20);
-                            SetContentVersion(a2, v / 10000000, ptr);
+                            SetContentVersion(versionOut, v / 10000000, ptr);
                         }
                         ++rec;
                     } while ((char*)rec - 0x50 != stop);

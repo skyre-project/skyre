@@ -15,24 +15,25 @@ static_assert(sizeof(Struct_140e9ac20_a1) == 0x20, "Struct_140e9ac20_a1 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // sub_140e9ac20: grow pointer array if idx >= capacity, allocate a 0x3000 block into slot idx, bump count.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e9ac20(Struct_140e9ac20_a1* self, unsigned long long idx) {
-    Struct_140e9ac20_a1* a1 = self;
-    unsigned long long cap = a1->unk10;
+    Struct_140e9ac20_a1* container = self;
+    unsigned long long cap = container->unk10;
     if (idx >= cap) {
-        void* p = a1->unk18;
-        unsigned long long v6;
+        void* p = container->unk18;
+        unsigned long long pageArray;
         if (p) {
-            v6 = (unsigned long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, p, 8 * cap + 0x200);
+            pageArray = (unsigned long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, p, 8 * cap + 0x200);
         } else {
-            int v8 = 0x88;
-            v6 = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a1, 0x200, &v8);
+            int statId = 0x88;
+            pageArray = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, container, 0x200, &statId);
         }
-        *(unsigned long long*)&a1->unk18 = v6;
-        a1->unk10 += 0x40;
+        *(unsigned long long*)&container->unk18 = pageArray;
+        container->unk10 += 0x40;
     }
-    int v8 = 0x88;
-    long long result = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a1, 0x3000, &v8);
-    ((long long*)a1->unk18)[idx] = result;
-    ++a1->unk08;
+    int statId = 0x88;
+    long long result = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, container, 0x3000, &statId);
+    ((long long*)container->unk18)[idx] = result;
+    ++container->unk08;
     return result;
 }

@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140c79140_a7) == 0x10, "Struct_140c79140_a7 layout")
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a, long long);  // 140aa77f0
 extern "C" char DAT_141a19850[];
 
-extern "C" long long sub_140c79140(hkSerializeDeprecated* a1, long long a2, long long a3, hkStreamWriter* a4 /* src: LE_MAP */, int a5, int a6, Struct_140c79140_a7* a7) {
-    if (a7) {
-        *(int*)a7 = 7;
-        hkStringPtr_ctor_a77f0(a7->unk08, str_XMLPackfileSupportIsNotLinkedPerhapsYou, a3);
+extern "C" long long sub_140c79140(hkSerializeDeprecated* a1, long long a2, long long a3, hkStreamWriter* a4 /* src: LE_MAP */, int a5, int a6, Struct_140c79140_a7* errOut /* src: GUESS (low) */) {
+    if (errOut) {
+        *(int*)errOut = 7;
+        hkStringPtr_ctor_a77f0(errOut->unk08, str_XMLPackfileSupportIsNotLinkedPerhapsYou, a3);
     }
     return 1;
 }

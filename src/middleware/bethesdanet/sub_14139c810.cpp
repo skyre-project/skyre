@@ -16,7 +16,7 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void std_vector_Emplace_reallocate_8e390(void* self, void* place, const void* item);  // 14138e390
-extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(__int64* a1);  // 141390c40
+extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(__int64* self);  // 141390c40
 extern "C" __int64* bnet_SmallVector_assign(__int64* self, __int64* other);  // 1413916e0
 extern "C" void* std_vector_Reallocate_9b600(long long* self, long long capacity);  // 14139b600
 extern "C" __declspec(noreturn) void std_vector_Xlen_9b890();

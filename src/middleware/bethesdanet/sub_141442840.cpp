@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_141442840_a1) == 0x23030, "Struct_141442840_a1 layou
 }
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
-extern "C" void** sub_141442840(Struct_141442840_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3) {
+extern "C" void** sub_141442840(Struct_141442840_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* status /* src: GUESS (high) */) {
     try {
-        self->unk23028->unk90 = a3;
+        self->unk23028->unk90 = status;
         void* unk23028 = self->unk23028;
         self->unk23028 = 0;
         *out = unk23028;

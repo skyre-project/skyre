@@ -169,12 +169,13 @@ struct RefGuard {
 
 }  // namespace
 
-extern "C" void sub_14099dac0(MapMenu* a1) {
-    if (!a1->uiMovie)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
+    if (!menu->uiMovie)
         return;
 
     RefGuard camGuard;
-    char* camHolder = (char*)&a1->camera;
+    char* camHolder = (char*)&menu->camera;
     TESCamera_GetCameraRoot(camHolder, (void**)&camGuard.p);
     long long camNode = *(long long*)((Struct_14099dac0_p*)camGuard.p)->unk118;
 
@@ -190,20 +191,20 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
     float one = kFloat_1_copy10;
     float radToDeg = kFloat_57p29578;
 
-    if (*(uint8_t*)&a1->controlsReady) {
+    if (*(uint8_t*)&menu->controlsReady) {
         float bMax[2];
         float bMin[2];
         float cMax[2];
         float cMin[2];
         LocalMapMenu_GetPinMarkerExtents(bMax, bMin, cMax, cMin);
 
-        uint32_t count = a1->mapMarkers.size;
-        GFxVal** arrPtr = (GFxVal**)&a1->markerData;
+        uint32_t count = menu->mapMarkers.size;
+        GFxVal** arrPtr = (GFxVal**)&menu->markerData;
         BSTArray_GFxValue_Resize(arrPtr, count * 4);
 
         uint32_t i = 0;
         if (count > 0) {
-            char** markersBase = (char**)&a1->mapMarkers;
+            char** markersBase = (char**)&menu->mapMarkers;
             float off270 = DAT_141985d68;
             do {
                 clib::MapMenuMarker* entry = (clib::MapMenuMarker*)&((Struct_14099dac0_markersBase_el*)(*markersBase))[(size_t)i];
@@ -225,7 +226,7 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
                     screenY = one - screenY;
 
                     bool visible = false;
-                    if (((Struct_14099dac0_a1*)a1)->unk30585 && IsMarkerOfActiveQuest((char*)entry, (char*)&a1->mapMarkers) && (entry->type == 1 || (screenX >= 0.0f && screenX <= one && screenY >= 0.0f && screenY <= one && screenZ >= 0.0f)) && (entry->door != 0 || ((Struct_14099dac0_a1*)a1)->unk30586 != 0) && (!cell || !TESWorldSpace_GetHideMapMarkers(cell))) {
+                    if (((Struct_14099dac0_a1*)menu)->unk30585 && IsMarkerOfActiveQuest((char*)entry, (char*)&menu->mapMarkers) && (entry->type == 1 || (screenX >= 0.0f && screenX <= one && screenY >= 0.0f && screenY <= one && screenZ >= 0.0f)) && (entry->door != 0 || ((Struct_14099dac0_a1*)menu)->unk30586 != 0) && (!cell || !TESWorldSpace_GetHideMapMarkers(cell))) {
                         visible = true;
                         if (unkFlag && entry->type == 0) {
                             unsigned h2 = entry->ref;
@@ -237,9 +238,9 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
                     if (MapMenuMarker_GetFrame((char*)entry) == 0x42) {
                         void* testCell = cell ? cell : ((Struct_14099dac0_DAT_143230778*)g_pPlayer)->unk638;
                         if (testCell)
-                            ((Struct_14099dac0_a1*)a1)->unk3058F = !TESWorldSpace_GetHideMapMarkers(testCell);
+                            ((Struct_14099dac0_a1*)menu)->unk3058F = !TESWorldSpace_GetHideMapMarkers(testCell);
                         else
-                            ((Struct_14099dac0_a1*)a1)->unk3058F = 1;
+                            ((Struct_14099dac0_a1*)menu)->unk3058F = 1;
                     }
 
                     float curY = screenY;
@@ -278,64 +279,64 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
                     }
 
                     uint32_t baseIdx = i * 4;
-                    GFxVal* v0 = *arrPtr + baseIdx;
-                    if (v0->type & 0x40) {
-                        GFxValue_ObjectInterface_ObjectRelease(v0->obj, (char*)v0, (int*)v0->u);
-                        v0->obj = nullptr;
+                    GFxVal* visibleVal = *arrPtr + baseIdx;
+                    if (visibleVal->type & 0x40) {
+                        GFxValue_ObjectInterface_ObjectRelease(visibleVal->obj, (char*)visibleVal, (int*)visibleVal->u);
+                        visibleVal->obj = nullptr;
                     }
-                    v0->type = 2;
-                    v0->b = visible;
+                    visibleVal->type = 2;
+                    visibleVal->b = visible;
 
-                    GFxVal* v1 = *arrPtr + (baseIdx + 1);
+                    GFxVal* xVal = *arrPtr + (baseIdx + 1);
                     double dxVal = screenX;
-                    if (v1->type & 0x40) {
-                        GFxValue_ObjectInterface_ObjectRelease(v1->obj, (char*)v1, (int*)v1->u);
-                        v1->obj = nullptr;
+                    if (xVal->type & 0x40) {
+                        GFxValue_ObjectInterface_ObjectRelease(xVal->obj, (char*)xVal, (int*)xVal->u);
+                        xVal->obj = nullptr;
                     }
-                    v1->type = typeNum;
-                    v1->d = dxVal;
+                    xVal->type = typeNum;
+                    xVal->d = dxVal;
 
-                    GFxVal* v2 = *arrPtr + (baseIdx + 2);
+                    GFxVal* yVal = *arrPtr + (baseIdx + 2);
                     double dyVal = screenY;
-                    if (v2->type & 0x40) {
-                        GFxValue_ObjectInterface_ObjectRelease(v2->obj, (char*)v2, (int*)v2->u);
-                        v2->obj = nullptr;
+                    if (yVal->type & 0x40) {
+                        GFxValue_ObjectInterface_ObjectRelease(yVal->obj, (char*)yVal, (int*)yVal->u);
+                        yVal->obj = nullptr;
                     }
-                    v2->type = typeNum;
-                    v2->d = dyVal;
+                    yVal->type = typeNum;
+                    yVal->d = dyVal;
 
-                    GFxVal* v3 = *arrPtr + (baseIdx + 3);
-                    if (v3->type & 0x40) {
-                        GFxValue_ObjectInterface_ObjectRelease(v3->obj, (char*)v3, (int*)v3->u);
-                        v3->obj = nullptr;
+                    GFxVal* angleVal = *arrPtr + (baseIdx + 3);
+                    if (angleVal->type & 0x40) {
+                        GFxValue_ObjectInterface_ObjectRelease(angleVal->obj, (char*)angleVal, (int*)angleVal->u);
+                        angleVal->obj = nullptr;
                     }
-                    v3->d = angle;
-                    v3->type = typeNum;
+                    angleVal->d = angle;
+                    angleVal->type = typeNum;
                 } else {
                     uint32_t baseIdx = i * 4;
-                    GFxVal* v0 = *arrPtr + baseIdx;
-                    if (v0->type & 0x40) {
-                        GFxValue_ObjectInterface_ObjectRelease(v0->obj, (char*)v0, (int*)v0->u);
-                        v0->obj = nullptr;
+                    GFxVal* visibleVal = *arrPtr + baseIdx;
+                    if (visibleVal->type & 0x40) {
+                        GFxValue_ObjectInterface_ObjectRelease(visibleVal->obj, (char*)visibleVal, (int*)visibleVal->u);
+                        visibleVal->obj = nullptr;
                     }
-                    v0->type = 2;
-                    v0->b = false;
+                    visibleVal->type = 2;
+                    visibleVal->b = false;
 
-                    GFxVal* v1 = *arrPtr + (baseIdx + 1);
-                    if (v1->type & 0x40) {
-                        GFxValue_ObjectInterface_ObjectRelease(v1->obj, (char*)v1, (int*)v1->u);
-                        v1->obj = nullptr;
+                    GFxVal* xVal = *arrPtr + (baseIdx + 1);
+                    if (xVal->type & 0x40) {
+                        GFxValue_ObjectInterface_ObjectRelease(xVal->obj, (char*)xVal, (int*)xVal->u);
+                        xVal->obj = nullptr;
                     }
-                    v1->type = typeNum;
-                    v1->u = 0xBFF0000000000000ULL;
+                    xVal->type = typeNum;
+                    xVal->u = 0xBFF0000000000000ULL;
 
-                    GFxVal* v2 = *arrPtr + (baseIdx + 2);
-                    if (v2->type & 0x40) {
-                        GFxValue_ObjectInterface_ObjectRelease(v2->obj, (char*)v2, (int*)v2->u);
-                        v2->obj = nullptr;
+                    GFxVal* yVal = *arrPtr + (baseIdx + 2);
+                    if (yVal->type & 0x40) {
+                        GFxValue_ObjectInterface_ObjectRelease(yVal->obj, (char*)yVal, (int*)yVal->u);
+                        yVal->obj = nullptr;
                     }
-                    v2->u = 0xBFF0000000000000ULL;
-                    v2->type = typeNum;
+                    yVal->u = 0xBFF0000000000000ULL;
+                    yVal->type = typeNum;
                 }
 
                 if (ref) {
@@ -345,11 +346,11 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
                     }
                 }
                 ++i;
-            } while (i < a1->mapMarkers.size);
+            } while (i < menu->mapMarkers.size);
         }
     }
 
-    if (a1->markerData.size != 0) {
+    if (menu->markerData.size != 0) {
         FxArgs0 args0;
         args0.vtbl = vtbl_14196f560;
         EHVectorConstructorIterator(args0.vals, 0x18, 1, (void(__cdecl*)(void*))GFxValue_ctor_75550, (void(__cdecl*)(void*))GFxValue_Release);
@@ -360,11 +361,11 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
         EHVectorConstructorIterator(args1.vals, 0x18, 2, (void(__cdecl*)(void*))GFxValue_ctor_75550, (void(__cdecl*)(void*))GFxValue_Release);
         args1.idx = 1;
 
-        void* movie = a1->uiMovie;
+        void* movie = menu->uiMovie;
         (*(void (**)(void*, uint32_t, const char*, uint64_t, void*, uint32_t, uint32_t))(*(uint64_t*)movie + 0x90))(
-            movie, 5, "WorldMap.MarkerData", 0, a1->markerData.data, a1->markerData.size, 0);
+            movie, 5, "WorldMap.MarkerData", 0, menu->markerData.data, menu->markerData.size, 0);
 
-        FxValue_AssignAndInvokeCall(a1->uiMovie, "RefreshMarkers", (Provider*)&args0, nullptr);
+        FxValue_AssignAndInvokeCall(menu->uiMovie, "RefreshMarkers", (Provider*)&args0, nullptr);
 
         GFxVal tmpVal;
         tmpVal.obj = nullptr;
@@ -392,22 +393,22 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
             GFxValue_ObjectInterface_ObjectRelease(tmpVal.obj, (char*)&tmpVal, (int*)tmpVal.u);
         }
 
-        FxValue_AssignAndInvokeCall(a1->uiMovie, "SetSelectedMarker", (Provider*)&args1, nullptr);
+        FxValue_AssignAndInvokeCall(menu->uiMovie, "SetSelectedMarker", (Provider*)&args1, nullptr);
 
         CRT_EHVectorDestructorIterator(args1.vals, 0x18, 2, (void (*)(void*))GFxValue_Release);
         args1.vtbl = vtbl_14196f398;
         CRT_EHVectorDestructorIterator(args0.vals, 0x18, 1, (void (*)(void*))GFxValue_Release);
     }
 
-    if (selectedIdx != a1->selectedMarker) {
-        a1->selectedMarker = selectedIdx;
+    if (selectedIdx != menu->selectedMarker) {
+        menu->selectedMarker = selectedIdx;
         GFxVal descObj;
         descObj.obj = nullptr;
         descObj.type = 0;
         if (selectedIdx >= 0) {
-            bool isObj = (a1->mapMovie.type & 0x8f) == 8;
-            if (GFxValue_ObjectInterface_GetMember((void**)a1->mapMovie.objectInterface, (VObj*)a1->mapMovie.value, "MarkerDescriptionObj", (char*)&descObj, isObj)) {
-                MapMarker_SetMarkerDescription(&descObj, &a1->mapMarkers, a1->selectedMarker, a1->uiMovie);
+            bool isObj = (menu->mapMovie.type & 0x8f) == 8;
+            if (GFxValue_ObjectInterface_GetMember((void**)menu->mapMovie.objectInterface, (VObj*)menu->mapMovie.value, "MarkerDescriptionObj", (char*)&descObj, isObj)) {
+                MapMarker_SetMarkerDescription(&descObj, &menu->mapMarkers, menu->selectedMarker, menu->uiMovie);
             }
         }
         if (descObj.type & 0x40) {
@@ -418,7 +419,7 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
     GFxVal youAreHere;
     youAreHere.obj = nullptr;
     youAreHere.type = 0;
-    void* movie = a1->uiMovie;
+    void* movie = menu->uiMovie;
     if ((*(bool (**)(void*, GFxVal*, const char*))(*(uint64_t*)movie + 0x88))(movie, &youAreHere, "WorldMap.YouAreHereMarker")) {
         if ((youAreHere.type & 0x8f) == 8) {
             DisplayInfo dinfo;

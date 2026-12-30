@@ -68,7 +68,7 @@ extern "C" void* vtbl_1417e16e8[];
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void sub_141279990(void* self, void* source);
-extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, void* source);  // 1412ea760
+extern "C" void** BSTSmartPointer_assign_MakeShared(void** dest, void* source);  // 1412ea760
 extern "C" void* std_shared_ptr_assign_8eec0(void** dest, void** src);  // 14058eec0
 extern "C" void ReallocInsertElem16(StdVec* vec, SharedPair* pos, SharedPair* val);  // 141265350
 extern "C" void std_Sort_unchecked_79630(SharedPair* first, SharedPair* last, int64_t count, uint8_t pred);  // 141279630

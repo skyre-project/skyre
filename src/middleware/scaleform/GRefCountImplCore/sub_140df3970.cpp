@@ -46,8 +46,8 @@ extern "C" char DAT_141a2aa40[];
 extern "C" char DAT_141a3be08[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140df3970(Struct_140df3970_self* a1, GFxLoadStates* pls /* src: GUESS (medium) */, unsigned id /* src: GUESS (medium) */) {
-    Struct_140df3970_self* self = a1;
+extern "C" void* sub_140df3970(Struct_140df3970_self* loadTask /* src: GUESS (medium) */, GFxLoadStates* pls /* src: GUESS (medium) */, unsigned id /* src: GUESS (medium) */) {
+    Struct_140df3970_self* self = loadTask;
     self->ThisTaskId = id;
     self->__vftable = GRefCountImplCore_vftable;
     self->__vftable = GFxTask_vftable;
@@ -61,7 +61,7 @@ extern "C" void* sub_140df3970(Struct_140df3970_self* a1, GFxLoadStates* pls /* 
     EnterCriticalSection((LPCRITICAL_SECTION)&loaderImpl->LoadProcessesLock_cs);
     Struct_140df3970_v7* loadProcesses = (Struct_140df3970_v7*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x18u, 0);
     if (loadProcesses)
-        loadProcesses->unk10 = a1;
+        loadProcesses->unk10 = loadTask;
     else
         loadProcesses = nullptr;
     void* reloadedLoadProcesses = loaderImpl->LoadProcesses;
@@ -70,5 +70,5 @@ extern "C" void* sub_140df3970(Struct_140df3970_self* a1, GFxLoadStates* pls /* 
     ((Struct_140df3970_unk38*)loaderImpl->LoadProcesses)->unk08 = loadProcesses;
     loaderImpl->LoadProcesses = loadProcesses;
     LeaveCriticalSection((LPCRITICAL_SECTION)&loaderImpl->LoadProcessesLock_cs);
-    return a1;
+    return loadTask;
 }

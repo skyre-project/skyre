@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" bool GDelegatedFile_IsValid_f96c0(char* self, int idx, unsigned int a3, void* a4);  // 140cf96c0
+extern "C" bool GDelegatedFile_IsValid_f96c0(char* self, int idx, unsigned int buttonId, void* nameBuffer);  // 140cf96c0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 
@@ -40,8 +40,9 @@ struct Bucket {
 };
 }
 
-extern "C" bool sub_140cefd90(ControlMap* a1, char** key /* src: GUESS (low) */, int a3, void* a4) {
-    intptr_t idx = a3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140cefd90(ControlMap* a1, char** key /* src: GUESS (low) */, int deviceIndex /* src: GUESS (medium) */, void* callbackArg /* src: GUESS (medium) */) {
+    intptr_t idx = deviceIndex;
     Entry local;
     bool result;
     for (unsigned int i = 0;; ++i) {
@@ -60,16 +61,16 @@ extern "C" bool sub_140cefd90(ControlMap* a1, char** key /* src: GUESS (low) */,
                 break;
             if (cur->str == *key) {
                 BSFixedString_assign_b11e0(&local.str, &cur->str);
-                uint32_t v8 = cur->field8;
-                local.field8 = v8;
+                uint32_t eventFlags = cur->field8;
+                local.field8 = eventFlags;
                 local.fieldC = cur->fieldC;
                 local.fieldD = cur->fieldD;
                 local.fieldE = cur->fieldE;
                 local.field10 = cur->field10;
-                if ((uint8_t)v8 == 0xFF)
+                if ((uint8_t)eventFlags == 0xFF)
                     break;
                 result = true;
-                GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, v8, a4);
+                GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, eventFlags, callbackArg);
                 return result;
             }
             ++cur;

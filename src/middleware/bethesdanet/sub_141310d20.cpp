@@ -2,15 +2,15 @@
 // sub_141310d20: invoke-and-clear a {obj, invoker} pair; zero obj slot; return call result or null invoker.
 #include <windows.h>
 
-extern "C" void* sub_141310d20(void** a1) {
+extern "C" void* sub_141310d20(void** self /* src: GUESS (high) */) {
     try {
-        void* (*fn)(void*) = (void* (*)(void*))a1[1];
+        void* (*fn)(void*) = (void* (*)(void*))self[1];
         if (fn) {
-            void* r = fn(*a1);
-            *a1 = 0;
+            void* r = fn(*self);
+            *self = 0;
             return r;
         }
-        *a1 = 0;
+        *self = 0;
         return fn;
     } catch (...) {
         throw;

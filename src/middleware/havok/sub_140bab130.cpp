@@ -59,12 +59,12 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 
-extern "C" void sub_140bab130(Struct_140bab130_a1* options /* src: GUESS (medium) */, hkpPhysicsSystemWithContacts* a2, hkpWorld* a3, hkpSaveContactPointsUtil__EntitySelector* sel /* src: GUESS (low) */) {
-    ++a3->criticalOperationsLockCount;
+extern "C" void sub_140bab130(Struct_140bab130_a1* options /* src: GUESS (medium) */, hkpPhysicsSystemWithContacts* physSys /* src: GUESS (medium) */, hkpWorld* world /* src: GUESS (medium) */, hkpSaveContactPointsUtil__EntitySelector* sel /* src: GUESS (low) */) {
+    ++world->criticalOperationsLockCount;
 
-    int idx = a2->contacts.size - 1;
+    int idx = physSys->contacts.size - 1;
     for (long long i = idx; i >= 0; --idx, --i) {
-        Struct_140bab130* item = (Struct_140bab130*)((unsigned char**)a2->contacts.data)[i];
+        Struct_140bab130* item = (Struct_140bab130*)((unsigned char**)physSys->contacts.data)[i];
         Struct_140bab130_bodyA* bodyA;
         Struct_140bab130_bodyB* bodyB;
         if (item->unk30) {
@@ -82,15 +82,15 @@ extern "C" void sub_140bab130(Struct_140bab130_a1* options /* src: GUESS (medium
                 void* pair = hkAgentNnMachine_FindAgent(&bodyA->unk20, &bodyB->unk20);
                 if (pair) {
                     if (item->unk160 != 0x103) {
-                        sub_140bae970(a3->collisionInput, item);
+                        sub_140bae970(world->collisionInput, item);
                     }
-                    unsigned char ok = hkpSaveContactPointsUtil_deserializeCollisionEntry((unsigned char*)options, (unsigned char*)item, (char*)bodyA, (char*)bodyB, (long long)a3->collisionInput, pair);
+                    unsigned char ok = hkpSaveContactPointsUtil_deserializeCollisionEntry((unsigned char*)options, (unsigned char*)item, (char*)bodyA, (char*)bodyB, (long long)world->collisionInput, pair);
                     if (options->unk00 && ok) {
-                        RefObj** arr = (RefObj**)a2->contacts.data;
+                        RefObj** arr = (RefObj**)physSys->contacts.data;
                         hkReferencedObject_RemoveReference(arr[i]);
-                        int newCount = --a2->contacts.size;
+                        int newCount = --physSys->contacts.size;
                         if (newCount != idx) {
-                            RefObj** arr2 = (RefObj**)a2->contacts.data;
+                            RefObj** arr2 = (RefObj**)physSys->contacts.data;
                             arr2[i] = arr2[newCount];
                         }
                     }
@@ -99,12 +99,12 @@ extern "C" void sub_140bab130(Struct_140bab130_a1* options /* src: GUESS (medium
         }
     }
 
-    if (--a3->criticalOperationsLockCount == 0 && (unsigned char)a3->blockExecutingPendingOperations == 0) {
-        if (a3->pendingOperationsCount) {
-            hkpWorld_executePendingOperations((char*)a3);
+    if (--world->criticalOperationsLockCount == 0 && (unsigned char)world->blockExecutingPendingOperations == 0) {
+        if (world->pendingOperationsCount) {
+            hkpWorld_executePendingOperations((char*)world);
         }
-        if (a3->pendingOperationQueueCount == 1 && a3->pendingBodyOperationsCount) {
-            hkpWorld_executePendingBodyOperations((char*)a3);
+        if (world->pendingOperationQueueCount == 1 && world->pendingBodyOperationsCount) {
+            hkpWorld_executePendingBodyOperations((char*)world);
         }
     }
 }

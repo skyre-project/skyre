@@ -17,7 +17,7 @@ static_assert(offsetof(Struct_1413f8850_record, unk58) == 0x58, "unk58");
 }
 
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
-extern "C" void std_Destroy_range_0x60_f43f0(void* a1, void* a2);  // 1413f43f0
+extern "C" void std_Destroy_range_0x60_f43f0(void* a1, void* last);  // 1413f43f0
 
 extern "C" void* sub_1413f8850(void* first /* src: GUESS (high) */, Struct_1413f8850_record* end /* src: GUESS (high) */,
                                void* dest /* src: GUESS (high) */, void* alloc /* src: GUESS (high) */) {

@@ -71,9 +71,9 @@ struct ScaleGridData {
 
 extern "C" void GASPagedStack_GASValue_32_PopPage(GASPagedStack_GASValue_32* p);  // 140cf69d0
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
-extern "C" bool GASValue_ToBool(void* p1, GASEnvironment* environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(void* operand, GASEnvironment* environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(void* v, GASEnvironment* env);  // 140d0e090
-extern "C" long long GASEnvironment_FindTargetByValue(void* self, unsigned char* value, void* pfmt, void* a4);  // 140d24e70
+extern "C" long long GASEnvironment_FindTargetByValue(void* self, unsigned char* value, void* pfmt, void* errorExtra);  // 140d24e70
 extern "C" long long GASPagedStack_GASValue_32_Pop3(GASPagedStack_GASValue_32* self);  // 140d2c850
 extern "C" void GFxMovieRoot_DragState_InitCenterDelta(void* self, bool flag);  // 140d4a890
 

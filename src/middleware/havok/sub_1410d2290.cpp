@@ -9,15 +9,15 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkbStateChooser* sub_1410d2290(hkbStateChooser* a1, char a2) {
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x10);
-        return a1;
+extern "C" hkbStateChooser* sub_1410d2290(hkbStateChooser* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+    *(void**)self = hkBaseObject_vftable;
+    if ((freeFlags & 1) == 0)
+        return self;
+    if ((freeFlags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(self, 0x10);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
+    unsigned short w = self->memSizeAndFlags;
     unsigned int v;
     if (w == 0xFFFF)
         v = 0x10;
@@ -25,6 +25,6 @@ extern "C" hkbStateChooser* sub_1410d2290(hkbStateChooser* a1, char a2) {
         v = w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(a1, v);
-    return a1;
+    obj->blockFree(self, v);
+    return self;
 }

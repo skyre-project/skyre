@@ -52,14 +52,15 @@ struct UrlBuf {
 };
 }
 
-extern "C" void* sub_14139f530(void* a1v, Handle* a2, long long* a3, unsigned char* a4, const wchar_t* a5) {
-  char* a1 = (char*)a1v;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_14139f530(void* a1v, Handle* sessionHandle /* src: GUESS (low) */, long long* idRange /* src: GUESS (low) */, unsigned char* globalFlag /* src: GUESS (low) */, const wchar_t* contentType /* src: GUESS (low) */) {
+  char* self = (char*)a1v;
   struct { char val; char has; } opt;
   int state = 0;
-  opt.has = a4[1];
-  if (opt.has) opt.val = a4[0];
-  long long ids_begin = a3[0];
-  long long ids_count = a3[1];
+  opt.has = globalFlag[1];
+  if (opt.has) opt.val = globalFlag[0];
+  long long ids_begin = idRange[0];
+  long long ids_count = idRange[1];
   UrlBuf url;
   long long* path = bnet_Url_Url_WithFlags(&url, str_walletUserWallets, 0x26);
   state = 1;
@@ -96,7 +97,7 @@ extern "C" void* sub_14139f530(void* a1v, Handle* a2, long long* a3, unsigned ch
   opt.has = 0;
   const char* ptext = (const char*)path[0];
   if (path[2] == path[0]) ptext = (const char*)(path + 4);
-  CALL(bnet_Wallet_ListWalletsRequest_Base_ctor(a1, 0x13, ptext, 0, a5, 0, 0));
+  CALL(bnet_Wallet_ListWalletsRequest_Base_ctor(self, 0x13, ptext, 0, contentType, 0, 0));
   if (url.p) {
     if (g_bnet_ModDetails_dtor_pItem) {
       if (g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(url.p);
@@ -105,21 +106,21 @@ extern "C" void* sub_14139f530(void* a1v, Handle* a2, long long* a3, unsigned ch
     url.len = 0;
     url.cap = 0;
   }
-  *(void**)a1 = DAT_141b01680;
-  bnet_Request_AddStandardHeaders(a1);
+  *(void**)self = DAT_141b01680;
+  bnet_Request_AddStandardHeaders(self);
   Handle h;
   h.obj = 0;
   h.ctrl = 0;
-  CtrlBlock* c = a2->ctrl;
+  CtrlBlock* c = sessionHandle->ctrl;
   if (c) {
     _InterlockedIncrement(&c->use);
-    c = a2->ctrl;
+    c = sessionHandle->ctrl;
   }
-  h.obj = a2->obj;
+  h.obj = sessionHandle->obj;
   h.ctrl = c;
-  bnet_Request_AddSessionToken(a1, &h, 0);
-  CALL(sub_1413d4070(a1));
-  CtrlBlock* rel = a2->ctrl;
+  bnet_Request_AddSessionToken(self, &h, 0);
+  CALL(sub_1413d4070(self));
+  CtrlBlock* rel = sessionHandle->ctrl;
   if (rel) {
     if (_InterlockedExchangeAdd(&rel->use, -1) == 1) {
       ((void (*)(CtrlBlock*))rel->vtbl[0])(rel);
@@ -127,6 +128,6 @@ extern "C" void* sub_14139f530(void* a1v, Handle* a2, long long* a3, unsigned ch
         ((void (*)(CtrlBlock*))rel->vtbl[1])(rel);
     }
   }
-  if (a4[1]) a4[1] = 0;
-  return a1;
+  if (globalFlag[1]) globalFlag[1] = 0;
+  return self;
 }

@@ -60,7 +60,7 @@ struct Rel {
     }
 };
 }
-extern "C" void hkpConstraintListener_dtor_50f70(void* a1);  // 141050f70
+extern "C" void hkpConstraintListener_dtor_50f70(void* self);  // 141050f70
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 

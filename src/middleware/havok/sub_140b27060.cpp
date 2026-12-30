@@ -19,32 +19,33 @@ extern "C" long long hkbCombineTransformsModifierUtils_modifyInternal(void* a, v
 extern "C" char DAT_141864da0[];
 extern "C" char DAT_1418ea790[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b27060(hkbCombineTransformsModifier* p) {
     unsigned char unkB2 = p->invertResult;
     int needsFlip = 0;
-    __m128 v3 = *(__m128*)&p->leftTranslation;
+    __m128 leftTrans = *(__m128*)&p->leftTranslation;
     __m128 leftRotation = *(__m128*)&p->leftRotation;
     int invertsRight = unkB2 != 0;
     if ((p->invertLeftTransform != 0) != invertsRight) {
-        v3 = _mm_xor_ps(v3, *(const __m128*)kMask_AllS);
+        leftTrans = _mm_xor_ps(leftTrans, *(const __m128*)kMask_AllS);
         leftRotation = _mm_xor_ps(leftRotation, *(const __m128*)kMask_SSS0);
     }
     bool keepsLeft = p->invertRightTransform == 0;
-    __m128 v14 = leftRotation;
+    __m128 leftRot = leftRotation;
     __m128 translation = *(__m128*)&p->rightRotation;
     needsFlip = !keepsLeft;
-    __m128 v15 = v3;
+    __m128 leftPos = leftTrans;
     __m128 rightRotation = *(__m128*)&p->rightTranslation;
     if (needsFlip != invertsRight) {
         rightRotation = _mm_xor_ps(rightRotation, *(const __m128*)kMask_AllS);
         translation = _mm_xor_ps(translation, *(const __m128*)kMask_SSS0);
     }
-    __m128 v12 = translation;
+    __m128 rightTrans = translation;
     long long unk60 = (long long)((Struct_140b27060_p_2*)p)->unk60;
-    __m128 v13 = rightRotation;
+    __m128 rightRot = rightRotation;
     long long unk50 = (long long)((Struct_140b27060_p_2*)p)->unk50;
     if (unkB2)
-        return hkbCombineTransformsModifierUtils_modifyInternal(&v13, &v12, &v15, &v14, unk50, unk60);
+        return hkbCombineTransformsModifierUtils_modifyInternal(&rightRot, &rightTrans, &leftPos, &leftRot, unk50, unk60);
     else
-        return hkbCombineTransformsModifierUtils_modifyInternal(&v15, &v14, &v13, &v12, unk50, unk60);
+        return hkbCombineTransformsModifierUtils_modifyInternal(&leftPos, &leftRot, &rightRot, &rightTrans, unk50, unk60);
 }

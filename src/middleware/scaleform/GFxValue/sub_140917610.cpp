@@ -11,30 +11,31 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, in
 extern "C" unsigned char GFxValue_ObjectInterface_HasMember(void* a, char* b, const char* key, bool r);  // 140cf5ef0
 extern "C" void GFxValue_ObjectInterface_DeleteMember(void* a, char* b, const char* key, bool r);  // 140cf4dd0
 
-extern "C" long long sub_140917610(CraftingSubMenus__EnchantConstructMenu* enchantConstructMenu, long long a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140917610(CraftingSubMenus__EnchantConstructMenu* enchantConstructMenu, long long form /* src: GUESS (high) */) {
     unsigned r = (enchantConstructMenu->itemInfo.type & 0x8Fu) - 6;
     if (r <= 2) {
-        if (a2) {
-            ItemCard_SetForm(enchantConstructMenu->itemCard, a2);
+        if (form) {
+            ItemCard_SetForm(enchantConstructMenu->itemCard, form);
         } else {
-            // splitlocal_fix: retail stack record rsp+0x38..0x44 {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x38..0x44 {valueData +0x0, v9 +0x8} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v8[0x8 + 0x18];
             using slf_v8_t0 = long long;
-            slf_v8_t0& v8 = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x8 + 0x0);
-            static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+            slf_v8_t0& valueData = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x8 + 0x0);
+            static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: valueData overruns its retail slot");
             using slf_v8_t1 = volatile int;
             slf_v8_t1& valueType = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x8 + 0x8);
             static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
-            v8 = 0;
+            valueData = 0;
             valueType = 3;
             // GFxValue member +0x10 (retail keeps it in the record; as a separate local the callee read garbage and wrote past the record)
             long long& pobj = *reinterpret_cast<long long*>(slf_v8 + 0x8 + 0x10);
             pobj = 0;
             ItemCard* o = enchantConstructMenu->itemCard;
             GFxValue_ObjectInterface_SetMember((void**)o->obj.objectInterface, (char*)o->obj.value, "type",
-                                               &v8, (o->obj.type & 0x8F) == 8);
+                                               &valueData, (o->obj.type & 0x8F) == 8);
             if (valueType & 0x40)
-                GFxValue_ObjectInterface_ObjectRelease((void*)v8, (char*)&v8, (int*)pobj);
+                GFxValue_ObjectInterface_ObjectRelease((void*)valueData, (char*)&valueData, (int*)pobj);
         }
         if (!enchantConstructMenu->showsItemCardName) {
             ItemCard* itemCard = enchantConstructMenu->itemCard;

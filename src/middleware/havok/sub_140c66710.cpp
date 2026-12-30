@@ -65,25 +65,26 @@ extern "C" void* DAT_1420bce08;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" __m128i* hkDataObject_getHandle(void** self, __m128i* a2);  // 140c5adb0
-extern "C" char* hkDataObject_getClass(char** a1, char* a2);  // 140c5ae00
+extern "C" char* hkDataObject_getClass(char** implRef, char* a2);  // 140c5ae00
 extern "C" void hkDataClass_dtor(void* a1);  // 140c5b3e0
 extern "C" void* sub_140c5b450(char* a);
-extern "C" long long hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_clear(void* a1);  // 140c665f0
+extern "C" long long hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_clear(void* table);  // 140c665f0
 extern "C" void BSTHashMap_Clear_665c0(void* self);  // 140c665c0
 extern "C" void hkRefPtr_Release(void* self);  // 140c5aa10
-extern "C" void Copier_addObjectToDo(Struct_140c66710* a1, void* a2, void* a3);  // 140c67ff0
-extern "C" void Copier_markAsDone(Struct_140c66710* self, void* a2, void* a3, unsigned int a4);  // 140c67630
-extern "C" int Copier_processPointersAndAllocations(Struct_140c66710* a1, void* a2);  // 140c677f0
+extern "C" void Copier_addObjectToDo(Struct_140c66710* copier, void* outRec, void* keyIn);  // 140c67ff0
+extern "C" void Copier_markAsDone(Struct_140c66710* self, void* keyIn, void* a3, unsigned int extraFlag);  // 140c67630
+extern "C" int Copier_processPointersAndAllocations(Struct_140c66710* copier, void* pending);  // 140c677f0
 extern "C" void hkDataObjectToNative_allocateObject(void* a1, void* a2, void* a3, void* a4);  // 140cba850
 extern "C" void hkDataObjectToNative_fillNativeMembers(void* a1, void* destination, void* dataObject, void* pending);  // 140cbaa00
 
-extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) */, __m128i* a2, char** object /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) */, __m128i* resultOut /* src: GUESS (medium) */, char** object /* src: GUESS (low) */) {
     char buffer[16];
     Buf26 memberInfo;
     ArrPair arrPair;
-    __m128i v19;
+    __m128i nullHandle;
     Ctx17 nativeContext;
     __m128i copiedObject;
     __m128i sourceKey;
@@ -105,15 +106,15 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
     hkArrayUtil_reserve((void***)&hkContainerTempAllocator_s_alloc, &arrPair.a, 0x20, 0x20);
 
     *(uint16_t*)&((Struct_140c66710_sourceKey*)(&sourceKey))->unk08 = 0x101;
-    *(void**)&sourceKey = &v19;
-    v19 = _mm_setzero_si128();
+    *(void**)&sourceKey = &nullHandle;
+    nullHandle = _mm_setzero_si128();
 
     __m128i* handle = hkDataObject_getHandle((void**)object, &copiedObject);
     Copier_addObjectToDo(self, &sourceKey, handle);
 
     int unk08 = self->unk08;
     if (!unk08) {
-        *a2 = v19;
+        *resultOut = nullHandle;
         goto LABEL_15;
     }
 
@@ -136,14 +137,14 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
             (*(void(__fastcall**)(void*, Buf26*, __m128i*))(*(void***)sourceClassObject + 10))(sourceClassObject, &memberInfo, &sourceKey);
             hkDataObjectToNative_allocateObject(&nativeContext, &copiedObject, &memberInfo, &arrPair.a);
 
-            void* p16 = *(void**)&copiedObject;
-            if (!p16) {
+            void* copiedPtr = *(void**)&copiedObject;
+            if (!copiedPtr) {
                 break;
             }
 
             unsigned int copyIndex = 0xFFFFFFFF;
             Struct_140c66710_v13* lastAllocation = &arrPair.b.data[arrPair.b.size - 1];
-            if (lastAllocation->unk00 == p16) {
+            if (lastAllocation->unk00 == copiedPtr) {
                 copyIndex = lastAllocation->unk08;
             }
 
@@ -164,7 +165,7 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
 
         unk08 = self->unk08;
         if (!unk08) {
-            *a2 = v19;
+            *resultOut = nullHandle;
             goto LABEL_15;
         }
     }
@@ -172,8 +173,8 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
     hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_clear(&self->unk10);
     self->unk08 = 0;
     BSTHashMap_Clear_665c0(&self->unk38);
-    *(uint64_t*)a2 = 0;
-    *((uint64_t*)a2 + 1) = 0;
+    *(uint64_t*)resultOut = 0;
+    *((uint64_t*)resultOut + 1) = 0;
     hkRefPtr_Release(&memberInfo);
 
 LABEL_15:
@@ -194,5 +195,5 @@ LABEL_15:
             (arrPair.a.capAndFlags & 0x3FFFFFFF) << 5);
     }
 
-    return a2;
+    return resultOut;
 }

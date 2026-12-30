@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_141263540_s) == 0x90, "Struct_141263540_s layout");
 extern "C" void FixedString_Append_702c0(void*, void*, unsigned long long);  // 1412702c0
 extern "C" void FixedString_Append_71060(void*, void*, unsigned long long);  // 141271060
 
-extern "C" __int64 sub_141263540(__int64 a1, Struct_141263540_s* s) {
-    Struct_141263540_p* p = (Struct_141263540_p*)a1;
+extern "C" __int64 sub_141263540(__int64 dest /* src: GUESS (medium) */, Struct_141263540_s* s) {
+    Struct_141263540_p* p = (Struct_141263540_p*)dest;
     try {
         p->unk00 = 0;
         p->unk08 = 0;
@@ -90,5 +90,5 @@ extern "C" __int64 sub_141263540(__int64 a1, Struct_141263540_s* s) {
     } catch (...) {
         throw;
     }
-    return a1;
+    return dest;
 }

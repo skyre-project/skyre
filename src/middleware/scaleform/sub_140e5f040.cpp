@@ -70,12 +70,12 @@ __forceinline void StreamRead(Stream* s, void* dst, uint64_t sz) {
 }
 }  // namespace
 
-extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */, Stream* a2, unsigned int version /* src: GUESS (low) */) {
+extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */, Stream* stream /* src: GUESS (medium) */, unsigned int version /* src: GUESS (low) */) {
     if (version < 9)
         return;
 
     unsigned int count1 = 0;
-    StreamRead(a2, &count1, 4);
+    StreamRead(stream, &count1, 4);
     unsigned int n1 = count1;
     uint64_t rem1 = count1;
     GArrayData_Resize_5f940((unsigned long long*)&stats->unk10, count1);
@@ -83,15 +83,15 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */,
         uint64_t off = 0;
         do {
             uint64_t f0 = 0;
-            StreamRead(a2, &f0, 8);
+            StreamRead(stream, &f0, 8);
             char* base = (char*)stats->unk10;
             int f1 = 0;
             *(uint64_t*)(base + off) = f0;
-            StreamRead(a2, &f1, 4);
+            StreamRead(stream, &f1, 4);
             base = (char*)stats->unk10;
             uint64_t f2 = 0;
             ((Struct_140e5f040_base*)((char*)base + off))->unk08 = f1;
-            StreamRead(a2, &f2, 8);
+            StreamRead(stream, &f2, 8);
             base = (char*)stats->unk10;
             off += 0x18;
             *(uint64_t*)(base + off - 8) = f2;
@@ -100,7 +100,7 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */,
     }
 
     unsigned int count2 = 0;
-    StreamRead(a2, &count2, 4);
+    StreamRead(stream, &count2, 4);
     if (count2) {
         uint64_t key = 0;
         unsigned long long val = 0;
@@ -110,17 +110,17 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */,
         pair[1] = &val;
         do {
             uint64_t ktmp = 0;
-            StreamRead(a2, &ktmp, 8);
+            StreamRead(stream, &ktmp, 8);
             key = ktmp;
             GString_ctor_fc9d0(&val);
 
             unsigned int strLen = 0;
-            StreamRead(a2, &strLen, 4);
+            StreamRead(stream, &strLen, 4);
             if (strLen) {
                 uint64_t remChars = strLen;
                 do {
                     char ch = 0;
-                    StreamRead(a2, &ch, 1);
+                    StreamRead(stream, &ch, 1);
                     GString_AppendChar(&val, (unsigned int)(int)ch);
                     --remChars;
                 } while (remChars);

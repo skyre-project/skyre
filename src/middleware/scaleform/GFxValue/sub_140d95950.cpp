@@ -78,62 +78,63 @@ static_assert(sizeof(Vec) == 0x18, "Vec");
 static_assert(sizeof(Elem) == 0x20, "Elem");
 }
 
-extern "C" char sub_140d95950(GFxEditTextCharacter* a1, int a2, int a3) {
-    long long rsi = a2;
-    Struct_140d95950_rbp* rbp = (Struct_140d95950_rbp*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)a1->__vftable)->GetMovieRoot)(a1);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low) */, int startIndex /* src: GUESS (low) */, int expectedSerial /* src: GUESS (low) */) {
+    long long rsi = startIndex;
+    Struct_140d95950_rbp* rbp = (Struct_140d95950_rbp*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)(textField);
     if (!rbp) return 1;
-    Struct_140d8f0a0* r9 = (Struct_140d8f0a0*)a1->unk118;
+    Struct_140d8f0a0* r9 = (Struct_140d8f0a0*)textField->unk118;
     Struct_140d95950_rcx* rcx = (Struct_140d95950_rcx*)r9->unk180;
     if (!rcx) return 1;
     if (((*(char*)&rcx->unk88 & 1) != 0) && ((rcx->unk88 >> 1) & 1) == 0) return 1;
-    if (a1->unk1B0 != a3) return 1;
+    if (textField->unk1B0 != expectedSerial) return 1;
     {
-        Pos v20;
-        Pos v21;
-        Vec v22;
+        Pos startPos;
+        Pos endPos;
+        Vec valueArray;
         Elem e1;
         Elem e2;
-        char* arr = (char*)a1->unk1A0;
+        char* arr = (char*)textField->unk1A0;
         if (arr) {
-            Struct_140d95950_r* r = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(arr, &v20, rsi);
+            Struct_140d95950_r* r = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(arr, &startPos, rsi);
             long long idx = r->unk08;
             if (idx < 0 || (unsigned long long)idx >= r->unk00->unk08) {
                 int e = G_towupper(rsi);
                 int f = G_towlower(rsi);
                 if ((int)rsi != e) f = e;
                 rsi = f;
-                Struct_140d95950_r* r2 = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(a1->unk1A0, &v21, f);
+                Struct_140d95950_r* r2 = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(textField->unk1A0, &endPos, f);
                 long long idx2 = r2->unk08;
                 if (idx2 < 0 || (unsigned long long)idx2 >= r2->unk00->unk08)
                     return 0;
             }
         }
-        v22.cap = 0;
+        valueArray.cap = 0;
         e1.k = 4;
         e1.v = 2;
-        v22.p = 0;
-        v22.n = 0;
-        GArrayDataBase_GASValue_ResizeNoConstruct(&v22, &v22, 1);
-        long long rbx = v22.n;
-        GASValue_ctor_0b700(v22.p - 0x20 + 0x20 * rbx, (char*)&e1);
+        valueArray.p = 0;
+        valueArray.n = 0;
+        GArrayDataBase_GASValue_ResizeNoConstruct(&valueArray, &valueArray, 1);
+        long long rbx = valueArray.n;
+        GASValue_ctor_0b700(valueArray.p - 0x20 + 0x20 * rbx, (char*)&e1);
         GASValue_dtor((char*)&e1);
         e2.k = 4;
         e2.v = rsi;
-        GArrayDataBase_GASValue_ResizeNoConstruct(&v22, &v22, rbx + 1);
-        GASValue_ctor_0b700(v22.p - 0x20 + 0x20 * v22.n, (char*)&e2);
+        GArrayDataBase_GASValue_ResizeNoConstruct(&valueArray, &valueArray, rbx + 1);
+        GASValue_ctor_0b700(valueArray.p - 0x20 + 0x20 * valueArray.n, (char*)&e2);
         GASValue_dtor((char*)&e2);
         Struct_140d4aca0* obj = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(&rbp->unk2510, 4);
         obj->unk08 = 4;
-        ++a1->RefCount;
+        ++textField->RefCount;
         char* t = (char*)obj->unk10;
         if (t) GRefCountNTSImpl_Release(t);
-        obj->unk10 = a1;
+        obj->unk10 = textField;
         t = (char*)obj->unk18;
         if (t) GRefCountNTSImpl_Release(t);
         obj->unk18 = 0;
         obj->unk48 = (void*)&GFxEditTextCharacter_KeyProcessing;
-        GArray_GASValue_assign(&obj->unk50, &v22);
-        GArray_GASValue_2_GArrayDefaultPolicy_dtor(&v22);
+        GArray_GASValue_assign(&obj->unk50, &valueArray);
+        GArray_GASValue_2_GArrayDefaultPolicy_dtor(&valueArray);
     }
     return 1;
 }

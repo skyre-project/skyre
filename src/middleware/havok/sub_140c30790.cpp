@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140c30790_shape) == 0x48, "Struct_140c30790_shape la
 
 extern "C" unsigned int DAT_14325a844;  // hkMemoryRouter TLS index
 
-extern "C" float** hkPredGskAgent3_sepNormal(float*** self, int64_t a2, unsigned char* cache, __m128* a4);  // 140c2f850
+extern "C" float** hkPredGskAgent3_sepNormal(float*** self, int64_t a2, unsigned char* cache, __m128* contactOut);  // 140c2f850
 extern "C" void hkpGskCache_init(void* a, long long b, void* c, void* d);  // 140c95760
 extern "C" float hkpCylinderShape_GetCylRadius(char* a);  // 140b42a40
 extern "C" void* hkpCapsuleShape_ctor_3b6e0(void* self, const __m128* vertexA, const __m128* vertexB, float radius);  // 140b3b6e0
@@ -78,20 +78,20 @@ static_assert(offsetof(GskTemp, out) == 0x20, "gsk temp");
 
 }  // namespace
 
-extern "C" float sub_140c30790(Struct_140c2fc10* a1, char* a2, unsigned char* a3) {
+extern "C" float sub_140c30790(Struct_140c2fc10* fatPair /* src: GUESS (medium) */, char* a2, unsigned char* agentState /* src: GUESS (medium) */) {
     InputCopy c;
-    c.m60 = *(__m128*)((Struct_140c30790_a1*)a1)->unk60;
-    c.m30 = *(__m128*)((Struct_140c30790_a1*)a1)->unk30;
-    c.m40 = *(__m128*)((Struct_140c30790_a1*)a1)->unk40;
-    c.m50 = *(__m128*)((Struct_140c30790_a1*)a1)->unk50;
-    c.q[0] = (char*)a1->unk00;
-    c.q[1] = (char*)a1->unk08;
-    c.q[2] = (char*)a1->unk10;
-    c.q[3] = (char*)a1->unk18;
-    c.q[4] = (char*)a1->unk20;
-    c.f70 = a1->unk70;
-    c.m80 = *(__m128*)((Struct_140c30790_a1*)a1)->unk80;
-    unsigned char fl = a3[0xb];
+    c.m60 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk60;
+    c.m30 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk30;
+    c.m40 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk40;
+    c.m50 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk50;
+    c.q[0] = (char*)fatPair->unk00;
+    c.q[1] = (char*)fatPair->unk08;
+    c.q[2] = (char*)fatPair->unk10;
+    c.q[3] = (char*)fatPair->unk18;
+    c.q[4] = (char*)fatPair->unk20;
+    c.f70 = fatPair->unk70;
+    c.m80 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk80;
+    unsigned char fl = agentState[0xb];
     int capsule[2] = {fl & 1, fl & 2};
     CdBody** slots[2] = {(CdBody**)&c.q[0], (CdBody**)&c.q[1]};
     CdBody* saved[2] = {0, 0};
@@ -122,7 +122,7 @@ extern "C" float sub_140c30790(Struct_140c2fc10* a1, char* a2, unsigned char* a3
         }
     }
     GskTemp t;
-    hkpGskCache_init(t.entry, *(long long*)c.q[0], *(void**)c.q[1], ((Struct_140c30790_a1*)a1)->unk30);
+    hkpGskCache_init(t.entry, *(long long*)c.q[0], *(void**)c.q[1], ((Struct_140c30790_a1*)fatPair)->unk30);
     hkPredGskAgent3_sepNormal((float***)&c, (int64_t)a2, t.entry, &t.out);
     for (int i = 0; i < 2; ++i) {
         CdBody* s = saved[i];

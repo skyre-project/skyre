@@ -46,8 +46,9 @@ extern "C" char DAT_141b580c4[];
 extern "C" char* GFxTimelineSnapshot_RemoveAtIndex(GFxTimelineSnapshot* self, long long idx);  // 140d64eb0
 extern "C" char* GFxTimelineSnapshot_Add(GFxTimelineSnapshot* self, int id);
 
-extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsigned short a2, GFxTimelineSnapshot* object /* src: GUESS (low) */) {
-    int v4 = a2;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsigned short depth /* src: GUESS (low) */, GFxTimelineSnapshot* object /* src: GUESS (low) */) {
+    int searchDepth = depth;
     Struct_140d5f4c0_result* result = (Struct_140d5f4c0_result*)(*(char* (**)(char*, const char*))(*(char**)removeTag + 0x38))(removeTag, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t);
     long long unk30 = object->unk30;
     unsigned long long tagIndex = 0;
@@ -58,7 +59,7 @@ extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsign
             long long halfCount = unk30 >> 1;
             long long middleIndex = halfCount + insertPosition;
             result = (Struct_140d5f4c0_result*)unk28[middleIndex];
-            if (v4 >= result->unk14) {
+            if (searchDepth >= result->unk14) {
                 insertPosition = middleIndex + 1;
                 unk30 = unk30 + (-1LL - halfCount);
             } else {
@@ -68,7 +69,7 @@ extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsign
         if (insertPosition) {
             Struct_140d5f4c0_v12* snapshotElement = (Struct_140d5f4c0_v12*)unk28[insertPosition - 1];
             long long innerIndex = insertPosition - 1;
-            if (snapshotElement->unk14 == v4) {
+            if (snapshotElement->unk14 == searchDepth) {
                 if (snapshotElement) {
                     if (snapshotElement->unk60) {
                         result = (Struct_140d5f4c0_result*)GFxTimelineSnapshot_RemoveAtIndex(object, insertPosition - 1);
@@ -98,9 +99,9 @@ extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsign
         }
     }
     if (!object->unk60) {
-        result = (Struct_140d5f4c0_result*)GFxTimelineSnapshot_Add(object, v4);
+        result = (Struct_140d5f4c0_result*)GFxTimelineSnapshot_Add(object, searchDepth);
         result->unk61 |= 2;
-        result->unk14 = v4;
+        result->unk14 = searchDepth;
         result->unk60 = 3;
     }
     return (char*)result;

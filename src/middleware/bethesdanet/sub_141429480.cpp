@@ -32,9 +32,9 @@ struct FixedVectorDouble8 {
 extern "C" int bnet_JsonNode_ReadDoubleArray(char* root, char* path, FixedVectorDouble8* a3);  // 141426420
 
 }  // namespace
-extern "C" unsigned int sub_141429480(char*** a1, char* path /* src: GUESS (medium) */, FixedVectorDouble8* a3) {
+extern "C" unsigned int sub_141429480(char*** context /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, FixedVectorDouble8* out /* src: GUESS (medium) */) {
     FixedVectorDouble8 tmp;
-    int err = bnet_JsonNode_ReadDoubleArray(**a1, path, &tmp);
+    int err = bnet_JsonNode_ReadDoubleArray(**context, path, &tmp);
     unsigned int res;
     if (err == 0) {
         res = 0;
@@ -52,27 +52,27 @@ extern "C" unsigned int sub_141429480(char*** a1, char* path /* src: GUESS (medi
         }
     }
 
-    if (a3) {
-        if (a3->begin != a3->end)
-            a3->end = a3->begin;
-        a3->size = 0;
+    if (out) {
+        if (out->begin != out->end)
+            out->end = out->begin;
+        out->size = 0;
         if (tmp.begin == tmp.end) {
             unsigned long long n = tmp.size;
             if (n)
-                memcpy(a3->buf, tmp.buf, n * 8);
-            a3->size = n;
+                memcpy(out->buf, tmp.buf, n * 8);
+            out->size = n;
         } else {
-            if (a3 != &tmp) {
-                if (a3->begin && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr(a3->begin);
-                a3->begin = tmp.begin;
-                a3->end = tmp.end;
-                a3->cap = tmp.cap;
+            if (out != &tmp) {
+                if (out->begin && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+                    g_bnet_ModDetails_dtor_ptr(out->begin);
+                out->begin = tmp.begin;
+                out->end = tmp.end;
+                out->cap = tmp.cap;
                 tmp.begin = nullptr;
                 tmp.end = nullptr;
                 tmp.cap = nullptr;
             }
-            a3->size = tmp.size;
+            out->size = tmp.size;
         }
     }
     return res;

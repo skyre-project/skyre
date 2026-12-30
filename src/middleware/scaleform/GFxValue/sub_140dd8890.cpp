@@ -65,6 +65,7 @@ struct Point2F {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* point /* src: GUESS (medium) */, GFxCharacter__TopMostParams* characterTopMostParams) {
     typedef bool (*VFunc20)(void*);
     typedef char* (*VFuncA8)(void*);
@@ -116,12 +117,12 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
     while (true) {
         Struct_140dd8890_v13* buttonRecord = &((Struct_140dd8890_v13*)unk110->unk28)[wideIndex];
         if (buttonRecord->unk50 != 0x40000 && (buttonRecord->unk5C & 1) != 0 && wideIndex < self->unk128) {
-            Struct_140dd8890_v15* v15 = (Struct_140dd8890_v15*)((char**)self->unk120)[wideIndex];
-            if (v15) {
-                mat1 = *(Matrix2D*)&v15->Matrix_1;
-                if (GFxASCharacter_IsUsedAsMask(v15, true)) {
-                    long long perspective3D = GFxCharacter_GetPerspective3D((char*)v15, 1);
-                    long long view3D = GFxCharacter_GetView3D((char*)v15, 1);
+            Struct_140dd8890_v15* childCharacter = (Struct_140dd8890_v15*)((char**)self->unk120)[wideIndex];
+            if (childCharacter) {
+                mat1 = *(Matrix2D*)&childCharacter->Matrix_1;
+                if (GFxASCharacter_IsUsedAsMask(childCharacter, true)) {
+                    long long perspective3D = GFxCharacter_GetPerspective3D((char*)childCharacter, 1);
+                    long long view3D = GFxCharacter_GetView3D((char*)childCharacter, 1);
                     if (perspective3D) {
                         Struct_140dd8890_r* r = (Struct_140dd8890_r*)(*(VFuncA8*)(*(char**)self + 0xA8))(self);
                         r->unk120 = perspective3D;
@@ -131,7 +132,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
                         r->unk128 = view3D;
                     }
                     NiMatrix4_SetIdentity(mat3d);
-                    GFxCharacter_GetWorldMatrix3D(v15, mat3d);
+                    GFxCharacter_GetWorldMatrix3D(childCharacter, mat3d);
                     Struct_140dd8890_r1* r1 = (Struct_140dd8890_r1*)(*(VFuncA8*)(*(char**)self + 0xA8))(self);
                     r1->unk130 = mat3d;
                     char* r2 = (*(VFuncA8*)(*(char**)self + 0xA8))(self);
@@ -141,7 +142,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
                     pt1.x = ptTemp.x;
                     pt1.y = ptTemp.y;
                 }
-                if ((*(VFunc88*)(*(char**)v15 + 0x88))(v15, &pt1.x, true))
+                if ((*(VFunc88*)(*(char**)childCharacter + 0x88))(childCharacter, &pt1.x, true))
                     return self;
             }
         }

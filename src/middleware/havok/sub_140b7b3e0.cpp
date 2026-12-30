@@ -48,21 +48,22 @@ struct Struct_140b7b3e0_v5 {
 };
 static_assert(sizeof(Struct_140b7b3e0_v5) == 0x8, "Struct_140b7b3e0_v5 layout");
 }
-extern "C" __int64 sub_140b7b3e0(hkpPhantomBroadPhaseListener* a1 /* src: LE_MAP */, Struct_140b7b3e0_a2* a2) {
-    Struct_140b7b3e0_rcx* rcx = (Struct_140b7b3e0_rcx*)a2->unk00;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140b7b3e0(hkpPhantomBroadPhaseListener* a1 /* src: LE_MAP */, Struct_140b7b3e0_a2* pairIn /* src: GUESS (medium) */) {
+    Struct_140b7b3e0_rcx* rcx = (Struct_140b7b3e0_rcx*)pairIn->unk00;
     __int64 result;
     if (((char*)rcx)[4] == 2) {
         Struct_140b7b3e0_rax* rax = (Struct_140b7b3e0_rax*)((char*)rcx + rcx->unk05);
         char* obj = (char*)rax + rax->unk20;
-        Struct_140b7b3e0_r8* r8 = (Struct_140b7b3e0_r8*)a2->unk08;
+        Struct_140b7b3e0_r8* r8 = (Struct_140b7b3e0_r8*)pairIn->unk08;
         char* arg = (char*)r8 + r8->unk05;
         result = (*(__int64 (**)(void*, void*))(*(char**)obj + 0x50))(obj, arg);
     }
-    Struct_140b7b3e0_v5* v5 = (Struct_140b7b3e0_v5*)a2->unk08;
-    if (v5->unk04 == 2) {
-        Struct_140b7b3e0_rax* rax = (Struct_140b7b3e0_rax*)((char*)v5 + v5->unk05);
+    Struct_140b7b3e0_v5* rightRec = (Struct_140b7b3e0_v5*)pairIn->unk08;
+    if (rightRec->unk04 == 2) {
+        Struct_140b7b3e0_rax* rax = (Struct_140b7b3e0_rax*)((char*)rightRec + rightRec->unk05);
         char* obj = (char*)rax + rax->unk20;
-        Struct_140b7b3e0_r8* r8 = (Struct_140b7b3e0_r8*)a2->unk00;
+        Struct_140b7b3e0_r8* r8 = (Struct_140b7b3e0_r8*)pairIn->unk00;
         char* arg = (char*)r8 + r8->unk05;
         return (*(__int64 (**)(void*, void*))(*(char**)obj + 0x50))(obj, arg);
     }

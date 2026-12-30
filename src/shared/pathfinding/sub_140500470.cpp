@@ -300,17 +300,17 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
             aim[2] = az;
             if (probe3) {
                 const float k = 0.70710677f;
-                float p1y = ax * k + ay * k;
-                float p1x = ax * k - ay * k;
-                float p2y = ay * k - ax * k;
-                float p2x = ay * k + ax * k;
+                float leftY = ax * k + ay * k;
+                float leftX = ax * k - ay * k;
+                float rightY = ay * k - ax * k;
+                float rightX = ay * k + ax * k;
                 float z = step * az + cur[2];
                 float P1[3], P2[3], P3[3];
-                P1[0] = cur[0] + p1x * step;
-                P1[1] = cur[1] + p1y * step;
+                P1[0] = cur[0] + leftX * step;
+                P1[1] = cur[1] + leftY * step;
                 P1[2] = z;
-                P2[0] = cur[0] + p2x * step;
-                P2[1] = cur[1] + p2y * step;
+                P2[0] = cur[0] + rightX * step;
+                P2[1] = cur[1] + rightY * step;
                 P2[2] = z;
                 P3[0] = cur[0] + ax * step;
                 P3[1] = cur[1] + ay * step;
@@ -330,13 +330,13 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
                 bool take = false;
                 if (P1[2] >= P2[2]) {
                     if (!(P2[2] >= P3[2])) {
-                        aim[0] = p2x;
-                        aim[1] = p2y;
+                        aim[0] = rightX;
+                        aim[1] = rightY;
                         take = true;
                     }
                 } else if (!(P1[2] >= P3[2])) {
-                    aim[0] = p1x;
-                    aim[1] = p1y;
+                    aim[0] = leftX;
+                    aim[1] = leftY;
                     take = true;
                 }
                 if (take) {

@@ -81,7 +81,7 @@ extern "C" __m128 DAT_1417f3db0;
 extern "C" __m128 DAT_141864da0;
 
 // sub_140c56dc0  name: hkpExtendedMeshShape::hkpExtendedMeshShape  // src: EXE (RTTI hkpExtendedMeshShape; stores its vtable into this last (constructor), in no vtable slot)
-char* hkpExtendedMeshShape::ctor(float value /* src: GUESS (low) */, int a3) {
+char* hkpExtendedMeshShape::ctor(float value /* src: GUESS (low) */, int subpartBits /* src: GUESS (medium) */) {
     SKD_FN(140c56dc0);
     hkpShapeCollection_ctor((char*)this, (char*)0xE, (char*)1);
     ((Struct_140c56dc0_this*)this)->unk00 = (void*)hkpExtendedMeshShape_vftable;
@@ -107,7 +107,7 @@ char* hkpExtendedMeshShape::ctor(float value /* src: GUESS (low) */, int a3) {
     this->weldingInfo.capacityAndFlags = 0x80000000;
     this->triangleRadius = value;
     *(unsigned long long*)&this->defaultCollisionFilterInfo = 0;
-    this->numBitsForSubpartIndex = a3;
+    this->numBitsForSubpartIndex = subpartBits;
     this->materialClass = 0;
     this->weldingType = 6;
     (*(__m128*)&this->aabbHalfExtents.x) = *(__m128*)kVec4_Neg3p40282e38;
@@ -117,21 +117,21 @@ char* hkpExtendedMeshShape::ctor(float value /* src: GUESS (low) */, int a3) {
 
 // sub_140c57830  name: hkpExtendedMeshShape::SetWeldingInfo  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xc of hkpShapeCollection; the name our header has for it from CommonLib; LE: setWeldingInfo)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Recomputes per-slot offsets when dirty, grows the 16-bit index array as needed, and stores a3 at the slot for a2.
-void hkpExtendedMeshShape::setWeldingInfo(int a2, short a3) {
+// Recomputes per-slot offsets when dirty, grows the 16-bit index array as needed, and stores weldInfo at the slot for a2.
+void hkpExtendedMeshShape::setWeldingInfo(int a2, short weldInfo /* src: GUESS (medium) */) {
     SKD_FN(140c57830);
     if (this->weldingInfo.size == 0) {
         int size = 0;
         int index = 0;
         if (this->trianglesSubparts.size > 0) {
             long long data = (long long)this->trianglesSubparts.data;
-            long long v9 = 0;
+            long long subpartByte = 0;
             do {
-                ((Struct_140c57830_v9*)((char*)v9 + data))->unk4C = size;
-                v9 += 0xA0;
+                ((Struct_140c57830_v9*)((char*)subpartByte + data))->unk4C = size;
+                subpartByte += 0xA0;
                 data = (long long)this->trianglesSubparts.data;
                 ++index;
-                size += *(int*)(v9 + data - 0x78);
+                size += *(int*)(subpartByte + data - 0x78);
             } while (index < this->trianglesSubparts.size);
         }
         if ((this->weldingInfo.capacityAndFlags & 0x3FFFFFFF) < size)
@@ -139,10 +139,10 @@ void hkpExtendedMeshShape::setWeldingInfo(int a2, short a3) {
         int capacity = this->weldingInfo.capacityAndFlags & 0x3FFFFFFF;
         if (capacity < size) {
             int doubledCapacity = 2 * capacity;
-            int v12 = size;
+            int reserveCount = size;
             if (size < doubledCapacity)
-                v12 = doubledCapacity;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&this->weldingInfo, v12, 2);
+                reserveCount = doubledCapacity;
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&this->weldingInfo, reserveCount, 2);
         }
         this->weldingInfo.size = size;
     }
@@ -151,17 +151,17 @@ void hkpExtendedMeshShape::setWeldingInfo(int a2, short a3) {
         unsigned int hi = ((unsigned int)a2 & 0x7FFFFFFFu) >> (32 - s);
         int lo = (int)((0xFFFFFFFFu >> s) & (unsigned int)a2);
         int off = ((Struct_hkpExtendedMeshShape_trianglesSubparts_data_el*)this->trianglesSubparts.data)[hi].unk4C + lo;
-        ((short*)this->weldingInfo.data)[off] = a3;
+        ((short*)this->weldingInfo.data)[off] = weldInfo;
     }
 }
 
 // sub_140c57980  name: hkpExtendedMeshShape::InitWeldingInfo  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xb of hkpShapeCollection; the name our header has for it from CommonLib; LE: initWeldingInfo)
 // Updates mode at +0x130 and resizes or deallocates the array at +0x120.
-void hkpExtendedMeshShape::initWeldingInfo(int a2) {
+void hkpExtendedMeshShape::initWeldingInfo(int newType /* src: GUESS (medium) */) {
     SKD_FN(140c57980);
     int total = 0;
-    this->weldingType = (uint8_t)a2;
-    if (a2 == 6) {
+    this->weldingType = (uint8_t)newType;
+    if (newType == 6) {
         int cap = this->weldingInfo.capacityAndFlags;
         this->weldingInfo.size = 0;
         if (cap >= 0) {
@@ -198,50 +198,52 @@ void hkpExtendedMeshShape::initWeldingInfo(int a2) {
 }
 
 // sub_140c580f0  name: hkpExtendedMeshShape::getAabbImpl  // src: HAVOK_SDK (vtable slot 0x7 of hkpExtendedMeshShape, declared by hkpShape: void getAabbImpl(void* localToWorld, float tolerance, hkAabb* out))
+// locals: src: GUESS (confidence: high) (named from their use)
 // Transforms a bounding box by a transform matrix and outputs min/max extents.
-void hkpExtendedMeshShape::getAabbImpl(void* a2__p, float a3, void* a4__p) {
+void hkpExtendedMeshShape::getAabbImpl(void* a2__p, float tolerance /* src: GUESS (high) */, void* a4__p) {
     SKD_FN(140c580f0);
-    const __m128* a1 = (const __m128*)this;
-    const __m128* a2 = (const __m128*)a2__p;
-    __m128* a4 = (__m128*)a4__p;
+    const __m128* shape = (const __m128*)this;
+    const __m128* localToWorld = (const __m128*)a2__p;
+    __m128* aabbOut = (__m128*)a4__p;
     __m128 mask = kMask_AllA_copy2;
-    __m128 pad = _mm_set_ss(a3);
-    __m128 ext = a1[0xD];
-    __m128 e1 = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0x55), a2[1]), mask);
-    __m128 e0 = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0x00), a2[0]), mask);
-    __m128 e2 = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0xAA), a2[2]), mask);
+    __m128 pad = _mm_set_ss(tolerance);
+    __m128 ext = shape[0xD];
+    __m128 e1 = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0x55), localToWorld[1]), mask);
+    __m128 e0 = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0x00), localToWorld[0]), mask);
+    __m128 e2 = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0xAA), localToWorld[2]), mask);
     pad = _mm_shuffle_ps(pad, pad, 0x00);
     __m128 half = _mm_add_ps(_mm_add_ps(e0, e1), _mm_add_ps(e2, pad));
 
-    __m128 ctr = a1[0xE];
-    __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0x55), a2[1]);
-    __m128 c0 = _mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0x00), a2[0]);
-    __m128 c2 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0xAA), a2[2]), a2[3]);
+    __m128 ctr = shape[0xE];
+    __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0x55), localToWorld[1]);
+    __m128 c0 = _mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0x00), localToWorld[0]);
+    __m128 c2 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0xAA), localToWorld[2]), localToWorld[3]);
     __m128 center = _mm_add_ps(_mm_add_ps(c0, c1), c2);
 
-    a4[0] = _mm_add_ps(_mm_xor_ps(half, kMask_AllS), center);
-    a4[1] = _mm_add_ps(center, half);
+    aabbOut[0] = _mm_add_ps(_mm_xor_ps(half, kMask_AllS), center);
+    aabbOut[1] = _mm_add_ps(center, half);
 }
 
 // sub_140c58580  name: hkpExtendedMeshShape::calcSizeForSpu  // src: HAVOK_SDK (vtable slot 0x6 of hkpExtendedMeshShape, declared by hkpShape: std::int32_t calcSizeForSpu(hkpShape__CalcSizeForSpuInput* input, std::int32_t spuBufferSizeLeft))
-int hkpExtendedMeshShape::calcSizeForSpu_140c58580(void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+int hkpExtendedMeshShape::calcSizeForSpu_140c58580(void* sizeInput /* src: GUESS (medium) */) {
     SKD_FN(140c58580);
-    hkpExtendedMeshShape* a1 = this;
+    hkpExtendedMeshShape* shape = this;
     // Nested table scan: vcall +0x30 per entry, range-check result against flag-derived limit.
-    hkpExtendedMeshShape* self = (hkpExtendedMeshShape*)a1;
-    int v2 = 0;
+    hkpExtendedMeshShape* self = (hkpExtendedMeshShape*)shape;
+    int subpartIdx = 0;
     if (self->shapesSubparts.size <= 0)
         return 0x150;
     long long i = 0;
     for (;;) {
-        int v6 = 0;
-        Struct_140c58580_v7* v7 = (Struct_140c58580_v7*)((char*)self->shapesSubparts.data + i);
-        if (v7->unk30 > 0) {
-            long long v8 = 0;
+        int childIdx = 0;
+        Struct_140c58580_v7* subpartRec = (Struct_140c58580_v7*)((char*)self->shapesSubparts.data + i);
+        if (subpartRec->unk30 > 0) {
+            long long byteOff = 0;
             for (;;) {
-                char* obj = *(char**)(v7->unk28 + v8);
-                int r = (*(int (**)(void*, void*, int))(*(char**)obj + 0x30))(obj, a2, 0x100);
-                unsigned m = v7->unk5C & 0xc0ffffffu;
+                char* obj = *(char**)(subpartRec->unk28 + byteOff);
+                int r = (*(int (**)(void*, void*, int))(*(char**)obj + 0x30))(obj, sizeInput, 0x100);
+                unsigned m = subpartRec->unk5C & 0xc0ffffffu;
                 int lim;
                 if (m != 0) {
                     lim = 0x180;
@@ -252,13 +254,13 @@ int hkpExtendedMeshShape::calcSizeForSpu_140c58580(void* a2) {
                 }
                 if (r < 0 || r > lim)
                     return -1;
-                ++v6;
-                v8 += 8;
-                if (v6 >= v7->unk30)
+                ++childIdx;
+                byteOff += 8;
+                if (childIdx >= subpartRec->unk30)
                     break;
             }
         }
-        if (++v2 >= self->shapesSubparts.size)
+        if (++subpartIdx >= self->shapesSubparts.size)
             return 0x150;
         i += 0x60;
     }

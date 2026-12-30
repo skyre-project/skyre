@@ -4,9 +4,9 @@
 extern "C" void std_vector_Tidy_8a250(void* p);  // 14128a250
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void sub_141289000(char** a1) {
-    char* last = a1[1];
-    for (char* i = *a1; i != last; i += 0x78) {
+extern "C" void sub_141289000(char** holder /* src: GUESS (medium) */) {
+    char* last = holder[1];
+    for (char* i = *holder; i != last; i += 0x78) {
         std_vector_Tidy_8a250(i + 0x50);
         FreeBlockAndNull((void**)(i + 0x28));
     }

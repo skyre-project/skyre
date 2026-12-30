@@ -310,7 +310,7 @@ extern "C" void sub_140d81db0(void* a, void* b, unsigned long long n);
 extern "C" long long GFxLogBase_GFxLog_LogWarning(long long a, const char* fmt, ...);  // 140d816c0
 extern "C" void GFxMovieDefImpl_BindTaskData_ResolveImport(char* a, Struct_140d82580* b, char* c, unsigned long long* d, char e);  // 140d82150
 extern "C" long long* GFxLoaderImpl_CreateMovie_LoadState_f4840(char* self, long long location, unsigned int loadFlags, long long** loadStack, unsigned long long memoryArena);  // 140df4840
-extern "C" void* GFxLoadStates_CloneForImport(char* a1);  // 140df8880
+extern "C" void* GFxLoadStates_CloneForImport(char* loadStates);  // 140df8880
 extern "C" void GFxResourceBinding_GetResourceData_Locked_153d0(GFxResourceBinding* a, void* b, unsigned c);  // 140e153d0
 
 extern "C" char DAT_141a2e238[];
@@ -422,13 +422,13 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                     Struct_140d82580* implAddRef = (Struct_140d82580*)GFxMovieDefImpl_BindTaskData_GetMovieDefImplAddRef((char*)A->pBindData);
                     if (implAddRef) {
                         void* o = &implAddRef->unk18;
-                        void* v20 = ((void* (*)(void*, unsigned))(((void**)implAddRef->unk18))[0x18 / 8])(o, 0x13);
-                        if (!v20) {
+                        void* fontLibRef = ((void* (*)(void*, unsigned))(((void**)implAddRef->unk18))[0x18 / 8])(o, 0x13);
+                        if (!fontLibRef) {
                             GFxResource_Release_07fb0((void**)implAddRef);
                             needLoad = true;
                         } else {
                             GFxMovieDefImpl_BindTaskData_ResolveImportThroughFontLib(A->pBindData, pimport);
-                            RefCountImpl_Release(v20);
+                            RefCountImpl_Release(fontLibRef);
                             GFxResource_Release_07fb0((void**)implAddRef);
                         }
                     }
@@ -499,17 +499,17 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                         if (clone) RefCountImpl_Release(clone);
                         return 4;
                     }
-                    char* v30 = (char*)A->pBindData;
-                    char recursive = (*(char**)&((GFxMovieDefImpl*)movie)->pBindData == v30);
-                    if (*(char**)&((GFxMovieDefImpl*)movie)->pBindData == v30) {
-                        Struct_140d7dcb0_v32* v32 = (Struct_140d7dcb0_v32*)pls->unk18;
-                        if (v32) {
-                            GFxLogBase_GFxLog_LogWarning((long long)&v32->unk18, "Warning: Self recursive import detected in '%s'\n",
+                    char* bindDataPtr = (char*)A->pBindData;
+                    char recursive = (*(char**)&((GFxMovieDefImpl*)movie)->pBindData == bindDataPtr);
+                    if (*(char**)&((GFxMovieDefImpl*)movie)->pBindData == bindDataPtr) {
+                        Struct_140d7dcb0_v32* warnSink = (Struct_140d7dcb0_v32*)pls->unk18;
+                        if (warnSink) {
+                            GFxLogBase_GFxLog_LogWarning((long long)&warnSink->unk18, "Warning: Self recursive import detected in '%s'\n",
                                                          ((GString__DataDesc*)(pimport->unk18 & ~3ULL))->Data);
-                            v30 = (char*)A->pBindData;
+                            bindDataPtr = (char*)A->pBindData;
                         }
                     }
-                    GFxMovieDefImpl_BindTaskData_ResolveImport(v30, pimport, (char*)movie, (unsigned long long*)pls, recursive);
+                    GFxMovieDefImpl_BindTaskData_ResolveImport(bindDataPtr, pimport, (char*)movie, (unsigned long long*)pls, recursive);
                     Struct_140d82580* progressHandler = (Struct_140d82580*)(((Struct_140d7dcb0_x10*)(*(char**)&pls->unk10))->unk28);
                     if (progressHandler) {
                         char* implAddRef = GFxMovieDefImpl_BindTaskData_GetMovieDefImplAddRef((char*)A->pBindData);
@@ -602,10 +602,10 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
         arr[0] = 0;
         arr[1] = 0;
         arr[2] = 0;
-        Struct_140d7dcb0_v50* v50 = frameData->unk20;
+        Struct_140d7dcb0_v50* fontList = frameData->unk20;
         do {
             unsigned char frozen = unk30->Frozen;
-            unsigned unk10 = v50->unk10;
+            unsigned unk10 = fontList->unk10;
             unsigned long long pdata[2];
             pdata[0] = 0;
             pdata[1] = 0;
@@ -626,24 +626,24 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
             if (heldBinding) {
                 unsigned long long newFontCount = arr[1] + 1;
                 bool grow = true;
-                unsigned long long v60 = 0;
+                unsigned long long newCapacity = 0;
                 if (newFontCount >= arr[1]) {
                     if (newFontCount < arr[2])
                         grow = false;
                     else
-                        v60 = newFontCount + (newFontCount >> 2);
+                        newCapacity = newFontCount + (newFontCount >> 2);
                 } else {
                     if (newFontCount >= (arr[2] >> 1))
                         grow = false;
                     else
-                        v60 = arr[1] + 1;
+                        newCapacity = arr[1] + 1;
                 }
-                if (grow) sub_140d81db0(arr, arr, v60);
+                if (grow) sub_140d81db0(arr, arr, newCapacity);
                 arr[1] = newFontCount;
                 *(unsigned long long*)(arr[0] + 8 * newFontCount - 8) = heldBinding;
                 if (pdata[0]) GFxResource_Release_07fb0((void**)pdata[0]);
             }
-            v50 = v50->unk18;
+            fontList = fontList->unk18;
             ++index;
         } while (index < frameData->unk08);
         if (arr[1]) {
@@ -660,12 +660,12 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
 
     *(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkEC = frameData->unk04;
     if (++*(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkE8 == 1) {
-        GFxMovieDefImpl__BindTaskData* v64 = A->pBindData;
-        unsigned v65 = v64->BindState | 0x100;
-        if (v64) setStateLocked((char*)v64, v65);
+        GFxMovieDefImpl__BindTaskData* bindDataCopy = A->pBindData;
+        unsigned stateBits = bindDataCopy->BindState | 0x100;
+        if (bindDataCopy) setStateLocked((char*)bindDataCopy, stateBits);
     }
-    GFxMovieDefImpl__BindTaskData* v68 = A->pBindData;
-    if (v68->BindingFrame == ((unsigned (*)(void*))VT(*(char**)&A->pDataDef, 0x50))(A->pDataDef)) {
+    GFxMovieDefImpl__BindTaskData* bindDataCurrent = A->pBindData;
+    if (bindDataCurrent->BindingFrame == ((unsigned (*)(void*))VT(*(char**)&A->pDataDef, 0x50))(A->pDataDef)) {
         *(unsigned*)&((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unkEC = *(unsigned*)&((Struct_140d7dcb0_x40_b*)(((Struct_140d7dcb0_x40_d*)(*(char**)&A->pDataDef))->unk40))->unk50;
         if (A->pImagePacker) {
             GFxMovieDefImpl__BindTaskData* lockedBindData = A->pBindData;
@@ -683,9 +683,9 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
             if (imagePacker) ((void (*)(void*))VT(imagePacker, 0x20))(imagePacker);
         }
         ((Struct_140d7dcb0_x38*)(*(char**)&A->pBindData))->unk70 = 1;
-        GFxMovieDefImpl__BindTaskData* v72 = A->pBindData;
-        unsigned v73 = (v72->BindState & 0xFFFFFDF0) | 0x202;
-        if (v72) setStateLocked((char*)v72, v73);
+        GFxMovieDefImpl__BindTaskData* finalBindData = A->pBindData;
+        unsigned finalState = (finalBindData->BindState & 0xFFFFFDF0) | 0x202;
+        if (finalBindData) setStateLocked((char*)finalBindData, finalState);
     }
 
     char* progressListener = (char*)pls->unk28;

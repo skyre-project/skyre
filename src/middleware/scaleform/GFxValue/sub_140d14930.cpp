@@ -95,6 +95,7 @@ struct MemVal {
     int i;
 };
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d14930(GASObject* self, GASStringContext* stringContext, GASObjectInterface__MemberVisitor* pvisitor, unsigned visitFlags, GASObjectInterface* instance) {
     char* curSelf = 0;
     void** holder;
@@ -127,10 +128,10 @@ extern "C" void sub_140d14930(GASObject* self, GASStringContext* stringContext, 
         if ((ch & 1) == 0 || (visitFlags & 4) != 0) {
             typedef void (*VisitFn)(char*, void*, void*, unsigned);
             if (ent->unk20 == 0xa) {
-                alignas(8) unsigned char v25_ff[0x20];  // frame_fix: retail frame object v25 (v25), class 20
+                alignas(8) unsigned char v25_ff[0x20];  // frame_fix: retail frame object visitedValue (visitedValue), class 20
                 typedef MemVal v25_ff_t;
-                v25_ff_t& v25 = *reinterpret_cast<v25_ff_t*>(v25_ff + 0x0);
-                v25.type = 0;
+                v25_ff_t& visitedValue = *reinterpret_cast<v25_ff_t*>(v25_ff + 0x0);
+                visitedValue.type = 0;
                 if ((visitFlags & 8) == 0) {
                     char* visitedObject;
                     if (instance) {
@@ -141,10 +142,10 @@ extern "C" void sub_140d14930(GASObject* self, GASStringContext* stringContext, 
                             visitedObject = (char*)self;
                     }
                     typedef void (*GetFn)(char*, void*, void*, MemVal*);
-                    (*(GetFn*)(*(char**)visitedObject + 0x58))(visitedObject, stringContext, &ent->unk18, &v25);
+                    (*(GetFn*)(*(char**)visitedObject + 0x58))(visitedObject, stringContext, &ent->unk18, &visitedValue);
                 }
-                (*(VisitFn*)(*(char**)pvisitor + 8))((char*)pvisitor, (char*)&((Struct_140d14930_140d14930_el*)(*holder))[idx].unk18[0], &v25, ch);
-                GASValue_dtor(&v25);
+                (*(VisitFn*)(*(char**)pvisitor + 8))((char*)pvisitor, (char*)&((Struct_140d14930_140d14930_el*)(*holder))[idx].unk18[0], &visitedValue, ch);
+                GASValue_dtor(&visitedValue);
             } else {
                 (*(VisitFn*)(*(char**)pvisitor + 8))((char*)pvisitor, &ent->unk18, &ent->unk20, ch);
             }

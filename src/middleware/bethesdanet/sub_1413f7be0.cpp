@@ -16,15 +16,15 @@ struct Elem5A8 {
 };
 }
 
-extern "C" Elem5A8* sub_1413f7be0(Elem5A8** a1, Elem5A8* place /* src: GUESS (medium) */, long long item /* src: GUESS (medium) */) {
-    Elem5A8* first = a1[0];
+extern "C" Elem5A8* sub_1413f7be0(Elem5A8** items /* src: GUESS (medium) */, Elem5A8* place /* src: GUESS (medium) */, long long item /* src: GUESS (medium) */) {
+    Elem5A8* first = items[0];
     intptr_t off = place - first;
-    intptr_t old_size = a1[1] - first;
+    intptr_t old_size = items[1] - first;
     if (old_size == 0x2D4279A2A6E520LL)
         std_vector_Xlen_74280();
 
     uint64_t new_size = (uint64_t)old_size + 1;
-    uint64_t old_cap = a1[2] - first;
+    uint64_t old_cap = items[2] - first;
     uint64_t half = old_cap >> 1;
     uint64_t new_cap;
     if (old_cap <= 0x2D4279A2A6E520ULL - half) {
@@ -41,9 +41,9 @@ extern "C" Elem5A8* sub_1413f7be0(Elem5A8** a1, Elem5A8* place /* src: GUESS (me
         Elem5A8* ins = new_vec + off;
         bnet_Mods_MediaInfo_MediaInfo_Move((long long)ins, item);
 
-        Elem5A8* last = a1[1];
+        Elem5A8* last = items[1];
         if (place == last) {
-            Elem5A8* src = a1[0];
+            Elem5A8* src = items[0];
             if (src != last) {
                 intptr_t delta = (char*)new_vec - (char*)src;
                 do {
@@ -52,14 +52,14 @@ extern "C" Elem5A8* sub_1413f7be0(Elem5A8** a1, Elem5A8* place /* src: GUESS (me
                 } while (src != last);
             }
         } else {
-            Elem5A8* src = a1[0];
+            Elem5A8* src = items[0];
             if (src != place) {
                 intptr_t delta = (char*)new_vec - (char*)src;
                 do {
                     bnet_Mods_MediaInfo_MediaInfo_Move((long long)((char*)src + delta), (long long)src);
                     ++src;
                 } while (src != place);
-                last = a1[1];
+                last = items[1];
             }
             if (place != last) {
                 intptr_t delta = (char*)(ins + 1) - (char*)place;
@@ -74,6 +74,6 @@ extern "C" Elem5A8* sub_1413f7be0(Elem5A8** a1, Elem5A8* place /* src: GUESS (me
         throw;
     }
 
-    std_vector_Change_array_02670((char*)a1, (char*)new_vec, new_size, new_cap);
-    return a1[0] + off;
+    std_vector_Change_array_02670((char*)items, (char*)new_vec, new_size, new_cap);
+    return items[0] + off;
 }

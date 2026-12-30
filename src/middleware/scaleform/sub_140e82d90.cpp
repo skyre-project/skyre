@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140e82d90_a1) == 0x18, "Struct_140e82d90_a1 layout")
 }
 extern "C" void GArrayPagedBase_allocatePage_2bf20(void* vec, unsigned long long idx);  // 140e2bf20
 extern "C" double crt_sqrt(double x);  // 1415a9a9e: sqrt
-extern "C" void GStroker_calcArc(void* a1, void* a2, float cx, float cy, float dx1, float dy1, float dx2, float dy2);  // 140e827a0
+extern "C" void GStroker_calcArc(void* arcSpec, void* pointBuffer, float cx, float cy, float dx1, float dy1, float dx2, float dy2);  // 140e827a0
 extern "C" long long GStroker_calcMiter(void* a1, void* a2, const float* a3, const float* a4, const float* a5,
                                         float f6, float f7, float f8, float f9, int mode, float f11, float f12, float f13);
 

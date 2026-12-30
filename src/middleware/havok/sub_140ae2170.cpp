@@ -12,26 +12,27 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkbBoolVariableSequencedData* sub_140ae2170(hkbBoolVariableSequencedData* a1, char a2) {
-    int n = a1->samples.capacityAndFlags;
-    a1->samples.size = 0;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbBoolVariableSequencedData* sub_140ae2170(hkbBoolVariableSequencedData* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    int n = self->samples.capacityAndFlags;
+    self->samples.size = 0;
     if (n >= 0) {
         unsigned sz = ((unsigned)n & 0x3fffffffu) << 3;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->samples.data, sz);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->samples.data, sz);
     }
-    a1->samples.data = 0;
-    a1->samples.capacityAndFlags = 0x80000000u;
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 0x28u);
-        return a1;
+    self->samples.data = 0;
+    self->samples.capacityAndFlags = 0x80000000u;
+    *(void**)self = hkBaseObject_vftable;
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, unsigned))crt_global_delete)(self, 0x28u);
+        return self;
     }
-    unsigned short v5 = a1->memSizeAndFlags;
-    unsigned v6 = (v5 == 0xFFFF) ? 0x28u : (unsigned)v5;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned allocSize = (memSize == 0xFFFF) ? 0x28u : (unsigned)memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

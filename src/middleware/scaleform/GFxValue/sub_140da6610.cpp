@@ -27,14 +27,15 @@ extern "C" void* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GASRectangleObject_GetProperties_a8cf0(char* p, long long q, void* out);  // 140da8cf0
 extern "C" void GASRectangleObject_SetProperties_a9780(char* p, long long q, void* out);  // 140da9780
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140da6610(GASFnCall* fnCall) {
     char buffer[32];
-    char v15[32];
-    v15[0] = 0;
+    char xArgValue[32];
+    xArgValue[0] = 0;
     buffer[0] = 0;
     if (fnCall->NArgs > 0) {
-        void* v3 = GASFnCall_Arg((char*)fnCall, 0);
-        GASValue_assign((unsigned char*)v15, (unsigned char*)v3);
+        void* xArgument = GASFnCall_Arg((char*)fnCall, 0);
+        GASValue_assign((unsigned char*)xArgValue, (unsigned char*)xArgument);
         if (fnCall->NArgs > 1) {
             void* secondArgument = GASFnCall_Arg((char*)fnCall, 1);
             GASValue_assign((unsigned char*)buffer, (unsigned char*)secondArgument);
@@ -43,22 +44,22 @@ extern "C" long long sub_140da6610(GASFnCall* fnCall) {
     if (GASFnCall_CheckThisPtr((void**)fnCall, 0x11)) {
         unsigned long long thisPtr = (unsigned long long)fnCall->ThisPtr;
         long long environment = (long long)fnCall->Env;
-        char* v7 = (char*)(thisPtr - 0x20);
+        char* rectBase = (char*)(thisPtr - 0x20);
         if (!thisPtr)
-            v7 = 0;
+            rectBase = 0;
         double q[4] = {0.0, 0.0, 0.0, 0.0};
-        GASRectangleObject_GetProperties_a8cf0(v7, environment, q);
+        GASRectangleObject_GetProperties_a8cf0(rectBase, environment, q);
         double deltaY = GASValue_ToNumber((Val*)buffer, (char*)fnCall->Env);
-        double deltaX = GASValue_ToNumber((Val*)v15, (char*)fnCall->Env);
+        double deltaX = GASValue_ToNumber((Val*)xArgValue, (char*)fnCall->Env);
         long long reloadedEnvironment = (long long)fnCall->Env;
         q[0] = q[0] - deltaX;
         q[2] = q[2] + deltaX;
         q[1] = q[1] - deltaY;
         q[3] = q[3] + deltaY;
-        GASRectangleObject_SetProperties_a9780(v7, reloadedEnvironment, q);
+        GASRectangleObject_SetProperties_a9780(rectBase, reloadedEnvironment, q);
     } else {
         GASFnCall_ThisPtrError((char*)fnCall, str_Rectangle, 0, 0);
     }
     GASValue_dtor(buffer);
-    return ((long long (*)(char*))GASValue_dtor)(v15);
+    return ((long long (*)(char*))GASValue_dtor)(xArgValue);
 }

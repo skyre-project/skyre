@@ -15,7 +15,7 @@ extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long lo
 extern "C" char* std_vector_Emplace_reallocate_f4660(char** self, char* place);  // 1413f4660
 extern "C" long long std_vector_Emplace_reallocate_f7390(long long* self, long long place, long long value);  // 1413f7390
 extern "C" void* FixedVector_DestroyInline_fc620(char* self);  // 1413fc620
-extern "C" char* std_vector_0x48_Reallocate(long long* a1, long long a2);  // 141402d40
+extern "C" char* std_vector_0x48_Reallocate(long long* items, long long capacity);  // 141402d40
 
 extern "C" unsigned int DAT_1420d5024;
 
@@ -47,20 +47,20 @@ struct FixedVec {
 };
 }
 
-extern "C" Elem* sub_141404890(FixedVec* a1) {
-    Elem* last = a1->last;
-    if (a1->first != last) {
-        if (a1->end != last) {
+extern "C" Elem* sub_141404890(FixedVec* elements /* src: GUESS (medium) */) {
+    Elem* last = elements->last;
+    if (elements->first != last) {
+        if (elements->end != last) {
             last->init();
-            a1->last += 1;
+            elements->last += 1;
         } else {
-            std_vector_Emplace_reallocate_f4660((char**)a1, (char*)last);
+            std_vector_Emplace_reallocate_f4660((char**)elements, (char*)last);
         }
-        a1->count = a1->last - a1->first;
-        return a1->last - 1;
+        elements->count = elements->last - elements->first;
+        return elements->last - 1;
     }
 
-    size_t newCount = a1->count + 1;
+    size_t newCount = elements->count + 1;
     if (newCount > 4) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
@@ -76,41 +76,41 @@ extern "C" Elem* sub_141404890(FixedVec* a1) {
                     "FixedVector size exceeded original capacity, memory will be allocated");
             }
         }
-        if (newCount > (size_t)(a1->end - a1->first)) {
+        if (newCount > (size_t)(elements->end - elements->first)) {
             if (newCount > 0x38e38e38e38e38eULL) {
                 std_vector_Xlen_74140();
             }
-            std_vector_0x48_Reallocate((long long*)a1, newCount);
+            std_vector_0x48_Reallocate((long long*)elements, newCount);
         }
         size_t i = 0;
-        if (a1->count) {
-            Elem* src = a1->fixed;
+        if (elements->count) {
+            Elem* src = elements->fixed;
             do {
-                Elem* cur = a1->last;
-                if (a1->end != cur) {
+                Elem* cur = elements->last;
+                if (elements->end != cur) {
                     FixedString_FixedString_Move_0c6e0((long long*)cur, (long long*)src);
-                    a1->last += 1;
+                    elements->last += 1;
                 } else {
-                    std_vector_Emplace_reallocate_f7390((long long*)a1, (long long)cur, (long long)src);
+                    std_vector_Emplace_reallocate_f7390((long long*)elements, (long long)cur, (long long)src);
                 }
                 ++i;
                 ++src;
-            } while (i < a1->count);
+            } while (i < elements->count);
         }
-        FixedVector_DestroyInline_fc620((char*)a1);
-        Elem* cur = a1->last;
-        if (a1->end != cur) {
+        FixedVector_DestroyInline_fc620((char*)elements);
+        Elem* cur = elements->last;
+        if (elements->end != cur) {
             cur->init();
-            a1->last += 1;
+            elements->last += 1;
         } else {
-            std_vector_Emplace_reallocate_f4660((char**)a1, (char*)cur);
+            std_vector_Emplace_reallocate_f4660((char**)elements, (char*)cur);
         }
-        a1->count = a1->last - a1->first;
-        return a1->last - 1;
+        elements->count = elements->last - elements->first;
+        return elements->last - 1;
     }
 
-    Elem* elem = &a1->fixed[newCount - 1];
+    Elem* elem = &elements->fixed[newCount - 1];
     elem->init();
-    ++a1->count;
+    ++elements->count;
     return elem;
 }

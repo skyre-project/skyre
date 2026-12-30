@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1412a5a10_a3) == 0x40, "Struct_1412a5a10_a3 layout")
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" unsigned char bnet_Account_IsLoggedIn(void* a);  // 1412904a0
-extern "C" void** BSPlatform_BSAsyncRequest_ctor_ab690(void** a1, void* a2, char* a3);  // 1412ab690
+extern "C" void** BSPlatform_BSAsyncRequest_ctor_ab690(void** a1, void* owner, char* source);  // 1412ab690
 extern "C" void* bnet_CallbackParams_ctor(void* self, void* documentId, void* versionText, void* languageText);  // 1412ab870
 extern "C" void DestroyObject_b11a0(void*** a);  // 1412b11a0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -64,12 +64,12 @@ struct CallbackObj {
 };
 }
 
-extern "C" unsigned long long sub_1412a5a10(void** a1, int a2, Struct_1412a5a10_a3* object /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1412a5a10(void** owner /* src: GUESS (medium) */, int docId /* src: GUESS (medium) */, Struct_1412a5a10_a3* object /* src: GUESS (low) */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
-    if (*a1 && *((unsigned char*)*a1 + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
-        int copy = a2;
+    if (*owner && *((unsigned char*)*owner + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
+        int copy = docId;
         CallbackObj cb;
-        cb.doc_id = a2;
+        cb.doc_id = docId;
         cb.callable_vtbl = vtbl_141ad8b30;
         cb.callable_ptr = &cb.callable_vtbl;
         cb.deleter = DestroyObject_b11a0;

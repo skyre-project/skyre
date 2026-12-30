@@ -5,28 +5,28 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" long long sub_140bd7fd0(BSTEventSource* a1) {
+extern "C" long long sub_140bd7fd0(BSTEventSource* self /* src: GUESS (high) */) {
     try {
-        if (a1->pendingUnregisters.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&a1->pendingUnregisters);
-            a1->pendingUnregisters.size = 0;
+        if (self->pendingUnregisters.data) {
+            BSTArrayHeapAllocator_Deallocate((void**)&self->pendingUnregisters);
+            self->pendingUnregisters.size = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a1->pendingUnregisters.size);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a1->pendingUnregisters);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->pendingUnregisters.size);
+        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->pendingUnregisters);
 
-        if (a1->pendingRegisters.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&a1->pendingRegisters);
-            a1->pendingRegisters.size = 0;
+        if (self->pendingRegisters.data) {
+            BSTArrayHeapAllocator_Deallocate((void**)&self->pendingRegisters);
+            self->pendingRegisters.size = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a1->pendingRegisters.size);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a1->pendingRegisters);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->pendingRegisters.size);
+        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->pendingRegisters);
 
-        if (a1->sinks.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)a1);
-            a1->sinks.size = 0;
+        if (self->sinks.data) {
+            BSTArrayHeapAllocator_Deallocate((void**)self);
+            self->sinks.size = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a1->sinks.size);
-        return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(a1);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->sinks.size);
+        return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(self);
     } catch (...) {
         throw;
     }

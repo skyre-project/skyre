@@ -12,6 +12,7 @@ struct ArrObj {
     void** data;
 };
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e9aae0(ArrObj* a, unsigned long long idx) {
     if (idx >= a->cap) {
         void* r;
@@ -24,8 +25,8 @@ extern "C" void* sub_140e9aae0(ArrObj* a, unsigned long long idx) {
         a->data = (void**)r;
         a->cap += 0x10;
     }
-    int v8 = 0x88;
-    void* result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a, 0x100, &v8);
+    int statId = 0x88;
+    void* result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a, 0x100, &statId);
     a->data[idx] = result;
     a->count++;
     return result;

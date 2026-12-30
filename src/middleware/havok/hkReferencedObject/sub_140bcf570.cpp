@@ -56,15 +56,16 @@ static_assert(sizeof(Struct_140bcf570_entry) == 0x18, "Struct_140bcf570_entry la
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 
-extern "C" void sub_140bcf570(BShkbAnimationGraph* self, Struct_140bcf570_a2* a2) {
-    hkbBehaviorGraph* v208 = self->behaviorGraph;
-    if (!v208 || !v208->isActive || !v208->variableValueSet.unk00)
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140bcf570(BShkbAnimationGraph* self, Struct_140bcf570_a2* updateList /* src: GUESS (high) */) {
+    hkbBehaviorGraph* graph = self->behaviorGraph;
+    if (!graph || !graph->isActive || !graph->variableValueSet.unk00)
         return;
 
-    uint32_t count = a2->unk10;
+    uint32_t count = updateList->unk10;
     for (uint32_t i = 0; i < count; ++i) {
         Struct_140bcf570* tbl = (Struct_140bcf570*)*(char**)&self->projectDBData;
-        Struct_140bcf570_item* item = (Struct_140bcf570_item*)((char**)a2->unk00)[i];
+        Struct_140bcf570_item* item = (Struct_140bcf570_item*)((char**)updateList->unk00)[i];
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, item->unk10);
 
@@ -80,7 +81,7 @@ extern "C" void sub_140bcf570(BShkbAnimationGraph* self, Struct_140bcf570_a2* a2
                         goto next_iter;
                 }
                 int64_t idx = entry->unk08;
-                Struct_140bcf570_curItem* curItem = (Struct_140bcf570_curItem*)((char**)a2->unk00)[i];
+                Struct_140bcf570_curItem* curItem = (Struct_140bcf570_curItem*)((char**)updateList->unk00)[i];
                 hkbBehaviorGraph* cur208 = self->behaviorGraph;
                 Struct_140bcf570_d8* d8 = (Struct_140bcf570_d8*)cur208->variableValueSet.unk00;
                 uint32_t val = curItem->unk18;

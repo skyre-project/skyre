@@ -27,14 +27,15 @@ extern "C" void bnet_LibrarySettings_dtor(void* self);  // 1412f9da0
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1412f7c40(void* p) {
     if (!p) return;
     Struct_1412f7c40_a* a = (Struct_1412f7c40_a*)p;
     void (*f1)(void*) = *(void (**)(void*))(&a->unk1A78);
     if (f1) f1(a->unk1A70);
     a->unk1A70 = nullptr;
-    char v7;
-    std_Tree_erase_ffa30(&a->unk1A58, &v7, *(void**)a->unk1A58, a->unk1A58);
+    char eraseOut;
+    std_Tree_erase_ffa30(&a->unk1A58, &eraseOut, *(void**)a->unk1A58, a->unk1A58);
     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
         g_bnet_ModDetails_dtor_ptr(a->unk1A58);
     bnet_LibrarySettings_dtor(&a->unk1C0);

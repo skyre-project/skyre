@@ -9,8 +9,8 @@ struct Pack2200 {
     int a5;
     int a6;
 };
-extern "C" void sub_140e9c300(void* pack, float f, void* p1, void* p2);
-extern "C" long long sub_140e9cad0(void* pack, float f, void* p1, void* p2);
+extern "C" void sub_140e9c300(void* pack, float f, void* floatBuf, void* byteBuf);
+extern "C" long long sub_140e9cad0(void* pack, float f, void* floatBuf, void* byteBuf);
 extern "C" long long sub_140ea2200(GFxGlyphRasterCache* self, void* img, int left /* src: GUESS (medium) */, int top /* src: GUESS (medium) */, int right /* src: GUESS (medium) */, int bottom /* src: GUESS (medium) */, float blurX /* src: GUESS (medium) */, float blurY /* src: GUESS (medium) */) {
     char* unk580 = (char*)&self->unk580;
     char* unk598 = (char*)&self->unk598;

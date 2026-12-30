@@ -47,10 +47,10 @@ static_assert(sizeof(Struct_140e64390_a1) == 0x48, "Struct_140e64390_a1 layout")
 extern "C" void GArrayData_Resize_67f50(void* self, unsigned long long n);  // 140e67f50
 extern "C" void GArrayDataBase_unsigned_int_Reserve(long long* self, long long pheapAddr, unsigned long long newCapacity);  // 140e67af0
 
-extern "C" long long sub_140e64390(Struct_140e64390_a1* elem /* src: GUESS (low) */, Struct_140e64390* a2, unsigned a3, float scale) {
+extern "C" long long sub_140e64390(Struct_140e64390_a1* elem /* src: GUESS (low) */, Struct_140e64390* shape /* src: GUESS (medium) */, unsigned pathIndex /* src: GUESS (medium) */, float scale) {
     unsigned i = 0;
     unsigned long long oldSize = elem->Coords_Size;
-    Struct_140e64390_ent* ent = (Struct_140e64390_ent*)&((Struct_140e64390_a3_el*)(((char**)a2->unk40)[a3 >> 6]))[(a3 & 0x3f)];
+    Struct_140e64390_ent* ent = (Struct_140e64390_ent*)&((Struct_140e64390_a3_el*)(((char**)shape->unk40)[pathIndex >> 6]))[(pathIndex & 0x3f)];
     unsigned base = oldSize;
     if (!oldSize) {
         base = 0;

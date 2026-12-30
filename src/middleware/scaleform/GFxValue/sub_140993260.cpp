@@ -32,20 +32,21 @@ extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void LocalMapMenu_RefreshLocalMarkers(char* self);  // 140994c20
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140993260(Struct_140993260_a1* markers /* src: GUESS (medium) */) {
     long long result;
     if (markers->unk303E8) {
         if (*(char*)&markers->unk303FC) {
             ((TESCamera*)&markers->unk302A0)->Update();
-            int v2 = markers->unk303D8 & 0x8F;
-            unsigned t = v2 - 6;
+            int objType = markers->unk303D8 & 0x8F;
+            unsigned t = objType - 6;
             result = t;
             if (t <= 2) {
                 Slot s;
                 s.a = 0;
                 s.b = 0;
                 GFxValue_ObjectInterface_Invoke((void**)markers->unk303D0, markers->unk303E0, (long long)&s,
-                                                str_GetCreatingMarkers, 0, 0, v2 == 8);
+                                                str_GetCreatingMarkers, 0, 0, objType == 8);
                 if ((s.b & 0x8F) == 2 && (char)s.c != 0) {
                     GFxValue_ObjectInterface_Invoke((void**)markers->unk303D0, markers->unk303E0, 0,
                                                     str_CreateMarkers, 0, 0,

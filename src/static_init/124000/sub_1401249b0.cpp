@@ -33,6 +33,7 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_14369ae40[];
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" RbNode** sub_1401249b0(void* unusedArg /* src: GUESS (low) */, RbNode** out /* src: GUESS (medium) */, RbNode* object /* src: GUESS (low) */) {
     RbNode* i = object->right;
     RbNode* parent = object;
@@ -51,10 +52,10 @@ extern "C" RbNode** sub_1401249b0(void* unusedArg /* src: GUESS (low) */, RbNode
             } while (!left->isnil);
         }
     }
-    Struct_1401249b0_v8* v8 = (Struct_1401249b0_v8*)std_Tree_Erase_24aa0((RbTree*)g_pMapNode, object);
-    unsigned long long unk38 = v8->unk38;
+    Struct_1401249b0_v8* erased = (Struct_1401249b0_v8*)std_Tree_Erase_24aa0((RbTree*)g_pMapNode, object);
+    unsigned long long unk38 = erased->unk38;
     if (unk38 >= 0x10) {
-        char* unk20 = v8->unk20;
+        char* unk20 = erased->unk20;
         if (unk38 + 1 >= 0x1000) {
             if ((unsigned long long)(unk20 - *(char**)(unk20 - 8) - 8) > 0x1f)
                 _invalid_parameter_noinfo_noreturn();
@@ -63,10 +64,10 @@ extern "C" RbNode** sub_1401249b0(void* unusedArg /* src: GUESS (low) */, RbNode
             ((void (*)(void*, unsigned long long))operator_delete_sized)(unk20, unk38 + 1);
         }
     }
-    v8->unk30 = 0;
-    v8->unk38 = 0xF;
-    *(char*)&v8->unk20 = 0;
-    ((void (*)(void*, unsigned long long))operator_delete_sized)(v8, 0x48);
+    erased->unk30 = 0;
+    erased->unk38 = 0xF;
+    *(char*)&erased->unk20 = 0;
+    ((void (*)(void*, unsigned long long))operator_delete_sized)(erased, 0x48);
     *out = i;
     return out;
 }

@@ -107,11 +107,12 @@ __forceinline static void relRef(long long p) {
     }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
     GASEnvironment* environment = fnCall->Env;
     unsigned char unkF8 = environment->StringContext_SWFVersion;
-    char* v4 = GASFnCall_Arg((char*)fnCall, 0);
-    char* object = GASValue_ToObjectInterface(v4, (char*)environment);
+    char* targetSlot = GASFnCall_Arg((char*)fnCall, 0);
+    char* object = GASValue_ToObjectInterface(targetSlot, (char*)environment);
     if (!object)
         return;
     char* namesArgument = GASFnCall_Arg((char*)fnCall, 1);
@@ -119,21 +120,21 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
     Struct_140d18dc0_v9* unk00 = 0;
     unsigned char ch = namesArgument[0];
     if (ch == 5) {
-        Struct_140d18dc0_v42* v42;
-        long long v35;
-        GASValue_ToStringImpl(namesArgument, (long long*)&v42, (char*)fnCall->Env, 0xffffffffu, 0);
-        Struct_140d18dc0* splitNames = (Struct_140d18dc0*)GASStringProto_StringSplit_Impl(&v35, (char*)fnCall->Env, (long long*)&v42, ",", 0x3fffffff);
+        Struct_140d18dc0_v42* namesText;
+        long long splitHold;
+        GASValue_ToStringImpl(namesArgument, (long long*)&namesText, (char*)fnCall->Env, 0xffffffffu, 0);
+        Struct_140d18dc0* splitNames = (Struct_140d18dc0*)GASStringProto_StringSplit_Impl(&splitHold, (char*)fnCall->Env, (long long*)&namesText, ",", 0x3fffffff);
         unk00 = (Struct_140d18dc0_v9*)splitNames->unk00;
         if (unk00) {
             unk00->unk10 = (unk00->unk10 + 1) & 0x8fffffffu;
             unk00 = (Struct_140d18dc0_v9*)splitNames->unk00;
         }
-        relRef(v35);
-        if (--v42->unk10 == 0)
-            GASStringNode_ReleaseNode(v42);
+        relRef(splitHold);
+        if (--namesText->unk10 == 0)
+            GASStringNode_ReleaseNode(namesText);
     } else if (ch == 6) {
-        char* v16 = GASFnCall_Arg((char*)fnCall, 1);
-        Struct_140d18dc0_v18* namesArray = (Struct_140d18dc0_v18*)GASValue_ToObject(v16, (char*)fnCall->Env);
+        char* namesSlot = GASFnCall_Arg((char*)fnCall, 1);
+        Struct_140d18dc0_v18* namesArray = (Struct_140d18dc0_v18*)GASValue_ToObject(namesSlot, (char*)fnCall->Env);
         if (namesArray) {
             if ((*(TypeFn*)(namesArray->unk20)->unk10)(&namesArray->unk20) == 7) {
                 unk00 = (Struct_140d18dc0_v9*)namesArray;
@@ -142,18 +143,18 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
                 int t = (*(TypeFn*)(namesArray->unk20)->unk10)(&namesArray->unk20);
                 if (t != 8)
                     return;
-                Struct_140d18dc0_v43* v43;
-                long long v36;
-                GASValue_ToStringImpl(namesArgument, (long long*)&v43, (char*)fnCall->Env, 0xffffffffu, 0);
-                Struct_140d18dc0* reloadedSplit = (Struct_140d18dc0*)GASStringProto_StringSplit_Impl(&v36, (char*)fnCall->Env, (long long*)&v43, ",", 0x3fffffff);
+                Struct_140d18dc0_v43* reloadText;
+                long long reloadHold;
+                GASValue_ToStringImpl(namesArgument, (long long*)&reloadText, (char*)fnCall->Env, 0xffffffffu, 0);
+                Struct_140d18dc0* reloadedSplit = (Struct_140d18dc0*)GASStringProto_StringSplit_Impl(&reloadHold, (char*)fnCall->Env, (long long*)&reloadText, ",", 0x3fffffff);
                 unk00 = (Struct_140d18dc0_v9*)reloadedSplit->unk00;
                 if (unk00) {
                     unk00->unk10 = (unk00->unk10 + 1) & 0x8fffffffu;
                     unk00 = (Struct_140d18dc0_v9*)reloadedSplit->unk00;
                 }
-                relRef(v36);
-                if (--v43->unk10 == 0)
-                    GASStringNode_ReleaseNode(v43);
+                relRef(reloadHold);
+                if (--reloadText->unk10 == 0)
+                    GASStringNode_ReleaseNode(reloadText);
             }
         }
     } else if (ch != 1) {
@@ -178,19 +179,19 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
             do {
                 char* nameEntry = ((char**)unk00->unk70)[index];
                 if (nameEntry) {
-                    Struct_140d18dc0_v41* v41;
+                    Struct_140d18dc0_v41* nameText;
                     alignas(8) unsigned char v37_ff[0x20];  // frame_fix: retail frame object v37 (v37), class 20
                     typedef SmallVal v37_ff_t;
                     v37_ff_t& memberVisitor = *reinterpret_cast<v37_ff_t*>(v37_ff + 0x0);
-                    GASValue_ToStringImpl(nameEntry, (long long*)&v41, (char*)fnCall->Env, 0xffffffffu, 0);
+                    GASValue_ToStringImpl(nameEntry, (long long*)&nameText, (char*)fnCall->Env, 0xffffffffu, 0);
                     *(unsigned short*)&memberVisitor = 0;
-                    if ((*(GetFlagsFn*)(*(char**)object + 0x28))(object, unkF0, (long long*)&v41, &memberVisitor)) {
-                        (*(SetFlagsFn*)(*(char**)object + 0x38))(object, unkF0, (long long*)&v41,
+                    if ((*(GetFlagsFn*)(*(char**)object + 0x28))(object, unkF0, (long long*)&nameText, &memberVisitor)) {
+                        (*(SetFlagsFn*)(*(char**)object + 0x38))(object, unkF0, (long long*)&nameText,
                                                                  ((unsigned char)~clearFlags & memberVisitor.flags) | setFlags);
                     }
                     GASValue_dtor(&memberVisitor);
-                    if (--v41->unk10 == 0)
-                        GASStringNode_ReleaseNode(v41);
+                    if (--nameText->unk10 == 0)
+                        GASStringNode_ReleaseNode(nameText);
                 }
                 ++index;
             } while (index < unk78);

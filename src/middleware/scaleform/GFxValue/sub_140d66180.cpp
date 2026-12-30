@@ -4,15 +4,15 @@
 #include <windows.h>
 #include "types/GFxMovieRoot.h"
 extern "C" GFxMovieRoot* GFxSprite_SetMask(GFxSprite* self, char* ch);  // 140d66070
-extern "C" unsigned int sub_140d66180(GFxSprite* self, GFxSprite* a2 /* src: SCALEFORM_SDK (declared GFxSprite *) */) {
+extern "C" unsigned int sub_140d66180(GFxSprite* self, GFxSprite* maskSprite /* src: SCALEFORM_SDK (declared GFxSprite *) */) {
     if (self->pMaskCharacter && !((bool (*)(void*))self->vtbl->vf2D)(self) && self->pMaskCharacter) {
         GFxSprite_SetMask(self, 0);
     }
     unsigned int v = self->unkE8;
     unsigned int result = v & 0xFFFF7FFFu;
-    self->pMaskCharacter = a2;
+    self->pMaskCharacter = maskSprite;
     unsigned int n = v | 0x8000u;
-    if (!a2) n = result;
+    if (!maskSprite) n = result;
     self->unkE8 = n;
     return result;
 }

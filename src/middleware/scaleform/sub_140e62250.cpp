@@ -39,16 +39,17 @@ extern "C" void GHashSetBase_GHashNode_unsigned_int64_GPtr_GFxAmpHeapInfo_Add(lo
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" float crt_logf(float x);  // 1415a993c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e62250(Struct_140e5b0c0* self /* src: GUESS (medium) */, long long heapOwner /* src: GUESS (medium) */, unsigned long long newsize /* src: GUESS (low) */) {
     if (!newsize)
         return sub_140e5b1a0(self);
 
     unsigned long long roundedSize;
     if (newsize >= 8) {
-        float v7 = (int)newsize - 1;
+        float logArg = (int)newsize - 1;
         if ((long long)(newsize - 1) < 0)
-            v7 = v7 + 1.8446744e19f;
-        roundedSize = 1ULL << (int)((float)(crt_logf(v7) / 0.69314718f) + 1.0f);
+            logArg = logArg + 1.8446744e19f;
+        roundedSize = 1ULL << (int)((float)(crt_logf(logArg) / 0.69314718f) + 1.0f);
     } else {
         roundedSize = 8;
     }

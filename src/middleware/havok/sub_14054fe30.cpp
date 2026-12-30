@@ -98,9 +98,9 @@ struct SubEntry {
 };
 }
 
-extern "C" void sub_14054fe30(Struct_14054fe30_a1* a1) {
-    Struct_14054fe30_arr* arr = (Struct_14054fe30_arr*)&a1->unk08;
-    WriteLockGuard wlock((char*)&a1->unk20);
+extern "C" void sub_14054fe30(Struct_14054fe30_a1* manager /* src: GUESS (medium) */) {
+    Struct_14054fe30_arr* arr = (Struct_14054fe30_arr*)&manager->unk08;
+    WriteLockGuard wlock((char*)&manager->unk20);
 
     char** it = nullptr;
     if (arr->unk10)

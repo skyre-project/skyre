@@ -112,13 +112,14 @@ struct Arr {  // dynamic array of 0x20-byte values {data, size, cap}
 typedef long long (*Vf)(void* self);
 }
 
-extern "C" char sub_140d96340(char* a1) {
-    int* owner = (int*)(a1 - 0x180);
-    Struct_140d96340_v3* v3 = (Struct_140d96340_v3*)(*(Vf*)(*(char**)owner + 0xE0))(owner);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
+    int* owner = (int*)(fieldBase - 0x180);
+    Struct_140d96340_v3* environment = (Struct_140d96340_v3*)(*(Vf*)(*(char**)owner + 0xE0))(owner);
     Key k;
     Arr A;
     Var var;
-    Var v35;
+    Var ownerValue;
 
     k.d28 = 0xFF000000;
     k.owner = 0;
@@ -139,9 +140,9 @@ extern "C" char sub_140d96340(char* a1) {
     k.p18 = 0;
     k.fn = (void*)GFxEditTextCharacter_TextDocumentListener_BroadcastMessage;
 
-    Struct_140d96340_t* t = (Struct_140d96340_t*)GASEnvironment_GetMovieRoot((char*)v3);
+    Struct_140d96340_t* t = (Struct_140d96340_t*)GASEnvironment_GetMovieRoot((char*)environment);
     if (!sub_140d47cb0((char*)&t->unk2510, 4, &k)) {
-        char* pool = v3->unkF0->unk4F8;
+        char* pool = environment->unkF0->unk4F8;
         A.data = 0;
         A.size = 0;
         A.cap = 0;
@@ -157,11 +158,11 @@ extern "C" char sub_140d96340(char* a1) {
         int* rc = &constStringNode->unk10;
         if ((*rc)-- == 1)
             GASStringNode_ReleaseNode(constStringNode);
-        GFxTaggedValueSlot* value = GASValue_ctor_0bc90(&v35, (long long)owner);
+        GFxTaggedValueSlot* value = GASValue_ctor_0bc90(&ownerValue, (long long)owner);
         GArrayDataBase_GASValue_ResizeNoConstruct(&A.data, (long long)&A.data, size + 1);
         GASValue_ctor_0b700((char*)((A.size << 5) + A.data - 0x20), (char*)value);
-        GASValue_dtor((char*)&v35);
-        Struct_140d96340_v10* movieRoot = (Struct_140d96340_v10*)GASEnvironment_GetMovieRoot((char*)v3);
+        GASValue_dtor((char*)&ownerValue);
+        Struct_140d96340_v10* movieRoot = (Struct_140d96340_v10*)GASEnvironment_GetMovieRoot((char*)environment);
         Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->unk2510, 4);
         actionEntry->unk08 = 4;
         ++owner[2];

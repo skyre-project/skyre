@@ -27,50 +27,50 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void** hkxAttributeHolder_dtor_a1fb0(hkxAttributeHolder* self);  // 140ca1fb0
 
-extern "C" void** sub_140ca2aa0(hkxNode* a1) {
-    *(void**)a1 = hkxNode_vftable;
-    hkStringPtr_dtor((char*)&a1->userProperties);
-    long long i = a1->annotations.size - 1;
+extern "C" void** sub_140ca2aa0(hkxNode* node /* src: GUESS (medium) */) {
+    *(void**)node = hkxNode_vftable;
+    hkStringPtr_dtor((char*)&node->userProperties);
+    long long i = node->annotations.size - 1;
     if (i >= 0) {
-        char* p = (char*)&((Struct_140ca2aa0_unk08_el*)(((Struct_140ca2aa0_data*)a1->annotations.data)->unk08))[i];
+        char* p = (char*)&((Struct_140ca2aa0_unk08_el*)(((Struct_140ca2aa0_data*)node->annotations.data)->unk08))[i];
         do {
             hkStringPtr_dtor(p);
             p -= 0x10;
             --i;
         } while (i >= 0);
     }
-    int n = a1->annotations.capacityAndFlags;
-    a1->annotations.size = 0;
+    int n = node->annotations.capacityAndFlags;
+    node->annotations.size = 0;
     if (n >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->annotations.data, (unsigned int)(0x10 * n));
-    a1->annotations.data = 0;
-    a1->annotations.capacityAndFlags = 0x80000000;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(node->annotations.data, (unsigned int)(0x10 * n));
+    node->annotations.data = 0;
+    node->annotations.capacityAndFlags = 0x80000000;
 
-    void** arr = (void**)a1->children.data;
-    for (i = a1->children.size - 1; i >= 0; i--) {
+    void** arr = (void**)node->children.data;
+    for (i = node->children.size - 1; i >= 0; i--) {
         void* v = arr[i];
         if (v)
             hkReferencedObject_RemoveReference((RefObj*)v);
         arr[i] = 0;
     }
-    int m = a1->children.capacityAndFlags;
-    a1->children.size = 0;
+    int m = node->children.capacityAndFlags;
+    node->children.size = 0;
     if (m >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->children.data, (unsigned int)(8 * m));
-    a1->children.data = 0;
-    a1->children.capacityAndFlags = 0x80000000;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(node->children.data, (unsigned int)(8 * m));
+    node->children.data = 0;
+    node->children.capacityAndFlags = 0x80000000;
 
-    int k = a1->keyFrames.capacityAndFlags;
-    a1->keyFrames.size = 0;
+    int k = node->keyFrames.capacityAndFlags;
+    node->keyFrames.size = 0;
     if (k >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->keyFrames.data, (unsigned int)(k << 6));
-    a1->keyFrames.data = 0;
-    a1->keyFrames.capacityAndFlags = 0x80000000;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(node->keyFrames.data, (unsigned int)(k << 6));
+    node->keyFrames.data = 0;
+    node->keyFrames.capacityAndFlags = 0x80000000;
 
-    clib::hkVariantOf* last = a1->object;
+    clib::hkVariantOf* last = node->object;
     if (last)
         hkReferencedObject_RemoveReference((RefObj*)last);
-    a1->object = 0;
-    hkStringPtr_dtor((char*)&a1->name);
-    return hkxAttributeHolder_dtor_a1fb0(a1);
+    node->object = 0;
+    hkStringPtr_dtor((char*)&node->name);
+    return hkxAttributeHolder_dtor_a1fb0(node);
 }

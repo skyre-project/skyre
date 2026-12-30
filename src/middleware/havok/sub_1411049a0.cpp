@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1411049a0_self) == 0x18, "Struct_1411049a0_self layo
 extern "C" void CallFunctionPointer_At8(char* a, char* b);  // 141123fe0
 extern "C" char DAT_141a958f0[];
 
-extern "C" void sub_1411049a0(Struct_1411049a0_self* self, long long a2, int a3, int* a4, char a5) {
+extern "C" void sub_1411049a0(Struct_1411049a0_self* self, long long qwordArg /* src: GUESS (medium) */, int varIdx /* src: GUESS (medium) */, int* varPtr /* src: GUESS (medium) */, char varFlag /* src: GUESS (medium) */) {
     struct Cmd {
         void* vt;
         int w28;
@@ -24,12 +24,12 @@ extern "C" void sub_1411049a0(Struct_1411049a0_self* self, long long a2, int a3,
         char b50;
         char b51;
     } c;
-    c.q40 = a2;
+    c.q40 = qwordArg;
     c.vt = hkbSetWordVariableCommand_vftable;
-    c.i4c = *a4;
-    c.b50 = a5;
+    c.i4c = *varPtr;
+    c.b50 = varFlag;
     c.w28 = 0x1ffff;
     c.b51 = 0;
-    c.i48 = a3;
+    c.i48 = varIdx;
     CallFunctionPointer_At8((char*)&self->unk10, (char*)&c);
 }

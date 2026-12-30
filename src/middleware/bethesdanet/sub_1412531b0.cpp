@@ -29,21 +29,21 @@ struct TmpStr {
 };
 }
 
-extern "C" long long sub_1412531b0(Struct_1412531b0_a1* a1, BSStr* a2) {
+extern "C" long long sub_1412531b0(Struct_1412531b0_a1* self /* src: GUESS (medium) */, BSStr* outString /* src: GUESS (medium) */) {
     try {
-        reinterpret_cast<void (*)(void*, const char*, long long, long long, long long, long long, long long, long long)>(&FormatString_27190)(a2, DAT_141acd550, 0, 0, 0, 0, 0, 0);
-        if (!((char*)a1)[9])
+        reinterpret_cast<void (*)(void*, const char*, long long, long long, long long, long long, long long, long long)>(&FormatString_27190)(outString, DAT_141acd550, 0, 0, 0, 0, 0, 0);
+        if (!((char*)self)[9])
             return 4;
-        if (!((char*)a1)[0xA])
+        if (!((char*)self)[0xA])
             return 3;
         TmpStr t;
         t.p = nullptr;
         t.n = 0;
-        BSBizIntEventHelper_GetPersistentUuid(&a1->unk58, &t);
+        BSBizIntEventHelper_GetPersistentUuid(&self->unk58, &t);
         const char* src = str_Empty_19;
         if (t.p)
             src = t.p;
-        BSString_Set_0d710(a2, src, 0);
+        BSString_Set_0d710(outString, src, 0);
         return 0;
     } catch (...) {
         throw;

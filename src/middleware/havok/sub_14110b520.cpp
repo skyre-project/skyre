@@ -90,7 +90,7 @@ extern "C" long long hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, int)
 
 struct Opaque_14110b520_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14110b520(void** a1, Opaque_14110b520_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_14110b520_a3* a3) {
+extern "C" long long sub_14110b520(void** solverCtx /* src: GUESS (medium) */, Opaque_14110b520_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_14110b520_a3* jobIn /* src: GUESS (medium) */) {
     Struct_14110b520_v* v = (Struct_14110b520_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b520_cur* cur = (Struct_14110b520_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
@@ -99,16 +99,16 @@ extern "C" long long sub_14110b520(void** a1, Opaque_14110b520_a2* lpCriticalSec
         cur->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&cur->unk18;
     }
-    bool z = a3->unk30 == 0;
-    Struct_14110b520_rec* rec = (Struct_14110b520_rec*)a3->unk40;
+    bool z = jobIn->unk30 == 0;
+    Struct_14110b520_rec* rec = (Struct_14110b520_rec*)jobIn->unk40;
     void* accumulators = rec->unk10;
     void* schemas = rec->unk18;
-    char* v13 = (char*)rec->unk20;
-    Struct_14110b520_obj* obj = (Struct_14110b520_obj*)*a1;
-    a3->unk34 = obj->unk3D8;
+    char* rhsArr = (char*)rec->unk20;
+    Struct_14110b520_obj* obj = (Struct_14110b520_obj*)*solverCtx;
+    jobIn->unk34 = obj->unk3D8;
     if (z) {
         unsigned int n = ((rec->unk2C + 0xf) & 0xfffffff0u) >> 4;
-        char* q = v13;
+        char* q = rhsArr;
         if (n) {
             do {
                 unsigned long long zz[2] = {0, 0};
@@ -118,7 +118,7 @@ extern "C" long long sub_14110b520(void** a1, Opaque_14110b520_a2* lpCriticalSec
             } while (n);
         }
     }
-    hkSolveConstraintsByTheSteps((char*)*a1 + 0x2c0, a3->unk30, a3->unk38, schemas, accumulators, v13);
+    hkSolveConstraintsByTheSteps((char*)*solverCtx + 0x2c0, jobIn->unk30, jobIn->unk38, schemas, accumulators, rhsArr);
     Struct_14110b520_w* w = (Struct_14110b520_w*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b520_c2* c2 = (Struct_14110b520_c2*)w->unk08;
     if ((unsigned long long)c2 < w->unk18) {
@@ -126,5 +126,5 @@ extern "C" long long sub_14110b520(void** a1, Opaque_14110b520_a2* lpCriticalSec
         c2->unk08 = __rdtsc();
         w->unk08 = (unsigned long long)&c2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a3, a3, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, jobIn, jobIn, 0);
 }

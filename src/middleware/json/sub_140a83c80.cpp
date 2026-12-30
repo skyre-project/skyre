@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" char Json_Reader_addError(char* a1, void** msg, unsigned long long* tok, long long a4);  // 140a7fd90
+extern "C" char Json_Reader_addError(char* a1, void** msg, unsigned long long* tok, long long extraLocation);  // 140a7fd90
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" __m128i xmmword_141B5C0D0;

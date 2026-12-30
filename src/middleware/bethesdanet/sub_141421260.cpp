@@ -81,7 +81,7 @@ extern "C" char DAT_141b13230[];
 extern "C" char DAT_141b13240[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_141421260(void* task /* src: GUESS (medium) */, unsigned long long* a2, unsigned long long a3, unsigned long long* a4, void* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_141421260(void* task /* src: GUESS (medium) */, unsigned long long* session /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */, unsigned long long* priority /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     Struct_141421260_self* self = (Struct_141421260_self*)task;
     bnet_TaskList_ctor(self);
     self->unk00 = bnet_implComposite_ThreadSafe_vftable;
@@ -110,13 +110,13 @@ extern "C" void* sub_141421260(void* task /* src: GUESS (medium) */, unsigned lo
     *(void**)rdi = bnet_RetryRequestTask_vftable_for_Observable;
     self->unk1A0 = 0;
     self->unk1A8 = 0;
-    unsigned long long weakBlock = a2[1];
+    unsigned long long weakBlock = session[1];
     if (weakBlock)
         _InterlockedIncrement((volatile long*)(weakBlock + 0xC));
-    self->unk1A0 = a2[0];
-    self->unk1A8 = a2[1];
-    self->unk1B0 = a3;
-    self->unk1B8 = *a4;
+    self->unk1A0 = session[0];
+    self->unk1A8 = session[1];
+    self->unk1B0 = count;
+    self->unk1B8 = *priority;
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->unk1C0);
     self->unk1C0->unk78 = self->unk180;
     return task;

@@ -124,23 +124,24 @@ struct Struct_140d1ba40_v4 {
 static_assert(sizeof(Struct_140d1ba40_v4) == 0x10, "Struct_140d1ba40_v4 layout");
 }
 struct Obj;
-extern "C" void GHashSetBase_GHashNode_GASString_GASValue_setRawCapacity(void* m, long long a2, unsigned long long n);  // 140d2f690
+extern "C" void GHashSetBase_GHashNode_GASString_GASValue_setRawCapacity(void* m, long long heapOwner, unsigned long long n);  // 140d2f690
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" char GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" char GASValue_assign(char* dst, char* src);  // 140d0be80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d1ba40(long long* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140d1ba40_a3* key /* src: GUESS (medium) */, long long hashValue /* src: GUESS (medium) */) {
     Struct_140d1ba40_v4* initialTable = (Struct_140d1ba40_v4*)*self;
-    unsigned long long v8;
+    unsigned long long newCap;
     if (initialTable) {
         unsigned long long unk08 = initialTable->unk08;
         if (5ULL * (unsigned long long)initialTable->unk00 <= 4 * unk08 + 4)
             goto LABEL_6;
-        v8 = 2 * unk08 + 2;
+        newCap = 2 * unk08 + 2;
     } else {
-        v8 = 8;
+        newCap = 8;
     }
-    GHashSetBase_GHashNode_GASString_GASValue_setRawCapacity(self, pmemAddr, v8);
+    GHashSetBase_GHashNode_GASString_GASValue_setRawCapacity(self, pmemAddr, newCap);
 LABEL_6:
     unsigned long long slotIndex = (unsigned long long)((long long*)*self)[1] & (unsigned long long)hashValue;
     ++*(long long*)*self;
@@ -170,9 +171,9 @@ LABEL_6:
             GASValue_ctor_0b700((char*)&freeEntry->unk20, (char*)&occupiedEntry->unk20);
             Struct_140d1ba40_v21* storedNode = (Struct_140d1ba40_v21*)*(long long*)key->unk00;
             ++storedNode->unk10;
-            Struct_140d1ba40_v22* v22 = (Struct_140d1ba40_v22*)occupiedEntry->unk18;
-            if (--v22->unk10 == 0)
-                GASStringNode_ReleaseNode((Obj*)v22);
+            Struct_140d1ba40_v22* oldKeyNode = (Struct_140d1ba40_v22*)occupiedEntry->unk18;
+            if (--oldKeyNode->unk10 == 0)
+                GASStringNode_ReleaseNode((Obj*)oldKeyNode);
             *(long long*)&occupiedEntry->unk18 = (long long)storedNode;
             result = GASValue_assign((char*)&occupiedEntry->unk20, (char*)key->unk08);
             occupiedEntry->unk10 = freeIndex;
@@ -191,9 +192,9 @@ LABEL_6:
             *chainLink = freeIndex;
             Struct_140d1ba40_v27* saved = (Struct_140d1ba40_v27*)*(long long*)key->unk00;
             ++saved->unk10;
-            Struct_140d1ba40_v28* v28 = (Struct_140d1ba40_v28*)occupiedEntry->unk18;
-            if (--v28->unk10 == 0)
-                GASStringNode_ReleaseNode((Obj*)v28);
+            Struct_140d1ba40_v28* oldKeyAlt = (Struct_140d1ba40_v28*)occupiedEntry->unk18;
+            if (--oldKeyAlt->unk10 == 0)
+                GASStringNode_ReleaseNode((Obj*)oldKeyAlt);
             *(long long*)&occupiedEntry->unk18 = (long long)saved;
             result = GASValue_assign((char*)&occupiedEntry->unk20, (char*)key->unk08);
             occupiedEntry->unk10 = -1;

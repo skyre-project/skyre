@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_141395800_a1) == 0x318, "Struct_141395800_a1 layout"
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void DestroyObject_98750(void*** a);  // 141398750
 extern "C" void* WeakPtr_Lock_13320(void* self, void* out);  // 141413320
-extern "C" void* bnet_Notifications_StartListSystem(long long* a1, void* a2, void* a3, const void* systems, long long a5, long long a6);  // 14141b640
+extern "C" void* bnet_Notifications_StartListSystem(long long* a1, void* out, void* session, const void* systems, long long timeRef, long long locker);  // 14141b640
 
 extern "C" char* DAT_141afe630[];
 extern "C" char DAT_141afe670[];
@@ -104,17 +104,17 @@ struct RequestContext {
 
 }  // namespace
 
-extern "C" void sub_141395800(Struct_141395800_a1* a1) {
+extern "C" void sub_141395800(Struct_141395800_a1* self /* src: GUESS (medium) */) {
     SharedPtr sp;
-    WeakPtr_Lock_13320(&a1->unk310, &sp);
+    WeakPtr_Lock_13320(&self->unk310, &sp);
     void* p = sp.ptr;
     if (!p) {
-        (*(void (**)(char*, uint64_t))(*(uint64_t*)a1 + 0x28))((char*)a1, 0x3000000000002ULL);
+        (*(void (**)(char*, uint64_t))(*(uint64_t*)self + 0x28))((char*)self, 0x3000000000002ULL);
         return;
     }
 
     RequestContext ctx;
-    ctx.owner = (char*)a1;
+    ctx.owner = (char*)self;
     ctx.inner_vtbl = vtbl_141b00b38;
     ctx.target_ptr = (void***)(&ctx.inner_vtbl);
     ctx.cleanup_fn = &DestroyObject_98750;
@@ -140,12 +140,12 @@ extern "C" void sub_141395800(Struct_141395800_a1* a1) {
     sp_copy.ctrl = sp.ctrl;
 
     int64_t zero_val = 0;
-    const char* str = a1->unk90;
-    if ((const char*)a1->unkA0 == str) {
-        str = (char*)&a1->unkB0;
+    const char* str = self->unk90;
+    if ((const char*)self->unkA0 == str) {
+        str = (char*)&self->unkB0;
     }
     const char* str_slot = str;
-    long long* mgr = (long long*)a1->unk40;
+    long long* mgr = (long long*)self->unk40;
 
     char** it = kNotificationSystemNames;
     char** end = (char**)str_GSP;

@@ -18,8 +18,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 typedef void* (*PFnRealloc)(void*, void*, unsigned long long);
 typedef void* (*PFnAlloc)(void*, void*, unsigned int, int*);
 
-extern "C" void* sub_140e86200(Struct_140e86200_self* a1, unsigned long long idx /* src: GUESS (low) */) {
-    Struct_140e86200_self* self = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140e86200(Struct_140e86200_self* container /* src: GUESS (medium) */, unsigned long long idx /* src: GUESS (low) */) {
+    Struct_140e86200_self* self = container;
     unsigned long long cap = self->unk10;
     void* result;
     if (idx >= cap) {
@@ -28,16 +29,16 @@ extern "C" void* sub_140e86200(Struct_140e86200_self* a1, unsigned long long idx
             void* mgr = GMemory_pGlobalHeap;
             arr = (*(PFnRealloc*)(*(char**)mgr + 0x58))(mgr, arr, 8 * cap + 0x200);
         } else {
-            int v8 = 0x86;
+            int allocFlags = 0x86;
             void* mgr = GMemory_pGlobalHeap;
-            arr = (*(PFnAlloc*)(*(char**)mgr + 0x70))(mgr, a1, 0x200, &v8);
+            arr = (*(PFnAlloc*)(*(char**)mgr + 0x70))(mgr, container, 0x200, &allocFlags);
         }
         self->unk18 = arr;
         self->unk10 += 0x40;
     }
-    int v9 = 0x86;
+    int pageFlags = 0x86;
     GMemoryHeap* mgr2 = GMemory_pGlobalHeap;
-    result = (*(PFnAlloc*)(*(char**)mgr2 + 0x70))(mgr2, a1, 0x1000, &v9);
+    result = (*(PFnAlloc*)(*(char**)mgr2 + 0x70))(mgr2, container, 0x1000, &pageFlags);
     ((void**)self->unk18)[idx] = result;
     self->unk08 += 1;
     return result;

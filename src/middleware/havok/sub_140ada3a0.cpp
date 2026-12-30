@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140ada3a0_a1) == 0xF0, "Struct_140ada3a0_a1 layout")
 }
 
 extern "C" void hkbBehaviorGraph_initializeGlobalTransitionData(hkbBehaviorGraph* self, void*, void*, void*);  // 140ace720
-extern "C" void hkbBehaviorGraph_setGlobalTransitionData(hkbBehaviorGraph* self, void* p2);  // 140ace880
+extern "C" void hkbBehaviorGraph_setGlobalTransitionData(hkbBehaviorGraph* self, void* newRef);  // 140ace880
 extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* graph);
 extern "C" void* hkbCharacter_accessAnimationBindingSet(hkbCharacter* self);  // 140ad7d40
 extern "C" __int64 hkbBehaviorLinkingUtils_linkCharacter(hkbCharacter* character, __int64 attributeLinker, __int64 variableLinker, __int64 eventLinker, __int64 characterPropertyLinker);  // 140b2aa40
@@ -30,31 +30,32 @@ extern "C" void sub_140b2aae0(char* a);
 extern "C" void sub_140b2bd30(void* a1, void* a2, __int64 aw3);
 extern "C" void hkbBehaviorLinkingUtils_addAnnotationTriggers_ToGraph(hkbBehaviorGraph* behaviorGraph, void* annotationToEventIdMap);  // 140b2b8c0
 
-extern "C" void sub_140ada3a0(Struct_140ada3a0_a1* a1, hkbCharacter* character /* src: GUESS (medium) */) {
-    hkbBehaviorGraph* v2 = character->behaviorGraph;
-    if (!v2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140ada3a0(Struct_140ada3a0_a1* self /* src: GUESS (high) */, hkbCharacter* character /* src: GUESS (medium) */) {
+    hkbBehaviorGraph* graph = character->behaviorGraph;
+    if (!graph) {
         return;
     }
-    if ((char)v2->isLinked != 0) {
+    if ((char)graph->isLinked != 0) {
         sub_140b2aae0((char*)character);
     }
-    hkbBehaviorLinkingUtils_linkCharacter(character, (__int64)&a1->unkB0, (__int64)&a1->unk78, (__int64)&a1->unk40, (__int64)&a1->unkE8);
-    hkbBehaviorGraph_setGlobalTransitionData(v2, nullptr);
-    hkbBehaviorGraph_initializeGlobalTransitionData(v2, nullptr, nullptr, &a1->unk40);
-    sub_140ace8e0(v2);
+    hkbBehaviorLinkingUtils_linkCharacter(character, (__int64)&self->unkB0, (__int64)&self->unk78, (__int64)&self->unk40, (__int64)&self->unkE8);
+    hkbBehaviorGraph_setGlobalTransitionData(graph, nullptr);
+    hkbBehaviorGraph_initializeGlobalTransitionData(graph, nullptr, nullptr, &self->unk40);
+    sub_140ace8e0(graph);
     if (character->animationBindingSet || (character->setup && character->setup->animationBindingSet)) {
-        void* v6 = hkbCharacter_accessAnimationBindingSet(character);
-        sub_140b2bd30(v6, &a1->unk60, 0);
+        void* animBindings = hkbCharacter_accessAnimationBindingSet(character);
+        sub_140b2bd30(animBindings, &self->unk60, 0);
     }
-    hkbBehaviorLinkingUtils_addAnnotationTriggers_ToGraph(v2, &a1->unk60);
+    hkbBehaviorLinkingUtils_addAnnotationTriggers_ToGraph(graph, &self->unk60);
     int i = 0;
-    if (a1->unk38 > 0) {
+    if (self->unk38 > 0) {
         int64_t off = 0;
         do {
-            void* listener = *(void**)(a1->unk30 + off);
+            void* listener = *(void**)(self->unk30 + off);
             (*(void (**)(void*, char*))(*(char**)listener + 0x38))(listener, (char*)character);
             ++i;
             off += 8;
-        } while (i < a1->unk38);
+        } while (i < self->unk38);
     }
 }

@@ -72,21 +72,22 @@ extern "C" float DAT_141b5be44;
 extern "C" float DAT_1418c1514;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);
 extern "C" char* hkpSphereShape_ctor(char* self, float radius);
-extern "C" char* hkpRigidBodyCinfo_ctor(char* a1);
+extern "C" char* hkpRigidBodyCinfo_ctor(char* self);
 extern "C" int hkpFirstPersonGun_sweepSphere(hkpWorld* world, __m128* start, float radius, __m128* end, __m128* out);
-extern "C" __m128* hkpFirstPersonGun_CalcAimVelocity(const __m128* a1, const __m128* a2, const __m128* a3, float a4, __m128* a5);
-extern "C" void hkQueue_hkpRigidBody_setCapacity(long long* a1, int a2);
+extern "C" __m128* hkpFirstPersonGun_CalcAimVelocity(const __m128* a1, const __m128* targetPos, const __m128* gravVec, float maxSpeed, __m128* a5);
+extern "C" void hkQueue_hkpRigidBody_setCapacity(long long* self, int newCap);
 extern "C" long long hkpInertiaTensorComputer_setShapeVolumeMassProperties(long long shape, float mass, void* bodyInfo);
 
 // sub_140ba7190  name: hkpBallGun::fireGun  // src: LE_MAP (?fireGun@hkpBallGun@@UAEXPAVhkpWorld@@ABVhkTransform@@@Z, matched by vtable slot 0x4 of hkpBallGun)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ba7190: spawns and queues a Havok sphere rigid body in hkpWorld
 void hkpBallGun::fireGun_140ba7190(hkpWorld* world /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(140ba7190);
     const __m128* a3 = (const __m128*)a3__p;
     __m128 dir = a3[0];
     __m128 pos0 = a3[3];
-    __m128 p1 = _mm_add_ps(pos0, dir);
-    __m128 p2 = _mm_add_ps(_mm_mul_ps(kVec4_200, dir), p1);
+    __m128 frontPoint = _mm_add_ps(pos0, dir);
+    __m128 farPoint = _mm_add_ps(_mm_mul_ps(kVec4_200, dir), frontPoint);
     __m128 rot;
 
     Cinfo cinfo;
@@ -110,14 +111,14 @@ void hkpBallGun::fireGun_140ba7190(hkpWorld* world /* src: GUESS (medium) */, vo
     hkpInertiaTensorComputer_setShapeVolumeMassProperties((long long)shape, m * kFloat_2_copy2, &cinfo);
 
     float m2 = this->bulletMass;
-    __m128 v10 = _mm_add_ps(*(__m128*)&this->bulletOffsetFromCenter, p1);
+    __m128 bulletPosition = _mm_add_ps(*(__m128*)&this->bulletOffsetFromCenter, frontPoint);
     float rad = this->bulletRadius;
     cinfo.mass = m2;
     cinfo.padA4 = 0.0f;
-    cinfo.vec20 = v10;
+    cinfo.vec20 = bulletPosition;
     cinfo.friction = kFloat_0p4;
 
-    if (hkpFirstPersonGun_sweepSphere(world, &p1, rad, &p2, cinfo.transform)) {
+    if (hkpFirstPersonGun_sweepSphere(world, &frontPoint, rad, &farPoint, cinfo.transform)) {
         __m128 s = _mm_set_ss(this->bulletVelocity);
         cinfo.linVel = _mm_mul_ps(_mm_shuffle_ps(s, s, 0), dir);
     } else {

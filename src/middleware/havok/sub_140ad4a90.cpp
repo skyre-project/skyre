@@ -60,7 +60,7 @@ extern "C" float DAT_141b5be44;
 extern "C" float DAT_141b5be60;
 extern "C" float DAT_141b5be64;
 
-extern "C" void hkbFootIkDriver_computeGroundNormal(void* character, void* a2, void* hipPosition, void* a4, __m128* a5);  // 140ad4da0
+extern "C" void hkbFootIkDriver_computeGroundNormal(void* character, void* owner, void* hipPosition, void* refNormal, __m128* normalOut);  // 140ad4da0
 extern "C" unsigned hkQuaternionf_setShortestRotation(__m128* result, __m128* from, __m128* to);  // 1403fa250
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);  // 140aa46d0
 extern "C" void hkQuaternion_setMul_a2410(__m128* out, __m128* lhs, __m128* rhs);  // 140aa2410
@@ -78,19 +78,19 @@ __forceinline float clamped_acos(float x) {
 
 }  // namespace
 
-extern "C" void sub_140ad4a90(__m128* character /* src: GUESS (medium) */, void** a2, long long a3, char** a4, Struct_140ad4a90_a5* gains /* src: GUESS (low) */) {
+extern "C" void sub_140ad4a90(__m128* character /* src: GUESS (medium) */, void** owner /* src: GUESS (low) */, long long rayHint /* src: GUESS (low) */, char** nodeRef /* src: GUESS (low) */, Struct_140ad4a90_a5* gains /* src: GUESS (low) */) {
     if (gains->unk20 <= 0.0f) {
         return;
     }
 
     __m128 targetDir = kVec4_Zero_copy2;
-    Struct_140ad4a90_node* node = (Struct_140ad4a90_node*)*a4;
+    Struct_140ad4a90_node* node = (Struct_140ad4a90_node*)*nodeRef;
     __m128* nodeTransform = (__m128*)((char*)node + (int16_t)node->unk14);
-    hkbFootIkDriver_computeGroundNormal(character, a2, nodeTransform, (void*)a3, &targetDir);
+    hkbFootIkDriver_computeGroundNormal(character, owner, nodeTransform, (void*)rayHint, &targetDir);
 
     __m128 q = nodeTransform[1];
     // up axis of the character setup: *(character + 0x40) is a pointer (retail +0x98 rcx = [+0x50], rax = [rcx+0x40], [rax+0x30])
-    __m128 v = ((__m128*)((Struct_140ad4a90_x50*)(((Struct_140ad4a90_a2*)(*(char**)a2))->unk50))->unk40)[3];
+    __m128 v = ((__m128*)((Struct_140ad4a90_x50*)(((Struct_140ad4a90_a2*)(*(char**)owner))->unk50))->unk40)[3];
 
     __m128 q_yzx = _mm_shuffle_ps(q, q, 0xC9);
     __m128 q_zxy = _mm_shuffle_ps(q, q, 0xD2);
@@ -168,7 +168,7 @@ extern "C" void sub_140ad4a90(__m128* character /* src: GUESS (medium) */, void*
     float finalAngle = angle2 * gains->unk20;
     hkQuaternion_setAxisAngle((float*)(character + 3), &targetDir, finalAngle);
 
-    Struct_140ad4a90_node2* node2 = (Struct_140ad4a90_node2*)*a4;
+    Struct_140ad4a90_node2* node2 = (Struct_140ad4a90_node2*)*nodeRef;
     __m128* dstQ = (__m128*)((char*)node2 + (int16_t)node2->unk14 + 0x10);
     hkQuaternion_setMul_a2410(dstQ, character + 3, dstQ);
 }

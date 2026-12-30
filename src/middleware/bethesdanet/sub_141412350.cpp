@@ -12,11 +12,11 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...
 extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" __declspec(noreturn) void std_vector_Xlen_121c0();
-extern "C" char* std_vector_0x40_Reallocate(char** a1, unsigned long long a2);  // 141411e80
-extern "C" __int64 FixedString_FixedString_Move_7c310(__int64 a1, __int64 a2);  // 14137c310
-extern "C" unsigned long long std_vector_0x40_Emplace_reallocate_0fc90(long long* allocator, long long a2, long long a3);  // 14140fc90
-extern "C" void bnet_FixedVector_0x40_clear(void* a1);  // 141410ce0
-extern "C" unsigned long long std_vector_0x40_Emplace_reallocate_0f590(long long* allocator, long long a2);  // 14140f590
+extern "C" char* std_vector_0x40_Reallocate(char** items, unsigned long long capacity);  // 141411e80
+extern "C" __int64 FixedString_FixedString_Move_7c310(__int64 dest, __int64 a2);  // 14137c310
+extern "C" unsigned long long std_vector_0x40_Emplace_reallocate_0fc90(long long* allocator, long long place, long long entry);  // 14140fc90
+extern "C" void bnet_FixedVector_0x40_clear(void* self);  // 141410ce0
+extern "C" unsigned long long std_vector_0x40_Emplace_reallocate_0f590(long long* allocator, long long place);  // 14140f590
 
 namespace {
 struct Elem40 {
@@ -38,22 +38,23 @@ struct Elem40 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141412350(long long* allocator /* src: GUESS (medium) */) {
-    long long v1 = allocator[1];
-    if (allocator[0] != v1) {
-        if (allocator[2] != v1) {
-            ((Elem40*)v1)->init();
+    long long tailPtr = allocator[1];
+    if (allocator[0] != tailPtr) {
+        if (allocator[2] != tailPtr) {
+            ((Elem40*)tailPtr)->init();
             allocator[1] += 0x40;
         } else {
-            std_vector_0x40_Emplace_reallocate_0f590(allocator, v1);
+            std_vector_0x40_Emplace_reallocate_0f590(allocator, tailPtr);
         }
         allocator[3] = (allocator[1] - allocator[0]) >> 6;
         return (void*)(allocator[1] - 0x40);
     }
 
-    unsigned long long v6 = (unsigned long long)allocator[3] + 1;
-    if (v6 <= 1) {
-        Elem40* p = (Elem40*)((char*)allocator - 0x20 + (v6 << 6));
+    unsigned long long newCount = (unsigned long long)allocator[3] + 1;
+    if (newCount <= 1) {
+        Elem40* p = (Elem40*)((char*)allocator - 0x20 + (newCount << 6));
         p->init();
         ++allocator[3];
         return p;
@@ -74,10 +75,10 @@ extern "C" void* sub_141412350(long long* allocator /* src: GUESS (medium) */) {
         }
     }
 
-    if (v6 > (unsigned long long)((allocator[2] - allocator[0]) >> 6)) {
-        if (v6 > 0x3FFFFFFFFFFFFFFULL)
+    if (newCount > (unsigned long long)((allocator[2] - allocator[0]) >> 6)) {
+        if (newCount > 0x3FFFFFFFFFFFFFFULL)
             std_vector_Xlen_121c0();
-        std_vector_0x40_Reallocate((char**)allocator, v6);
+        std_vector_0x40_Reallocate((char**)allocator, newCount);
     }
 
     unsigned long long i = 0;
@@ -98,12 +99,12 @@ extern "C" void* sub_141412350(long long* allocator /* src: GUESS (medium) */) {
 
     bnet_FixedVector_0x40_clear(allocator);
 
-    long long v10 = allocator[1];
-    if (allocator[2] != v10) {
-        ((Elem40*)v10)->init();
+    long long newTail = allocator[1];
+    if (allocator[2] != newTail) {
+        ((Elem40*)newTail)->init();
         allocator[1] += 0x40;
     } else {
-        std_vector_0x40_Emplace_reallocate_0f590(allocator, v10);
+        std_vector_0x40_Emplace_reallocate_0f590(allocator, newTail);
     }
     allocator[3] = (allocator[1] - allocator[0]) >> 6;
     return (void*)(allocator[1] - 0x40);

@@ -12,9 +12,9 @@ struct Struct_141428ef0_base {
 static_assert(sizeof(Struct_141428ef0_base) == 0x28, "Struct_141428ef0_base layout");
 }
 
-extern "C" void sub_141428ef0(void* a1) {
+extern "C" void sub_141428ef0(void* self /* src: GUESS (high) */) {
     try {
-        Struct_141428ef0_base* base = (Struct_141428ef0_base*)a1;
+        Struct_141428ef0_base* base = (Struct_141428ef0_base*)self;
         unsigned long long i = 0;
         if (base->unk18 != 0) {
             void** e = (void**)&base->unk20;

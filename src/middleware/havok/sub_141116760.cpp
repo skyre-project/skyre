@@ -9,8 +9,9 @@
 
 extern "C" char DAT_141864da0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float* sub_141116760(hkpMoppShapeMediator* self, __m128* direction, __int64 directionIndex, float* primitiveArray, int numPrimitives, float* absMinOut, float* absMaxOut) {
-    __m128 v24;
+    __m128 negDir;
     char shapeBuffer[560];
     void* obj = self->unk10;
     void* r = (*(void* (**)(void*, unsigned int, void*))(*(char**)obj + 0x28))(obj, *(unsigned int*)primitiveArray, shapeBuffer);
@@ -19,8 +20,8 @@ extern "C" float* sub_141116760(hkpMoppShapeMediator* self, __m128* direction, _
     if (r) {
         float x8 = (*(float (**)(void*, __m128*))(*(char**)r + 0x18))(r, direction);
         __m128 nv = _mm_xor_ps(*direction, *(__m128*)kMask_AllS);
-        v24 = nv;
-        float x7 = (*(float (**)(void*, __m128*))(*(char**)r + 0x18))(r, &v24);
+        negDir = nv;
+        float x7 = (*(float (**)(void*, __m128*))(*(char**)r + 0x18))(r, &negDir);
         firstMinimum = -x7;
         curX8 = x8;
     } else {
@@ -41,8 +42,8 @@ extern "C" float* sub_141116760(hkpMoppShapeMediator* self, __m128* direction, _
             if (r2) {
                 maximum = (*(float (**)(void*, __m128*))(*(char**)r2 + 0x18))(r2, direction);
                 __m128 nv2 = _mm_xor_ps(*direction, *(__m128*)kMask_AllS);
-                v24 = nv2;
-                float x7b = (*(float (**)(void*, __m128*))(*(char**)r2 + 0x18))(r2, &v24);
+                negDir = nv2;
+                float x7b = (*(float (**)(void*, __m128*))(*(char**)r2 + 0x18))(r2, &negDir);
                 minimum = -x7b;
             } else {
                 minimum = 0.0f;

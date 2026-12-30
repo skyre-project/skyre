@@ -11,20 +11,20 @@
 
 extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
 
-extern "C" double sub_140a802e0(char* a1) {
-    int d = (signed char)a1[8];
+extern "C" double sub_140a802e0(char* self /* src: GUESS (high) */) {
+    int d = (signed char)self[8];
     if (d == 0)
         return 0.0;
     if (d == 1)
-        return *(long long*)a1;
+        return *(long long*)self;
     if (d == 2) {
-        double result = *(long long*)a1;
-        if (*(long long*)a1 < 0)
+        double result = *(long long*)self;
+        if (*(long long*)self < 0)
             return result + 1.844674407370955e19;
         return result;
     }
     if (d == 3)
-        return *(double*)a1;
+        return *(double*)self;
     if (d != 5) {
         std::ostringstream oss;
         std_write_82b80((long long*)&oss, "Value is not convertible to double.");
@@ -32,7 +32,7 @@ extern "C" double sub_140a802e0(char* a1) {
                  L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0xC5Bu);
         abort();
     }
-    if (*a1)
+    if (*self)
         return 1.0;
     return 0.0;
 }

@@ -1739,31 +1739,31 @@ bool Actor::HasLineOfSight_1408689e0(Actor* target /* src: GUESS (medium) */, fl
     SKD_FN(1408689e0);
     int layer = (layerParam == -1) ? 0x29 : layerParam;
 
-    float originZ, v12, v13;
-    float targetZ, v15, v16;
+    float originZ, originY, originX;
+    float targetZ, targetY, targetX;
     unsigned tmpPos[4];
 
     if (this) {
         float* originPos = (float*)this->CalculateLOSLocation(tmpPos, 2);  // src: GUESS (medium)
         float* originF = (float*)this;  // src: GUESS (medium)
         originZ = originPos[2] - ((Actor*)originF)->data.location.z;
-        v12 = originPos[1] - ((Actor*)originF)->data.location.y;
-        v13 = originPos[0] - ((Actor*)originF)->data.location.x;
+        originY = originPos[1] - ((Actor*)originF)->data.location.y;
+        originX = originPos[0] - ((Actor*)originF)->data.location.x;
         targetZ = g_HighProcessData_ctor_float_2;
-        v15 = g_HighProcessData_ctor_float;
-        v16 = NiPoint3_ZERO;
+        targetY = g_HighProcessData_ctor_float;
+        targetX = NiPoint3_ZERO;
     } else {
-        v16 = NiPoint3_ZERO;
-        v13 = v16;
-        v15 = g_HighProcessData_ctor_float;
-        v12 = v15;
+        targetX = NiPoint3_ZERO;
+        originX = targetX;
+        targetY = g_HighProcessData_ctor_float;
+        originY = targetY;
         targetZ = g_HighProcessData_ctor_float_2;
         originZ = targetZ;
     }
 
     float startZ = originZ + startOffset[2];
-    float startY = v12 + startOffset[1];
-    float startX = v13 + startOffset[0];
+    float startY = originY + startOffset[1];
+    float startX = originX + startOffset[0];
 
     if (target) {
         Actor* actor2 = (*(&target->formType) == 0x3E) ? target : nullptr;  // src: GUESS (medium)
@@ -1787,13 +1787,13 @@ bool Actor::HasLineOfSight_1408689e0(Actor* target /* src: GUESS (medium) */, fl
         }
         float* targetF = (float*)target;  // src: GUESS (medium)
         targetZ = z - ((Actor*)targetF)->data.location.z;
-        v15 = y - ((Actor*)targetF)->data.location.y;
-        v16 = x - ((Actor*)targetF)->data.location.x;
+        targetY = y - ((Actor*)targetF)->data.location.y;
+        targetX = x - ((Actor*)targetF)->data.location.x;
     }
 
     float endZ = targetZ + endOffset[2];
-    float endY = v15 + endOffset[1];
-    float endX = v16 + endOffset[0];
+    float endY = targetY + endOffset[1];
+    float endX = targetX + endOffset[0];
 
     Actor* actor2 = (target && *(&target->formType) == 0x3E) ? target : nullptr;  // src: GUESS (medium)
     unsigned filterTmp1;

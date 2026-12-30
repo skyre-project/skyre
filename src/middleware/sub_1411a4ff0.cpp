@@ -15,9 +15,9 @@ extern "C" void* GRadixTreeMulti_FindLeEq(char* self, unsigned long long key);  
 extern "C" void GHeapAllocLite_Free(char* self, void* obj, unsigned long long key, unsigned long long, void* a4);  // 1411b0ed0
 extern "C" __int64 GHeapPageTree_FreeNode(char* self, Struct_1411a4f30* obj);  // 1411a5700
 
-extern "C" char sub_1411a4ff0(Struct_1411a4ff0_a1* self, unsigned long long a2, long long a3, void* alignSize) {
-    Struct_1411a4f30* seg = (Struct_1411a4f30*)GRadixTreeMulti_FindLeEq((char*)&self->unk88, a2);
-    GHeapAllocLite_Free((char*)&self->unk98, seg, a2, a3, alignSize);
+extern "C" char sub_1411a4ff0(Struct_1411a4ff0_a1* self, unsigned long long address /* src: GUESS (medium) */, long long size /* src: GUESS (medium) */, void* alignSize) {
+    Struct_1411a4f30* seg = (Struct_1411a4f30*)GRadixTreeMulti_FindLeEq((char*)&self->unk88, address);
+    GHeapAllocLite_Free((char*)&self->unk98, seg, address, size, alignSize);
     if (--seg->unk30 == 0)
         return GHeapPageTree_FreeNode((char*)self, seg);
     return 1;

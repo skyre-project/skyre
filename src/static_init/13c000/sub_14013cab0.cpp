@@ -42,14 +42,14 @@ struct UiTextScope {
 };
 }
 
-extern "C" __int64 sub_14013cab0(__int64 allocator /* src: GUESS (medium) */, char* begin /* src: GUESS (medium) */, char* a3, char* a4) {
+extern "C" __int64 sub_14013cab0(__int64 allocator /* src: GUESS (medium) */, char* begin /* src: GUESS (medium) */, char* srcEnd /* src: GUESS (medium) */, char* dstBegin /* src: GUESS (medium) */) {
     UiTextScope g;
-    g.out = a4;
-    g.end = a3;
+    g.out = dstBegin;
+    g.end = srcEnd;
     __int64 result;
-    Struct_14013cab0_out* out = (Struct_14013cab0_out*)a4;
+    Struct_14013cab0_out* out = (Struct_14013cab0_out*)dstBegin;
     (void)allocator;
-    for (char* i = begin; i != a3; i += 0xE8) {
+    for (char* i = begin; i != srcEnd; i += 0xE8) {
         UI_element_ctor_2ddc0((char*)out, i);
         *(void**)out = UI_Text_vftable;
         out->unk68 = 0;

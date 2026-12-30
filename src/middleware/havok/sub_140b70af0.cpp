@@ -7,7 +7,7 @@
 
 
 extern "C" long long hkMap_getWithDefault_pairKey(void* self, void* key, int flag);  // 140b712c0
-extern "C" __int64 hkMapBase_remove_714f0(void* self, __m128i* a2);  // 140b714f0
+extern "C" __int64 hkMapBase_remove_714f0(void* self, __m128i* keyPtr);  // 140b714f0
 extern "C" void BSTScatterTable_Insert_71400(void* self, void* tbl, void* key, long long idx);  // 140b71400
 extern "C" char DAT_1420bce08[];
 
@@ -18,6 +18,7 @@ struct __declspec(align(16)) Pair {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140b70af0(hkpPairCollisionFilter* filter /* src: GUESS (medium) */, unsigned long long entityA, unsigned long long entityB) {
     Pair pair;
     if (entityA < entityB) {
@@ -27,11 +28,11 @@ extern "C" long long sub_140b70af0(hkpPairCollisionFilter* filter /* src: GUESS 
         pair.lo = entityB;
         pair.hi = entityA;
     }
-    __m128i v3 = _mm_load_si128((__m128i*)&pair);
+    __m128i pairVec = _mm_load_si128((__m128i*)&pair);
     void* self = &filter->disabledPairs;
     long long result = hkMap_getWithDefault_pairKey(self, &pair, 0);
     if (result) {
-        _mm_store_si128((__m128i*)&pair, v3);
+        _mm_store_si128((__m128i*)&pair, pairVec);
         long long idx = result - 1;
         if (result == 1) {
             hkMapBase_remove_714f0(self, (__m128i*)&pair);

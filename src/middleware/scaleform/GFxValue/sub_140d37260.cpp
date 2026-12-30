@@ -10,8 +10,8 @@ struct Struct_140d37260_result {
 };
 static_assert(sizeof(Struct_140d37260_result) == 0x25E4, "Struct_140d37260_result layout");
 }
-extern "C" void* sub_140d37260(GFxCharacter* a1) {
-    Struct_140d37260_result* result = (Struct_140d37260_result*)((void* (*)(GFxCharacter*))a1->vtbl->Unk_15)(a1);
+extern "C" void* sub_140d37260(GFxCharacter* character /* src: GUESS (high) */) {
+    Struct_140d37260_result* result = (Struct_140d37260_result*)((void* (*)(GFxCharacter*))character->vtbl->Unk_15)(character);
     result->unk25E0 |= 0x400u;
     return result;
 }

@@ -18,13 +18,14 @@ extern "C" char DAT_141a98538[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141124040(hkRemoteObjectProcess* self) {
     *(void**)self = hkRemoteObjectProcess_vftable;
     ((Struct_141124040_self*)self)->unk10 = hkRemoteObjectProcess_vftable_10;
-    int v2 = self->listeners.capacityAndFlags;
+    int listenerCap = self->listeners.capacityAndFlags;
     self->listeners.size = 0;
-    if (v2 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->listeners.data, 8 * (v2 & 0x3fffffff));
+    if (listenerCap >= 0)
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->listeners.data, 8 * (listenerCap & 0x3fffffff));
     self->listeners.data = 0;
     self->listeners.capacityAndFlags = 0x80000000u;
     ((Struct_141124040_self*)self)->unk10 = hkProcess_vftable;

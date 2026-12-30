@@ -13,14 +13,15 @@ static_assert(sizeof(Struct_140a87730_a1) == 0x10, "Struct_140a87730_a1 layout")
 // sub_140a87730: tagged-variant predicate (tag@+8: 1=int64>=0, 2=true, 3=double whole in [0,2^64))
 extern "C" __declspec(dllimport) double modf(double, double*);
 
-extern "C" char sub_140a87730(Struct_140a87730_a1* a1) {
-    if (a1->unk08 == 1)
-        return *(long long*)a1 >= 0LL;
-    if (a1->unk08 == 2)
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char sub_140a87730(Struct_140a87730_a1* self /* src: GUESS (high) */) {
+    if (self->unk08 == 1)
+        return *(long long*)self >= 0LL;
+    if (self->unk08 == 2)
         return 1;
-    if (a1->unk08 != 3)
+    if (self->unk08 != 3)
         return 0;
-    double v2 = a1->unk00;
+    double number = self->unk00;
     double Y;
-    return a1->unk00 >= 0.0 && v2 < 1.844674407370955e19 && modf(v2, &Y) == 0.0;
+    return self->unk00 >= 0.0 && number < 1.844674407370955e19 && modf(number, &Y) == 0.0;
 }

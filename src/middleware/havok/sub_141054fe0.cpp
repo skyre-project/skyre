@@ -8,13 +8,13 @@ struct Obj_sub_141054fe0 {
     void* __vftable;
 };
 }
-extern "C" void sub_141054fe0(Obj_sub_141054fe0* a1) {
+extern "C" void sub_141054fe0(Obj_sub_141054fe0* self /* src: GUESS (medium) */) {
     try {
-        void* v = a1->__vftable;
+        void* v = self->__vftable;
         if (v)
             hkReferencedObject_RemoveReference((RefObj*)v);
     } catch (...) {
         throw;
     }
-    a1->__vftable = 0;
+    self->__vftable = 0;
 }

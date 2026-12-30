@@ -55,15 +55,16 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a1ef70[];
 extern "C" char DAT_1419c09c0[];
 extern "C" unsigned int hkGskPenetration_Solve(void* a, long long b, void* c, void* d);  // 140cc5310
-extern "C" void sub_140cc8ea0(long long shapeA, long long shapeB, void* bToA, long long a5, long long a6, long long a9);
+extern "C" void sub_140cc8ea0(long long shapeA, long long shapeB, void* bToA, long long normalOut, long long pointOut, long long resultRec);
 
-extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */, long long shapeB /* src: GUESS (medium) */, void* transform /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, long long cacheA /* src: GUESS (medium) */, long long cacheB /* src: GUESS (medium) */, long long collisionOut /* src: GUESS (medium) */, int a8, long long resultOut /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */, long long shapeB /* src: GUESS (medium) */, void* transform /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, long long cacheA /* src: GUESS (medium) */, long long cacheB /* src: GUESS (medium) */, long long collisionOut /* src: GUESS (medium) */, int solveFlags /* src: GUESS (medium) */, long long resultOut /* src: GUESS (medium) */) {
     Struct_140cc4c40_Value* Value;
     Struct_140cc4c40_v14* unk08;
     unsigned long long timeStamp;
     // retail builds ONE 0x90-byte record at rsp+0x30 and passes its address to sub_140cc5310:
     // {+0x00 a3[0..3], +0x40 splat(a4), +0x50 a4*a4, +0x58 a1, +0x60 a2, +0x68 int 0, +0x70 a5, +0x78 a6,
-    //  +0x80 a7, +0x88 int a8}. Previously only +0x00..+0x54 were in the object; the rest were separate locals.
+    //  +0x80 a7, +0x88 int solveFlags}. Previously only +0x00..+0x54 were in the object; the rest were separate locals.
     struct alignas(16) Rec {
         __m128 v23[5];                  // +0x00
         float v24;                      // +0x50
@@ -83,7 +84,7 @@ extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */
     void* timerArgument;
     Struct_140cc4c40_v19* monitorStream;
     Struct_140cc4c40_v20* timerCommand;
-    unsigned long long v21;
+    unsigned long long stampOut;
 
     Value = (Struct_140cc4c40_Value*)TlsGetValue(hkMonitorStream_m_instance);
     unk08 = (Struct_140cc4c40_v14*)Value->unk08;
@@ -105,7 +106,7 @@ extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */
     rec.v28 = cacheA;
     rec.v29 = cacheB;
     rec.v27 = 0;
-    rec.v31 = a8;
+    rec.v31 = solveFlags;
     result = hkGskPenetration_Solve(&rec, resultOut, timerArgument, Value);
     if (result == 3) {
         sub_140cc8ea0(shapeA, shapeB, transform, cacheA, cacheB, resultOut);
@@ -115,8 +116,8 @@ extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */
     timerCommand = (Struct_140cc4c40_v20*)monitorStream->unk08;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
         timerCommand->unk00 = str_Et;
-        v21 = __rdtsc();
-        timerCommand->unk08 = v21;
+        stampOut = __rdtsc();
+        timerCommand->unk08 = stampOut;
         monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
     }
     return result;

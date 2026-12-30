@@ -9,8 +9,8 @@ extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
-extern "C" void* sub_141050a90(int a1, unsigned int align /* src: GUESS (medium) */) {
-    unsigned long long size = (unsigned long long)(long long)a1;
+extern "C" void* sub_141050a90(int sizeBytes /* src: GUESS (high) */, unsigned int align /* src: GUESS (medium) */) {
+    unsigned long long size = (unsigned long long)(long long)sizeBytes;
     unsigned* slot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
     unsigned old = *slot;
     *slot = 0x2F;

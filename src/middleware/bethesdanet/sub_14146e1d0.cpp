@@ -12,13 +12,14 @@ struct Struct_14146e1d0_a1 {
 static_assert(sizeof(Struct_14146e1d0_a1) == 0x18, "Struct_14146e1d0_a1 layout");
 }
 extern "C" void bnet_FormatText_Thunk();  // 14128f170
-extern "C" long long sub_14146e1d0(Struct_14146e1d0_a1* self /* src: GUESS (medium) */, char* a2, ...) {
-    char* ap = (char*)&a2 + 8;
-    int v4;
-    if ((int)((int (*)(char*, unsigned, char*, char*))bnet_FormatText_Thunk)(nullptr, 0, a2, ap) >= 0) {
-        v4 = ((int (*)(char*, unsigned, char*, char*))bnet_FormatText_Thunk)((char*)&self->unk10, 0xC8u, a2, ap);
-        if (v4 >= 0 && (unsigned long long)(long long)v4 <= 0xC7) {
-            self->unk08 = v4;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14146e1d0(Struct_14146e1d0_a1* self /* src: GUESS (medium) */, char* format /* src: GUESS (medium) */, ...) {
+    char* ap = (char*)&format + 8;
+    int written;
+    if ((int)((int (*)(char*, unsigned, char*, char*))bnet_FormatText_Thunk)(nullptr, 0, format, ap) >= 0) {
+        written = ((int (*)(char*, unsigned, char*, char*))bnet_FormatText_Thunk)((char*)&self->unk10, 0xC8u, format, ap);
+        if (written >= 0 && (unsigned long long)(long long)written <= 0xC7) {
+            self->unk08 = written;
             return (long long)self;
         }
         self->unk08 = 0xC7;

@@ -10,7 +10,7 @@ struct Buf;
 }
 
 extern "C" void FixedString_39_Append(void* self, const char* s, unsigned long long n);  // 141270740
-extern "C" void FixedString_Append_70a00(void* a1, const char* from, unsigned long long size);  // 141270a00
+extern "C" void FixedString_Append_70a00(void* target, const char* from, unsigned long long size);  // 141270a00
 extern "C" void dtor_141418e50_1(void*);
 extern "C" void dtor_141418e50_2(void*);
 

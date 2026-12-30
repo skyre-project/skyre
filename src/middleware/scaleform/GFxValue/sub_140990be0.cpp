@@ -21,8 +21,8 @@ static_assert(sizeof(Struct_140990be0_a1) == 0x54, "Struct_140990be0_a1 layout")
 extern "C" char* BGSSaveLoadManager_GetSaveFileList(char* a);  // 1406239f0
 extern "C" void* DAT_143223e60;
 
-extern "C" unsigned int sub_140990be0(Struct_140990be0_a1* a1) {
+extern "C" unsigned int sub_140990be0(Struct_140990be0_a1* state /* src: GUESS (medium) */) {
     unsigned int result = ((Struct_140990be0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList((char*)pSaveLoadManager)))->unk10;
-    a1->unk50 = result;
+    state->unk50 = result;
     return result;
 }

@@ -11,9 +11,9 @@ struct Struct_140d2f1f0_unk08 {
 };
 static_assert(sizeof(Struct_140d2f1f0_unk08) == 0x28, "Struct_140d2f1f0_unk08 layout");
 }
-extern "C" void* sub_140d2f1f0(GVClass_141a291c8* self, void* a2, void* unusedArg /* src: GUESS (low) */, unsigned char a4) {
+extern "C" void* sub_140d2f1f0(GVClass_141a291c8* self, void* objectArg /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, unsigned char extraFlags /* src: GUESS (medium) */) {
     (void)unusedArg;
     char* o = (char*)((Struct_140d2f1f0_unk08*)self->unk08)->unk20;
-    return (*(void* (**)(void*, void*, void*, unsigned char))(*(char**)o + 0x38))(o, self->unk10, a2,
-                                                                                  a4 | 1);
+    return (*(void* (**)(void*, void*, void*, unsigned char))(*(char**)o + 0x38))(o, self->unk10, objectArg,
+                                                                                  extraFlags | 1);
 }

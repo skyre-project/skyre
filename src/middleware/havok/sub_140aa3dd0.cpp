@@ -8,8 +8,8 @@
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" long long sub_140aa3dd0(hkContainerDebugAllocator__Allocator* a1, long long a2, unsigned int a3) {
+extern "C" long long sub_140aa3dd0(hkContainerDebugAllocator__Allocator* a1, long long buffer /* src: GUESS (high) */, unsigned int bytes /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->debug;
-    return ((long long (*)(hkMemoryAllocator*, long long, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)(obj, a2, a3);
+    return ((long long (*)(hkMemoryAllocator*, long long, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)(obj, buffer, bytes);
 }

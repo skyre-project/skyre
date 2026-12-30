@@ -5,10 +5,10 @@
 extern "C" float DAT_1420be160;
 extern "C" float DAT_14325bb84;
 
-extern "C" void sub_140ac8fe0(float a1) {
-    if (a1 != 0.0f) {
-        float inv = 1.0f / a1;
-        hkbRagdollDriver_m_fPhysicsToAnimationScaleS = a1;
+extern "C" void sub_140ac8fe0(float scale /* src: GUESS (high) */) {
+    if (scale != 0.0f) {
+        float inv = 1.0f / scale;
+        hkbRagdollDriver_m_fPhysicsToAnimationScaleS = scale;
         hkbRagdollDriver_m_fAnimationToPhysicsScaleS = inv;
     }
 }

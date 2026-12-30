@@ -24,7 +24,7 @@ extern "C" void std_vector_Xlen_a0400();  // 1413a0400
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" int FindJsonMember_e6be0(char* root, char* path, void** result, int wanted);  // 1413e6be0
 extern "C" long long std_vector_Emplace_reallocate_4a1d0(long long* self, long long place);  // 14144a1d0
-extern "C" char* std_vector_0x910_Reallocate(char** allocator, long long a2);  // 14144c5e0
+extern "C" char* std_vector_0x910_Reallocate(char** allocator, long long count);  // 14144c5e0
 
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
@@ -79,7 +79,7 @@ struct JsonArr {
 }  // namespace
 
 extern "C" bool sub_1414493f0(
-    char** a1,
+    char** context /* src: GUESS (medium) */,
     char* path /* src: GUESS (medium) */,
     void (*convert /* src: GUESS (low) */)(uint64_t, Elem910*, char*, char*),
     OutVector* allocator /* src: GUESS (medium) */,
@@ -88,7 +88,7 @@ extern "C" bool sub_1414493f0(
     PtrVector vec;
     JsonArr* arr;
 
-    int err = FindJsonMember_e6be0(a1[1], path, (void**)&arr, 2);
+    int err = FindJsonMember_e6be0(context[1], path, (void**)&arr, 2);
     if (err == 0) {
         uint64_t cur = arr->data;
         uint64_t count = arr->count;
@@ -142,8 +142,8 @@ extern "C" bool sub_1414493f0(
                 dst->ff8 = dst->ff0;
                 allocator->last = (Elem910*)((Struct_1414493f0_last*)allocator->last)->unk910;
             }
-            convert(*i, allocator->last - 1, a1[2], a1[3]);
-            if (*(uint64_t*)a1[2] != 0) {
+            convert(*i, allocator->last - 1, context[2], context[3]);
+            if (*(uint64_t*)context[2] != 0) {
                 return false;
             }
         }
@@ -152,26 +152,26 @@ extern "C" bool sub_1414493f0(
 
     if (err == 0x22) {
         if (!nullable) {
-            FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], path);
-            *(uint64_t*)a1[2] = 0x1000000010002ULL;
+            FixedText512_Format(context[3], "%s: \"%s\" was null in JSON", context[0], path);
+            *(uint64_t*)context[2] = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", context[3] + 0x10);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", context[3] + 0x10);
                 }
             }
         }
     } else if (!optional) {
-        FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], path);
-        *(uint64_t*)a1[2] = 0x1000000010001ULL;
+        FixedText512_Format(context[3], "%s: \"%s\" not found in JSON", context[0], path);
+        *(uint64_t*)context[2] = 0x1000000010001ULL;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], path);
+                bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", context[0], path);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], path);
+                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", context[0], path);
             }
         }
     }

@@ -18,7 +18,7 @@ extern "C" void hkpEaseConstraintsAction_storeLimits(void*, void*);  // 140c4100
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a126a8[];
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* hkpConstraintInstance_isEnabled(hkpConstraintInstance* p1, unsigned char* p2);  // 140b642c0
+extern "C" void* hkpConstraintInstance_isEnabled(hkpConstraintInstance* constr, unsigned char* outFlag);  // 140b642c0
 extern "C" void* hkErrStream_ctor(void* self, void* buf, int size);
 extern "C" void hkOstream_dtor_aeed0(void* self);
 extern "C" void* hkOstream_write_char_const(char* self, const char* a2);
@@ -45,35 +45,37 @@ void* hkpEaseConstraintsAction::ctor(void* object /* src: GUESS (low) */, void* 
 }
 
 // sub_140c41520  name: hkpEaseConstraintsAction::CollectSupportedConstraints::~CollectSupportedConstraints  // src: EXE (RTTI: slot 0 of hkpEaseConstraintsAction::CollectSupportedConstraints's vtable, the deleting destructor)
-void* hkpEaseConstraintsAction::Destruct_140c41520(char a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+void* hkpEaseConstraintsAction::Destruct_140c41520(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140c41520);
-    hkpEaseConstraintsAction* a1 = this;
-    *(char**)a1 = hkpConstraintUtils_CollectConstraintsFilter_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    hkpEaseConstraintsAction* self = this;
+    *(char**)self = hkpConstraintUtils_CollectConstraintsFilter_vftable;
+    if ((deleteFlags & 1) != 0) {
+        if ((deleteFlags & 4) == 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = tls->heap;
-            obj->blockFree(a1, 8);
-            return a1;
+            obj->blockFree(self, 8);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 8);
+        ((void (*)(void*, int))crt_global_delete)(self, 8);
     }
-    return a1;
+    return self;
 }
 
 // sub_140c41610  name: hkpEaseConstraintsAction::CollectSupportedConstraints::collectConstraint  // src: HAVOK_SDK (vtable slot 0x1 of hkpEaseConstraintsAction::CollectSupportedConstraints, declared by hkpConstraintUtils::CollectConstraintsFilter)
-unsigned char* hkpEaseConstraintsAction::collectConstraint(unsigned char* a2, hkpConstraintInstance* constraint) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+unsigned char* hkpEaseConstraintsAction::collectConstraint(unsigned char* outFlag /* src: GUESS (medium) */, hkpConstraintInstance* constraint) {
     SKD_FN(140c41610);
-    unsigned char v6;
-    if (*(unsigned char*)hkpConstraintInstance_isEnabled(constraint, &v6)) {
+    unsigned char enabledFlag;
+    if (*(unsigned char*)hkpConstraintInstance_isEnabled(constraint, &enabledFlag)) {
         if ((unsigned)((hkpConstraintData*)(*(char**)&constraint->data))->getType() == 7 ||
             (unsigned)((hkpConstraintData*)(*(char**)&constraint->data))->getType() == 2) {
-            *a2 = 1;
-            return a2;
+            *outFlag = 1;
+            return outFlag;
         }
     }
-    *a2 = 0;
-    return a2;
+    *outFlag = 0;
+    return outFlag;
 }
 
 // sub_140c41290  name: hkpEaseConstraintsAction::_partiallyRestoreConstraint  // src: LE_MAP (?_partiallyRestoreConstraint@hkpEaseConstraintsAction@@KAHPAVhkpConstraintInstance@@PAMM@Z, matched by unique string "hkpEaseConstraintsAction does not handle this ty...")

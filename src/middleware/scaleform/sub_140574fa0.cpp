@@ -65,7 +65,7 @@ struct Struct_140574fa0_a1 {
 static_assert(sizeof(Struct_140574fa0_a1) == 0x140, "Struct_140574fa0_a1 layout");
 }
 
-extern "C" void ContentMenu_LogIn(void* a1, const char* a2, const char* argument);  // 140572570
+extern "C" void ContentMenu_LogIn(void* menu, const char* userName, const char* argument);  // 140572570
 extern "C" void ContentMenu_OnLoginError(char* a1, unsigned code);  // 1405727a0
 extern "C" long long ContentMenu_OnLoginStateAnswer(void* a1, unsigned code);  // 140573bd0
 extern "C" void BNetLogin_Start(void* callback, void* a2);  // 14060f560
@@ -113,89 +113,89 @@ struct GFxVal {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140574fa0(Struct_140574fa0_a1* a1, SharedPtrArg event /* src: GUESS (low) */) {
-    Struct_140574fa0_v4* v4 = (Struct_140574fa0_v4*)event.ptr;
-    unsigned int err = v4->unk18;
+extern "C" void sub_140574fa0(Struct_140574fa0_a1* loginMenu /* src: GUESS (low) */, SharedPtrArg event /* src: GUESS (low) */) {
+    Struct_140574fa0_v4* eventPayload = (Struct_140574fa0_v4*)event.ptr;
+    unsigned int err = eventPayload->unk18;
     if (err != 0) {
         bool ok = IsLoginError(err);
         unsigned int err2 = ((Struct_140574fa0_ptr*)event.ptr)->unk18;
         if (ok) {
-            (*(void (**)(char*, unsigned int, unsigned int))a1->unk00)((char*)a1, err2, 0x6D);
+            (*(void (**)(char*, unsigned int, unsigned int))loginMenu->unk00)((char*)loginMenu, err2, 0x6D);
         } else {
-            ContentMenu_OnLoginError((char*)a1, err2);
+            ContentMenu_OnLoginError((char*)loginMenu, err2);
         }
     } else {
-        unsigned int v6 = v4->unk20;
-        bool v7 = true;
+        unsigned int eventCode = eventPayload->unk20;
+        bool allFlagsSet = true;
         unsigned int i = 0;
-        if (a1->unkC0 > 0) {
+        if (loginMenu->unkC0 > 0) {
             do {
-                char* base = (char*)a1->unkB0;
-                if (v6 == ((Struct_140574fa0_base_el*)base)[(uintptr_t)i].unk00) {
-                    char* flags = (char*)a1->unkC8;
+                char* base = (char*)loginMenu->unkB0;
+                if (eventCode == ((Struct_140574fa0_base_el*)base)[(uintptr_t)i].unk00) {
+                    char* flags = (char*)loginMenu->unkC8;
                     flags[i] = 1;
                 }
                 ++i;
-            } while (i < a1->unkC0);
+            } while (i < loginMenu->unkC0);
         }
         unsigned int j = 0;
-        if (a1->unkD8 > 0) {
+        if (loginMenu->unkD8 > 0) {
             do {
-                if (!v7)
+                if (!allFlagsSet)
                     goto done;
-                char* flags = (char*)a1->unkC8;
-                v7 = flags[j] != 0;
+                char* flags = (char*)loginMenu->unkC8;
+                allFlagsSet = flags[j] != 0;
                 ++j;
-            } while (j < a1->unkD8);
-            if (!v7)
+            } while (j < loginMenu->unkD8);
+            if (!allFlagsSet)
                 goto done;
         }
 
         {
-            void* v10 = BSWin32SystemUtility_func();
-            const char* v24;
-            char v18[8];
-            (*(void (**)(void*, const char**, char*))(*(uintptr_t*)v10 + 0x18))(v10, &v24, v18);
-            if (v24 && *v24) {
-                if (a1->unkFC) {
+            void* platformUtil = BSWin32SystemUtility_func();
+            const char* statusText;
+            char tokenBuf[8];
+            (*(void (**)(void*, const char**, char*))(*(uintptr_t*)platformUtil + 0x18))(platformUtil, &statusText, tokenBuf);
+            if (statusText && *statusText) {
+                if (loginMenu->unkFC) {
                     const char* s1 = str_Empty_19;
                     const char* s2 = str_Empty_19;
-                    if (a1->unk138)
-                        s2 = (const char*)a1->unk138;
-                    if (a1->unk128)
-                        s1 = (const char*)a1->unk128;
-                    ContentMenu_LogIn(a1, s1, s2);
+                    if (loginMenu->unk138)
+                        s2 = (const char*)loginMenu->unk138;
+                    if (loginMenu->unk128)
+                        s1 = (const char*)loginMenu->unk128;
+                    ContentMenu_LogIn(loginMenu, s1, s2);
                 } else {
                     void* callback[8];
                     callback[0] = vtbl_1418eef38;
                     callback[1] = (void*)&ContentMenu_OnLoginStateAnswer;
                     callback[7] = callback;
-                    BNetLogin_Start(callback, a1);
+                    BNetLogin_Start(callback, loginMenu);
                 }
             } else {
-                if ((a1->unk70 & 0x8Fu) >= 2) {
+                if ((loginMenu->unk70 & 0x8Fu) >= 2) {
                     GFxVal val("$Waiting for data...");
                     GFxValue_ObjectInterface_Invoke(
-                        (void**)a1->unk68,
-                        (char*)a1->unk78,
+                        (void**)loginMenu->unk68,
+                        (char*)loginMenu->unk78,
                         0,
                         "ShowSpinner",
                         (char*)&val,
                         1,
-                        (*(unsigned char*)&a1->unk70 & 0x8F) == 8);
+                        (*(unsigned char*)&loginMenu->unk70 & 0x8F) == 8);
                 }
                 GFxValue_ObjectInterface_Invoke(
-                    (void**)a1->unk50,
-                    (char*)a1->unk60,
+                    (void**)loginMenu->unk50,
+                    (char*)loginMenu->unk60,
                     0,
                     "OnLoginSuccess",
                     nullptr,
                     0,
-                    (a1->unk58 & 0x8F) == 8);
-                void* v13 = a1->unk40;
-                if (v13) {
-                    int v23 = 0;
-                    (*(void (**)(void*, int*))(*(uintptr_t*)v13 + 0x10))(v13, &v23);
+                    (loginMenu->unk58 & 0x8F) == 8);
+                void* pendingCallback = loginMenu->unk40;
+                if (pendingCallback) {
+                    int callbackArg = 0;
+                    (*(void (**)(void*, int*))(*(uintptr_t*)pendingCallback + 0x10))(pendingCallback, &callbackArg);
                 }
             }
         }

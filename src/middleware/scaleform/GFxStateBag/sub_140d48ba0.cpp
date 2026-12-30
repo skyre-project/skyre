@@ -3,10 +3,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
-extern "C" void* sub_140d48ba0(BSScaleformMovieLoadTask* self, void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, unsigned int arg4 /* src: GUESS (low) */) {
+extern "C" void* sub_140d48ba0(BSScaleformMovieLoadTask* self, void* states /* src: GUESS (low) */, void* stateTypes /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */) {
     // Deleting dtor frees this and returns the object to chain to (may be null).
     void* next = ((void* (*)(void*))(*(BSScaleformMovieLoadTask_vtbl**)self)->__vecDelDtor)(self);  // src: GUESS (medium)
     if (next)
-        return (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)next + 0x20))(next, arg2, arg3, arg4);
+        return (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)next + 0x20))(next, states, stateTypes, count);
     return next;  // src: GUESS (low)
 }

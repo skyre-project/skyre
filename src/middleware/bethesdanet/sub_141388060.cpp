@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_141388060_a1) == 0x18, "Struct_141388060_a1 layout")
 extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 
-extern "C" void sub_141388060(Struct_141388060_a1* a1) {
+extern "C" void sub_141388060(Struct_141388060_a1* self /* src: GUESS (medium) */) {
     try {
-        Struct_141388060_rbx* rbx = (Struct_141388060_rbx*)a1->unk10;
+        Struct_141388060_rbx* rbx = (Struct_141388060_rbx*)self->unk10;
         char* rdi;
         if (rbx) {
             rdi = (char*)&rbx->unk10;
@@ -32,7 +32,7 @@ extern "C" void sub_141388060(Struct_141388060_a1* a1) {
         } else {
             rdi = (char*)0x10;
         }
-        a1->unk08 = 0;
+        self->unk08 = 0;
         if (rbx)
             ((void (*)(void*))bnet_CriticalSection_Unlock)(rdi);
     } catch (...) {

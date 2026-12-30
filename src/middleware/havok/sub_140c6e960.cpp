@@ -31,16 +31,16 @@ struct ClassDesc {
 extern "C" void* DAT_1420bce08;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" unsigned char* hkSubString_equals_bb490(void* self, unsigned char* result, const char* other);  // 140abb490
-extern "C" __int64 Reader_getAttribute(__int64 a1, __int64 key);  // 140c6e2f0
+extern "C" __int64 Reader_getAttribute(__int64 parser, __int64 key);  // 140c6e2f0
 extern "C" unsigned char* Reader_getBoolAttribute(void* self, unsigned char* result, void* attribute, char defaultValue);  // 140c6e360
 extern "C" int hkXmlTagfileReader_GetTypeFromName(void* a1);  // 140c6e550
 extern "C" long long Reader_popBlock(void* self);  // 140c6f700
 extern "C" void* Reader_pushBlock(void* self);  // 140c6f770
 extern "C" unsigned int Reader_skipWhiteSpace(Struct_140c6d970* reader);  // 140c6f8b0
 extern "C" int hkXmlStreamParser_advance_c0c70(Struct_140c6d970* reader);  // 140cc0c70
-extern "C" void* hkXmlStreamParser_getBlockName(void* self, void* a2);  // 140cc0d30
+extern "C" void* hkXmlStreamParser_getBlockName(void* self, void* bounds);  // 140cc0d30
 extern "C" int hkXmlStreamParser_getIntAttribute(void* self, void* key, void* value);  // 140cc0df0
 
 extern "C" __int64 sub_140c6e960(Struct_140c6d970* self /* src: GUESS (medium) */) {

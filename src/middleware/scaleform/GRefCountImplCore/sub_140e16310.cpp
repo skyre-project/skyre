@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140e16310_a2) == 0x28, "Struct_140e16310_a2 layout")
 }
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(void* data, unsigned long long len, unsigned int seed);  // 140cfe240
 
-extern "C" unsigned long long sub_140e16310(void* a1, Struct_140e16310_a2* a2) {
-    GString__DataDesc* p = (GString__DataDesc*)(a2->unk18 & ~3ULL);
+extern "C" unsigned long long sub_140e16310(void* a1, Struct_140e16310_a2* keyEntry /* src: GUESS (medium) */) {
+    GString__DataDesc* p = (GString__DataDesc*)(keyEntry->unk18 & ~3ULL);
     unsigned long long h = GString_BernsteinHashFunctionCIS(&p->Data[0],
                                                             p->Size & 0x7FFFFFFFFFFFFFFFULL,
                                                             0x1505u);
-    return h ^ a2->unk10 ^ (a2->unk10 >> 7) ^ (unsigned long long)a2->unk20;
+    return h ^ keyEntry->unk10 ^ (keyEntry->unk10 >> 7) ^ (unsigned long long)keyEntry->unk20;
 }

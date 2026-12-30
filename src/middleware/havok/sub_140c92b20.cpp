@@ -71,13 +71,14 @@ struct alignas(16) ContactQuery {
 };
 }  // namespace
 
-extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c92b20_a3* fcp /* src: GUESS (medium) */, float a4) {
-    int v5 = (int)a2[0x21] - 1;
-    if (v5 >= 0) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) */, uint8_t* featureBytes /* src: GUESS (low) */, Struct_140c92b20_a3* fcp /* src: GUESS (medium) */, float closestDist /* src: GUESS (low) */) {
+    int lastIdx = (int)featureBytes[0x21] - 1;
+    if (lastIdx >= 0) {
         uint8_t c0 = fcp->unk00;
-        int64_t idx = v5;
+        int64_t idx = lastIdx;
         do {
-            if (a2[idx * 4] == c0 && a2[idx * 4 + 1] == fcp->unk01) {
+            if (featureBytes[idx * 4] == c0 && featureBytes[idx * 4 + 1] == fcp->unk01) {
                 return;
             }
             --idx;
@@ -92,12 +93,12 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
     q.ptA = _mm_setzero_ps();
     q.ptB = _mm_setzero_ps();
 
-    if (!*hkpBoxBoxCollisionDetection_isValidEdgeEdge(a1, &tmpDist, &q)) {
+    if (!*hkpBoxBoxCollisionDetection_isValidEdgeEdge(boxPair, &tmpDist, &q)) {
         return;
     }
 
     float dist = q.dist;
-    if (dist < a4 * kFloat_0p999) {
+    if (dist < closestDist * kFloat_0p999) {
         return;
     }
 
@@ -109,19 +110,19 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
         const __m128* xf;
         __m128 x, y, z;
         if (code <= 2) {
-            xf = (const __m128*)a1->unk30;
+            xf = (const __m128*)boxPair->unk30;
             y = _mm_shuffle_ps(ptB, ptB, 0x55);
             x = _mm_shuffle_ps(ptB, ptB, 0x00);
             z = _mm_shuffle_ps(ptB, ptB, 0xAA);
         } else {
-            xf = (const __m128*)a1->unk28;
+            xf = (const __m128*)boxPair->unk28;
             y = _mm_shuffle_ps(ptA, ptA, 0x55);
             x = _mm_shuffle_ps(ptA, ptA, 0x00);
             z = _mm_shuffle_ps(ptA, ptA, 0xAA);
         }
 
         int i = 0;
-        int count = a2[0x21];
+        int count = featureBytes[0x21];
         __m128 worldPt = _mm_add_ps(
             _mm_add_ps(_mm_mul_ps(y, xf[1]), _mm_mul_ps(x, xf[0])),
             _mm_add_ps(_mm_mul_ps(z, xf[2]), xf[3]));
@@ -129,16 +130,16 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
         if (count > 0) {
             float eps = kFloat_1p192093em7;
             int64_t off = 0;
-            uint8_t* p = a2;
+            uint8_t* p = featureBytes;
             do {
                 if (*p <= 6) {
-                    const uint8_t* base = (const uint8_t*)a1->unk20;
+                    const uint8_t* base = (const uint8_t*)boxPair->unk20;
                     __m128 diff = _mm_sub_ps(worldPt, *(const __m128*)&((Struct_140c92b20_base*)((char*)base + off))->unk10[0]);
                     __m128 sq = _mm_mul_ps(diff, diff);
                     __m128 s1 = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
                     __m128 s2 = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), s1);
                     _mm_store_ss(&tmpDist, s2);
-                    float r = ((float*)a1)[0x34];
+                    float r = ((float*)boxPair)[0x34];
                     if (tmpDist <= (r * r) + eps) {
                         return;
                     }
@@ -150,21 +151,21 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
         }
     }
 
-    if (a2[0x21] >= 8) {
+    if (featureBytes[0x21] >= 8) {
         return;
     }
 
-    int slot = hkpBoxBoxManifold_addPoint(a2, *(uint64_t*)a1, *((uint64_t*)a1 + 1), fcp);
+    int slot = hkpBoxBoxManifold_addPoint(featureBytes, *(uint64_t*)boxPair, *((uint64_t*)boxPair + 1), fcp);
     int64_t slotIdx = slot;
     if (slot < 0) {
         return;
     }
 
-    __m128* out = *(__m128**)a1->unk20;
+    __m128* out = *(__m128**)boxPair->unk20;
     if (q.idA <= 2) {
         uint32_t c = fcp->unk00;
         ((int32_t*)&out[2])[0] = fcp->unk02;
-        const __m128* xfB = (const __m128*)a1->unk30;
+        const __m128* xfB = (const __m128*)boxPair->unk30;
         __m128 y = _mm_shuffle_ps(ptB, ptB, 0x55);
         __m128 x = _mm_shuffle_ps(ptB, ptB, 0x00);
         __m128 z = _mm_shuffle_ps(ptB, ptB, 0xAA);
@@ -173,7 +174,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
         ns = _mm_shuffle_ps(ns, ns, 0x00);
         __m128 zw = _mm_add_ps(_mm_mul_ps(z, xfB[2]), xfB[3]);
         out[0] = _mm_add_ps(xy, zw);
-        const __m128* xfA = (const __m128*)a1->unk28;
+        const __m128* xfA = (const __m128*)boxPair->unk28;
         __m128 s = _mm_sub_ps(kVec4_Zero, ns);
         s = _mm_shuffle_ps(s, s, 0x00);
         out[1] = _mm_mul_ps(s, xfA[c]);
@@ -185,24 +186,24 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
         if (q.idA <= 6) {
             int c = (int)fcp->unk00 - 4;
             ((int32_t*)&out[2])[0] = w;
-            const __m128* xfA = (const __m128*)a1->unk28;
+            const __m128* xfA = (const __m128*)boxPair->unk28;
             __m128 xy = _mm_add_ps(_mm_mul_ps(y, xfA[1]), _mm_mul_ps(x, xfA[0]));
             __m128 ns = _mm_load_ss(&q.negSign);
             ns = _mm_shuffle_ps(ns, ns, 0x00);
             __m128 zw = _mm_add_ps(_mm_mul_ps(z, xfA[2]), xfA[3]);
             out[0] = _mm_add_ps(xy, zw);
-            const __m128* xfB = (const __m128*)a1->unk30;
+            const __m128* xfB = (const __m128*)boxPair->unk30;
             __m128 s = _mm_sub_ps(kVec4_Zero, ns);
             s = _mm_shuffle_ps(s, s, 0x00);
             out[1] = _mm_mul_ps(s, xfB[c]);
         } else {
             ((int32_t*)&out[2])[0] = w;
-            const __m128* xfA = (const __m128*)a1->unk28;
+            const __m128* xfA = (const __m128*)boxPair->unk28;
             out[0] = _mm_add_ps(
                 _mm_add_ps(_mm_mul_ps(y, xfA[1]), _mm_mul_ps(x, xfA[0])),
                 _mm_add_ps(_mm_mul_ps(z, xfA[2]), xfA[3]));
             __m128 n = q.normal;
-            const __m128* xfA2 = (const __m128*)a1->unk28;
+            const __m128* xfA2 = (const __m128*)boxPair->unk28;
             __m128 ny = _mm_shuffle_ps(n, n, 0x55);
             __m128 nx = _mm_shuffle_ps(n, n, 0x00);
             __m128 nz = _mm_shuffle_ps(n, n, 0xAA);
@@ -214,40 +215,40 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
 
     ((float*)&out[1])[3] = dist;
 
-    if (a2[0x21] > 1) {
-        const __m128* prev = *((const __m128**)a1->unk20) - 2;
+    if (featureBytes[0x21] > 1) {
+        const __m128* prev = *((const __m128**)boxPair->unk20) - 2;
         __m128 prod = _mm_mul_ps(*prev, out[1]);
         __m128 s1 = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0x55), prod);
         __m128 s2 = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0xAA), s1);
         __m128 neg = _mm_sub_ps(_mm_setzero_ps(), _mm_shuffle_ps(s2, s2, 0x00));
         int mask = _mm_movemask_ps(_mm_shuffle_ps(neg, neg, 0x00));
         if (((mask ^ 0xFF) & 1) != 0) {
-            SmallU32Array_RemoveSwapLast(a2, slotIdx);
+            SmallU32Array_RemoveSwapLast(featureBytes, slotIdx);
             return;
         }
     }
 
-    void* listener = a1->unk18;
+    void* listener = boxPair->unk18;
     typedef uint16_t(__fastcall * VFunc)(void*, uint64_t, uint64_t, uint64_t, void*, uint64_t, __m128*);
     VFunc fn = *(VFunc*)&((Struct_140c92b20_listener*)(*(char**)listener))->unk18[0];
     uint16_t id = fn(
         listener,
-        *(uint64_t*)a1,
-        *((uint64_t*)a1 + 1),
-        *((uint64_t*)a1 + 2),
-        a1->unk20,
+        *(uint64_t*)boxPair,
+        *((uint64_t*)boxPair + 1),
+        *((uint64_t*)boxPair + 2),
+        boxPair->unk20,
         0,
         out);
 
-    *(uint16_t*)&((Struct_140c92b20_a2_el*)a2)[slotIdx].unk02 = id;
+    *(uint16_t*)&((Struct_140c92b20_a2_el*)featureBytes)[slotIdx].unk02 = id;
     if (id == 0xFFFF) {
-        SmallU32Array_RemoveSwapLast(a2, slotIdx);
+        SmallU32Array_RemoveSwapLast(featureBytes, slotIdx);
     } else {
-        *(uint8_t**)a1->unk20 += 0x30;
-        fcp->unk02 = *(uint16_t*)&((Struct_140c92b20_a2_el*)a2)[slotIdx].unk02;
-        ((int32_t*)&out[2])[0] = *(uint16_t*)&((Struct_140c92b20_a2_el*)a2)[slotIdx].unk02;
+        *(uint8_t**)boxPair->unk20 += 0x30;
+        fcp->unk02 = *(uint16_t*)&((Struct_140c92b20_a2_el*)featureBytes)[slotIdx].unk02;
+        ((int32_t*)&out[2])[0] = *(uint16_t*)&((Struct_140c92b20_a2_el*)featureBytes)[slotIdx].unk02;
         if (fcp->unk00 <= 6) {
-            ++a2[0x20];
+            ++featureBytes[0x20];
         }
     }
 }

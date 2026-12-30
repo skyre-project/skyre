@@ -48,12 +48,12 @@ struct Struct_140dbfb40_b {
 static_assert(sizeof(Struct_140dbfb40_b) == 0x60, "Struct_140dbfb40_b layout");
 }
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, long long p2);  // 140d10210
 
-// Ref-count bump on a1->[0x78] node; if flag bit 27 set, relink it into a2->[0x58]->[8] list; tail-call sub_140d10210.
-extern "C" void sub_140dbfb40(void* a1, Struct_140dbfb40_b* a2) {
-    Struct_140dbfb40_self* self = (Struct_140dbfb40_self*)a1;
-    Struct_140dbfb40_b* b = a2;
+// Ref-count bump on objectBase->[0x78] node; if flag bit 27 set, relink it into collectorRef->[0x58]->[8] list; tail-call sub_140d10210.
+extern "C" void sub_140dbfb40(void* objectBase /* src: GUESS (medium) */, Struct_140dbfb40_b* collectorRef /* src: GUESS (medium) */) {
+    Struct_140dbfb40_self* self = (Struct_140dbfb40_self*)objectBase;
+    Struct_140dbfb40_b* b = collectorRef;
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)&self->unk90, (long long)b);
     Struct_140dbf7f0* r8 = (Struct_140dbf7f0*)self->unk78;
     if (r8) {
@@ -71,5 +71,5 @@ extern "C" void sub_140dbfb40(void* a1, Struct_140dbfb40_b* a2) {
             }
         }
     }
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)a1, (long long)a2);
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)objectBase, (long long)collectorRef);
 }

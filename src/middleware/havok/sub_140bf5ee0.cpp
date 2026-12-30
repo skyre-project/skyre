@@ -56,6 +56,7 @@ struct AnimController {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bf5ee0(AnimController* self, float dt) {
     float duration = kFloat_3p40282e38;
     AnimData* data = self->data;
@@ -113,19 +114,19 @@ extern "C" void sub_140bf5ee0(AnimController* self, float dt) {
 
         float* curve = (self->fadeState <= 1u) ? self->curveIn : self->curveOut;
         float u = self->fadeTime;
-        float p0 = curve[0];
-        float p1 = curve[1];
-        float p2 = curve[2];
-        float p3 = curve[3];
+        float ctrlStart = curve[0];
+        float ctrlOne = curve[1];
+        float ctrlTwo = curve[2];
+        float ctrlEnd = curve[3];
 
         float u2 = u * u;
         float u3 = u2 * u;
 
-        float c3 = (((p1 * 3.0f) - p0) - (p2 * 3.0f)) + p3;
-        float c2 = ((p0 * 3.0f) - (p1 * 6.0f)) + (p2 * 3.0f);
-        float c1 = (p1 * 3.0f) - (p0 * 3.0f);
+        float c3 = (((ctrlOne * 3.0f) - ctrlStart) - (ctrlTwo * 3.0f)) + ctrlEnd;
+        float c2 = ((ctrlStart * 3.0f) - (ctrlOne * 6.0f)) + (ctrlTwo * 3.0f);
+        float c1 = (ctrlOne * 3.0f) - (ctrlStart * 3.0f);
 
-        self->weight = ((((c3 * u3) + (c2 * u2)) + (c1 * u)) + p0) * self->baseWeight;
+        self->weight = ((((c3 * u3) + (c2 * u2)) + (c1 * u)) + ctrlStart) * self->baseWeight;
 
         if (loopDelta != 0) {
             for (int i = 0; i < self->numListeners; ++i) {

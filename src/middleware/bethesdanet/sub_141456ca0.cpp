@@ -56,7 +56,7 @@ extern "C" void* FixedString_FixedString_Move_4aca0(void* self, void* other);  /
 extern "C" __int64 std_vector_Emplace_reallocate_516e0(__int64* self, __int64 place, __int64 value);  // 1414516e0
 extern "C" long long std_vector_emplace_back_52400(long long* self);  // 141452400
 extern "C" void bnet_FixedVector_0x60_Destroy_Inline40(void* base);  // 141453d50
-extern "C" char* std_vector_Reallocate_55dd0(char** allocator, long long a2);  // 141455dd0
+extern "C" char* std_vector_Reallocate_55dd0(char** allocator, long long capacity);  // 141455dd0
 extern "C" __declspec(noreturn) void std_vector_Xlen_564c0();
 
 extern "C" __int64 sub_141456ca0(Struct_141456ca0_a1_el* allocator /* src: GUESS (medium) */) {

@@ -7,11 +7,11 @@ extern "C" unsigned hkStatisticsCollector_getAllocatedSize(void* p, unsigned v);
 extern "C" void hkpShapeCollection_calcContentStatistics(char* a, char* b);  // 140b498c0
 extern "C" char str_141a16e78[];
 
-extern "C" void sub_140c56750(hkpMeshShape* a1, hkStatisticsCollector* a2) {
-    unsigned v = (unsigned int)a1->subparts.capacityAndFlags;
-    if ((int)v >= 0 || (char)a2->includeUnmanagedArrayMemory) {
-        unsigned r = hkStatisticsCollector_getAllocatedSize(a1->subparts.data, 0x50u * (v & 0x3FFFFFFFu));
-        a2->addChunk(3, str_SubParts, a1->subparts.data, 0x50u * (unsigned int)a1->subparts.size, r);
+extern "C" void sub_140c56750(hkpMeshShape* self /* src: GUESS (medium) */, hkStatisticsCollector* stats /* src: GUESS (medium) */) {
+    unsigned v = (unsigned int)self->subparts.capacityAndFlags;
+    if ((int)v >= 0 || (char)stats->includeUnmanagedArrayMemory) {
+        unsigned r = hkStatisticsCollector_getAllocatedSize(self->subparts.data, 0x50u * (v & 0x3FFFFFFFu));
+        stats->addChunk(3, str_SubParts, self->subparts.data, 0x50u * (unsigned int)self->subparts.size, r);
     }
-    hkpShapeCollection_calcContentStatistics((char*)a1, (char*)a2);
+    hkpShapeCollection_calcContentStatistics((char*)self, (char*)stats);
 }

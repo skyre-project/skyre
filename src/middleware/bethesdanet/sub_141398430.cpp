@@ -36,13 +36,13 @@ static_assert(sizeof(Struct_141398430_target) == 0x88, "Struct_141398430_target 
 
 extern "C" void* bnet_Buffer_Close_90cc0(void** self);  // 141390cc0
 extern "C" unsigned long long bnet_NotificationUser_Reconnect(char* self);  // 141395680
-extern "C" void bnet_NotificationUser_NotifyError(char* a1, const char* str, unsigned short messageId, unsigned long long error, const char* message);  // 1413972d0
+extern "C" void bnet_NotificationUser_NotifyError(char* self, const char* str, unsigned short messageId, unsigned long long error, const char* message);  // 1413972d0
 extern "C" void FixedVector_clear_9b8d0(long long* self);  // 14139b8d0
 extern "C" void crt_Lock_shared_ptr_spin_lock();  // 1415a6ef6
 extern "C" void crt_Unlock_shared_ptr_spin_lock();  // 1415a6efc
 extern "C" void bnet_SharedMutex_lock_shared(void* lock);  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared(void* lock);  // 141382260
-extern "C" void bnet_Connection_StartSend(void* a1, void* a2);  // 141421990
+extern "C" void bnet_Connection_StartSend(void* self, void* a2);  // 141421990
 extern "C" void* sub_141391bc0(void* self, void* result);
 
 extern "C" const char* DAT_141b134a0;

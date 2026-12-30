@@ -34,12 +34,13 @@ extern "C" void bnet_Request_ctor_d3800(void* self, void* p1, unsigned short p2,
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
 extern "C" void bnet_Request_AddHeaders(void* self, void* p);  // 1413d3d60
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void bnet_Request_AddMaskedField(void* self, void* p);  // 1413d41d0
 extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* p);  // 1413d45f0
 extern "C" void bnet_AddMaskedField(void* self, void* p);  // 1413d4490
 
-extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* object /* src: GUESS (low) */, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* object /* src: GUESS (low) */, void** callbackRef /* src: GUESS (medium) */) {
     try {
         bool hasLargeHeaders = object->unk20440 != 0 || object->unk20628 != 0 ||
                                object->unk20810 != 0 || object->unk209F8 != 0;
@@ -47,13 +48,13 @@ extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* obje
                                 object->unk00, false, hasLargeHeaders, true);
         self->unk00 = bnet_DownloadRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
-        self->unk23028 = a3[0];
-        self->unk23030 = a3[1];
-        a3[0] = 0;
-        a3[1] = 0;
+        self->unk23028 = callbackRef[0];
+        self->unk23030 = callbackRef[1];
+        callbackRef[0] = 0;
+        callbackRef[1] = 0;
         self->unk23038 = 0;
-        void* v13 = wstr_ApplicationJson;
-        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v13);
+        void* acceptType = wstr_ApplicationJson;
+        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
         self->unk00 = DAT_141afb898;
         bnet_Request_AddHeaders(self, &object->unk20);
         for (char* i = (char*)&object->unk20448; i < (char*)&object->unk20448 + 0x30 * object->unk20440; i += 0x30)

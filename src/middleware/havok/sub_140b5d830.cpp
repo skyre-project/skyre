@@ -42,32 +42,33 @@ struct ArrData {
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" __int64 sub_140b5d830(Struct_140b5d830_a1* a1, int a2, __int64 a3) {
-    int v3 = 0;
-    __int64 n = a1->unkC0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140b5d830(Struct_140b5d830_a1* slotTable /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, __int64 payload /* src: GUESS (medium) */) {
+    int slotIdx = 0;
+    __int64 n = slotTable->unkC0;
     if (n > 0) {
-        char* p = (char*)a1->unkB8;
-        __int64 v6 = 0;
-        while (*(int*)p != a2) {
-            ++v3;
-            ++v6;
+        char* p = (char*)slotTable->unkB8;
+        __int64 probed = 0;
+        while (*(int*)p != key) {
+            ++slotIdx;
+            ++probed;
             p += 0x10;
-            if (v6 >= n)
+            if (probed >= n)
                 goto notfound;
         }
-        a1->unkB8[v3].unk08 = a3;
-        return 2LL * v3;
+        slotTable->unkB8[slotIdx].unk08 = payload;
+        return 2LL * slotIdx;
     }
 notfound:
-    ArrData* d = (ArrData*)&a1->unkB8;
-    if (a1->unkC0 == (int)(d->cap & 0x3fffffffu)) {
+    ArrData* d = (ArrData*)&slotTable->unkB8;
+    if (slotTable->unkC0 == (int)(d->cap & 0x3fffffffu)) {
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 0x10);
-        a3 = a3;
+        payload = payload;
     }
     int idx = d->count;
     Struct_140b5d830_e* e = &((Struct_140b5d830_e*)d->data)[(__int64)idx];
     d->count = idx + 1;
-    e->unk08 = a3;
-    e->unk00 = a2;
+    e->unk08 = payload;
+    e->unk00 = key;
     return (__int64)(unsigned)(idx + 1);
 }

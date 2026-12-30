@@ -43,15 +43,15 @@ extern "C" void bnet_CriticalSection_Lock(void* cs);  // 1412ed490: EnterCritica
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0: LeaveCriticalSection thunk
 extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(long long* vec, char* pos, unsigned long long* rec);  // 1412dbc10
 
-extern "C" void* sub_1412f1770(void** a1, unsigned long long tag /* src: GUESS (low) */, void** a3) {
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(a1, (void*)tag);
-    *(unsigned long long*)((char*)a3[0] + 0x90) = tag;
-    *(void**)((char*)a3[0] + 0x78) = a1[1];
+extern "C" void* sub_1412f1770(void** self /* src: GUESS (medium) */, unsigned long long tag /* src: GUESS (low) */, void** pending /* src: GUESS (medium) */) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, (void*)tag);
+    *(unsigned long long*)((char*)pending[0] + 0x90) = tag;
+    *(void**)((char*)pending[0] + 0x78) = self[1];
     unsigned long long rec[2];
-    rec[0] = (unsigned long long)a3[0];
-    rec[1] = (unsigned long long)a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    rec[0] = (unsigned long long)pending[0];
+    rec[1] = (unsigned long long)pending[1];
+    pending[0] = 0;
+    pending[1] = 0;
     long long setRef;
     Struct_1412f1770_set* set = (Struct_1412f1770_set*)*bnet_GetCallbackQueue(&setRef);
     if (set) {
@@ -79,5 +79,5 @@ extern "C" void* sub_1412f1770(void** a1, unsigned long long tag /* src: GUESS (
     }
     if (rec[1])
         ((void (*)(void*))rec[1])((void*)rec[0]);
-    return a1;
+    return self;
 }

@@ -67,28 +67,28 @@ struct CallbackPair {
 };
 }  // namespace
 
-extern "C" void sub_14147a910(Struct_14147a910_a1* a1) {
-    if (a1->unk68) {
+extern "C" void sub_14147a910(Struct_14147a910_a1* self /* src: GUESS (medium) */) {
+    if (self->unk68) {
         return;
     }
-    if (a1->unk11) {
-        a1->unk38 = a1->unk08;
+    if (self->unk11) {
+        self->unk38 = self->unk08;
         {
             CallbackPair cb;
-            cb.obj = a1->unk50;
-            cb.fn = (void (*)(long long))a1->unk58;
-            a1->unk50 = 0;
-            a1->unk58 = 0;
-            bnet_JobQueueSet_Push_dd9e0((char**)&a1->unk60, &cb.obj);
+            cb.obj = self->unk50;
+            cb.fn = (void (*)(long long))self->unk58;
+            self->unk50 = 0;
+            self->unk58 = 0;
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk60, &cb.obj);
         }
-        _InterlockedExchange8((volatile char*)&a1->unk68, 1);
+        _InterlockedExchange8((volatile char*)&self->unk68, 1);
         return;
     }
 
-    intptr_t offset = a1->unk80;
-    int len = a1->unk78 - offset;
-    char* buf = a1->unk70 + offset;
-    int res = recv(a1->unk48, buf, len, 0);
+    intptr_t offset = self->unk80;
+    int len = self->unk78 - offset;
+    char* buf = self->unk70 + offset;
+    int res = recv(self->unk48, buf, len, 0);
 
     int64_t received = 0;
     if (res == -1) {
@@ -98,7 +98,7 @@ extern "C" void sub_14147a910(Struct_14147a910_a1* a1) {
                 goto label_terminate;
             }
             uint64_t code = ErrorFromWinSock(err);
-            sub_14147b690((char*)a1, code, (unsigned long long)"Socket receive");
+            sub_14147b690((char*)self, code, (unsigned long long)"Socket receive");
         }
     } else if (res == 0) {
     label_terminate:
@@ -110,20 +110,20 @@ extern "C" void sub_14147a910(Struct_14147a910_a1* a1) {
                 bnet_ReportLog_bdk_network_f81e0((void*)1, "Socket - Socket terminated");
             }
         }
-        bnet_Socket_ShutdownAndClose(a1->unk40);
-        sub_14147b690((char*)a1, 0x2000000000013ULL, (unsigned long long)"Receive Terminate");
+        bnet_Socket_ShutdownAndClose(self->unk40);
+        sub_14147b690((char*)self, 0x2000000000013ULL, (unsigned long long)"Receive Terminate");
         return;
     } else if (res > 0) {
-        a1->unk80 += res;
+        self->unk80 += res;
         received = res;
     }
 
-    int32_t cur = a1->unk80;
+    int32_t cur = self->unk80;
     bool done;
-    if ((uint64_t)(int64_t)cur >= a1->unk78) {
+    if ((uint64_t)(int64_t)cur >= self->unk78) {
         done = true;
     } else {
-        void* validator = a1->unk88;
+        void* validator = self->unk88;
         if (validator) {
             done = (*(bool (**)(void*, int64_t*))(*(uint64_t*)validator + 0x8))(validator, &received);
         } else {
@@ -136,20 +136,20 @@ extern "C" void sub_14147a910(Struct_14147a910_a1* a1) {
             uint64_t ptr;
             int64_t size;
         } span;
-        span.ptr = (uint64_t)a1->unk70;
-        span.size = a1->unk80;
-        Struct_14147a910_target* target = (Struct_14147a910_target*)a1->unk50;
+        span.ptr = (uint64_t)self->unk70;
+        span.size = self->unk80;
+        Struct_14147a910_target* target = (Struct_14147a910_target*)self->unk50;
         _mm_storeu_si128((__m128i*)&target->unk80, _mm_loadu_si128((const __m128i*)&span));
         target->unk2C0 = 1;
-        a1->unk38 = 0;
+        self->unk38 = 0;
         {
             CallbackPair cb2;
-            cb2.obj = a1->unk50;
-            cb2.fn = (void (*)(long long))a1->unk58;
-            a1->unk50 = 0;
-            a1->unk58 = 0;
-            bnet_JobQueueSet_Push_dd9e0((char**)&a1->unk60, &cb2.obj);
+            cb2.obj = self->unk50;
+            cb2.fn = (void (*)(long long))self->unk58;
+            self->unk50 = 0;
+            self->unk58 = 0;
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk60, &cb2.obj);
         }
-        _InterlockedExchange8((volatile char*)&a1->unk68, 1);
+        _InterlockedExchange8((volatile char*)&self->unk68, 1);
     }
 }

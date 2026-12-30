@@ -11,12 +11,12 @@ struct ThreadNameInfo {
 };
 
 }  // namespace
-extern "C" void sub_141385c80(int a1, ULONG_PTR a2) {
+extern "C" void sub_141385c80(int threadNumber /* src: GUESS (medium) */, ULONG_PTR threadName /* src: GUESS (medium) */) {
     ThreadNameInfo info;
     if (IsDebuggerPresent()) {
         info.type = 0x1000;
-        info.name = a2;
-        info.threadId = a1;
+        info.name = threadName;
+        info.threadId = threadNumber;
         info.flags = 0;
         Sleep(0xA);
         __try {  // retail: SEH scope (__C_specific_handler) -- the notification is always swallowed

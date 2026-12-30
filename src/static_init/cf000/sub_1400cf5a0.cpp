@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 struct Opaque_1400cf5a0_r;
 extern "C" void* hkbEventDrivenModifier_getVtable(void);  // 140ae61f0
-extern "C" void* hkbEventDrivenModifier_finishLoadedObject(char* a1);  // 140ade400
+extern "C" void* hkbEventDrivenModifier_finishLoadedObject(char* self);  // 140ade400
 extern "C" void sub_140ade460(char* a);
 extern "C" unsigned long long DAT_14325e180[6];
 

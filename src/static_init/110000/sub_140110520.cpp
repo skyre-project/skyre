@@ -9,11 +9,12 @@ struct Struct_140110520_self {
 };
 static_assert(sizeof(Struct_140110520_self) == 0x40, "Struct_140110520_self layout");
 }
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140110520(Struct_140110520_self* self) {
-    char* v3 = self->unk38;
+    char* heldItem = self->unk38;
     long long result;
-    if (v3) {
-        result = (*(long long (**)(void*, bool))(*(char**)v3 + 0x20))(v3, v3 != (char*)self);
+    if (heldItem) {
+        result = (*(long long (**)(void*, bool))(*(char**)heldItem + 0x20))(heldItem, heldItem != (char*)self);
         self->unk38 = 0;
     }
     return result;

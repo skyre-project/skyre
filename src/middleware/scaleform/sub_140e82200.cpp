@@ -52,16 +52,17 @@ extern "C" float crt_logf(float);  // 1415a993c
 extern "C" void GFxFontCompactor_GlyphKeyHashType_add(void* out, long long key, void* data, unsigned int n);  // 140e7cfd0
 
 // Resize/clear a 0x20-byte-entry hash table (empty key = -2) held at *a1.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e82200(void** self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
     Struct_140e82200_v15* object;
     Struct_140e82200_result* result;
     if (newSize) {
         long long newTable;
         if (newSize >= 8) {
-            float v9 = (float)(long long)(newSize - 1);
-            if ((long long)(newSize - 1) < 0) v9 = v9 + 1.8446744e19f;
-            v9 = crt_logf(v9) / 0.69314718f + 1.0f;
-            newTable = 1LL << (int)v9;
+            float logArg = (float)(long long)(newSize - 1);
+            if ((long long)(newSize - 1) < 0) logArg = logArg + 1.8446744e19f;
+            logArg = crt_logf(logArg) / 0.69314718f + 1.0f;
+            newTable = 1LL << (int)logArg;
         } else {
             newTable = 8;
         }
@@ -98,13 +99,13 @@ extern "C" void* sub_140e82200(void** self, long long pheapAddr /* src: GUESS (m
     } else {
         result = (Struct_140e82200_result*)*self;
         if (result) {
-            long long v6 = 0;
+            long long clearOffset = 0;
             long long remaining = result->unk08 + 1;
             do {
                 char* b = (char*)*self;
-                if (((Struct_140e82200_b*)((char*)b + v6))->unk10 != -2)
-                    *(long long*)(b + v6 + 0x10) = -2;
-                v6 += 0x20;
+                if (((Struct_140e82200_b*)((char*)b + clearOffset))->unk10 != -2)
+                    *(long long*)(b + clearOffset + 0x10) = -2;
+                clearOffset += 0x20;
                 --remaining;
             } while (remaining);
             void* mm = GMemory_pGlobalHeap;

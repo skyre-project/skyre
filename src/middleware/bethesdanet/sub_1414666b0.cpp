@@ -50,13 +50,13 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void* bnet_MoveListNode_Locked(void* a1, void* a2);  // 14129a080
+extern "C" void* bnet_MoveListNode_Locked(void* dest, void* a2);  // 14129a080
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
 extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
-extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, long long a2);  // 1414627a0
+extern "C" long long FixedString_FixedString_Copy_627a0(long long dest, long long source);  // 1414627a0
 
 extern "C" unsigned int DAT_1420d5020;
 extern "C" void* DAT_143356368;
@@ -125,48 +125,49 @@ struct DeleterPtr {
 
 }  // namespace
 
-extern "C" void sub_1414666b0(Struct_1414666b0_a1* a1) {
-    void* sock = a1->unk18;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1414666b0(Struct_1414666b0_a1* self /* src: GUESS (medium) */) {
+    void* sock = self->unk18;
     if (!(*(SocketVtbl**)sock)->IsTerminated(sock)) {
-        Val16 v5 = *(Val16*)&a1->unk28;
-        void* s = a1->unk18;
-        Proxy p = (*(SocketVtbl**)s)->BeginReceive(s, v5, &a1->unk38, a1->unk40, &a1->unk50);
-        bnet_MoveListNode_Locked(&a1->unk60, &p);
+        Val16 receiveArgs = *(Val16*)&self->unk28;
+        void* s = self->unk18;
+        Proxy p = (*(SocketVtbl**)s)->BeginReceive(s, receiveArgs, &self->unk38, self->unk40, &self->unk50);
+        bnet_MoveListNode_Locked(&self->unk60, &p);
 
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
                 bnet_Log_BDK_Network_f8170(
                     nullptr,
                     "WebSocket - Handshake: Receiving %zu (WebSocketJob OperationId : %llu)",
-                    a1->unk30,
-                    a1->unk68);
+                    self->unk30,
+                    self->unk68);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                 bnet_ReportLog_bdk_network_f81e0(
                     nullptr,
                     "WebSocket - Handshake: Receiving %zu (WebSocketJob OperationId : %llu)",
-                    a1->unk30,
-                    a1->unk68);
+                    self->unk30,
+                    self->unk68);
             }
         }
     } else {
         {
             Proxy p;
             Proxy* res = bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(&p, (void*)0x2000000000013ULL);
-            bnet_MoveListNode_Locked(&a1->unk60, res);
+            bnet_MoveListNode_Locked(&self->unk60, res);
         }
-        a1->unk88 = 1;
-        ((Struct_1414666b0_unk40*)a1->unk40)->unk78 = a1->unk68;
-        ((Struct_1414666b0_unk40*)a1->unk40)->unk90 = 0x2000000000013ULL;
+        self->unk88 = 1;
+        ((Struct_1414666b0_unk40*)self->unk40)->unk78 = self->unk68;
+        ((Struct_1414666b0_unk40*)self->unk40)->unk90 = 0x2000000000013ULL;
 
         {
             StrTemp str("Socket was terminated during handshake receive initialization.");
-            FixedString_FixedString_Copy_627a0((long long)(a1->unk40 + 0x98), (long long)&str);
+            FixedString_FixedString_Copy_627a0((long long)(self->unk40 + 0x98), (long long)&str);
         }
 
         {
-            DeleterPtr dp((DeleterPtr*)&a1->unk40);
-            bnet_JobQueueSet_Push_dd9e0((char**)&a1->unk38, (long long*)&dp);
+            DeleterPtr dp((DeleterPtr*)&self->unk40);
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk38, (long long*)&dp);
         }
 
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
@@ -174,13 +175,13 @@ extern "C" void sub_1414666b0(Struct_1414666b0_a1* a1) {
                 bnet_Log_BDK_Network_f8170(
                     nullptr,
                     "WebSocket - Handshake receive cancelled due to socket termination. OperationId: %llu)",
-                    a1->unk68);
+                    self->unk68);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                 bnet_ReportLog_bdk_network_f81e0(
                     nullptr,
                     "WebSocket - Handshake receive cancelled due to socket termination. OperationId: %llu)",
-                    a1->unk68);
+                    self->unk68);
             }
         }
     }

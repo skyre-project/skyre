@@ -1929,13 +1929,13 @@ unsigned char BSPathing::PiecewiseSmoothPath(PathingRequest* request /* src: GUE
             *(long long*)&((Struct_1411bf0c0_a*)np.b)->unk10 = 0;
             ((Struct_1411bf0c0_a*)np.b)->unk18 = 0;
             ((Struct_1411bf0c0_a*)np.b)->unk20 = nullptr;
-            char* a9d = (char*)a9->unk08;
-            char* a10d = (char*)a10->unk08;
+            char* nodesA = (char*)a9->unk08;
+            char* nodesB = (char*)a10->unk08;
             unsigned idx = i;
             ++i;
             u64 tripleIndex = 3ull * idx;
             u64 rdi = (unsigned long long)idx << 5;
-            char hit = ((char (*)(void*, void*, void*, void*, void*))(*(const ITrianglePathSplitter_vtbl**)splitter)->ShouldSplit)(splitter, a9d + rdi, (char*)ARRAY_ELEMENT(void*, a10d, (unsigned long long)tripleIndex), (char*)((Struct_1411bf0c0_a9d_a*)a9d)->unk00[(unsigned long long)i].unk00, np.a);  // class: RECORDED (receiver seen in the original game)
+            char hit = ((char (*)(void*, void*, void*, void*, void*))(*(const ITrianglePathSplitter_vtbl**)splitter)->ShouldSplit)(splitter, nodesA + rdi, (char*)ARRAY_ELEMENT(void*, nodesB, (unsigned long long)tripleIndex), (char*)((Struct_1411bf0c0_a9d_a*)nodesA)->unk00[(unsigned long long)i].unk00, np.a);  // class: RECORDED (receiver seen in the original game)
             char* a9d2 = (char*)a9->unk08;
             Struct_1411bf0c0_curA* curA = (Struct_1411bf0c0_curA*)(arr1.data + 0x50 + off);
             if (!hit) {

@@ -4,9 +4,9 @@
 
 extern "C" void hkQuaternionf_set(__m128* self, float* columns);  // 140aa5260
 
-extern "C" void sub_140aa49c0(__m128* a1, float* columns /* src: GUESS (medium) */) {
-    hkQuaternionf_set(a1, columns);
-    __m128 v = *a1;
+extern "C" void sub_140aa49c0(__m128* quaternion /* src: GUESS (medium) */, float* columns /* src: GUESS (medium) */) {
+    hkQuaternionf_set(quaternion, columns);
+    __m128 v = *quaternion;
     __m128 sq = _mm_mul_ps(v, v);
     __m128 s1 = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4e), sq);
     __m128 s2 = _mm_add_ps(_mm_shuffle_ps(s1, s1, 0xb1), s1);
@@ -22,5 +22,5 @@ extern "C" void sub_140aa49c0(__m128* a1, float* columns /* src: GUESS (medium) 
     h = _mm_mul_ss(h, three);
     __m128 res = _mm_andnot_ps(isZero, h);
     res = _mm_shuffle_ps(res, res, 0);
-    *a1 = _mm_mul_ps(res, v);
+    *quaternion = _mm_mul_ps(res, v);
 }

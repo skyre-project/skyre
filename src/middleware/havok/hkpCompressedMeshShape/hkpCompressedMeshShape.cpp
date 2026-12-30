@@ -107,7 +107,7 @@ extern "C" char DAT_141a97020[];
 extern "C" char DAT_141a97090[];
 extern "C" char DAT_141829440[];
 extern "C" char* hkpTriangleUtil_isDegenerate(char* result, __m128* a2, __m128* a3, __m128* a4, float tolerance);  // 140b3e920
-extern "C" unsigned int hkpCompressedMeshShape_Chunk_getNextIndex(void* a1, int a2, int* a3);  // 1410e67b0
+extern "C" unsigned int hkpCompressedMeshShape_Chunk_getNextIndex(void* chunk, int a2, int* a3);  // 1410e67b0
 extern "C" float DAT_1420c2d38;
 extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, __m128* transform, __m128* point);  // 140aa7390
 extern "C" __m128* hkpConvexVerticesShape_ctor_3a9a0(void* self, float radius);  // 140c3a9a0
@@ -251,16 +251,16 @@ __forceinline void FillFromChunk(const hkpCompressedMeshShape& mesh, int chunkIn
 
 // sub_1410e55b0  name: hkpCompressedMeshShape::hkpCompressedMeshShape  // src: EXE (RTTI hkpCompressedMeshShape; stores its vtable into this last (constructor), in no vtable slot)
 // Constructor for hkpCompressedMeshShape-like object: base init, vtables, field defaults.
-char* hkpCompressedMeshShape::ctor(int a2, float value /* src: GUESS (low) */) {
+char* hkpCompressedMeshShape::ctor(int indexBits /* src: GUESS (high) */, float value /* src: GUESS (low) */) {
     SKD_FN(1410e55b0);
     hkpShapeCollection_ctor((char*)this, (char*)(intptr_t)0x10, (char*)(intptr_t)6);
-    this->bitsPerWIndex = a2 + 1;
+    this->bitsPerWIndex = indexBits + 1;
     *(char**)this = hkpCompressedMeshShape_vftable;
     this->radius = value;
     ((Struct_1410e55b0_this*)this)->unk20 = hkpCompressedMeshShape_vftable_20;
-    this->bitsPerIndex = a2;
-    this->wIndexMask = (1 << (a2 + 1)) - 1;
-    this->indexMask = (1 << a2) - 1;
+    this->bitsPerIndex = indexBits;
+    this->wIndexMask = (1 << (indexBits + 1)) - 1;
+    this->indexMask = (1 << indexBits) - 1;
     this->materials.data = 0;
     this->materials.size = 0;
     this->materials.capacityAndFlags = 0x80000000u;
@@ -297,32 +297,33 @@ char* hkpCompressedMeshShape::ctor(int a2, float value /* src: GUESS (low) */) {
 }
 
 // sub_1410e5720  name: hkpCompressedMeshShape::getNextKey  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x3 of hkpShapeContainer; Havok's name for it; CommonLib: GetNextKey)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1410e5720: advance to next unculled shape key in mesh container
-unsigned int hkpCompressedMeshShape::GetNextKey(unsigned int a2) {
+unsigned int hkpCompressedMeshShape::GetNextKey(unsigned int fromKey /* src: GUESS (high) */) {
     SKD_FN(1410e5720);
-    hkpCompressedMeshShape* a1 = this;
+    hkpCompressedMeshShape* self = this;
     unsigned int idx;
     int part;
     char res;
     int flag;
     alignas(16) char buf[512];
 
-    if (a2 == 0xFFFFFFFF) {
+    if (fromKey == 0xFFFFFFFF) {
         idx = 0xFFFFFFFF;
     } else {
-        idx = a2 & (((Struct_1410e5720_a1_2*)a1)->unk1C);
-        part = a2 >> (((Struct_1410e5720_a1_2*)a1)->unk14);
+        idx = fromKey & (((Struct_1410e5720_a1_2*)self)->unk1C);
+        part = fromKey >> (((Struct_1410e5720_a1_2*)self)->unk14);
         if (part != 0)
             goto part_loop;
     }
 
     {
         int nextIdx = (int)idx + 1;
-        if (nextIdx < a1->transforms.size) {
+        if (nextIdx < self->transforms.size) {
             int64_t off = (int64_t)nextIdx << 4;
             do {
-                uintptr_t verts = (uintptr_t)(unsigned long long)a1->materials8.data;
-                uintptr_t tris = (uintptr_t)(unsigned long long)a1->transforms.data;
+                uintptr_t verts = (uintptr_t)(unsigned long long)self->materials8.data;
+                uintptr_t tris = (uintptr_t)(unsigned long long)self->transforms.data;
                 uint16_t i0 = *(uint16_t*)(tris + off);
                 uint16_t i1 = *(uint16_t*)&((Struct_1410e5720_tris*)((char*)tris + off))->unk02;
                 uint16_t i2 = *(uint16_t*)&((Struct_1410e5720_tris*)((char*)tris + off))->unk04;
@@ -336,7 +337,7 @@ unsigned int hkpCompressedMeshShape::GetNextKey(unsigned int a2) {
                 }
                 ++nextIdx;
                 off += 0x10;
-            } while (nextIdx < a1->transforms.size);
+            } while (nextIdx < self->transforms.size);
         }
     }
 
@@ -344,43 +345,43 @@ unsigned int hkpCompressedMeshShape::GetNextKey(unsigned int a2) {
     idx = 0xFFFFFFFF;
 
 part_loop: {
-    int maxPart = (1 << (32 - (((Struct_1410e5720_a1_2*)a1)->unk14))) - 1;
+    int maxPart = (1 << (32 - (((Struct_1410e5720_a1_2*)self)->unk14))) - 1;
     if (part != maxPart) {
         int p = part - 1;
-        if (p < a1->bigVertices.size) {
+        if (p < self->bigVertices.size) {
             int64_t pOff = (int64_t)p * 0x60;
             do {
-                uintptr_t base = (uintptr_t)(unsigned long long)a1->bigVertices.data;
+                uintptr_t base = (uintptr_t)(unsigned long long)self->bigVertices.data;
                 flag = 0;
                 Struct_1410e5720_entry* entry = (Struct_1410e5720_entry*)(base + pOff);
                 for (;;) {
                     uint16_t ref = entry->unk54;
                     void* target = (ref == 0xFFFF)
                                        ? (void*)entry
-                                       : (void*)&((Struct_hkpCompressedMeshShape_bigVertices_data_el*)a1->bigVertices.data)[(uint64_t)ref];
+                                       : (void*)&((Struct_hkpCompressedMeshShape_bigVertices_data_el*)self->bigVertices.data)[(uint64_t)ref];
                     idx = hkpCompressedMeshShape_Chunk_getNextIndex(target, (int)idx, &flag);
                     if (idx == 0xFFFFFFFF)
                         break;
                     unsigned int key =
-                        ((flag & 1) << *(unsigned int*)&a1->userData) |
-                        ((unsigned int)(p + 1) << (((Struct_1410e5720_a1_2*)a1)->unk14)) |
-                        (idx & a1->type);
-                    __m128* tri = (*(__m128 * (__fastcall**)(uintptr_t, unsigned int, char*))((uintptr_t)(*(unsigned long long*)a1) + 0x28))(
-                        (uintptr_t)a1, key, buf);
+                        ((flag & 1) << *(unsigned int*)&self->userData) |
+                        ((unsigned int)(p + 1) << (((Struct_1410e5720_a1_2*)self)->unk14)) |
+                        (idx & self->type);
+                    __m128* tri = (*(__m128 * (__fastcall**)(uintptr_t, unsigned int, char*))((uintptr_t)(*(unsigned long long*)self) + 0x28))(
+                        (uintptr_t)self, key, buf);
                     if (!*hkpTriangleUtil_isDegenerate(&res, tri + 3, tri + 4, tri + 5, hkDefaultTriangleDegeneracyTolerance))
                         return key;
                 }
                 idx = 0xFFFFFFFF;
                 ++p;
                 pOff += 0x60;
-            } while (p < a1->bigVertices.size);
+            } while (p < self->bigVertices.size);
         }
     }
 
     int tailIdx = (int)idx + 1;
-    if (tailIdx >= a1->bigTriangles.size)
+    if (tailIdx >= self->bigTriangles.size)
         return 0xFFFFFFFF;
-    return (unsigned int)tailIdx | ((unsigned int)maxPart << (((Struct_1410e5720_a1_2*)a1)->unk14));
+    return (unsigned int)tailIdx | ((unsigned int)maxPart << (((Struct_1410e5720_a1_2*)self)->unk14));
 }
 }
 
@@ -405,12 +406,13 @@ void* hkpCompressedMeshShape::GetChildShape(unsigned int key, void* buffer) {
 }
 
 // sub_1410e5f50  name: hkpCompressedMeshShape::getCollisionFilterInfo  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x4 of hkpShapeContainer; Havok's name for it; CommonLib: GetCollisionFilterInfo)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1410e5f50: returns *(u32*)sub_1410e60e0(a-0x20), or *(u32*)(a-0x20+0xF0) if that is null.
-unsigned int hkpCompressedMeshShape::GetCollisionFilterInfo(long long a2) {
+unsigned int hkpCompressedMeshShape::GetCollisionFilterInfo(long long key /* src: GUESS (high) */) {
     SKD_FN(1410e5f50);
-    char* a1 = (char*)this;
-    Struct_1410e5f50_self* self = (Struct_1410e5f50_self*)(a1 - 0x20);
-    unsigned int* p = (unsigned int*)hkpCompressedMeshShape_GetElementFromKey(self, a2);
+    char* shape = (char*)this;
+    Struct_1410e5f50_self* self = (Struct_1410e5f50_self*)(shape - 0x20);
+    unsigned int* p = (unsigned int*)hkpCompressedMeshShape_GetElementFromKey(self, key);
     if (p)
         return *p;
     return self->unkF0;

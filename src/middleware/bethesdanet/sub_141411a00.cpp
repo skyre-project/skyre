@@ -14,7 +14,7 @@ extern "C" void std_vector_Xlen_041a0(void);  // 1414041a0
 extern "C" char* std_vector_Reallocate_02e10(char** extra, long long a2);  // 141402e10
 extern "C" void sub_14137bbd0(void* dst, void* src);
 extern "C" void std_vector_0x60_Emplace_reallocate_f7550(char* self, void* dst, void* src);  // 1413f7550
-extern "C" void bnet_FixedVector_Destroy_Inline_7e1f0(char* a1);  // 14137e1f0
+extern "C" void bnet_FixedVector_Destroy_Inline_7e1f0(char* self);  // 14137e1f0
 
 // Reserve-and-append 0x60-byte elements from the inline array at +0x20; tail-calls sub_14137e1f0.
 extern "C" void sub_141411a00(Struct_141411a00_self* self, unsigned long long n) {

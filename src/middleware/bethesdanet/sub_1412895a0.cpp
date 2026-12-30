@@ -14,8 +14,8 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void std_vector_dtor_8a070(void* p);  // 14128a070
 extern "C" void BSPlatform_CatalogItem_dtor(void* p);  // 1412893f0
 
-extern "C" void sub_1412895a0(Struct_1412895a0_a1* a1) {
-    std_vector_dtor_8a070(&a1->unk160);
-    FreeBlockAndNull((void**)&a1->unk150);
-    BSPlatform_CatalogItem_dtor(a1);
+extern "C" void sub_1412895a0(Struct_1412895a0_a1* self /* src: GUESS (medium) */) {
+    std_vector_dtor_8a070(&self->unk160);
+    FreeBlockAndNull((void**)&self->unk150);
+    BSPlatform_CatalogItem_dtor(self);
 }

@@ -89,7 +89,7 @@ static_assert(sizeof(Struct_1410ac0e0_p) == 0x50, "Struct_1410ac0e0_p layout");
 }
 
 extern "C" hkpCompressedMeshShape* hkpCompressedMeshShapeBuilder_createMeshShape(char* self, float quantizationError, char materialType, int bitsPerIndex);  // 1410e7000
-extern "C" int hkpCompressedMeshShapeBuilder_beginSubpart(char* a1, char* a2);  // 1410e79d0
+extern "C" int hkpCompressedMeshShapeBuilder_beginSubpart(char* builder, char* a2);  // 1410e79d0
 extern "C" void hkpCompressedMeshShapeBuilder_addGeometry(void* obj, void* src, void* tbl, void* v4);  // 1410e70c0
 extern "C" void hkpCompressedMeshShapeBuilder_endSubpart(void* obj, void* mesh);  // 1410e7a90
 extern "C" void hkpCompressedMeshShapeBuilder_addInstance(void* obj, int subpart, void* tbl, void* mesh, long long z);  // 1410e7b00
@@ -114,7 +114,7 @@ struct alignas(16) Obj {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1410ac0e0(Struct_1410ac0e0_a1* a1, Struct_1410ac0e0_a2* a2) {
+extern "C" void* sub_1410ac0e0(Struct_1410ac0e0_a1* subpartSet /* src: GUESS (low) */, Struct_1410ac0e0_a2* meshInfo /* src: GUESS (low) */) {
     Obj o;
     Struct_1410ac0e0_p* p = (Struct_1410ac0e0_p*)&o;
     unsigned char* blk = o.blk;
@@ -165,16 +165,16 @@ extern "C" void* sub_1410ac0e0(Struct_1410ac0e0_a1* a1, Struct_1410ac0e0_a2* a2)
     p->unk10 = kFloat_1em7;
 
     hkpCompressedMeshShape* mesh = hkpCompressedMeshShapeBuilder_createMeshShape((char*)&o, kFloat_0p001, 1, 0x11);
-    for (int i = 0; i < a1->unk08; ++i) {
-        int v6 = hkpCompressedMeshShapeBuilder_beginSubpart((char*)&o, (char*)mesh);
-        hkpCompressedMeshShapeBuilder_addGeometry(&o, (char*)ARRAY_ELEMENT(Struct_1410ac0e0_a1_el, (*(void**)a1), i), hkMatrix4Identity, mesh);
+    for (int i = 0; i < subpartSet->unk08; ++i) {
+        int subpartId = hkpCompressedMeshShapeBuilder_beginSubpart((char*)&o, (char*)mesh);
+        hkpCompressedMeshShapeBuilder_addGeometry(&o, (char*)ARRAY_ELEMENT(Struct_1410ac0e0_a1_el, (*(void**)subpartSet), i), hkMatrix4Identity, mesh);
         hkpCompressedMeshShapeBuilder_endSubpart(&o, mesh);
-        hkpCompressedMeshShapeBuilder_addInstance(&o, v6, hkMatrix4Identity, mesh, 0);
+        hkpCompressedMeshShapeBuilder_addInstance(&o, subpartId, hkMatrix4Identity, mesh, 0);
     }
     hkpCompressedMeshShape* r = mesh;
-    *(long long*)&r->meshMaterials = a2->unk00;
+    *(long long*)&r->meshMaterials = meshInfo->unk00;
     r->materialStriding = 8;
-    r->numMaterials = (short)a2->unk08;
+    r->numMaterials = (short)meshInfo->unk08;
     hkpCompressedMeshShapeBuilder_computeStatistics(&o, mesh);
     return mesh;
 }

@@ -21,6 +21,7 @@ struct Arr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __m128* sub_140b4de90(hkpWorldObject* self, hkpWorldObject* otherObj /* src: GUESS (medium) */) {
     int size = otherObj->properties.size;
     Arr* arr = (Arr*)&self->properties;
@@ -30,19 +31,19 @@ extern "C" __m128* sub_140b4de90(hkpWorldObject* self, hkpWorldObject* otherObj 
     int capacity = arr->cap & 0x3FFFFFFF;
     if (capacity < size) {
         int doubledCapacity = 2 * capacity;
-        int v8 = size;
+        int newCap = size;
         if (size < doubledCapacity)
-            v8 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, v8, 16);
+            newCap = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, newCap, 16);
     }
     char* data = arr->data;
     if (reloadedSize > 0) {
         long long sourceOffset = (long long)otherObj->properties.data - (long long)data;
         long long remaining = reloadedSize;
         do {
-            __m128 v12 = _mm_loadu_ps((float*)(data + sourceOffset));
+            __m128 chunk = _mm_loadu_ps((float*)(data + sourceOffset));
             data += 16;
-            _mm_storeu_ps((float*)(data - 16), v12);
+            _mm_storeu_ps((float*)(data - 16), chunk);
             --remaining;
         } while (remaining);
     }

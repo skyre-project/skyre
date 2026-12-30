@@ -100,7 +100,8 @@ static_assert(offsetof(RayCastOutput, shapeKeys) == 0x20 && offsetof(RayCastOutp
 static_assert(offsetof(RayCastOutput, rootCollidable) == 0x50, "layout");
 }  // namespace
 
-extern "C" void sub_140c89840(hkpMultiRayConvexAgent* a1, hkpCdBody* a2, hkpCdBody* a3, int64_t a4, __m128** a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140c89840(hkpMultiRayConvexAgent* agent /* src: GUESS (low) */, hkpCdBody* bodyA /* src: GUESS (low) */, hkpCdBody* bodyB /* src: GUESS (low) */, int64_t inputCtx /* src: GUESS (low) */, __m128** outPtrs /* src: GUESS (low) */) {
     Struct_140c89840_tls* tls = (Struct_140c89840_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c89840_ptr* ptr = (Struct_140c89840_ptr*)tls->unk08;
     if ((uint64_t)ptr < tls->unk18) {
@@ -109,10 +110,10 @@ extern "C" void sub_140c89840(hkpMultiRayConvexAgent* a1, hkpCdBody* a2, hkpCdBo
         tls->unk08 = (uint64_t)&ptr->unk10;
     }
 
-    Struct_140c89840_shapeA* shapeA = (Struct_140c89840_shapeA*)a2->shape;
-    int64_t shapeB = (int64_t)a3->shape;
+    Struct_140c89840_shapeA* shapeA = (Struct_140c89840_shapeA*)bodyA->shape;
+    int64_t shapeB = (int64_t)bodyB->shape;
     __m128 transform[4];
-    hkTransform_setMulInverseMul_a4460(transform, (const __m128*)a3->motion, (const __m128*)a2->motion);
+    hkTransform_setMulInverseMul_a4460(transform, (const __m128*)bodyB->motion, (const __m128*)bodyA->motion);
 
     int64_t numRays = shapeA->unk28;
     RayCastInput rayIn;
@@ -122,10 +123,10 @@ extern "C" void sub_140c89840(hkpMultiRayConvexAgent* a1, hkpCdBody* a2, hkpCdBo
     __m128* rays = (__m128*)shapeA->unk20;
     int64_t idx = 0;
     if (numRays > 0) {
-        __m128** outPtr = a5;
+        __m128** outPtr = outPtrs;
         float one = kFloat_1_copy10;
         do {
-            __m128 p0 = rays[0];
+            __m128 rayFrom = rays[0];
             RayCastOutput rayOut;
             rayOut.rootCollidable = 0;
             rayOut.shapeKeyIndex = 0;
@@ -135,16 +136,16 @@ extern "C" void sub_140c89840(hkpMultiRayConvexAgent* a1, hkpCdBody* a2, hkpCdBo
 
             rayIn.from = _mm_add_ps(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(p0, p0, 0x55), transform[1]),
-                    _mm_mul_ps(_mm_shuffle_ps(p0, p0, 0x00), transform[0])),
-                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(p0, p0, 0xAA), transform[2]), transform[3]));
+                    _mm_mul_ps(_mm_shuffle_ps(rayFrom, rayFrom, 0x55), transform[1]),
+                    _mm_mul_ps(_mm_shuffle_ps(rayFrom, rayFrom, 0x00), transform[0])),
+                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(rayFrom, rayFrom, 0xAA), transform[2]), transform[3]));
 
-            __m128 p1 = rays[1];
+            __m128 rayTo = rays[1];
             rayIn.to = _mm_add_ps(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(p1, p1, 0x55), transform[1]),
-                    _mm_mul_ps(_mm_shuffle_ps(p1, p1, 0x00), transform[0])),
-                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(p1, p1, 0xAA), transform[2]), transform[3]));
+                    _mm_mul_ps(_mm_shuffle_ps(rayTo, rayTo, 0x55), transform[1]),
+                    _mm_mul_ps(_mm_shuffle_ps(rayTo, rayTo, 0x00), transform[0])),
+                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(rayTo, rayTo, 0xAA), transform[2]), transform[3]));
 
             char hit;
             (*(void (**)(int64_t, char*, RayCastInput*, RayCastOutput*))(*(int64_t*)shapeB + 0x40))(
@@ -156,26 +157,26 @@ extern "C" void sub_140c89840(hkpMultiRayConvexAgent* a1, hkpCdBody* a2, hkpCdBo
                 __m128 interpPos = _mm_add_ps(
                     _mm_mul_ps(_mm_sub_ps(kVec4_1_copy2, frac), rayIn.from),
                     _mm_mul_ps(rayIn.to, frac));
-                hkVector4_setTransformedPos_a71c0(cp, a3->motion, &interpPos);
-                hkVector4_setRotatedDir(cp + 1, a3->motion, &rayOut.normal);
+                hkVector4_setTransformedPos_a71c0(cp, bodyB->motion, &interpPos);
+                hkVector4_setRotatedDir(cp + 1, bodyB->motion, &rayOut.normal);
                 ((float*)(cp + 1))[3] = (rayOut.hitFraction - one) * ((float*)rays)[3] + shapeA->unk30;
 
-                uint16_t* ids = *(uint16_t**)&a1->contactInfo.data;
+                uint16_t* ids = *(uint16_t**)&agent->contactInfo.data;
                 if (ids[idx] == 0xFFFF) {
-                    hkpContactMgr* mgr = a1->contactMgr;
-                    uint16_t newId = mgr->addContactPointImpl((int64_t*)a2, (int64_t*)a3, (void*)a4, outPtr, 0, cp);
-                    (*(uint16_t**)&a1->contactInfo.data)[idx] = newId;
+                    hkpContactMgr* mgr = agent->contactMgr;
+                    uint16_t newId = mgr->addContactPointImpl((int64_t*)bodyA, (int64_t*)bodyB, (void*)inputCtx, outPtr, 0, cp);
+                    (*(uint16_t**)&agent->contactInfo.data)[idx] = newId;
                 }
-                if ((*(uint16_t**)&a1->contactInfo.data)[idx] != 0xFFFF) {
+                if ((*(uint16_t**)&agent->contactInfo.data)[idx] != 0xFFFF) {
                     *outPtr += 3;
-                    ((uint32_t*)(cp + 2))[0] = (*(uint16_t**)&a1->contactInfo.data)[idx];
+                    ((uint32_t*)(cp + 2))[0] = (*(uint16_t**)&agent->contactInfo.data)[idx];
                 }
             } else {
-                uint16_t id = (*(uint16_t**)&a1->contactInfo.data)[idx];
+                uint16_t id = (*(uint16_t**)&agent->contactInfo.data)[idx];
                 if (id != 0xFFFF) {
-                    hkpContactMgr* mgr = a1->contactMgr;
+                    hkpContactMgr* mgr = agent->contactMgr;
                     ((void (*)(hkpContactMgr*, uint64_t, __m128*))(*(const hkpContactMgr_vtbl**)mgr)->removeContactPointImpl)(mgr, id, outPtr[1]);
-                    (*(uint16_t**)&a1->contactInfo.data)[idx] = 0xFFFF;
+                    (*(uint16_t**)&agent->contactInfo.data)[idx] = 0xFFFF;
                 }
             }
 

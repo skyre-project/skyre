@@ -6,7 +6,7 @@
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" __int64 sub_140ac4a80(unsigned int a1) {
+extern "C" __int64 sub_140ac4a80(unsigned int size /* src: GUESS (high) */) {
     hkMemoryAllocator* obj = (hkMemoryAllocator*)(*(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));
-    return (__int64)obj->blockAlloc(a1);
+    return (__int64)obj->blockAlloc(size);
 }

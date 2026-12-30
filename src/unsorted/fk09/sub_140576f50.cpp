@@ -29,7 +29,7 @@ extern "C" void* vtbl_1417e16e8[];
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void sub_140577f20(void*** a);
-extern "C" void std_Ref_count_resource_Destroy_77f40(void* a1);  // 140577f40
+extern "C" void std_Ref_count_resource_Destroy_77f40(void* resource);  // 140577f40
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0

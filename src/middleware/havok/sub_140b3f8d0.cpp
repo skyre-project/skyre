@@ -22,15 +22,15 @@ extern "C" char DAT_1419e9a28[];
 extern "C" char DAT_1419e9a50[];
 extern "C" char DAT_1419e9a68[];
 
-extern "C" hkpCollisionFilterList* sub_140b3f8d0(hkpCollisionFilterList* a1) {
-    hkpCollisionFilter_ctor((char*)a1);
-    (*(char**)a1) = hkpCollisionFilterList_vftable;
-    ((Struct_140b3f8d0_a1*)a1)->unk10 = hkpCollisionFilterList_vftable_10;
-    ((Struct_140b3f8d0_a1*)a1)->unk18 = hkpCollisionFilterList_vftable_18;
-    ((Struct_140b3f8d0_a1*)a1)->unk20 = hkpCollisionFilterList_vftable_20;
-    ((Struct_140b3f8d0_a1*)a1)->unk28 = hkpCollisionFilterList_vftable_28;
-    a1->collisionFilters.data = 0;
-    a1->collisionFilters.size = 0;
-    a1->collisionFilters.capacityAndFlags = 0x80000000u;
-    return a1;
+extern "C" hkpCollisionFilterList* sub_140b3f8d0(hkpCollisionFilterList* self /* src: GUESS (high) */) {
+    hkpCollisionFilter_ctor((char*)self);
+    (*(char**)self) = hkpCollisionFilterList_vftable;
+    ((Struct_140b3f8d0_a1*)self)->unk10 = hkpCollisionFilterList_vftable_10;
+    ((Struct_140b3f8d0_a1*)self)->unk18 = hkpCollisionFilterList_vftable_18;
+    ((Struct_140b3f8d0_a1*)self)->unk20 = hkpCollisionFilterList_vftable_20;
+    ((Struct_140b3f8d0_a1*)self)->unk28 = hkpCollisionFilterList_vftable_28;
+    self->collisionFilters.data = 0;
+    self->collisionFilters.size = 0;
+    self->collisionFilters.capacityAndFlags = 0x80000000u;
+    return self;
 }

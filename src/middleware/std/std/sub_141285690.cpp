@@ -14,8 +14,8 @@ extern "C" int crt_std_type_info_compare(void* a, void* b);  // 1415a980a
 extern "C" char DAT_14217bba8[];
 
 // RTTI-style type check: returns this+0x10 if type_info matches DAT_14217bba8, else 0
-extern "C" void* sub_141285690(_Ref_count_resource* a1, Struct_141285690_a2* a2) {
-    if (crt_std_type_info_compare(&a2->unk08, DAT_14217bba8))
+extern "C" void* sub_141285690(_Ref_count_resource* resource /* src: GUESS (low) */, Struct_141285690_a2* typeHolder /* src: GUESS (low) */) {
+    if (crt_std_type_info_compare(&typeHolder->unk08, DAT_14217bba8))
         return 0;
-    return &a1->unk10;
+    return &resource->unk10;
 }

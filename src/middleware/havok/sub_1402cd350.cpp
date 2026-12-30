@@ -80,6 +80,7 @@ __forceinline char* getv(char* o) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1402cd350(char flag /* src: GUESS (low) */, char* player /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     if (!player) return;
     try {
@@ -87,8 +88,8 @@ extern "C" void sub_1402cd350(char flag /* src: GUESS (low) */, char* player /* 
         Blob b;
         float* worldExtents = pk.fd8;
         if (!getv(player)) return;
-        char* v5 = ((Struct_1402cd350_ret*)(getv(player)))->unkD8;
-        if (!v5) return;
+        char* world = ((Struct_1402cd350_ret*)(getv(player)))->unkD8;
+        if (!world) return;
         hkpWorldCinfo_ctor_d0920((Cinfo*)&pk, (const Cinfo*)(player + 0xc5e0));
         pk.vt = bhkWorldCinfo_vftable;
         *(unsigned*)&worldExtents[0] = 0x40400000u;
@@ -99,9 +100,9 @@ extern "C" void sub_1402cd350(char flag /* src: GUESS (low) */, char* player /* 
         else
             worldExtents[3] = kFloat_20;
         __m128 m = _mm_loadu_ps((float*)&((Struct_1402cd350_ret*)(getv(player)))->unk20[0]);
-        __m128 v7 = _mm_mul_ps(m, m);
-        float partialSum = _mm_shuffle_ps(v7, v7, 0x55).m128_f32[0] + v7.m128_f32[0];
-        __m128 lengthSquared = _mm_shuffle_ps(v7, v7, 0xAA);
+        __m128 squared = _mm_mul_ps(m, m);
+        float partialSum = _mm_shuffle_ps(squared, squared, 0x55).m128_f32[0] + squared.m128_f32[0];
+        __m128 lengthSquared = _mm_shuffle_ps(squared, squared, 0xAA);
         lengthSquared.m128_f32[0] = lengthSquared.m128_f32[0] + partialSum;
         float worldLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(_mm_shuffle_ps(lengthSquared, lengthSquared, 0).m128_f32[0])));
         if (worldLength == 0.0f)
@@ -118,7 +119,7 @@ extern "C" void sub_1402cd350(char flag /* src: GUESS (low) */, char* player /* 
         b.v13 = 0x30001;
         b.v14 = 0x50004;
         b.v18 = pk.ba8;
-        hkpWorld_InitCollisionInputFromCinfo(v5, &b);
+        hkpWorld_InitCollisionInputFromCinfo(world, &b);
         player[0xc702] = flag;
         pk.vt = hkpWorldCinfo_vftable;
         if (pk.r25) hkReferencedObject_RemoveReference(pk.r25);

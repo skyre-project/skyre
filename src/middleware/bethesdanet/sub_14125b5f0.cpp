@@ -19,21 +19,22 @@ struct TmpStr {
 };
 }
 
-extern "C" unsigned int* sub_14125b5f0(unsigned int* self, unsigned int kind /* src: GUESS (medium) */, unsigned int hasInnerFolder /* src: GUESS (medium) */, void* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int* sub_14125b5f0(unsigned int* self, unsigned int kind /* src: GUESS (medium) */, unsigned int hasInnerFolder /* src: GUESS (medium) */, void* folderNumber /* src: GUESS (medium) */) {
     BSPlatform_ContentId_ctor_5ac80(self);
     TmpStr t;
     t.p = nullptr;
     t.n = 0;
-    FormatString_27190(&t, str_D, a4, nullptr);
-    const char* v8 = str_Empty_19;
-    void* v9 = t.p;
+    FormatString_27190(&t, str_D, folderNumber, nullptr);
+    const char* folderText = str_Empty_19;
+    void* textBuffer = t.p;
     if (t.p)
-        v8 = (const char*)t.p;
-    BSPlatform_ContentId_Set(self, kind, hasInnerFolder, v8);
-    if (v9) {
+        folderText = (const char*)t.p;
+    BSPlatform_ContentId_Set(self, kind, hasInnerFolder, folderText);
+    if (textBuffer) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v9, false);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(textBuffer, false);
     }
     return self;
 }

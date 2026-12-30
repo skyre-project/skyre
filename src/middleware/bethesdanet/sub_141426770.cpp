@@ -80,11 +80,11 @@ struct TempStr {
 
 }  // namespace
 
-extern "C" __int64 sub_141426770(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, __int64* a3) {
-    if (a3[0] != a3[1]) {
-        a3[1] = a3[0];
+extern "C" __int64 sub_141426770(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, __int64* numbers /* src: GUESS (medium) */) {
+    if (numbers[0] != numbers[1]) {
+        numbers[1] = numbers[0];
     }
-    a3[3] = 0;
+    numbers[3] = 0;
 
     Struct_141426770_node* node = nullptr;
     unsigned int err = FindJsonMember_e6be0(root, path, (void**)&node, 2);
@@ -94,19 +94,19 @@ extern "C" __int64 sub_141426770(char* root /* src: GUESS (medium) */, char* pat
 
     Struct_141426770_cur* cur = (Struct_141426770_cur*)node->unk38;
     unsigned long long count = node->unk30;
-    __int64 first = a3[0];
+    __int64 first = numbers[0];
     unsigned long long cap;
-    if (first == a3[1]) {
+    if (first == numbers[1]) {
         cap = 8;
     } else {
-        cap = (a3[2] - first) >> 2;
+        cap = (numbers[2] - first) >> 2;
     }
 
-    if (count > cap && count > (unsigned long long)((a3[2] - first) >> 2)) {
+    if (count > cap && count > (unsigned long long)((numbers[2] - first) >> 2)) {
         if (count > 0x3FFFFFFFFFFFFFFFULL) {
             std_vector_Xlen_48e80();
         }
-        std_vector_Reallocate_48cb0(a3, count);
+        std_vector_Reallocate_48cb0(numbers, count);
     }
 
     for (;;) {
@@ -130,25 +130,25 @@ extern "C" __int64 sub_141426770(char* root /* src: GUESS (medium) */, char* pat
             valCopy = val;
         }
 
-        int* endPtr = (int*)a3[1];
-        if ((int*)a3[0] != endPtr) {
-            if ((int*)a3[2] == endPtr) {
-                std_vector_Emplace_reallocate_27290(a3, endPtr, &valCopy);
-                a3[3] = (a3[1] - a3[0]) >> 2;
+        int* endPtr = (int*)numbers[1];
+        if ((int*)numbers[0] != endPtr) {
+            if ((int*)numbers[2] == endPtr) {
+                std_vector_Emplace_reallocate_27290(numbers, endPtr, &valCopy);
+                numbers[3] = (numbers[1] - numbers[0]) >> 2;
                 ++cur;
                 continue;
             }
             *endPtr = val;
-            a3[1] += 4;
-            a3[3] = (a3[1] - a3[0]) >> 2;
+            numbers[1] += 4;
+            numbers[3] = (numbers[1] - numbers[0]) >> 2;
             ++cur;
             continue;
         }
 
-        unsigned long long newSize = (unsigned long long)a3[3] + 1;
+        unsigned long long newSize = (unsigned long long)numbers[3] + 1;
         if (newSize <= 8) {
-            *((int*)a3 + newSize + 7) = val;
-            a3[3]++;
+            *((int*)numbers + newSize + 7) = val;
+            numbers[3]++;
             ++cur;
             continue;
         }
@@ -168,43 +168,43 @@ extern "C" __int64 sub_141426770(char* root /* src: GUESS (medium) */, char* pat
             }
         }
 
-        int* capPtr = (int*)a3[2];
-        if (newSize > (unsigned long long)(((char*)capPtr - (char*)a3[0]) >> 2)) {
+        int* capPtr = (int*)numbers[2];
+        if (newSize > (unsigned long long)(((char*)capPtr - (char*)numbers[0]) >> 2)) {
             if (newSize > 0x3FFFFFFFFFFFFFFFULL) {
                 std_vector_Xlen_48e80();
             }
-            std_vector_Reallocate_48cb0(a3, newSize);
-            capPtr = (int*)a3[2];
+            std_vector_Reallocate_48cb0(numbers, newSize);
+            capPtr = (int*)numbers[2];
         }
 
         unsigned long long i = 0;
-        if ((unsigned long long)a3[3] > 0) {
-            int* inlineData = (int*)(a3 + 4);
+        if ((unsigned long long)numbers[3] > 0) {
+            int* inlineData = (int*)(numbers + 4);
             do {
-                int* curEnd = (int*)a3[1];
-                if ((int*)a3[2] == curEnd) {
-                    bnet_Vector4_EmplaceReallocateValue(a3, curEnd, inlineData);
+                int* curEnd = (int*)numbers[1];
+                if ((int*)numbers[2] == curEnd) {
+                    bnet_Vector4_EmplaceReallocateValue(numbers, curEnd, inlineData);
                 } else {
                     *curEnd = *inlineData;
-                    a3[1] += 4;
+                    numbers[1] += 4;
                 }
-                endPtr = (int*)a3[1];
+                endPtr = (int*)numbers[1];
                 ++i;
                 ++inlineData;
-            } while (i < (unsigned long long)a3[3]);
-            capPtr = (int*)a3[2];
+            } while (i < (unsigned long long)numbers[3]);
+            capPtr = (int*)numbers[2];
         } else {
-            endPtr = (int*)a3[1];
+            endPtr = (int*)numbers[1];
         }
 
         if (capPtr == endPtr) {
-            std_vector_Emplace_reallocate_27290(a3, endPtr, &valCopy);
-            a3[3] = (a3[1] - a3[0]) >> 2;
+            std_vector_Emplace_reallocate_27290(numbers, endPtr, &valCopy);
+            numbers[3] = (numbers[1] - numbers[0]) >> 2;
             ++cur;
         } else {
             *endPtr = val;
-            a3[1] += 4;
-            a3[3] = (a3[1] - a3[0]) >> 2;
+            numbers[1] += 4;
+            numbers[3] = (numbers[1] - numbers[0]) >> 2;
             ++cur;
         }
     }

@@ -27,23 +27,24 @@ extern "C" unsigned char GFxTextEditorKit_CalcCursorRectOnScreen(void* a, long l
 extern "C" unsigned int GFxTextDocView_GetHScrollOffset(void* p);  // 140e4d5c0
 extern "C" unsigned int GFxTextDocView_GetVScrollOffset(void* p);  // 140e4dee0
 
-extern "C" void* sub_140d91fe0(GFxEditTextCharacter* self, Struct_140d91fe0_a2* out /* src: GUESS (medium) */, long long keyId /* src: GUESS (medium) */, float* a4, float* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140d91fe0(GFxEditTextCharacter* self, Struct_140d91fe0_a2* out /* src: GUESS (medium) */, long long keyId /* src: GUESS (medium) */, float* hScrollOut /* src: GUESS (medium) */, float* vScrollOut /* src: GUESS (medium) */) {
     void* unk180 = ((Struct_140d91fe0_unk118*)self->unk118)->unk180;
     if (unk180) {
-        __m128i v10 = _mm_setzero_si128();
-        if (GFxTextEditorKit_CalcCursorRectOnScreen(unk180, keyId, &v10, 0, 0, 0, 0)) {
-            if (a4)
-                *a4 = GFxTextDocView_GetHScrollOffset(self->unk118);
-            if (a5)
-                *a5 = GFxTextDocView_GetVScrollOffset(self->unk118);
-            _mm_storeu_si128((__m128i*)out, v10);
+        __m128i cursorRect = _mm_setzero_si128();
+        if (GFxTextEditorKit_CalcCursorRectOnScreen(unk180, keyId, &cursorRect, 0, 0, 0, 0)) {
+            if (hScrollOut)
+                *hScrollOut = GFxTextDocView_GetHScrollOffset(self->unk118);
+            if (vScrollOut)
+                *vScrollOut = GFxTextDocView_GetVScrollOffset(self->unk118);
+            _mm_storeu_si128((__m128i*)out, cursorRect);
             return out;
         }
     }
-    if (a4)
-        *(unsigned int*)a4 = 0;
-    if (a5)
-        *(unsigned int*)a5 = 0;
+    if (hScrollOut)
+        *(unsigned int*)hScrollOut = 0;
+    if (vScrollOut)
+        *(unsigned int*)vScrollOut = 0;
     out->unk00 = 0;
     out->unk08 = 0;
     return out;

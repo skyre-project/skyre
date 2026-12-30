@@ -92,37 +92,38 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey(char
 extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, long long key, long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140af4820(Struct_140af4820_a1* a1, int a2, int key /* src: GUESS (medium) */) {
-    if (a2 == key) return;
-    Struct_140af4820_v6* v6 = 0;
-    int v7, v8;
-    if (a2) {
-        v7 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a1->stateIdToIndexMap, a2, -1LL);
-        if (v7 == -1) return;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140af4820(Struct_140af4820_a1* self /* src: GUESS (medium) */, int oldId /* src: GUESS (medium) */, int key /* src: GUESS (medium) */) {
+    if (oldId == key) return;
+    Struct_140af4820_v6* partnerState = 0;
+    int oldIdx, newIdx;
+    if (oldId) {
+        oldIdx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->stateIdToIndexMap, oldId, -1LL);
+        if (oldIdx == -1) return;
     } else {
-        v7 = 0;
+        oldIdx = 0;
     }
     if (key)
-        v8 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a1->stateIdToIndexMap, key, -1LL);
+        newIdx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->stateIdToIndexMap, key, -1LL);
     else
-        v8 = 0;
-    if (a2)
-        ((int (*)(char*, long long))hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey)((char*)a1->stateIdToIndexMap, a2);
+        newIdx = 0;
+    if (oldId)
+        ((int (*)(char*, long long))hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey)((char*)self->stateIdToIndexMap, oldId);
     if (key)
-        ((int (*)(char*, long long))hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey)((char*)a1->stateIdToIndexMap, key);
+        ((int (*)(char*, long long))hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey)((char*)self->stateIdToIndexMap, key);
 
-    Struct_140af4820_v9* v9 = (Struct_140af4820_v9*)a1->wildcardTransitions;
-    if (v9) {
-        long long n = v9->unk18;
+    Struct_140af4820_v9* wildcards = (Struct_140af4820_v9*)self->wildcardTransitions;
+    if (wildcards) {
+        long long n = wildcards->unk18;
         if (n > 0) {
             long long o = 0;
             do {
-                char* base = (char*)v9->unk10;
+                char* base = (char*)wildcards->unk10;
                 int v = ((Struct_140af4820_base*)((char*)base + o))->unk34;
-                if (v == a2) {
+                if (v == oldId) {
                     ((Struct_140af4820_base*)((char*)base + o))->unk34 = key;
                 } else if (v == key) {
-                    ((Struct_140af4820_base*)((char*)base + o))->unk34 = a2;
+                    ((Struct_140af4820_base*)((char*)base + o))->unk34 = oldId;
                 }
                 o += 0x48;
                 --n;
@@ -130,21 +131,21 @@ extern "C" void sub_140af4820(Struct_140af4820_a1* a1, int a2, int key /* src: G
         }
     }
 
-    long long cnt = a1->unk98;
+    long long cnt = self->unk98;
     for (long long i = 0; i < cnt; ++i) {
-        Struct_140af4820_r10* r10 = (Struct_140af4820_r10*)((char**)a1->states)[i];
-        Struct_140af4820_p50* p50 = (Struct_140af4820_p50*)r10->unk50;
-        int c = p50 ? p50->unk18 : 0;
+        Struct_140af4820_r10* r10 = (Struct_140af4820_r10*)((char**)self->states)[i];
+        Struct_140af4820_p50* transList = (Struct_140af4820_p50*)r10->unk50;
+        int c = transList ? transList->unk18 : 0;
         long long m = c;
         if (c > 0) {
             long long o = 0;
             do {
                 char* q = ((Struct_140af4820_unk50*)r10->unk50)->unk10;
                 int v = ((Struct_140af4820_q*)((char*)q + o))->unk34;
-                if (v == a2) {
+                if (v == oldId) {
                     ((Struct_140af4820_q*)((char*)q + o))->unk34 = key;
                 } else if (v == key) {
-                    ((Struct_140af4820_q*)((char*)q + o))->unk34 = a2;
+                    ((Struct_140af4820_q*)((char*)q + o))->unk34 = oldId;
                 }
                 o += 0x48;
                 --m;
@@ -152,24 +153,24 @@ extern "C" void sub_140af4820(Struct_140af4820_a1* a1, int a2, int key /* src: G
         }
     }
 
-    long long o23 = 8LL * v7;
-    Struct_140af4820_v24* v24 = (Struct_140af4820_v24*)*(char**)(o23 + (char*)a1->states);
-    v24->unk68 = key;
-    if (v8 != -1) {
-        v6 = (Struct_140af4820_v6*)((char**)a1->states)[v8];
-        v6->unk68 = a2;
+    long long o23 = 8LL * oldIdx;
+    Struct_140af4820_v24* stateRec = (Struct_140af4820_v24*)*(char**)(o23 + (char*)self->states);
+    stateRec->unk68 = key;
+    if (newIdx != -1) {
+        partnerState = (Struct_140af4820_v6*)((char**)self->states)[newIdx];
+        partnerState->unk68 = oldId;
     }
-    if ((!key || !a2) && v6) {
-        ((char**)a1->states)[v8] = (char*)v24;
-        *(char**)(o23 + (char*)a1->states) = (char*)v6;
-        int t = v8;
-        v8 = v7;
-        v7 = t;
+    if ((!key || !oldId) && partnerState) {
+        ((char**)self->states)[newIdx] = (char*)stateRec;
+        *(char**)(o23 + (char*)self->states) = (char*)partnerState;
+        int t = newIdx;
+        newIdx = oldIdx;
+        oldIdx = t;
     }
     if (key)
-        hkMapBase_insert_a6a60(a1->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc, key, v7);
-    if (a2) {
-        if (v6)
-            hkMapBase_insert_a6a60(a1->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc, a2, v8);
+        hkMapBase_insert_a6a60(self->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc, key, oldIdx);
+    if (oldId) {
+        if (partnerState)
+            hkMapBase_insert_a6a60(self->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc, oldId, newIdx);
     }
 }

@@ -42,6 +42,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GFxExporterInfoImpl_dtor(void* p);  // 140d7c140
 extern "C" void GHashSetBase_dtor_5aa30(void* p);  // 140d5aa30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d7c4f0(void** loadTaskData /* src: GUESS (medium) */) {
     GFxMovieDataDef__LoadTaskData* self = (GFxMovieDataDef__LoadTaskData*)loadTaskData;
     GFxMovieDataDef__LoadTaskData* curSelf = 0;
@@ -66,10 +67,10 @@ extern "C" void sub_140d7c4f0(void** loadTaskData /* src: GUESS (medium) */) {
             actionIndex = ++innerIndex;
         } while ((unsigned long long)innerIndex < (unsigned long long)self->InitActionList_Size);
     }
-    void* v8 = (void*)(*(uint64_t*)&self->pPathAllocator);
-    if (v8) {
-        GFxPathAllocator_dtor(v8);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v8);
+    void* pathAllocator = (void*)(*(uint64_t*)&self->pPathAllocator);
+    if (pathAllocator) {
+        GFxPathAllocator_dtor(pathAllocator);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, pathAllocator);
     }
     if (self->pMetadata) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(*(uint64_t*)&self->pMetadata));

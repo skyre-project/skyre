@@ -32,7 +32,7 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void bnet_Request_AddHeader_d4890(void* a, void* b);  // 1413d4890
 
 extern "C" void sub_1413742e0(Struct_1413742e0_a1* self /* src: GUESS (medium) */, void* token /* src: GUESS (medium) */, Struct_1413742e0_a3* object /* src: GUESS (low) */) {

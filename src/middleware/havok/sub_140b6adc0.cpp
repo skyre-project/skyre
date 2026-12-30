@@ -32,7 +32,7 @@ struct MonitorStream {
 };
 }
 
-extern "C" void sub_140b6adc0(hkpWorld* self, hkpConstraintBrokenEvent* a2) {
+extern "C" void sub_140b6adc0(hkpWorld* self, hkpConstraintBrokenEvent* evt /* src: GUESS (high) */) {
     int count = self->constraintListeners.size;
     for (int64_t i = count - 1; i >= 0; --i) {
         void** data = (void**)self->constraintListeners.data;
@@ -45,7 +45,7 @@ extern "C" void sub_140b6adc0(hkpWorld* self, hkpConstraintBrokenEvent* a2) {
                 cur->unk08 = __rdtsc();
                 stream->current = (char*)&cur->unk10;
             }
-            ((hkpConstraintListener*)listener)->constraintBreakingCallback(a2);
+            ((hkpConstraintListener*)listener)->constraintBreakingCallback(evt);
             stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
             cur = (Struct_140b6adc0_cur*)stream->current;
             if ((char*)cur < stream->memoryEnd) {

@@ -12,15 +12,15 @@ static_assert(sizeof(Struct_14014b5b0_a1) == 0x170, "Struct_14014b5b0_a1 layout"
 // Keyed find-or-insert/update in BSTArray<{int key; void* val}> at a1+0x168; erase (tail call sub_14014c910) when a3 is null.
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" long long BSTArray_RemoveRange_4c910(char* self, int dstIdx, int a3);  // 14014c910
+extern "C" long long BSTArray_RemoveRange_4c910(char* self, int dstIdx, int removeCount);  // 14014c910
 
 namespace {
 struct Arr { char* data; unsigned cap; unsigned pad; unsigned count; };
 struct Ent { int key; int pad; void* val; };
 }
 
-extern "C" void sub_14014b5b0(Struct_14014b5b0_a1* a1, int a2, void* a3) {
-  Arr* arr = (Arr*)&a1->unk168;
+extern "C" void sub_14014b5b0(Struct_14014b5b0_a1* effectHost /* src: GUESS (low) */, int a2, void* entryTarget /* src: GUESS (low) */) {
+  Arr* arr = (Arr*)&effectHost->unk168;
   unsigned idx = 0;
   unsigned char found = 0;
   do {
@@ -28,9 +28,9 @@ extern "C" void sub_14014b5b0(Struct_14014b5b0_a1* a1, int a2, void* a3) {
     if (((Ent*)arr->data)[idx].key == a2) found = 1;
     else idx = idx + 1;
   } while (!found);
-  if (a3) {
+  if (entryTarget) {
     if (found) {
-      ((Ent*)arr->data)[idx].val = a3;
+      ((Ent*)arr->data)[idx].val = entryTarget;
     } else {
       // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
       BSTArrayAllocatorFunctorImage f = {vtbl_1417e16e8, arr};
@@ -38,7 +38,7 @@ extern "C" void sub_14014b5b0(Struct_14014b5b0_a1* a1, int a2, void* a3) {
       if (r != 0xFFFFFFFFu) {
         Ent* e = &((Ent*)arr->data)[r];
         e->key = a2;
-        e->val = a3;
+        e->val = entryTarget;
       }
     }
   } else if (found) {

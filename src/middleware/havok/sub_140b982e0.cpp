@@ -9,10 +9,11 @@ extern "C" void* DAT_143260f70;
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" void* GetHkRootLevelContainerClass();  // 140b2f250
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkRootLevelContainer* sub_140b982e0(void** self) {
     unsigned long long typeRegistry = (*(unsigned long long (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x18))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
     char* resourceVtable = (char*)*self;
-    void* v5 = GetHkRootLevelContainerClass();
-    unsigned long long className = hkClass_getName((char*)v5);
+    void* classPtr = GetHkRootLevelContainerClass();
+    unsigned long long className = hkClass_getName((char*)classPtr);
     return (hkRootLevelContainer*)((*(unsigned long long (**)(void*, unsigned long long, unsigned long long))(resourceVtable + 0x30))(self, className, typeRegistry));
 }

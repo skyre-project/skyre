@@ -10,7 +10,7 @@ struct Struct_140d24c60_self {
 static_assert(sizeof(Struct_140d24c60_self) == 0x510, "Struct_140d24c60_self layout");
 }
 extern "C" void* GASStringHashBase_GetCaseCheck(void* p, long long a, bool b);  // 140d27700
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 
 extern "C" char sub_140d24c60(Struct_140d24c60_self* self, char* stringContext /* src: GUESS (medium) */, long long className /* src: GUESS (medium) */, long long* pctorFunction /* src: GUESS (medium) */) {
     bool flag = (unsigned char)stringContext[8] > 6;

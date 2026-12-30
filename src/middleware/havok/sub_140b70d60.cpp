@@ -24,12 +24,12 @@ struct Struct_140b70d60_v {
 };
 static_assert(sizeof(Struct_140b70d60_v) == 0x20, "Struct_140b70d60_v layout");
 }
-extern "C" char* sub_140b70d60(hkpPairCollisionFilter* self, unsigned char* out /* src: GUESS (medium) */, void* input, void* a4, void* a5, void* container, unsigned key) {
+extern "C" char* sub_140b70d60(hkpPairCollisionFilter* self, unsigned char* out /* src: GUESS (medium) */, void* input, void* extA /* src: GUESS (medium) */, void* extB /* src: GUESS (medium) */, void* container, unsigned key) {
     typedef char* (*VF)(void*, char*, void*, void*, void*, void*, unsigned);
     Struct_140b70d60_v* v = *(Struct_140b70d60_v**)&self->postpad[1];
     if (v) {
         char enabledStorage;
-        char* r = (*(VF*)(v->unk18)->unk08)(&v->unk18, &enabledStorage, input, a4, a5, container, key);
+        char* r = (*(VF*)(v->unk18)->unk08)(&v->unk18, &enabledStorage, input, extA, extB, container, key);
         if (!*r) {
             *out = 0;
             return (char*)out;

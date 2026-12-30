@@ -40,8 +40,8 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_141433f70(Struct_141433f70_self* self, Struct_141433f70_a2* a2) {
+extern "C" void sub_141433f70(Struct_141433f70_self* self, Struct_141433f70_a2* result /* src: GUESS (medium) */) {
     LockGuard g((char*)&self->unk150);
-    bnet_SetStepResult_25170(self->unk188, 5u, a2->unk10, &a2->unk18);
+    bnet_SetStepResult_25170(self->unk188, 5u, result->unk10, &result->unk18);
     self->unk148 = self->unk14C + self->unk148;
 }

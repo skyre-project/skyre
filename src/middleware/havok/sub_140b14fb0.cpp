@@ -40,16 +40,17 @@ extern "C" void sub_140b9dda0(char* a, char* b);
 
 // Float-gated per-object update: runs the sub-paths selected by flags at +0xE6/+0x118, resets state, sets +0xE7.
 struct Opaque_140b14fb0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b14fb0(hkbProxyModifier* self, Opaque_140b14fb0_a2* a2, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b14fb0(hkbProxyModifier* self, Opaque_140b14fb0_a2* context /* src: GUESS (medium) */, void** poseRef /* src: GUESS (medium) */) {
     __m128 vel;
-    // splitlocal_fix: retail stack record rsp+0x30..0x65 {v15 +0x0, v16 +0x10, v17 +0x20, v18 +0x30, v19 +0x34} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x30..0x65 {v15 +0x0, upVec +0x10, v17 +0x20, v18 +0x30, v19 +0x34} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v15[0x0 + 0x40];
     using slf_v15_t0 = int[4];
     slf_v15_t0& supportInfo = *reinterpret_cast<slf_v15_t0*>(slf_v15 + 0x0 + 0x0);
     static_assert(sizeof(slf_v15_t0) <= 0x10, "splitlocal_fix: v15 overruns its retail slot");
     using slf_v15_t1 = __m128;
-    slf_v15_t1& v16 = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x10);
-    static_assert(sizeof(slf_v15_t1) <= 0x10, "splitlocal_fix: v16 overruns its retail slot");
+    slf_v15_t1& upVec = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x10);
+    static_assert(sizeof(slf_v15_t1) <= 0x10, "splitlocal_fix: upVec overruns its retail slot");
     using slf_v15_t2 = __m128;
     slf_v15_t2& supportNormal = *reinterpret_cast<slf_v15_t2*>(slf_v15 + 0x0 + 0x20);
     static_assert(sizeof(slf_v15_t2) <= 0x10, "splitlocal_fix: v17 overruns its retail slot");
@@ -61,16 +62,16 @@ extern "C" void sub_140b14fb0(hkbProxyModifier* self, Opaque_140b14fb0_a2* a2, v
     static_assert(sizeof(slf_v15_t4) <= 0x1, "splitlocal_fix: v19 overruns its retail slot");
 
     if (self->timestep > 0.0f) {
-        char* v6 = hkbContext_getWorld(a2);
-        hkpWorld_lock(v6);
+        char* worldPtr = hkbContext_getWorld(context);
+        hkpWorld_lock(worldPtr);
         if (self->followWorldFromModel) {
-            Struct_140b14fb0_v9* trackHeader = (Struct_140b14fb0_v9*)*a3;
+            Struct_140b14fb0_v9* trackHeader = (Struct_140b14fb0_v9*)*poseRef;
             if (self->previousFrameFollowWorldFromModel) {
-                hkbProxyModifier_computeDesiredVelocity((char*)self, a2, (char*)trackHeader + trackHeader->unk14, &vel);
-                hkbProxyModifier_integrateProxy((char*)self, a2, &vel);
-                hkbProxyModifier_applyVerticalDisplacement((char*)self, a2, (char*)*a3 + ((Struct_140b14fb0_a3*)(*a3))->unk14);
+                hkbProxyModifier_computeDesiredVelocity((char*)self, context, (char*)trackHeader + trackHeader->unk14, &vel);
+                hkbProxyModifier_integrateProxy((char*)self, context, &vel);
+                hkbProxyModifier_applyVerticalDisplacement((char*)self, context, (char*)*poseRef + ((Struct_140b14fb0_a3*)(*poseRef))->unk14);
                 if (!self->ignoreIncomingRotation)
-                    hkbProxyModifier_setProxyRotation(self, a2, (char*)*a3 + ((Struct_140b14fb0_a3*)(*a3))->unk14);
+                    hkbProxyModifier_setProxyRotation(self, context, (char*)*poseRef + ((Struct_140b14fb0_a3*)(*poseRef))->unk14);
             } else {
                 sub_140b9dda0((char*)self->characterProxy, (char*)trackHeader + trackHeader->unk14);
                 char* characterProxy = (char*)self->characterProxy;
@@ -79,17 +80,17 @@ extern "C" void sub_140b14fb0(hkbProxyModifier* self, Opaque_140b14fb0_a2* a2, v
             }
         }
         self->previousFrameFollowWorldFromModel = (char)self->followWorldFromModel;
-        v16 = *(__m128*)kVec4_0_0_1_0;
+        upVec = *(__m128*)kVec4_0_0_1_0;
         supportNormal = _mm_setzero_ps();
         *(int*)&self->timestep = 0;
         supportInfo[0] = 2;
         supportVelocity = 0;
         surfaceDistance = 0;
-        __m128* alignedOwnerBlock = (__m128*)hkbContext_getWorldUpWS(a2);
+        __m128* alignedOwnerBlock = (__m128*)hkbContext_getWorldUpWS(context);
         char* reloadedCharacterProxy = (char*)self->characterProxy;
         vel = _mm_xor_ps(*alignedOwnerBlock, *(__m128*)kMask_AllS);
         hkpCharacterProxy_checkSupport_WithOwnCollector(reloadedCharacterProxy, &vel, supportInfo);
-        char* rootNode = hkbContext_getWorld(a2);
+        char* rootNode = hkbContext_getWorld(context);
         hkpWorld_unlock(rootNode);
         self->isTouchingGround = (supportInfo[0] == 2);
     }

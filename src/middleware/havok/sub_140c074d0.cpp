@@ -12,14 +12,14 @@ struct Struct_140c074d0_a0 {
 
 extern "C" long long hkAgentNnMachine_DestroyAgent(long long a1, long long a2, long long a3);  // 140c058e0
 
-extern "C" long long sub_140c074d0(uint16_t* a1, long long a2, long long a3) {
+extern "C" long long sub_140c074d0(uint16_t* agentSet /* src: GUESS (low) */, long long a2, long long a3) {
     long long result = 0;
     typedef long long (*Fn)(long long, long long, long long, long long);
-    while (*((uint32_t*)a1 + 4) != 0) {
-        uint32_t idx = *((uint32_t*)a1 + 4) - 1;
-        uint32_t off = (uint32_t)*a1 - 0x50u * (uint32_t)((Struct_140c074d0_a0*)a1)->unk02;
-        long long ptr = ((long long*)(*((uint64_t*)a1 + 1)))[(int32_t)idx] + (uint64_t)off;
-        result = ((Fn)(void*)hkAgentNnMachine_DestroyAgent)((long long)a1, ptr, a2, a3);
+    while (*((uint32_t*)agentSet + 4) != 0) {
+        uint32_t idx = *((uint32_t*)agentSet + 4) - 1;
+        uint32_t off = (uint32_t)*agentSet - 0x50u * (uint32_t)((Struct_140c074d0_a0*)agentSet)->unk02;
+        long long ptr = ((long long*)(*((uint64_t*)agentSet + 1)))[(int32_t)idx] + (uint64_t)off;
+        result = ((Fn)(void*)hkAgentNnMachine_DestroyAgent)((long long)agentSet, ptr, a2, a3);
     }
     return result;
 }

@@ -26,9 +26,10 @@ static_assert(sizeof(Struct_14091f0a0_p) == 0x20, "Struct_14091f0a0_p layout");
 }
 extern "C" int InventoryEntryData_GetSoulLevel(void* p);  // 140228bc0
 
-extern "C" int sub_14091f0a0(void** a1, void** a2) {
-    Struct_14091f0a0_o* o = (Struct_14091f0a0_o*)*a1;
-    Struct_14091f0a0_p* p = (Struct_14091f0a0_p*)*a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_14091f0a0(void** left /* src: GUESS (medium) */, void** right /* src: GUESS (medium) */) {
+    Struct_14091f0a0_o* o = (Struct_14091f0a0_o*)*left;
+    Struct_14091f0a0_p* p = (Struct_14091f0a0_p*)*right;
     int c = o->unk0C;
     int d = p->unk0C;
     if (c < d)
@@ -40,16 +41,16 @@ extern "C" int sub_14091f0a0(void** a1, void** a2) {
         int y = InventoryEntryData_GetSoulLevel(o->unk18);
         return InventoryEntryData_GetSoulLevel(x) - y;
     }
-    long long v9 = ((long long (*)(void*))(((void**)p->unk00))[3])(p);
+    long long rightName = ((long long (*)(void*))(((void**)p->unk00))[3])(p);
     char* s = (char*)((void* (*)(void*))(((void**)o->unk00))[3])(o);
-    long long v11 = v9 - (long long)s;
+    long long nameOffset = rightName - (long long)s;
     while (1) {
         unsigned char ch = *s;
-        if (ch != (unsigned char)s[v11])
+        if (ch != (unsigned char)s[nameOffset])
             break;
         ++s;
         if (!ch)
             return 0;
     }
-    return (unsigned char)*s < (unsigned char)s[v11] ? -1 : 1;
+    return (unsigned char)*s < (unsigned char)s[nameOffset] ? -1 : 1;
 }

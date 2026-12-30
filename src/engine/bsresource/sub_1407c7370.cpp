@@ -27,7 +27,7 @@ struct RefTarget;
 struct RCObj;
 
 extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, void* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, void* outPath);  // 140ec0e50
 extern "C" void* BSString_Append_bacf0(void* self, const char* src);  // 1403bacf0
 extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* context);  // 140eceac0
 extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0

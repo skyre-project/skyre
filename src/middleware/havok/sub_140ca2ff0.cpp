@@ -24,48 +24,49 @@ __forceinline void arrFree(void* p, unsigned n) {
 }
 }
 
-extern "C" void** sub_140ca2ff0(hkxMaterial* a1) {
-    *(void**)a1 = hkxMaterial_vftable;
-    int v5 = a1->properties.capacityAndFlags;
-    a1->properties.size = 0;
-    if (v5 >= 0)
-        arrFree(a1->properties.data, (unsigned)(v5 & 0x3fffffff) * 8u);
-    a1->properties.data = 0;
-    a1->properties.capacityAndFlags = 0x80000000;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_140ca2ff0(hkxMaterial* material /* src: GUESS (medium) */) {
+    *(void**)material = hkxMaterial_vftable;
+    int propCap = material->properties.capacityAndFlags;
+    material->properties.size = 0;
+    if (propCap >= 0)
+        arrFree(material->properties.data, (unsigned)(propCap & 0x3fffffff) * 8u);
+    material->properties.data = 0;
+    material->properties.capacityAndFlags = 0x80000000;
 
-    clib::hkVariantOf* p = a1->extraData;
+    clib::hkVariantOf* p = material->extraData;
     if (p)
         hkReferencedObject_RemoveReference((RefObj*)p);
-    a1->extraData = 0;
+    material->extraData = 0;
 
-    void** arr = (void**)a1->subMaterials.data;
-    for (long long i = a1->subMaterials.size - 1; i >= 0; --i) {
+    void** arr = (void**)material->subMaterials.data;
+    for (long long i = material->subMaterials.size - 1; i >= 0; --i) {
         void* e = arr[i];
         if (e)
             hkReferencedObject_RemoveReference((RefObj*)e);
         arr[i] = 0;
     }
-    int v11 = a1->subMaterials.capacityAndFlags;
-    a1->subMaterials.size = 0;
-    if (v11 >= 0)
-        arrFree(a1->subMaterials.data, (unsigned)(v11 & 0x3fffffff) * 8u);
-    a1->subMaterials.data = 0;
-    a1->subMaterials.capacityAndFlags = 0x80000000;
+    int subMatCap = material->subMaterials.capacityAndFlags;
+    material->subMaterials.size = 0;
+    if (subMatCap >= 0)
+        arrFree(material->subMaterials.data, (unsigned)(subMatCap & 0x3fffffff) * 8u);
+    material->subMaterials.data = 0;
+    material->subMaterials.capacityAndFlags = 0x80000000;
 
-    char* base = (char*)a1->stages.data;
-    for (long long i = a1->stages.size - 1; i >= 0; --i) {
+    char* base = (char*)material->stages.data;
+    for (long long i = material->stages.size - 1; i >= 0; --i) {
         void** e = (void**)&((Struct_hkxMaterial_stages_data_el*)base)[i];
         if (*e)
             hkReferencedObject_RemoveReference((RefObj*)*e);
         *e = 0;
     }
-    unsigned v15 = a1->stages.capacityAndFlags;
-    a1->stages.size = 0;
-    if ((int)v15 >= 0)
-        arrFree(a1->stages.data, (v15 & 0x3fffffffu) << 4);
-    a1->stages.data = 0;
-    a1->stages.capacityAndFlags = 0x80000000;
+    unsigned stageCap = material->stages.capacityAndFlags;
+    material->stages.size = 0;
+    if ((int)stageCap >= 0)
+        arrFree(material->stages.data, (stageCap & 0x3fffffffu) << 4);
+    material->stages.data = 0;
+    material->stages.capacityAndFlags = 0x80000000;
 
-    hkStringPtr_dtor(&a1->name);
-    return hkxAttributeHolder_dtor_a1fb0(a1);
+    hkStringPtr_dtor(&material->name);
+    return hkxAttributeHolder_dtor_a1fb0(material);
 }

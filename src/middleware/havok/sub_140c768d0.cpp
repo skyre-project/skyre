@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140c768d0_a3) == 0x18, "Struct_140c768d0_a3 layout")
 extern "C" void hkString_strNcpy(char* a, char* b, char* c);  // 140aa5a70
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
-extern "C" void hkRelocationInfo_dtor(char* a1);  // 140b32080
+extern "C" void hkRelocationInfo_dtor(char* self);  // 140b32080
 extern "C" void sub_140c59210(char* a, char* b);
 extern "C" char DAT_143260fa0[];
 
@@ -58,20 +58,21 @@ struct ArrGroup {
 };
 }
 
-extern "C" void sub_140c768d0(void* a1, void* a2, Struct_140c768d0_a3* a3, int32_t a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140c768d0(void* writer /* src: GUESS (low) */, void* a2, Struct_140c768d0_a3* sectionHdr /* src: GUESS (low) */, int32_t sectionParam /* src: GUESS (low) */) {
     Packet pkt;
     hkString_memSet((char*)&pkt, (char*)(uintptr_t)0xFFFFFFFFu, (char*)(uintptr_t)0x40u);
-    int32_t v8 = ((int32_t*)a3)[0];
+    int32_t typeId = ((int32_t*)sectionHdr)[0];
     pkt.magic0 = 0x57E0E057u;
     pkt.magic1 = 0x10C0C010u;
     pkt.name[0] = 0;
     pkt.field_38 = 0;
-    pkt.type = v8;
+    pkt.type = typeId;
     pkt.ver = 8;
-    hkString_memCpy(pkt.field_10, (char*)((int32_t*)a3 + 1), (char*)(uintptr_t)4u);
-    pkt.param4 = a4;
+    hkString_memCpy(pkt.field_10, (char*)((int32_t*)sectionHdr + 1), (char*)(uintptr_t)4u);
+    pkt.param4 = sectionParam;
     hkString_memSet(pkt.field_3c, (char*)(uintptr_t)0xFFFFFFFFu, (char*)(uintptr_t)4u);
-    char* str = a3->unk10;
+    char* str = sectionHdr->unk10;
     if (str)
         hkString_strNcpy(pkt.name, str, (char*)(uintptr_t)0x10u);
     else
@@ -93,7 +94,7 @@ extern "C" void sub_140c768d0(void* a1, void* a2, Struct_140c768d0_a3* a3, int32
     grp.end = 0;
 
     typedef void(__fastcall * VFunc)(void*, void*, Packet*, void*, ArrGroup*);
-    VFunc fn = *(VFunc*)&((Struct_140c768d0_a1*)(*(char**)a1))->unk18[0];
-    fn(a1, a2, &pkt, hkPackfileHeaderClass, &grp);
+    VFunc fn = *(VFunc*)&((Struct_140c768d0_a1*)(*(char**)writer))->unk18[0];
+    fn(writer, a2, &pkt, hkPackfileHeaderClass, &grp);
     hkRelocationInfo_dtor((char*)&grp);
 }

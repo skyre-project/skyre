@@ -32,11 +32,12 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_ctor_0bc90(char* a, long long b);  // 140d0bc90
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* a, char* b, unsigned long long** c, int d, int e);  // 140db8f50
 
-extern "C" unsigned long long sub_140d85c70(GASMovieClipLoader* self, GASEnvironment* environment, GFxASCharacter* asCharacter, int a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned long long sub_140d85c70(GASMovieClipLoader* self, GASEnvironment* environment, GFxASCharacter* asCharacter, int successCode /* src: GUESS (low) */) {
     unsigned long long stack, reloadedStack, result;
     int firstArgBottomIndex, remaining;
     Struct_140d85c70_v18* constStringNode;
-    char* v15;
+    char* stackTop;
 
     *(unsigned long long*)&environment->Stack += 0x20;
     stack = (unsigned long long)environment->Stack;
@@ -45,7 +46,7 @@ extern "C" unsigned long long sub_140d85c70(GASMovieClipLoader* self, GASEnviron
         stack = (unsigned long long)environment->Stack;
     }
     *(unsigned char*)stack = 4;
-    ((Struct_140d85c70_v5*)stack)->unk08 = a4;
+    ((Struct_140d85c70_v5*)stack)->unk08 = successCode;
     *(unsigned long long*)&environment->Stack += 0x20;
     reloadedStack = (unsigned long long)environment->Stack;
     if (reloadedStack >= environment->Stack_pPageEnd) {
@@ -60,9 +61,9 @@ extern "C" unsigned long long sub_140d85c70(GASMovieClipLoader* self, GASEnviron
     GASAsBroadcaster_BroadcastMessage((char*)environment, self ? (char*)((long long)self + 0x20) : (char*)0, (unsigned long long**)&constStringNode, 2, firstArgBottomIndex);
     if ((constStringNode->unk10)-- == 1)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
-    v15 = (char*)environment->Stack;
-    if ((unsigned long long)(v15 - 0x40) >= (unsigned long long)environment->Stack_pPageStart) {
-        GASValue_dtor(v15);
+    stackTop = (char*)environment->Stack;
+    if ((unsigned long long)(stackTop - 0x40) >= (unsigned long long)environment->Stack_pPageStart) {
+        GASValue_dtor(stackTop);
         *(unsigned long long*)&environment->Stack -= 0x20;
         GASValue_dtor((char*)environment->Stack);
         *(unsigned long long*)&environment->Stack -= 0x20;

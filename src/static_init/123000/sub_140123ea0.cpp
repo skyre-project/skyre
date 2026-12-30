@@ -4,12 +4,12 @@
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void* DAT_14369ae18;
 
-extern "C" void* sub_140123ea0(void** a1) {
+extern "C" void* sub_140123ea0(void** dest /* src: GUESS (medium) */) {
   if (g_pGRenderer) {
     RefCountImpl_AddRef(g_pGRenderer);
-    *a1 = g_pGRenderer;
-    return a1;
+    *dest = g_pGRenderer;
+    return dest;
   }
-  *a1 = 0;
-  return a1;
+  *dest = 0;
+  return dest;
 }

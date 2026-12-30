@@ -13,6 +13,7 @@ extern "C" char* hkpEntity_isActive(char* a, void* out);  // 140b4b240
 extern "C" void hkpWorldCallbackUtil_fireInactiveEntityMoved(hkpWorld* a, char* b);  // 140b6c550
 extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(void* a, int b, hkpWorld* c);  // 140b6d390
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b4dcd0(hkpEntity* entity /* src: GUESS (medium) */) {
     hkpWorldObject* const self_ = (hkpWorldObject*)entity;
     hkpWorld* v1 = self_->world;
@@ -22,27 +23,27 @@ extern "C" void sub_140b4dcd0(hkpEntity* entity /* src: GUESS (medium) */) {
         struct {
             char b[8];
             char* p;
-        } v6;
-        v6.b[0] = 0x17;
-        v6.p = (char*)entity;
-        ((void (*)(char*, void*))hkpWorld_queueOperation)((char*)v1, &v6);
+        } queueBuf;
+        queueBuf.b[0] = 0x17;
+        queueBuf.p = (char*)entity;
+        ((void (*)(char*, void*))hkpWorld_queueOperation)((char*)v1, &queueBuf);
         return;
     }
-    char* v9 = (char*)entity;
-    char v8[8];
+    char* entityRef = (char*)entity;
+    char scratch[8];
     hkpSimulation* v3 = v1->simulation;
     v1->criticalOperationsLockCount = 1;
-    v3->resetCollisionInformationForEntities(&v9, 1, v1, 7);
+    v3->resetCollisionInformationForEntities(&entityRef, 1, v1, 7);
     if ((char*)entity->collidable.shape)
-        hkpSimulation_collideEntitiesBroadPhaseDiscrete(&v9, 1, v1);
-    if (!*hkpEntity_isActive((char*)entity, v8)) {
+        hkpSimulation_collideEntitiesBroadPhaseDiscrete(&entityRef, 1, v1);
+    if (!*hkpEntity_isActive((char*)entity, scratch)) {
         if (v1->shouldActivateOnRigidBodyTransformChange && ((char*)entity)[0x160] != 5)
             hkpEntity_Activate((char*)entity);
         hkpWorldCallbackUtil_fireInactiveEntityMoved(v1, (char*)entity);
     }
-    char* v4 = (char*)v1->kdTreeManager;
-    if (v4)
-        (*(void (**)(void*, int))(*(char**)v4 + 0x28))(v4, 0);
+    char* kdTree = (char*)v1->kdTreeManager;
+    if (kdTree)
+        (*(void (**)(void*, int))(*(char**)kdTree + 0x28))(kdTree, 0);
     v1->criticalOperationsLockCount -= 1;
     if (v1->criticalOperationsLockCount == 0 && !v1->blockExecutingPendingOperations) {
         if (v1->pendingOperationsCount)

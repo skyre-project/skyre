@@ -45,22 +45,23 @@ extern "C" void hkString_strDup_a5e80(void* self);  // 140aa5e80
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140c5f3b0(hkDataObjectDict* self /* src: GUESS (medium) */, Struct_140c5f3b0_a2* out /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) {
-    void* v7;
+    void* internedName;
     if (object) {
         Struct_140c5f3b0_rax* rax = (Struct_140c5f3b0_rax*)self->unk10;
         Struct_140c5f3b0_r9* r9 = (Struct_140c5f3b0_r9*)rax->unk10;
         Struct_140c5f3b0_r14* r14 = (Struct_140c5f3b0_r14*)r9->unk10;
-        v7 = hkCachedHashMap_getWithDefault(&r14->unk78, object, 0);
-        if (!v7) {
+        internedName = hkCachedHashMap_getWithDefault(&r14->unk78, object, 0);
+        if (!internedName) {
             typedef void* (*fn_t)(void*);
-            v7 = ((fn_t)&hkString_strDup_a5e80)(object);
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&r14->unk78, (const char*)v7, v7);
+            internedName = ((fn_t)&hkString_strDup_a5e80)(object);
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&r14->unk78, (const char*)internedName, internedName);
         }
     } else {
-        v7 = 0;
+        internedName = 0;
     }
     out->unk00 = self;
-    out->unk08 = v7;
+    out->unk08 = internedName;
     return (void**)out;
 }

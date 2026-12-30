@@ -12,14 +12,15 @@ static_assert(sizeof(Struct_140b60870_e) == 0x32, "Struct_140b60870_e layout");
 }
 extern "C" void hkpWorldOperationUtil_updateIslandActiveState(char* self, char* a);  // 140b608c0
 
-extern "C" void sub_140b60870(hkpWorld* a1) {
-    hkpWorld* const self_ = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140b60870(hkpWorld* self /* src: GUESS (high) */) {
+    hkpWorld* const self_ = self;
     if (*(unsigned char*)&self_->wantSimulationIslands) {
-        int v2 = self_->activeSimulationIslands.size - 1;
-        for (long long i = v2; i >= 0; --i) {
+        int lastIdx = self_->activeSimulationIslands.size - 1;
+        for (long long i = lastIdx; i >= 0; --i) {
             Struct_140b60870_e* e = (Struct_140b60870_e*)((char**)self_->activeSimulationIslands.data)[i];
             if ((e->unk31 & 3) != 0)
-                hkpWorldOperationUtil_updateIslandActiveState((char*)a1, (char*)e);
+                hkpWorldOperationUtil_updateIslandActiveState((char*)self, (char*)e);
         }
     }
 }

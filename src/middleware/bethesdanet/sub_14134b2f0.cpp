@@ -52,22 +52,23 @@ extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_4bbd0(void* self);  // 14134bbd0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* session /* src: GUESS (low) */, unsigned long long* parameter /* src: GUESS (low) */, unsigned long long* callback /* src: GUESS (low) */) {
-    unsigned long long v17[506];
-    const wchar_t* v12;
+    unsigned long long urlBuf[506];
+    const wchar_t* acceptValue;
     unsigned long long copy[2];
     volatile int st = 0;
 
     const char* s0 = (const char*)parameter[0];
     const char* s1 = (const char*)parameter[1];
-    Struct_14134b2f0_v7* url = (Struct_14134b2f0_v7*)bnet_Url_ctor((char*)v17, "/ugcmods/v2/content");
+    Struct_14134b2f0_v7* url = (Struct_14134b2f0_v7*)bnet_Url_ctor((char*)urlBuf, "/ugcmods/v2/content");
     st = 1;
-    bnet_Url_AppendPath((char*)v17, s0);
-    bnet_Url_AppendPath((char*)v17, "/ugcmods/v2/content/");
-    bnet_Url_AppendPath((char*)v17, s1);
+    bnet_Url_AppendPath((char*)urlBuf, s0);
+    bnet_Url_AppendPath((char*)urlBuf, "/ugcmods/v2/content/");
+    bnet_Url_AppendPath((char*)urlBuf, s1);
 
-    unsigned long long* p7 = (unsigned long long*)url;
-    void* arg = (p7[2] == p7[0]) ? (void*)&url->unk20 : (void*)p7[0];
+    unsigned long long* urlStorage = (unsigned long long*)url;
+    void* arg = (urlStorage[2] == urlStorage[0]) ? (void*)&url->unk20 : (void*)urlStorage[0];
     bnet_Request_ctor_d39a0(self, 0xA, arg, 0, 0, 0);
 
     self->unk00 = bnet_Mods_CollectionMediaRequest_Base_vftable;
@@ -79,15 +80,15 @@ extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* sessi
     (self->unk23038) = 0;
     bnet_Request_AddAgentHeader_4bbd0(self);
 
-    v12 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&v12);
+    acceptValue = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&acceptValue);
 
-    if (v17[0]) {
+    if (urlBuf[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v17[0]);
-        v17[0] = 0;
-        v17[1] = 0;
-        v17[2] = 0;
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)urlBuf[0]);
+        urlBuf[0] = 0;
+        urlBuf[1] = 0;
+        urlBuf[2] = 0;
     }
 
     self->unk00 = DAT_141af2438;

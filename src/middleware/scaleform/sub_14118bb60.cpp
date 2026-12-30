@@ -30,14 +30,15 @@ static_assert(sizeof(Struct_14118bb60_a4) == 0x28, "Struct_14118bb60_a4 layout")
 extern "C" long long sub_14118fb60(Struct_14118bb60* self, void* src, void* aux);
 extern "C" long long GRendererD3D1x_FillStyle_SetCxform(Struct_14118bb60* self, void* aux);  // 14118fbf0
 
-extern "C" long long sub_14118bb60(Struct_14118bb60_a1* self /* src: GUESS (medium) */, int a2, void* a3, Struct_14118bb60_a4* object /* src: GUESS (low) */, long long a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_14118bb60(Struct_14118bb60_a1* self /* src: GUESS (medium) */, int fillMode /* src: GUESS (low) */, void* fillSource /* src: GUESS (low) */, Struct_14118bb60_a4* object /* src: GUESS (low) */, long long auxValue /* src: GUESS (low) */) {
     Struct_14118bb60* unk7D8 = (Struct_14118bb60*)&self->unk7D8;
     long long result;
-    if (a3 || object || a5 != 0) {
-        void* v9 = object;
-        if (a3)
-            v9 = a3;
-        result = sub_14118fb60(unk7D8, v9, &self->unk534);
+    if (fillSource || object || auxValue != 0) {
+        void* cxformSrc = object;
+        if (fillSource)
+            cxformSrc = fillSource;
+        result = sub_14118fb60(unk7D8, cxformSrc, &self->unk534);
         if (object) {
             unk7D8->unk58 = object->unk00;
             unk7D8->unk60 = object->unk08;
@@ -54,7 +55,7 @@ extern "C" long long sub_14118bb60(Struct_14118bb60_a1* self /* src: GUESS (medi
         result = GRendererD3D1x_FillStyle_SetCxform(unk7D8, &self->unk534);
         unk7D8->unk30 = object;
     }
-    unk7D8->unk04 = a2;
+    unk7D8->unk04 = fillMode;
     unk7D8->unk00 = 3;
     return result;
 }

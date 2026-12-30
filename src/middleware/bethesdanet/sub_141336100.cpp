@@ -18,9 +18,9 @@ struct Struct_141336100_a1 {
 };
 static_assert(sizeof(Struct_141336100_a1) == 0x48, "Struct_141336100_a1 layout");
 }
-extern "C" long long sub_141336100(Struct_141336100_a1* a1, long long a2) {
-    Struct_141336100_rbx* rbx = (Struct_141336100_rbx*)&a1->unk08;
-    char* rcx = a1->unk40;
+extern "C" long long sub_141336100(Struct_141336100_a1* self /* src: GUESS (medium) */, long long a2) {
+    Struct_141336100_rbx* rbx = (Struct_141336100_rbx*)&self->unk08;
+    char* rcx = self->unk40;
     long long result;
     if (rcx) {
         bool b = rcx != (char*)rbx;

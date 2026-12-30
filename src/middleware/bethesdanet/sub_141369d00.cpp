@@ -21,8 +21,8 @@ extern "C" void bnet_Request_AddAgentHeader_6a260(void* self);  // 14136a260
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 
-extern "C" void* sub_141369d00(Struct_141369d00_self* self, int a2, void* url /* src: GUESS (low) */, int method /* src: GUESS (low) */, void* callback /* src: GUESS (low) */, unsigned char a6, unsigned char a7) {
-    bnet_Request_ctor_d39a0(self, a2, url, method, a6, a7);
+extern "C" void* sub_141369d00(Struct_141369d00_self* self, int requestId /* src: GUESS (medium) */, void* url /* src: GUESS (low) */, int method /* src: GUESS (low) */, void* callback /* src: GUESS (low) */, unsigned char a6, unsigned char a7) {
+    bnet_Request_ctor_d39a0(self, requestId, url, method, a6, a7);
     self->unk00 = bnet_Mods_SearchCuratedListsRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = ((void**)callback)[0];

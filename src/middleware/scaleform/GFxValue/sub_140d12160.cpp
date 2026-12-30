@@ -24,12 +24,13 @@ struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" char GASObject_Watchpoint_dtor(void* p);  // 140d11940
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d12160(Struct_140d12160_self* p) {
     Struct_140d12160_self* self = p;
     char result = GASObject_Watchpoint_dtor(&self->unk10);
-    Struct_140d12160_v3* v3 = (Struct_140d12160_v3*)self->unk08;
-    if (--v3->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v3);
+    Struct_140d12160_v3* nameNode = (Struct_140d12160_v3*)self->unk08;
+    if (--nameNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)nameNode);
     self->unk00 = -2;
     return result;
 }

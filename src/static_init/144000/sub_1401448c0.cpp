@@ -7,9 +7,9 @@
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
-extern "C" void sub_1401448c0(char** a1, unsigned int idx /* src: GUESS (low) */, unsigned int delta /* src: GUESS (low) */) {
+extern "C" void sub_1401448c0(char** slotArray /* src: GUESS (medium) */, unsigned int idx /* src: GUESS (low) */, unsigned int delta /* src: GUESS (low) */) {
     if (delta == 0) return;
-    void** v = (void**)(*a1 + ((size_t)idx << 4));
+    void** v = (void**)(*slotArray + ((size_t)idx << 4));
     size_t n = delta;
     do {
         void* p = *v;

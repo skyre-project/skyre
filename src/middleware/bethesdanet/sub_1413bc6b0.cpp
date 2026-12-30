@@ -122,8 +122,8 @@ struct ErrorBuffer {
 
 }  // namespace
 
-extern "C" uint64_t* sub_1413bc6b0(uint64_t* client /* src: GUESS (medium) */, uint64_t* a2, Struct_1413bc6b0_a3* reply /* src: GUESS (medium) */) {
-    uint64_t* respNode = a2;
+extern "C" uint64_t* sub_1413bc6b0(uint64_t* client /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_1413bc6b0_a3* reply /* src: GUESS (medium) */) {
+    uint64_t* respNode = out;
     sub_1413bcc20(client, reply);
     long long err = bnet_ResultFromCoreError(
         reply->status,
@@ -148,9 +148,9 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* client /* src: GUESS (medium) */, u
                         reply->code);
                 }
             }
-            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, 0x1000000000000LL);
+            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, 0x1000000000000LL);
         } else {
-            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, err);
+            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, err);
         }
     } else {
         Struct_1413bc6b0_obj* obj = (Struct_1413bc6b0_obj*)g_bnet_ModDetails_dtor_pItem(0x278);
@@ -229,13 +229,13 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* client /* src: GUESS (medium) */, u
                         "JSON response error in SessionValidateRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, 0x1000000010001LL);
+            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, 0x1000000010001LL);
         } else {
             long long parseErr;
             ConvertSessionValidateResult(respNode, obj, &parseErr, &errBuf);
             if (parseErr) {
                 (*(void (**)(uint64_t*, char*))(*client + 0x30))(client, errBuf.msg);
-                (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, parseErr);
+                (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, parseErr);
             } else {
                 *(long long*)(client[0x4605] + 0x90) = err;
                 Struct_1413bc6b0_state* state = (Struct_1413bc6b0_state*)client[0x4605];
@@ -250,12 +250,12 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* client /* src: GUESS (medium) */, u
                 }
                 holder.ptr = nullptr;
                 state->unk4C8 = 1;
-                a2[0] = client[0x4605];
-                a2[1] = client[0x4606];
+                out[0] = client[0x4605];
+                out[1] = client[0x4606];
                 client[0x4605] = 0;
                 client[0x4606] = 0;
             }
         }
     }
-    return a2;
+    return out;
 }

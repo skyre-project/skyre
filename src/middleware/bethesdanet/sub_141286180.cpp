@@ -33,18 +33,18 @@ static_assert(sizeof(Struct_141286180_a2) == 0x118, "Struct_141286180_a2 layout"
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
-extern "C" unsigned long long* sub_141286180(unsigned long long* a1v, Struct_141286180_a2* a2) {
-    Struct_141286180_a1* a1 = (Struct_141286180_a1*)a1v;
-    a1->unk00 = a2->unk00;
-    a1->unk08 = a2->unk18;
-    char* src = a2->unk20;
-    if (a2->unk30 == src)
-        src = (char*)&a2->unk40;
+extern "C" unsigned long long* sub_141286180(unsigned long long* dest /* src: GUESS (medium) */, Struct_141286180_a2* source /* src: GUESS (medium) */) {
+    Struct_141286180_a1* a1 = (Struct_141286180_a1*)dest;
+    a1->unk00 = source->unk00;
+    a1->unk08 = source->unk18;
+    char* src = source->unk20;
+    if (source->unk30 == src)
+        src = (char*)&source->unk40;
     BSStr* s = (BSStr*)&a1->unk10;
     a1->unk10 = 0;
     a1->unk18 = 0;
     BSString_Set_0d710(s, src, 0);
-    a1->unk20 = a2->unk108;
-    a1->unk28 = a2->unk110;
-    return a1v;
+    a1->unk20 = source->unk108;
+    a1->unk28 = source->unk110;
+    return dest;
 }

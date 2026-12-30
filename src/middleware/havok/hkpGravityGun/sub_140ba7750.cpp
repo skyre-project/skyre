@@ -13,9 +13,9 @@ extern "C" char DAT_1419fb320[];
 extern "C" char DAT_1419fb330[];
 extern "C" char DAT_141865b90[];
 
-extern "C" void* sub_140ba7750(hkpGravityGun* a1) {
-    hkpGravityGun* p = a1;
-    hkpFirstPersonGun_ctor_a6a70(a1);
+extern "C" void* sub_140ba7750(hkpGravityGun* self /* src: GUESS (high) */) {
+    hkpGravityGun* p = self;
+    hkpFirstPersonGun_ctor_a6a70(self);
     *(void**)p = hkpGravityGun_vftable;
     p->grabbedBodies.capacityAndFlags = 0x80000000u;
     p->grabbedBodies.data = 0;
@@ -29,5 +29,5 @@ extern "C" void* sub_140ba7750(hkpGravityGun* a1) {
     hkStringPtr_ctor_a77f0(&p->name, str_GravityGun);
     _mm_store_ps((float*)&p->capturedObjectPosition, _mm_load_ps((const float*)DAT_1419fb330));
     _mm_store_ps((float*)&p->capturedObjectsOffset, _mm_load_ps((const float*)kVec4_0_1_0_0));
-    return a1;
+    return self;
 }

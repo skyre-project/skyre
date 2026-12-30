@@ -34,13 +34,14 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1412ee740(Struct_1412ee740_self* self, void** out, void** src) {
     Tmp t;
     char* obj = (char*)&self->unk10;
     Struct_1412ee740_s0* s0 = (Struct_1412ee740_s0*)src[0];
-    void** v6 = s0 ? (void**)&s0->unk120 : (void**)0;
+    void** operation = s0 ? (void**)&s0->unk120 : (void**)0;
     t.tag = 0;
-    bnet_AsyncOperationProxy_ctor_ed4b0(out, (Op*)v6);
+    bnet_AsyncOperationProxy_ctor_ed4b0(out, (Op*)operation);
     t.tag = 2;
     t.p0 = src[0];
     t.p1 = src[1];

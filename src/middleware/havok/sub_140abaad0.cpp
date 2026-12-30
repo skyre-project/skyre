@@ -6,11 +6,11 @@ extern "C" void hkBsdSocket_close(void*);  // 140abab30
 extern "C" char DAT_1419bfe80[];
 extern "C" char DAT_141820b98[];
 
-extern "C" void** sub_140abaad0(hkBsdSocket* a1) {
-    *(void**)a1 = hkBsdSocket_vftable;
-    hkBsdSocket_close(a1);
-    *(void**)&a1->writer = hkBaseObject_vftable;
-    *(void**)&a1->reader = hkBaseObject_vftable;
-    *(void**)a1 = hkBaseObject_vftable;
+extern "C" void** sub_140abaad0(hkBsdSocket* self /* src: GUESS (high) */) {
+    *(void**)self = hkBsdSocket_vftable;
+    hkBsdSocket_close(self);
+    *(void**)&self->writer = hkBaseObject_vftable;
+    *(void**)&self->reader = hkBaseObject_vftable;
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

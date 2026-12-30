@@ -29,11 +29,11 @@ static_assert(sizeof(Struct_140127de0_v6) == 0x10, "Struct_140127de0_v6 layout")
 extern "C" long long sub_1415d5110(const char* name, long long* ownerSlot, float a3, float a4);
 extern "C" long long DAT_14369acd0;
 
-extern "C" void sub_140127de0(MemoryManager* self, void** payload /* src: GUESS (low) */, int a3, int a4) {
+extern "C" void sub_140127de0(MemoryManager* self, void** payload /* src: GUESS (low) */, int scaleX /* src: GUESS (low) */, int scaleY /* src: GUESS (low) */) {
     if (*payload) {
         _InterlockedExchangeAdd((long*)((char*)*payload + 8), 1);
         void* local = *payload;
-        long long r = sub_1415d5110(*(const char**)self, (long long*)&local, (float)a3, (float)a4);
+        long long r = sub_1415d5110(*(const char**)self, (long long*)&local, (float)scaleX, (float)scaleY);
         *(long long*)&self->allowOtherContextAllocs = r;
         if (r) {
             *(int*)&self->heapsByContext = 2;

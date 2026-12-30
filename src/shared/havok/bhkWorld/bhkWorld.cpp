@@ -387,7 +387,7 @@ extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 extern "C" void* hkpWorldCinfo_dtor_d1c30(void* self);  // 1402d1c30
-extern "C" void hkpConstraintListener_dtor_50f70(void* a1);  // 141050f70
+extern "C" void hkpConstraintListener_dtor_50f70(void* self);  // 141050f70
 extern "C" void BSTArray_NiPointer_dtor_50c80(void* self);  // 141050c80
 namespace {
 inline void dropPair(char* base, char* cnt) {

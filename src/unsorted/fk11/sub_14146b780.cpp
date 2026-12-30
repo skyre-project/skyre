@@ -35,8 +35,8 @@ extern "C" void bnet_JobQueueSet_Push_dd9e0(void* self, void* rec);  // 1412dd9e
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
 extern "C" void* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(void* self, void* p);  // 1412ed530
 extern "C" void FixedString_512_Append(void* str, long long from, unsigned long long size);  // 1413049c0
-extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, void* a2);  // 1414627a0
-extern "C" long long* bnet_SharedState_Lock_67070(void* a1, void* out);  // 141467070
+extern "C" long long FixedString_FixedString_Copy_627a0(long long dest, void* source);  // 1414627a0
+extern "C" long long* bnet_SharedState_Lock_67070(void* handle, void* out);  // 141467070
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

@@ -80,15 +80,16 @@ struct ResultVecGuard {
 };
 }
 
-extern "C" bool sub_1412cc8c0(Struct_1412cc8c0_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_1412cc8c0(Struct_1412cc8c0_a1* self /* src: GUESS (medium) */) {
     int state = 0;
-    Arg2Struct arg2;
-    arg2.f0 = 0;
-    arg2.f10 = 0;
-    arg2.f0 = sub_1412b4b20();
+    Arg2Struct requestArgs;
+    requestArgs.f0 = 0;
+    requestArgs.f10 = 0;
+    requestArgs.f0 = sub_1412b4b20();
 
     CallbackObj cb;
-    cb.capture = a1;
+    cb.capture = self;
     cb.callable_vftable = vtbl_141ae0db8;
     state = 6;
     cb.callable_ptr = &cb.callable_vftable;
@@ -107,7 +108,7 @@ extern "C" bool sub_1412cc8c0(Struct_1412cc8c0_a1* a1) {
     cb.vftable = vtbl_141ae0d08;
 
     BNetCallResult call_res;
-    bnet_Mods_StartListCategories((long long)&call_res, (long long)&arg2, (long long*)&cb);
+    bnet_Mods_StartListCategories((long long)&call_res, (long long)&requestArgs, (long long*)&cb);
 
     ResultVecGuard guard{call_res.vec};
 
@@ -143,12 +144,12 @@ extern "C" bool sub_1412cc8c0(Struct_1412cc8c0_a1* a1) {
             bool not_inline = (fn_ptr != call_res.func_storage);
             (*(void (**)(char*, bool))(*(uint64_t*)fn_ptr + 0x20))(fn_ptr, not_inline);
         }
-        a1->unk20 = 0x2F;
+        self->unk20 = 0x2F;
         BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, "bnet::Mods::ListCategories", 0, 0);
     } else {
-        a1->unk20 = 2;
+        self->unk20 = 2;
     }
 
-    a1->unk18 = handle;
+    self->unk18 = handle;
     return handle != 0xFFFFFFFFFFFFFFFFULL;
 }

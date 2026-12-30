@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_140956cf0_r) == 0x20, "Struct_140956cf0_r layout");
 }
 extern "C" void* MagicItemList_GetSelectedItem(void*);  // 140956c10
 
-extern "C" void* sub_140956cf0(Opaque_140956cf0_a1* a1) {
-    Struct_140956cf0_r* r = (Struct_140956cf0_r*)MagicItemList_GetSelectedItem(a1);
+extern "C" void* sub_140956cf0(Opaque_140956cf0_a1* listState /* src: GUESS (medium) */) {
+    Struct_140956cf0_r* r = (Struct_140956cf0_r*)MagicItemList_GetSelectedItem(listState);
     if (r)
         return r->unk18;
     return r;

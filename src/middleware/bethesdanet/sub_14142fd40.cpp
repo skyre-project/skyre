@@ -25,22 +25,22 @@ struct ContextObj {
 };
 }
 
-extern "C" int64_t sub_14142fd40(char* a1, Struct_14142fd40_a2* a2, void* a3, void* a4) {
+extern "C" int64_t sub_14142fd40(char* root /* src: GUESS (low) */, Struct_14142fd40_a2* out /* src: GUESS (low) */, void* errorOut /* src: GUESS (low) */, void* trace /* src: GUESS (low) */) {
     ContextObj ctx;
-    ctx.a3 = a3;
-    ctx.a1 = a1;
-    ctx.a4 = a4;
+    ctx.a3 = errorOut;
+    ctx.a1 = root;
+    ctx.a4 = trace;
     ctx.name = "ConvertLinkingResult";
-    ReadJsonString_eecc0((void**)&ctx, "message", a2, false, false);
+    ReadJsonString_eecc0((void**)&ctx, "message", out, false, false);
 
     void* linksNode;
-    int err = ((int (*)(char*, const char*, void**))FindJsonMemberDefault)(a1, "_links", &linksNode);
+    int err = ((int (*)(char*, const char*, void**))FindJsonMemberDefault)(root, "_links", &linksNode);
     if (!err) {
         ctx.name = nullptr;
         ctx.a1 = nullptr;
         err = bnet_JsonNode_ReadStringView(linksNode, "vpc_site.href", (unsigned long long*)&ctx);
         if (!err) {
-            return UnescapeJsonText_2d670((char**)&ctx, (long long)&a2->unk420, 0, 0);
+            return UnescapeJsonText_2d670((char**)&ctx, (long long)&out->unk420, 0, 0);
         }
     }
     return (uint32_t)err;

@@ -40,6 +40,7 @@ static_assert(sizeof(Struct_140b5cf30_v5) == 0x58, "Struct_140b5cf30_v5 layout")
 extern "C" void hkpPhysicsSystem_addAction(void* a, void* b);  // 140b7af40
 
 struct Opaque_140b5cf30_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b5cf30(Struct_140b5cf30_p* world /* src: GUESS (medium) */, Opaque_140b5cf30_a2* object /* src: GUESS (low) */) {
     Struct_140b5cf30_p* p = world;
     void** unk40 = (void**)p->unk40;
@@ -65,11 +66,11 @@ extern "C" __int64 sub_140b5cf30(Struct_140b5cf30_p* world /* src: GUESS (medium
             Struct_140b5cf30_v10* inactiveIsland = (Struct_140b5cf30_v10*)*unk50;
             int index = 0;
             if (inactiveIsland->unk50 > 0) {
-                long long v12 = 0;
+                long long offsetB = 0;
                 do {
-                    hkpPhysicsSystem_addAction(object, *(void**)(v12 + (char*)inactiveIsland->unk48));
+                    hkpPhysicsSystem_addAction(object, *(void**)(offsetB + (char*)inactiveIsland->unk48));
                     ++index;
-                    v12 += 8;
+                    offsetB += 8;
                 } while (index < inactiveIsland->unk50);
             }
             ++unk50;

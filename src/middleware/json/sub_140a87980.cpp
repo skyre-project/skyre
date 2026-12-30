@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140a87980_a1) == 0x10, "Struct_140a87980_a1 layout")
 extern "C" void* Json_Value_at_7d610(void* a, unsigned int id);  // 140a7d610
 extern "C" void* Json_Value_resolveReference_8e340(void* a, void* d, void* e);  // 140a8e340
 
-extern "C" __int64** sub_140a87980(Struct_140a87980_a1* a1, void* acc) {
-    Struct_140a87980_it* it = (Struct_140a87980_it*)a1->unk00;
-    if ((char*)it != (char*)a1->unk08) {
+extern "C" __int64** sub_140a87980(Struct_140a87980_a1* path /* src: GUESS (high) */, void* acc) {
+    Struct_140a87980_it* it = (Struct_140a87980_it*)path->unk00;
+    if ((char*)it != (char*)path->unk08) {
         do {
             int kind = it->unk24;
             if (kind == 1) {
@@ -37,7 +37,7 @@ extern "C" __int64** sub_140a87980(Struct_140a87980_a1* a1, void* acc) {
                 acc = Json_Value_resolveReference_8e340(acc, d, d + it->unk10);
             }
             ++it;
-        } while ((char*)it != (char*)a1->unk08);
+        } while ((char*)it != (char*)path->unk08);
     }
     return (__int64**)acc;
 }

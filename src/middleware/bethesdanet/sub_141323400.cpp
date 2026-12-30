@@ -54,7 +54,7 @@ extern "C" char* bnet_MakeErrorResult_AndQueueCallback_da290(void* self, unsigne
 extern "C" void* bnet_UserRegistry_Find(void* out, unsigned long long key);  // 1413050d0
 extern "C" void** bnet_Operation_ctor(void** self, void** session);  // 141303b60
 extern "C" char* SessionOperation_ctor_b36a0(char* self, void* operation, unsigned long long* unk158, void* callback);  // 1413b36a0
-extern "C" void* bnet_DeleteTask_1d770(void* a1);  // 14131d770
+extern "C" void* bnet_DeleteTask_1d770(void* self);  // 14131d770
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, void* op);  // 1412ed4b0
 
 namespace {
@@ -79,24 +79,24 @@ __forceinline void relCtrl(char* c) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_141323400(void** object /* src: GUESS (low) */, unsigned long long a2, void** a3) {
+extern "C" void** sub_141323400(void** object /* src: GUESS (low) */, unsigned long long a2, void** callback /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         FnPair clonedCallback;
-        char* copy = (char*)(*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &clonedCallback);
+        char* copy = (char*)(*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &clonedCallback);
         bnet_MakeErrorResult_AndQueueCallback_da290(object, 0x1000000000006ULL, copy);
         if (clonedCallback.fn)
             clonedCallback.fn(clonedCallback.p);
     } else {
-        FnPair v19;
-        (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &v19);
-        ((Struct_141323400_p*)v19.p)->unk4B8 = a2;
+        FnPair callbackPair;
+        (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &callbackPair);
+        ((Struct_141323400_p*)callbackPair.p)->unk4B8 = a2;
         KeyRef keyRef;
         bnet_UserRegistry_Find(&keyRef, a2);
         if (g_bnet_Account_NoSession == keyRef.key) {
-            bnet_MakeErrorResult_AndQueueCallback_da290(object, 0x3000000000000ULL, &v19);
+            bnet_MakeErrorResult_AndQueueCallback_da290(object, 0x3000000000000ULL, &callbackPair);
             relCtrl(keyRef.ctrl);
-            if (v19.fn)
-                v19.fn(v19.p);
+            if (callbackPair.fn)
+                callbackPair.fn(callbackPair.p);
         } else {
             void* session[2];
             session[0] = 0;
@@ -105,14 +105,14 @@ extern "C" void** sub_141323400(void** object /* src: GUESS (low) */, unsigned l
                 _InterlockedIncrement((volatile long*)(keyRef.ctrl + 8));
             session[0] = (void*)keyRef.key;
             session[1] = keyRef.ctrl;
-            void* v29[14];
-            void** operation = bnet_Operation_ctor(v29, session);
-            unsigned long long v32 = *(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
+            void* operationSlots[14];
+            void** operation = bnet_Operation_ctor(operationSlots, session);
+            unsigned long long listRef = *(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
             char* mem = (char*)g_bnet_ModDetails_dtor_pItem(0x168);
-            Struct_141323400_v22* sessionOperation = (Struct_141323400_v22*)SessionOperation_ctor_b36a0(mem, operation, &v32, &v19);
-            relCtrl((char*)v29[4]);
-            relCtrl((char*)v29[2]);
-            v29[0] = bnet_Operation_CounterBase_vftable;
+            Struct_141323400_v22* sessionOperation = (Struct_141323400_v22*)SessionOperation_ctor_b36a0(mem, operation, &listRef, &callbackPair);
+            relCtrl((char*)operationSlots[4]);
+            relCtrl((char*)operationSlots[2]);
+            operationSlots[0] = bnet_Operation_CounterBase_vftable;
             _InterlockedExchangeAdd64(&g_bnet_OperationCount, -1);
             Struct_141323400_mgr* mgr = (Struct_141323400_mgr*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
             void* arg = sessionOperation ? (void*)&sessionOperation->unk120 : 0;
@@ -122,8 +122,8 @@ extern "C" void** sub_141323400(void** object /* src: GUESS (low) */, unsigned l
             operationHolder.fn = (void (*)(void*))bnet_DeleteTask_1d770;
             (**(void (***)(void*, void*))((Struct_141323400_mgr_2*)mgr)->unk10)(&mgr->unk10, &operationHolder);
             relCtrl(keyRef.ctrl);
-            if (v19.fn)
-                v19.fn(v19.p);
+            if (callbackPair.fn)
+                callbackPair.fn(callbackPair.p);
         }
     }
     return object;

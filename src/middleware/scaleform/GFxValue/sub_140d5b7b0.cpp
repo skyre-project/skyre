@@ -62,11 +62,12 @@ static_assert(sizeof(Struct_140d5b7b0_v2) == 0x1458, "Struct_140d5b7b0_v2 layout
 extern "C" void GArrayData_Resize_656a0(void* arr, long long n);  // 140d656a0
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
 
-extern "C" char* sub_140d5b7b0(GFxTimelineSnapshot* self /* src: GUESS (medium) */, int a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_140d5b7b0(GFxTimelineSnapshot* self /* src: GUESS (medium) */, int depth /* src: GUESS (low) */) {
     Struct_140d5b7b0_v2* unk18;
     unsigned long long insertIndex = 0;
     long long unk30;
-    long long v11;
+    long long entryCount;
     unsigned int unk10;
     int allocInfo;
 
@@ -107,14 +108,14 @@ extern "C" char* sub_140d5b7b0(GFxTimelineSnapshot* self /* src: GUESS (medium) 
     unk18->unk08 = &self->unk48;
     ((Struct_140d5b7b0_unk48*)self->unk48)->unk08 = (char*)unk18;
     self->unk48 = unk18;
-    unk18->unk14 = a2;
+    unk18->unk14 = depth;
 
     unk30 = self->unk30;
     if (unk30 > 0) {
         char** data = (char**)self->unk28;
         do {
             unsigned long long middle = (unsigned long long)(unk30 >> 1) + insertIndex;
-            if (a2 >= ((Struct_140d5b7b0_middle*)data[middle])->unk14) {
+            if (depth >= ((Struct_140d5b7b0_middle*)data[middle])->unk14) {
                 insertIndex = middle + 1;
                 unk30 += -1 - (unk30 >> 1);
             } else {
@@ -125,10 +126,10 @@ extern "C" char* sub_140d5b7b0(GFxTimelineSnapshot* self /* src: GUESS (medium) 
     }
 
     GArrayData_Resize_656a0(&self->unk28, unk30 + 1);
-    v11 = self->unk30;
-    if (insertIndex < (unsigned long long)(v11 - 1)) {
+    entryCount = self->unk30;
+    if (insertIndex < (unsigned long long)(entryCount - 1)) {
         char* base = (char*)self->unk28;
-        crt_memmove((char*)&((Struct_140d5b7b0_base*)(&((unsigned long long*)base)[insertIndex]))->unk08[0], (char*)&((Struct_140d5b7b0_base*)(&((unsigned long long*)base)[insertIndex]))->unk00[0], 8 * (unsigned long long)(v11 - insertIndex) - 8);
+        crt_memmove((char*)&((Struct_140d5b7b0_base*)(&((unsigned long long*)base)[insertIndex]))->unk08[0], (char*)&((Struct_140d5b7b0_base*)(&((unsigned long long*)base)[insertIndex]))->unk00[0], 8 * (unsigned long long)(entryCount - insertIndex) - 8);
     }
     ((char**)self->unk28)[insertIndex] = (char*)unk18;
     return (char*)unk18;

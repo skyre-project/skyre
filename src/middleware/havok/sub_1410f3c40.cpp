@@ -4,12 +4,13 @@
 
 extern "C" void hkgpConvexHull_getWidthBounds(long long self, char* minWidth, float* maxWidth);  // 1410f3c70
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" float sub_1410f3c40(long long hull /* src: GUESS (medium) */) {
     union {
-        char v2;
+        char scratchSlot;
         char v2_room[0x10];
     };  // stackobj: retail rsp0+0x10 next 0x4 room 0x18; sub_1410f3c70 touches 0x4 through it
     float maxWidth;
-    hkgpConvexHull_getWidthBounds(hull, &v2, &maxWidth);
+    hkgpConvexHull_getWidthBounds(hull, &scratchSlot, &maxWidth);
     return maxWidth;
 }

@@ -10,10 +10,10 @@ extern "C" void* bnet_ResumeSessionOperation_ctor(void*, void*, long long, long 
 extern "C" void* bnet_DeleteObject_1d8f0(void* p);  // 14131d8f0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_14131cac0(void** a1, long long* a2, long long* a3, long long* a4, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
-    void* v10 = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x1b8);
-    long long controlBlock = a2[1];
-    long long p = *a4;
+extern "C" void* sub_14131cac0(void** out /* src: GUESS (medium) */, long long* sharedSession /* src: GUESS (medium) */, long long* tokenRef /* src: GUESS (medium) */, long long* parentRef /* src: GUESS (medium) */, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+    void* requestMem = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x1b8);
+    long long controlBlock = sharedSession[1];
+    long long p = *parentRef;
     long long service = p ? p + 8 : 0;
     __m128i z = _mm_setzero_si128();
     struct Pair {
@@ -23,12 +23,12 @@ extern "C" void* sub_14131cac0(void** a1, long long* a2, long long* a3, long lon
     _mm_storeu_si128((__m128i*)&pair, z);
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a2[1];
+        controlBlock = sharedSession[1];
     }
-    long long token = *a3;
-    pair.lo = a2[0];
+    long long token = *tokenRef;
+    pair.lo = sharedSession[0];
     pair.hi = controlBlock;
-    a1[0] = bnet_ResumeSessionOperation_ctor(v10, &pair, token, service, list, callback);
-    a1[1] = (void*)bnet_DeleteObject_1d8f0;
-    return a1;
+    out[0] = bnet_ResumeSessionOperation_ctor(requestMem, &pair, token, service, list, callback);
+    out[1] = (void*)bnet_DeleteObject_1d8f0;
+    return out;
 }

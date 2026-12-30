@@ -16,9 +16,9 @@ struct Struct_1412a3740_p {
 static_assert(sizeof(Struct_1412a3740_p) == 0x30, "Struct_1412a3740_p layout");
 }
 
-extern "C" void* sub_1412a3740(void* self, void* a2) {
+extern "C" void* sub_1412a3740(void* self, void* source /* src: GUESS (high) */) {
     Struct_1412a3740_p* p = (Struct_1412a3740_p*)self;
-    p->unk00 = a2;
+    p->unk00 = source;
     p->unk08 = 0;
     p->unk20 = 0;
     p->unk28 = 0xF;

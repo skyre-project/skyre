@@ -42,6 +42,7 @@ extern "C" char DAT_143356578[];
 extern "C" unsigned int DAT_143356570;
 extern "C" void* DAT_143356568;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_1412ec9a0(char* a1, char* src /* src: GUESS (medium) */) {
     Struct_1412ec9a0_v4* translation = (Struct_1412ec9a0_v4*)FindByName_ed340(a1);
     if (translation) {
@@ -49,23 +50,23 @@ extern "C" char sub_1412ec9a0(char* a1, char* src /* src: GUESS (medium) */) {
     }
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1412ec9a0_v7* v7 = (Struct_1412ec9a0_v7*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-    if (v7) {
-        v7->unk00 = 0;
-        v7->unk08 = 0;
-        BSString_Set_0d710((BSStr*)v7, a1, 0);
-        v7->unk10 = 0;
-        v7->unk18 = 0;
-        BSString_Set_0d710((BSStr*)&v7->unk10, src, 0);
+    Struct_1412ec9a0_v7* newEntry = (Struct_1412ec9a0_v7*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    if (newEntry) {
+        newEntry->unk00 = 0;
+        newEntry->unk08 = 0;
+        BSString_Set_0d710((BSStr*)newEntry, a1, 0);
+        newEntry->unk10 = 0;
+        newEntry->unk18 = 0;
+        BSString_Set_0d710((BSStr*)&newEntry->unk10, src, 0);
     } else {
-        v7 = 0;
+        newEntry = 0;
     }
-    unsigned long long v10[4];
-    v10[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    v10[1] = (unsigned long long)&g_BSPlatform_Translations;
-    unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)g_BSPlatform_TranslationsSize, (IAllocatorFunctor*)v10, DAT_143356570, 8u);
+    unsigned long long allocator[4];
+    allocator[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator[1] = (unsigned long long)&g_BSPlatform_Translations;
+    unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)g_BSPlatform_TranslationsSize, (IAllocatorFunctor*)allocator, DAT_143356570, 8u);
     if (slotIndex != 0xFFFFFFFFu) {
-        ((void**)g_BSPlatform_Translations)[slotIndex] = v7;
+        ((void**)g_BSPlatform_Translations)[slotIndex] = newEntry;
     }
     return (char)(unsigned long long)g_BSPlatform_Translations;
 }

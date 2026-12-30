@@ -93,7 +93,7 @@ extern "C" void BSTArray_BSString_dtor(char* self);  // 140144690
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" unsigned char BSPlatform_BNet_FillCategorySearch(char* a1, char* a2, char* a3);  // 1412c00e0
+extern "C" unsigned char BSPlatform_BNet_FillCategorySearch(char* owner, char* a2, char* a3);  // 1412c00e0
 extern "C" uint64_t* BSPlatform_BNet_ContentQuery_Make(uint64_t* a1, long long a2, int a3, ...);  // 1412c0f10
 
 extern "C" char vtbl_1417e1408[];

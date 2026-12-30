@@ -31,11 +31,11 @@ struct SboString {
 };
 }
 
-extern "C" void sub_141422350(uint64_t* a1, long long error /* src: GUESS (medium) */, long long a3) {
-    if (!a1[1]) {
+extern "C" void sub_141422350(uint64_t* state /* src: GUESS (medium) */, long long error /* src: GUESS (medium) */, long long source /* src: GUESS (medium) */) {
+    if (!state[1]) {
         {
-            SboString tmp(a3);
-            SboString* dst = (SboString*)(a1[10] + 0x880);
+            SboString tmp(source);
+            SboString* dst = (SboString*)(state[10] + 0x880);
             dst->len = 0;
             dst->buf[0] = 0;
             dst->end = dst->begin;
@@ -63,6 +63,6 @@ extern "C" void sub_141422350(uint64_t* a1, long long error /* src: GUESS (mediu
                 FixedString_512_Append((long long*)dst, (long long)tmp.buf, tmp.len);
             }
         }
-        (*(void (**)(uint64_t*, long long))(*a1 + 0x28))(a1, error);
+        (*(void (**)(uint64_t*, long long))(*state + 0x28))(state, error);
     }
 }

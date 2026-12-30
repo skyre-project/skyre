@@ -22,17 +22,17 @@ struct Pair {
 };
 }
 
-extern "C" __int64 sub_1412d8b10(__int64* a1, __int64 a2, __int64 contentType /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1412d8b10(__int64* sharedRef /* src: GUESS (medium) */, __int64 a2, __int64 contentType /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
     Pair v;
     v.a = 0;
     v.b = 0;
-    Struct_1412d8b10_v7* controlBlock = (Struct_1412d8b10_v7*)a1[1];
+    Struct_1412d8b10_v7* controlBlock = (Struct_1412d8b10_v7*)sharedRef[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_1412d8b10_v7*)a1[1];
+        controlBlock = (Struct_1412d8b10_v7*)sharedRef[1];
     }
-    __int64 sessionObject = *a1;
+    __int64 sessionObject = *sharedRef;
     v.b = controlBlock;
     v.a = (void*)sessionObject;
     return bnet_Mods_GetCuratedListRequest_ctor(obj, &v, a2, contentType);

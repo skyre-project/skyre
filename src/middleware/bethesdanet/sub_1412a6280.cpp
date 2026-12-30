@@ -26,22 +26,23 @@ struct Func {
 };
 }
 
-extern "C" int sub_1412a6280(long long* a1, unsigned* a2) {
-    *a2 = 0;
-    Struct_1412a6280_v3* v3 = (Struct_1412a6280_v3*)*a1;
-    unsigned v11 = 2;
-    if (!v3 || !v3->unk0A || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_1412a6280(long long* owner /* src: GUESS (medium) */, unsigned* balanceOut /* src: GUESS (medium) */) {
+    *balanceOut = 0;
+    Struct_1412a6280_v3* accountInfo = (Struct_1412a6280_v3*)*owner;
+    unsigned status = 2;
+    if (!accountInfo || !accountInfo->unk0A || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
         return 5;
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v8 (f), class 25
     typedef Func f_ff_t;
     f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
     f.vt = std_Func_impl_no_alloc_lambda_9c9513acee83105d52dafa92ec70d9fe_void_BSPlatform_BNetResult_unsigned_int64_int_v;
-    f.p1 = &v11;
-    f.p2 = a2;
+    f.p1 = &status;
+    f.p2 = balanceOut;
     *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage
-    unsigned long long key = BSPlatform_BSCreationClubManager_GetWalletBalanceAsync(a1, &f);
+    unsigned long long key = BSPlatform_BSCreationClubManager_GetWalletBalanceAsync(owner, &f);
     if (key == 0xFFFFFFFFFFFFFFFFull)
         return 1;
     BSPlatform_BSAsyncRequestMap_Wait(key);
-    return v11;
+    return status;
 }

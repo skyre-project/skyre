@@ -7,8 +7,8 @@ struct MediaUploadInitiateResponse {
     char presignedUrl[1];               // 120
 };
 
-extern "C" bool ReadJsonString_edc60(const JsonReadContext* context, const char* member, void* out, bool required, bool notNull);  // 1413edc60: id text
-extern "C" bool JsonReadMember(const JsonReadContext* context, const char* member, void* out, bool required, bool notNull);  // 1413ef5a0: URL text
+extern "C" bool ReadJsonString_edc60(const JsonReadContext* context, const char* member, void* out, bool optional, bool allowNull);  // 1413edc60: id text
+extern "C" bool JsonReadMember(const JsonReadContext* context, const char* member, void* out, bool optional, bool allowNull);  // 1413ef5a0: URL text
 
 extern "C" bool sub_141400df0(const void* json, MediaUploadInitiateResponse* out, long long* error, const void* request) {
     JsonReadContext context = BeginJson("ConvertMediaUploadInitiateResponse", json, error, request);

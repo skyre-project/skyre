@@ -10,15 +10,15 @@ struct Provider;
 
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
-extern "C" void BarterMenu_RefreshContainerItemList(BarterMenu* a1);  // 1409026a0
+extern "C" void BarterMenu_RefreshContainerItemList(BarterMenu* menu);  // 1409026a0
 extern "C" void ContainerMenu_RefreshItemList(char* a1);  // 140902810
 extern "C" void ItemList_SortItemsByValue(__int64* items, __int64 order, unsigned int first, unsigned int last);  // 1409030c0
 extern "C" void ItemList_QuickSort(long long* a1, long long ascending, unsigned int lo, unsigned int hi);  // 140903200
 extern "C" void ItemList_SortItemsByName(long long* items, long long order, unsigned int first, unsigned int last);  // 140903340
-extern "C" void ItemList_CalcItemWeight(char* a1, char* a2);  // 1409401d0
-extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
-extern "C" void ItemList_FindSelectedItem(SearchCtx* a1, void** a2, ItemList* a3);  // 1409402c0
-extern "C" void* InventoryListUtils_TheBestFunctor_ctor(void* a1);  // 140941ce0
+extern "C" void ItemList_CalcItemWeight(char* a1, char* weightRec);  // 1409401d0
+extern "C" void ItemList_CalcItemValue(void* a1, char* valueRec);  // 140940240
+extern "C" void ItemList_FindSelectedItem(SearchCtx* search, void** menuView, ItemList* itemList);  // 1409402c0
+extern "C" void* InventoryListUtils_TheBestFunctor_ctor(void* comparator);  // 140941ce0
 extern "C" long long BestInClass_AddItem(long long self, long long item);  // 140941da0
 extern "C" void BestInClassEquipment_MarkItems(char* player);  // 140941f20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a1);  // 140ce0ca0
@@ -94,14 +94,14 @@ struct FxRespArgs0 {
 
 }  // namespace
 
-extern "C" void sub_140902270(BarterMenu* a1) {
-    if ((unsigned int)a1->playerGold != 0) {
-        ContainerMenu_RefreshItemList((char*)a1);
+extern "C" void sub_140902270(BarterMenu* menu /* src: GUESS (high) */) {
+    if ((unsigned int)menu->playerGold != 0) {
+        ContainerMenu_RefreshItemList((char*)menu);
     } else {
-        BarterMenu_RefreshContainerItemList(a1);
+        BarterMenu_RefreshContainerItemList(menu);
     }
 
-    int mode = a1->sortMode;
+    int mode = menu->sortMode;
     bool flag;
     ItemList* h;
 
@@ -110,7 +110,7 @@ extern "C" void sub_140902270(BarterMenu* a1) {
     case 1:
     case 2: {
         flag = (mode != 2);
-        h = a1->itemList;
+        h = menu->itemList;
         GFxValue_ObjectInterface_RemoveElements(h->entryList.objectInterface, (char*)h->entryList.value, 0, -1);
         unsigned int n = h->items.size;
         if (n > 1) {
@@ -132,7 +132,7 @@ extern "C" void sub_140902270(BarterMenu* a1) {
     case 3:
     case 4: {
         flag = (mode != 4);
-        h = a1->itemList;
+        h = menu->itemList;
         GFxValue_ObjectInterface_RemoveElements(h->entryList.objectInterface, (char*)h->entryList.value, 0, -1);
         unsigned int n = h->items.size;
         char** b = n ? (char**)h->items.data : nullptr;
@@ -160,7 +160,7 @@ extern "C" void sub_140902270(BarterMenu* a1) {
     case 5:
     case 6: {
         flag = (mode != 6);
-        h = a1->itemList;
+        h = menu->itemList;
         GFxValue_ObjectInterface_RemoveElements(h->entryList.objectInterface, (char*)h->entryList.value, 0, -1);
         unsigned int n = h->items.size;
         char** b = n ? (char**)h->items.data : nullptr;
@@ -190,7 +190,7 @@ extern "C" void sub_140902270(BarterMenu* a1) {
     }
 
     Visitor vis;
-    ItemList* h2 = a1->itemList;
+    ItemList* h2 = menu->itemList;
     if (!h2->updatePending) {
         unsigned int n = h2->items.size;
         if (n) {
@@ -204,11 +204,11 @@ extern "C" void sub_140902270(BarterMenu* a1) {
     }
     BestInClassEquipment_MarkItems((char*)&vis);
 
-    if (!a1->pcControlsReady) {
-        ItemList_FindSelectedItem((SearchCtx*)&a1->unk60, &a1->uiMovie, a1->itemList);
+    if (!menu->pcControlsReady) {
+        ItemList_FindSelectedItem((SearchCtx*)&menu->unk60, &menu->uiMovie, menu->itemList);
     }
 
-    ItemList* h3 = a1->itemList;
+    ItemList* h3 = menu->itemList;
     {
         // FxResponseArgs<0>: vtable + one GFxValue built and destroyed by the CRT array helpers, as retail (+0x324..+0x384)
         struct {

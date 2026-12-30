@@ -69,10 +69,10 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" uint64_t sub_1412a4c90(uint64_t* a1, uint64_t src /* src: GUESS (medium) */) {
+extern "C" uint64_t sub_1412a4c90(uint64_t* owner /* src: GUESS (medium) */, uint64_t src /* src: GUESS (medium) */) {
     StdFuncArgGuard arg_guard{src};
     uint64_t handle = 0xFFFFFFFFFFFFFFFFULL;
-    if (*a1 && *(uint8_t*)(*a1 + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
+    if (*owner && *(uint8_t*)(*owner + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         CallbackFrame cb;
         cb.callable_vtbl = vtbl_141ad89a0;
         cb.fn_arg = &cb.callable_vtbl;

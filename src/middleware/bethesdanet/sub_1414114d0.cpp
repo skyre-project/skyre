@@ -9,11 +9,11 @@ struct EntryImageFile {
     char size[1];                       // 960
 };
 
-extern "C" bool JsonReadMember(const JsonReadContext* context, const char* member, void* out, bool required, bool notNull);  // 1413ef5a0
-extern "C" bool ReadJsonString_ee180(const JsonReadContext* context, const char* member, void* out, bool required, bool notNull);  // 1413ee180
-extern "C" bool ReadJsonString_0dca0(const JsonReadContext* context, const char* member, void* out, bool required, bool notNull);  // 14140dca0
+extern "C" bool JsonReadMember(const JsonReadContext* context, const char* member, void* out, bool optional, bool allowNull);  // 1413ef5a0
+extern "C" bool ReadJsonString_ee180(const JsonReadContext* context, const char* member, void* out, bool optional, bool allowNull);  // 1413ee180
+extern "C" bool ReadJsonString_0dca0(const JsonReadContext* context, const char* member, void* out, bool optional, bool allowNull);  // 14140dca0
 extern "C" bool ReadJsonObject_0d600(const JsonReadContext* context, const char* member, JsonConvertFunction convert, void* out);  // 14140d600: an object
-extern "C" bool FindJsonMember_488d0(const JsonReadContext* context, const char* member, void* out, bool required);  // 1414488d0
+extern "C" bool FindJsonMember_488d0(const JsonReadContext* context, const char* member, void* out, bool optional);  // 1414488d0
 extern "C" void bnet_Messages_ConvertEntryImageFileDetails(const void* json, void* out, long long* error, const void* request);  // 1414115e0: converts "details.image"
 
 extern "C" bool sub_1414114d0(const void* json, EntryImageFile* out, long long* error, const void* request) {

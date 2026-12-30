@@ -16,8 +16,9 @@ struct TmpSlot {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140ae64d0(void) {
-    char v1[80];
+    char scratch[80];
     TmpSlot t;
     volatile TmpSlot* tp = &t;
     tp->q = 0;
@@ -25,6 +26,6 @@ extern "C" void** sub_140ae64d0(void) {
     tp->d1 = 0x80000000u;
     tp->b = 0;
     tp->vt = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0(v1);
+    hkStringPtr_ctor_a77c0(scratch);
     return (void**)hkbGetUpModifier_vftable;
 }

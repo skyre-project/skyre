@@ -6,12 +6,13 @@
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" unsigned long long hkClass_getParent_b16d0(char* a);  // 140ab16d0
 
-extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c65710(hkDataClassNative* a1) {
-    unsigned long long result = hkClass_getParent_b16d0((char*)a1->unk10);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c65710(hkDataClassNative* nativeCls /* src: GUESS (medium) */) {
+    unsigned long long result = hkClass_getParent_b16d0((char*)nativeCls->unk10);
     if (result) {
-        char* vt = *(char**)(a1->unk18);
-        unsigned long long v4 = hkClass_getName((char*)result);
-        return (hkDataClassImpl*)((*(unsigned long long (**)(void*, unsigned long long))(vt + 0x48))(a1->unk18, v4));
+        char* vt = *(char**)(nativeCls->unk18);
+        unsigned long long parentName = hkClass_getName((char*)result);
+        return (hkDataClassImpl*)((*(unsigned long long (**)(void*, unsigned long long))(vt + 0x48))(nativeCls->unk18, parentName));
     }
     return (hkDataClassImpl*)result;
 }

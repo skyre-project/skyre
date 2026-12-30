@@ -27,32 +27,33 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_1419dd8f8[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_140b16760(hkbKeyframeBonesModifier* self, unsigned short a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b16760(hkbKeyframeBonesModifier* self, unsigned short boneIndex /* src: GUESS (high) */) {
     if (self->keyframedBonesList == nullptr) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* alloc = tls->heap;
-        hkbBoneIndexArray* v5 = (hkbBoneIndexArray*)alloc->blockAlloc(0x40);
-        *(unsigned int*)&v5->memSizeAndFlags = 0x1FFFF;
-        v5->variableBindingSet = 0;
-        v5->cachedBindables.data = 0;
-        v5->cachedBindables.size = 0;
-        v5->cachedBindables.capacityAndFlags = 0x80000000;
-        v5->areBindablesCached = 0;
-        *(char**)v5 = hkbBoneIndexArray_vftable;
-        v5->boneIndices.data = 0;
-        v5->boneIndices.size = 0;
-        v5->boneIndices.capacityAndFlags = 0x80000000;
-        char* v6 = (char*)self->keyframedBonesList;
-        if (v6 && v6 != (char*)v5)
-            hkReferencedObject_RemoveReference((RefObj*)v6);
-        self->keyframedBonesList = v5;
+        hkbBoneIndexArray* newList = (hkbBoneIndexArray*)alloc->blockAlloc(0x40);
+        *(unsigned int*)&newList->memSizeAndFlags = 0x1FFFF;
+        newList->variableBindingSet = 0;
+        newList->cachedBindables.data = 0;
+        newList->cachedBindables.size = 0;
+        newList->cachedBindables.capacityAndFlags = 0x80000000;
+        newList->areBindablesCached = 0;
+        *(char**)newList = hkbBoneIndexArray_vftable;
+        newList->boneIndices.data = 0;
+        newList->boneIndices.size = 0;
+        newList->boneIndices.capacityAndFlags = 0x80000000;
+        char* oldList = (char*)self->keyframedBonesList;
+        if (oldList && oldList != (char*)newList)
+            hkReferencedObject_RemoveReference((RefObj*)oldList);
+        self->keyframedBonesList = newList;
     }
-    Struct_140b16760_v7* v7 = (Struct_140b16760_v7*)self->keyframedBonesList;
-    if ((unsigned int)v7->unk38 == (v7->unk3C & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&v7->unk30, 2);
-    char* result = (char*)v7->unk30;
-    int idx = v7->unk38;
-    ((unsigned short*)result)[idx] = a2;
-    ++v7->unk38;
+    Struct_140b16760_v7* list = (Struct_140b16760_v7*)self->keyframedBonesList;
+    if ((unsigned int)list->unk38 == (list->unk3C & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&list->unk30, 2);
+    char* result = (char*)list->unk30;
+    int idx = list->unk38;
+    ((unsigned short*)result)[idx] = boneIndex;
+    ++list->unk38;
     return result;
 }

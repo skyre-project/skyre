@@ -42,11 +42,11 @@ struct TripleGuard {
 };
 }
 
-extern "C" void sub_14134dfd0(void** a1) {
-    if (!a1[0]) return;
-    TripleGuard g{a1};
-    char* base = (char*)a1[0];
-    char* end = (char*)a1[1];
+extern "C" void sub_14134dfd0(void** vectorHeader /* src: GUESS (medium) */) {
+    if (!vectorHeader[0]) return;
+    TripleGuard g{vectorHeader};
+    char* base = (char*)vectorHeader[0];
+    char* end = (char*)vectorHeader[1];
     if (base != end) {
         Struct_14134dfd0_e* e = (Struct_14134dfd0_e*)base;
         do {
@@ -72,5 +72,5 @@ extern "C" void sub_14134dfd0(void** a1) {
             ++e;
         } while ((char*)e != end);
     }
-    rel_hook(a1[0]);
+    rel_hook(vectorHeader[0]);
 }

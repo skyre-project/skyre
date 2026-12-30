@@ -11,12 +11,13 @@ struct ArrData {
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140b59080(hkpWorld* self, void* val) {
-    ArrData* v2 = (ArrData*)&self->worldPostCollideListeners.data;
-    if (v2->size == (int)(v2->cap & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, v2, 8);
-    void** r = v2->data;
-    r[(long long)v2->size] = val;
-    v2->size++;
+    ArrData* listenerArr = (ArrData*)&self->worldPostCollideListeners.data;
+    if (listenerArr->size == (int)(listenerArr->cap & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, listenerArr, 8);
+    void** r = listenerArr->data;
+    r[(long long)listenerArr->size] = val;
+    listenerArr->size++;
     return r;
 }

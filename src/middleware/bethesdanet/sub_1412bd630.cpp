@@ -29,15 +29,15 @@ extern "C" void std_Xbad_function_call();  // 1415a6bb3
 extern "C" char DAT_14217baf8[];
 extern "C" char DAT_14217e940[];
 
-extern "C" unsigned int sub_1412bd630(unsigned long long a1, unsigned long long key /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_1412bd630(unsigned long long requestId /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     BSPlatform_LogOperationResult_Stripped();
-    void* result = BSPlatform_BSAsyncRequestMap_Find(a1);
+    void* result = BSPlatform_BSAsyncRequestMap_Find(requestId);
     if (result) {
         Struct_1412bd630_v5* typedRequest = (Struct_1412bd630_v5*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
         Struct_1412bd630_v6* boolRequest = (Struct_1412bd630_v6*)typedRequest;
         if (typedRequest && typedRequest->unk80) {
             unsigned long long resultValue[3];
-            resultValue[0] = a1;
+            resultValue[0] = requestId;
             int status = BSPlatform_GetBNetResultFromError(key);
             void* unk80 = boolRequest->unk80;
             int savedStatus = status;
@@ -46,7 +46,7 @@ extern "C" unsigned int sub_1412bd630(unsigned long long a1, unsigned long long 
             }
             (*(void (**)(void*, int*, unsigned long long*))(*(char**)unk80 + 0x10))(unk80, &savedStatus, resultValue);
         }
-        return (bool)(BSPlatform_BSAsyncRequestMap_Remove(a1));
+        return (bool)(BSPlatform_BSAsyncRequestMap_Remove(requestId));
     }
     return (bool)(false);
 }

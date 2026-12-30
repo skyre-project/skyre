@@ -5,7 +5,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Account_RecoverPasswordRequest_ctor(void* p, void* q, long long r);  // 1413bb3e0
 
-extern "C" long long sub_14131e900(void** a1, long long a2) {
+extern "C" long long sub_14131e900(void** sharedSession /* src: GUESS (medium) */, long long request /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_Account_RecoverPasswordRequest_ctor(memory, *a1, a2);
+    return bnet_Account_RecoverPasswordRequest_ctor(memory, *sharedSession, request);
 }

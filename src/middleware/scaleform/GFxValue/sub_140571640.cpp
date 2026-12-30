@@ -19,7 +19,7 @@ extern "C" char DAT_1418eeed8[];
 extern "C" unsigned int sub_1405763e0(char* a);
 extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char* ImageLoader_FindSlotByName(char* a1, const char* a2);  // 140576d30
+extern "C" char* ImageLoader_FindSlotByName(char* list, const char* wantedName);  // 140576d30
 
 namespace {
 struct Out {

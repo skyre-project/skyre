@@ -20,22 +20,23 @@ extern "C" void* hkStringPtr_ctor_a7740(unsigned long long* out, unsigned long l
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 
-extern "C" void sub_140c01190(void* a1, unsigned long long* names /* src: GUESS (medium) */, int numNames /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c01190(void* namedMap /* src: GUESS (medium) */, unsigned long long* names /* src: GUESS (medium) */, int numNames /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */) {
     if (numNames > 0) {
         long long i = 0;
         long long n = numNames;
         do {
-            Struct_140c00d10* self = (Struct_140c00d10*)a1;
+            Struct_140c00d10* self = (Struct_140c00d10*)namedMap;
             int unk08 = self->unk08;
-            unsigned long long v14;
-            hkStringPtr_ctor_a76e0(&v14, names[i]);
+            unsigned long long nameRef;
+            hkStringPtr_ctor_a76e0(&nameRef, names[i]);
             if (self->unk08 == (int)(self->unk0C & 0x3fffffffu))
-                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)a1, 8);
+                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)namedMap, 8);
             unsigned long long* slot = (unsigned long long*)self->unk00 + self->unk08;
             if (slot)
-                hkStringPtr_ctor_a7740(slot, &v14);
+                hkStringPtr_ctor_a7740(slot, &nameRef);
             ++self->unk08;
-            hkStringPtr_dtor(&v14);
+            hkStringPtr_dtor(&nameRef);
             hkCachedHashMap_insert_b5b10((Tab140ab5b10*)((Struct_140c01190_self*)self)->unk20,
                                          (const char*)(((unsigned long long*)self->unk00)[unk08] & 0xFFFFFFFFFFFFFFFEULL),
                                          (void*)(long long)unk08);

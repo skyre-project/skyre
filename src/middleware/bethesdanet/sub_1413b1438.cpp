@@ -3,6 +3,6 @@
 
 extern "C" void* bnet_Task_delete_b1530(void* self, char flags);  // 1413b1530
 
-extern "C" void* sub_1413b1438(void* a1 /* src: GUESS (high) */, char flags /* src: GUESS (medium) (low byte of rdx, passed through unchanged by the jump) */) {
-    return bnet_Task_delete_b1530((char*)a1 - 0x18, flags);
+extern "C" void* sub_1413b1438(void* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) (low byte of rdx, passed through unchanged by the jump) */) {
+    return bnet_Task_delete_b1530((char*)self - 0x18, flags);
 }

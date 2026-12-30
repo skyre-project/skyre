@@ -26,7 +26,7 @@ struct Struct_1413f8dc0_last {
 static_assert(sizeof(Struct_1413f8dc0_last) == 0x1C8, "Struct_1413f8dc0_last layout");
 }
 
-extern "C" char* std_Destroy_range_0x1C8(char* a1, char* a2);  // 1412651b0
+extern "C" char* std_Destroy_range_0x1C8(char* rangeStart, char* rangeEnd);  // 1412651b0
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
 extern "C" void* FixedString_FixedString_Move_f9700(void* dst, void* src);  // 1413f9700
 extern "C" void* FixedString_FixedString_Move_f97b0(void* self, void* other);  // 1413f97b0
@@ -42,8 +42,8 @@ struct Backout {
 };
 }
 
-extern "C" void* sub_1413f8dc0(Struct_1413f8dc0_last* self /* src: GUESS (medium) */, char* a2, char* a3, void* alloc /* src: GUESS (low) */) {
-    Backout guard{a3, a3, alloc};
+extern "C" void* sub_1413f8dc0(Struct_1413f8dc0_last* self /* src: GUESS (medium) */, char* a2, char* dest /* src: GUESS (high) */, void* alloc /* src: GUESS (low) */) {
+    Backout guard{dest, dest, alloc};
     while ((char*)self != a2) {
         FixedString_FixedString_Move_0c6e0((long long*)guard.last, (long long*)self);
         FixedString_FixedString_Move_f9700(guard.last + 0x48, ((Struct_1413f8dc0_a1*)self)->unk48);

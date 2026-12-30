@@ -25,7 +25,7 @@ struct Struct_140b2b8c0_obj60 {
 static_assert(sizeof(Struct_140b2b8c0_obj60) == 0xC0, "Struct_140b2b8c0_obj60 layout");
 }
 
-extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* startClass);  // 140ab1720
 extern "C" void hkbUtils_collectNodesLeafFirst(long long node, long long graph, int flags, long long nodeInfos, long long context);  // 140aef720
 extern "C" void hkbBehaviorLinkingUtils_addAnnotationTriggers(hkbClipGenerator* clip, void* eventOfText, char* idMap);  // 140b2b690
 
@@ -42,6 +42,7 @@ struct HkArrayTemp {
 }
 
 struct Opaque_140b2b8c0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b2b8c0(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */, Opaque_140b2b8c0_a2* annotationToEventIdMap /* name src: FO4_PDB */) {
     HkArrayTemp arr;
     arr.data = nullptr;
@@ -61,11 +62,11 @@ extern "C" void sub_140b2b8c0(hkbBehaviorGraph* behaviorGraph /* name src: FO4_P
         do {
             char* base = arr.data;
             void* mgr = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-            void* v8 = (*(void* (**)(void*))(*(char**)mgr + 0x28))(mgr);
+            void* typeInfo = (*(void* (**)(void*))(*(char**)mgr + 0x28))(mgr);
             char* node = ((Struct_140b2b8c0_base*)((char*)base + offset))->unk50;
-            char* v9 = (*(char* (**)(void*, char*))(*(char**)v8 + 0x20))(v8, node);
+            char* nodeClass = (*(char* (**)(void*, char*))(*(char**)typeInfo + 0x20))(typeInfo, node);
             char dummy;
-            if (*hkClass_isSuperClass(hkbClipGeneratorClass, &dummy, v9) != 0) {
+            if (*hkClass_isSuperClass(hkbClipGeneratorClass, &dummy, nodeClass) != 0) {
                 hkbClipGenerator* n = (hkbClipGenerator*)((Struct_140b2b8c0_base*)((char*)base + offset))->unk50;
                 if (n->animationControl != nullptr &&
                     (n->flags & 0x10) == 0 &&

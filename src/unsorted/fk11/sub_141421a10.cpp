@@ -64,7 +64,7 @@ extern "C" void bnet_JobQueueSet_Push_dd9e0(void* self, void* rec);  // 1412dd9e
 extern "C" void FixedString_512_Append(void* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" void bnet_Response_dtor(void* self);  // 141390aa0
 extern "C" void FixedString_Append_93440(void* self, const char* text, unsigned long long length);  // 141393440
-extern "C" void bnet_MessageHandler_FailWithText(void* a1, long long error, long long a3);  // 141422350
+extern "C" void bnet_MessageHandler_FailWithText(void* state, long long error, long long source);  // 141422350
 extern "C" void sub_1414224b0(void* self);
 
 namespace {

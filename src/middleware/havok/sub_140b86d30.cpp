@@ -85,7 +85,7 @@ extern "C" char DAT_141829440[];
 extern "C" short* hkpConstraintInstance_FindModifierAtom(hkpConstraintInstance* self, unsigned int param_2);  // 140b83270
 extern "C" void hkpWorldConstraintUtil_addModifier(hkpConstraintInstance* self, long long* constraintOwner, short* param_3);  // 140b82f10
 
-extern "C" void* sub_140b86d30(hkpSimpleConstraintContactMgr* self, long long a2, hkpSimulationIsland* constraintOwner, __m128* a4) {
+extern "C" void* sub_140b86d30(hkpSimpleConstraintContactMgr* self, long long entPtr /* src: GUESS (medium) */, hkpSimulationIsland* constraintOwner, __m128* invMass /* src: GUESS (medium) */) {
     void* result = self->getConstraintInstance();
     hkpConstraintInstance* instance = (hkpConstraintInstance*)result;
     if (result) {
@@ -100,8 +100,8 @@ extern "C" void* sub_140b86d30(hkpSimpleConstraintContactMgr* self, long long a2
         }
         Struct_140b86d30_v12* modifierAtom = (Struct_140b86d30_v12*)hkpConstraintInstance_FindModifierAtom(instance, 0x1B);
         if (modifierAtom) {
-            __m128 inverseMassFactors = *a4;
-            if (a2 == (long long)instance->entities[0])
+            __m128 inverseMassFactors = *invMass;
+            if (entPtr == (long long)instance->entities[0])
                 *(__m128*)modifierAtom->unk30 = inverseMassFactors;
             else
                 *(__m128*)modifierAtom->unk40 = inverseMassFactors;
@@ -120,12 +120,12 @@ extern "C" void* sub_140b86d30(hkpSimpleConstraintContactMgr* self, long long a2
                 object = nullptr;
             }
             hkpWorldConstraintUtil_addModifier(instance, (long long*)constraintOwner, (short*)object);
-            if (a2 == (long long)instance->entities[0]) {
-                *(__m128*)object->unk30 = *a4;
+            if (entPtr == (long long)instance->entities[0]) {
+                *(__m128*)object->unk30 = *invMass;
                 *(__m128*)object->unk40 = *(__m128*)kVec4_1;
             } else {
                 *(__m128*)object->unk30 = *(__m128*)kVec4_1;
-                *(__m128*)object->unk40 = *a4;
+                *(__m128*)object->unk40 = *invMass;
             }
         }
         Struct_140b86d30_r* r = (Struct_140b86d30_r*)TlsGetValue(hkMonitorStream_m_instance);

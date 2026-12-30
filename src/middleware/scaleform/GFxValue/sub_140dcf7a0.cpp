@@ -30,6 +30,7 @@ extern "C" unsigned long long GASValue_ToUInt32(char* v);  // 140d0eff0
 extern "C" void* GASFnCall_Arg(void* self, int id);  // 140d0c7f0
 extern "C" long long GFxStaticTextSnapshotData_SetSelectColor(void* self, void* p);  // 140e0a5c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140dcf7a0(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 0x2B)) {
         return ((long long (*)(long long, const char*, int, int))GASFnCall_ThisPtrError)((long long)fnCall, "TextSnapshot", 0, 0);
@@ -40,8 +41,8 @@ extern "C" long long sub_140dcf7a0(GASFnCall* fnCall) {
         snapshotObject = nullptr;
     if (snapshotObject) {
         if (fnCall->NArgs >= 1) {
-            void* v4 = GASFnCall_Arg(fnCall, 0);
-            int color = ((unsigned (*)(void*, unsigned long long))GASValue_ToUInt32)(v4, (unsigned long long)fnCall->Env);
+            void* colorArgument = GASFnCall_Arg(fnCall, 0);
+            int color = ((unsigned (*)(void*, unsigned long long))GASValue_ToUInt32)(colorArgument, (unsigned long long)fnCall->Env);
             ((unsigned char*)&color)[3] = 0xFF;
             return GFxStaticTextSnapshotData_SetSelectColor(((Struct_140dcf7a0_v3*)snapshotObject)->unk68, &color);
         }

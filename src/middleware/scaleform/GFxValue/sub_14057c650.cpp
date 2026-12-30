@@ -25,9 +25,9 @@ extern "C" char* DAT_1421a05c8;
 extern "C" char* DAT_1431e0138;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14057c650(unsigned int a1) {
-    unsigned int code = a1;
-    if (a1 == 0) {
+extern "C" void sub_14057c650(unsigned int errorCode /* src: GUESS (high) */) {
+    unsigned int code = errorCode;
+    if (errorCode == 0) {
         g_BNetAccountMenu_OnSteamLoginAnswer_flag = 1;
         if (g_BNetAccountMenu_ShowEULA_flag) {
             BNetAccountMenu_ShowEULA(0);
@@ -42,11 +42,11 @@ extern "C" void sub_14057c650(unsigned int a1) {
         }
         return;
     }
-    if (((a1 - 0x5D) & 0xFFFFFFFBu) != 0) {
-        if (a1 - 0x71 <= 1) {
+    if (((errorCode - 0x5D) & 0xFFFFFFFBu) != 0) {
+        if (errorCode - 0x71 <= 1) {
             DAT_143204d0d = 1;
             if (g_MenuManager_OpenMenuWithCallback_ptr)
-                ((void (*)(unsigned int))g_MenuManager_OpenMenuWithCallback_ptr)(a1);
+                ((void (*)(unsigned int))g_MenuManager_OpenMenuWithCallback_ptr)(errorCode);
             ((UIMessageQueue*)g_pUIMessageQueue)->AddMessage(g_pInterfaceStrings + 0x1A0, 3, nullptr);
             ((UIMessageQueue*)g_pUIMessageQueue)->AddMessage(g_pInterfaceStrings + 0x1A8, 3, nullptr);
             MainMenu_CreateDefaultMessage();

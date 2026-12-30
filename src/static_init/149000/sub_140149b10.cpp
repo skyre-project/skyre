@@ -8,25 +8,25 @@ template <unsigned Off, typename R, typename... A> inline R vcall(void* o, A... 
 }
 }
 
-extern "C" void sub_140149b10(char* param_1) {
+extern "C" void sub_140149b10(char* table /* src: GUESS (medium) */) {
     unsigned long long bucket = 0;
     unsigned int nextBucket = 0;
-    if (at<int>(param_1, 8) != 0) {
+    if (at<int>(table, 8) != 0) {
         do {
             long long slotOffset = (long long)(bucket * 8);
-            long long chain = *(long long*)(at<char*>(param_1, 0x10) + slotOffset);
+            long long chain = *(long long*)(at<char*>(table, 0x10) + slotOffset);
             while (chain != 0) {
-                void** node = *(void***)(at<char*>(param_1, 0x10) + slotOffset);
-                *(void**)(at<char*>(param_1, 0x10) + slotOffset) = *node;
-                vcall<0x20, void>(param_1, node);
-                vcall<0x30, void>(param_1, node);
-                chain = *(long long*)(at<char*>(param_1, 0x10) + slotOffset);
+                void** node = *(void***)(at<char*>(table, 0x10) + slotOffset);
+                *(void**)(at<char*>(table, 0x10) + slotOffset) = *node;
+                vcall<0x20, void>(table, node);
+                vcall<0x30, void>(table, node);
+                chain = *(long long*)(at<char*>(table, 0x10) + slotOffset);
             }
             nextBucket = (unsigned int)bucket + 1;
             bucket = nextBucket;
-        } while (nextBucket < at<unsigned int>(param_1, 8));
-        at<int>(param_1, 0x18) = 0;
+        } while (nextBucket < at<unsigned int>(table, 8));
+        at<int>(table, 0x18) = 0;
         return;
     }
-    at<int>(param_1, 0x18) = 0;
+    at<int>(table, 0x18) = 0;
 }

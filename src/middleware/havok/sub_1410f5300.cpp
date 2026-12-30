@@ -126,29 +126,29 @@ static inline __m128 transformCell(char* cfg, const int* cell) {
 }
 }
 
-extern "C" void sub_1410f5300(hkgpConvexHull* a1, int a2, Struct_1410f5300_a3* a3) {
-    bool raw = (a2 == 0);
-    Struct_1410f34f0* cfg = (Struct_1410f34f0*)a1->data;
+extern "C" void sub_1410f5300(hkgpConvexHull* hull /* src: GUESS (low) */, int xformFlag /* src: GUESS (low) */, Struct_1410f5300_a3* outBuf /* src: GUESS (low) */) {
+    bool raw = (xformFlag == 0);
+    Struct_1410f34f0* cfg = (Struct_1410f34f0*)hull->data;
     int mode = cfg->unk1B8;
 
     if (mode == 2) {
-        long long base = a3->unk08;
+        long long base = outBuf->unk08;
         Arr4 idx;
         idx.data = nullptr;
         idx.size = 0;
         idx.capFlags = 0x80000000;
         int n = cfg->unk30;
         int want = (int)base + n;
-        int cap = a3->unk0C & 0x3fffffff;
+        int cap = outBuf->unk0C & 0x3fffffff;
         if (cap < want) {
             if (want < 2 * cap) want = 2 * cap;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, a3, want, 0x10);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, outBuf, want, 0x10);
         }
-        a3->unk08 += n;
-        Struct_1410f5300_tri* tri = (Struct_1410f5300_tri*)&a3->unk10;
-        __m128* vout = &((__m128*)(*(char**)a3))[base];
-        long long tbase = a3->unk18;
-        int cnt2 = ((Struct_1410f5300_data*)a1->data)->unk30;
+        outBuf->unk08 += n;
+        Struct_1410f5300_tri* tri = (Struct_1410f5300_tri*)&outBuf->unk10;
+        __m128* vout = &((__m128*)(*(char**)outBuf))[base];
+        long long tbase = outBuf->unk18;
+        int cnt2 = ((Struct_1410f5300_data*)hull->data)->unk30;
         int add = 2 * cnt2 - 4;
         want = (int)tbase + add;
         cap = tri->unk0C & 0x3fffffff;
@@ -158,19 +158,19 @@ extern "C" void sub_1410f5300(hkgpConvexHull* a1, int a2, Struct_1410f5300_a3* a
         }
         tri->unk08 += add;
         char* tout = (char*)&((Struct_1410f5300_tri_el*)(*(char**)tri))[tbase];
-        int need = ((Struct_1410f5300_data*)a1->data)->unk30;
+        int need = ((Struct_1410f5300_data*)hull->data)->unk30;
         int icap = idx.capFlags & 0x3fffffff;
         if (icap < need) {
             if (need < 2 * icap) need = 2 * icap;
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &idx, need, 4);
         }
-        for (Struct_1410f5300_node* node = ((Struct_1410f5300_data*)a1->data)->unk28; node; ++vout) {
+        for (Struct_1410f5300_node* node = ((Struct_1410f5300_data*)hull->data)->unk28; node; ++vout) {
             idx.data[idx.size] = idx.size + (int)base;
             ++idx.size;
             if (raw)
                 *vout = *(__m128*)node->unk10;
             else
-                *vout = transformCell((char*)a1->data, &((Struct_1410f5300_node_2*)node)->unk20);
+                *vout = transformCell((char*)hull->data, &((Struct_1410f5300_node_2*)node)->unk20);
             node = (Struct_1410f5300_node*)*(char**)node;
         }
         long long k = 1;
@@ -191,41 +191,41 @@ extern "C" void sub_1410f5300(hkgpConvexHull* a1, int a2, Struct_1410f5300_a3* a
         if (idx.capFlags >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(idx.data, 4 * idx.capFlags);
     } else if (mode == 3) {
-        long long base = a3->unk08;
+        long long base = outBuf->unk08;
         Map16 map;
         map.data = nullptr;
         map.size = 0;
         map.capFlags = -1;
         int n = cfg->unk30;
         int want = (int)base + n;
-        int cap = a3->unk0C & 0x3fffffff;
+        int cap = outBuf->unk0C & 0x3fffffff;
         if (cap < want) {
             if (want < 2 * cap) want = 2 * cap;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, a3, want, 0x10);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, outBuf, want, 0x10);
         }
-        a3->unk08 += n;
-        long long tbase = a3->unk18;
-        __m128* vout = &((__m128*)(*(char**)a3))[base];
-        int tn = ((Struct_1410f5300_data*)a1->data)->unk48;
-        cap = a3->unk1C & 0x3fffffff;
+        outBuf->unk08 += n;
+        long long tbase = outBuf->unk18;
+        __m128* vout = &((__m128*)(*(char**)outBuf))[base];
+        int tn = ((Struct_1410f5300_data*)hull->data)->unk48;
+        cap = outBuf->unk1C & 0x3fffffff;
         want = tn + (int)tbase;
         if (cap < want) {
             if (want < 2 * cap) want = 2 * cap;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &a3->unk10, want, 0x10);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &outBuf->unk10, want, 0x10);
         }
-        a3->unk18 += tn;
-        char* tout = a3->unk10 + 0x10 * tbase;
-        hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&map, hkContainerHeapAllocator_s_alloc, *(unsigned*)&((Struct_1410f5300_data*)a1->data)->unk30);
-        for (Struct_1410f5300_node* node = ((Struct_1410f5300_data*)a1->data)->unk28; node; ++vout) {
+        outBuf->unk18 += tn;
+        char* tout = outBuf->unk10 + 0x10 * tbase;
+        hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&map, hkContainerHeapAllocator_s_alloc, *(unsigned*)&((Struct_1410f5300_data*)hull->data)->unk30);
+        for (Struct_1410f5300_node* node = ((Struct_1410f5300_data*)hull->data)->unk28; node; ++vout) {
             int cnt = map.size & 0x7fffffff;
             hkMapBase_insert_a6a60(&map, hkContainerHeapAllocator_s_alloc, (unsigned long long)node, (unsigned long long)(long long)(cnt + (int)base));
             if (raw)
                 *vout = *(__m128*)node->unk10;
             else
-                *vout = transformCell((char*)a1->data, &((Struct_1410f5300_node_2*)node)->unk20);
+                *vout = transformCell((char*)hull->data, &((Struct_1410f5300_node_2*)node)->unk20);
             node = (Struct_1410f5300_node*)*(char**)node;
         }
-        Struct_1410f5300_t* t = ((Struct_1410f5300_data*)a1->data)->unk40;
+        Struct_1410f5300_t* t = ((Struct_1410f5300_data*)hull->data)->unk40;
         if (t) {
             int* o = (int*)(tout + 8);
             do {

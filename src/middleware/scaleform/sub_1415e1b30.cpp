@@ -4,8 +4,8 @@
 extern "C" void* DAT_14369ae18;
 extern "C" char DAT_1420cce50[];
 
-extern "C" long long sub_1415e1b30(void* a1, unsigned a2, void* unusedArg /* src: GUESS (low) */, int a4, long long a5) {
+extern "C" long long sub_1415e1b30(void* handle /* src: GUESS (low) */, unsigned kind /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, int a4, long long userData /* src: GUESS (low) */) {
     void* obj = g_pGRenderer;
     return (*(long long (**)(void*, void*, unsigned, void*, int, long long, void*, void*))(*(char**)obj + 0x130))(
-        obj, a1, a2, nullptr, a4, a5, g_MapMenu_GetVisibleRect_vector, nullptr);
+        obj, handle, kind, nullptr, a4, userData, g_MapMenu_GetVisibleRect_vector, nullptr);
 }

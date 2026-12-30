@@ -18,7 +18,7 @@ extern "C" char DAT_141a98de8[];
 extern "C" char DAT_141a98488[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_141139140(Struct_141139140_self* a1, char a2) {
+extern "C" void* sub_141139140(Struct_141139140_self* a1, char flags /* src: GUESS (high) */) {
     Struct_141139140_self* self = a1;
     self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_AllHitsCollector_vftable;
     int cap = self->unk14;
@@ -29,7 +29,7 @@ extern "C" void* sub_141139140(Struct_141139140_self* a1, char a2) {
     self->unk08 = 0;
     self->unk14 = 0x80000000u;
     self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x418);
     return self;
 }

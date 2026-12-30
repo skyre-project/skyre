@@ -29,37 +29,38 @@ static_assert(sizeof(Struct_1410d3a50_base) == 0x3028, "Struct_1410d3a50_base la
 extern "C" char hkpHeightFieldAgent_processCollision(long long, uintptr_t*, long long, long long, void*);  // 1410d3b80
 extern "C" char DAT_1418ea790[];
 
-extern "C" char sub_1410d3a50(long long a1, long long a2, hkpCdBody* a3, long long a4, hkpProcessCollisionOutput* a5) {
-    Struct_1410d3a50* base = (Struct_1410d3a50*)a5;
-    Struct_1410d3a50_v5* v5 = (Struct_1410d3a50_v5*)*(char**)base;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_1410d3a50(long long agent /* src: GUESS (medium) */, long long bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, long long collisionInput /* src: GUESS (medium) */, hkpProcessCollisionOutput* collisionOutput /* src: GUESS (medium) */) {
+    Struct_1410d3a50* base = (Struct_1410d3a50*)collisionOutput;
+    Struct_1410d3a50_v5* oldEnd = (Struct_1410d3a50_v5*)*(char**)base;
     float v6 = base->unk3030;
-    char v7 = hkpHeightFieldAgent_processCollision(a1, (uintptr_t*)a3, a2, a4, a5);
-    if ((uintptr_t)v5 < *(uintptr_t*)base) {
-        __m128* v8 = (__m128*)&v5->unk10;
+    char status = hkpHeightFieldAgent_processCollision(agent, (uintptr_t*)bodyA, bodyB, collisionInput, collisionOutput);
+    if ((uintptr_t)oldEnd < *(uintptr_t*)base) {
+        __m128* cursor = (__m128*)&oldEnd->unk10;
         do {
-            v8[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*v8, *v8, 0xFF), *v8), v8[-1]);
-            *v8 = _mm_xor_ps(*v8, *(__m128*)kMask_SSS0);
-            v8 += 3;
-        } while ((uintptr_t)((char*)v8 - 0x10) < *(uintptr_t*)base);
+            cursor[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*cursor, *cursor, 0xFF), *cursor), cursor[-1]);
+            *cursor = _mm_xor_ps(*cursor, *(__m128*)kMask_SSS0);
+            cursor += 3;
+        } while ((uintptr_t)((char*)cursor - 0x10) < *(uintptr_t*)base);
     }
     if (v6 != base->unk3030) {
         *(__m128*)((Struct_1410d3a50_base*)base)->unk3020 = _mm_xor_ps(*(__m128*)((Struct_1410d3a50_base*)base)->unk3020, *(__m128*)kMask_SSS0);
-        unsigned char v9 = ((char*)base)[0x3048];
-        v7 = ((char*)base)[0x3049];
+        unsigned char dimSwap = ((char*)base)[0x3048];
+        status = ((char*)base)[0x3049];
         ((char*)base)[0x304a] = (0x10 * (((char*)base)[0x304a] & 0xF)) | ((unsigned char)((char*)base)[0x304a] >> 4);
-        ((char*)base)[0x3049] = v9;
-        ((char*)base)[0x3048] = v7;
-        short v10 = base->unk3040;
-        long long v11 = (unsigned char)v7 - 1 + v9;
-        base->unk3040 = ((short*)(&base->unk3040))[v11];
-        ((short*)(&base->unk3040))[v11] = v10;
-        v7 = ((char*)base)[0x3048] & ((char*)base)[0x3049];
-        if ((unsigned char)v7 == 2) {
-            short v12 = base->unk3042;
-            v7 = base->unk3044;
+        ((char*)base)[0x3049] = dimSwap;
+        ((char*)base)[0x3048] = status;
+        short firstWord = base->unk3040;
+        long long swapIndex = (unsigned char)status - 1 + dimSwap;
+        base->unk3040 = ((short*)(&base->unk3040))[swapIndex];
+        ((short*)(&base->unk3040))[swapIndex] = firstWord;
+        status = ((char*)base)[0x3048] & ((char*)base)[0x3049];
+        if ((unsigned char)status == 2) {
+            short pairWord = base->unk3042;
+            status = base->unk3044;
             base->unk3042 = base->unk3044;
-            base->unk3044 = v12;
+            base->unk3044 = pairWord;
         }
     }
-    return v7;
+    return status;
 }

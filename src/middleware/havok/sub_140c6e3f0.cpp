@@ -27,6 +27,7 @@ extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5c
 extern "C" void sub_140ab5fe0(char* a, char* b, char* c);
 extern "C" char* hkString_strDup_a5d70(char* a, char* b);  // 140aa5d70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c6e3f0(Struct_140c6e3f0_a1* reader /* src: GUESS (low) */, int* text /* name src: FO4_PDB */) {
     struct Str {
         char* p;
@@ -34,34 +35,34 @@ extern "C" long long sub_140c6e3f0(Struct_140c6e3f0_a1* reader /* src: GUESS (lo
         int cap;
     };
     char buf[128];
-    int v3 = text[2] - text[0];
+    int textLen = text[2] - text[0];
     Str s;
     s.p = buf;
     s.len = 0;
     s.cap = 0x80000080;
-    if (v3 + 1 > 0x80) {
-        int c = v3 + 1;
+    if (textLen + 1 > 0x80) {
+        int c = textLen + 1;
         if (c < 0x100)
             c = 0x100;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&s, c, 1);
     }
-    const char* v7 = *(const char**)text;
-    s.len = v3 + 1;
-    hkString_strNcpy(s.p, (char*)v7, (char*)(long long)v3);
-    s.p[v3] = 0;
-    unsigned long long v9 = hkCachedHashMap_findKey_b5750((char**)&reader->unkE8, s.p);
-    bool v16;
-    hkCachedHashMap_isValid((char*)&reader->unkE8, (char*)&v16, (char*)v9);
-    long long v10;
-    if (v16) {
-        v10 = (long long)hkCachedHashMap_getKey((char*)&reader->unkE8, (char*)v9);
-        sub_140ab5fe0((char*)&reader->unkE8, (char*)v9, (char*)1);
+    const char* textBegin = *(const char**)text;
+    s.len = textLen + 1;
+    hkString_strNcpy(s.p, (char*)textBegin, (char*)(long long)textLen);
+    s.p[textLen] = 0;
+    unsigned long long slotIdx = hkCachedHashMap_findKey_b5750((char**)&reader->unkE8, s.p);
+    bool hasEntry;
+    hkCachedHashMap_isValid((char*)&reader->unkE8, (char*)&hasEntry, (char*)slotIdx);
+    long long internedStr;
+    if (hasEntry) {
+        internedStr = (long long)hkCachedHashMap_getKey((char*)&reader->unkE8, (char*)slotIdx);
+        sub_140ab5fe0((char*)&reader->unkE8, (char*)slotIdx, (char*)1);
     } else {
-        v10 = (long long)hkString_strDup_a5d70(s.p, hkContainerHeapAllocator_s_alloc);
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&reader->unkE8, (const char*)v10, (void*)1);
+        internedStr = (long long)hkString_strDup_a5d70(s.p, hkContainerHeapAllocator_s_alloc);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&reader->unkE8, (const char*)internedStr, (void*)1);
     }
     s.len = 0;
     if (s.cap >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(s.p, (unsigned int)s.cap & 0x3fffffffu);
-    return v10;
+    return internedStr;
 }

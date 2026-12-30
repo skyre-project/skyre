@@ -11,35 +11,36 @@ extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* msg);  // 140aaf000
 extern "C" void* DAT_14325a898;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c5f0f0(VariableIntArrayImplementation* self) {
     if (self->assigned) {
-        void* v11[4];
+        void* errStream[4];
         char assertBuf[512] /* name src: FO4_PDB */;
-        hkErrStream_ctor(v11, assertBuf, 0x200);
-        hkOstream_write_char_const((char*)v11,
+        hkErrStream_ctor(errStream, assertBuf, 0x200);
+        hkOstream_write_char_const((char*)errStream,
                                    "Converting DataObjectArray from 32-bit to 64-bit. If this is intended, always use 64-bit values");
         void* mgr = hkSingleton_hkError_s_instance;
         ((hkError*)mgr)->message(1, 0x3599e1edu, assertBuf, "Data\\Dict\\hkDataObjectDict.cpp", 0x517);
-        hkOstream_dtor_aeed0(v11);
+        hkOstream_dtor_aeed0(errStream);
     }
     int unk20 = self->int32ArraySize;
     long long result = (unsigned)(self->int64ArrayCapacityAndFlags & 0x3fffffff);
     if ((int)result < unk20) {
         int doubledSize = 2 * (int)result;
-        int v5 = unk20;
-        if (unk20 < doubledSize) v5 = doubledSize;
-        hkArrayUtil_reserve((void***)self->allocator, (ArrData*)&self->int64ArrayData, v5, 8);
+        int newCapacity = unk20;
+        if (unk20 < doubledSize) newCapacity = doubledSize;
+        hkArrayUtil_reserve((void***)self->allocator, (ArrData*)&self->int64ArrayData, newCapacity, 8);
     }
     self->int64ArraySize = unk20;
     unsigned long long copyIndex = 0;
     if ((int)self->int32ArraySize > 0) {
-        long long offset = 0, v8 = 0;
+        long long offset = 0, srcOffset = 0;
         do {
-            v8 += 4;
+            srcOffset += 4;
             copyIndex = (unsigned)((int)copyIndex + 1);
             offset += 8;
             result = (long long)self->int64ArrayData;
-            *(long long*)(offset + result - 8) = *(int*)((char*)self->int32ArrayData + v8 - 4);
+            *(long long*)(offset + result - 8) = *(int*)((char*)self->int32ArrayData + srcOffset - 4);
         } while ((int)copyIndex < (int)self->int32ArraySize);
     }
     int unk24 = self->int32ArrayCapacityAndFlags;

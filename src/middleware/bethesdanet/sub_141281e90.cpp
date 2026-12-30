@@ -12,7 +12,7 @@ struct LeaveGuard {
 };
 }
 
-extern "C" void sub_141281e90(char** a1) {
+extern "C" void sub_141281e90(char** source /* src: GUESS (low) */) {
     LeaveGuard g;
-    g.p = *a1;
+    g.p = *source;
 }

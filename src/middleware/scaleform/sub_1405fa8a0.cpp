@@ -29,16 +29,17 @@ struct Blob32 {
 };
 }
 
-extern "C" long long sub_1405fa8a0(int a1, long long key /* src: GUESS (medium) */, long long a3) {
-    // retail: ONE record at rsp+0x28 {tag +0, holder +8 (3 slots), holder +0x20 (4 slots)}; sub_1405fbe40 constructs all of it through &v7
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1405fa8a0(int requestKind /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */, long long responseCtx /* src: GUESS (medium) */) {
+    // retail: ONE record at rsp+0x28 {tag +0, holder +8 (3 slots), holder +0x20 (4 slots)}; sub_1405fbe40 constructs all of it through &recordTag
     struct {
         int v7;
         Blob24 v8;
         Blob32 v9;
     } rec7;
-    int& v7 = rec7.v7;
-    BSStringRecord_InitEmpty(&v7);
-    if (BNETRequestList_Take(((Struct_1405fa8a0_DAT_1432049c0*)g_pRequester)->unk08, (void*)key, &v7))
-        sub_1405f9920(g_pRequester, a1, &v7, (void*)a3);
+    int& recordTag = rec7.v7;
+    BSStringRecord_InitEmpty(&recordTag);
+    if (BNETRequestList_Take(((Struct_1405fa8a0_DAT_1432049c0*)g_pRequester)->unk08, (void*)key, &recordTag))
+        sub_1405f9920(g_pRequester, requestKind, &recordTag, (void*)responseCtx);
     return 0;
 }

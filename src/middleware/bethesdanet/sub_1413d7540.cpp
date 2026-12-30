@@ -85,7 +85,8 @@ struct UrlGuard {
 };
 }
 
-extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** a2, void** pair /* src: GUESS (medium) */, void** a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** session /* src: GUESS (medium) */, void** pair /* src: GUESS (medium) */, void** callback /* src: GUESS (medium) */) {
     {
         unsigned long long url[506];
         UrlGuard g{url};
@@ -97,10 +98,10 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** a2, void** pair /*
         bnet_Request_ctor_d39a0(self, 0xa, data, 2, 0, 0);
         self->unk00 = bnet_HttpRequest_void_t_vftable;
         JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-        self->unk23028 = a4[0];
-        self->unk23030 = a4[1];
-        a4[0] = 0;
-        a4[1] = 0;
+        self->unk23028 = callback[0];
+        self->unk23030 = callback[1];
+        callback[0] = 0;
+        callback[1] = 0;
         self->unk23038 = 0;
         bnet_Request_AddAgentHeader_4a520(self);
         void* accept = wstr_ApplicationJson;
@@ -109,25 +110,25 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** a2, void** pair /*
     self->unk00 = vtbl_141b0bcf8;
     bnet_Request_AddStandardHeaders(self);
 
-    SP v15 = {0, 0};
-    Struct_1413d7540_c* c = (Struct_1413d7540_c*)a2[1];
+    SP sessionCopy = {0, 0};
+    Struct_1413d7540_c* c = (Struct_1413d7540_c*)session[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_1413d7540_c*)a2[1];
+        c = (Struct_1413d7540_c*)session[1];
     }
-    v15.obj = a2[0];
-    v15.ctrl = c;
-    bnet_Request_AddSessionToken((Client*)self, v15, false);
+    sessionCopy.obj = session[0];
+    sessionCopy.ctrl = c;
+    bnet_Request_AddSessionToken((Client*)self, sessionCopy, false);
     bnet_Request_AddNumberHeader(self);
     bnet_Request_AddGameSessionHeader(self);
 
     SP v13 = {0, 0};
-    Struct_1413d7540_d* d = (Struct_1413d7540_d*)a2[1];
+    Struct_1413d7540_d* d = (Struct_1413d7540_d*)session[1];
     if (d) {
         _InterlockedIncrement((volatile long*)&d->unk08);
-        d = (Struct_1413d7540_d*)a2[1];
+        d = (Struct_1413d7540_d*)session[1];
     }
-    v13.obj = a2[0];
+    v13.obj = session[0];
     v13.ctrl = d;
     bnet_Request_AddPersistentUserIdHeader(self, &v13);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
@@ -138,7 +139,7 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** a2, void** pair /*
         bnet_TextBuffers_Clear(body);
     }
 
-    volatile long* rc = (volatile long*)a2[1];
+    volatile long* rc = (volatile long*)session[1];
     if (rc) {
         if (_InterlockedExchangeAdd(rc + 2, -1) == 1) {
             (*(void (**)(void*))(*(char**)rc))((void*)rc);

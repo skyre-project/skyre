@@ -23,7 +23,7 @@ struct Struct_defConst_v25 {
 };
 }
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
-extern "C" char GASMathCtorFunction_GlobalCtor(void* a1);  // 140db7e80
+extern "C" char GASMathCtorFunction_GlobalCtor(void* stateObject);  // 140db7e80
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -58,18 +58,18 @@ __forceinline void defConst(unsigned long long* a1, long long* a2, const char* n
 }
 }
 
-extern "C" unsigned long long* sub_140db7490(GASMathCtorFunction* a1, long long* str /* src: GUESS (medium) */) {
-    GASCFunctionObject_ctor_16080((void**)a1, (void**)str, (void*)GASMathCtorFunction_GlobalCtor);
-    ((unsigned long long*)a1)[0] = (unsigned long long)DAT_141a34498;
-    a1->unk20 = (unsigned long long)DAT_141a34520;
-    defConst((unsigned long long*)a1, str, "E", 1, 0x4005BF0A8B145769ULL);
-    defConst((unsigned long long*)a1, str, "LN2", 3, 0x3FE62E42FEFA39EFULL);
-    defConst((unsigned long long*)a1, str, "LOG2E", 5, 0x3FF71547652B82FEULL);
-    defConst((unsigned long long*)a1, str, "LN10", 4, 0x40026BB1BBB55516ULL);
-    defConst((unsigned long long*)a1, str, "LOG10E", 6, 0x3FDBCB7B1526E50EULL);
-    defConst((unsigned long long*)a1, str, "PI", 2, 0x400921FB54442D18ULL);
-    defConst((unsigned long long*)a1, str, "SQRT1_2", 7, 0x3FE6A09E667F3BCDULL);
-    defConst((unsigned long long*)a1, str, "SQRT2", 5, 0x3FF6A09E667F3BCDULL);
-    GASNameFunction_AddConstMembers((void**)&a1->unk20, str, (long long*)DAT_141a34050, 7);
-    return (unsigned long long*)a1;
+extern "C" unsigned long long* sub_140db7490(GASMathCtorFunction* mathCtorFunction /* src: GUESS (high) */, long long* str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)mathCtorFunction, (void**)str, (void*)GASMathCtorFunction_GlobalCtor);
+    ((unsigned long long*)mathCtorFunction)[0] = (unsigned long long)DAT_141a34498;
+    mathCtorFunction->unk20 = (unsigned long long)DAT_141a34520;
+    defConst((unsigned long long*)mathCtorFunction, str, "E", 1, 0x4005BF0A8B145769ULL);
+    defConst((unsigned long long*)mathCtorFunction, str, "LN2", 3, 0x3FE62E42FEFA39EFULL);
+    defConst((unsigned long long*)mathCtorFunction, str, "LOG2E", 5, 0x3FF71547652B82FEULL);
+    defConst((unsigned long long*)mathCtorFunction, str, "LN10", 4, 0x40026BB1BBB55516ULL);
+    defConst((unsigned long long*)mathCtorFunction, str, "LOG10E", 6, 0x3FDBCB7B1526E50EULL);
+    defConst((unsigned long long*)mathCtorFunction, str, "PI", 2, 0x400921FB54442D18ULL);
+    defConst((unsigned long long*)mathCtorFunction, str, "SQRT1_2", 7, 0x3FE6A09E667F3BCDULL);
+    defConst((unsigned long long*)mathCtorFunction, str, "SQRT2", 5, 0x3FF6A09E667F3BCDULL);
+    GASNameFunction_AddConstMembers((void**)&mathCtorFunction->unk20, str, (long long*)DAT_141a34050, 7);
+    return (unsigned long long*)mathCtorFunction;
 }

@@ -14,12 +14,13 @@ extern "C" void* std_Destroy_range_a32d0(void* p, char* first, char* last);  // 
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412a1970(void* p) {
-    Struct_1412a1970_a1* a1 = (Struct_1412a1970_a1*)p;
-    if (((unsigned long long*)a1)[0] == ((unsigned long long*)a1)[1]) {
+    Struct_1412a1970_a1* self = (Struct_1412a1970_a1*)p;
+    if (((unsigned long long*)self)[0] == ((unsigned long long*)self)[1]) {
         unsigned long long i = 0;
-        if (((unsigned long long*)a1)[3]) {
-            char* b = (char*)&a1->unk78;
+        if (((unsigned long long*)self)[3]) {
+            char* b = (char*)&self->unk78;
             do {
                 if (*b)
                     *b = 0;
@@ -36,22 +37,22 @@ extern "C" void sub_1412a1970(void* p) {
                 }
                 ++i;
                 b += 0x60;
-            } while (i < ((unsigned long long*)a1)[3]);
+            } while (i < ((unsigned long long*)self)[3]);
         }
     } else {
-        std_Destroy_range_a32d0(p, (char*)((unsigned long long*)a1)[0], (char*)((unsigned long long*)a1)[1]);
-        ((unsigned long long*)a1)[1] = ((unsigned long long*)a1)[0];
+        std_Destroy_range_a32d0(p, (char*)((unsigned long long*)self)[0], (char*)((unsigned long long*)self)[1]);
+        ((unsigned long long*)self)[1] = ((unsigned long long*)self)[0];
     }
-    ((unsigned long long*)a1)[3] = 0;
-    if (((unsigned long long*)a1)[0]) {
-        std_Destroy_range_a32d0(p, (char*)((unsigned long long*)a1)[0], (char*)((unsigned long long*)a1)[1]);
+    ((unsigned long long*)self)[3] = 0;
+    if (((unsigned long long*)self)[0]) {
+        std_Destroy_range_a32d0(p, (char*)((unsigned long long*)self)[0], (char*)((unsigned long long*)self)[1]);
         if (g_bnet_ModDetails_dtor_pItem) {
             void* f = g_bnet_ModDetails_dtor_ptr;
             if (f)
-                ((void (*)(void*))f)((void*)((unsigned long long*)a1)[0]);
+                ((void (*)(void*))f)((void*)((unsigned long long*)self)[0]);
         }
-        ((unsigned long long*)a1)[0] = 0;
-        ((unsigned long long*)a1)[1] = 0;
-        ((unsigned long long*)a1)[2] = 0;
+        ((unsigned long long*)self)[0] = 0;
+        ((unsigned long long*)self)[1] = 0;
+        ((unsigned long long*)self)[2] = 0;
     }
 }

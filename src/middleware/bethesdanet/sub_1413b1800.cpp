@@ -13,14 +13,14 @@ struct Rec {
 
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Session_ExternalAuthRequest_ctor(void* self, void* a2, void* rec, void* callback);  // 141435330
-extern "C" void bnet_DeleteSessionTokenRequest_b1960(char* a1);  // 1413b1960
+extern "C" void bnet_DeleteSessionTokenRequest_b1960(char* self);  // 1413b1960
 
-extern "C" void** sub_1413b1800(void** a1, void* a2, unsigned int* providerPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+extern "C" void** sub_1413b1800(void** out /* src: GUESS (low) */, void* a2, unsigned int* providerPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* v = g_bnet_ModDetails_dtor_pItem(0x23048);
     Rec r;
     r.d = *providerPtr;
     r.b = 1;
-    *a1 = bnet_Session_ExternalAuthRequest_ctor(v, a2, &r, callback);
-    a1[1] = (void*)bnet_DeleteSessionTokenRequest_b1960;
-    return a1;
+    *out = bnet_Session_ExternalAuthRequest_ctor(v, a2, &r, callback);
+    out[1] = (void*)bnet_DeleteSessionTokenRequest_b1960;
+    return out;
 }

@@ -2,7 +2,7 @@
 // sub_1413d8790: calls sub_1413d8550(a1, 0x3000000000000, a2) and returns a1
 extern "C" void bnet_MakeOperation_AndQueueCallback_d8550(void* a1, unsigned long long tag, void* a2);  // 1413d8550
 
-extern "C" void* sub_1413d8790(void* a1, void* a2) {
-    bnet_MakeOperation_AndQueueCallback_d8550(a1, 0x3000000000000ULL, a2);
-    return a1;
+extern "C" void* sub_1413d8790(void* self /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+    bnet_MakeOperation_AndQueueCallback_d8550(self, 0x3000000000000ULL, callback);
+    return self;
 }

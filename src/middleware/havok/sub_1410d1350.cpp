@@ -17,9 +17,9 @@ extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 
-extern "C" void** sub_1410d1350(hkbBehaviorInfo* a1) {
-    char* data = (char*)a1->idToNamePairs.data;
-    int i = a1->idToNamePairs.size - 1;
+extern "C" void** sub_1410d1350(hkbBehaviorInfo* self /* src: GUESS (medium) */) {
+    char* data = (char*)self->idToNamePairs.data;
+    int i = self->idToNamePairs.size - 1;
     if (i >= 0) {
         char* e = (char*)ARRAY_ELEMENT(Struct_hkbBehaviorInfo_idToNamePairs_data_el, data, i);
         do {
@@ -29,17 +29,17 @@ extern "C" void** sub_1410d1350(hkbBehaviorInfo* a1) {
             --i;
         } while (i >= 0);
     }
-    unsigned cap = a1->idToNamePairs.capacityAndFlags;
-    a1->idToNamePairs.size = 0;
+    unsigned cap = self->idToNamePairs.capacityAndFlags;
+    self->idToNamePairs.size = 0;
     if ((int)cap >= 0) {
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->idToNamePairs.data, 0x18u * (cap & 0x3fffffffu));
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->idToNamePairs.data, 0x18u * (cap & 0x3fffffffu));
     }
-    a1->idToNamePairs.data = 0;
-    a1->idToNamePairs.capacityAndFlags = 0x80000000u;
-    hkbBehaviorGraphData* obj = a1->data;
+    self->idToNamePairs.data = 0;
+    self->idToNamePairs.capacityAndFlags = 0x80000000u;
+    hkbBehaviorGraphData* obj = self->data;
     if (obj)
         hkReferencedObject_RemoveReference((RefObj*)obj);
-    a1->data = 0;
-    *(void**)a1 = hkBaseObject_vftable;
+    self->data = 0;
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

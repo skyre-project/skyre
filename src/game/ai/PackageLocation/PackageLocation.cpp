@@ -462,6 +462,7 @@ void PackageLocation::Copy(PackageLocation* src /* src: GUESS (high) */, char fo
 }
 
 // sub_1404a3f00  name: PackageLocation::AllocateLocation  // src: COMMONLIB (vtable slot 0x1: const IAIWorldLocation* AllocateLocation(AIWorldLocationContext* a_context) override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1404a3f00 -- evaluate one AI world-location node (a1: kind byte at +8, amount dword at +0xc, argument at
 //   +0x10) against the context context ({0: ref, 1: quest-ish owner, 2: quest}) and return the resulting location
 //   object (0 when nothing resolved). Alloc tag 0x73 for the duration. Per kind:
@@ -517,15 +518,15 @@ void* PackageLocation::AllocateLocation(Struct_1404a3f00* context /* src: GUESS 
         char* obj = (char*)context->unk00;  // src: GUESS (medium)
         unsigned char ok = ((TESObjectREFR*)obj)->GetEditorLocation2((unsigned int*)s.v46, (unsigned int*)s.v44, (void**)&s.out, nullptr);
         if (ok && s.out) {
-            TESObjectCELL* p3c = 0;  // src: GUESS (medium)
+            TESObjectCELL* interiorCell = 0;  // src: GUESS (medium)
             TESWorldSpace* other = 0;  // src: GUESS (medium)
             if (s.out[0x1A] == 0x3C)
-                p3c = (TESObjectCELL*)s.out;
+                interiorCell = (TESObjectCELL*)s.out;
             else
                 other = (TESWorldSpace*)s.out;
             float amt = amount_of((char*)this);  // src: GUESS (medium)
             float m = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(amt), _mm_set_ss(fAIDistanceRadiusMinLocation)));  // src: GUESS (medium)
-            r = BGSAIWorldLocationPointRadius_Create_48ee0((unsigned*)s.v46, p3c, other, m, *(int*)&s.v44[2]);
+            r = BGSAIWorldLocationPointRadius_Create_48ee0((unsigned*)s.v46, interiorCell, other, m, *(int*)&s.v44[2]);
         }
         break;
     }

@@ -116,7 +116,7 @@ extern "C" unsigned long long* GFxValue_ctor_fcc30(unsigned long long* pair, uns
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* o);  // 140cf6c80
 extern "C" void GRefCountImplCore_dtor_f3100(char* o);  // 140cf3100
 extern "C" unsigned int GFxCharacter_GetVersion(char* self);  // 140d35710
-extern "C" void GFxEditTextCharacter_ResetBlink(char* self, long long enable, long long a3);  // 140d991e0
+extern "C" void GFxEditTextCharacter_ResetBlink(char* self, long long enable, long long bitFourFlag);  // 140d991e0
 extern "C" void GFxTextDocView_SetTextFormat(char* self, char* obj, unsigned long long key, long long adj);  // 140e50030
 extern "C" void* GFxTextFormat_assign(void* self, void* src);  // 140d8e400
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(void* self, void* src);  // 140e45180
@@ -141,7 +141,7 @@ extern "C" char GFxEditTextCharacter_ParseRestrict(char* self, char** s);  // 14
 extern "C" long long GFxTextEditorKit_InvalidateSelectionColors(char* self);  // 140e52240
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 extern "C" char GFxTextFilter_LoadFilterDesc(char* self, char* filter);  // 140e02ee0
-extern "C" char GFxASCharacter_SetMember(long long* a1, long long a2, long long* a3, char* a4, long long a5);  // 140d37740
+extern "C" char GFxASCharacter_SetMember(long long* character, long long environment, long long* nameStr, char* newValue, long long propFlags);  // 140d37740
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t n);  // 1415a97ec: memcpy
 extern "C" float crt_fmodf(float x, float y);  // 1415a988e: fmodf
 extern "C" float crt_cosf(float x);  // 1415a98e8: cosf
@@ -267,9 +267,10 @@ void setFilters(char* self, char* a2, char* val) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d99c20(GFxEditTextCharacter* a1, GASEnvironment* a2, GASString* a3, GASValue* src /* src: GUESS (medium) */, GASPropFlags* a5) {
     char* self = (char*)a1 - 0x98;
-    long long arg5 = (long long)a5;
+    long long propFlags = (long long)a5;
     u32 id = GFxASCharacter_GetStandardMemberConstant((long long*)self, (long long*)a3);
     alignas(16) char val[0x20];
     GASValue_ctor_0b700(val, (char*)src);
@@ -982,7 +983,7 @@ dirty:
     markDirty(self);
     goto ret1;
 dflt: {
-    char r = GFxASCharacter_SetMember((long long*)a1, (long long)a2, (long long*)a3, val, arg5);
+    char r = GFxASCharacter_SetMember((long long*)a1, (long long)a2, (long long*)a3, val, propFlags);
     GASValue_dtor(val);
     return r;
 }

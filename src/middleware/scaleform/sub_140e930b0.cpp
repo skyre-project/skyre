@@ -9,23 +9,24 @@ struct Struct_140e930b0_blk_el {
     unsigned char unk00[0xC];  // 00
 };
 }
-extern "C" void sub_140e930b0(Struct_140e8db10* a1, unsigned int a2, unsigned int a3) {
-    if (a2 < a3) {
-        unsigned int n = a3 - a2;
-        unsigned long long i = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e930b0(Struct_140e8db10* tessellator /* src: GUESS (medium) */, unsigned int fromIdx /* src: GUESS (medium) */, unsigned int toIdx /* src: GUESS (medium) */) {
+    if (fromIdx < toIdx) {
+        unsigned int n = toIdx - fromIdx;
+        unsigned long long i = fromIdx;
         do {
             unsigned long long lo = i & 0x3f;
             unsigned long long blk = i >> 6;
             ++i;
-            unsigned int* pair = (unsigned int*)&((Struct_140e930b0_blk_el*)(((char**)a1->unk188)[blk]))[lo];
-            unsigned int* remap = (unsigned int*)a1->unk158;
-            char* tab = (char*)a1->unk128;
-            unsigned long long* p1 = &((unsigned long long*)tab)[(unsigned long long)remap[pair[1]]];
-            unsigned long long* p0 = &((unsigned long long*)tab)[(unsigned long long)remap[pair[0]]];
-            unsigned long long t = *p1;
-            *p1 = *p0;
-            *p0 = t;
-            remap = (unsigned int*)a1->unk158;
+            unsigned int* pair = (unsigned int*)&((Struct_140e930b0_blk_el*)(((char**)tessellator->unk188)[blk]))[lo];
+            unsigned int* remap = (unsigned int*)tessellator->unk158;
+            char* tab = (char*)tessellator->unk128;
+            unsigned long long* rightCell = &((unsigned long long*)tab)[(unsigned long long)remap[pair[1]]];
+            unsigned long long* leftCell = &((unsigned long long*)tab)[(unsigned long long)remap[pair[0]]];
+            unsigned long long t = *rightCell;
+            *rightCell = *leftCell;
+            *leftCell = t;
+            remap = (unsigned int*)tessellator->unk158;
             unsigned int* r1 = remap + pair[1];
             unsigned int* r0 = remap + pair[0];
             unsigned int u = *r0;

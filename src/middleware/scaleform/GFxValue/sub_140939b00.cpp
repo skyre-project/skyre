@@ -21,7 +21,7 @@ struct VObj;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void ClearArrayEntries(void* arrayBase, unsigned int start, unsigned int count);  // 14093c860
-extern "C" __int64 BSTArray_GFxValue_ConstructElements(__int64* a1, unsigned int start, unsigned int numElements);  // 14093c910
+extern "C" __int64 BSTArray_GFxValue_ConstructElements(__int64* elements, unsigned int start, unsigned int numElements);  // 14093c910
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" bool GFxValue_ObjectInterface_AttachMovie(void* pObj, void* pThis, void* pVal, const char* sym, const char* name, unsigned int depth, const void* initArgs);  // 140cf3ba0
@@ -92,11 +92,11 @@ struct ArrayHeader {
 
 }  // namespace
 
-extern "C" void sub_140939b00(FloatingQuestMarker* a1) {
-    if ((a1->root.type & 0x8F) != 8)
+extern "C" void sub_140939b00(FloatingQuestMarker* marker /* src: GUESS (medium) */) {
+    if ((marker->root.type & 0x8F) != 8)
         return;
 
-    ArrayHeader* arr = (ArrayHeader*)&a1->markerClips;
+    ArrayHeader* arr = (ArrayHeader*)&marker->markerClips;
     unsigned int curSize = arr->size;
     if (curSize != 0x30) {
         unsigned int curCap = arr->cap;
@@ -128,70 +128,70 @@ after_resize:
     GFxValue brX;
     GFxValue brY;
 
-    if (GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "TopLeftRefX", (char*)&tlX, (a1->root.type & 0x8F) == 8) &&
-        GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "TopLeftRefY", (char*)&tlY, (a1->root.type & 0x8F) == 8) &&
-        GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "BottomRightRefX", (char*)&brX, (a1->root.type & 0x8F) == 8) &&
-        GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "BottomRightRefY", (char*)&brY, (a1->root.type & 0x8F) == 8)) {
+    if (GFxValue_ObjectInterface_GetMember((void**)marker->root.objectInterface, (VObj*)marker->root.value, "TopLeftRefX", (char*)&tlX, (marker->root.type & 0x8F) == 8) &&
+        GFxValue_ObjectInterface_GetMember((void**)marker->root.objectInterface, (VObj*)marker->root.value, "TopLeftRefY", (char*)&tlY, (marker->root.type & 0x8F) == 8) &&
+        GFxValue_ObjectInterface_GetMember((void**)marker->root.objectInterface, (VObj*)marker->root.value, "BottomRightRefX", (char*)&brX, (marker->root.type & 0x8F) == 8) &&
+        GFxValue_ObjectInterface_GetMember((void**)marker->root.objectInterface, (VObj*)marker->root.value, "BottomRightRefY", (char*)&brY, (marker->root.type & 0x8F) == 8)) {
         double dTlX = tlX.NValue;
         float fTlX = dTlX;
-        a1->markerMinX = fTlX;
+        marker->markerMinX = fTlX;
 
         float fTlY = tlY.NValue;
-        *(float*)&a1->unk2C = fTlY;
+        *(float*)&marker->unk2C = fTlY;
 
         double dBrX = brX.NValue;
         float fBrX = dBrX;
-        a1->markerMaxX = fBrX;
-        *(float*)&a1->unk34 = fTlY;
-        *(float*)&a1->unk38 = fTlX;
+        marker->markerMaxX = fBrX;
+        *(float*)&marker->unk34 = fTlY;
+        *(float*)&marker->unk38 = fTlX;
 
         double dBrY = brY.NValue;
         float fBrY = dBrY;
-        *(float*)&a1->unk3C = fBrY;
-        *(float*)&a1->unk40 = fBrX;
-        *(float*)&a1->unk44 = fBrY;
-        *(float*)&a1->unk48 = fTlX;
-        a1->markerMinY = fTlY;
-        *(float*)&a1->unk50 = fTlX;
-        a1->markerMaxY = fBrY;
-        *(float*)&a1->unk58 = fBrX;
-        *(float*)&a1->unk5C = fTlY;
-        *(float*)&a1->unk60 = fBrX;
-        *(float*)&a1->unk64 = fBrY;
+        *(float*)&marker->unk3C = fBrY;
+        *(float*)&marker->unk40 = fBrX;
+        *(float*)&marker->unk44 = fBrY;
+        *(float*)&marker->unk48 = fTlX;
+        marker->markerMinY = fTlY;
+        *(float*)&marker->unk50 = fTlX;
+        marker->markerMaxY = fBrY;
+        *(float*)&marker->unk58 = fBrX;
+        *(float*)&marker->unk5C = fTlY;
+        *(float*)&marker->unk60 = fBrX;
+        *(float*)&marker->unk64 = fBrY;
 
-        *(float*)&a1->unk68 = (dBrX - dTlX) * 0.5 + dTlX;
-        *(float*)&a1->unk6C = (dBrY - tlY.NValue) * 0.5 + tlY.NValue;
+        *(float*)&marker->unk68 = (dBrX - dTlX) * 0.5 + dTlX;
+        *(float*)&marker->unk6C = (dBrY - tlY.NValue) * 0.5 + tlY.NValue;
 
         char rectBuf[16];
-        void* view = a1->view;
+        void* view = marker->view;
         (*(void(__fastcall**)(void*, char*))(*(char**)view + 0xF8))(view, rectBuf);
-        a1->unk70 = ((Struct_140939b00_rectBuf*)rectBuf)->unk00;
-        a1->unk74 = ((Struct_140939b00_rectBuf*)rectBuf)->unk04;
-        a1->screenRight = ((Struct_140939b00_rectBuf*)rectBuf)->unk08;
-        a1->screenBottom = ((Struct_140939b00_rectBuf*)rectBuf)->unk0C;
+        marker->unk70 = ((Struct_140939b00_rectBuf*)rectBuf)->unk00;
+        marker->unk74 = ((Struct_140939b00_rectBuf*)rectBuf)->unk04;
+        marker->screenRight = ((Struct_140939b00_rectBuf*)rectBuf)->unk08;
+        marker->screenBottom = ((Struct_140939b00_rectBuf*)rectBuf)->unk0C;
     } else {
-        *(unsigned int*)&a1->markerMinX = 0x42C80000;
-        *(unsigned int*)&*(float*)&a1->unk2C = 0x42C80000;
-        *(unsigned int*)&a1->markerMaxX = 0x44938000;
-        *(unsigned int*)&*(float*)&a1->unk34 = 0x42C80000;
-        *(unsigned int*)&*(float*)&a1->unk38 = 0x42C80000;
-        *(unsigned int*)&*(float*)&a1->unk3C = 0x441B0000;
-        *(unsigned int*)&*(float*)&a1->unk40 = 0x44938000;
-        *(unsigned int*)&*(float*)&a1->unk44 = 0x441B0000;
-        *(unsigned int*)&*(float*)&a1->unk48 = 0x42C80000;
-        *(unsigned int*)&a1->markerMinY = 0x42C80000;
-        *(unsigned int*)&*(float*)&a1->unk50 = 0x42C80000;
-        *(unsigned int*)&a1->markerMaxY = 0x441B0000;
-        *(unsigned int*)&*(float*)&a1->unk58 = 0x44938000;
-        *(unsigned int*)&*(float*)&a1->unk5C = 0x42C80000;
-        *(unsigned int*)&*(float*)&a1->unk60 = 0x44938000;
-        *(unsigned int*)&*(float*)&a1->unk64 = 0x441B0000;
-        *(unsigned int*)&*(float*)&a1->unk68 = 0x44200000;
-        *(unsigned int*)&*(float*)&a1->unk6C = 0x43B40000;
-        *(unsigned int*)&a1->unk70 = 0;
-        *(unsigned int*)&a1->unk74 = 0;
-        *(unsigned int*)&a1->screenRight = 0x44A00000;
-        *(unsigned int*)&a1->screenBottom = 0x44340000;
+        *(unsigned int*)&marker->markerMinX = 0x42C80000;
+        *(unsigned int*)&*(float*)&marker->unk2C = 0x42C80000;
+        *(unsigned int*)&marker->markerMaxX = 0x44938000;
+        *(unsigned int*)&*(float*)&marker->unk34 = 0x42C80000;
+        *(unsigned int*)&*(float*)&marker->unk38 = 0x42C80000;
+        *(unsigned int*)&*(float*)&marker->unk3C = 0x441B0000;
+        *(unsigned int*)&*(float*)&marker->unk40 = 0x44938000;
+        *(unsigned int*)&*(float*)&marker->unk44 = 0x441B0000;
+        *(unsigned int*)&*(float*)&marker->unk48 = 0x42C80000;
+        *(unsigned int*)&marker->markerMinY = 0x42C80000;
+        *(unsigned int*)&*(float*)&marker->unk50 = 0x42C80000;
+        *(unsigned int*)&marker->markerMaxY = 0x441B0000;
+        *(unsigned int*)&*(float*)&marker->unk58 = 0x44938000;
+        *(unsigned int*)&*(float*)&marker->unk5C = 0x42C80000;
+        *(unsigned int*)&*(float*)&marker->unk60 = 0x44938000;
+        *(unsigned int*)&*(float*)&marker->unk64 = 0x441B0000;
+        *(unsigned int*)&*(float*)&marker->unk68 = 0x44200000;
+        *(unsigned int*)&*(float*)&marker->unk6C = 0x43B40000;
+        *(unsigned int*)&marker->unk70 = 0;
+        *(unsigned int*)&marker->unk74 = 0;
+        *(unsigned int*)&marker->screenRight = 0x44A00000;
+        *(unsigned int*)&marker->screenBottom = 0x44340000;
     }
 
     DisplayInfo dinfo;
@@ -200,7 +200,7 @@ after_resize:
         crt_sprintf_s_18990(buf, 0x10, "target%i", i);
         GFxValue targetVal;
         GFxValue instVal;
-        GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "FloatingQuestMarkerInstance", (char*)&instVal, (a1->root.type & 0x8F) == 8);
+        GFxValue_ObjectInterface_GetMember((void**)marker->root.objectInterface, (VObj*)marker->root.value, "FloatingQuestMarkerInstance", (char*)&instVal, (marker->root.type & 0x8F) == 8);
         if ((instVal.Type & 0x8F) == 8) {
             GFxValue_ObjectInterface_AttachMovie(instVal.pObjectInterface, instVal.pData, &targetVal, "quest target_HUD", buf, 0xFFFFFFFF, nullptr);
             GFxValue_ObjectInterface_GetDisplayInfo((unsigned long long*)targetVal.pObjectInterface, targetVal.pData, (char*)&dinfo);
@@ -211,7 +211,7 @@ after_resize:
         }
     }
 
-    GFxValue_ObjectInterface_GetDisplayInfo((unsigned long long*)a1->root.objectInterface, (void*)a1->root.value, (char*)&dinfo);
-    a1->clipOriginX = dinfo.Vars[0];
-    a1->clipOriginY = dinfo.Vars[1];
+    GFxValue_ObjectInterface_GetDisplayInfo((unsigned long long*)marker->root.objectInterface, (void*)marker->root.value, (char*)&dinfo);
+    marker->clipOriginX = dinfo.Vars[0];
+    marker->clipOriginY = dinfo.Vars[1];
 }

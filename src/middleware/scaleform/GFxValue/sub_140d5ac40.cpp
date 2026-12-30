@@ -58,6 +58,7 @@ __forceinline void MMFree(void* p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d5ac40(GFxSprite* self) {
     bool zf = self->pMaskCharacter == nullptr;
     *(char**)self = DAT_141a2bb80;
@@ -83,12 +84,12 @@ LABEL_9: {
         if (!reloadedRootNode->unk10) {
             ((Struct_140d5ac40_unk00*)reloadedRootNode->unk00)->unk08 = reloadedRootNode->unk08;
             *(void**)reloadedRootNode->unk08 = reloadedRootNode->unk00;
-            GFxMovieDefRootNode* v6 = self->pRootNode;
-            if (v6) {
-                char* unk30 = (char*)(void*)v6->pFontManager;
+            GFxMovieDefRootNode* nodeToFree = self->pRootNode;
+            if (nodeToFree) {
+                char* unk30 = (char*)(void*)nodeToFree->pFontManager;
                 if (unk30)
                     GRefCountNTSImpl_Release(unk30);
-                MMFree(v6);
+                MMFree(nodeToFree);
             }
         }
     }

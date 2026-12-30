@@ -113,7 +113,7 @@ extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d
 extern "C" unsigned long long JsonText_FromString(void* a1, const char* text);  // 141300150
 extern "C" void* JsonText_FromUInt64(void* a1, unsigned long long a2, void* a3, void* a4);  // 1413003d0
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
-extern "C" void JsonWriter_WriteKeyAndText(char* self, void* a2, void* text);  // 1413005f0
+extern "C" void JsonWriter_WriteKeyAndText(char* self, void* key, void* text);  // 1413005f0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 extern "C" char JsonWriter_BeginArray_Named(char* self, const char* text);  // 141300c80
 extern "C" long long JsonWriter_EndArray(long long* writer);  // 141300d40

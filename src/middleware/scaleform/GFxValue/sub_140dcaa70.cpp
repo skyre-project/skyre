@@ -138,60 +138,61 @@ __forceinline void strProp(char* a1, long long* a2, bool present, unsigned long 
 }
 }
 
-extern "C" void sub_140dcaa70(GASTextFormatObject* a1, GASStringContext* strings /* src: GUESS (low) */, GFxTextFormatRecord* src /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140dcaa70(GASTextFormatObject* textFormatObject /* src: GUESS (medium) */, GASStringContext* strings /* src: GUESS (low) */, GFxTextFormatRecord* src /* src: GUESS (medium) */) {
     unsigned flagsDw = 0;
-    Val v73;
-    GFxTextFormat_assign(&a1->TextFormat_RefCount, src);
+    Val defaultValue;
+    GFxTextFormat_assign(&textFormatObject->TextFormat_RefCount, src);
     unsigned char f42 = *(unsigned char*)&src->unk42;
-    v73.type = 1;
+    defaultValue.type = 1;
 
-    boolProp((char*)a1, (long long*)strings, (char*)src, (f42 >> 4) & 1, src->unk40 & 1, "bold", 4, &v73, &flagsDw);
-    boolProp((char*)a1, (long long*)strings, (char*)src, (*(unsigned char*)&src->unk42 >> 5) & 1, (src->unk40 >> 1) & 1, "italic",
-             6, &v73, &flagsDw);
-    boolProp((char*)a1, (long long*)strings, (char*)src, (*(unsigned char*)&src->unk42 & 0x40) != 0, (src->unk40 & 4) != 0,
-             "underline", 9, &v73, &flagsDw);
+    boolProp((char*)textFormatObject, (long long*)strings, (char*)src, (f42 >> 4) & 1, src->unk40 & 1, "bold", 4, &defaultValue, &flagsDw);
+    boolProp((char*)textFormatObject, (long long*)strings, (char*)src, (*(unsigned char*)&src->unk42 >> 5) & 1, (src->unk40 >> 1) & 1, "italic",
+             6, &defaultValue, &flagsDw);
+    boolProp((char*)textFormatObject, (long long*)strings, (char*)src, (*(unsigned char*)&src->unk42 & 0x40) != 0, (src->unk40 & 4) != 0,
+             "underline", 9, &defaultValue, &flagsDw);
     {
         bool present = (*(unsigned char*)&src->unk42 & 8) != 0;
         double v = 0;
         if (present)
             v = (float)(int)src->unk3E / 20.0f;
-        numProp((char*)a1, (long long*)strings, present, v, "size", 4, &v73, &flagsDw);
+        numProp((char*)textFormatObject, (long long*)strings, present, v, "size", 4, &defaultValue, &flagsDw);
     }
     {
         bool present = (*(unsigned char*)&src->unk42 & 4) != 0;
         unsigned long long tagged = 0;
         if (present)
             tagged = *(unsigned long long*)GFxTextFormat_GetFontList((char*)src);
-        strProp((char*)a1, (long long*)strings, present, &tagged, "font", 4, &v73, &flagsDw);
+        strProp((char*)textFormatObject, (long long*)strings, present, &tagged, "font", 4, &defaultValue, &flagsDw);
     }
     {
         bool present = (*(unsigned char*)&src->unk42 & 1) != 0;
         double v = 0;
         if (present)
             v = (double)(long long)(unsigned long long)(src->unk38 & 0xffffff);
-        numProp((char*)a1, (long long*)strings, present, v, "color", 5, &v73, &flagsDw);
+        numProp((char*)textFormatObject, (long long*)strings, present, v, "color", 5, &defaultValue, &flagsDw);
     }
     {
         bool present = (*(unsigned char*)&src->unk42 & 2) != 0;
         double v = 0;
         if (present)
             v = (float)(int)(short)src->unk3C / 20.0f;
-        numProp((char*)a1, (long long*)strings, present, v, "letterSpacing", 0xd, &v73, &flagsDw);
+        numProp((char*)textFormatObject, (long long*)strings, present, v, "letterSpacing", 0xd, &defaultValue, &flagsDw);
     }
     {
         bool present = *(char*)&src->unk42 < 0;
-        boolProp((char*)a1, (long long*)strings, (char*)src, present, (src->unk40 & 8) != 0, "kerning", 7, &v73, &flagsDw);
+        boolProp((char*)textFormatObject, (long long*)strings, (char*)src, present, (src->unk40 & 8) != 0, "kerning", 7, &defaultValue, &flagsDw);
     }
     {
         bool present = (src->unk42 & 0x100) != 0 && GString_GetLength(&src->unk18);
-        strProp((char*)a1, (long long*)strings, present, &src->unk18, "url", 3, &v73, &flagsDw);
+        strProp((char*)textFormatObject, (long long*)strings, present, &src->unk18, "url", 3, &defaultValue, &flagsDw);
     }
     if ((*(unsigned char*)&strings->pContext->GFxExtensions) == 1) {
         bool present = (*(unsigned char*)&src->unk42 & 1) != 0;
         double v = 0;
         if (present)
             v = (double)((Struct_140dcaa70_a3*)src)->unk3B * 100.0 / 255.0;
-        numProp((char*)a1, (long long*)strings, present, v, "alpha", 5, &v73, &flagsDw);
+        numProp((char*)textFormatObject, (long long*)strings, present, v, "alpha", 5, &defaultValue, &flagsDw);
     }
-    GASValue_dtor(&v73);
+    GASValue_dtor(&defaultValue);
 }

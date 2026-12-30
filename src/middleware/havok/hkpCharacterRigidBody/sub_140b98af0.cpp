@@ -232,7 +232,7 @@ extern "C" void hkLifoAllocator_slowBlockFree(void* self, char* ptr, int size); 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
 extern "C" void hkArrayUtil_reserve(void*** alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" char* hkpLinkedCollidable_GetCollisionEntriesAddress_03970(char* a);  // 140c03970
-extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, void* a2);  // 140c03870
+extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, void* dest);  // 140c03870
 extern "C" void hkSimplexSolverSolve(void* a1, void* a2);  // 140c2cf30
 
 namespace {
@@ -282,6 +282,7 @@ struct alignas(16) SolverIO {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepInfo /* src: LE_MAP */, Struct_140b98af0_a3* object /* src: GUESS (low) */) {
     profile("TtgetSupportInfo");
 
@@ -377,11 +378,11 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                             char* unk68 = (char*)contactManager->unk68;
                             long long pointOffset = 0x20LL * *(unsigned char*)((char*)contactManager->unk40 + propertyIndex);
                             supportPoint[0] = *(__m128*)&((Struct_140b98af0_unk68*)((char*)unk68 + pointOffset))->unk30[0];
-                            __m128 v41 = *(__m128*)&((Struct_140b98af0_unk68*)((char*)unk68 + pointOffset))->unk40[0];
-                            supportPoint[1] = v41;
+                            __m128 supportDirection = *(__m128*)&((Struct_140b98af0_unk68*)((char*)unk68 + pointOffset))->unk40[0];
+                            supportPoint[1] = supportDirection;
                             if (!isSelfFirst) {
-                                supportPoint[0] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v41, v41, 0xFF), v41), supportPoint[0]);
-                                supportPoint[1] = _mm_xor_ps(v41, *(const __m128*)kMask_SSS0);
+                                supportPoint[0] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(supportDirection, supportDirection, 0xFF), supportDirection), supportPoint[0]);
+                                supportPoint[1] = _mm_xor_ps(supportDirection, *(const __m128*)kMask_SSS0);
                             }
                             int reloadedSize = A.size;
                             if (reloadedSize == (int)(A.cap & 0x3FFFFFFF)) {
@@ -458,10 +459,10 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
     }
     D.size = numPlanes;
     if ((int)(A.cap & 0x3FFFFFFF) < count) {
-        int v63 = count;
+        int neededCap = count;
         if (count < 2 * (int)(A.cap & 0x3FFFFFFF))
-            v63 = 2 * (int)(A.cap & 0x3FFFFFFF);
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &A, v63, 0x40);
+            neededCap = 2 * (int)(A.cap & 0x3FFFFFFF);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &A, neededCap, 0x40);
     }
     A.size = count;
     hkSimplexSolverSolve(&io, &io.out0);
@@ -472,10 +473,10 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
          7) == 7) {
         result = 0;
     } else {
-        __m128 v127 = io.out1;
-        float velocitySquared = sum3(_mm_mul_ps(v127, v127));
+        __m128 solvedVelocity = io.out1;
+        float velocitySquared = sum3(_mm_mul_ps(solvedVelocity, solvedVelocity));
         if (velocitySquared >= *(float*)kFloat_0p001) {
-            float downProjection = sum3(_mm_mul_ps(v127, *(__m128*)&self->up));
+            float downProjection = sum3(_mm_mul_ps(solvedVelocity, *(__m128*)&self->up));
             float f = self->maxSlopeCosine;
             classification = !((velocitySquared * f) * f > (velocitySquared - downProjection * downProjection)) + 1;
         }
@@ -483,10 +484,10 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
         if (size <= 0) {
             result = 0;
         } else {
-            long long offset = 0, v70 = 0, planeUsedIndex = 0;
+            long long offset = 0, entryOffset = 0, planeUsedIndex = 0;
             do {
                 if (*(unsigned char*)(D.data + planeUsedIndex)) {
-                    __m128 normalProducts = _mm_mul_ps(*(__m128*)(A.data + v70), *(__m128*)&self->up);
+                    __m128 normalProducts = _mm_mul_ps(*(__m128*)(A.data + entryOffset), *(__m128*)&self->up);
                     if (sum3(normalProducts) > *(float*)DAT_1419f5584) {
                         if (object->unk08 == (int)(object->unk0C & 0x3FFFFFFF))
                             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, object, 0x30);
@@ -500,7 +501,7 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                     }
                 }
                 planeUsedIndex += 0x10;
-                v70 += 0x40;
+                entryOffset += 0x40;
                 offset += 0x30;
                 --size;
             } while (size);

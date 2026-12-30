@@ -3,6 +3,6 @@
 #include "skd_ints.h"
 extern "C" __int64 hkOArchive_writeArrayGeneric(__int64 self, void* p, unsigned int size, int flag);  // 140ab7c30
 
-extern "C" __int64 sub_140ab7a30(hkOArchive* a1, s64 a2) {
-    return hkOArchive_writeArrayGeneric((__int64)a1, &a2, 8, 1);
+extern "C" __int64 sub_140ab7a30(hkOArchive* self /* src: GUESS (high) */, s64 number /* src: GUESS (high) */) {
+    return hkOArchive_writeArrayGeneric((__int64)self, &number, 8, 1);
 }

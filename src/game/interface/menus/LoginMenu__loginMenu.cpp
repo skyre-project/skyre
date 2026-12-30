@@ -26,7 +26,7 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int type, IUIMessageData* data);  // 1401b47f0
 extern "C" void BNetAccountMenu_OnLoginError(unsigned error);  // 14057bcb0
 extern "C" void BNetAccountMenu_LogIn(void* user, void* pass);  // 14057c360
-extern "C" void BNetAccountMenu_ShowSpinner(long long a1);  // 14057ce90
+extern "C" void BNetAccountMenu_ShowSpinner(long long text);  // 14057ce90
 extern "C" unsigned char LoginMenu_StartLegalDocuments();  // 14057cf30
 extern "C" void LoginMenu_OnLegalDocumentAccepted(unsigned int error, void* a2, int documentId);  // 14057d090
 extern "C" void LoginMenu_OnCreateQuickAccountResult(void* result);  // 14057d800
@@ -39,7 +39,7 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" uint8_t ControlMap_SetTextEntryMode(ControlMap* obj, bool inc);  // 140cefd60
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(char* a);  // 140cf98b0
-extern "C" long long BSPlatform_BSBethesdaPlatform_Account_QuickCreate(char* a1, char* a2, char* a3);  // 1412538c0
+extern "C" long long BSPlatform_BSBethesdaPlatform_Account_QuickCreate(char* a1, char* accountName, char* a3);  // 1412538c0
 extern "C" long long BSPlatform_BSBethesdaPlatform_AcceptLegalDocument(char* self, unsigned int document, char* onResult);  // 141253e00
 extern "C" char* BSPlatform_BSBNetAccountInfo_ctor(char* self);  // 14125be30
 extern "C" void QuickAccountReq_AddLegalDocument(void* self, unsigned int a2);  // 14125bef0

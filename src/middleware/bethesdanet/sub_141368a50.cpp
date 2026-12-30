@@ -90,12 +90,12 @@ struct StreamBuf {
 }  // namespace
 
 extern "C" void FixedString_39_Append(Buf* self, const char* s, unsigned long long n);  // 141270740
-extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
+extern "C" void FixedString_Append_70a00(long long* target, long long from, unsigned long long size);  // 141270a00
 extern "C" void* bnet_Construct_bnet_Url_AppendSearchParams_d2010(void* a1, const char* searchParams, void* query);  // 1413d2010
 extern "C" void bnet_Url_AppendParameter(void* a, const char* unused, const char* c);  // 1413e5fe0
 extern "C" void bnet_Url_AppendQuery(void* a1, const char* text, long long* list);  // 1413e6020
 extern "C" long long ListWriter_EndList(char* self);  // 1414061c0
-extern "C" void bnet_QueryArray_Open(void* a1);  // 141406210
+extern "C" void bnet_QueryArray_Open(void* self);  // 141406210
 extern "C" void sub_1414062c0(void* a1, char* text);
 extern "C" void bnet_Url_AppendListItem(void* a1, void* a2, uint8_t a3);  // 141406350
 

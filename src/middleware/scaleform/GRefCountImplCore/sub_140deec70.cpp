@@ -35,14 +35,15 @@ static_assert(sizeof(Struct_140deec70_s) == 0x8, "Struct_140deec70_s layout");
 }
 extern "C" GImageInfoBase* GFxFillStyle_GetImageInfo(void* p, GFxDisplayContext*);  // 140e054f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140deec70(Struct_140deec70* s, GFxDisplayContext* context /* src: GUESS (medium) */, void* style /* src: GUESS (medium) */, void* mtx /* src: GUESS (medium) */) {
     if (s->unk148) {
         GImageInfoBase* imageInfo = GFxFillStyle_GetImageInfo(style, context);
         if (imageInfo) {
-            void* v9 = imageInfo->vtbl->GetTexture(imageInfo, *(void**)(((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->unk18));
+            void* textureHandle = imageInfo->vtbl->GetTexture(imageInfo, *(void**)(((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->unk18));
             int r[4];
             ((void (*)(GImageInfoBase*, int*))imageInfo->vtbl->GetRect)(imageInfo, r);
-            if ((r[2] - r[0]) * (r[3] - r[1]) && s->unk150 != v9) {
+            if ((r[2] - r[0]) * (r[3] - r[1]) && s->unk150 != textureHandle) {
                 float rectWidth = r[2] - r[0];
                 float scaleU = rectWidth / (float)imageInfo->vtbl->GetWidth(imageInfo);
                 float rectHeight = r[3] - r[1];
@@ -68,11 +69,11 @@ extern "C" void sub_140deec70(Struct_140deec70* s, GFxDisplayContext* context /*
                     *(float*)((char*)s + 4 * sliceOffset + 0x1C) = scaledRightU + offsetU;
                     *(float*)((char*)s + 4 * sliceOffset + 0x20) = lastV;
                 }
-                s->unk150 = v9;
+                s->unk150 = textureHandle;
             }
             char* X = ((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->unk18;
             (*(void (**)(void*, void*, unsigned, unsigned, unsigned, void*, void*, long long))(*(char**)X + 0x130))(
-                X, ((Struct_140deec70_s*)s)->unk04, s->unk148, 0u, s->unk148, v9, mtx, 0LL);
+                X, ((Struct_140deec70_s*)s)->unk04, s->unk148, 0u, s->unk148, textureHandle, mtx, 0LL);
         }
     }
 }

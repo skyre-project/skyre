@@ -23,12 +23,12 @@ extern "C" char DAT_14217baf8[];
 extern "C" char DAT_14217e940[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1412ca950(char* unusedArg /* src: GUESS (low) */, unsigned long long* a2) {
-    unsigned long long v7 = a2[0];
-    unsigned long long key = a2[2];
+extern "C" long long sub_1412ca950(char* unusedArg /* src: GUESS (low) */, unsigned long long* completion /* src: GUESS (medium) */) {
+    unsigned long long requestId = completion[0];
+    unsigned long long key = completion[2];
     int k[2];
-    k[0] = ((int*)a2)[6];
-    k[1] = ((int*)a2)[7];
+    k[0] = ((int*)completion)[6];
+    k[1] = ((int*)completion)[7];
     char firstText[528];
     // splitlocal_fix: retail stack record rsp+0x260..0x478 {v10 +0x0, v11 +0x210} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x0 + 0x220];
@@ -38,23 +38,23 @@ extern "C" long long sub_1412ca950(char* unusedArg /* src: GUESS (low) */, unsig
     using slf_v10_t1 = volatile unsigned long long;
     slf_v10_t1& statusCode = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x0 + 0x210);
     static_assert(sizeof(slf_v10_t1) <= 0x8, "splitlocal_fix: v11 overruns its retail slot");
-    FixedString_511_FixedString_Move(firstText, (char*)(a2 + 4));
-    FixedString_511_FixedString_Move(secondText, (char*)(a2 + 0x46));
-    statusCode = a2[0x88];
-    ((void (*)(unsigned long long, unsigned long long, int*))BSPlatform_LogOperationResult_Stripped)(v7, key, k);
-    void* result = BSPlatform_BSAsyncRequestMap_Find(v7);
+    FixedString_511_FixedString_Move(firstText, (char*)(completion + 4));
+    FixedString_511_FixedString_Move(secondText, (char*)(completion + 0x46));
+    statusCode = completion[0x88];
+    ((void (*)(unsigned long long, unsigned long long, int*))BSPlatform_LogOperationResult_Stripped)(requestId, key, k);
+    void* result = BSPlatform_BSAsyncRequestMap_Find(requestId);
     if (result) {
         Struct_1412ca950_v4* typedRequest = (Struct_1412ca950_v4*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
         if (typedRequest) {
             int status = BSPlatform_GetBNetResultFromError(key);
             char* unk80 = typedRequest->unk80;
             if (unk80) {
-                unsigned long long copy = v7;
+                unsigned long long copy = requestId;
                 int savedStatus = status;
                 (*(void (**)(char*, int*, unsigned long long*))(*(char**)unk80 + 0x10))(unk80, &savedStatus, &copy);
             }
         }
-        return BSPlatform_BSAsyncRequestMap_Remove(v7);
+        return BSPlatform_BSAsyncRequestMap_Remove(requestId);
     }
     return (long long)result;
 }

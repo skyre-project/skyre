@@ -4,8 +4,8 @@
 #include <windows.h>
 #include <intrin.h>
 extern "C" void bnet_SecureSocket_StartTask(void*, void*, void*, void*, void*, void*);  // 141480100
-extern "C" void* sub_141486f30(__int64** a1, void* out /* src: GUESS (low) */, __m128i* bufferPtr /* src: GUESS (medium) */, __int64* jobQueue /* src: GUESS (medium) */, __int64 timeout /* src: GUESS (medium) */, __int64 onDone /* src: GUESS (medium) */) {
+extern "C" void* sub_141486f30(__int64** socketRef /* src: GUESS (medium) */, void* out /* src: GUESS (low) */, __m128i* bufferPtr /* src: GUESS (medium) */, __int64* jobQueue /* src: GUESS (medium) */, __int64 timeout /* src: GUESS (medium) */, __int64 onDone /* src: GUESS (medium) */) {
     __m128i bufferCopy = _mm_loadu_si128(bufferPtr);
-    bnet_SecureSocket_StartTask(*a1, out, &bufferCopy, jobQueue, (void*)timeout, (void*)onDone);
+    bnet_SecureSocket_StartTask(*socketRef, out, &bufferCopy, jobQueue, (void*)timeout, (void*)onDone);
     return out;
 }

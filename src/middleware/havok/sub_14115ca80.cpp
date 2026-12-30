@@ -5,9 +5,9 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a995f8[];
 
-extern "C" void* sub_14115ca80(hkKdTreeBundleCastCollector* a1, char a2) {
-    *(void**)a1 = hkKdTreeBundleCastCollector_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void* sub_14115ca80(hkKdTreeBundleCastCollector* bundleCollector /* src: GUESS (medium) */, char dtorFlags /* src: GUESS (medium) */) {
+    *(void**)bundleCollector = hkKdTreeBundleCastCollector_vftable;
+    if ((dtorFlags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(bundleCollector, 8);
+    return bundleCollector;
 }

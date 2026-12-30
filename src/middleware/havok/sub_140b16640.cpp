@@ -11,14 +11,15 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" hkbKeyframeBonesModifier* hkbKeyframeBonesModifier_ctor(hkbKeyframeBonesModifier* a, hkbKeyframeBonesModifier* b);  // 140b15ee0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbKeyframeBonesModifier* sub_140b16640(hkbKeyframeBonesModifier* mod /* src: GUESS (medium) */) {
-    hkbBoneIndexArray* v2 = mod->keyframedBonesList;
-    if (mod->variableBindingSet || (v2 && v2->variableBindingSet)) {
+    hkbBoneIndexArray* boneList = mod->keyframedBonesList;
+    if (mod->variableBindingSet || (boneList && boneList->variableBindingSet)) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mm = tls->heap;
-        hkbKeyframeBonesModifier* v5 = (hkbKeyframeBonesModifier*)mm->blockAlloc(0x68u);
-        v5->memSizeAndFlags = 0x68;
-        return hkbKeyframeBonesModifier_ctor(v5, mod);
+        hkbKeyframeBonesModifier* clone = (hkbKeyframeBonesModifier*)mm->blockAlloc(0x68u);
+        clone->memSizeAndFlags = 0x68;
+        return hkbKeyframeBonesModifier_ctor(clone, mod);
     } else {
         mod->cloneState = 3;
         mod->AddReference();

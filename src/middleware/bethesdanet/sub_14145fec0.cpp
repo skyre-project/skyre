@@ -72,7 +72,7 @@ extern "C" void DestroyObject_6b750(void* callable);  // 14146b750: destroys it
 extern "C" void sub_141481210(void* object, void* source, void* z, void* request);
 
 extern "C" Struct_14145fec0_pair* sub_14145fec0(Struct_14145fec0_pair* out /* src: GUESS (high) */, void* tag /* src: GUESS (low) */,
-                                                char* a1 /* src: GUESS (low) */, void* z /* src: GUESS (low) */,
+                                                char* source /* src: GUESS (low) */, void* z /* src: GUESS (low) */,
                                                 void** pA1 /* src: GUESS (low) */) {
     (void)tag;
     void* memory = g_bnet_ModDetails_dtor_pItem(0x30);
@@ -108,7 +108,7 @@ extern "C" Struct_14145fec0_pair* sub_14145fec0(Struct_14145fec0_pair* out /* sr
     block->objectVtbl2 = vtbl_141b1c970;
 
     Struct_14145fec0_block* plain = (Struct_14145fec0_block*)memory;
-    sub_141481210(&plain->unk20, a1 + 0x18, z, &request);
+    sub_141481210(&plain->unk20, source + 0x18, z, &request);
 
     if (request.buffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

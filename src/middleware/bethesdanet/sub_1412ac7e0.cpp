@@ -17,17 +17,18 @@ extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void sub_1412ac7e0(Struct_1412ac7e0_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1412ac7e0(Struct_1412ac7e0_a1* block /* src: GUESS (medium) */) {
     try {
-        void* v2 = (void*)((__int64*)a1)[7];
-        if (v2) {
+        void* dataPtr = (void*)((__int64*)block)[7];
+        if (dataPtr) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v2, false);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(dataPtr, false);
         }
-        FreeBlockAndNull((void**)&a1->unk28);
-        FreeBlockAndNull((void**)&a1->unk18);
-        FreeBlockAndNull((void**)&a1->unk08);
+        FreeBlockAndNull((void**)&block->unk28);
+        FreeBlockAndNull((void**)&block->unk18);
+        FreeBlockAndNull((void**)&block->unk08);
     } catch (...) {
         throw;
     }

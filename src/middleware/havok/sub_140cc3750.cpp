@@ -20,9 +20,10 @@ static_assert(sizeof(Struct_140cc3750_a1) == 0x48, "Struct_140cc3750_a1 layout")
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
 extern "C" __int64 hkGskAgentUtil_processCollisionNoTim(void* a, void* b, void* c, void* d, void* e, void* f, int g, void* h);  // 140c9a890
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140cc3750(__m128* self, hkpCdBody* bodyA, hkpCdBody* bodyB, __int64 input, int explicitlyAllowNewPoint, hkpProcessCollisionOutput* result) {
-    __m128 v11;
-    __m128 v14;
+    __m128 outNormal;
+    __m128 outPoint;
     __int64 inputPack[6];
     char buffer[104];
     inputPack[0] = (__int64)bodyA;
@@ -33,5 +34,5 @@ extern "C" __int64 sub_140cc3750(__m128* self, hkpCdBody* bodyA, hkpCdBody* body
     __int64 unk10 = (long long)bodyA->motion;
     __int64 transformB = (long long)bodyB->motion;
     hkTransform_setMulInverseMul_a4460((__m128*)buffer, (const __m128*)unk10, (const __m128*)transformB);
-    return hkGskAgentUtil_processCollisionNoTim(inputPack, &v14, &v11, ((Struct_140cc3750_a1*)self)->unk18, ((Struct_140cc3750_a1*)self)->unk40, ((Struct_140cc3750_a1*)self)->unk30, explicitlyAllowNewPoint, result);
+    return hkGskAgentUtil_processCollisionNoTim(inputPack, &outPoint, &outNormal, ((Struct_140cc3750_a1*)self)->unk18, ((Struct_140cc3750_a1*)self)->unk40, ((Struct_140cc3750_a1*)self)->unk30, explicitlyAllowNewPoint, result);
 }

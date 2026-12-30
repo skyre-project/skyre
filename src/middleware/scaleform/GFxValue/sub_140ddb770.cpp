@@ -22,13 +22,13 @@ struct Struct_140ddb770_v9 {
 };
 static_assert(sizeof(Struct_140ddb770_v9) == 0xF0, "Struct_140ddb770_v9 layout");
 }
-extern "C" __int64 sub_140ddb770(GFxButtonCharacter* self, bool a2) {
+extern "C" __int64 sub_140ddb770(GFxButtonCharacter* self, bool visibleFlag /* src: GUESS (medium) */) {
     unsigned flags = *(unsigned int*)&self->unkE8;
-    flags = a2 ? (flags | 1u) : (flags & 0xFFFFFFFEu);
+    flags = visibleFlag ? (flags | 1u) : (flags & 0xFFFFFFFEu);
     *(unsigned int*)&self->unkE8 = flags;
     Struct_140ddb770_result* result = (Struct_140ddb770_result*)((char* (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
     if (result) {
-        bool skipDisplay = !a2 && (result->unk25E0 & 0x800u) != 0;
+        bool skipDisplay = !visibleFlag && (result->unk25E0 & 0x800u) != 0;
         if (skipDisplay != ((*(unsigned int*)&self->unkE8 & 8u) != 0)) {
             unsigned newFlags = *(unsigned int*)&self->unkE8 | 8u;
             if (!skipDisplay)

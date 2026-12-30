@@ -8,16 +8,16 @@ extern "C" void* bnet_BethesdaNetClientHandle_Release(char* a);  // 1414188c0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14138ba40(char* a1) {
+extern "C" void* sub_14138ba40(char* self /* src: GUESS (medium) */) {
     void* result = 0;
-    if (a1) {
+    if (self) {
         try {
-            sub_1414189b0(a1);
-            result = bnet_BethesdaNetClientHandle_Release(a1);
+            sub_1414189b0(self);
+            result = bnet_BethesdaNetClientHandle_Release(self);
             if (g_bnet_ModDetails_dtor_pItem) {
                 result = g_bnet_ModDetails_dtor_ptr;
                 if (g_bnet_ModDetails_dtor_ptr)
-                    return ((void* (*)(char*))g_bnet_ModDetails_dtor_ptr)(a1);
+                    return ((void* (*)(char*))g_bnet_ModDetails_dtor_ptr)(self);
             }
         } catch (...) {
             throw;

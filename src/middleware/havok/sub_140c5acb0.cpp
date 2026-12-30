@@ -23,6 +23,7 @@ struct Out140c5acb0 {
 };
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140c5acb0(hkDataObject__Value* self) {
     hkDataObjectImpl* unk00 = (hkDataObjectImpl*)(void*)self->impl;
     if (!unk00)
@@ -30,7 +31,7 @@ extern "C" unsigned int sub_140c5acb0(hkDataObject__Value* self) {
     hkDataClassImpl* dataClassImpl = unk00->getClass();
     long long unk08 = (long long)(void*)self->name;
     Out140c5acb0 o = {};
-    unsigned int v6 = dataClassImpl->getMemberIndexByName((const char*)unk08);
-    dataClassImpl->getMemberInfo(v6, &o);
+    unsigned int memberIdx = dataClassImpl->getMemberIndexByName((const char*)unk08);
+    dataClassImpl->getMemberInfo(memberIdx, &o);
     return o.r;
 }

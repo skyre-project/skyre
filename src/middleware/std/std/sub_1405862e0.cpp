@@ -10,16 +10,17 @@ extern "C" long long BNETRequester_StartRequest_f4680(void* obj, unsigned int si
 extern "C" void* DAT_1432049c0;
 extern "C" float DAT_143210e5c;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1405862e0() {
     struct Rec {
         FnPtr fn;
         int v;
     };
-    Rec v1;
-    v1.fn = BSPlatform_BSBethesdaPlatform_GetWalletBalanceAsync;
-    v1.v = 0;
+    Rec request;
+    request.fn = BSPlatform_BSBethesdaPlatform_GetWalletBalanceAsync;
+    request.v = 0;
     try {
-        BNETRequester_StartRequest_f4680(g_pRequester, 0x160, &v1, 0);
+        BNETRequester_StartRequest_f4680(g_pRequester, 0x160, &request, 0);
     } catch (...) {
         throw;
     }

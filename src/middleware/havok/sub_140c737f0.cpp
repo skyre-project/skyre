@@ -37,11 +37,11 @@ extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_clear(char* map)
 extern "C" void hkVersionPatchManager_UidFromClassVersion_dtor(char* self);  // 140c743a0
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 
-extern "C" void sub_140c737f0(hkVersionPatchManager* a1) {
-    a1->patchInfos.size = 0;
-    hkMapBase_unsigned_long_long_unsigned_long_long_clear((char*)&a1->patchIndexFromUid);
+extern "C" void sub_140c737f0(hkVersionPatchManager* manager /* src: GUESS (medium) */) {
+    manager->patchInfos.size = 0;
+    hkMapBase_unsigned_long_long_unsigned_long_long_clear((char*)&manager->patchIndexFromUid);
 
-    char* oldObj = (char*)a1->uidFromClassVersion;
+    char* oldObj = (char*)manager->uidFromClassVersion;
     if (oldObj) {
         hkVersionPatchManager_UidFromClassVersion_dtor(oldObj);
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -66,8 +66,8 @@ extern "C" void sub_140c737f0(hkVersionPatchManager* a1) {
         newObj->unk20 = 0;
         newObj->unk24 = 0x80000000u;
         hkCachedHashMap_ctor_b5560((void**)&newObj->unk28);
-        a1->uidFromClassVersion = newObj;
+        manager->uidFromClassVersion = newObj;
     } else {
-        a1->uidFromClassVersion = nullptr;
+        manager->uidFromClassVersion = nullptr;
     }
 }

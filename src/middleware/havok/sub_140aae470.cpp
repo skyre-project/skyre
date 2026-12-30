@@ -9,9 +9,10 @@ extern "C" char DAT_1420bce00[];
 
 struct Opaque_140aae470_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140aae470_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140aae470(Opaque_140aae470_a1* self, int position, Opaque_140aae470_a3* a3, int length) {
-    int v4 = length;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140aae470(Opaque_140aae470_a1* self, int position, Opaque_140aae470_a3* text /* src: GUESS (medium) */, int length) {
+    int textLen = length;
     if (length < 0)
-        v4 = hkString_strLen(a3);
-    hkArrayBase_char_insertAt(self, hkContainerTempAllocator_s_alloc, (void*)(uintptr_t)(unsigned int)position, a3, v4);
+        textLen = hkString_strLen(text);
+    hkArrayBase_char_insertAt(self, hkContainerTempAllocator_s_alloc, (void*)(uintptr_t)(unsigned int)position, text, textLen);
 }

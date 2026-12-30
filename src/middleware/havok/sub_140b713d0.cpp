@@ -8,7 +8,7 @@ extern "C" char DAT_1420bce08[];
 
 struct Opaque_140b713d0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b713d0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140b713d0(Opaque_140b713d0_a1* object /* src: GUESS (low) */, __m128* a2, Opaque_140b713d0_a3* val /* src: GUESS (medium) */) {
-    __m128 v = *a2;
+extern "C" long long sub_140b713d0(Opaque_140b713d0_a1* object /* src: GUESS (low) */, __m128* key /* src: GUESS (medium) */, Opaque_140b713d0_a3* val /* src: GUESS (medium) */) {
+    __m128 v = *key;
     return BSTScatterTable_Insert_71400(object, hkContainerHeapAllocator_s_alloc, &v, val);
 }

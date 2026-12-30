@@ -11,10 +11,10 @@ struct Struct_14134d950_a1 {
 static_assert(sizeof(Struct_14134d950_a1) == 0x10, "Struct_14134d950_a1 layout");
 }
 extern "C" void bnet_DeleteObject_09e30();  // 141309e30
-extern "C" void* sub_14134d950(Struct_14134d950_a1* self, long long* a2) {
+extern "C" void* sub_14134d950(Struct_14134d950_a1* self, long long* source /* src: GUESS (high) */) {
     try {
-        long long v = *a2;
-        *a2 = 0;
+        long long v = *source;
+        *source = 0;
         *(long long*)self = v;
         *(void (**)())self->unk08 = bnet_DeleteObject_09e30;
         return self;

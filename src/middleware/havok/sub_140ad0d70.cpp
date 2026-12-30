@@ -83,7 +83,7 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 extern "C" int hkbBindable_copyVariablesToMembers(char* self, void* arg, bool only);  // 140adba30
 
-extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* a2, bool only /* src: GUESS (medium) */) {
+extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* ctx /* src: GUESS (medium) */, bool only /* src: GUESS (medium) */) {
     Struct_140ad0d70_tls* tls = (Struct_140ad0d70_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad0d70_rec* rec = (Struct_140ad0d70_rec*)tls->unk08;
     if ((char*)rec < (char*)tls->unk18) {
@@ -91,7 +91,7 @@ extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* a2, 
         rec->unk08 = __rdtsc();
         tls->unk08 = &rec->unk10;
     }
-    char* saved = (char*)a2->unk08;
+    char* saved = (char*)ctx->unk08;
     if (self->variableValueSet.unk00) {
         long long n = self->activeNodes->unk08;
         if (n > 0) {
@@ -99,14 +99,14 @@ extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* a2, 
             do {
                 char* base = *(char**)(self->activeNodes);
                 char* obj = ((Struct_140ad0d70_base*)((char*)base + off))->unk58;
-                a2->unk08 = ((Struct_140ad0d70_base*)((char*)base + off))->unk60;
-                hkbBindable_copyVariablesToMembers(obj, a2, only);
+                ctx->unk08 = ((Struct_140ad0d70_base*)((char*)base + off))->unk60;
+                hkbBindable_copyVariablesToMembers(obj, ctx, only);
                 off += 0x90;
                 --n;
             } while (n);
         }
     }
-    a2->unk08 = saved;
+    ctx->unk08 = saved;
     Struct_140ad0d70_result* result = (Struct_140ad0d70_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad0d70_rec2* rec2 = (Struct_140ad0d70_rec2*)result->unk08;
     if ((char*)rec2 < (char*)result->unk18) {

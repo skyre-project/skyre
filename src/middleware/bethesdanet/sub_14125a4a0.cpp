@@ -11,8 +11,8 @@ extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 
-extern "C" void sub_14125a4a0(void* unusedArg /* src: GUESS (low) */, bool a2, const char* msg /* src: GUESS (low) */) {
-    if (!a2 && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+extern "C" void sub_14125a4a0(void* unusedArg /* src: GUESS (low) */, bool condition /* src: GUESS (medium) */, const char* msg /* src: GUESS (low) */) {
+    if (!condition && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
         if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(uintptr_t)3,
                                                "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",

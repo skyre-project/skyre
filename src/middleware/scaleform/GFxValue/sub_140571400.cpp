@@ -59,6 +59,7 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) */, Struct_140571400* pargs) {
     Pair pval;
     pval.h = 0;
@@ -74,9 +75,9 @@ extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) *
         SName sName;
         sName.s = 0;
         sName.n = 0;
-        void* v8 = (pval.f & 0x40) ? *(void**)pval.p : pval.p;
-        const char* v9 = str_Empty_19;
-        if (sub_1405f69e0(g_pRequester, 0x6b, v8, &sName)) {
+        void* textureName = (pval.f & 0x40) ? *(void**)pval.p : pval.p;
+        const char* entryName = str_Empty_19;
+        if (sub_1405f69e0(g_pRequester, 0x6b, textureName, &sName)) {
             const char* requestName = str_Empty_19;
             if (sName.s)
                 requestName = sName.s;
@@ -85,8 +86,8 @@ extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) *
         void* finalName = (pval.f & 0x40) ? *(void**)pval.p : pval.p;
         if (sub_1405f69e0(g_pRequester, 0x6c, finalName, &sName)) {
             if (sName.s)
-                v9 = sName.s;
-            ImageLoader_DeleteEntryByName((char*)&menu->unk160, v9);
+                entryName = sName.s;
+            ImageLoader_DeleteEntryByName((char*)&menu->unk160, entryName);
         }
         Trip w;
         w.a = 0;
@@ -98,11 +99,11 @@ extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) *
         result = GFxValue_ObjectInterface_Invoke((void**)menu->unk50, menu->unk60, 0,
                                                  "onDataObjectChange", (char*)pargs, 1,
                                                  (menu->unk58 & 0x8f) == 8);
-        const char* v12 = sName.s;
-        if (v12) {
+        const char* ownedName = sName.s;
+        if (ownedName) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)v12, false);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)ownedName, false);
         }
     }
     return result;

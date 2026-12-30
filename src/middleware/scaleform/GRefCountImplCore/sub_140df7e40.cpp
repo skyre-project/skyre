@@ -25,6 +25,7 @@ extern "C" char DAT_141a3c328[];
 extern "C" char DAT_141a3c300[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxLoadProcess* sub_140df7e40(GFxLoadProcess* self, char flags) {
     *(char**)self = DAT_141a3c310;
     self->unk20 = DAT_141a3c328;
@@ -59,9 +60,9 @@ extern "C" GFxLoadProcess* sub_140df7e40(GFxLoadProcess* self, char flags) {
     } while (remaining);
     GFxExporterInfoImpl_dtor(&self->ProcessInfo_Header_ExporterInfo_SI_Format);
     GFxStream_dtor(&self->ProcessInfo_Stream___vftable);
-    GFxMovieDataDef__LoadTaskData* v11 = self->pLoadData;
-    if (v11)
-        RefCountImpl_Release(v11);
+    GFxMovieDataDef__LoadTaskData* pendingLoadData = self->pLoadData;
+    if (pendingLoadData)
+        RefCountImpl_Release(pendingLoadData);
     GFxMovieBindProcess* reloadedBindProcess = self->pBindProcess;
     if (reloadedBindProcess)
         RefCountImpl_Release(reloadedBindProcess);

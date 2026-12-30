@@ -70,6 +70,7 @@ struct Cons {
 
 struct Opaque_1410a2190_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410a2190_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1410a2190(__m128i* self, Opaque_1410a2190_a2* constraints, Opaque_1410a2190_a3* root, float timestep) {
     Struct_1410a2190_Value* Value = (Struct_1410a2190_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410a2190_v7* unk08 = (Struct_1410a2190_v7*)Value->unk08;
@@ -100,13 +101,13 @@ extern "C" unsigned long long sub_1410a2190(__m128i* self, Opaque_1410a2190_a2* 
     hkpConstraintProjectorInternal_project(&c, constraints, root, timestep);
     Struct_1410a2190_v13* monitorStream = (Struct_1410a2190_v13*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410a2190_v14* monitorEntry = (Struct_1410a2190_v14*)monitorStream->unk08;
-    unsigned long long v12;
+    unsigned long long endTimeWord;
     if ((char*)monitorEntry < (char*)monitorStream->unk18) {
         monitorEntry->unk00 = str_Et;
         unsigned long long endTimeStamp = __rdtsc();
-        v12 = (endTimeStamp >> 32) << 32;
+        endTimeWord = (endTimeStamp >> 32) << 32;
         monitorEntry->unk08 = endTimeStamp;
         monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
     }
-    return hkpConstraintProjectorInternal_dtor(&c, v12, monitorStream);
+    return hkpConstraintProjectorInternal_dtor(&c, endTimeWord, monitorStream);
 }

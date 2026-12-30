@@ -21,11 +21,12 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141465610(Struct_141465610_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     try {
         Tmp t;
-        void* v9 = self->unk08;
-        void** r = (void**)bnet_std_Functional_ctor_5d200(&t, &v9, buffer, room);
+        void* handler = self->unk08;
+        void** r = (void**)bnet_std_Functional_ctor_5d200(&t, &handler, buffer, room);
         out[0] = r[0];
         out[1] = r[1];
         r[0] = 0;

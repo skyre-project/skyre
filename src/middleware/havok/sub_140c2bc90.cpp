@@ -11,6 +11,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141820b98[];
 extern "C" DWORD DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkTagfileWriter* sub_140c2bc90(hkTagfileWriter* self, char flags) {
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -20,13 +21,13 @@ extern "C" hkTagfileWriter* sub_140c2bc90(hkTagfileWriter* self, char flags) {
         return self;
     }
     unsigned short sz = self->memSizeAndFlags;
-    unsigned int v4;
+    unsigned int blockSize;
     if (sz == 0xFFFF)
-        v4 = 0x10;
+        blockSize = 0x10;
     else
-        v4 = sz;
+        blockSize = sz;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, blockSize);
     return self;
 }

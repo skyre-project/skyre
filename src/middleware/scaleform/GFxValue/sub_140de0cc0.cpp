@@ -80,10 +80,10 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" char* GASFnCall_Arg(char* fnCall, int idx);  // 140d0c7f0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
-extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(char* self, char* environment, char a3, int blurMode);  // 140ddd540
+extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(char* self, char* environment, char filterFlags, int blurMode);  // 140ddd540
 extern "C" float crt_cosf(float x);  // 1415a98e8
 extern "C" float crt_sinf(float x);  // 1415a98ee
 
@@ -120,21 +120,22 @@ __forceinline void InitMemberProp(char* filter, char** psc, const char* name, si
 
 }  // namespace
 
-extern "C" void sub_140de0cc0(GASFnCall* a1) {
-    GASObjectInterface* thisPtr = (GASObjectInterface*)a1->ThisPtr;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140de0cc0(GASFnCall* fnCall /* src: GUESS (low) */) {
+    GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
     Struct_140de0cc0_obj* obj;
     if (thisPtr && ((unsigned int (*)(GASObjectInterface*))thisPtr->vtbl->GASObjectInterface_02)(thisPtr) == 0x27) {
-        char* raw = (char*)a1->ThisPtr;
+        char* raw = (char*)fnCall->ThisPtr;
         obj = (Struct_140de0cc0_obj*)(raw ? (raw - 0x20) : nullptr);
         if (obj)
             obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
     } else {
-        GASEnvironment* env = a1->Env;
+        GASEnvironment* env = fnCall->Env;
         GMemoryHeap* heap = (GMemoryHeap*)((void*)env->StringContext_pContext->pHeap);
         char* mem = (char*)heap->vtbl->Alloc_A(heap, 0x108, 0);
         obj = (Struct_140de0cc0_obj*)mem;
         if (mem) {
-            GASBitmapFilterObject_ctor(mem, (char*)a1->Env, 2, 2);
+            GASBitmapFilterObject_ctor(mem, (char*)fnCall->Env, 2, 2);
             obj->unk00 = vtbl_141a3a248;
             obj->unk20 = vtbl_141a3a290;
         } else {
@@ -142,7 +143,7 @@ extern "C" void sub_140de0cc0(GASFnCall* a1) {
         }
     }
 
-    GASValue_SetAsObject((char*)a1->Result, (char*)obj);
+    GASValue_SetAsObject((char*)fnCall->Result, (char*)obj);
 
     obj->unk6C = 0;
     UpdatePolar((char*)obj);
@@ -158,37 +159,37 @@ extern "C" void sub_140de0cc0(GASFnCall* a1) {
     *(uint32_t*)&obj->unk78 = 0x40C00000u;
     *(uint32_t*)&obj->unk90 = 0x40000000u;
 
-    if (a1->NArgs > 0) {
-        char* arg0 = GASFnCall_Arg((char*)a1, 0);
-        uint32_t col = GASValue_ToUInt32(arg0, (char*)a1->Env);
+    if (fnCall->NArgs > 0) {
+        char* colorArg = GASFnCall_Arg((char*)fnCall, 0);
+        uint32_t col = GASValue_ToUInt32(colorArg, (char*)fnCall->Env);
         uint8_t savedAlpha = ((Struct_140de0cc0_obj_2*)obj)->unk8B;
         obj->unk88 = col;
         ((Struct_140de0cc0_obj_2*)obj)->unk8B = savedAlpha;
 
-        if (a1->NArgs > 1) {
-            Val* arg1 = (Val*)GASFnCall_Arg((char*)a1, 1);
-            float alpha = GASValue_ToNumber(arg1, (char*)a1->Env);
+        if (fnCall->NArgs > 1) {
+            Val* alphaArg = (Val*)GASFnCall_Arg((char*)fnCall, 1);
+            float alpha = GASValue_ToNumber(alphaArg, (char*)fnCall->Env);
             ((Struct_140de0cc0_obj_2*)obj)->unk8B = (uint8_t)(int)(alpha * 255.0f);
 
-            if (a1->NArgs > 2) {
-                Val* arg2 = (Val*)GASFnCall_Arg((char*)a1, 2);
-                obj->unk74 = GASValue_ToNumber(arg2, (char*)a1->Env);
+            if (fnCall->NArgs > 2) {
+                Val* blurXArg = (Val*)GASFnCall_Arg((char*)fnCall, 2);
+                obj->unk74 = GASValue_ToNumber(blurXArg, (char*)fnCall->Env);
 
-                if (a1->NArgs > 3) {
-                    Val* arg3 = (Val*)GASFnCall_Arg((char*)a1, 3);
-                    obj->unk78 = GASValue_ToNumber(arg3, (char*)a1->Env);
+                if (fnCall->NArgs > 3) {
+                    Val* blurYArg = (Val*)GASFnCall_Arg((char*)fnCall, 3);
+                    obj->unk78 = GASValue_ToNumber(blurYArg, (char*)fnCall->Env);
 
-                    if (a1->NArgs > 4) {
-                        Val* arg4 = (Val*)GASFnCall_Arg((char*)a1, 4);
-                        obj->unk90 = GASValue_ToNumber(arg4, (char*)a1->Env);
+                    if (fnCall->NArgs > 4) {
+                        Val* strengthArg = (Val*)GASFnCall_Arg((char*)fnCall, 4);
+                        obj->unk90 = GASValue_ToNumber(strengthArg, (char*)fnCall->Env);
 
-                        if (a1->NArgs > 5) {
-                            Val* arg5 = (Val*)GASFnCall_Arg((char*)a1, 5);
-                            obj->unk7C = (uint32_t)(int64_t)GASValue_ToNumber(arg5, (char*)a1->Env);
+                        if (fnCall->NArgs > 5) {
+                            Val* qualityArg = (Val*)GASFnCall_Arg((char*)fnCall, 5);
+                            obj->unk7C = (uint32_t)(int64_t)GASValue_ToNumber(qualityArg, (char*)fnCall->Env);
 
-                            if (a1->NArgs > 6) {
-                                char* arg6 = GASFnCall_Arg((char*)a1, 6);
-                                bool inner = GASValue_ToBool(arg6, (long long)a1->Env);
+                            if (fnCall->NArgs > 6) {
+                                char* innerArg = GASFnCall_Arg((char*)fnCall, 6);
+                                bool inner = GASValue_ToBool(innerArg, (long long)fnCall->Env);
                                 uint32_t f70 = obj->unk70;
                                 if (inner)
                                     f70 |= 0x200u;
@@ -196,9 +197,9 @@ extern "C" void sub_140de0cc0(GASFnCall* a1) {
                                     f70 &= ~0x200u;
                                 obj->unk70 = f70;
 
-                                if (a1->NArgs > 7) {
-                                    char* arg7 = GASFnCall_Arg((char*)a1, 7);
-                                    bool ko = GASValue_ToBool(arg7, (long long)a1->Env);
+                                if (fnCall->NArgs > 7) {
+                                    char* knockoutArg = GASFnCall_Arg((char*)fnCall, 7);
+                                    bool ko = GASValue_ToBool(knockoutArg, (long long)fnCall->Env);
                                     uint8_t f68 = obj->unk68;
                                     uint32_t f70_2 = obj->unk70;
                                     if (ko) {
@@ -219,7 +220,7 @@ extern "C" void sub_140de0cc0(GASFnCall* a1) {
         }
     }
 
-    char** psc = (char**)&a1->Env->StringContext_pContext;
+    char** psc = (char**)&fnCall->Env->StringContext_pContext;
     GASVal val;
     char flags;
     Obj* strObj;

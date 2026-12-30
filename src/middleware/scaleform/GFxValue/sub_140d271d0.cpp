@@ -35,14 +35,15 @@ extern "C" void GArrayDataBase_unsigned_char_Reserve_2d810(void** self, void* ph
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
 extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* self, unsigned long long bytes);  // 140d818b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d271d0(Struct_140d271d0_a1* loadProcess /* src: GUESS (medium) */, int* tagInfo /* src: GUESS (medium) */, void* unusedArg2 /* src: GUESS (low) */, void* unusedArg3 /* src: GUESS (low) */) {
     Struct_140d271d0* stream = (Struct_140d271d0*)((unsigned long long*)loadProcess)[0x7D];
     if (!stream)
         stream = (Struct_140d271d0*)((unsigned long long*)loadProcess + 9);
     unsigned int unk4C = stream->unk4C;
-    int v6 = stream->unk50 - (int)unk4C;
+    int avail = stream->unk50 - (int)unk4C;
     stream->unk29 = 0;
-    if (v6 < 2) {
+    if (avail < 2) {
         GFxStream_PopulateBuffer(stream, 2);
         unk4C = stream->unk4C;
     }
@@ -69,16 +70,16 @@ extern "C" void sub_140d271d0(Struct_140d271d0_a1* loadProcess /* src: GUESS (me
     unsigned long long unk08 = (unsigned long long)vec->unk08;
     unsigned long long unk10 = (unsigned long long)vec->unk10;
     unsigned long long newSize = unk08 + 1;
-    unsigned long long v16;
+    unsigned long long newCap;
     if (newSize >= unk08) {
         if (newSize >= unk10) {
-            v16 = newSize + (newSize >> 2);
+            newCap = newSize + (newSize >> 2);
             goto do_resize;
         }
     } else if (newSize < (unk10 >> 1)) {
-        v16 = newSize;
+        newCap = newSize;
     do_resize:
-        GArrayDataBase_unsigned_char_Reserve_2d810((void**)vec, vec, v16);
+        GArrayDataBase_unsigned_char_Reserve_2d810((void**)vec, vec, newCap);
     }
     void** data = (void**)vec->unk00;
     vec->unk08 = (void*)newSize;

@@ -6,11 +6,11 @@
 extern "C" long long GASObject_Finalize_GC(void* self);  // 140d125c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140da04e0(GVClass_141a30860* a1) {
-    volatile int* rc = (volatile int*)a1->unk68;
+extern "C" long long sub_140da04e0(GVClass_141a30860* colorObject /* src: GUESS (medium) */) {
+    volatile int* rc = (volatile int*)colorObject->unk68;
     if (rc) {
         if (--(*rc) == 0)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(rc));
     }
-    return GASObject_Finalize_GC(a1);
+    return GASObject_Finalize_GC(colorObject);
 }

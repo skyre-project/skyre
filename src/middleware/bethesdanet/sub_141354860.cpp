@@ -28,8 +28,9 @@ struct Hdr {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_141354860(char* object /* src: GUESS (low) */) {
-    unsigned long long v3;
+    unsigned long long nameLength;
     void* result;
     Hdr s;
     unsigned long long agentStorage[1008];
@@ -40,8 +41,8 @@ extern "C" void* sub_141354860(char* object /* src: GUESS (low) */) {
     s.c = 0;
     s.d = 0;
     s.e = 0;
-    v3 = wcslen16(L"X-BNET-Agent");
-    FixedStringW_48_Append((long long*)&s, (const unsigned short*)L"X-BNET-Agent", v3);
+    nameLength = wcslen16(L"X-BNET-Agent");
+    FixedStringW_48_Append((long long*)&s, (const unsigned short*)L"X-BNET-Agent", nameLength);
     bnet_Request_AddHeader_49860(object, &s, (void*)r2);
     result = g_bnet_ModDetails_dtor_ptr;
     if (s.a) {

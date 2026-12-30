@@ -5,14 +5,14 @@ extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
 // Null-guarded dispatch: calls sub_141359ff0, then tail-calls the hook in DAT_143356370 if installed.
-extern "C" void* sub_141358cc0(void* a1) {
+extern "C" void* sub_141358cc0(void* self /* src: GUESS (medium) */) {
     void* result;
-    if (a1) {
-        result = bnet_Mods_GetCuratedListResponse_dtor(a1);
+    if (self) {
+        result = bnet_Mods_GetCuratedListResponse_dtor(self);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1);
+                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
         }
     }
     return result;

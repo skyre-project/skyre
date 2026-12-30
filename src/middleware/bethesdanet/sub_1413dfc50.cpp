@@ -32,7 +32,7 @@ extern "C" void bnet_HttpResponse_SetStatusClass(void* self, unsigned int v);  /
 extern "C" void bnet_HttpResponse_ParseHeaders(void* self, void* v);  // 1413e18c0
 extern "C" long long bnet_HttpResponse_GetCode(char* self);  // 1413e17e0
 
-extern "C" void* sub_1413dfc50(Struct_1413dfc50_self* self, void* vt, unsigned int a3, void* a4, void* text /* src: GUESS (medium) */, void* length /* src: GUESS (medium) */, void* a7) {
+extern "C" void* sub_1413dfc50(Struct_1413dfc50_self* self, void* vt, unsigned int a3, void* a4, void* text /* src: GUESS (medium) */, void* length /* src: GUESS (medium) */, void* seed /* src: GUESS (medium) */) {
     self->unk00 = vt;
     self->unk08 = 5;
     self->status = a3;
@@ -43,7 +43,7 @@ extern "C" void* sub_1413dfc50(Struct_1413dfc50_self* self, void* vt, unsigned i
     self->unk230 = 0;
     self->unk238 = 0;
     self->unk240 = 0;
-    bnet_JsonDocument_ctor(&self->unk648, text, length, a7);
+    bnet_JsonDocument_ctor(&self->unk648, text, length, seed);
     self->unk1E28 = text;
     self->context = length;
     bnet_HttpResponse_SetStatusClass(self, a3);

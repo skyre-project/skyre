@@ -19,6 +19,7 @@ extern "C" void* GetGlobal_34220();  // 140b34220
 extern "C" int hkString_strCmp(char* a, void* b);  // 140aa58f0
 extern "C" char DAT_1420c2888[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c3cf70(Struct_140c3cf70_packfileData* packfileData /* name src: FO4_PDB */, const char** errOut /* name src: FO4_PDB */) {
     struct Buf {
         unsigned a[10];
@@ -28,12 +29,12 @@ extern "C" int sub_140c3cf70(Struct_140c3cf70_packfileData* packfileData /* name
     } buf;
     if (packfileData) {
         hkString_memSet((char*)&buf, (char*)(uintptr_t)0xFFFFFFFFu, (char*)(uintptr_t)0x40u);
-        bool v5 = packfileData->unk00 == 0x57E0E057u;
+        bool magicOk = packfileData->unk00 == 0x57E0E057u;
         buf.a[0] = 0x57E0E057u;
         buf.a[1] = 0x10C0C010u;
         buf.b = 0;
         buf.c = 0;
-        if (v5 && packfileData->unk04 == 0x10C0C010u) {
+        if (magicOk && packfileData->unk04 == 0x10C0C010u) {
             if ((unsigned char)((char*)packfileData)[0x10] == (unsigned char)hkStructureLayout_HostLayoutRules[0]) {
                 if ((unsigned char)((char*)packfileData)[0x11] == (unsigned char)hkStructureLayout_HostLayoutRules[1]) {
                     if ((unsigned char)((char*)packfileData)[0x12] == (unsigned char)hkStructureLayout_HostLayoutRules[2]) {
@@ -49,8 +50,8 @@ extern "C" int sub_140c3cf70(Struct_140c3cf70_packfileData* packfileData /* name
                                     return 1;
                                 }
                             } else {
-                                void* v6 = GetGlobal_34220();
-                                if (!hkString_strCmp((char*)&packfileData->unk28, v6))
+                                void* factoryName = GetGlobal_34220();
+                                if (!hkString_strCmp((char*)&packfileData->unk28, factoryName))
                                     return 0;
                                 if (errOut) {
                                     *errOut = "Packfile contents are not up to date";

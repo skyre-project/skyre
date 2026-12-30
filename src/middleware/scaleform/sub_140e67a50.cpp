@@ -6,6 +6,7 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e67a50(Struct_140e67a50* self, Struct_140e67a50* pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
     void* unk00 = self->unk00;
     if (!newCapacity) {
@@ -19,14 +20,14 @@ extern "C" void sub_140e67a50(Struct_140e67a50* self, Struct_140e67a50* pheapAdd
         self->unk10 = (void*)alignedCapacity;
         return;
     }
-    unsigned long long v6 = (newCapacity + 3) & ~3ULL;
-    unsigned long long v7 = 2 * v6;
+    unsigned long long alignedCount = (newCapacity + 3) & ~3ULL;
+    unsigned long long byteCount = 2 * alignedCount;
     if (unk00) {
-        self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, v7);
-        self->unk10 = (void*)v6;
+        self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, byteCount);
+        self->unk10 = (void*)alignedCount;
         return;
     }
-    int v8 = 2;
-    self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, v7, &v8);
-    self->unk10 = (void*)v6;
+    int statId = 2;
+    self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, byteCount, &statId);
+    self->unk10 = (void*)alignedCount;
 }

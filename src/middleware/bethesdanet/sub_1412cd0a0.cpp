@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1412cd0a0_obj) == 0x4D0, "Struct_1412cd0a0_obj layou
 
 extern "C" char DAT_141ae0ce8[];
 extern "C" char DAT_141ae0d08[];
-extern "C" void* bnet_DeleteObject_cd390(void* a1);  // 1412cd390
+extern "C" void* bnet_DeleteObject_cd390(void* self);  // 1412cd390
 extern "C" void* (*DAT_143356368)(unsigned long long);
 
 namespace {
@@ -42,18 +42,19 @@ struct Slot {
 typedef long long* (*VCall)(void*, void*, void*, unsigned, int);
 }
 
-extern "C" long long* sub_1412cd0a0(long long* a1, long long* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_1412cd0a0(long long* dest /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
     Slot s1;
     Slot s2;
     Struct_1412cd0a0_obj* obj = (Struct_1412cd0a0_obj*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
-    long long callable = a2[1];
+    long long callable = source[1];
     long long* movedPair;
     unsigned char cleanupFlags;
     long long unk08;
     if (callable) {
-        char* p5 = (char*)callable;
-        movedPair = (*(VCall*)(*(char**)p5 + 0x10))(p5, &s2, &obj->unk18, 0x60, 0);
+        char* callablePtr = (char*)callable;
+        movedPair = (*(VCall*)(*(char**)callablePtr + 0x10))(callablePtr, &s2, &obj->unk18, 0x60, 0);
         cleanupFlags = 2;
         unk08 = *movedPair;
     } else {
@@ -82,10 +83,10 @@ extern "C" long long* sub_1412cd0a0(long long* a1, long long* a2) {
     obj->unk2C0 = 0;
     obj->unk4C0 = 0;
     obj->unk4C8 = 0;
-    obj->unk78 = a2[0xF];
-    obj->unk4C0 = a2[0x98];
+    obj->unk78 = source[0xF];
+    obj->unk4C0 = source[0x98];
     obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
-    *a1 = (long long)obj;
-    a1[1] = (long long)bnet_DeleteObject_cd390;
-    return a1;
+    *dest = (long long)obj;
+    dest[1] = (long long)bnet_DeleteObject_cd390;
+    return dest;
 }

@@ -106,72 +106,73 @@ struct DirIter {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14060b770(Struct_14060b770_a1* owner /* src: GUESS (medium) */) {
-    PathBuf p3;
-    p3.ptr = nullptr;
-    p3.len = 0;
+    PathBuf dataPath;
+    dataPath.ptr = nullptr;
+    dataPath.len = 0;
 
     ClearContentFileEntries((char*)&owner->unk08);
     owner->unk38 = ~0ULL;
 
     BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-    BSString_Format_c9390(p3.buf, "%s%s", (char*)&base1->modsStagingDirectory, "data");
+    BSString_Format_c9390(dataPath.buf, "%s%s", (char*)&base1->modsStagingDirectory, "data");
 
     const char* defStr = str_Empty_19;
     const char* s1 = defStr;
-    if (p3.ptr)
-        s1 = p3.ptr;
+    if (dataPath.ptr)
+        s1 = dataPath.ptr;
     EnsureDirectoryExists((void*)s1);
 
-    PathBuf p1;
-    p1.ptr = nullptr;
-    p1.len = 0;
+    PathBuf modsPath;
+    modsPath.ptr = nullptr;
+    modsPath.len = 0;
     const char* g1 = g_pszMods;
     BSWin32GameDataSystemUtility* base2 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-    BSString_Format_c9390(p1.buf, "%s%s", (char*)&base2->modsStagingDirectory, g1);
+    BSString_Format_c9390(modsPath.buf, "%s%s", (char*)&base2->modsStagingDirectory, g1);
 
     const char* s2 = defStr;
-    if (p1.ptr)
-        s2 = p1.ptr;
+    if (modsPath.ptr)
+        s2 = modsPath.ptr;
     EnsureDirectoryExists((void*)s2);
 
-    PathBuf p2;
-    p2.ptr = nullptr;
-    p2.len = 0;
+    PathBuf creationsPath;
+    creationsPath.ptr = nullptr;
+    creationsPath.len = 0;
     const char* g2 = g_pszCreations;
     BSWin32GameDataSystemUtility* base3 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-    BSString_Format_c9390(p2.buf, "%s%s", (char*)&base3->modsStagingDirectory, g2);
+    BSString_Format_c9390(creationsPath.buf, "%s%s", (char*)&base3->modsStagingDirectory, g2);
 
     const char* s3 = defStr;
-    if (p2.ptr)
-        s3 = p2.ptr;
+    if (creationsPath.ptr)
+        s3 = creationsPath.ptr;
     EnsureDirectoryExists((void*)s3);
 
     ObjArray arr;
 
     const char* s4 = defStr;
-    if (p1.ptr)
-        s4 = p1.ptr;
+    if (modsPath.ptr)
+        s4 = modsPath.ptr;
     __int64 arrPtr = (__int64)&arr;
     BSPlatform_CollectManifestFiles(s4, &arrPtr, 1);
 
     const char* s5 = defStr;
-    if (p2.ptr)
-        s5 = p2.ptr;
+    if (creationsPath.ptr)
+        s5 = creationsPath.ptr;
     arrPtr = (__int64)&arr;
     BSPlatform_CollectManifestFiles(s5, &arrPtr, 1);
 
     SaveFileList_ParseNameList(owner, &arr);
 
-    PathBuf p4;
-    p4.ptr = nullptr;
-    p4.len = 0;
+    PathBuf stagingDataPath;
+    stagingDataPath.ptr = nullptr;
+    stagingDataPath.len = 0;
     BSWin32GameDataSystemUtility* base4 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-    BSString_Format_c9390(p4.buf, "%sdata", (char*)&base4->modsStagingDirectory);
+    BSString_Format_c9390(stagingDataPath.buf, "%sdata", (char*)&base4->modsStagingDirectory);
 
     char* selfHolder = (char*)owner;
-    if (p4.ptr)
-        defStr = p4.ptr;
+    if (stagingDataPath.ptr)
+        defStr = stagingDataPath.ptr;
 
     int res = 1;
     {

@@ -23,7 +23,7 @@ extern "C" JsonNode* std_Tree_Json_Value_CZString_Json_Value_Buyheadnode(void* s
 extern "C" void* GetLastSegmentedElement(Struct_140a88ca0* self);  // 140a81a30
 extern "C" void* Json_Value_at_7d520(void* self, unsigned int index);  // 140a7d520
 extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* valuePtr);  // 140a89100
-extern "C" unsigned long long std_deque_Json_Reader_ErrorInfo_push_back(void* a1v, void* rec);  // 140a898f0
+extern "C" unsigned long long std_deque_Json_Reader_ErrorInfo_push_back(void* self, void* rec);  // 140a898f0
 extern "C" bool Json_Reader_readToken(void* self, void* token);  // 140a8c060
 extern "C" bool Json_Reader_readValue(void* self);  // 140a8cae0
 extern "C" bool Json_Reader_recoverFromError(void* self, int skipUntilToken);  // 140a8d260
@@ -152,14 +152,14 @@ struct ErrorInfo {
 
 }  // namespace
 
-extern "C" bool sub_140a89cd0(Struct_140a88ca0* a1, Struct_140a89cd0_a2* a2) {
-    JsonValueGuard guard(((unsigned long long*)a1));
+extern "C" bool sub_140a89cd0(Struct_140a88ca0* self /* src: GUESS (high) */, Struct_140a89cd0_a2* token /* src: GUESS (high) */) {
+    JsonValueGuard guard(((unsigned long long*)self));
 
-    unsigned long long offset = a2->unk08 - (unsigned long long)a1->unk70;
-    *(unsigned long long*)((char*)GetLastSegmentedElement(a1) + 0x18) = offset;
+    unsigned long long offset = token->unk08 - (unsigned long long)self->unk70;
+    *(unsigned long long*)((char*)GetLastSegmentedElement(self) + 0x18) = offset;
 
-    const unsigned char* cur = (const unsigned char*)a1->unk80;
-    const unsigned char* end = (const unsigned char*)a1->unk78;
+    const unsigned char* cur = (const unsigned char*)self->unk80;
+    const unsigned char* end = (const unsigned char*)self->unk78;
     if (cur != end) {
         const unsigned char* p = cur;
         const unsigned long long mask = 0x100002200ULL;
@@ -169,37 +169,37 @@ extern "C" bool sub_140a89cd0(Struct_140a88ca0* a1, Struct_140a89cd0_a2* a2) {
                 break;
             }
             cur = p + 1;
-            *(unsigned long long*)&a1->unk80 = (unsigned long long)cur;
+            *(unsigned long long*)&self->unk80 = (unsigned long long)cur;
             p = cur;
         } while (cur != end);
     }
 
     Token tok;
     if (*cur == 0x5D) {
-        Json_Reader_readToken(a1, &tok);
+        Json_Reader_readToken(self, &tok);
         return true;
     }
 
     unsigned int index = 0;
     for (;;) {
-        void* arrVal = GetLastSegmentedElement(a1);
+        void* arrVal = GetLastSegmentedElement(self);
         long long elem = (long long)Json_Value_at_7d520(arrVal, index++);
-        std_deque_Json_Value_push_back(a1, &elem);
-        bool ok = Json_Reader_readValue(a1);
-        if (--a1->unk20 == 0) {
-            a1->unk18 = 0;
+        std_deque_Json_Value_push_back(self, &elem);
+        bool ok = Json_Reader_readValue(self);
+        if (--self->unk20 == 0) {
+            self->unk18 = 0;
         }
         if (!ok) {
-            return Json_Reader_recoverFromError(a1, 4);
+            return Json_Reader_recoverFromError(self, 4);
         }
 
-        bool okTok = Json_Reader_readToken(a1, &tok);
+        bool okTok = Json_Reader_readToken(self, &tok);
         int t = tok.type;
         while (t == 12) {
             if (!okTok) {
                 break;
             }
-            okTok = Json_Reader_readToken(a1, &tok);
+            okTok = Json_Reader_readToken(self, &tok);
             t = tok.type;
         }
 
@@ -215,7 +215,7 @@ extern "C" bool sub_140a89cd0(Struct_140a88ca0* a1, Struct_140a89cd0_a2* a2) {
     MsvcString msg("Missing ',' or ']' in array declaration", 0x27);
     {
         ErrorInfo info(tok, msg);
-        std_deque_Json_Reader_ErrorInfo_push_back((unsigned long long*)a1 + 5, &info);
+        std_deque_Json_Reader_ErrorInfo_push_back((unsigned long long*)self + 5, &info);
     }
-    return Json_Reader_recoverFromError(a1, 4);
+    return Json_Reader_recoverFromError(self, 4);
 }

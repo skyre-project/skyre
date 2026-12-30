@@ -24,37 +24,38 @@ static_assert(sizeof(Struct_140a8bb80_a2) == 0x18, "Struct_140a8bb80_a2 layout")
 }
 extern "C" bool Json_Reader_readComment_8a0b0(char* tok);  // 140a8a0b0
 
-extern "C" char sub_140a8bb80(Struct_140a848d0* a1, Struct_140a8bb80_a2* a2) {
-    char*& cur = *(char**)&a1->unk80;
-    char* const& end = *(char**)&a1->unk78;
-    int* type = (int*)a2;
-    char* v4 = cur;
-    char* v5 = end;
-    if (v4 != v5) {
-        char* v6 = v4;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140a8bb80(Struct_140a848d0* self /* src: GUESS (medium) */, Struct_140a8bb80_a2* token /* src: GUESS (medium) */) {
+    char*& cur = *(char**)&self->unk80;
+    char* const& end = *(char**)&self->unk78;
+    int* type = (int*)token;
+    char* tokenStart = cur;
+    char* limit = end;
+    if (tokenStart != limit) {
+        char* scan = tokenStart;
         unsigned long long mask = 0x100002200ull;
         do {
-            unsigned char c = *v6;
+            unsigned char c = *scan;
             if ((c > 0x20u || !((mask >> c) & 1)) && c != 0xA)
                 break;
-            v4 = v6 + 1;
-            cur = v6 + 1;
-            v6 = v4;
-        } while (v4 != v5);
+            tokenStart = scan + 1;
+            cur = scan + 1;
+            scan = tokenStart;
+        } while (tokenStart != limit);
     }
-    a2->unk08 = v4;
-    char v10;
+    token->unk08 = tokenStart;
+    char nextChar;
     {
         char* p = cur;
         if (p == end) {
-            v10 = 0;
+            nextChar = 0;
         } else {
-            v10 = *p;
+            nextChar = *p;
             cur = p + 1;
         }
     }
     bool ok;
-    switch (v10) {
+    switch (nextChar) {
     case 0:
         *type = 0;
         goto L35;
@@ -78,7 +79,7 @@ extern "C" char sub_140a8bb80(Struct_140a848d0* a1, Struct_140a8bb80_a2* a2) {
         goto L33;
     }
     case 0x27: {
-        if (!((Struct_140a8bb80_a1*)a1)->unkC0)
+        if (!((Struct_140a8bb80_a1*)self)->unkC0)
             goto L32;
         *type = 5;
         char c = 0;
@@ -113,67 +114,67 @@ extern "C" char sub_140a8bb80(Struct_140a848d0* a1, Struct_140a8bb80_a2* a2) {
     case 0x38:
     case 0x39: {
         *type = 6;
-        char v21 = 0x30;
+        char digit = 0x30;
         char* i = cur;
         do {
-            if (v21 > 0x39)
+            if (digit > 0x39)
                 break;
             char* e = end;
             cur = i;
             if (i >= e)
-                v21 = 0;
+                digit = 0;
             else
-                v21 = *i;
+                digit = *i;
             char* n = i + 1;
             if (i >= e) n = i;
             i = n;
-        } while (v21 >= 0x30);
-        if (v21 == 0x2E) {
+        } while (digit >= 0x30);
+        if (digit == 0x2E) {
             char* e = end;
             cur = i;
             if (i >= e)
-                v21 = 0;
+                digit = 0;
             else
-                v21 = *i;
+                digit = *i;
             char* n = i + 1;
             if (i >= e) n = i;
-            for (i = n; v21 >= 0x30; i = n) {
-                if (v21 > 0x39)
+            for (i = n; digit >= 0x30; i = n) {
+                if (digit > 0x39)
                     break;
                 cur = i;
                 if (i >= e)
-                    v21 = 0;
+                    digit = 0;
                 else
-                    v21 = *i;
+                    digit = *i;
                 n = i + 1;
                 if (i >= e) n = i;
             }
         }
-        if (((v21 - 0x45) & 0xDF) != 0)
+        if (((digit - 0x45) & 0xDF) != 0)
             goto L35;
         char* e = end;
         cur = i;
-        char v29;
+        char exponentChar;
         if (i >= e)
-            v29 = 0;
+            exponentChar = 0;
         else
-            v29 = *i;
-        char* v30 = i + 1;
-        if (i >= e) v30 = i;
-        if (v29 != 0x2B && v29 != 0x2D)
+            exponentChar = *i;
+        char* exponentCursor = i + 1;
+        if (i >= e) exponentCursor = i;
+        if (exponentChar != 0x2B && exponentChar != 0x2D)
             goto L68;
-        cur = v30;
-        if (v30 < e) {
-            v29 = *v30++;
+        cur = exponentCursor;
+        if (exponentCursor < e) {
+            exponentChar = *exponentCursor++;
         L68:
-            while (v29 >= 0x30) {
-                if (v29 > 0x39)
+            while (exponentChar >= 0x30) {
+                if (exponentChar > 0x39)
                     break;
-                cur = v30;
-                v29 = (v30 >= e) ? 0 : *v30;
-                char* v31 = v30 + 1;
-                if (v30 >= e) v31 = v30;
-                v30 = v31;
+                cur = exponentCursor;
+                exponentChar = (exponentCursor >= e) ? 0 : *exponentCursor;
+                char* nextCursor = exponentCursor + 1;
+                if (exponentCursor >= e) nextCursor = exponentCursor;
+                exponentCursor = nextCursor;
             }
         }
         goto L35;
@@ -181,7 +182,7 @@ extern "C" char sub_140a8bb80(Struct_140a848d0* a1, Struct_140a8bb80_a2* a2) {
     case 0x2F:
     L32:
         *type = 0xC;
-        ok = Json_Reader_readComment_8a0b0((char*)a1);
+        ok = Json_Reader_readComment_8a0b0((char*)self);
         goto L33;
     case 0x3A:
         *type = 0xB;
@@ -255,6 +256,6 @@ L33:
 L34:
     *type = 0xD;
 L35:
-    a2->unk10 = cur;
+    token->unk10 = cur;
     return 1;
 }

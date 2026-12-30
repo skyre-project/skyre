@@ -10,14 +10,15 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" unsigned long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413ae2a0(char* self /* src: GUESS (medium) */) {
-    unsigned long long v9[1016];
+    unsigned long long agentStorage[1016];
     struct {
         unsigned long long a, b, c, d;
         unsigned short e;
         unsigned short inl[0x2f];  // FixedString<wchar_t, 48>: rest of the inline buffer (0x80 bytes, retail rsp+0x30)
     } t;
-    WOut* v2 = bnet_Request_BuildAgentText((WOut*)v9);
+    WOut* agentText = bnet_Request_BuildAgentText((WOut*)agentStorage);
     t.a = 0;
     t.c = 0;
     t.d = 0;
@@ -25,7 +26,7 @@ extern "C" void sub_1413ae2a0(char* self /* src: GUESS (medium) */) {
     t.b = 0;
     unsigned long long n = wcslen16(L"X-BNET-Agent");
     FixedStringW_48_Append((long long*)&t, (const unsigned short*)L"X-BNET-Agent", n);
-    bnet_Request_AddHeader_49860(self, &t, v2);
+    bnet_Request_AddHeader_49860(self, &t, agentText);
     if (t.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
             ((void (*)(unsigned long long))g_bnet_ModDetails_dtor_ptr)(t.a);
@@ -34,9 +35,9 @@ extern "C" void sub_1413ae2a0(char* self /* src: GUESS (medium) */) {
         t.b = 0;
         t.c = 0;
     }
-    if (v9[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (agentStorage[0] && g_bnet_ModDetails_dtor_pItem) {
         if (g_bnet_ModDetails_dtor_ptr) {
-            ((void (*)(unsigned long long))g_bnet_ModDetails_dtor_ptr)(v9[0]);
+            ((void (*)(unsigned long long))g_bnet_ModDetails_dtor_ptr)(agentStorage[0]);
         }
     }
 }

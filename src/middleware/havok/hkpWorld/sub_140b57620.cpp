@@ -41,32 +41,33 @@ struct Ev {
 };
 }
 
-extern "C" char* sub_140b57620(hkpWorld* a1, hkpEntity* a2, hkpEntity* a3) {
-    if (a1->criticalOperationsLockCount) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char* sub_140b57620(hkpWorld* world /* src: GUESS (high) */, hkpEntity* entityA /* src: GUESS (high) */, hkpEntity* entityB /* src: GUESS (high) */) {
+    if (world->criticalOperationsLockCount) {
         Ev ev;
         ev.tag = 0x14;
-        ev.a = (char*)a2;
-        ev.b = (char*)a3;
-        return ((char* (*)(char*, char*))hkpWorld_queueOperation)((char*)a1, (char*)&ev);
+        ev.a = (char*)entityA;
+        ev.b = (char*)entityB;
+        return ((char* (*)(char*, char*))hkpWorld_queueOperation)((char*)world, (char*)&ev);
     }
-    char* v8 = (char*)&a2->collidable.broadPhaseHandle.id;
-    char* v7 = (char*)&a3->collidable.broadPhaseHandle.id;
-    hkpBroadPhase* obj = a1->broadPhase;
-    char* result = (char*)((long long (*)(void*, char*, char*))(*(hkpBroadPhase_vtbl**)obj)->areAabbsOverlapping)(obj, v8, v7);
+    char* handleA = (char*)&entityA->collidable.broadPhaseHandle.id;
+    char* handleB = (char*)&entityB->collidable.broadPhaseHandle.id;
+    hkpBroadPhase* obj = world->broadPhase;
+    char* result = (char*)((long long (*)(void*, char*, char*))(*(hkpBroadPhase_vtbl**)obj)->areAabbsOverlapping)(obj, handleA, handleB);
     if ((char)result) {
-        char* p = (char*)((Struct_140b57620_collisionFilter*)a1->collisionFilter)->unk10;
+        char* p = (char*)((Struct_140b57620_collisionFilter*)world->collisionFilter)->unk10;
         char out[8];
-        result = (char*)(*(long long (**)(char*, char*, char*, char*))(*(char**)p + 8))(p, out, (char*)&a2->collidable.shape, (char*)&a3->collidable.shape);
+        result = (char*)(*(long long (**)(char*, char*, char*, char*))(*(char**)p + 8))(p, out, (char*)&entityA->collidable.shape, (char*)&entityB->collidable.shape);
         if (*result) {
-            result = hkAgentNnMachine_FindAgent((char*)&a2->collidable.shape, (char*)&a3->collidable.shape);
+            result = hkAgentNnMachine_FindAgent((char*)&entityA->collidable.shape, (char*)&entityB->collidable.shape);
             if (!result) {
-                char* v10[2];
-                v10[0] = v8;
-                v10[1] = v7;
-                char* p2 = (char*)a1->collisionFilter;
-                if (p2)
-                    p2 += 0x10;
-                return ((char* (*)(char*, char**, int, char*))hkpTypedBroadPhaseDispatcher_addPairs)((char*)a1->broadPhaseDispatcher, v10, 1, p2);
+                char* pair[2];
+                pair[0] = handleA;
+                pair[1] = handleB;
+                char* pairFilter = (char*)world->collisionFilter;
+                if (pairFilter)
+                    pairFilter += 0x10;
+                return ((char* (*)(char*, char**, int, char*))hkpTypedBroadPhaseDispatcher_addPairs)((char*)world->broadPhaseDispatcher, pair, 1, pairFilter);
             }
         }
     }

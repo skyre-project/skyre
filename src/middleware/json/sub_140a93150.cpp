@@ -46,35 +46,36 @@ struct StrTmp {
 };
 }
 
-extern "C" void sub_140a93150(Struct_140a93150_self* a1, Struct_140a87210* a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140a93150(Struct_140a93150_self* writer /* src: GUESS (high) */, Struct_140a87210* node /* src: GUESS (high) */) {
     unsigned long long cookie = security_cookie ^ (unsigned long long)&cookie;
-    Struct_140a93150_self* self = a1;
-    Struct_140a873a0* v4 = a2->unk10;
-    if (v4 && v4->unk00) {
+    Struct_140a93150_self* self = writer;
+    Struct_140a873a0* comments = node->unk10;
+    if (comments && comments->unk00) {
         if ((self->unk68 & 2) == 0) {
-            void* v6 = std_write_78a60(self->unk18, 0xA);
-            unsigned long long v7 = self->unk30;
+            void* stream = std_write_78a60(self->unk18, 0xA);
+            unsigned long long length = self->unk30;
             void* d = &self->unk20;
             if (self->unk38 >= 0x10)
                 d = self->unk20;
-            std_Insert_string(v6, d, v7);
-            v4 = a2->unk10;
+            std_Insert_string(stream, d, length);
+            comments = node->unk10;
         }
         StrTmp s;
-        char* v8;
-        size_t v9;
-        if (v4 && (v8 = (char*)v4->unk00) != nullptr) {
+        char* text;
+        size_t textLength;
+        if (comments && (text = (char*)comments->unk00) != nullptr) {
             *(__m128i*)&s.size = _mm_load_si128((const __m128i*)kInt4_0_0_f_0);
             s.u.sso[0] = 0;
-            v9 = 0;
-            while (v8[v9]) ++v9;
+            textLength = 0;
+            while (text[textLength]) ++textLength;
         } else {
             *(__m128i*)&s.size = _mm_load_si128((const __m128i*)kInt4_0_0_f_0);
             s.u.sso[0] = 0;
-            v9 = 0;
-            v8 = str_Empty_19;
+            textLength = 0;
+            text = str_Empty_19;
         }
-        std_string_assign_0d1b0((long long*)&s, v8, v9);
+        std_string_assign_0d1b0((long long*)&s, text, textLength);
         unsigned char* it = (s.cap >= 0x10) ? (unsigned char*)s.u.p : (unsigned char*)s.u.sso;
         for (;;) {
             unsigned char* end = ((s.cap >= 0x10) ? (unsigned char*)s.u.p : (unsigned char*)s.u.sso) + s.size;

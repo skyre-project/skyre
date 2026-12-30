@@ -15,7 +15,7 @@ struct Struct_14118ea90_p {
 };
 static_assert(sizeof(Struct_14118ea90_p) == 0x90, "Struct_14118ea90_p layout");
 }
-extern "C" void sub_14118ea90(Struct_14118ea90_p* self, bool a2) {
+extern "C" void sub_14118ea90(Struct_14118ea90_p* self, bool enabled /* src: GUESS (medium) */) {
     Struct_14118ea90_p* p = self;
     void* c = p->unk40;
     if (c)
@@ -27,5 +27,5 @@ extern "C" void sub_14118ea90(Struct_14118ea90_p* self, bool a2) {
     p->unk48 = 0;
     p->unk50 = 0;
     p->unk88 = 0;
-    p->unk10 = a2;
+    p->unk10 = enabled;
 }

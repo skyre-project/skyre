@@ -38,16 +38,16 @@ struct Pair {
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char vtbl_141ad5738[];
 extern "C" char vtbl_141ad5758[];
-extern "C" void* bnet_DeleteObject_9d590(void* a1);  // 14129d590
+extern "C" void* bnet_DeleteObject_9d590(void* holder);  // 14129d590
 
-extern "C" long long* sub_14129cf90(long long* a1, unsigned long long* a2) {
+extern "C" long long* sub_14129cf90(long long* out /* src: GUESS (medium) */, unsigned long long* source /* src: GUESS (medium) */) {
     Pair p1, p2;
     Struct_14129cf90_v4* newCallback = (Struct_14129cf90_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = vtbl_141ad5738;
     unsigned char flags;
     long long* movedPair;
     long long unk08;
-    void* callable = (void*)a2[1];
+    void* callable = (void*)source[1];
     if (callable) {
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)callable + 0x10))(callable, &p2, &newCallback->unk18, 0x60, 0);
         flags = 2;
@@ -80,10 +80,10 @@ extern "C" long long* sub_14129cf90(long long* a1, unsigned long long* a2) {
     newCallback->unk2C0 = 0;
     newCallback->unk4C0 = 0;
     newCallback->unk4C8 = 0;
-    newCallback->unk78 = a2[0xF];
-    newCallback->unk4C0 = a2[0x98];
+    newCallback->unk78 = source[0xF];
+    newCallback->unk4C0 = source[0x98];
     newCallback->unk00 = vtbl_141ad5758;
-    a1[0] = (long long)newCallback;
-    a1[1] = (long long)bnet_DeleteObject_9d590;
-    return a1;
+    out[0] = (long long)newCallback;
+    out[1] = (long long)bnet_DeleteObject_9d590;
+    return out;
 }

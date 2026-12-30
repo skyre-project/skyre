@@ -86,15 +86,16 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* a, char* b, long long* c, unsigned d, int e);  // 140db8f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd2c90(GASEnvironment* environment, GASEnvironment* compString) {
     char* stringContext_pContext = (char*)&environment->StringContext_pContext;
     char buffer[32];
     char memberValue[32];
     Struct_140dd2c90_v21* constStringNode;
     Struct_140dd2c90_v20* eventName;
-    alignas(8) unsigned char v16_ff[0x20];  // frame_fix: retail frame object v16 (v16), class 20
+    alignas(8) unsigned char v16_ff[0x20];  // frame_fix: retail frame object frameBuffer (frameBuffer), class 20
     typedef char v16_ff_t[16];
-    v16_ff_t& v16 = *reinterpret_cast<v16_ff_t*>(v16_ff + 0x0);
+    v16_ff_t& frameBuffer = *reinterpret_cast<v16_ff_t*>(v16_ff + 0x0);
     buffer[0] = 0;
     memberValue[0] = 0;
     constStringNode = (Struct_140dd2c90_v21*)GASStringManager_CreateConstStringNode(((Struct_140dd2c90_stringContext_pContext*)(*(char**)stringContext_pContext))->unk4F8, "System", 6, 0);
@@ -110,8 +111,8 @@ extern "C" void sub_140dd2c90(GASEnvironment* environment, GASEnvironment* compS
                 if (pthis) {
                     Struct_140dd2c90_v8* vftable = (Struct_140dd2c90_v8*)compString->__vftable;
                     if (vftable->unk18) {
-                        v16[0] = 5;
-                        ((Struct_140dd2c90_v16*)v16)->unk08 = (char*)vftable;
+                        frameBuffer[0] = 5;
+                        ((Struct_140dd2c90_v16*)frameBuffer)->unk08 = (char*)vftable;
                         ++vftable->unk10;
                         *(long long*)&environment->Stack += 0x20;
                         GFxTaggedValueSlot* stack = environment->Stack;
@@ -119,8 +120,8 @@ extern "C" void sub_140dd2c90(GASEnvironment* environment, GASEnvironment* compS
                             GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
                             stack = environment->Stack;
                         }
-                        GASValue_ctor_0b700((char*)stack, v16);
-                        GASValue_dtor(v16);
+                        GASValue_ctor_0b700((char*)stack, frameBuffer);
+                        GASValue_dtor(frameBuffer);
                     } else {
                         *(long long*)&environment->Stack += 0x20;
                         GFxTaggedValueSlot* stack = environment->Stack;

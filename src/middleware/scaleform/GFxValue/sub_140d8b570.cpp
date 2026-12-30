@@ -31,11 +31,12 @@ struct Struct_140d8b570_info {
 };
 static_assert(sizeof(Struct_140d8b570_info) == 0x48, "Struct_140d8b570_info layout");
 }
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" unsigned long long GASValue_ToUInt32(char* v);  // 140d0eff0
 extern "C" char* GASFnCall_Arg(GASFnCall* self, int idx);
 extern "C" void GFxTextEditorKit_CopyToClipboard(GFxTextEditorKit* self, unsigned long long a2, unsigned long long a3, bool a4);  // 140e51400
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d8b570(GASFnCall* self) {
     char* a = (char*)(void*)self->ThisPtr;
     if (a && (*(unsigned (**)(void*))(*(char**)a + 0x10))(a) == 4) {
@@ -44,28 +45,28 @@ extern "C" void sub_140d8b570(GASFnCall* self) {
         GFxTextEditorKit* d = (GFxTextEditorKit*)((Struct_140d8b570_140d8b570*)(*(char**)q))->unk180;
         if (d) {
             Struct_140e51400* info = *(Struct_140e51400**)&d->pDocView;
-            unsigned long long v7 = info->unk38;
-            bool v8 = ((d->Flags) >> 2) & 1;
-            unsigned long long v9 = info->unk40;
-            unsigned v11 = v9;
-            if (v7 < v9) v11 = v7;
-            if (v7 > v9) v9 = v7;
+            unsigned long long anchorIndex = info->unk38;
+            bool copyFlag = ((d->Flags) >> 2) & 1;
+            unsigned long long endIndex = info->unk40;
+            unsigned startIndex = endIndex;
+            if (anchorIndex < endIndex) startIndex = anchorIndex;
+            if (anchorIndex > endIndex) endIndex = anchorIndex;
             int n = (self->NArgs);
             if (n >= 1) {
                 char* r0 = GASFnCall_Arg(self, 0);
-                v8 = GASValue_ToBool(r0, (long long)(Struct_140d192f0*)self->Env);
+                copyFlag = GASValue_ToBool(r0, (long long)(Struct_140d192f0*)self->Env);
                 n = (self->NArgs);
             }
             if (n >= 2) {
                 char* r1 = GASFnCall_Arg(self, 1);
-                v11 = reinterpret_cast<unsigned long long (*)(char*, long long)>(GASValue_ToUInt32)(r1, (long long)(Struct_140d192f0*)self->Env);
+                startIndex = reinterpret_cast<unsigned long long (*)(char*, long long)>(GASValue_ToUInt32)(r1, (long long)(Struct_140d192f0*)self->Env);
                 n = (self->NArgs);
             }
             if (n >= 3) {
                 char* r2 = GASFnCall_Arg(self, 2);
-                v9 = (unsigned)reinterpret_cast<unsigned long long (*)(char*, long long)>(GASValue_ToUInt32)(r2, (long long)(Struct_140d192f0*)self->Env);
+                endIndex = (unsigned)reinterpret_cast<unsigned long long (*)(char*, long long)>(GASValue_ToUInt32)(r2, (long long)(Struct_140d192f0*)self->Env);
             }
-            GFxTextEditorKit_CopyToClipboard(d, v11, (unsigned)v9, v8);
+            GFxTextEditorKit_CopyToClipboard(d, startIndex, (unsigned)endIndex, copyFlag);
         }
     }
 }

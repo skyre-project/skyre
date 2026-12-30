@@ -41,7 +41,7 @@ struct StackPayload {
 };
 }  // namespace
 
-extern "C" void sub_14141b790(Struct_14141b790_a1* self /* src: GUESS (medium) */, uint64_t* a2) {
-    StackPayload temp(a2);
+extern "C" void sub_14141b790(Struct_14141b790_a1* self /* src: GUESS (medium) */, uint64_t* payload /* src: GUESS (medium) */) {
+    StackPayload temp(payload);
     sub_14141b1d0(&self->unk08, &temp);
 }

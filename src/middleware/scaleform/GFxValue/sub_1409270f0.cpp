@@ -59,25 +59,25 @@ struct GFxObj {
 
 }  // namespace
 
-extern "C" void sub_1409270f0(GFxObj* a1, Struct_1409270f0_a2* a2, CraftingSubMenus__SmithingMenu* a3) {
+extern "C" void sub_1409270f0(GFxObj* itemMovie /* src: GUESS (medium) */, Struct_1409270f0_a2* entry /* src: GUESS (medium) */, CraftingSubMenus__SmithingMenu* menu /* src: GUESS (medium) */) {
     void** p;
-    if (((char*)a2)[0x2A] && a3 && (p = (void**)a3->inventoryEntryData) != nullptr) {
+    if (((char*)entry)[0x2A] && menu && (p = (void**)menu->inventoryEntryData) != nullptr) {
         GFxVal val(ItemChange_GetDisplayFullName(p));
-        a1->SetMember("text", val);
+        itemMovie->SetMember("text", val);
     } else {
-        GFxVal val(ItemChange_GetDisplayFullName((void**)a2->unk00));
-        a1->SetMember("text", val);
+        GFxVal val(ItemChange_GetDisplayFullName((void**)entry->unk00));
+        itemMovie->SetMember("text", val);
     }
 
-    bool enabled = (a2->unk24 - a2->unk20 >= 1.0f) && ((char*)a2)[0x28] && ((char*)a2)[0x29];
+    bool enabled = (entry->unk24 - entry->unk20 >= 1.0f) && ((char*)entry)[0x28] && ((char*)entry)[0x29];
     {
         GFxVal val(enabled);
-        a1->SetMember("enabled", val);
+        itemMovie->SetMember("enabled", val);
     }
 
-    double equipState = ((char*)a2)[0x2A] != 0;
+    double equipState = ((char*)entry)[0x2A] != 0;
     {
         GFxVal val(equipState);
-        a1->SetMember("equipState", val);
+        itemMovie->SetMember("equipState", val);
     }
 }

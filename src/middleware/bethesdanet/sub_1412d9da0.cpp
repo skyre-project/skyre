@@ -19,17 +19,17 @@ struct Pair2 {
     __int64 hi;
 };
 
-extern "C" __int64 sub_1412d9da0(__int64* a1, __int64 a2, __int64 a3) {
+extern "C" __int64 sub_1412d9da0(__int64* sharedRef /* src: GUESS (medium) */, __int64 a2, __int64 a3) {
     void* obj = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
-    Struct_1412d9da0_p* p = (Struct_1412d9da0_p*)a1[1];
+    Struct_1412d9da0_p* p = (Struct_1412d9da0_p*)sharedRef[1];
     Pair2 v;
     v.lo = 0;
     v.hi = 0;
     if (p) {
         _InterlockedIncrement((volatile long*)&p->unk08);
-        p = (Struct_1412d9da0_p*)a1[1];
+        p = (Struct_1412d9da0_p*)sharedRef[1];
     }
-    __int64 first = *a1;
+    __int64 first = *sharedRef;
     v.hi = (__int64)p;
     v.lo = first;
     return UGCModContentUpdateRequest_ctor(obj, &v, a2, a3);

@@ -7,12 +7,12 @@ extern "C" void* sub_14058d980(void*, void*);
 extern "C" char DAT_142102970[];
 extern "C" char DAT_1421029d8[];
 
-extern "C" void* sub_140589170(char* a1, void* a2) {
-    void* r = FindMarketplaceContent(a1);
+extern "C" void* sub_140589170(char* contentRef /* src: GUESS (medium) */, void* bundleArg /* src: GUESS (medium) */) {
+    void* r = FindMarketplaceContent(contentRef);
     if (r) {
         r = RTDynamicCast_a97da(r, 0, MarketplaceContent_TypeDescriptor, MarketplaceBundleContent_TypeDescriptor, 0);
         if (r)
-            return sub_14058d980(r, a2);
+            return sub_14058d980(r, bundleArg);
     }
     return r;
 }

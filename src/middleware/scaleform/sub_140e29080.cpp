@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_140e29080_unk00) == 0x88, "Struct_140e29080_unk00 la
 extern "C" bool GFxShapeBase_IsEqualGeometryImpl_GFxSwfPathData(void* self, void* cmpWith);  // 140e21b80
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140e29080(GFxConstShapeNoStyles* a1, GFxShapeBase* cmpWith /* src: GUESS (medium) */) {
+extern "C" bool sub_140e29080(GFxConstShapeNoStyles* shape /* src: GUESS (medium) */, GFxShapeBase* cmpWith /* src: GUESS (medium) */) {
     if ((*(uint32_t (**)(void*))((Struct_140e29080_unk00*)cmpWith->__vftable)->unk80)(cmpWith))
-        return GFxShapeBase_IsEqualGeometryImpl_GFxSwfPathData(a1, cmpWith);
+        return GFxShapeBase_IsEqualGeometryImpl_GFxSwfPathData(shape, cmpWith);
 
-    uint8_t* paths = (uint8_t*)a1->pPaths;
+    uint8_t* paths = (uint8_t*)shape->pPaths;
     uint32_t len2 = 0;
     uint32_t len1 = 0;
     int sh1 = 0;
@@ -37,10 +37,10 @@ extern "C" bool sub_140e29080(GFxConstShapeNoStyles* a1, GFxShapeBase* cmpWith /
         } while (c1);
     }
 
-    uint8_t* p2 = (uint8_t*)cmpWith->unk40;
+    uint8_t* otherPaths = (uint8_t*)cmpWith->unk40;
     int sh2 = 0;
-    uint8_t* q2 = p2 + 1;
-    uint32_t n2 = ((*p2 >> 3) & 3u) + 1;
+    uint8_t* q2 = otherPaths + 1;
+    uint32_t n2 = ((*otherPaths >> 3) & 3u) + 1;
     if (n2) {
         uint64_t c2 = n2;
         do {
@@ -53,5 +53,5 @@ extern "C" bool sub_140e29080(GFxConstShapeNoStyles* a1, GFxShapeBase* cmpWith /
 
     if (len1 != len2)
         return false;
-    return memcmp(paths, p2, len1) == 0;
+    return memcmp(paths, otherPaths, len1) == 0;
 }

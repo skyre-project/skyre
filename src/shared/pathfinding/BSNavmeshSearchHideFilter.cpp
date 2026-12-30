@@ -37,22 +37,22 @@ bool BSNavmeshSearchHideFilter::CanCrossEdge_1404ee7d0(float* edge /* src: GUESS
     _ReadWriteBarrier();
 
     float* hideVec = (float*)this->hideFilter;
-    float v1x = hideVec[0] - edge[0];
-    float v1y = hideVec[1] - edge[1];
-    float v1z = hideVec[2] - edge[2];
+    float toHideX = hideVec[0] - edge[0];
+    float toHideY = hideVec[1] - edge[1];
+    float toHideZ = hideVec[2] - edge[2];
 
-    float v2x = edge[3] - edge[0];
-    float v2y = edge[4] - edge[1];
-    float v2z = edge[5] - edge[2];
+    float edgeDirX = edge[3] - edge[0];
+    float edgeDirY = edge[4] - edge[1];
+    float edgeDirZ = edge[5] - edge[2];
 
-    float len1_sq = v1y * v1y + v1x * v1x + v1z * v1z;
-    float len2_sq = v2y * v2y + v2x * v2x + v2z * v2z;
+    float len1_sq = toHideY * toHideY + toHideX * toHideX + toHideZ * toHideZ;
+    float len2_sq = edgeDirY * edgeDirY + edgeDirX * edgeDirX + edgeDirZ * edgeDirZ;
 
     float dot;
     if (sqrtf(len1_sq) == 0.0f || sqrtf(len2_sq) == 0.0f) {
         dot = 0.0f;
     } else {
-        dot = (v1y * v2y + v1x * v2x + v1z * v2z) / sqrtf(len2_sq * len1_sq);
+        dot = (toHideY * edgeDirY + toHideX * edgeDirX + toHideZ * edgeDirZ) / sqrtf(len2_sq * len1_sq);
     }
 
     *score = (dot > 0.0f ? dot : 0.0f) + distanceScore;

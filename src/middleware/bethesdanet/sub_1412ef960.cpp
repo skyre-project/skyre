@@ -29,12 +29,12 @@ struct ScopedPtr {
 };
 }  // namespace
 
-extern "C" void* sub_1412ef960(void* a1, void* download /* src: GUESS (medium) */, char* a3, char* fileWriter /* src: GUESS (medium) */, char* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_1412ef960(void* self /* src: GUESS (medium) */, void* download /* src: GUESS (medium) */, char* a3, char* fileWriter /* src: GUESS (medium) */, char* callback /* src: GUESS (medium) */) {
     char* mem = (char*)g_bnet_ModDetails_dtor_pItem(0x23050);
     ScopedPtr sp;
     sp.ptr = bnet_FileDownloadRequest_ctor_78260(mem, download, a3, fileWriter, callback);
     sp.del = &bnet_DeleteObject_ede90;
     Struct_1412ef960_mgr* mgr = (Struct_1412ef960_mgr*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(mgr->unk1A70, a1, &sp);
-    return a1;
+    bnet_Network_StartRequest(mgr->unk1A70, self, &sp);
+    return self;
 }

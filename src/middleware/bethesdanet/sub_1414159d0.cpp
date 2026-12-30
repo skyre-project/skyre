@@ -21,19 +21,19 @@ static_assert(sizeof(Struct_1414159d0_a1) == 0x70, "Struct_1414159d0_a1 layout")
 }
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 
-extern "C" long long sub_1414159d0(Struct_1414159d0_a1* a1) {
-    crt_memset(&a1->unk21, 0, 0x8f);
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk08 = a1->unk00;
-    a1->unk48 = 0;
-    a1->unk50 = 0;
-    a1->unk58 = 0;
-    a1->unk60 = 0;
-    a1->unk68 = 0;
-    a1->unk50 = a1->unk48;
-    return (long long)a1;
+extern "C" long long sub_1414159d0(Struct_1414159d0_a1* self /* src: GUESS (high) */) {
+    crt_memset(&self->unk21, 0, 0x8f);
+    self->unk00 = 0;
+    self->unk08 = 0;
+    self->unk10 = 0;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    self->unk08 = self->unk00;
+    self->unk48 = 0;
+    self->unk50 = 0;
+    self->unk58 = 0;
+    self->unk60 = 0;
+    self->unk68 = 0;
+    self->unk50 = self->unk48;
+    return (long long)self;
 }

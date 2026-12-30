@@ -62,7 +62,7 @@ struct VecArray {
 };
 }
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);
-extern "C" void* hkaNURBS_ControlPoint_minus(void* a1, void* a2, void* a3);
+extern "C" void* hkaNURBS_ControlPoint_minus(void* pointIn, void* pointOut, void* a3);
 extern "C" float hkaNURBS_ControlPoint_length(void* a);
 namespace {
 struct DwordArray {
@@ -238,13 +238,14 @@ int hkaNURBS::Find(float val, float** arrPtr, int maxIdx) {
 }
 
 // sub_140cb7ad0  name: hkaNURBS::Remove  // src: FO4_PDB (order: between 140cb77d0 and 140cb7d60; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 66, here 65)
-// Ordered removal of a 32-bit element at index a1 from the array descriptor at a2.
+// locals: src: GUESS (confidence: high) (named from their use)
+// Ordered removal of a 32-bit element at index index from the array descriptor at list.
 // static
-uint32_t* hkaNURBS::Remove(int a1, void* a2__p) {
+uint32_t* hkaNURBS::Remove(int index /* src: GUESS (high) */, void* a2__p) {
     SKD_FN(140cb7ad0);
-    DwordArray* a2 = (DwordArray*)a2__p;
-    int bytes = (--a2->size - a1) * 4;
-    uint32_t* dst = a2->data + a1;
+    DwordArray* list = (DwordArray*)a2__p;
+    int bytes = (--list->size - index) * 4;
+    uint32_t* dst = list->data + index;
     uint32_t* src = dst + 1;
     if (bytes > 0) {
         do {

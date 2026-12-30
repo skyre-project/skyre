@@ -6,14 +6,14 @@ extern "C" void* bnet_Account_RetrieveExternalResponse_dtor(void*);  // 14143640
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141436080(void* a1) {
+extern "C" void* sub_141436080(void* self /* src: GUESS (high) */) {
     void* result = 0;
-    if (a1) {
-        result = bnet_Account_RetrieveExternalResponse_dtor(a1);
+    if (self) {
+        result = bnet_Account_RetrieveExternalResponse_dtor(self);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (g_bnet_ModDetails_dtor_ptr)
-                return ((sub_141436080_fn)g_bnet_ModDetails_dtor_ptr)(a1);
+                return ((sub_141436080_fn)g_bnet_ModDetails_dtor_ptr)(self);
         }
     }
     return result;

@@ -68,7 +68,7 @@ extern "C" void* GASObject_ctor_10ff0(void* self, void** src);  // 140d10ff0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRef* src);  // 140d0baa0
 
@@ -108,22 +108,23 @@ inline void ReleaseMasked(char* p) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASFunctionRef* sub_140d86330(GASFunctionRef* functionRef, Struct_140d86330_a2* object /* src: GUESS (low) */) {
     CtxVal stringContext;
     stringContext.env = (char*)object;
     stringContext.type = 8;
 
     char* heap = object->pHeap;
-    GVClass_141a2e6c8* v6 = (GVClass_141a2e6c8*)(*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x70, 0);
-    if (v6) {
-        GASCFunctionObject_ctor_16080((void**)v6, (void**)&stringContext, (void*)GASMovieClipLoader_GlobalCtor);
-        *(void**)v6 = DAT_141a2e6c8;
-        v6->unk20 = DAT_141a2e750;
+    GVClass_141a2e6c8* loaderCtor = (GVClass_141a2e6c8*)(*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x70, 0);
+    if (loaderCtor) {
+        GASCFunctionObject_ctor_16080((void**)loaderCtor, (void**)&stringContext, (void*)GASMovieClipLoader_GlobalCtor);
+        *(void**)loaderCtor = DAT_141a2e6c8;
+        loaderCtor->unk20 = DAT_141a2e750;
     } else {
-        v6 = 0;
+        loaderCtor = 0;
     }
     functionRef->Flags = 0;
-    *(void**)&functionRef->Function = v6;
+    *(void**)&functionRef->Function = loaderCtor;
     functionRef->LocalFrame = 0;
 
     unsigned int propertyFlags;

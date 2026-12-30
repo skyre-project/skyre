@@ -53,6 +53,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkbVariableBindingSet_initMemberOffsets_ffaf0(hkbVariableBindingSet* self, void* bindable);  // 140affaf0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140adbbc0(hkbBindable__CacheBindablesCollector* self, hkbBindable* bindable /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     if ((char*)bindable == ((Struct_140adbbc0_a1*)self)->unk08) return;
     hkbVariableBindingSet* variableBindingSet = bindable->variableBindingSet;
@@ -62,11 +63,11 @@ extern "C" void sub_140adbbc0(hkbBindable__CacheBindablesCollector* self, hkbBin
     Struct_140adbbc0_v5* unk08 = (Struct_140adbbc0_v5*)((Struct_140adbbc0_a1*)self)->unk08;
     int unk20 = unk08->unk20;
     int capacity = unk08->unk24 & 0x3fffffff;
-    int v8 = unk20 + 1;
-    if (capacity < v8) {
+    int newCap = unk20 + 1;
+    if (capacity < newCap) {
         int doubledCapacity = 2 * capacity;
-        if (v8 < doubledCapacity) v8 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk08->unk18, v8, 0x10);
+        if (newCap < doubledCapacity) newCap = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk08->unk18, newCap, 0x10);
     }
     ++unk08->unk20;
     Struct_140adbbc0_v10* newBindable = &unk08->unk18[(long long)unk20];

@@ -6,11 +6,12 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" char DAT_141af5fe0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14135e5e0(Struct_14134b620* self) {
     self->unk00 = bnet_Mods_ListContentRequest_Base_vftable;
-    void (*v2)(void*) = *(void (**)(void*))(&self->unk23030);
-    if (v2) {
-        v2(self->unk23028);
+    void (*releaseFn)(void*) = *(void (**)(void*))(&self->unk23030);
+    if (releaseFn) {
+        releaseFn(self->unk23028);
     }
     self->unk23028 = 0;
     bnet_TextBuffers_Clear((void**)&self->unk21FB8);

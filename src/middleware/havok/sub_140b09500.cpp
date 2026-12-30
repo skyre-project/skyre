@@ -11,19 +11,19 @@ extern "C" char DAT_1419de6c8[];
 extern "C" char DAT_1419dfed8[];
 extern "C" char DAT_1419dd4b8[];
 
-extern "C" char* sub_140b09500(hkbEvaluateHandleModifier* a1, hkbEvaluateHandleModifier* mod /* src: FO4_PDB */ /* name src: FO4_PDB */) {
-    hkbNode_ctor((void**)a1, (char*)mod);
-    (*(void**)a1) = hkbModifier_vftable;
-    *(unsigned char*)&a1->enable = mod->enable;
-    (*(void**)a1) = hkbEvaluateHandleModifier_vftable;
-    *(long long*)&a1->handle = 0;
-    (*(__m128*)(unsigned char*)&a1->handlePositionOut) = *(__m128*)&mod->handlePositionOut;
-    (*(__m128*)(unsigned char*)&a1->handleRotationOut) = *(__m128*)&mod->handleRotationOut;
-    *(unsigned char*)&a1->isValidOut = 0;
-    *(int*)&a1->extrapolationTimeStep = *(int*)&mod->extrapolationTimeStep;
-    *(int*)&a1->handleChangeSpeed = *(int*)&mod->handleChangeSpeed;
-    *(unsigned char*)&a1->handleChangeMode = mod->handleChangeMode;
-    *(void**)&a1->oldHandle = hkbHandle_vftable;
-    *(int*)&a1->oldHandle.memSizeAndFlags = 0x1ffff;
-    return (char*)a1;
+extern "C" char* sub_140b09500(hkbEvaluateHandleModifier* self /* src: GUESS (high) */, hkbEvaluateHandleModifier* mod /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+    hkbNode_ctor((void**)self, (char*)mod);
+    (*(void**)self) = hkbModifier_vftable;
+    *(unsigned char*)&self->enable = mod->enable;
+    (*(void**)self) = hkbEvaluateHandleModifier_vftable;
+    *(long long*)&self->handle = 0;
+    (*(__m128*)(unsigned char*)&self->handlePositionOut) = *(__m128*)&mod->handlePositionOut;
+    (*(__m128*)(unsigned char*)&self->handleRotationOut) = *(__m128*)&mod->handleRotationOut;
+    *(unsigned char*)&self->isValidOut = 0;
+    *(int*)&self->extrapolationTimeStep = *(int*)&mod->extrapolationTimeStep;
+    *(int*)&self->handleChangeSpeed = *(int*)&mod->handleChangeSpeed;
+    *(unsigned char*)&self->handleChangeMode = mod->handleChangeMode;
+    *(void**)&self->oldHandle = hkbHandle_vftable;
+    *(int*)&self->oldHandle.memSizeAndFlags = 0x1ffff;
+    return (char*)self;
 }

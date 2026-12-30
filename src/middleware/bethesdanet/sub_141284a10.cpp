@@ -19,7 +19,7 @@ extern "C" char DAT_141ad1548[];
 extern "C" char DAT_141ad1568[];
 extern "C" void bnet_std_Functional_assign_82700(void* dst, void* src);  // 141282700
 extern "C" void bnet_CallbackParams_ctor_81140(void* dst, void* src);  // 141281140
-extern "C" void* bnet_DeleteObject_7f200(void* a1);  // 14127f200
+extern "C" void* bnet_DeleteObject_7f200(void* holder);  // 14127f200
 
 namespace {
 struct Holder {
@@ -32,6 +32,7 @@ struct Holder {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141284a10(Struct_14127e770* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_std_shared_ptr_bnet_FileChunk_bnet_HttpResponseInfo_vftable;
@@ -43,8 +44,8 @@ extern "C" void** sub_141284a10(Struct_14127e770* self /* src: GUESS (medium) */
         if (sourceCallable && sourceCallable == (void*)&self->unk18) {
             {
                 Holder h;
-                void* v7 = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &h.p, ((Struct_141284a10_v4*)newCallback)->unk18, 0x60);
-                bnet_std_Functional_assign_82700(&newCallback->unk08, v7);
+                void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &h.p, ((Struct_141284a10_v4*)newCallback)->unk18, 0x60);
+                bnet_std_Functional_assign_82700(&newCallback->unk08, copiedCallable);
             }
             void (*unk10)(void*) = (void (*)(void*))self->unk10;
             self->unk10 = 0;

@@ -24,21 +24,22 @@ extern "C" int* crt_errno(void);  // 1415a986a
 extern "C" int crt_wfopen_s(void* fpp, const wchar_t* path, const wchar_t* mode);  // 1415a9b34
 extern "C" void GUTF8Util_DecodeString(void* dst, const char* src, unsigned long long n);  // 140d04c20
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140eaacf0(GFILEFile* a1) {
-    unsigned v2 = *(unsigned int*)&a1->unk28;
-    const char* v3;
-    if (v2 & 4) {
-        v3 = (v2 & 1) ? str_wB : str_wb;
-    } else if (v2 & 8) {
-        v3 = (v2 & 1) ? str_aB : str_ab_2;
+    unsigned openFlags = *(unsigned int*)&a1->unk28;
+    const char* modeStr;
+    if (openFlags & 4) {
+        modeStr = (openFlags & 1) ? str_wB : str_wb;
+    } else if (openFlags & 8) {
+        modeStr = (openFlags & 1) ? str_aB : str_ab_2;
     } else {
-        v3 = (v2 & 2) ? str_rB : str_rb;
+        modeStr = (openFlags & 2) ? str_rB : str_rb;
     }
     long long n = Utf8Length((const unsigned char*)((uintptr_t)a1->unk10 & ~(uintptr_t)3) + 0xC, -1);
     wchar_t* path = (wchar_t*)(long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 2 * n + 2, 0);
     GUTF8Util_DecodeString(path, (const char*)(((uintptr_t)a1->unk10 & ~(uintptr_t)3) + 0xC), -1);
     wchar_t Mode[16];
-    GUTF8Util_DecodeString(Mode, v3, -1);
+    GUTF8Util_DecodeString(Mode, modeStr, -1);
     crt_wfopen_s(&a1->unk20, path, Mode);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, path);
     void* fp = a1->unk20;
@@ -48,26 +49,26 @@ extern "C" char sub_140eaacf0(GFILEFile* a1) {
         fp = a1->unk20;
         z = (fp == nullptr);
     }
-    int* v8 = (int*)(uintptr_t)(unsigned char)(!z);
+    int* errorSlot = (int*)(uintptr_t)(unsigned char)(!z);
     a1->unk18 = !z;
     if (fp) {
         *(unsigned long long*)(unsigned int*)&a1->unk2C = 0;
     } else {
-        v8 = crt_errno();
-        if (*v8 == 2) {
+        errorSlot = crt_errno();
+        if (*errorSlot == 2) {
             a1->unk2C = 0x1001;
             a1->unk30 = 0;
         } else {
-            v8 = crt_errno();
-            if (*v8 == 0xD || (v8 = crt_errno(), *v8 == 1)) {
+            errorSlot = crt_errno();
+            if (*errorSlot == 0xD || (errorSlot = crt_errno(), *errorSlot == 1)) {
                 a1->unk2C = 0x1002;
                 a1->unk30 = 0;
             } else {
-                v8 = crt_errno();
-                a1->unk2C = (*v8 == 0x1C) + 0x1003;
+                errorSlot = crt_errno();
+                a1->unk2C = (*errorSlot == 0x1C) + 0x1003;
                 a1->unk30 = 0;
             }
         }
     }
-    return (char)(uintptr_t)v8;
+    return (char)(uintptr_t)errorSlot;
 }

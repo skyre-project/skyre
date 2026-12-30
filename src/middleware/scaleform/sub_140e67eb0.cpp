@@ -15,28 +15,28 @@ static_assert(sizeof(Struct_140e67eb0_a1) == 0x18, "Struct_140e67eb0_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140e67eb0(Struct_140e67eb0_a1* a1, void* a2, unsigned long long a3) {
-    void* old = a1->unk00;
+extern "C" void sub_140e67eb0(Struct_140e67eb0_a1* container /* src: GUESS (medium) */, void* a2, unsigned long long capacity /* src: GUESS (medium) */) {
+    void* old = container->unk00;
     unsigned long long cap;
-    if (a3) {
-        cap = (a3 + 3) & ~3ULL;
+    if (capacity) {
+        cap = (capacity + 3) & ~3ULL;
         void* mgr = GMemory_pGlobalHeap;
         if (old) {
-            a1->unk00 = ((void* (*)(void*, void*, unsigned long long))(*(void***)mgr)[0x58 / 8])(mgr, old, cap);
-            a1->unk10 = (void*)cap;
+            container->unk00 = ((void* (*)(void*, void*, unsigned long long))(*(void***)mgr)[0x58 / 8])(mgr, old, cap);
+            container->unk10 = (void*)cap;
             return;
         }
         int flags = 2;
-        a1->unk00 = ((void* (*)(void*, unsigned long long, int*))(*(void***)mgr)[0x50 / 8])(mgr, cap, &flags);
+        container->unk00 = ((void* (*)(void*, unsigned long long, int*))(*(void***)mgr)[0x50 / 8])(mgr, cap, &flags);
     } else {
         cap = 0;
         if (old) {
             void* mgr = GMemory_pGlobalHeap;
             ((void (*)(void*, void*))(*(void***)mgr)[0x60 / 8])(mgr, old);
-            a1->unk00 = 0;
-            a1->unk10 = 0;
+            container->unk00 = 0;
+            container->unk10 = 0;
             return;
         }
     }
-    a1->unk10 = (void*)cap;
+    container->unk10 = (void*)cap;
 }

@@ -45,6 +45,7 @@ extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(char* p);  /
 extern "C" char GASAsBroadcaster_BroadcastMessageWithCallback(GASEnvironment* environment, long long* pthis, long long eventName, long long pcallback);  // 140db8f90
 extern "C" char off_141A35EA0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dc1100(char* self, GASEnvironment* environment, int mouseIndex, int sdelta, Struct_140dc1100_a5* ptarget) {
     MethodDesc desc;
     if (ptarget) {
@@ -65,9 +66,9 @@ extern "C" void sub_140dc1100(char* self, GASEnvironment* environment, int mouse
         desc.tag = 0x6A;
         desc.a4 = sdelta;
         GASAsBroadcaster_BroadcastMessageWithCallback(environment, pthis, eventName, (long long)&desc);
-        Obj* v14 = (Obj*)ptarget;
-        if (--v14->refCount == 0)
-            GASStringNode_ReleaseNode(v14);
+        Obj* targetObject = (Obj*)ptarget;
+        if (--targetObject->refCount == 0)
+            GASStringNode_ReleaseNode(targetObject);
     } else {
         long long globalContext = *(int64_t*)&environment->StringContext_pContext;
         char* base = self - 0x70;

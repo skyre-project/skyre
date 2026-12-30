@@ -53,19 +53,20 @@ extern "C" long long hkTrackerTypeTreeParser_parseType_b9aa0(long long a, long l
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void* DAT_1420bce08;
 
-extern "C" unsigned long long sub_140ac3d70(Struct_140ac3d70_a1* a1, long long type /* name src: FO4_PDB */) {
-    void* v4 = hkMemoryTracker_getInstance();
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_140ac3d70(Struct_140ac3d70_a1* calc /* src: GUESS (medium) */, long long type /* name src: FO4_PDB */) {
+    void* instance = hkMemoryTracker_getInstance();
     ArrData loc;
     loc.cap = 0x80000000u;
     loc.count = 0;
     loc.data = 0;
-    int v5 = ((int (*)(void*, int))(*(void***)v4)[7])(v4, 0);
-    int v6 = v5;
-    if (v5 > 0)
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &loc, v5, 8);
-    loc.count = v6;
-    ((void (*)(void*, void*))(*(void***)v4)[7])(v4, loc.data);
-    unsigned long long v14 = 0;
+    int total = ((int (*)(void*, int))(*(void***)instance)[7])(instance, 0);
+    int savedCount = total;
+    if (total > 0)
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &loc, total, 8);
+    loc.count = savedCount;
+    ((void (*)(void*, void*))(*(void***)instance)[7])(instance, loc.data);
+    unsigned long long offset = 0;
     int n = loc.count;
     for (int i = 0; i < n; ++i) {
         Struct_140ac3d70_rec* rec = (Struct_140ac3d70_rec*)((char**)loc.data)[i];
@@ -76,8 +77,8 @@ extern "C" unsigned long long sub_140ac3d70(Struct_140ac3d70_a1* a1, long long t
         int found = 0;
         for (int k = 0; k < (int)rec->unk28; ++k) {
             Struct_140ac3d70_e* e = (Struct_140ac3d70_e*)&((Struct_140ac3d70_unk18_el*)rec->unk18)[k];
-            if (type == hkTrackerTypeTreeParser_parseType_b9aa0(e->unk08, a1->typeCache)) {
-                v14 = e->unk02;
+            if (type == hkTrackerTypeTreeParser_parseType_b9aa0(e->unk08, calc->typeCache)) {
+                offset = e->unk02;
                 found = 1;
                 break;
             }
@@ -89,5 +90,5 @@ extern "C" unsigned long long sub_140ac3d70(Struct_140ac3d70_a1* a1, long long t
     if (loc.cap >= 0)
         ((void (*)(void*, void*, unsigned))((void**)hkContainerHeapAllocator_s_alloc)[4])(
             &hkContainerHeapAllocator_s_alloc, loc.data, (loc.cap & 0x3fffffff) << 3);
-    return v14;
+    return offset;
 }

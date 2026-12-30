@@ -42,10 +42,10 @@ struct VecPair {
 };
 }
 
-extern "C" void sub_140c55840(Struct_140c55840_a1* a1, int* a2, int* a3, float* a4) {
+extern "C" void sub_140c55840(Struct_140c55840_a1* scanState /* src: GUESS (medium) */, int* outRow /* src: GUESS (medium) */, int* outAxis /* src: GUESS (medium) */, float* outVal /* src: GUESS (medium) */) {
     int bestIdx = -1;
-    char* pBase = a1->unk48 + 0x20;
-    int i = a1->unk08 - 1;
+    char* pBase = scanState->unk48 + 0x20;
+    int i = scanState->unk08 - 1;
     VecPair diff;
     diff.v0 = _mm_setzero_ps();
     diff.v1 = _mm_setzero_ps();
@@ -59,14 +59,14 @@ extern "C" void sub_140c55840(Struct_140c55840_a1* a1, int* a2, int* a3, float* 
         int64_t off3c0 = 0x3C0LL * i;
         do {
             VecPair tmp;
-            hkMatrix6_multiplyVector(&tmp, a1->unk38 + 0x180 + off3c0, &diff);
+            hkMatrix6_multiplyVector(&tmp, scanState->unk38 + 0x180 + off3c0, &diff);
             float* pVal = (float*)&diff.v1;
             int axis = 0;
             int64_t curOff = off64;
             diff.v0 = _mm_sub_ps(pVec[0], tmp.v0);
             diff.v1 = _mm_sub_ps(pVec[1], tmp.v1);
             do {
-                char* pData = a1->unk40;
+                char* pData = scanState->unk40;
                 uint8_t flags = (uint8_t)pData[off64] >> (2 * axis);
                 if ((flags & 3) == 0) {
                     float v = *pVal;
@@ -75,7 +75,7 @@ extern "C" void sub_140c55840(Struct_140c55840_a1* a1, int* a2, int* a3, float* 
                     if (d0 <= d1)
                         d0 = d1;
                     if (d0 > maxVal) {
-                        *a4 = v;
+                        *outVal = v;
                         maxVal = d0;
                         bestIdx = i;
                         bestAxis = axis;
@@ -92,15 +92,15 @@ extern "C" void sub_140c55840(Struct_140c55840_a1* a1, int* a2, int* a3, float* 
         } while (i >= 0);
 
         if (bestIdx >= 0) {
-            char* pData = a1->unk40;
+            char* pData = scanState->unk40;
             int64_t idxOff = (int64_t)bestIdx << 6;
             int code = 3;
-            if (!(*(float*)(pData + idxOff + 0x14LL * bestAxis + 4) >= *a4))
+            if (!(*(float*)(pData + idxOff + 0x14LL * bestAxis + 4) >= *outVal))
                 code = 1;
             int shift = 2 * bestAxis;
             pData[idxOff] = (pData[idxOff] & ~(3 << shift)) | ((code & 3) << shift);
-            *a2 = bestIdx;
-            *a3 = bestAxis;
+            *outRow = bestIdx;
+            *outAxis = bestAxis;
         }
     }
 }

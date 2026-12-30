@@ -58,14 +58,14 @@ __forceinline char* hkThreadAlloc(int size) {
 }
 }  // namespace
 
-extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type /* src: GUESS (low) */, char* a3, int a4, int numFields /* src: GUESS (medium) */) {
+extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type /* src: GUESS (low) */, char* classDict /* src: GUESS (medium) */, int fixedSize /* src: GUESS (medium) */, int numFields /* src: GUESS (medium) */) {
     if ((type & 0x20) != 0) {
-        Struct_140c612a0_inner* inner = (Struct_140c612a0_inner*)sub_140c612a0(source, type & ~0x20, a3, 0, 0);
+        Struct_140c612a0_inner* inner = (Struct_140c612a0_inner*)sub_140c612a0(source, type & ~0x20, classDict, 0, 0);
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
         p->unk08 = 0xFFFF;
         *(void**)p = vtbl_141a17c98;
         *(char**)&p->unk10 = (char*)inner;
-        p->unk18 = a4;
+        p->unk18 = fixedSize;
         *(uint64_t*)&p->unk20 = 0;
         if (inner) {
             ++inner->unk0C;
@@ -145,12 +145,12 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
     case 8: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x30);
         *(uint16_t*)&p->unk08 = 0x30;
-        return PointerArrayImplementation_ctor((char*)p, source, a3);
+        return PointerArrayImplementation_ctor((char*)p, source, classDict);
     }
     case 9: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x38);
         *(uint16_t*)&p->unk08 = 0x38;
-        return StructArrayImplementation_ctor((char*)p, source, a3, numFields);
+        return StructArrayImplementation_ctor((char*)p, source, classDict, numFields);
     }
     case 10: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);

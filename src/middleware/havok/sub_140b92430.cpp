@@ -48,6 +48,7 @@ extern "C" bool DAT_1432654f1;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" int hkpProcessFlyingColors(bool* ok);  // 140c28270
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140b92430(MoppQueryCtx* machine /* src: GUESS (medium) */, MoppState* query /* src: GUESS (medium) */, const uint8_t* command /* src: GUESS (medium) */, int level /* src: GUESS (medium) */) {
     LocalState localBlock;
     MoppState& localState = localBlock.s;
@@ -61,10 +62,10 @@ extern "C" void sub_140b92430(MoppQueryCtx* machine /* src: GUESS (medium) */, M
     for (;;) {
         uint8_t op = command[0];
         uint8_t b1 = command[1];
-        const uint8_t* p2 = command + 2;
-        uint8_t b2 = *p2;
-        const uint8_t* p3 = command + 3;
-        uint8_t b3 = *p3;
+        const uint8_t* cmdAfterOp = command + 2;
+        uint8_t b2 = *cmdAfterOp;
+        const uint8_t* cmdAfterB = command + 3;
+        uint8_t b3 = *cmdAfterB;
 
         switch (op) {
         case 0x00:
@@ -115,7 +116,7 @@ extern "C" void sub_140b92430(MoppQueryCtx* machine /* src: GUESS (medium) */, M
                 query = &localState;
             }
             localState.v[11] += b1;
-            command = p2;
+            command = cmdAfterOp;
             continue;
 
         case 0x0A: {
@@ -125,7 +126,7 @@ extern "C" void sub_140b92430(MoppQueryCtx* machine /* src: GUESS (medium) */, M
                 query = &localState;
             }
             localState.v[11] += add;
-            command = p3;
+            command = cmdAfterB;
             continue;
         }
 
@@ -260,7 +261,7 @@ extern "C" void sub_140b92430(MoppQueryCtx* machine /* src: GUESS (medium) */, M
         case 0x21:
         case 0x22: {
             intptr_t idx = (int)op;
-            command = p3;
+            command = cmdAfterB;
             int bound = b1;
             uint32_t jmp = b2;
             if (query->v[idx - 32] > bound) {
@@ -300,7 +301,7 @@ extern "C" void sub_140b92430(MoppQueryCtx* machine /* src: GUESS (medium) */, M
                 return;
             if (query->v[idx - 34] >= (int)b2)
                 return;
-            command = p3;
+            command = cmdAfterB;
             continue;
         }
 
@@ -382,7 +383,7 @@ extern "C" void sub_140b92430(MoppQueryCtx* machine /* src: GUESS (medium) */, M
         case 0x61:
         case 0x62:
         case 0x63: {
-            command = p2;
+            command = cmdAfterOp;
             setProp(localBlock, op - 0x60, b1);
             int saved = localState.v[13];
             if (query != &localState) {
@@ -397,7 +398,7 @@ extern "C" void sub_140b92430(MoppQueryCtx* machine /* src: GUESS (medium) */, M
         case 0x65:
         case 0x66:
         case 0x67: {
-            command = p3;
+            command = cmdAfterB;
             setProp(localBlock, op - 0x64, ((int)b1 << 8) + b2);
             int saved = localState.v[13];
             if (query != &localState) {

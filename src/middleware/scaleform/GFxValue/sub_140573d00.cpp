@@ -11,9 +11,10 @@ extern "C" void BSSystemUtility_CallVirtualSlot17(void*** a);  // 141599430
 extern "C" void LoginMenu_OnLinkToSteamFailed(void);  // 140573e80
 extern "C" void* DAT_1432049b8;
 
-extern "C" void sub_140573d00(Opaque_140573d00_a1* a1) {
-    g_pMenu = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140573d00(Opaque_140573d00_a1* menu /* src: GUESS (medium) */) {
+    g_pMenu = menu;
     *(void**)&((BSWin32SystemUtility*)(BSWin32SystemUtility_func()))->unk060[20] = (void*)LoginMenu_OnLinkToSteamFailed;
-    Opaque_140573d00_v1* v1 = (Opaque_140573d00_v1*)(((void* (*)(void*))BSWin32SystemUtility_func)((void*)LoginMenu_OnLinkToSteamFailed));
-    BSSystemUtility_CallVirtualSlot17((void***)v1);
+    Opaque_140573d00_v1* utility = (Opaque_140573d00_v1*)(((void* (*)(void*))BSWin32SystemUtility_func)((void*)LoginMenu_OnLinkToSteamFailed));
+    BSSystemUtility_CallVirtualSlot17((void***)utility);
 }

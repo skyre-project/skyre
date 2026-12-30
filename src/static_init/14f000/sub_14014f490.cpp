@@ -25,13 +25,13 @@ extern float DAT_1420766f0;
 extern float DAT_142076700;
 }
 
-extern "C" unsigned long long sub_14014f490(IngredientItem* param_1, Opaque_14014f490_param_2* arData /* name src: FO4_PDB */) {
-    char cVar1 = vcall<0x2e8, char>((void*)param_1);
+extern "C" unsigned long long sub_14014f490(IngredientItem* item /* src: GUESS (low) */, Opaque_14014f490_param_2* arData /* name src: FO4_PDB */) {
+    char cVar1 = vcall<0x2e8, char>((void*)item);
     if (cVar1 != 0) return 0;
     ((Struct_14014f490_arData*)arData)->unk08 = 0x10;
     float fVar2 = IngredientItem_fSkillUseModifier;
     if (IngredientItem_fSkillUseModifier == -1.0f) fVar2 = fDefaultIngredientSkillUseModifier;
-    float t = param_1->CalculateTotalGoldValue(0);
+    float t = item->CalculateTotalGoldValue(0);
     ((Struct_14014f490_arData*)arData)->unk0C = t * fVar2;
     return 1;
 }

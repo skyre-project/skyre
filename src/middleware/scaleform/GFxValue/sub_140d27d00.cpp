@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140d27d00_unk48) == 0x559, "Struct_140d27d00_unk48 l
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" unsigned long long GASObject_GetMemberRaw(long long objectInterface, long long* strings, long long* name, void* value);  // 140d12990
 
-extern "C" char sub_140d27d00(GASGlobalObject* self, void* stringContext, long long* a3, GASValue* out /* src: GUESS (medium) */) {
-    if (*a3 != ((Struct_140d27d00_stringContext*)(*(char**)stringContext))->unk248)
-        return GASObject_GetMemberRaw((long long)self, (long long*)stringContext, a3, out);
+extern "C" char sub_140d27d00(GASGlobalObject* self, void* stringContext, long long* nameKey /* src: GUESS (high) */, GASValue* out /* src: GUESS (medium) */) {
+    if (*nameKey != ((Struct_140d27d00_stringContext*)(*(char**)stringContext))->unk248)
+        return GASObject_GetMemberRaw((long long)self, (long long*)stringContext, nameKey, out);
     unsigned char unk558 = ((Struct_140d27d00_unk48*)self->unk48)->unk558;
     GASValue_DropRefs((unsigned char*)out);
     if (unk558) {

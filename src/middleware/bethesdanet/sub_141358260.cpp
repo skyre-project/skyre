@@ -9,14 +9,14 @@ struct SlotPair {
 };
 
 }  // namespace
-extern "C" void* sub_141358260(SlotPair* a1) {
-    void* result = a1->fn;
+extern "C" void* sub_141358260(SlotPair* ownedSlot /* src: GUESS (medium) */) {
+    void* result = ownedSlot->fn;
     try {
         if (result) {
-            result = ((void* (*)(void*))result)(a1->obj);
-            a1->obj = 0;
+            result = ((void* (*)(void*))result)(ownedSlot->obj);
+            ownedSlot->obj = 0;
         } else {
-            a1->obj = 0;
+            ownedSlot->obj = 0;
         }
     } catch (...) {
         throw;

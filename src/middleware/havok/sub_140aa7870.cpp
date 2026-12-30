@@ -24,34 +24,35 @@ struct Local {
 }
 
 struct Opaque_140aa7870_self;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140aa7870(Opaque_140aa7870_self* self, const char* fmt, ...) {
     Local L;
     char* ap = (char*)&fmt + 8;
-    int v3 = 0;
-    int v6 = 0;
+    int written = 0;
+    int grownCap = 0;
     __int64 result = 0;
     L.d.size = 0;
     L.d.data = L.inl;
     L.d.cap = 0x800000ffu;
     for (;;) {
-        int v2;
+        int capacity;
         for (;;) {
-            v2 = L.d.cap & 0x3fffffffu;
-            v3 = hkString_vsnprintf(L.d.data, v2, fmt, ap);
-            if (v3 >= 0)
+            capacity = L.d.cap & 0x3fffffffu;
+            written = hkString_vsnprintf(L.d.data, capacity, fmt, ap);
+            if (written >= 0)
                 break;
-            v6 = 2 * (int)(L.d.cap & 0x3fffffffu);
-            if ((int)(L.d.cap & 0x3fffffffu) < v6)
+            grownCap = 2 * (int)(L.d.cap & 0x3fffffffu);
+            if ((int)(L.d.cap & 0x3fffffffu) < grownCap)
                 goto grow;
         }
-        if (v3 < v2)
+        if (written < capacity)
             break;
-        if ((int)(L.d.cap & 0x3fffffffu) < v3) {
-            if (v3 < 2 * (int)(L.d.cap & 0x3fffffffu))
-                v3 = 2 * (int)(L.d.cap & 0x3fffffffu);
-            v6 = v3;
+        if ((int)(L.d.cap & 0x3fffffffu) < written) {
+            if (written < 2 * (int)(L.d.cap & 0x3fffffffu))
+                written = 2 * (int)(L.d.cap & 0x3fffffffu);
+            grownCap = written;
         grow:
-            hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &L.d, v6, 1);
+            hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &L.d, grownCap, 1);
         }
     }
     hkStringPtr_ctor_a77f0(self, L.d.data);

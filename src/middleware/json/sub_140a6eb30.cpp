@@ -30,17 +30,18 @@ struct Blk {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140a6eb30(Struct_140a6eb30* self /* src: GUESS (medium) */) {
     const char* unk108 = (const char*)self->unk108;
-    const char* v4 = str_Empty_19;
+    const char* delPath = str_Empty_19;
     if (unk108)
-        v4 = unk108;
-    BSResource_DeleteFile(v4);
-    const char* v3 = str_Empty_19;
+        delPath = unk108;
+    BSResource_DeleteFile(delPath);
+    const char* dbPath = str_Empty_19;
     if (self->unk108)
-        v3 = (const char*)self->unk108;
+        dbPath = (const char*)self->unk108;
     unsigned index = 0;
-    Tag7 t(v3);
+    Tag7 t(dbPath);
     if ((t.d[0] & 0x5FFFFFFF) == 0) {
         Blk b;
         BuildCreationsDatabaseJSON(self, b.d);

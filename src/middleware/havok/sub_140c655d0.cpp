@@ -20,14 +20,14 @@ static_assert(sizeof(Struct_140c655d0_a2) == 0x10, "Struct_140c655d0_a2 layout")
 }
 extern "C" bool* hkClass_hasVtable(char* node, bool* out);  // 140ab1cd0
 
-// sub_140c655d0: copy a1->0x10 to a2[0]; a2[1] = a1->0x18 unless lookup flag set (then 0); returns a2.
-extern "C" void* sub_140c655d0(Struct_140c655d0_a1* a1, Struct_140c655d0_a2* a2) {
-    long long v = a1->unk18;
-    a2->unk00 = a1->unk10;
+// sub_140c655d0: copy source->0x10 to dest[0]; dest[1] = source->0x18 unless lookup flag set (then 0); returns dest.
+extern "C" void* sub_140c655d0(Struct_140c655d0_a1* source /* src: GUESS (medium) */, Struct_140c655d0_a2* dest /* src: GUESS (medium) */) {
+    long long v = source->unk18;
+    dest->unk00 = source->unk10;
     bool f;
     bool* r = hkClass_hasVtable((char*)v, &f);
     if (*r)
         v = 0;
-    a2->unk08 = v;
-    return a2;
+    dest->unk08 = v;
+    return dest;
 }

@@ -19,7 +19,7 @@ struct Frame98 {
 };
 }
 
-extern "C" int sub_140c31020(long long a1) {
+extern "C" int sub_140c31020(long long dispatcher /* src: GUESS (high) */) {
     Frame98 f;
     f.w90 = 0;
     f.q50 = 0;
@@ -31,5 +31,5 @@ extern "C" int sub_140c31020(long long a1) {
     f.q88 = 0;
     f.b92 = 0;
     hkListAgent3_initAgentFunc(f.v3);
-    return hkpCollisionDispatcher_registerAgent3(a1, (unsigned int*)f.v3, -1, 9);
+    return hkpCollisionDispatcher_registerAgent3(dispatcher, (unsigned int*)f.v3, -1, 9);
 }

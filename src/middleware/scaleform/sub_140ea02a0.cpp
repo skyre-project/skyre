@@ -103,7 +103,7 @@ struct Struct_140ea02a0_rdi {
 };
 static_assert(sizeof(Struct_140ea02a0_rdi) == 0x30, "Struct_140ea02a0_rdi layout");
 }
-extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, void* band, unsigned int a3, unsigned int a4);  // 140ea0510
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, void* band, unsigned int startX, unsigned int startY);  // 140ea0510
 extern "C" void* GFxGlyphSlotQueue_packGlyph(char* self, unsigned int glyphWidth, unsigned int glyphHeight, void* a4);  // 140ea0dc0
 
 namespace {

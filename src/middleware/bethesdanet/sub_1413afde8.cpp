@@ -3,7 +3,7 @@
 
 extern "C" void* bnet_Task_delete_afe60(void* self, char flags);  // 1413afe60
 
-extern "C" void* sub_1413afde8(char* a1 /* src: GUESS (high) (object pointer, 0x18 bytes past the sub-object sub_1413afe60 uses) */,
+extern "C" void* sub_1413afde8(char* self /* src: GUESS (high) (object pointer, 0x18 bytes past the sub-object sub_1413afe60 uses) */,
                                char flags /* src: GUESS (high) (passed through unchanged) */) {
-    return bnet_Task_delete_afe60(a1 - 0x18, flags);
+    return bnet_Task_delete_afe60(self - 0x18, flags);
 }

@@ -32,18 +32,19 @@ static_assert(sizeof(Struct_140d092a0_blk) == 0x10, "Struct_140d092a0_blk layout
 }
 #define NODE(k)                                                           {                                                                         long long* n = (long long*)&((Struct_NODE_blk_el*)blk)[(base + (k))].unk10[0];         n[0] = 0;                                                             n[1] = ((Struct_140d092a0_a1*)a1)->unk20;                                      *(long long**)&((Struct_140d092a0_a1*)a1)->unk20 = n;                                    }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d092a0(char* a1) {
     void* alloc = ((Struct_140d092a0_a1*)a1)->unk18;
     char* blk = ((char* (*)(void*, long long, long long, long long))
                      (*(void**)(*(char**)alloc + 0x48)))(alloc, 0x7F0, 0x800, 0);
     long long result = (long long)blk;
     if (blk) {
-        unsigned v4 = 2;
+        unsigned groupEnd = 2;
         ((Struct_140d092a0_blk*)blk)->unk08 = ((Struct_140d092a0_a1*)a1)->unk28;
         *(char**)blk = a1;
         ((Struct_140d092a0_a1*)a1)->unk28 = blk;
         do {
-            unsigned base = v4 - 2;
+            unsigned base = groupEnd - 2;
         NODE(0)
         NODE(1)
         NODE(2)
@@ -65,8 +66,8 @@ extern "C" long long sub_140d092a0(char* a1) {
         NODE(18)
         NODE(19)
         NODE(20)
-            v4 += 0x15;
-            result = v4 - 2;
+            groupEnd += 0x15;
+            result = groupEnd - 2;
         } while ((unsigned)result < 0x3F);
     }
     return result;

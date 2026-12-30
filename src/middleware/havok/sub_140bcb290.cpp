@@ -119,49 +119,49 @@ extern "C" bool BShkbAnimationGraph_IsRagdollInWorld(BShkbAnimationGraph* self);
 extern "C" void BShkbAnimationGraph_UpdateFloatControllers(BShkbAnimationGraph* self, long long context);  // 140bcbf70
 extern "C" void BShkbAnimationGraph_InterpPose(char* self, unsigned int interpolates);  // 140bcc7e0
 extern "C" long long SetBoneNodeTransforms(char* pose, char* nodes, int numBones);  // 140bdfa20
-extern "C" unsigned hkJobQueue_processAllJobs(char* a1);  // 140bf9330
-extern "C" void hkbCpuBehaviorJob_processGenerateBehaviorGraphJobHelper(void* a1, char* a2);  // 140c41730
+extern "C" unsigned hkJobQueue_processAllJobs(char* queue);  // 140bf9330
+extern "C" void hkbCpuBehaviorJob_processGenerateBehaviorGraphJobHelper(void* a1, char* job);  // 140c41730
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medium) */, bool a2) {
+extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medium) */, bool useJobs /* src: GUESS (medium) */) {
     BShkbAnimationGraph* const self_ = self;
-    char v47[80];
+    char context[80];
 
-    bhkWorld* v4 = self_->physicsWorld;
-    char* v5;
-    if (v4) {
-        v5 = (char*)v4->GetWorld2();
+    bhkWorld* world = self_->physicsWorld;
+    char* worldInterface;
+    if (world) {
+        worldInterface = (char*)world->GetWorld2();
     } else {
-        v5 = nullptr;
+        worldInterface = nullptr;
     }
 
-    hkbContext_ctor(v47, (char*)&self->characterInstance, v5, nullptr, 0);
+    hkbContext_ctor(context, (char*)&self->characterInstance, worldInterface, nullptr, 0);
 
-    Struct_140bccd60* v6 = (Struct_140bccd60*)self_->generatorOutputs[0];
-    int v7 = 0;
-    Struct_140bcab40* v8 = (Struct_140bcab40*)v6->unk00;
-    if (v8->unk04 > 0) {
-        int64_t v9 = 0;
+    Struct_140bccd60* outputHeader = (Struct_140bccd60*)self_->generatorOutputs[0];
+    int i = 0;
+    Struct_140bcab40* poseHeader = (Struct_140bcab40*)outputHeader->unk00;
+    if (poseHeader->unk04 > 0) {
+        int64_t offset = 0;
         do {
-            *(uint32_t*)&((Struct_140bcb290_v8*)((char*)v8 + v9))->unk18 = 0;
-            *(uint8_t*)&((Struct_140bcb290_unk00*)((char*)v6->unk00 + v9))->unk1C &= 0xFEu;
-            v8 = (Struct_140bcab40*)v6->unk00;
-            if ((*(uint8_t*)&((Struct_140bcb290_v8*)((char*)v8 + v9))->unk1C & 6) != 0) {
-                *(uint16_t*)&((Struct_140bcb290_v8*)((char*)v8 + v9))->unk12 = 0;
-                v8 = (Struct_140bcab40*)v6->unk00;
+            *(uint32_t*)&((Struct_140bcb290_v8*)((char*)poseHeader + offset))->unk18 = 0;
+            *(uint8_t*)&((Struct_140bcb290_unk00*)((char*)outputHeader->unk00 + offset))->unk1C &= 0xFEu;
+            poseHeader = (Struct_140bcab40*)outputHeader->unk00;
+            if ((*(uint8_t*)&((Struct_140bcb290_v8*)((char*)poseHeader + offset))->unk1C & 6) != 0) {
+                *(uint16_t*)&((Struct_140bcb290_v8*)((char*)poseHeader + offset))->unk12 = 0;
+                poseHeader = (Struct_140bcab40*)outputHeader->unk00;
             }
-            ++v7;
-            v9 += 0x10;
-        } while (v7 < v8->unk04);
-        v8 = (Struct_140bcab40*)*(char**)self_->generatorOutputs[0];
+            ++i;
+            offset += 0x10;
+        } while (i < poseHeader->unk04);
+        poseHeader = (Struct_140bcab40*)*(char**)self_->generatorOutputs[0];
     }
 
-    v8->unk32 = *(uint16_t*)&self_->unk240;
+    poseHeader->unk32 = *(uint16_t*)&self_->unk240;
 
     Struct_140bcb290* g = (Struct_140bcb290*)bhkMultithreadedSystem_pInstance;
-    if (a2 && g && g->unk28 && g->unk30) {
+    if (useJobs && g && g->unk28 && g->unk30) {
         hkbBehaviorGraph* v10 = self_->behaviorGraph;
-        int64_t v11 = (int64_t)self_->generatorOutputs[0];
+        int64_t output = (int64_t)self_->generatorOutputs[0];
 
         JobData job;
         job.arr0.data = nullptr;
@@ -170,63 +170,63 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
         job.initCap0 = 0xA;
 
         hkMemoryRouter* lifo0 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Struct_140bcb290_p0* p0 = (Struct_140bcb290_p0*)lifo0->stack.cur;
-        char* next0 = (char*)&p0->unk80;
+        Struct_140bcb290_p0* scratchBuf = (Struct_140bcb290_p0*)lifo0->stack.cur;
+        char* next0 = (char*)&scratchBuf->unk80;
         if (lifo0->stack.slabSize < 0x80 || (uintptr_t)next0 > (uintptr_t)lifo0->stack.end) {
-            p0 = (Struct_140bcb290_p0*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo0, 0x80);
+            scratchBuf = (Struct_140bcb290_p0*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo0, 0x80);
         } else {
             lifo0->stack.cur = next0;
         }
-        job.arr0.data = p0;
+        job.arr0.data = scratchBuf;
         job.arr0.capAndFlags = 0x8000000Au;
-        job.buf0 = p0;
+        job.buf0 = scratchBuf;
 
-        int32_t v15 = v10->activeNodes->unk08;
+        int32_t nodeCount = v10->activeNodes->unk08;
         job.arr1.data = nullptr;
         job.arr1.size = 0;
         job.arr1.capAndFlags = 0x80000000u;
-        int32_t v16 = v15;
-        job.initCap1 = v15;
+        int32_t jobSize = nodeCount;
+        job.initCap1 = nodeCount;
 
-        char* p1;
-        if (v15) {
+        char* nodeBuf;
+        if (nodeCount) {
             hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            int32_t bytes = (8 * v15 + 0x7F) & ~0x7F;
-            p1 = (char*)lifo1->stack.cur;
-            char* next1 = p1 + bytes;
+            int32_t bytes = (8 * nodeCount + 0x7F) & ~0x7F;
+            nodeBuf = (char*)lifo1->stack.cur;
+            char* next1 = nodeBuf + bytes;
             if (bytes > lifo1->stack.slabSize || (uintptr_t)next1 > (uintptr_t)lifo1->stack.end) {
-                p1 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, bytes);
-                v16 = job.initCap1;
+                nodeBuf = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, bytes);
+                jobSize = job.initCap1;
             } else {
                 lifo1->stack.cur = next1;
-                v16 = job.initCap1;
+                jobSize = job.initCap1;
             }
         } else {
-            p1 = nullptr;
+            nodeBuf = nullptr;
         }
 
-        job.arr1.data = p1;
-        job.arr1.capAndFlags = (uint32_t)v15 | 0x80000000u;
-        job.buf1 = p1;
+        job.arr1.data = nodeBuf;
+        job.arr1.capAndFlags = (uint32_t)nodeCount | 0x80000000u;
+        job.buf1 = nodeBuf;
         job.f40 = (int64_t)v10;
-        job.f48 = v47;
-        job.f50 = v11;
+        job.f48 = context;
+        job.f50 = output;
         job.f58 = 0;
         job.f60 = _mm_setzero_si128();
         job.f70 = 0.0f;
         job.f74 = 0;
         *(uint32_t*)&job.f78 = 0x0101FFFFu;
 
-        int32_t v21 = v15 & 0x3FFFFFFF;
-        if (v21 < v16) {
-            int32_t v22 = v16;
-            if (v16 < 2 * v21)
-                v22 = 2 * v21;
-            hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &job.arr1, v22, 8);
-            p1 = job.buf1;
+        int32_t capacity = nodeCount & 0x3FFFFFFF;
+        if (capacity < jobSize) {
+            int32_t newCapacity = jobSize;
+            if (jobSize < 2 * capacity)
+                newCapacity = 2 * capacity;
+            hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &job.arr1, newCapacity, 8);
+            nodeBuf = job.buf1;
         }
-        job.arr1.size = v16;
-        hkString_memSet(p1, nullptr, (char*)(uintptr_t)(uint32_t)(8 * v10->activeNodes->unk08));
+        job.arr1.size = jobSize;
+        hkString_memSet(nodeBuf, nullptr, (char*)(uintptr_t)(uint32_t)(8 * v10->activeNodes->unk08));
         job.f7A = 0;
 
         JobDesc desc;
@@ -250,7 +250,7 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medi
 
         hkLocalArray_void_dtor_d1920((char*)&job);
     } else {
-        hkbBehaviorGraph_generate(self_->behaviorGraph, (long long)v47, (long long)self_->generatorOutputs[0], 0, 0, 0);
+        hkbBehaviorGraph_generate(self_->behaviorGraph, (long long)context, (long long)self_->generatorOutputs[0], 0, 0, 0);
     }
 
     *(uint32_t*)&((Struct_140bcab40*)(*(char**)self_->generatorOutputs[0]))->unk38 = 0x3F800000u;

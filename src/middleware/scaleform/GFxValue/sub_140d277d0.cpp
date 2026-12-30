@@ -19,8 +19,8 @@ struct Struct_140d277d0_r {
 };
 static_assert(sizeof(Struct_140d277d0_r) == 0x30, "Struct_140d277d0_r layout");
 }
-extern "C" void* sub_140d277d0(GASEnvironment* a1) {
-    GFxASCharacter* v = (GFxASCharacter*)a1->Target;
+extern "C" void* sub_140d277d0(GASEnvironment* environment /* src: GUESS (high) */) {
+    GFxASCharacter* v = (GFxASCharacter*)environment->Target;
     if (v) {
         Struct_140d277d0_r* r = (Struct_140d277d0_r*)((void* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)v)->vf15)(v);
         return (r->unk28)->unk18;

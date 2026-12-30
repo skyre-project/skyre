@@ -19,11 +19,12 @@ struct Struct_141461ab0_v1 {
 static_assert(sizeof(Struct_141461ab0_v1) == 0x18, "Struct_141461ab0_v1 layout");
 }
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
-extern "C" void sub_141461ab0(Struct_141461ab0_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141461ab0(Struct_141461ab0_a1* guard /* src: GUESS (medium) */) {
     try {
-        Struct_141461ab0_v1* v1 = (Struct_141461ab0_v1*)a1->unk08;
-        if (v1)
-            ((void (*)(void*))bnet_CriticalSection_Unlock)(&v1->unk10);
+        Struct_141461ab0_v1* lockObj = (Struct_141461ab0_v1*)guard->unk08;
+        if (lockObj)
+            ((void (*)(void*))bnet_CriticalSection_Unlock)(&lockObj->unk10);
     } catch (...) {
         throw;
     }

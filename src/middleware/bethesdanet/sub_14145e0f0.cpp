@@ -60,6 +60,7 @@ struct ScopedDeleter {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14145e0f0(Struct_14145e0f0_a1* self /* src: GUESS (medium) */) {
     Struct_14145e0f0_v2* result = (Struct_14145e0f0_v2*)g_bnet_ModDetails_dtor_pItem(0x2C0);
     result->unk00 = vtbl_141b1ca60;
@@ -72,9 +73,9 @@ extern "C" void* sub_14145e0f0(Struct_14145e0f0_a1* self /* src: GUESS (medium) 
         if (sourceCallable && sourceCallable == (long long)(src_sbo + 2)) {
             {
                 ScopedDeleter tmp;
-                long long* v5 = (*(long long* (**)(long long, ScopedDeleter*, char*, unsigned int))(*(long long*)sourceCallable + 0x18))(
+                long long* callable = (*(long long* (**)(long long, ScopedDeleter*, char*, unsigned int))(*(long long*)sourceCallable + 0x18))(
                     sourceCallable, &tmp, (char*)&dst_sbo->unk10, 0x60);
-                bnet_OwnedPointer_assign_62870((long long*)dst_sbo, v5);
+                bnet_OwnedPointer_assign_62870((long long*)dst_sbo, callable);
             }
             void (*function)(long long) = (void (*)(long long))src_sbo[1];
             src_sbo[1] = 0;

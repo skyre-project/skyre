@@ -89,6 +89,7 @@ extern "C" void GFxResourceBinding_GetResourceData_Locked_80f00(void* a, void* b
 extern "C" void GString_CompareNoCase();  // 140cfe2f0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medium) */, Struct_140df6e00_a3* pbindData /* src: GUESS (medium) */, GFxLoadStates* plp /* src: GUESS (medium) */, void* pbindHeap /* src: GUESS (medium) */) {
     unsigned int index = 0;
     (void)self;
@@ -101,12 +102,12 @@ extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medi
                 Struct_140df6e00_v12* unk08 = unk18->unk08;
                 if ((*(unsigned int (**)(void*))(unk08->unk00)->unk70)(unk08)) {
                     unsigned int unk1C = unk08->unk1C;
-                    char* v16 = (char*)(*(void* (**)(void*))(unk08->unk00)->unk78)(unk08);
+                    char* defName = (char*)(*(void* (**)(void*))(unk08->unk00)->unk78)(unk08);
                     unsigned int styleMask = 3;
                     if (unk1C & 0x300) styleMask = 0x303;
                     if (((unsigned int)hdata->Flags & styleMask) == (unk1C & 0x303)) {
-                        const char* v17 = (const char*)((void* (*)(void*))hdata->vtbl->vfF)(hdata);
-                        if (!((int (*)(const char*, const char*))GString_CompareNoCase)(v17, v16))
+                        const char* fontName = (const char*)((void* (*)(void*))hdata->vtbl->vfF)(hdata);
+                        if (!((int (*)(const char*, const char*))GString_CompareNoCase)(fontName, defName))
                             goto found;
                     }
                 }
@@ -124,10 +125,10 @@ extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medi
             *(unsigned int*)&hdata->Flags |= 0x40u;
     }
     if (pbindData->unk00 == 0) {
-        void* v19 = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)pbindHeap + 0x50))(pbindHeap, 0x58u, 0u);
+        void* resourceMemory = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)pbindHeap + 0x50))(pbindHeap, 0x58u, 0u);
         void* fontResource;
-        if (v19)
-            fontResource = GFxFontResource_ctor_17fb0(v19, hdata, pbindData->unk08);
+        if (resourceMemory)
+            fontResource = GFxFontResource_ctor_17fb0(resourceMemory, hdata, pbindData->unk08);
         else
             fontResource = 0;
         if (pbindData->unk00)

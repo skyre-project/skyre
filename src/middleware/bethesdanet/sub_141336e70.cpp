@@ -14,13 +14,13 @@ static_assert(sizeof(Struct_141336e70_a1) == 0x368, "Struct_141336e70_a1 layout"
 extern "C" void bnet_Buffer_Close_6ded0(void*);  // 14126ded0
 extern "C" void bnet_SearchParams_Clear(void*);  // 141281fb0
 
-extern "C" void sub_141336e70(Struct_141336e70_a1* a1) {
+extern "C" void sub_141336e70(Struct_141336e70_a1* self /* src: GUESS (high) */) {
     try {
-        bnet_Buffer_Close_6ded0(&a1->unk360);
+        bnet_Buffer_Close_6ded0(&self->unk360);
     } catch (...) {
         throw;
     }
-    if (a1->unk359)
-        a1->unk359 = 0;
-    bnet_SearchParams_Clear(a1);
+    if (self->unk359)
+        self->unk359 = 0;
+    bnet_SearchParams_Clear(self);
 }

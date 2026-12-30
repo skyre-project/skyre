@@ -10,22 +10,23 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" hkpMountedBallGun* sub_140ba8690(hkpMountedBallGun* a1, unsigned char flags /* src: GUESS (medium) */) {
-    hkpBallGun_dtor_a70a0(a1, flags);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpMountedBallGun* sub_140ba8690(hkpMountedBallGun* self /* src: GUESS (high) */, unsigned char flags /* src: GUESS (medium) */) {
+    hkpBallGun_dtor_a70a0(self, flags);
     if ((flags & 1) == 0)
-        return a1;
+        return self;
     if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x80);
-        return a1;
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x80);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v7;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v7 = 0x80;
+        allocSize = 0x80;
     else
-        v7 = w;
+        allocSize = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v7);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

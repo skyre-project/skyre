@@ -26,6 +26,7 @@ struct BR {
 };
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140d78f30(BR* self, Struct_140d78f30_a2* out /* src: GUESS (medium) */) {
     if (self->bit)
         ++self->pos;
@@ -79,15 +80,15 @@ extern "C" int sub_140d78f30(BR* self, Struct_140d78f30_a2* out /* src: GUESS (m
         out->unk04 = (float)skewY * 0.000015258789f;
     }
     int result = GFxStreamContext_ReadUInt(self, 5);
-    int v21 = result;
+    int translateBits = result;
     if (result > 0) {
-        int uInt = GFxStreamContext_ReadUInt(self, v21);
-        int translateSignBit = 1 << (v21 - 1);
-        int translateSignMask = (int)(0xFFFFFFFFu << v21);
+        int uInt = GFxStreamContext_ReadUInt(self, translateBits);
+        int translateSignBit = 1 << (translateBits - 1);
+        int translateSignMask = (int)(0xFFFFFFFFu << translateBits);
         if (translateSignBit & uInt)
             uInt |= translateSignMask;
         out->unk08 = (float)uInt;
-        result = GFxStreamContext_ReadUInt(self, v21);
+        result = GFxStreamContext_ReadUInt(self, translateBits);
         if (translateSignBit & result)
             result = translateSignMask | result;
         out->unk14 = (float)result;

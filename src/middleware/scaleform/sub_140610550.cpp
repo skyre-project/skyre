@@ -5,9 +5,9 @@ extern "C" char DAT_1419069a0[];
 extern "C" void* DAT_1431e0138;
 extern "C" long long BSPlatform_BSBethesdaPlatform_Entitlements_List(void* ctx, void* fn);  // 141253ee0
 
-extern "C" long long sub_140610550(char* a1) {
+extern "C" long long sub_140610550(char* entitlementSink /* src: GUESS (medium) */) {
     void* v[9];
-    v[1] = a1;
+    v[1] = entitlementSink;
     v[0] = std_BSEntitlement_BSTArrayHeapAllocator_Ref_vftable;
     v[7] = v;
     return BSPlatform_BSBethesdaPlatform_Entitlements_List(g_pBSPlatform_BSBethesdaPlatform, v);

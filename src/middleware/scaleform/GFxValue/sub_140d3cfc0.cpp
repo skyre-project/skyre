@@ -127,6 +127,7 @@ struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void HashSet_CheckResize(void* table, void* pmemAddr);  // 140d45060
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140d3cfc0(unsigned long long* self, void* pmemAddr /* src: GUESS (medium) */, Struct_140d3cfc0_a3* key /* src: GUESS (medium) */, uint64_t hashValue /* src: GUESS (medium) */) {
     HashSet_CheckResize(self, pmemAddr);
     uint64_t slotIndex = *(uint64_t*)(*self + 8) & hashValue;
@@ -160,9 +161,9 @@ extern "C" uint64_t sub_140d3cfc0(unsigned long long* self, void* pmemAddr /* sr
         entry->unk20 = occupiedEntry->unk20;
         Struct_140d3cfc0_v18* unk00 = (Struct_140d3cfc0_v18*)key->unk00;
         ++unk00->unk10;
-        Struct_140d3cfc0_v19* v19 = (Struct_140d3cfc0_v19*)occupiedEntry->unk18;
-        if ((v19->unk10)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v19);
+        Struct_140d3cfc0_v19* dropNodeA = (Struct_140d3cfc0_v19*)occupiedEntry->unk18;
+        if ((dropNodeA->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)dropNodeA);
         occupiedEntry->unk18 = (uint64_t)unk00;
         uint64_t res = key->unk08;
         occupiedEntry->unk20 = res;
@@ -180,9 +181,9 @@ extern "C" uint64_t sub_140d3cfc0(unsigned long long* self, void* pmemAddr /* sr
         *chainLink = freeIndex;
         Struct_140d3cfc0_v24* unk00 = (Struct_140d3cfc0_v24*)key->unk00;
         ++unk00->unk10;
-        Struct_140d3cfc0_v25* v25 = (Struct_140d3cfc0_v25*)occupiedEntry->unk18;
-        if ((v25->unk10)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v25);
+        Struct_140d3cfc0_v25* dropNodeB = (Struct_140d3cfc0_v25*)occupiedEntry->unk18;
+        if ((dropNodeB->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)dropNodeB);
         occupiedEntry->unk18 = (uint64_t)unk00;
         uint64_t res = key->unk08;
         occupiedEntry->unk20 = res;

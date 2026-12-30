@@ -36,6 +36,7 @@ struct Functor {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_141262870(Arr* target, Arr* object) {
     unsigned size = target->size;
     if (object->size >= size) {
@@ -95,7 +96,7 @@ extern "C" char sub_141262870(Arr* target, Arr* object) {
             return result;
     }
 
-    unsigned v15 = object->size;
+    unsigned currentSize = object->size;
     unsigned innerIndex = 0;
     unsigned finalSize = target->size;
     if (finalSize) {
@@ -103,7 +104,7 @@ extern "C" char sub_141262870(Arr* target, Arr* object) {
         unsigned long long finalEnd = (unsigned long long)target->data + 4ull * finalSize;
         if ((unsigned long long)target->data != finalEnd) {
             do {
-                if (innerIndex >= v15) {
+                if (innerIndex >= currentSize) {
                     unsigned slotIndex;
                     {
                         Functor f(object);

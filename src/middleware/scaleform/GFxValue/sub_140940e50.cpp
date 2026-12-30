@@ -39,15 +39,15 @@ struct Slot {
 };
 }
 
-extern "C" long long sub_140940e50(Struct_140228b40* a1, Struct_140940e50_a2* movieObject /* src: GUESS (medium) */) {
-    Struct_140940e50_result* result = (Struct_140940e50_result*)a1->unk00;
+extern "C" long long sub_140940e50(Struct_140228b40* entry /* src: GUESS (medium) */, Struct_140940e50_a2* movieObject /* src: GUESS (medium) */) {
+    Struct_140940e50_result* result = (Struct_140940e50_result*)entry->unk00;
     if (result->unk1A == 0x34) {
-        result = (Struct_140940e50_result*)(int)ItemChange_GetSoulLevel(a1);
+        result = (Struct_140940e50_result*)(int)ItemChange_GetSoulLevel(entry);
         if ((int)(long long)result > 0) {
             Slot s;
             s.v6 = 0;
             s.v7 = 0;
-            unsigned int innerIndex = ItemChange_GetSoulLevel(a1);
+            unsigned int innerIndex = ItemChange_GetSoulLevel(entry);
             char* t = TESSoulGem_GetSoulLevelName(innerIndex);
             if (*(volatile unsigned int*)&s.v7 & 0x40)
                 GFxValue_ObjectInterface_ObjectRelease((void*)s.v6, (char*)&s.v6, (int*)s.v8);

@@ -11,13 +11,13 @@ struct Struct_141385d70_a1 {
 static_assert(sizeof(Struct_141385d70_a1) == 0x10, "Struct_141385d70_a1 layout");
 }
 
-extern "C" BOOL sub_141385d70(Struct_141385d70_a1* a1) {
+extern "C" BOOL sub_141385d70(Struct_141385d70_a1* handleSlot /* src: GUESS (medium) */) {
     BOOL result;
-    HANDLE h = (HANDLE)a1->unk08;
+    HANDLE h = (HANDLE)handleSlot->unk08;
     if (h) {
         WaitForSingleObject(h, 0xFFFFFFFF);
-        result = CloseHandle((HANDLE)a1->unk08);
-        a1->unk08 = 0;
+        result = CloseHandle((HANDLE)handleSlot->unk08);
+        handleSlot->unk08 = 0;
     }
     return result;
 }

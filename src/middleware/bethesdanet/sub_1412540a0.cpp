@@ -22,7 +22,8 @@ static_assert(sizeof(Struct_1412540a0_a3) == 0x40, "Struct_1412540a0_a3 layout")
 }
 extern "C" long long BSPlatform_BSBNetAccountManager_DropCallback_NotSupported_a6060(void* a, void* b, void* c);  // 1412a6060
 
-extern "C" long long sub_1412540a0(Struct_1412540a0_a1* self /* src: GUESS (medium) */, void* a2, Struct_1412540a0_a3* object /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412540a0(Struct_1412540a0_a1* self /* src: GUESS (medium) */, void* dropContext /* src: GUESS (medium) */, Struct_1412540a0_a3* object /* src: GUESS (low) */) {
     long long result = -1;
     if (*(char*)&self->unk09) {
         void* unk38 = self->unk38;
@@ -33,12 +34,12 @@ extern "C" long long sub_1412540a0(Struct_1412540a0_a1* self /* src: GUESS (medi
             typedef void* v12_ff_t;
             v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
             copy = 0;
-            void* v8 = object->unk38;
-            if (v8) {
-                copy = (*(void* (**)(void*, void*))(*(char**)v8))(v8, buffer);
+            void* copyFunction = object->unk38;
+            if (copyFunction) {
+                copy = (*(void* (**)(void*, void*))(*(char**)copyFunction))(copyFunction, buffer);
                 unk38 = self->unk38;
             }
-            result = BSPlatform_BSBNetAccountManager_DropCallback_NotSupported_a6060(unk38, a2, buffer);
+            result = BSPlatform_BSBNetAccountManager_DropCallback_NotSupported_a6060(unk38, dropContext, buffer);
         }
     }
     void* function = object->unk38;

@@ -37,41 +37,42 @@ struct Rec {  // one stack object (&v14 is passed to sub_140e271e0)
 #pragma pack(pop)
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e27610(GFxShapeBase* self, GFxDisplayContext* context, GFxCharacter* inst) {
-    float v11[6];
+    float worldMatrix[6];
     float worldBounds[4];
-    float v24[8];
+    float colorTransform[8];
     float* p = (float*)(*(void**)&context->pParentMatrix);
-    v11[0] = p[0];
-    v11[1] = p[1];
-    v11[2] = p[2];
-    v11[3] = p[3];
-    v11[4] = p[4];
-    v11[5] = p[5];
-    GMatrix2D_Prepend(v11, (const float*)&inst->Matrix_1);
+    worldMatrix[0] = p[0];
+    worldMatrix[1] = p[1];
+    worldMatrix[2] = p[2];
+    worldMatrix[3] = p[3];
+    worldMatrix[4] = p[4];
+    worldMatrix[5] = p[5];
+    GMatrix2D_Prepend(worldMatrix, (const float*)&inst->Matrix_1);
     float* q = (float*)(*(void**)&context->pParentCxform);
-    v24[0] = q[0];
-    v24[1] = q[1];
-    v24[2] = q[2];
-    v24[3] = q[3];
-    v24[4] = q[4];
-    v24[5] = q[5];
-    v24[6] = q[6];
-    v24[7] = q[7];
-    GRenderer_Cxform_Concatenate(v24, (const float*)&inst->ColorTransform);
+    colorTransform[0] = q[0];
+    colorTransform[1] = q[1];
+    colorTransform[2] = q[2];
+    colorTransform[3] = q[3];
+    colorTransform[4] = q[4];
+    colorTransform[5] = q[5];
+    colorTransform[6] = q[6];
+    colorTransform[7] = q[7];
+    GRenderer_Cxform_Concatenate(colorTransform, (const float*)&inst->ColorTransform);
     int id = GFxCharacter_GetActiveBlendMode(inst);
     Rec r;
     r.parent = context;
-    r.cx[0] = v11[0];
-    r.cx[1] = v11[1];
-    r.cx[2] = v11[2];
-    r.cx[3] = v11[3];
+    r.cx[0] = worldMatrix[0];
+    r.cx[1] = worldMatrix[1];
+    r.cx[2] = worldMatrix[2];
+    r.cx[3] = worldMatrix[3];
     r.v15 = 0;
-    r.cx[4] = v11[4];
+    r.cx[4] = worldMatrix[4];
     r.v16 = 0;
-    r.cx[5] = v11[5];
+    r.cx[5] = worldMatrix[5];
     for (int k = 0; k < 8; ++k)
-        r.mat[k] = v24[k];
+        r.mat[k] = colorTransform[k];
     r.id = id;
     r.v23 = 0;
 

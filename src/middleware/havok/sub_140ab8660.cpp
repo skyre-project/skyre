@@ -10,6 +10,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140ab8660(hkSocket__WriterAdapter* self, unsigned char flags) {
     hkSocket__WriterAdapter* p = self;
     *(char**)p = hkBaseObject_vftable;
@@ -20,13 +21,13 @@ extern "C" void* sub_140ab8660(hkSocket__WriterAdapter* self, unsigned char flag
         return self;
     }
     unsigned short sz = p->memSizeAndFlags;
-    unsigned int v4;
+    unsigned int blockSize;
     if (sz == 0xFFFF)
-        v4 = 0x18;
+        blockSize = 0x18;
     else
-        v4 = sz;
+        blockSize = sz;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, blockSize);
     return self;
 }

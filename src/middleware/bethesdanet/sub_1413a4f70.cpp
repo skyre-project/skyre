@@ -33,15 +33,16 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1413a4f70(Struct_1413a4f70_self* self, char flags) {
     *(void**)self = bnet_Legal_ListUnacceptedLegalDocumentsRequest_vftable;
     self->unk18 = bnet_Legal_ListUnacceptedRequest_vftable_for_IJobCollection;
     self->unk120 = bnet_Legal_ListUnacceptedRequest_vftable_for_Observable;
     self->unk140 = self->unk08;
     bnet_Subscription_Detach((char*)&self->unk120);
-    void (*v4)(void*) = *(void (**)(void*))(&self->unk158);
-    if (v4)
-        v4(self->unk150);
+    void (*releaseFn)(void*) = *(void (**)(void*))(&self->unk158);
+    if (releaseFn)
+        releaseFn(self->unk150);
     self->unk150 = nullptr;
     self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);

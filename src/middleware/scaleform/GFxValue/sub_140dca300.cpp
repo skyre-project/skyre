@@ -53,7 +53,7 @@ extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" void* GASValue_ctor_0b700(void* dst, void* src);  // 140d0b700
 extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aba0(char* self, long long* stringContext);  // 140d6aba0
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, void* src);  // 140d6d860
+extern "C" void GASArrayObject_SetElement(char* self, int a2, void* src);  // 140d6d860
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bb00(void* out, char* o);  // 140d0bb00
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" long long GASStringManager_CreateStringNode_09c80(char* pool, const char* str);  // 140d09c80
@@ -98,66 +98,67 @@ __forceinline void numProp(char* a1, long long* a2, bool present, double value, 
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dca300(GASTextFormatObject* self, GASStringContext* stringContext, GFxTextParagraphFormat* paraFmt) {
     unsigned flagsDw = 0;
-    Val v60;
+    Val nullValue;
     GFxTextParagraphFormat_assign((char*)&self->ParagraphFormat_RefCount, (char*)paraFmt);
-    v60.type = 1;
+    nullValue.type = 1;
     if (!((*(unsigned char*)&paraFmt->PresentMask) & 1)) {
-        setMember((char*)self, (long long*)stringContext, "align", 5, &v60, &flagsDw);
+        setMember((char*)self, (long long*)stringContext, "align", 5, &nullValue, &flagsDw);
     } else {
-        const char* v8 = "left";
+        const char* alignName = "left";
         switch ((paraFmt->PresentMask >> 9) & 3) {
         case 1:
-            v8 = "right";
+            alignName = "right";
             break;
         case 2:
-            v8 = "justify";
+            alignName = "justify";
             break;
         case 3:
-            v8 = "center";
+            alignName = "center";
             break;
         }
-        Struct_140dca300_v9* stringNode = (Struct_140dca300_v9*)GASStringManager_CreateStringNode_09c80(((char*)stringContext->pContext->StringManager), v8);
+        Struct_140dca300_v9* stringNode = (Struct_140dca300_v9*)GASStringManager_CreateStringNode_09c80(((char*)stringContext->pContext->StringManager), alignName);
         *(unsigned char*)&flagsDw = 0;
-        Val v61;
+        Val stagedValue;
         ++stringNode->unk10;
-        *(char**)&v61.d = (char*)stringNode;
-        v61.type = 5;
+        *(char**)&stagedValue.d = (char*)stringNode;
+        stagedValue.type = 5;
         ++stringNode->unk10;
-        setMember((char*)self, (long long*)stringContext, "align", 5, &v61, &flagsDw);
-        GASValue_dtor(&v61);
+        setMember((char*)self, (long long*)stringContext, "align", 5, &stagedValue, &flagsDw);
+        GASValue_dtor(&stagedValue);
         if (--stringNode->unk10 == 0)
             GASStringNode_ReleaseNode(stringNode);
     }
     {
         unsigned short presentMask = paraFmt->PresentMask;
-        Val v61;
+        Val stagedValue;
         Val arrayValue;
         if ((presentMask & 0x80) == 0) {
-            void* v = GASValue_ctor_0b700(&arrayValue, &v60);
+            void* v = GASValue_ctor_0b700(&arrayValue, &nullValue);
             setMember((char*)self, (long long*)stringContext, "bullet", 6, v, &flagsDw);
             GASValue_dtor(&arrayValue);
         } else {
-            v61.type = 2;
-            *(unsigned char*)&v61.d = (presentMask & 0x8080) == 0x8080;
-            setMember((char*)self, (long long*)stringContext, "bullet", 6, &v61, &flagsDw);
-            GASValue_dtor(&v61);
+            stagedValue.type = 2;
+            *(unsigned char*)&stagedValue.d = (presentMask & 0x8080) == 0x8080;
+            setMember((char*)self, (long long*)stringContext, "bullet", 6, &stagedValue, &flagsDw);
+            GASValue_dtor(&stagedValue);
         }
     }
     numProp((char*)self, (long long*)stringContext, ((*(unsigned char*)&paraFmt->PresentMask) & 2) != 0,
             ((*(unsigned char*)&paraFmt->PresentMask) & 2) ? (double)(int)paraFmt->BlockIndent : 0.0, "blockIndent", 0xb,
-            &v60, &flagsDw);
+            &nullValue, &flagsDw);
     numProp((char*)self, (long long*)stringContext, ((*(unsigned char*)&paraFmt->PresentMask) & 4) != 0,
-            ((*(unsigned char*)&paraFmt->PresentMask) & 4) ? (double)(int)((short)paraFmt->Indent) : 0.0, "indent", 6, &v60, &flagsDw);
+            ((*(unsigned char*)&paraFmt->PresentMask) & 4) ? (double)(int)((short)paraFmt->Indent) : 0.0, "indent", 6, &nullValue, &flagsDw);
     numProp((char*)self, (long long*)stringContext, ((*(unsigned char*)&paraFmt->PresentMask) & 8) != 0,
-            ((*(unsigned char*)&paraFmt->PresentMask) & 8) ? (double)(int)((short)paraFmt->Leading) : 0.0, "leading", 7, &v60, &flagsDw);
+            ((*(unsigned char*)&paraFmt->PresentMask) & 8) ? (double)(int)((short)paraFmt->Leading) : 0.0, "leading", 7, &nullValue, &flagsDw);
     numProp((char*)self, (long long*)stringContext, ((*(unsigned char*)&paraFmt->PresentMask) & 0x10) != 0,
             ((*(unsigned char*)&paraFmt->PresentMask) & 0x10) ? (double)(int)paraFmt->LeftMargin : 0.0, "leftMargin",
-            0xa, &v60, &flagsDw);
+            0xa, &nullValue, &flagsDw);
     numProp((char*)self, (long long*)stringContext, ((*(unsigned char*)&paraFmt->PresentMask) & 0x20) != 0,
             ((*(unsigned char*)&paraFmt->PresentMask) & 0x20) ? (double)(int)paraFmt->RightMargin : 0.0, "rightMargin",
-            0xb, &v60, &flagsDw);
+            0xb, &nullValue, &flagsDw);
     if ((*(unsigned char*)&paraFmt->PresentMask) & 0x40) {
         unsigned count = 0;
         unsigned* u32FromStreamCursor = GFxTextParagraphFormat_GetTabStops((char*)paraFmt, &count);
@@ -172,11 +173,11 @@ extern "C" void sub_140dca300(GASTextFormatObject* self, GASStringContext* strin
         if (count) {
             unsigned i = 0;
             do {
-                Val v61;
-                v61.type = 3;
-                v61.d = (double)(long long)(unsigned long long)u32FromStreamCursor[i];
-                GASArrayObject_SetElement((char*)arrayObject, i, &v61);
-                GASValue_dtor(&v61);
+                Val stagedValue;
+                stagedValue.type = 3;
+                stagedValue.d = (double)(long long)(unsigned long long)u32FromStreamCursor[i];
+                GASArrayObject_SetElement((char*)arrayObject, i, &stagedValue);
+                GASValue_dtor(&stagedValue);
                 ++i;
             } while (i < count);
         }
@@ -198,7 +199,7 @@ extern "C" void sub_140dca300(GASTextFormatObject* self, GASStringContext* strin
             }
         }
     } else {
-        setMember((char*)self, (long long*)stringContext, "tabStops", 8, &v60, &flagsDw);
+        setMember((char*)self, (long long*)stringContext, "tabStops", 8, &nullValue, &flagsDw);
     }
-    GASValue_dtor(&v60);
+    GASValue_dtor(&nullValue);
 }

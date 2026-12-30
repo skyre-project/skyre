@@ -78,9 +78,10 @@ extern "C" char DAT_141a3bcb0[];
 extern "C" char DAT_141a3bc88[];
 extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
 
-extern "C" void* sub_140df1020(GFxMeshCache* self, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140df1020(GFxMeshCache* self, void* heapArg /* src: GUESS (medium) */) {
     GFxMeshCache* p = self;
-    *(void**)&p->pHeap = a2;
+    *(void**)&p->pHeap = heapArg;
     (*(void**)p) = GRefCountImplCore_vftable;
     (((Struct_140df1020_p_2*)p)->unk08) = 1;
     (*(void**)p) = GFxMeshCache_vftable;
@@ -118,16 +119,16 @@ extern "C" void* sub_140df1020(GFxMeshCache* self, void* a2) {
     r->unk00 = r;
     r->unk08 = r;
     GLock_ctor(&(*(unsigned char(*)[40]) & p->unkB8), 0);
-    GMemoryHeap* v3 = (GMemoryHeap*)p->pHeap;
+    GMemoryHeap* memoryHeap = (GMemoryHeap*)p->pHeap;
     p->NumLockedFrames = 1;
     p->LockedFrame = 1;
     (*(unsigned short*)&p->CacheMorph) = 1;
     p->MeshThrashing = 0;
     p->pSafetyBag = 0;
     p->LimHandler_CachePtr = self;
-    v3->vtbl->SetLimitHandler(v3, &(p->LimHandler));
-    v3 = (GMemoryHeap*)p->pHeap;
+    memoryHeap->vtbl->SetLimitHandler(memoryHeap, &(p->LimHandler));
+    memoryHeap = (GMemoryHeap*)p->pHeap;
     void* a = p->MemLimit;
-    v3->vtbl->SetLimit(v3, (uint64_t)a);
+    memoryHeap->vtbl->SetLimit(memoryHeap, (uint64_t)a);
     return self;
 }

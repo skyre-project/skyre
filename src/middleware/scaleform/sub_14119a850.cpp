@@ -34,7 +34,7 @@ extern "C" void png_write_iCCP(void* Buf, const char* keyword, int compressionTy
 extern "C" void png_write_sBIT(char* png_ptr, void* sbit, int color_type);  // 1411af0c0
 extern "C" void png_write_cHRM(char* png_ptr, double white_x, double white_y, double red_x, double red_y, double green_x, double green_y, double blue_x, double blue_y);  // 1411acc10
 extern "C" int png_handle_as_unknown(char* png, void* name);  // 1411971c0
-extern "C" long long png_write_chunk_end_ad240(char* a1, long long a2, long long a3, long long length);  // 1411ad240
+extern "C" long long png_write_chunk_end_ad240(char* pngCtx, long long chunkName, long long chunkData, long long length);  // 1411ad240
 
 namespace {
 struct PngUnknownChunk {

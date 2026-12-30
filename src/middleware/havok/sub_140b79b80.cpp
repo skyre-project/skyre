@@ -13,10 +13,10 @@ struct Struct_140b79b80_a2 {
 };
 static_assert(sizeof(Struct_140b79b80_a2) == 0x20, "Struct_140b79b80_a2 layout");
 }
-extern "C" void* sub_140b79b80(hkpMalleableConstraintData* a1, Struct_140b79b80_a2* a2) {
-    hkpConstraintData* obj = a1->constraintData;
-    obj->getConstraintInfo(a2);
-    a2->unk18 = 0x18;
-    a2->unk10 = &a1->atoms;
-    return &a1->atoms;
+extern "C" void* sub_140b79b80(hkpMalleableConstraintData* self /* src: GUESS (high) */, Struct_140b79b80_a2* infoOut /* src: GUESS (high) */) {
+    hkpConstraintData* obj = self->constraintData;
+    obj->getConstraintInfo(infoOut);
+    infoOut->unk18 = 0x18;
+    infoOut->unk10 = &self->atoms;
+    return &self->atoms;
 }

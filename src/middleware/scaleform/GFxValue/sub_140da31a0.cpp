@@ -86,6 +86,7 @@ __forceinline void Slot(char* a1, char* v4, char** v7, int k, const char* s, siz
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da31a0(Struct_140da31a0_a1* object /* src: GUESS (low) */) {
     char* unk10 = (char*)object->unk10;
     Struct_140da31a0_v4* matrixObject;
@@ -98,9 +99,9 @@ extern "C" void sub_140da31a0(Struct_140da31a0_a1* object /* src: GUESS (low) */
             matrixObject->unk10 = (matrixObject->unk10 + 1) & 0x8FFFFFFF;
     } else {
         char* unk520 = object->unk30->unkF0->unk520;
-        void* v6 = (*(void* (**)(void*, int))(*(char**)unk520 + 0x50))(unk520, 0x68);
-        if (v6)
-            matrixObject = (Struct_140da31a0_v4*)GASMatrixObject_ctor((void**)v6, (char*)object->unk30);
+        void* matrixMemory = (*(void* (**)(void*, int))(*(char**)unk520 + 0x50))(unk520, 0x68);
+        if (matrixMemory)
+            matrixObject = (Struct_140da31a0_v4*)GASMatrixObject_ctor((void**)matrixMemory, (char*)object->unk30);
         else
             matrixObject = 0;
     }

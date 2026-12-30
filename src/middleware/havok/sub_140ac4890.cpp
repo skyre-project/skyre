@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_140ac4890_a1) == 0x10, "Struct_140ac4890_a1 layout")
 extern "C" void* DAT_1420bce08;
 extern "C" void BSTScatterTable_Clear_c4ba0(void* self);  // 140ac4ba0
 
-extern "C" void* sub_140ac4890(Struct_140ac4890_a1* a1) {
+extern "C" void* sub_140ac4890(Struct_140ac4890_a1* table /* src: GUESS (high) */) {
     void* v = (*(void* (**)(void*, unsigned int))((char*)hkContainerHeapAllocator_s_alloc + 0x8))(&hkContainerHeapAllocator_s_alloc, 0x100);
-    a1->unk08 = 0;
-    a1->unk00 = v;
-    a1->capacity = 0xF;
-    BSTScatterTable_Clear_c4ba0(a1);
-    return a1;
+    table->unk08 = 0;
+    table->unk00 = v;
+    table->capacity = 0xF;
+    BSTScatterTable_Clear_c4ba0(table);
+    return table;
 }

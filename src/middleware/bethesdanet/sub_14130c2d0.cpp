@@ -53,43 +53,44 @@ struct TempPtr {
 };
 }
 
-extern "C" void* sub_14130c2d0(Struct_14130c2d0_a1* a1) {
-    Struct_14130c2d0_v2* v2 = (Struct_14130c2d0_v2*)g_bnet_ModDetails_dtor_pItem(0x508);
-    v2->unk00 = off_141AE9218;
-    void** dst = (void**)&v2->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14130c2d0(Struct_14130c2d0_a1* source /* src: GUESS (medium) */) {
+    Struct_14130c2d0_v2* created = (Struct_14130c2d0_v2*)g_bnet_ModDetails_dtor_pItem(0x508);
+    created->unk00 = off_141AE9218;
+    void** dst = (void**)&created->unk08;
     dst[0] = nullptr;
     dst[1] = nullptr;
-    void** src = (void**)&a1->unk08;
+    void** src = (void**)&source->unk08;
     if (dst != src) {
-        void* v4 = src[0];
-        if (v4 && v4 == (void*)(src + 2)) {
+        void* owned = src[0];
+        if (owned && owned == (void*)(src + 2)) {
             TempPtr tmp;
             using Fn = void** (*)(void*, TempPtr*, char*, size_t);
-            Fn fn = *(Fn*)(*(char**)v4 + 0x18);
-            void** res = fn(v4, &tmp, (char*)(dst + 2), 0x60);
+            Fn fn = *(Fn*)(*(char**)owned + 0x18);
+            void** res = fn(owned, &tmp, (char*)(dst + 2), 0x60);
             bnet_OwnedPointer_assign_0cc00(dst, res);
         } else {
             bnet_OwnedPointer_assign_0cc00(dst, src);
             goto after_move;
         }
-        void (*v6)(void*) = (void (*)(void*))src[1];
+        void (*deleter)(void*) = (void (*)(void*))src[1];
         src[1] = nullptr;
-        void* v7 = src[0];
+        void* released = src[0];
         src[0] = nullptr;
-        if (v6) {
-            v6(v7);
+        if (deleter) {
+            deleter(released);
         }
-        if (v6) {
-            v6(nullptr);
+        if (deleter) {
+            deleter(nullptr);
         }
     }
 after_move:
-    v2->unk78 = a1->unk78;
-    FixedString_FixedString_Move_0c6e0((long long*)&v2->unk80, (long long*)&a1->unk80);
-    v2->unkC8 = a1->unkC8;
-    bnet_DownloadParams_DownloadParams_Move((char*)&v2->unkD0, (char*)&a1->unkD0);
-    v2->unk4F8 = a1->unk4F8;
-    v2->unk500 = a1->unk500;
-    v2->unk00 = off_141AE9230;
-    return v2;
+    created->unk78 = source->unk78;
+    FixedString_FixedString_Move_0c6e0((long long*)&created->unk80, (long long*)&source->unk80);
+    created->unkC8 = source->unkC8;
+    bnet_DownloadParams_DownloadParams_Move((char*)&created->unkD0, (char*)&source->unkD0);
+    created->unk4F8 = source->unk4F8;
+    created->unk500 = source->unk500;
+    created->unk00 = off_141AE9230;
+    return created;
 }

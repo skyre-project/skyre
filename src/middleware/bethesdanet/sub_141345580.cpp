@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_141345580_s) == 0x28, "Struct_141345580_s layout");
 }
 extern "C" void FixedString_Append_47460(void* obj, void* src, unsigned long long len);  // 141347460
 
-extern "C" void* sub_141345580(void* a1, Struct_141345580_s* s) {
-    Struct_141345580_d* d = (Struct_141345580_d*)a1;
+extern "C" void* sub_141345580(void* dest /* src: GUESS (medium) */, Struct_141345580_s* s) {
+    Struct_141345580_d* d = (Struct_141345580_d*)dest;
     try {
         d->unk00 = s->unk00;
         d->unk08 = s->unk08;
@@ -52,5 +52,5 @@ extern "C" void* sub_141345580(void* a1, Struct_141345580_s* s) {
     }
     s->unk18 = 0;
     s->unk20 = 0;
-    return a1;
+    return dest;
 }

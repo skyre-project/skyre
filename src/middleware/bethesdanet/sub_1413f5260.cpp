@@ -24,10 +24,11 @@ extern "C" void sub_141404650(char* a, char* b);
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" __int64 sub_1413f5260(__int64* object /* src: GUESS (low) */, __int64 a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1413f5260(__int64* object /* src: GUESS (low) */, __int64 place /* src: GUESS (medium) */) {
     const unsigned long long MAXC = 0x17BFCD886B3E1ULL;
     __int64 oldBegin = object[0];
-    __int64 insertIndex = (a2 - oldBegin) / 0xAC78LL;
+    __int64 insertIndex = (place - oldBegin) / 0xAC78LL;
     __int64 usedBytes = object[1] - oldBegin;
     if (usedBytes / 0xAC78LL == 0x17BFCD886B3E1LL)
         std_vector_Xlen_041e0(usedBytes);
@@ -47,20 +48,20 @@ extern "C" __int64 sub_1413f5260(__int64* object /* src: GUESS (low) */, __int64
     __int64 insertOffset = 0xAC78LL * insertIndex;
     Struct_1413f5260_v12* newElement = (Struct_1413f5260_v12*)(newBuffer + insertOffset);
     std_allocator_construct_0xAC78(object, (char*)newElement);
-    char* v17;
+    char* inserted;
     try {
-        v17 = (char*)newElement;
+        inserted = (char*)newElement;
         __int64 oldEnd = object[1];
-        __int64 v14 = object[0];
-        if (a2 == oldEnd) {
-            std_Uninitialized_move((char*)v14, (char*)oldEnd, newBuffer, object);
+        __int64 oldStart = object[0];
+        if (place == oldEnd) {
+            std_Uninitialized_move((char*)oldStart, (char*)oldEnd, newBuffer, object);
         } else {
-            std_Uninitialized_move((char*)v14, (char*)a2, newBuffer, object);
-            v17 = newBuffer;
-            std_Uninitialized_move((char*)a2, (char*)object[1], (char*)&newElement->unkAC78, object);
+            std_Uninitialized_move((char*)oldStart, (char*)place, newBuffer, object);
+            inserted = newBuffer;
+            std_Uninitialized_move((char*)place, (char*)object[1], (char*)&newElement->unkAC78, object);
         }
     } catch (...) {
-        sub_1414028a0(object, v17, (char*)&newElement->unkAC78);
+        sub_1414028a0(object, inserted, (char*)&newElement->unkAC78);
         sub_141404650((char*)object, newBuffer);
         throw;
     }

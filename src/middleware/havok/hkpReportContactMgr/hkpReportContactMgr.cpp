@@ -309,15 +309,16 @@ extern "C" char DAT_141820b98[];
 extern "C" void crt_global_delete();  // 141177a80
 
 // sub_140b7e580  name: hkpReportContactMgr::addContactPointImpl  // src: HAVOK_SDK (vtable slot 0x3 of hkpReportContactMgr, declared by hkpContactMgr: std::uint16_t addContactPointImpl(hkpCdBody* a, hkpCdBody* b, hkpProcessCollisionInput* input, hkpProcessCollisionOutput* output, hkpGskCache* contactCache, hkContactPoint* cp))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b7e580: dispatch contact point event to world and bodies
-uint64_t hkpReportContactMgr::addContactPointImpl_140b7e580(uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5, uint64_t a6, void* a7__p) {
+uint64_t hkpReportContactMgr::addContactPointImpl_140b7e580(uint64_t ctxA /* src: GUESS (medium) */, uint64_t ctxB /* src: GUESS (medium) */, uint64_t propsIn /* src: GUESS (medium) */, uint64_t ownerRec /* src: GUESS (medium) */, uint64_t gskCache /* src: GUESS (medium) */, void* a7__p) {
     SKD_FN(140b7e580);
     Struct_140b7e580_a1* a1 = (Struct_140b7e580_a1*)this;
-    __m128* a7 = (__m128*)a7__p;
+    __m128* contactPt = (__m128*)a7__p;
     __m128* bodyA = (__m128*)a1->unk20;
     __m128* bodyB = (__m128*)a1->unk28;
 
-    __m128 pos = a7[0];
+    __m128 pos = contactPt[0];
     __m128 relA = _mm_sub_ps(pos, bodyA[0x1C]);
     __m128 relB = _mm_sub_ps(pos, bodyB[0x1C]);
 
@@ -335,14 +336,14 @@ uint64_t hkpReportContactMgr::addContactPointImpl_140b7e580(uint64_t a2, uint64_
     __m128 velB = _mm_add_ps(crossB, bodyB[0x23]);
 
     ContactEvent ev;
-    ev.a2 = a2;
-    ev.a3 = a3;
+    ev.a2 = ctxA;
+    ev.a3 = ctxB;
     ev.flag = 1;
-    ev.a7 = a7;
+    ev.a7 = contactPt;
     ev.zero30 = 0;
 
-    __m128 prod = _mm_mul_ps(_mm_sub_ps(velB, velA), a7[1]);
-    ev.a6 = a6;
+    __m128 prod = _mm_mul_ps(_mm_sub_ps(velB, velA), contactPt[1]);
+    ev.a6 = gskCache;
 
     __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0x55), prod);
     __m128 dot = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0xAA), sumXY);
@@ -351,8 +352,8 @@ uint64_t hkpReportContactMgr::addContactPointImpl_140b7e580(uint64_t a2, uint64_
     ev.sepVel = tmpVel;
 
     ev.self = (uint64_t)a1;
-    ev.a4 = a4;
-    ev.a5 = a5;
+    ev.a4 = propsIn;
+    ev.a5 = ownerRec;
     ev.status = 0;
     ev.zero58 = 0;
 
@@ -373,7 +374,7 @@ uint64_t hkpReportContactMgr::addContactPointImpl_140b7e580(uint64_t a2, uint64_
 
     if (ev.status == 1) {
         (*(void (**)(char*, uint64_t, uint64_t))(*(uint64_t*)a1 + 0x28))(
-            (char*)a1, 0, ((Struct_140b7e580_a5*)a5)->unk08);
+            (char*)a1, 0, ((Struct_140b7e580_a5*)ownerRec)->unk08);
         return 0xFFFF;
     }
 
@@ -383,19 +384,19 @@ uint64_t hkpReportContactMgr::addContactPointImpl_140b7e580(uint64_t a2, uint64_
 
 // sub_140b7e730  name: hkpReportContactMgr::removeContactPointImpl  // src: HAVOK_SDK (vtable slot 0x5 of hkpReportContactMgr, declared by hkpContactMgr: void removeContactPointImpl(std::uint16_t cpId, hkpConstraintOwner* constraintOwner))
 // locals: src: GUESS (confidence: medium) (named from their use)
-unsigned __int64 hkpReportContactMgr::removeContactPointImpl_140b7e730(short a2, __int64 a3) {
+unsigned __int64 hkpReportContactMgr::removeContactPointImpl_140b7e730(short cpId /* src: GUESS (medium) */, __int64 constraintOwner /* src: GUESS (medium) */) {
     SKD_FN(140b7e730);
     hkpReportContactMgr* reportContactMgr = this;
     CallFrame f;
     Struct_140b7e730_v3* entity = (Struct_140b7e730_v3*)(((Struct_140b7e730_a1_2*)reportContactMgr)->unk20);
     Struct_140b7e730_v4* unk28 = (Struct_140b7e730_v4*)(((Struct_140b7e730_a1_2*)reportContactMgr)->unk28);
-    f.w = a2;
+    f.w = cpId;
     f.v11 = (__int64)reportContactMgr;
     __int64 world = (__int64)reportContactMgr->world;
     f.v9 = (__int64)entity;
     f.v10 = (__int64)unk28;
     f.z = 0;
-    f.v12 = a3;
+    f.v12 = constraintOwner;
     unsigned __int64 result = hkpWorldCallbackUtil_fireContactPointRemoved(world, &f);
     if (entity->unk298)
         result = hkpEntityCallbackUtil_fireContactPointRemovedInternal((__int64)entity, &f);
@@ -439,25 +440,25 @@ unsigned long long hkpReportContactMgr::processContactImpl_140b7e7b0(char* colli
 }
 
 // sub_140b7e8c0  name: hkpReportContactMgr::addToiImpl  // src: HAVOK_SDK (vtable slot 0x7 of hkpReportContactMgr, declared by hkpContactMgr: std::int32_t addToiImpl(hkpCdBody* a, hkpCdBody* b, hkpProcessCollisionInput* input, hkpProcessCollisionOutput* output, float toi, hkContactPoint* cp, hkpGskCache* gskCache, void* projectedVelocity, hkpContactPointProperties* propertiesOut))
-// sub_140b7e8c0: seed a stack context, run two sub-object updates, then dispatch a vtable call or write back *a9.
+// sub_140b7e8c0: seed a stack context, run two sub-object updates, then dispatch a vtable call or write back *projVel.
 // locals: src: GUESS (confidence: medium) (named from their use)
-int hkpReportContactMgr::addToiImpl_140b7e8c0(void* a2, void* a3, void* a4, void* a5, float value /* src: GUESS (low) */, void* contactPoint /* src: GUESS (medium) */, void* a8, float* a9, char* out /* src: GUESS (medium) */) {
+int hkpReportContactMgr::addToiImpl_140b7e8c0(void* bodyA /* src: GUESS (medium) */, void* bodyB /* src: GUESS (medium) */, void* inputIn /* src: GUESS (medium) */, void* outputRec /* src: GUESS (medium) */, float value /* src: GUESS (low) */, void* contactPoint /* src: GUESS (medium) */, void* gskCache /* src: GUESS (medium) */, float* projVel /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */) {
     SKD_FN(140b7e8c0);
     Struct_140b7e8c0_a1* self = (Struct_140b7e8c0_a1*)this;
     Ctx c;
-    c.p0 = a2;
-    c.p1 = a3;
+    c.p0 = bodyA;
+    c.p1 = bodyB;
     c.v17 = 0;
     c.v18 = contactPoint;
     ((Struct_140b7e8c0_a10*)out)->unk10 = 0x1000000;
-    c.v21 = *a9;
+    c.v21 = *projVel;
     hkpRigidBody* entity = (hkpRigidBody*)self->unk28;
     hkpRigidBody* unk20 = (hkpRigidBody*)self->unk20;
-    c.v19 = a8;
+    c.v19 = gskCache;
     c.v20 = out;
     c.v23 = self;
-    c.v24 = a4;
-    c.v25 = a5;
+    c.v24 = inputIn;
+    c.v25 = outputRec;
     c.v22 = 0;
     c.v26 = value;
     hkpWorldCallbackUtil_fireContactPointAdded(this->world, &c);
@@ -466,34 +467,34 @@ int hkpReportContactMgr::addToiImpl_140b7e8c0(void* a2, void* a3, void* a4, void
     if (entity->contactListeners.size != 0)
         hkpEntityCallbackUtil_fireContactPointAddedInternal(entity, &c);
     if (c.v22 == 1) {
-        this->removeToiImpl(((Struct_140b7e8c0_a5*)a5)->unk08, out);
+        this->removeToiImpl(((Struct_140b7e8c0_a5*)outputRec)->unk08, out);
     } else {
-        *a9 = c.v21;
+        *projVel = c.v21;
     }
     return c.v22;
 }
 
 // sub_140b7e9f0  name: hkpReportContactMgr::removeToiImpl  // src: HAVOK_SDK (vtable slot 0x8 of hkpReportContactMgr, declared by hkpContactMgr: void removeToiImpl(hkpConstraintOwner* constraintOwner, hkpContactPointProperties* properties))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140b7e9f0: init 0x30-byte frame {0xFFFF, a3, entity, v4, a1, a2}, call sub_140b6c9a0(entity->+0x10, &f), then conditionally sub_140b68c30 on entity and v4.
-unsigned __int64 hkpReportContactMgr::removeToiImpl_140b7e9f0(__int64 a2, __int64 a3) {
+// sub_140b7e9f0: init 0x30-byte frame {0xFFFF, propsIn, entity, entityB, self, constraintOwner}, call sub_140b6c9a0(entity->+0x10, &f), then conditionally sub_140b68c30 on entity and entityB.
+unsigned __int64 hkpReportContactMgr::removeToiImpl_140b7e9f0(__int64 constraintOwner /* src: GUESS (medium) */, __int64 propsIn /* src: GUESS (medium) */) {
     SKD_FN(140b7e9f0);
-    Struct_140b7e9f0_a1* a1 = (Struct_140b7e9f0_a1*)this;
+    Struct_140b7e9f0_a1* self = (Struct_140b7e9f0_a1*)this;
     Frame f;
-    Struct_140b7e9f0_v3* entity = (Struct_140b7e9f0_v3*)a1->unk20;
-    Struct_140b7e9f0_v4* v4 = (Struct_140b7e9f0_v4*)a1->unk28;
+    Struct_140b7e9f0_v3* entity = (Struct_140b7e9f0_v3*)self->unk20;
+    Struct_140b7e9f0_v4* entityB = (Struct_140b7e9f0_v4*)self->unk28;
     __int64 world = entity->unk10;
     f.w = 0xFFFF;
-    f.a1 = (__int64)a1;
-    f.a2 = a2;
-    f.a3 = a3;
+    f.a1 = (__int64)self;
+    f.a2 = constraintOwner;
+    f.a3 = propsIn;
     f.v3 = (__int64)entity;
-    f.v4 = (__int64)v4;
+    f.v4 = (__int64)entityB;
     unsigned __int64 result = ((unsigned __int64 (*)(__int64 a, __int64 b))hkpWorldCallbackUtil_fireContactPointRemoved)(world, (__int64)&f);
     if (entity->unk298 != 0)
         result = ((unsigned __int64 (*)(__int64 a, __int64 b))hkpEntityCallbackUtil_fireContactPointRemovedInternal)((__int64)entity, (__int64)&f);
-    if (v4->unk298 != 0)
-        return ((unsigned __int64 (*)(__int64 a, __int64 b))hkpEntityCallbackUtil_fireContactPointRemovedInternal)((__int64)v4, (__int64)&f);
+    if (entityB->unk298 != 0)
+        return ((unsigned __int64 (*)(__int64 a, __int64 b))hkpEntityCallbackUtil_fireContactPointRemovedInternal)((__int64)entityB, (__int64)&f);
     return result;
 }
 
@@ -547,6 +548,7 @@ __int64 hkpReportContactMgr::createContactMgr(char* collidableA /* src: GUESS (m
 }
 
 // sub_140b7ebf0  name: hkpReportContactMgr::Factory::~Factory  // src: EXE (RTTI: slot 0 of hkpReportContactMgr::Factory's vtable, the deleting destructor)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void* hkpReportContactMgr::Destruct_140b7ebf0(char flags) {
     SKD_FN(140b7ebf0);
     hkpReportContactMgr__Factory* self = (hkpReportContactMgr__Factory*)this;
@@ -558,9 +560,9 @@ void* hkpReportContactMgr::Destruct_140b7ebf0(char flags) {
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4 = (w == 0xFFFF) ? 0x18u : (unsigned int)w;
+    unsigned int bucketSize = (w == 0xFFFF) ? 0x18u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, bucketSize);
     return self;
 }

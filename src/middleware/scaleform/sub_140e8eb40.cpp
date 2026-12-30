@@ -15,24 +15,25 @@ static_assert(sizeof(Struct_140e8eb40_a1) == 0x20, "Struct_140e8eb40_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e8eb40(Struct_140e8eb40_a1* vec /* src: GUESS (medium) */, unsigned long long a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140e8eb40(Struct_140e8eb40_a1* vec /* src: GUESS (medium) */, unsigned long long page /* src: GUESS (medium) */) {
     unsigned long long cap = vec->unk10;
-    int v8;
-    if (a2 >= cap) {
+    int statId;
+    if (page >= cap) {
         void* p = vec->unk18;
         void* newp;
         if (p) {
             newp = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, p, 0x200 + cap * 8);
         } else {
-            v8 = 0x85;
-            newp = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, vec, 0x200, &v8);
+            statId = 0x85;
+            newp = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, vec, 0x200, &statId);
         }
         vec->unk18 = newp;
         vec->unk10 += 0x40;
     }
-    v8 = 0x85;
-    void* result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, vec, 0x400, &v8);
-    ((void**)vec->unk18)[a2] = result;
+    statId = 0x85;
+    void* result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, vec, 0x400, &statId);
+    ((void**)vec->unk18)[page] = result;
     (vec->unk08)++;
     return result;
 }

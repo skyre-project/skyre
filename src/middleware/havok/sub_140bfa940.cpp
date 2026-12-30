@@ -30,6 +30,7 @@ extern "C" unsigned int DAT_14325a844;
 typedef void* (*AllocFn)(void*, unsigned int);
 typedef long long (*FreeFn)(void*, void*, unsigned int);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140bfa940(Struct_140bfa940_a1* self, int newcap /* src: GUESS (medium) */) {
     long long result = (unsigned int)self->unk08;
     int allocatedCapacity = newcap;
@@ -40,7 +41,7 @@ extern "C" long long sub_140bfa940(Struct_140bfa940_a1* self, int newcap /* src:
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
         void** vt = *(void***)obj;
-        char* v7 = (char*)((AllocFn)vt[1])(obj, (unsigned int)allocatedCapacity << 8);
+        char* grownBlock = (char*)((AllocFn)vt[1])(obj, (unsigned int)allocatedCapacity << 8);
         result = (long long)self->unk00;
         if (self->unk00) {
             int unk14 = self->unk14;
@@ -48,19 +49,19 @@ extern "C" long long sub_140bfa940(Struct_140bfa940_a1* self, int newcap /* src:
                 int unk0C = self->unk0C;
                 int unk10 = self->unk10;
                 char* unk00 = (char*)&((Struct_140bfa940_unk00_el*)result)[(long long)unk0C];
-                unsigned int v13;
+                unsigned int copyBytes;
                 char* copyDst;
                 if (unk10 > unk0C) {
-                    v13 = (unsigned int)unk14 << 8;
-                    copyDst = v7;
+                    copyBytes = (unsigned int)unk14 << 8;
+                    copyDst = grownBlock;
                 } else {
                     int firstPart = self->unk08 - unk0C;
-                    hkString_memCpy(v7, unk00, (char*)(unsigned long long)((unsigned int)firstPart << 8));
+                    hkString_memCpy(grownBlock, unk00, (char*)(unsigned long long)((unsigned int)firstPart << 8));
                     unk00 = (char*)self->unk00;
-                    v13 = (unsigned int)unk10 << 8;
-                    copyDst = &v7[0x100 * (long long)firstPart];
+                    copyBytes = (unsigned int)unk10 << 8;
+                    copyDst = &grownBlock[0x100 * (long long)firstPart];
                 }
-                hkString_memCpy(copyDst, unk00, (char*)(unsigned long long)v13);
+                hkString_memCpy(copyDst, unk00, (char*)(unsigned long long)copyBytes);
             }
             result = (unsigned int)self->unk14;
             self->unk10 = result;
@@ -74,7 +75,7 @@ extern "C" long long sub_140bfa940(Struct_140bfa940_a1* self, int newcap /* src:
             void** vt2 = *(void***)obj2;
             result = ((FreeFn)vt2[2])(obj2, unk00, (unsigned int)unk08 << 8);
         }
-        self->unk00 = v7;
+        self->unk00 = grownBlock;
         self->unk08 = allocatedCapacity;
     }
     return result;

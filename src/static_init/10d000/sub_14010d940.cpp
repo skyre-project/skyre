@@ -26,8 +26,8 @@ struct Part2 {
 };
 }
 
-extern "C" char* sub_14010d940(Struct_14010d940_a1* a1) {
-    Part1 p1(((char*)a1));
-    Part2 p2((char*)&a1->unk10);
-    return (char*)a1;
+extern "C" char* sub_14010d940(Struct_14010d940_a1* pair /* src: GUESS (low) */) {
+    Part1 p1(((char*)pair));
+    Part2 p2((char*)&pair->unk10);
+    return (char*)pair;
 }

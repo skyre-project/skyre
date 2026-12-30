@@ -13,7 +13,7 @@ struct Struct_140a74880_a1 {
 static_assert(sizeof(Struct_140a74880_a1) == 0xB8, "Struct_140a74880_a1 layout");
 }
 
-extern "C" void std_basic_filebuf_char_dtor(void* a1);  // 140a74560
+extern "C" void std_basic_filebuf_char_dtor(void* self);  // 140a74560
 extern "C" char vtbl_1419b3f48[];
 extern "C" void (*DAT_1417c8790)(void*);
 extern "C" void (*DAT_1417c8620)(void*);

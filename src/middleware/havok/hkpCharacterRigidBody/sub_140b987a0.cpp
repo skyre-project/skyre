@@ -19,25 +19,26 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkpEntity_removeEntityListener(char* s, void* key);  // 140b4aca0
 extern "C" void** hkpWorldObject_removeProperty(char* self, void** out, int key);  // 140b5d770
 
-extern "C" void** sub_140b987a0(hkpCharacterRigidBody* a1) {
-    *(void**)a1 = hkpCharacterRigidBody_vftable;
-    a1->__vftable_hkpEntityListener_ = hkpCharacterRigidBody_vftable_10;
-    a1->__vftable_hkpWorldPostSimulationListener_ = hkpCharacterRigidBody_vftable_18;
-    hkpCharacterRigidBodyListener* v4 = a1->listener;
-    if (v4)
-        hkReferencedObject_RemoveReference((RefObj*)v4);
-    hkpEntity_removeEntityListener((char*)a1->character, &a1->__vftable_hkpEntityListener_);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void** sub_140b987a0(hkpCharacterRigidBody* self /* src: GUESS (high) */) {
+    *(void**)self = hkpCharacterRigidBody_vftable;
+    self->__vftable_hkpEntityListener_ = hkpCharacterRigidBody_vftable_10;
+    self->__vftable_hkpWorldPostSimulationListener_ = hkpCharacterRigidBody_vftable_18;
+    hkpCharacterRigidBodyListener* listenerRef = self->listener;
+    if (listenerRef)
+        hkReferencedObject_RemoveReference((RefObj*)listenerRef);
+    hkpEntity_removeEntityListener((char*)self->character, &self->__vftable_hkpEntityListener_);
     void* out[2];
-    hkpWorldObject_removeProperty((char*)a1->character, out, 0x1130);
-    hkReferencedObject_RemoveReference((RefObj*)*(void**)&a1->character);
-    int v5 = a1->verticalContactPoints.capacityAndFlags;
-    a1->verticalContactPoints.size = 0;
-    if (v5 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->verticalContactPoints.data, 0x30u * ((unsigned)v5 & 0x3fffffffu));
-    a1->verticalContactPoints.data = 0;
-    a1->verticalContactPoints.capacityAndFlags = 0x80000000u;
-    a1->__vftable_hkpWorldPostSimulationListener_ = hkpWorldPostSimulationListener_vftable;
-    a1->__vftable_hkpEntityListener_ = hkpEntityListener_vftable;
-    *(void**)a1 = hkBaseObject_vftable;
+    hkpWorldObject_removeProperty((char*)self->character, out, 0x1130);
+    hkReferencedObject_RemoveReference((RefObj*)*(void**)&self->character);
+    int capFlags = self->verticalContactPoints.capacityAndFlags;
+    self->verticalContactPoints.size = 0;
+    if (capFlags >= 0)
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->verticalContactPoints.data, 0x30u * ((unsigned)capFlags & 0x3fffffffu));
+    self->verticalContactPoints.data = 0;
+    self->verticalContactPoints.capacityAndFlags = 0x80000000u;
+    self->__vftable_hkpWorldPostSimulationListener_ = hkpWorldPostSimulationListener_vftable;
+    self->__vftable_hkpEntityListener_ = hkpEntityListener_vftable;
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

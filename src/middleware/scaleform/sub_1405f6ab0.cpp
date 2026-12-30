@@ -42,6 +42,7 @@ struct CsGuard {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (medium) */, char* handle /* src: GUESS (low) */) {
     unsigned char r = FileStreamRequests_Cancel(handle);
     if (r)
@@ -61,16 +62,16 @@ extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (med
                 goto LABEL_5;
         }
         if (unk08->unk38) {
-            unsigned long long v11[2];
-            _mm_storeu_si128((__m128i*)v11, _mm_setzero_si128());
+            unsigned long long cancelledPair[2];
+            _mm_storeu_si128((__m128i*)cancelledPair, _mm_setzero_si128());
             Struct_1405f6ab0_v9* unk40 = (Struct_1405f6ab0_v9*)unk08->unk40;
             if (unk40) {
                 _InterlockedIncrement((volatile long*)&unk40->unk08);
                 g.p = (CRITICAL_SECTION*)((Struct_1405f6ab0_a1*)self)->unk18;
             }
-            v11[0] = (unsigned long long)unk08->unk38;
-            v11[1] = (unsigned long long)unk08->unk40;
-            BNETRequestList_AppendCancelled((char*)unk08->unk30, v11, (char*)((Struct_1405f6ab0_a1*)self)->unk10);
+            cancelledPair[0] = (unsigned long long)unk08->unk38;
+            cancelledPair[1] = (unsigned long long)unk08->unk40;
+            BNETRequestList_AppendCancelled((char*)unk08->unk30, cancelledPair, (char*)((Struct_1405f6ab0_a1*)self)->unk10);
         } else {
             BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, 0);
         }

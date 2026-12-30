@@ -28,9 +28,9 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" void* FindEntryById(void* id, bool b);  // 140ea47c0
 extern "C" int scePad_SetFeatureReport(unsigned int id, void* buf, int n);  // 140ea6320
 
-extern "C" int sub_140ea3580(void* a1, int featureByte /* src: GUESS (medium) */) {
+extern "C" int sub_140ea3580(void* deviceId /* src: GUESS (medium) */, int featureByte /* src: GUESS (medium) */) {
     unsigned long long destination[8];
-    Struct_140ea3580_v3* entry = (Struct_140ea3580_v3*)FindEntryById(a1, true);
+    Struct_140ea3580_v3* entry = (Struct_140ea3580_v3*)FindEntryById(deviceId, true);
     if (!entry) {
         return 0x80920007;
     }

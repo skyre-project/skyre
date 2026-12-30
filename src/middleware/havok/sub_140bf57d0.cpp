@@ -39,12 +39,13 @@ struct alignas(16) Basis {
 };
 }
 
-extern "C" void sub_140bf57d0(short* a1, char* poseModelSpace /* src: GUESS (low) */, __m128* orientation /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140bf57d0(short* boneIndices /* src: GUESS (medium) */, char* poseModelSpace /* src: GUESS (low) */, __m128* orientation /* src: GUESS (low) */) {
     Out out;
     Basis bs;
-    __m128 p0 = *(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseModelSpace)[a1[0x10]].unk00[0];
-    __m128 e1 = _mm_sub_ps(*(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseModelSpace)[a1[0x11]].unk00[0], p0);
-    __m128 e2 = _mm_sub_ps(*(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseModelSpace)[a1[0x12]].unk00[0], p0);
+    __m128 origin = *(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseModelSpace)[boneIndices[0x10]].unk00[0];
+    __m128 e1 = _mm_sub_ps(*(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseModelSpace)[boneIndices[0x11]].unk00[0], origin);
+    __m128 e2 = _mm_sub_ps(*(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseModelSpace)[boneIndices[0x12]].unk00[0], origin);
     __m128 a = normalize3(e1);
     __m128 a_d2 = _mm_shuffle_ps(a, a, 0xD2);
     __m128 a_c9 = _mm_shuffle_ps(a, a, 0xC9);

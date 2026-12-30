@@ -5,15 +5,15 @@ struct sub_141390e40_slot {
     void* ctx;
     sub_141390e40_fn fn;
 };
-extern "C" void* sub_141390e40(sub_141390e40_slot* a1) {
+extern "C" void* sub_141390e40(sub_141390e40_slot* ownedSlot /* src: GUESS (medium) */) {
     try {
-        sub_141390e40_fn f = a1->fn;
+        sub_141390e40_fn f = ownedSlot->fn;
         void* r = 0;
         if (f) {
-            r = f(a1->ctx);
-            a1->ctx = 0;
+            r = f(ownedSlot->ctx);
+            ownedSlot->ctx = 0;
         } else {
-            a1->ctx = 0;
+            ownedSlot->ctx = 0;
         }
         return r;
     } catch (...) {

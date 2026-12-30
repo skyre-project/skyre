@@ -37,12 +37,13 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" __int64 hkpPrismaticConstraintData_ctor_4f760(__int64 p);  // 140b4f760
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-extern "C" __int64 sub_140b87d60(Struct_140b87d60_a1* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140b87d60(Struct_140b87d60_a1* src /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    Struct_140b87d60_v3* v3 = (Struct_140b87d60_v3*)(char*)obj->blockAlloc(0xF0u);
-    v3->unk08 = 0xF0;
-    Struct_140b87d60_v4* v4 = (Struct_140b87d60_v4*)hkpPrismaticConstraintData_ctor_4f760((__int64)v3);
-    hkString_memCpy((char*)&v4->unk20, (char*)&a1->unk20, (char*)(uintptr_t)0xC8u);
-    return (__int64)v4;
+    Struct_140b87d60_v3* prismMem = (Struct_140b87d60_v3*)(char*)obj->blockAlloc(0xF0u);
+    prismMem->unk08 = 0xF0;
+    Struct_140b87d60_v4* prismRec = (Struct_140b87d60_v4*)hkpPrismaticConstraintData_ctor_4f760((__int64)prismMem);
+    hkString_memCpy((char*)&prismRec->unk20, (char*)&src->unk20, (char*)(uintptr_t)0xC8u);
+    return (__int64)prismRec;
 }

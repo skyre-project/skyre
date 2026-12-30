@@ -6,11 +6,12 @@
 extern "C" long long GASObject_Finalize_GC(void* p);  // 140d125c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140dd7570(GVClass_141a38d00* a1) {
-    int* v1 = (int*)a1->unk68;
-    if (v1) {
-        if (--*v1 == 0)
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v1);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140dd7570(GVClass_141a38d00* objectBase /* src: GUESS (high) */) {
+    int* sharedBlock = (int*)objectBase->unk68;
+    if (sharedBlock) {
+        if (--*sharedBlock == 0)
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, sharedBlock);
     }
-    return GASObject_Finalize_GC(a1);
+    return GASObject_Finalize_GC(objectBase);
 }

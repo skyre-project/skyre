@@ -16,17 +16,18 @@ static_assert(sizeof(Struct_1412d9b30_p) == 0xC, "Struct_1412d9b30_p layout");
 extern "C" void* DAT_143356368;
 extern "C" char* bnet_Mods_StartUploadRequest_ctor(char* self, void** a2, void* contentId, void* upload, void* a5);  // 14136ae20
 
-extern "C" char* sub_1412d9b30(void** a1, void** contentIdPtr /* src: GUESS (medium) */, void* upload /* src: GUESS (medium) */, void* a4) {
-    char* v8 = (char*)((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_1412d9b30(void** sharedRef /* src: GUESS (medium) */, void** contentIdPtr /* src: GUESS (medium) */, void* upload /* src: GUESS (medium) */, void* a4) {
+    char* requestMem = (char*)((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
     __m128i tmp = _mm_setzero_si128();
     void** t = (void**)&tmp;
-    Struct_1412d9b30_p* p = (Struct_1412d9b30_p*)a1[1];
+    Struct_1412d9b30_p* p = (Struct_1412d9b30_p*)sharedRef[1];
     if (p) {
         _InterlockedIncrement((volatile long*)&p->unk08);
-        p = (Struct_1412d9b30_p*)a1[1];
+        p = (Struct_1412d9b30_p*)sharedRef[1];
     }
     void* r8 = *contentIdPtr;
-    t[0] = a1[0];
+    t[0] = sharedRef[0];
     t[1] = p;
-    return bnet_Mods_StartUploadRequest_ctor(v8, t, r8, upload, a4);
+    return bnet_Mods_StartUploadRequest_ctor(requestMem, t, r8, upload, a4);
 }

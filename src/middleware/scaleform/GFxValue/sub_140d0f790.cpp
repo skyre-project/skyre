@@ -46,32 +46,33 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* environment);  // 140d0df40: a3: retail r8, passed through to sub_140d0d4c0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d0f790(GASFnCall* fnCall) {
     char secondHeld;
     if (fnCall->NArgs >= 2) {
         Pair pr;
-        char* p1 = GASFnCall_Arg((char*)fnCall, 1);
-        GASValue_ToFunction(p1, &pr.a, fnCall->Env);
+        char* handlerSlot = GASFnCall_Arg((char*)fnCall, 1);
+        GASValue_ToFunction(handlerSlot, &pr.a, fnCall->Env);
         if (pr.a) {
             unsigned char buffer[48];
             buffer[0] = 0;
             if (fnCall->NArgs >= 3) {
-                char* p2 = GASFnCall_Arg((char*)fnCall, 2);
-                GASValue_assign(buffer, (unsigned char*)p2);
+                char* valueSlot = GASFnCall_Arg((char*)fnCall, 2);
+                GASValue_assign(buffer, (unsigned char*)valueSlot);
             }
             long long environment = (long long)fnCall->Env;
-            char* p0 = GASFnCall_Arg((char*)fnCall, 0);
-            Struct_140d0f790_v23* v23;
-            GASValue_ToStringImpl(p0, (long long*)&v23, environment, -1, 0);
+            char* nameSlot = GASFnCall_Arg((char*)fnCall, 0);
+            Struct_140d0f790_v23* nameNode;
+            GASValue_ToStringImpl(nameSlot, (long long*)&nameNode, environment, -1, 0);
             void* obj = fnCall->ThisPtr;
             char resultValueAgain = (*(char (**)(void*, long long, long long*, long long*, unsigned char*))(*(char**)obj + 0x98))(
-                obj, (long long)fnCall->Env + 0xF0, (long long*)&v23, &pr.a, buffer);
+                obj, (long long)fnCall->Env + 0xF0, (long long*)&nameNode, &pr.a, buffer);
             Struct_140d0f6e0* result = (Struct_140d0f6e0*)fnCall->Result;
             GASValue_DropRefs((unsigned char*)result);
             result->unk08 = resultValueAgain;
             result->unk00 = 2;
-            if (--v23->unk10 == 0)
-                GASStringNode_ReleaseNode((Obj*)v23);
+            if (--nameNode->unk10 == 0)
+                GASStringNode_ReleaseNode((Obj*)nameNode);
             GASValue_dtor((char*)buffer);
         } else {
             Struct_140d0f6e0* result = (Struct_140d0f6e0*)fnCall->Result;
@@ -104,9 +105,9 @@ extern "C" char sub_140d0f790(GASFnCall* fnCall) {
         }
         return secondHeld;
     }
-    GASValue* v17 = fnCall->Result;
-    GASValue_DropRefs((unsigned char*)v17);
-    v17->T = 2;
-    *(uint8_t*)&v17->unk08 = 0;
+    GASValue* resultSlot = fnCall->Result;
+    GASValue_DropRefs((unsigned char*)resultSlot);
+    resultSlot->T = 2;
+    *(uint8_t*)&resultSlot->unk08 = 0;
     return secondHeld;
 }

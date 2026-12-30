@@ -6,8 +6,8 @@ extern "C" void hkpWorldConstraintUtil_addConstraint(unsigned long long, void*);
 extern "C" void hkpWorldCallbackUtil_fireConstraintAdded(long long self, void* constraint);  // 140b6a9a0
 extern "C" void hkpConstraintCallbackUtil_fireConstraintAdded(char* self);  // 140b82160
 
-extern "C" void sub_140b5e900(hkpWorld* a1, hkpConstraintInstance* constraint /* src: GUESS (medium) */) {
+extern "C" void sub_140b5e900(hkpWorld* world /* src: GUESS (high) */, hkpConstraintInstance* constraint /* src: GUESS (medium) */) {
     hkpWorldConstraintUtil_addConstraint(0, constraint);
-    hkpWorldCallbackUtil_fireConstraintAdded((long long)a1, constraint);
+    hkpWorldCallbackUtil_fireConstraintAdded((long long)world, constraint);
     hkpConstraintCallbackUtil_fireConstraintAdded((char*)constraint);
 }

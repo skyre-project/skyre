@@ -36,8 +36,8 @@ struct TailRelease {
 };
 }
 
-extern "C" long long sub_141253fc0(Struct_141253fc0_a1* self /* src: GUESS (medium) */, void* a2, Struct_141253fc0_a3* a3) {
-    TailRelease guard = {(char*)a3};
+extern "C" long long sub_141253fc0(Struct_141253fc0_a1* self /* src: GUESS (medium) */, void* dropContext /* src: GUESS (medium) */, Struct_141253fc0_a3* callbackHolder /* src: GUESS (medium) */) {
+    TailRelease guard = {(char*)callbackHolder};
     long long result = -1;
     if (((char*)self)[9]) {
         void* unk38 = self->unk38;
@@ -48,12 +48,12 @@ extern "C" long long sub_141253fc0(Struct_141253fc0_a1* self /* src: GUESS (medi
             typedef void* v12_ff_t;
             v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
             copy = 0;
-            void* function = a3->unk38;
+            void* function = callbackHolder->unk38;
             if (function) {
                 copy = (void*)(*(long long (**)(void*, void*))(*(char**)function))(function, buffer);
                 unk38 = self->unk38;
             }
-            result = BSPlatform_BSBNetAccountManager_DropCallback_NotSupported_a5fa0(unk38, a2, buffer);
+            result = BSPlatform_BSBNetAccountManager_DropCallback_NotSupported_a5fa0(unk38, dropContext, buffer);
         }
     }
     return result;

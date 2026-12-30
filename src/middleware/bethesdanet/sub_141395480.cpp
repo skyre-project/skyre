@@ -23,7 +23,7 @@ extern "C" char** std_shared_ptr_shared_ptr_FromAt18(char* a, void* out);  // 14
 extern "C" unsigned long long bnet_Session_GetNotifications(char* a);  // 141308a40
 extern "C" void DestroyObject_98740(void*** a);  // 141398740
 extern "C" void** bnet_NotificationUser_Connect_Locked(char* self, void** proxyOut, void** a3, void* a4);  // 141398b60
-extern "C" void* bnet_MoveListNode_Locked(void* a1, void* a2);  // 14129a080
+extern "C" void* bnet_MoveListNode_Locked(void* dest, void* a2);  // 14129a080
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 
 extern "C" char off_141B00BF8[];
@@ -64,37 +64,37 @@ struct ReqBlock {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int64_t sub_141395480(Struct_141395480_a1* a1) {
-    int64_t result = (uint8_t)((char*)a1)[0x11];
+extern "C" int64_t sub_141395480(Struct_141395480_a1* self /* src: GUESS (medium) */) {
+    int64_t result = (uint8_t)((char*)self)[0x11];
     if ((uint8_t)result)
         return result;
 
     int64_t freq = crt_Query_perf_frequency();
     int64_t count = crt_Query_perf_counter();
-    result = 1000000000LL * (count / freq) + 1000000000LL * (count % freq) / freq - (int64_t)a1->unk18;
-    if ((int64_t)a1->unk20 >= result)
+    result = 1000000000LL * (count / freq) + 1000000000LL * (count % freq) / freq - (int64_t)self->unk18;
+    if ((int64_t)self->unk20 >= result)
         return result;
 
-    a1->unk20 = 0x7FFFFFFFFFFFFFFFLL;
-    if (!sub_141305a90((char*)&a1->unk28)) {
-        return (*(int64_t (**)(char*, int64_t))(*(uint64_t*)a1 + 0x28))((char*)a1, 0x3000000000001LL);
+    self->unk20 = 0x7FFFFFFFFFFFFFFFLL;
+    if (!sub_141305a90((char*)&self->unk28)) {
+        return (*(int64_t (**)(char*, int64_t))(*(uint64_t*)self + 0x28))((char*)self, 0x3000000000001LL);
     }
 
     SharedPtr sp;
-    char** v5 = std_shared_ptr_shared_ptr_FromAt18((char*)&a1->unk28, &sp);
-    char* notifications = (char*)bnet_Session_GetNotifications(*v5);
-    RefBlock* v7 = sp.ref;
-    if (v7) {
-        if (_InterlockedExchangeAdd(&v7->use_count, -1) == 1) {
-            v7->vtbl[0](v7);
-            if (_InterlockedExchangeAdd(&v7->weak_count, -1) == 1) {
-                v7->vtbl[1](v7);
+    char** sessionRef = std_shared_ptr_shared_ptr_FromAt18((char*)&self->unk28, &sp);
+    char* notifications = (char*)bnet_Session_GetNotifications(*sessionRef);
+    RefBlock* refBlock = sp.ref;
+    if (refBlock) {
+        if (_InterlockedExchangeAdd(&refBlock->use_count, -1) == 1) {
+            refBlock->vtbl[0](refBlock);
+            if (_InterlockedExchangeAdd(&refBlock->weak_count, -1) == 1) {
+                refBlock->vtbl[1](refBlock);
             }
         }
     }
 
     ReqBlock req;
-    req.body[1] = a1;
+    req.body[1] = self;
     req.body[0] = off_141B00BF8;
     req.ptr = req.body;
     req.dtor = &DestroyObject_98740;
@@ -110,8 +110,8 @@ extern "C" int64_t sub_141395480(Struct_141395480_a1* a1) {
 
     void* zero_arg = nullptr;
     OutBuf out;
-    void** v8 = bnet_NotificationUser_Connect_Locked(notifications, out.head, &zero_arg, &req.vtbl);
-    bnet_MoveListNode_Locked(&a1->unk50, v8);
+    void** connectResult = bnet_NotificationUser_Connect_Locked(notifications, out.head, &zero_arg, &req.vtbl);
+    bnet_MoveListNode_Locked(&self->unk50, connectResult);
     std_shared_ptr_dtor_84e80(out.tail);
 
     if (req.str_buf) {

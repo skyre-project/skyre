@@ -14,22 +14,23 @@ extern "C" void GFxSprite_AcquirePath(GFxSprite* self, int flag);  // 140d5b600
 extern "C" void GFxDrawingContext_MoveTo(void* p, float a, float b);  // 140e070a0
 extern "C" float DAT_141b5be8c;
 
-extern "C" long long sub_140d59260(GASFnCall* a1) {
-    char* result = (char*)GFx_SpriteGetTarget((char*)a1);
-    GFxSprite* v3 = (GFxSprite*)result;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d59260(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    char* result = (char*)GFx_SpriteGetTarget((char*)fnCall);
+    GFxSprite* ownSprite = (GFxSprite*)result;
     if (result) {
-        if (a1->NArgs >= 2) {
-            char* v4 = GASFnCall_Arg((char*)a1, 0);
-            double d1 = GASValue_ToNumber((Val*)v4, (char*)a1->Env);
+        if (fnCall->NArgs >= 2) {
+            char* xArgument = GASFnCall_Arg((char*)fnCall, 0);
+            double d1 = GASValue_ToNumber((Val*)xArgument, (char*)fnCall->Env);
             float x7 = d1;
-            char* v5 = GASFnCall_Arg((char*)a1, 1);
-            double d2 = GASValue_ToNumber((Val*)v5, (char*)a1->Env);
+            char* yArgument = GASFnCall_Arg((char*)fnCall, 1);
+            double d2 = GASValue_ToNumber((Val*)yArgument, (char*)fnCall->Env);
             float x6 = d2;
-            GFxSprite_AcquirePath(v3, 0);
+            GFxSprite_AcquirePath(ownSprite, 0);
             x6 = x6 * kFloat_20;
             x7 = x7 * kFloat_20;
-            GFxDrawingContext_MoveTo(v3->pDrawingAPI, x7, x6);
-            return sub_140d35d50((char*)v3);
+            GFxDrawingContext_MoveTo(ownSprite->pDrawingAPI, x7, x6);
+            return sub_140d35d50((char*)ownSprite);
         }
     }
     return (long long)result;

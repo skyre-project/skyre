@@ -27,7 +27,7 @@ struct Obj3630 {
 
 }  // namespace
 
-extern "C" void* sub_141263630(void* a1, const void* a2) {
-    __assume(a1 != nullptr);
-    return new (a1) Obj3630(*(const Obj3630*)a2);
+extern "C" void* sub_141263630(void* dest /* src: GUESS (high) */, const void* source /* src: GUESS (high) */) {
+    __assume(dest != nullptr);
+    return new (dest) Obj3630(*(const Obj3630*)source);
 }

@@ -9,6 +9,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void hkpBallSocketChainData_dtor_768a0(hkpBallSocketChainData*);  // 140b768a0
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpBallSocketChainData* sub_140b76dd0(hkpBallSocketChainData* self, char flags) {
     hkpBallSocketChainData_dtor_768a0(self);
     if (!(flags & 1))
@@ -18,9 +19,9 @@ extern "C" hkpBallSocketChainData* sub_140b76dd0(hkpBallSocketChainData* self, c
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v5 = (memSizeAndFlags == 0xFFFF) ? 0x50u : (unsigned int)memSizeAndFlags;
+    unsigned int allocSize = (memSizeAndFlags == 0xFFFF) ? 0x50u : (unsigned int)memSizeAndFlags;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

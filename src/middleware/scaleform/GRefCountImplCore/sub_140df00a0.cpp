@@ -113,16 +113,16 @@ __forceinline RectF TargetRect(char* a1) {
 }
 }
 
-extern "C" long long sub_140df00a0(GFxDisplayContext* a1, GFxDisplayContextFilters* state /* src: GUESS (medium) */, GFxCharacter* a3, Struct_140df00a0_a4* rec /* src: GUESS (low) */, bool a5) {
+extern "C" long long sub_140df00a0(GFxDisplayContext* displayContext /* src: GUESS (medium) */, GFxDisplayContextFilters* state /* src: GUESS (medium) */, GFxCharacter* a3, Struct_140df00a0_a4* rec /* src: GUESS (low) */, bool isFinal /* src: GUESS (medium) */) {
     (void)(void*)a3;
     unsigned count = rec->unk08;
-    void* r = (void*)((GFxRenderConfig*)((void*)a1->pRenderConfig))->pRenderer;
-    if ((void*)a1->pRealParentMatrix3D)
-        ((void (*)(void*, void*))VT(r)[0xb8 / 8])(r, (void*)a1->pRealParentMatrix3D);
-    if (!a5)
+    void* r = (void*)((GFxRenderConfig*)((void*)displayContext->pRenderConfig))->pRenderer;
+    if ((void*)displayContext->pRealParentMatrix3D)
+        ((void (*)(void*, void*))VT(r)[0xb8 / 8])(r, (void*)displayContext->pRealParentMatrix3D);
+    if (!isFinal)
         ((void (*)(void*))VT(r)[0x48 / 8])(r);
 
-    unsigned char flag = a1->IsInPrePass;
+    unsigned char flag = displayContext->IsInPrePass;
     unsigned limit = flag ? count - 1 : count;
     if (limit) {
         unsigned last = flag ? count : count - 1;
@@ -149,7 +149,7 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* a1, GFxDisplayContextFilte
                 Struct_140df00a0_rt* rt = 0;
                 if (i != last) {
                     rt = (Struct_140df00a0_rt*)((void* (*)(void*, void*, unsigned, unsigned, unsigned char))VT(r)[0x50 / 8])(
-                        r, &a1->mcRect_Left, a1->mcWidth, a1->mcHeight, 0);
+                        r, &displayContext->mcRect_Left, displayContext->mcWidth, displayContext->mcHeight, 0);
                     if (rt)
                         _InterlockedExchangeAdd((volatile long*)&rt->unk08, 1);
                 }
@@ -158,13 +158,13 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* a1, GFxDisplayContextFilte
                         last = i;
                         limit = i + 1;
                     }
-                    if (!a5)
+                    if (!isFinal)
                         ((void (*)(void*))VT(r)[0x90 / 8])(r);
                 }
 
                 if (type == 6) {
                     if (i == last) {
-                        const float* cx = (const float*)(void*)a1->pRealParentCxform;
+                        const float* cx = (const float*)(void*)displayContext->pRealParentCxform;
                         float m[20];  // rbp+0x20
                         for (int row = 0; row < 5; ++row) {
                             const float* s = (const float*)&((Struct_140df00a0_unk4C_el*)(&f->unk4C))[row];
@@ -177,13 +177,13 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* a1, GFxDisplayContextFilte
                         m[17] = (cx[3] / 255.0f + f->unk90) * cx[6];
                         m[18] = (cx[5] / 255.0f + f->unk94) * cx[6];
                         m[19] = (cx[7] / 255.0f + f->unk98) * cx[6];
-                        RectF rc = TargetRect((char*)a1);  // rsp+0x40
+                        RectF rc = TargetRect((char*)displayContext);  // rsp+0x40
                         ((void (*)(void*, void*, RectF*, void*, float*, unsigned char))VT(r)[0x168 / 8])(
-                            r, a1->pFilterRTT, &rc, &a1->mcRect_Left, m, 1);
+                            r, displayContext->pFilterRTT, &rc, &displayContext->mcRect_Left, m, 1);
                     } else {
-                        RectF rc = TargetRect((char*)a1);  // rsp+0x50
+                        RectF rc = TargetRect((char*)displayContext);  // rsp+0x50
                         ((void (*)(void*, void*, RectF*, void*, void*, unsigned char))VT(r)[0x168 / 8])(
-                            r, a1->pFilterRTT, &rc, &a1->mcRect_Left, &f->unk4C, 0);
+                            r, displayContext->pFilterRTT, &rc, &displayContext->mcRect_Left, &f->unk4C, 0);
                     }
                 } else {
                     BlurParams bp;
@@ -192,29 +192,29 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* a1, GFxDisplayContextFilte
                     bp.f20 = f->unk20;
                     bp.f24 = f->unk24;
                     bp.f28 = f->unk28;
-                    const unsigned char* col = (i == last) ? (const unsigned char*)(void*)a1->pRealParentCxform
+                    const unsigned char* col = (i == last) ? (const unsigned char*)(void*)displayContext->pRealParentCxform
                                                            : (const unsigned char*)&f->unk2C;
                     for (int b = 0; b < 0x20; ++b)
                         bp.color[b] = col[b];
-                    float sx = a1->scrXScale * 20.0f;
-                    float sy = a1->scrYScale * 20.0f;
+                    float sx = displayContext->scrXScale * 20.0f;
+                    float sy = displayContext->scrYScale * 20.0f;
                     float bx = f->unk0C * sx;
                     bp.blurX = (1.0f > bx) ? 1.0f : bx;
                     float by = f->unk10 * sy;
                     bp.blurY = (1.0f > by) ? 1.0f : by;
                     bp.offY = f->unk1C * sy;
                     bp.offX = f->unk18 * sx;
-                    RectF rc = TargetRect((char*)a1);  // rsp+0x60
+                    RectF rc = TargetRect((char*)displayContext);  // rsp+0x60
                     ((void (*)(void*, void*, RectF*, void*, BlurParams*, unsigned char))VT(r)[0x160 / 8])(
-                        r, a1->pFilterRTT, &rc, &a1->mcRect_Left, &bp, i == last);
+                        r, displayContext->pFilterRTT, &rc, &displayContext->mcRect_Left, &bp, i == last);
                 }
 
                 if (i != last) {
                     ((void (*)(void*))VT(r)[0x48 / 8])(r);
                     if (rt)
                         _InterlockedExchangeAdd((volatile long*)&rt->unk08, 1);
-                    Release((char*)a1->pFilterRTT);
-                    a1->pFilterRTT = rt;
+                    Release((char*)displayContext->pFilterRTT);
+                    displayContext->pFilterRTT = rt;
                 }
                 Release((char*)rt);
             }
@@ -223,19 +223,19 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* a1, GFxDisplayContextFilte
         } while (i < limit);
     }
 
-    *(void**)&a1->pParentCxform = (void*)a1->pRealParentCxform;
-    if ((void*)a1->pRealParentMatrix3D) {
-        *(void**)&a1->pParentMatrix3D = (void*)a1->pRealParentMatrix3D;
-        *(void**)&a1->pRealParentMatrix3D = 0;
+    *(void**)&displayContext->pParentCxform = (void*)displayContext->pRealParentCxform;
+    if ((void*)displayContext->pRealParentMatrix3D) {
+        *(void**)&displayContext->pParentMatrix3D = (void*)displayContext->pRealParentMatrix3D;
+        *(void**)&displayContext->pRealParentMatrix3D = 0;
     }
-    --a1->FilterStack;
-    if (a1->IsInPrePass) {
+    --displayContext->FilterStack;
+    if (displayContext->IsInPrePass) {
         long long res = ((long long (*)(void*))VT(r)[0x90 / 8])(r);
-        if (a1->FilterStack <= 0)
+        if (displayContext->FilterStack <= 0)
             return res;
     } else {
-        Release((char*)a1->pFilterRTT);
-        a1->pFilterRTT = 0;
+        Release((char*)displayContext->pFilterRTT);
+        displayContext->pFilterRTT = 0;
     }
-    return GFxDisplayContextFilters_CopyFilterStateFrom(&a1->IsInPrePass, state);
+    return GFxDisplayContextFilters_CopyFilterStateFrom(&displayContext->IsInPrePass, state);
 }

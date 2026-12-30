@@ -8,10 +8,10 @@ struct Guard {
     ~Guard() {}
 };
 }
-extern "C" void** sub_141480700(void** self, void** a2) {
-    Guard g(a2);
-    void* v = *a2;
-    *a2 = 0;
+extern "C" void** sub_141480700(void** self, void** source /* src: GUESS (medium) */) {
+    Guard g(source);
+    void* v = *source;
+    *source = 0;
     *self = v;
     self[1] = (void*)(&bnet_DeleteObject_5d000);
     return self;

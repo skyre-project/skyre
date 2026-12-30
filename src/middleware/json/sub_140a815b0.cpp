@@ -29,15 +29,16 @@ struct Struct_140a815b0_a1 {
 static_assert(sizeof(Struct_140a815b0_a1) == 0x10, "Struct_140a815b0_a1 layout");
 }
 extern "C" void std_Tree_std_string_Json_Value_Erase(void* a, void* b);  // 140a7e7f0
-extern "C" void sub_140a815b0(Struct_140a815b0_a1* a1) {
-    Struct_140a815b0_v2* v2 = (Struct_140a815b0_v2*)a1->unk00;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140a815b0(Struct_140a815b0_a1* self /* src: GUESS (medium) */) {
+    Struct_140a815b0_v2* head = (Struct_140a815b0_v2*)self->unk00;
     try {
-        std_Tree_std_string_Json_Value_Erase(a1, v2->unk08);
+        std_Tree_std_string_Json_Value_Erase(self, head->unk08);
     } catch (...) {
         throw;
     }
-    ((Struct_140a815b0_unk00*)a1->unk00)->unk08 = v2;
-    *(void**)a1->unk00 = v2;
-    ((Struct_140a815b0_unk00*)a1->unk00)->unk10 = v2;
-    a1->unk08 = 0;
+    ((Struct_140a815b0_unk00*)self->unk00)->unk08 = head;
+    *(void**)self->unk00 = head;
+    ((Struct_140a815b0_unk00*)self->unk00)->unk10 = head;
+    self->unk08 = 0;
 }

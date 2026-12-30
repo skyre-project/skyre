@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1405ae070_a1) == 0x20, "Struct_1405ae070_a1 layout")
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
-extern "C" void sub_1405ae070(Struct_1405ae070_a1* self /* src: GUESS (medium) */, unsigned char a2) {
+extern "C" void sub_1405ae070(Struct_1405ae070_a1* self /* src: GUESS (medium) */, unsigned char freeSelf /* src: GUESS (medium) */) {
     unsigned long long unk08 = self->unk08;
     if (unk08) {
         if (((self->unk18 - unk08) & ~7ULL) >= 0x1000) {
@@ -27,6 +27,6 @@ extern "C" void sub_1405ae070(Struct_1405ae070_a1* self /* src: GUESS (medium) *
         self->unk10 = 0;
         self->unk18 = 0;
     }
-    if (a2)
+    if (freeSelf)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x20);
 }

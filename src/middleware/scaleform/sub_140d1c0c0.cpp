@@ -54,12 +54,12 @@ struct Struct_140d1c0c0_v7 {
 };
 static_assert(sizeof(Struct_140d1c0c0_v7) == 0x10, "Struct_140d1c0c0_v7 layout");
 }
-extern "C" unsigned long long sub_140d1c0c0(long long* table /* src: GUESS (low) */, long long* a2) {
+extern "C" unsigned long long sub_140d1c0c0(long long* table /* src: GUESS (low) */, long long* keyRef /* src: GUESS (medium) */) {
     Struct_140d1c0c0_v2* hashTable = (Struct_140d1c0c0_v2*)*table;
     if (!hashTable)
         return 0xFFFFFFFFFFFFFFFFULL;
     unsigned long long unk08 = hashTable->unk08;
-    Struct_140d1c0c0_v5* keyNode = (Struct_140d1c0c0_v5*)*a2;
+    Struct_140d1c0c0_v5* keyNode = (Struct_140d1c0c0_v5*)*keyRef;
     unsigned long long homeSlot = (unsigned long long)keyNode->unk14 & unk08;
     unsigned long long result = homeSlot;
     Struct_140d1c0c0_v7* entry = (Struct_140d1c0c0_v7*)&((Struct_140d1c0c0_unk10_el*)(&hashTable->unk10))[homeSlot];

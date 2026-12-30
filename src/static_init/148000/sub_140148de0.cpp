@@ -11,10 +11,11 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dc078[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140148de0(BGSLoadGameBuffer* loadGameBuffer, void** out /* src: GUESS (medium) */) {
-    unsigned int v6 = 0;
-    bool formID = loadGameBuffer->ReadTag3((int*)&v6);
-    TESForm* byID = (TESForm*)TESForm_GetFormByNumericID(v6);
+    unsigned int formId = 0;
+    bool formID = loadGameBuffer->ReadTag3((int*)&formId);
+    TESForm* byID = (TESForm*)TESForm_GetFormByNumericID(formId);
     *out = RTDynamicCast_a97da((void*)byID, 0, TESForm_TypeDescriptor, EffectSetting_TypeDescriptor, 0);
     return formID;
 }

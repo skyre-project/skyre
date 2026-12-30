@@ -254,7 +254,7 @@ bool CombatRayCastPath::GetResult(void* out__p) {
     Rec_1408de880* out /* src: GUESS (medium) */ = (Rec_1408de880*)out__p;
     if (self->result == 0) {
         ScrapGuard g = {nullptr};
-        // two BSScrapArrays, each ONE object {Pair16 head; int cap @+0x10; size block @+0x18}: primaryHead/primaryCap/v20 at retail
+        // two BSScrapArrays, each ONE object {Pair16 head; int cap @+0x10; size block @+0x18}: primaryHead/primaryCap/primarySize at retail
         // rsp0-0x40 (size -0x28) and secondaryHead/secondaryCap/secondarySize at rsp0-0x60 (size -0x48); the callees read/grow cap and size
         struct {
             Pair16 h;
@@ -270,11 +270,11 @@ bool CombatRayCastPath::GetResult(void* out__p) {
         } sa15;
         Pair16& primaryHead = sa18.h;
         int& primaryCap = sa18.cap;
-        int(&v20)[4] = sa18.sz;
+        int(&primarySize)[4] = sa18.sz;
         primaryHead.lo = 0;
         primaryHead.hi = 0;
         primaryCap = 0;
-        BSTArrayBase_ctor(v20);
+        BSTArrayBase_ctor(primarySize);
         Pair16& secondaryHead = sa15.h;
         int& secondaryCap = sa15.cap;
         unsigned int& secondarySize = sa15.sz[0];
@@ -323,7 +323,7 @@ bool CombatRayCastPath::GetResult(void* out__p) {
         ((void (*)())BSTArrayBase_dtor_e0ca0)();
         if (primaryHead.hi) {
             BSScrapArrayAllocator_Deallocate(&sa18);
-            v20[0] = 0;
+            primarySize[0] = 0;
         }
         ((void (*)())BSTArrayBase_dtor_e0ca0)();
     }

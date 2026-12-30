@@ -13,10 +13,10 @@ extern "C" void sub_14146e8c0();
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" unsigned short sub_141467570(Struct_141467570_a1* a1) {
-    if (a1->unk08 < 2)
+extern "C" unsigned short sub_141467570(Struct_141467570_a1* self /* src: GUESS (high) */) {
+    if (self->unk08 < 2)
         return 0x3E8;
-    void* p = a1->unk00;
+    void* p = self->unk00;
     if (p)
         return ((unsigned short (*)(unsigned short))sub_14146e8c0)(*(unsigned short*)p);
     *_errno() = 0x16;

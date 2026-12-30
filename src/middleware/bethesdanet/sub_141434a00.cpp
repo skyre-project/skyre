@@ -40,6 +40,7 @@ struct RelGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_141434a00(Struct_141434a00_a1* self, void** session /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     SessionTokenRequest_ctor(self, "/create-anonymous-account", 0, callback, 0x10);
     self->unk00 = DAT_141b15ea8;
@@ -47,8 +48,8 @@ extern "C" unsigned long long* sub_141434a00(Struct_141434a00_a1* self, void** s
     sub_1413d70e0((char*)self, (unsigned long long)key);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(*session);
-    unsigned long long v7 = ((unsigned long long (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
-    JsonWriter_WriteTextMember(&self->unk21FB8, "language", (void*)v7);
+    unsigned long long languageTag = ((unsigned long long (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
+    JsonWriter_WriteTextMember(&self->unk21FB8, "language", (void*)languageTag);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     {
         RelGuard g = {(volatile long*)session[1]};

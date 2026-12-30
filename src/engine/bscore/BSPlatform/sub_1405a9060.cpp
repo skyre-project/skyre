@@ -18,7 +18,7 @@ extern "C" unsigned char DAT_141b58020[];
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950: vector_void_ptr_Emplace_reallocate
 extern "C" long long ReleaseSharedControlBlock_75800(void* self);  // 140575800: ReleaseSharedControlBlock
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0: FindNamedEntry
-extern "C" void* sub_140588ff0(void* a1, unsigned char enable);
+extern "C" void* sub_140588ff0(void* contentRef, unsigned char enable);
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c

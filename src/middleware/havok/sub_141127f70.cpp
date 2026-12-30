@@ -80,7 +80,7 @@ extern "C" long long hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, int)
 
 struct Opaque_141127f70_p;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_141127f70(Opaque_141127f70_p* p, Struct_141127f70_a2* a2) {
+extern "C" long long sub_141127f70(Opaque_141127f70_p* p, Struct_141127f70_a2* bundleJob /* src: GUESS (medium) */) {
     Struct_141127f70_value* value = (Struct_141127f70_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141127f70_cur* cur = (Struct_141127f70_cur*)value->unk08;
     if ((unsigned long long)cur < value->unk18) {
@@ -89,19 +89,19 @@ extern "C" long long sub_141127f70(Opaque_141127f70_p* p, Struct_141127f70_a2* a
         cur->unk08 = t;
         value->unk08 = (unsigned long long)&cur->unk10;
     }
-    float x7 = a2->unk58;
-    float X = a2->unk54;
-    a2->unk70 = 0;
-    a2->unk80 = 0;
-    void* rayIndices = a2->unk30;
+    float x7 = bundleJob->unk58;
+    float X = bundleJob->unk54;
+    bundleJob->unk70 = 0;
+    bundleJob->unk80 = 0;
+    void* rayIndices = bundleJob->unk30;
     if (rayIndices)
-        hkpAutoRayBundle_buildBundlesFromIndices(rayIndices, a2->unk3C, a2->unk40, a2->unk48,
-                                                 a2->unk50, X, x7, a2->unk60, a2->unk68,
-                                                 &a2->unk70, a2->unk78, &a2->unk80);
+        hkpAutoRayBundle_buildBundlesFromIndices(rayIndices, bundleJob->unk3C, bundleJob->unk40, bundleJob->unk48,
+                                                 bundleJob->unk50, X, x7, bundleJob->unk60, bundleJob->unk68,
+                                                 &bundleJob->unk70, bundleJob->unk78, &bundleJob->unk80);
     else
-        hkpAutoRayBundle_buildBundlesForOctant(a2->unk38, a2->unk40, a2->unk48,
-                                               a2->unk50, X, x7, a2->unk60, a2->unk68,
-                                               &a2->unk70, a2->unk78, &a2->unk80);
+        hkpAutoRayBundle_buildBundlesForOctant(bundleJob->unk38, bundleJob->unk40, bundleJob->unk48,
+                                               bundleJob->unk50, X, x7, bundleJob->unk60, bundleJob->unk68,
+                                               &bundleJob->unk70, bundleJob->unk78, &bundleJob->unk80);
     Struct_141127f70_value2* value2 = (Struct_141127f70_value2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141127f70_cur2* cur2 = (Struct_141127f70_cur2*)value2->unk08;
     if ((unsigned long long)cur2 < value2->unk18) {
@@ -110,5 +110,5 @@ extern "C" long long sub_141127f70(Opaque_141127f70_p* p, Struct_141127f70_a2* a
         cur2->unk08 = t2;
         value2->unk08 = (unsigned long long)&cur2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(p, a2, a2, 0);
+    return hkJobQueue_finishJobAndGetNextJob(p, bundleJob, bundleJob, 0);
 }

@@ -146,10 +146,10 @@ extern "C" void* sub_140bf0fe0(Struct_140bf0fe0_a1* self, float t, Struct_140bf0
     if (unk20) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         current = (char*)Value->stack.cur;
-        int v16 = (0x30 * unk20 + 0x7F) & 0xFFFFFF80;
-        unsigned long long newCurrent = (unsigned long long)current + (long long)v16;
-        if (v16 > Value->stack.slabSize || newCurrent > (unsigned long long)Value->stack.end)
-            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, v16);
+        int scratchBytes = (0x30 * unk20 + 0x7F) & 0xFFFFFF80;
+        unsigned long long newCurrent = (unsigned long long)current + (long long)scratchBytes;
+        if (scratchBytes > Value->stack.slabSize || newCurrent > (unsigned long long)Value->stack.end)
+            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, scratchBytes);
         else
             *(unsigned long long*)&Value->stack.cur = newCurrent;
     } else {

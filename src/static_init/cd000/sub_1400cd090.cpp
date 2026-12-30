@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 struct Opaque_1400cd090_r;
 extern "C" void* hkbBehaviorReferenceGenerator_getVtable(void);  // 140ae5be0
-extern "C" char* hkbBehaviorReferenceGenerator_finishLoadedObject(char* a1, unsigned int edx);  // 140add5d0
+extern "C" char* hkbBehaviorReferenceGenerator_finishLoadedObject(char* self, unsigned int edx);  // 140add5d0
 extern "C" void sub_140add640(char* a);
 extern "C" unsigned long long DAT_14325cc10[6];
 

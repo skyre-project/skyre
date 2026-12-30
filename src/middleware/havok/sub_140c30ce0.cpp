@@ -74,25 +74,25 @@ __forceinline void tagRec(void* tls, const void* name) {
 
 struct Opaque_140c30ce0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int* sub_140c30ce0(hkpAgent3ProcessInput* self /* src: LE_MAP */, Struct_140c30ce0_a2* agentEntry /* src: GUESS (medium) */, Opaque_140c30ce0_a3* a3, hkpShapeKeyTrackConsumer* a4) {
+extern "C" unsigned int* sub_140c30ce0(hkpAgent3ProcessInput* self /* src: LE_MAP */, Struct_140c30ce0_a2* agentEntry /* src: GUESS (medium) */, Opaque_140c30ce0_a3* keyTrack /* src: GUESS (medium) */, hkpShapeKeyTrackConsumer* keyConsumer /* src: GUESS (medium) */) {
     tagRec(TlsGetValue(hkMonitorStream_m_instance), str_TtList3);
-    unsigned int v11 = *(unsigned int*)agentEntry;
+    unsigned int keyCount = *(unsigned int*)agentEntry;
     Struct_140c30ce0_v12* shape = (Struct_140c30ce0_v12*)*(unsigned long long*)self->bodyB;
     void* numShapeKeys = TlsGetValue(hkMonitorStream_m_instance);
     tagRec(numShapeKeys, str_StNarrow);
-    long long v16 = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(a3, v11, numShapeKeys);
-    long long v17 = v16;
-    void* v18 = shape ? (void*)&shape->unk20 : (void*)0;
-    hkAgent1nMachine_Process(agentEntry->unk08, self, v18, (void*)v16, a4);
-    int maskedBits = (4 * v11 + 0x87) & 0xFFFFFF80;
+    long long keyBuf = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(keyTrack, keyCount, numShapeKeys);
+    long long keyBufStart = keyBuf;
+    void* shapeInfo = shape ? (void*)&shape->unk20 : (void*)0;
+    hkAgent1nMachine_Process(agentEntry->unk08, self, shapeInfo, (void*)keyBuf, keyConsumer);
+    int maskedBits = (4 * keyCount + 0x87) & 0xFFFFFF80;
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = (maskedBits + 0xF) & 0xFFFFFFF0;
     if (maskedBits > memoryRouter->stack.slabSize ||
-        v17 + (long long)size != (long long)memoryRouter->stack.cur ||
-        (long long)memoryRouter->stack.firstNonLifoEnd == v17) {
-        hkLifoAllocator_slowBlockFree(memoryRouter, (void*)v17, size);
+        keyBufStart + (long long)size != (long long)memoryRouter->stack.cur ||
+        (long long)memoryRouter->stack.firstNonLifoEnd == keyBufStart) {
+        hkLifoAllocator_slowBlockFree(memoryRouter, (void*)keyBufStart, size);
     } else {
-        *(long long*)&memoryRouter->stack.cur = v17;
+        *(long long*)&memoryRouter->stack.cur = keyBufStart;
     }
     tagRec(TlsGetValue(hkMonitorStream_m_instance), str_Et);
     return (unsigned int*)agentEntry->unk20;

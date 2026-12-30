@@ -137,13 +137,13 @@ struct Visitor {
 
 }  // namespace
 
-extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* a1) {
-    MagicMenuAddActiveEffectVisitor* self = a1;
+extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* src: GUESS (low) */) {
+    MagicMenuAddActiveEffectVisitor* self = visitorState;
     TableEntry32* it = nullptr;
     TableEntry32* end = nullptr;
-    TableEntry32* table = (TableEntry32*)a1->effectsByCard.entries;
+    TableEntry32* table = (TableEntry32*)visitorState->effectsByCard.entries;
     if (table) {
-        end = table + a1->effectsByCard.capacity;
+        end = table + visitorState->effectsByCard.capacity;
         bool found = false;
         it = table;
         while (it < end) {

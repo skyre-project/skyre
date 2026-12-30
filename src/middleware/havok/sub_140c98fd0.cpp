@@ -7,6 +7,7 @@
 
 extern "C" signed char DAT_141a1b1d8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c98fd0(__m128* point /* src: GUESS (low) */, __m128* vertices /* src: GUESS (low) */, float* distances /* src: GUESS (low) */) {
     signed char* cursor = hkpCollideTriangleUtil_vertexToEdgeLut;
     __m128* srcCursor = vertices;
@@ -16,11 +17,11 @@ extern "C" int sub_140c98fd0(__m128* point /* src: GUESS (low) */, __m128* verti
         int64_t currentVertex = cursor[0];
         if (!(0.0f > distances[nextVertex]) && !(0.0f > distances[currentVertex]))  // comiss 0,x + ja skip: unordered is processed
         {
-            __m128 v0 = *srcCursor;
-            __m128 pointFromVertex = _mm_sub_ps(*point, v0);
-            __m128 apexFromVertex = _mm_sub_ps(vertices[3], v0);
-            __m128 firstEdge = _mm_sub_ps(vertices[nextVertex], v0);
-            __m128 secondEdge = _mm_sub_ps(vertices[currentVertex], v0);
+            __m128 origin = *srcCursor;
+            __m128 pointFromVertex = _mm_sub_ps(*point, origin);
+            __m128 apexFromVertex = _mm_sub_ps(vertices[3], origin);
+            __m128 firstEdge = _mm_sub_ps(vertices[nextVertex], origin);
+            __m128 secondEdge = _mm_sub_ps(vertices[currentVertex], origin);
 
             __m128 firstPointProducts = _mm_mul_ps(pointFromVertex, firstEdge);
             __m128 secondPointProducts = _mm_mul_ps(secondEdge, pointFromVertex);

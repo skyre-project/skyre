@@ -56,6 +56,7 @@ extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140dc68a0(Struct_140dc68a0_self* self, long long** stringContext, Struct_140dc68a0_a3* prototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
     unsigned char buffer[56];
     unsigned char flags;
@@ -63,10 +64,10 @@ extern "C" char* sub_140dc68a0(Struct_140dc68a0_self* self, long long** stringCo
     self->__vftable = DAT_141a36d58;
     self->objectInterfaceVtable = DAT_141a36da0;
     if (self->pProto == 0) {
-        long long* p3 = (long long*)((char*)(*stringContext) + 0x280);
+        long long* memberKey = (long long*)((char*)(*stringContext) + 0x280);
         flags = 3;
         buffer[0] = 0xA;
-        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, (long long*)stringContext, p3, (char*)buffer, &flags);
+        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, (long long*)stringContext, memberKey, (char*)buffer, &flags);
         GASValue_dtor((char*)buffer);
     }
     if (prototype) {

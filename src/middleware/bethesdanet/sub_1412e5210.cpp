@@ -103,29 +103,29 @@ extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 
-extern "C" char* sub_1412e5210(char* a1, unsigned long long key /* src: GUESS (medium) */, const char** reportInfo /* src: GUESS (medium) */, void* a4) {
+extern "C" char* sub_1412e5210(char* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, const char** reportInfo /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     bool ok = bnet_Library_IsRunning();
-    Struct_1412e5210_vtbl* vtbl = (Struct_1412e5210_vtbl*)*(void**)a4;
+    Struct_1412e5210_vtbl* vtbl = (Struct_1412e5210_vtbl*)*(void**)factory;
     if (!ok) {
         Holder h;
-        Holder* r = (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(a4, &h);
-        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000006ULL, r);
+        Holder* r = (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(factory, &h);
+        bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000006ULL, r);
     } else {
         Holder h;
-        (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(a4, &h);
+        (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(factory, &h);
         h.p->unk4B8 = key;
         Out sp;
         bnet_UserRegistry_Find(&sp, key);
         SP sp_arg(sp);
         if (!std_shared_ptr_ReleaseAndTest(&sp_arg)) {
-            bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h);
+            bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x3000000000000ULL, &h);
         } else if (*reportInfo && **reportInfo != 0) {
             void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
             SP sp_arg2(sp);
             void* task = BNetUGCModReportRequest_ctor(mem, &sp_arg2, reportInfo, &h);
             TaskHolder th(task, &bnet_DeleteObject_d7700);
             Struct_1412e5210_mgr* mgr = (Struct_1412e5210_mgr*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(mgr->unk1A70, a1, &th);
+            bnet_Network_StartRequest(mgr->unk1A70, self, &th);
             if (th.del)
                 th.del(th.p);
             th.p = 0;
@@ -136,8 +136,8 @@ extern "C" char* sub_1412e5210(char* a1, unsigned long long key /* src: GUESS (m
                 if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal((void*)4, "info.contentId cannot be null or empty.");
             }
-            bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000001ULL, &h);
+            bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000001ULL, &h);
         }
     }
-    return a1;
+    return self;
 }

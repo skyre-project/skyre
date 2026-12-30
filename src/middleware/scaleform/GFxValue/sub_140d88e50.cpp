@@ -79,6 +79,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GFxFontLib_LoadFontNames(void* p, long long* v);  // 140e2f070
 extern "C" long long GHash_GString_GString_Destructor(void* p);  // 140d8dff0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
     Struct_140d88e50_v2* movieRoot = (Struct_140d88e50_v2*)GASEnvironment_GetMovieRoot((char*)fnCall->Env);
     char* stateBag = (char*)&movieRoot->unk10;
@@ -101,10 +102,10 @@ extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
     }
 
     GMemoryHeap* c = (GMemoryHeap*)(*(char**)&fnCall->Env->StringContext_pContext->pHeap);
-    void* v11 = c->vtbl->Alloc_A(c, 0x98, 0);
+    void* arrayMemory = c->vtbl->Alloc_A(c, 0x98, 0);
     GVClass_141a2c670* arrayObject;
-    if (v11)
-        arrayObject = GASArrayObject_ctor_6aaf0(v11, (char*)fnCall->Env);
+    if (arrayMemory)
+        arrayObject = GASArrayObject_ctor_6aaf0(arrayMemory, (char*)fnCall->Env);
     else
         arrayObject = 0;
 

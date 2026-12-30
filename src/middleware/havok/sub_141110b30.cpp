@@ -70,6 +70,7 @@ struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141110b30(Struct_141110b30_a1* self, Struct_141110b30_a2* src /* src: GUESS (medium) */) {
     Struct_141110b30_a1* edge = self;
     Struct_141110b30_a2* copy = src;
@@ -88,19 +89,19 @@ extern "C" void* sub_141110b30(Struct_141110b30_a1* self, Struct_141110b30_a2* s
     int capacity = edge->unk14 & 0x3FFFFFFF;
     if (capacity < unk10) {
         int doubledCapacity = 2 * capacity;
-        int v9 = unk10;
+        int reqCap = unk10;
         if (unk10 < doubledCapacity)
-            v9 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&edge->unk08, v9, 0x18);
+            reqCap = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&edge->unk08, reqCap, 0x18);
     }
     long long unk08 = edge->unk08;
     if (copiedCount > 0) {
         long long sourceOffset = copy->unk08 - unk08;
         long long entriesLeft = copiedCount;
         do {
-            __m128i v13 = _mm_loadu_si128((__m128i*)(sourceOffset + unk08));
+            __m128i entryVec = _mm_loadu_si128((__m128i*)(sourceOffset + unk08));
             unk08 += 0x18;
-            _mm_storeu_si128((__m128i*)(unk08 - 0x18), v13);
+            _mm_storeu_si128((__m128i*)(unk08 - 0x18), entryVec);
             *(long long*)(unk08 - 0x8) = *(long long*)(sourceOffset + unk08 - 0x8);
             --entriesLeft;
         } while (entriesLeft);

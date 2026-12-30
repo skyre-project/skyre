@@ -9,9 +9,9 @@ extern "C" void std_Destroy_range_50380(char* a, char* b, char* c);  // 14145038
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" char* sub_141455dd0(char** allocator /* src: GUESS (medium) */, long long a2) {
+extern "C" char* sub_141455dd0(char** allocator /* src: GUESS (medium) */, long long capacity /* src: GUESS (medium) */) {
     long long usedCount = (long long)(allocator[1] - allocator[0]) / 0x60;
-    char* v6 = (char*)((void* (*)(unsigned long long))g_bnet_ModDetails_dtor_pItem)(a2 * 0x60);  // outside the try (retail EH state)
+    char* v6 = (char*)((void* (*)(unsigned long long))g_bnet_ModDetails_dtor_pItem)(capacity * 0x60);  // outside the try (retail EH state)
     try {
         std_Uninitialized_move_51ef0(allocator[0], allocator[1], v6, allocator);
     } catch (...) {
@@ -28,6 +28,6 @@ extern "C" char* sub_141455dd0(char** allocator /* src: GUESS (medium) */, long 
     }
     allocator[0] = v6;
     allocator[1] = v6 + usedCount * 0x60;
-    allocator[2] = v6 + a2 * 0x60;
-    return v6 + a2 * 0x60;
+    allocator[2] = v6 + capacity * 0x60;
+    return v6 + capacity * 0x60;
 }

@@ -68,6 +68,7 @@ struct Scrap {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_140aca000(hkbRagdollDriver* self) {
     unsigned int numTransforms = ((hkaSkeleton*)(*(long long*)&self->ragdoll->skeleton))->bones.size;
     if (!self->ragdollPoseWS) {
@@ -82,10 +83,10 @@ extern "C" unsigned int* sub_140aca000(hkbRagdollDriver* self) {
         unk10 = 0;
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     char* poseWorldSpaceOut = (char*)memoryRouter->stack.cur;
-    int v8 = (0x30 * numTransforms + 0x7F) & 0xFFFFFF80;
-    char* newCurrent = poseWorldSpaceOut + v8;
-    if (v8 > memoryRouter->stack.slabSize || newCurrent > (char*)memoryRouter->stack.end)
-        poseWorldSpaceOut = hkLifoAllocator_allocateFromNewSlab(memoryRouter, v8);
+    int allocBytes = (0x30 * numTransforms + 0x7F) & 0xFFFFFF80;
+    char* newCurrent = poseWorldSpaceOut + allocBytes;
+    if (allocBytes > memoryRouter->stack.slabSize || newCurrent > (char*)memoryRouter->stack.end)
+        poseWorldSpaceOut = hkLifoAllocator_allocateFromNewSlab(memoryRouter, allocBytes);
     else
         memoryRouter->stack.cur = newCurrent;
     if (((Struct_140aca000_self*)self)->unk1D && unk10)
@@ -104,30 +105,30 @@ extern "C" unsigned int* sub_140aca000(hkbRagdollDriver* self) {
     worldFromModel[1] = characterModel[1];
     worldFromModel[2] = characterModel[2];
     if (isSet) {
-        __m128 v22[5];
-        hkaRagdollInstance_ComposeBoneWorldTransform((long long)self->ragdoll, 0, v22);
-        hkbRagdollDriver_scaleTransf(0, v22, worldFromModel);
+        __m128 composed[5];
+        hkaRagdollInstance_ComposeBoneWorldTransform((long long)self->ragdoll, 0, composed);
+        hkbRagdollDriver_scaleTransf(0, composed, worldFromModel);
     }
     worldFromModel[2] = kVec4_1;
     hkMemoryRouter* stackAllocator = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     char* poseLocalOut = (char*)stackAllocator->stack.cur;
-    char* v14 = poseLocalOut + v8;
-    if (v8 > stackAllocator->stack.slabSize || v14 > (char*)stackAllocator->stack.end)
-        poseLocalOut = hkLifoAllocator_allocateFromNewSlab(stackAllocator, v8);
+    char* newEnd = poseLocalOut + allocBytes;
+    if (allocBytes > stackAllocator->stack.slabSize || newEnd > (char*)stackAllocator->stack.end)
+        poseLocalOut = hkLifoAllocator_allocateFromNewSlab(stackAllocator, allocBytes);
     else
-        stackAllocator->stack.cur = v14;
+        stackAllocator->stack.cur = newEnd;
     hkaSkeletonUtils_transformWorldPoseToLocalPose(numTransforms, (long long)((hkaSkeleton*)(*(long long*)&self->ragdoll->skeleton))->parentIndices.data, worldFromModel, self->ragdollPoseWS, poseLocalOut);
     hkaSampleAndCombineUtils_scaleTranslations(one / scale, poseLocalOut, numTransforms);
     hkaSkeletonUtils_transformLocalPoseToWorldPose(numTransforms, (long long)((hkaSkeleton*)(*(long long*)&self->ragdoll->skeleton))->parentIndices.data, worldFromModel, poseLocalOut, self->ragdollPoseWS);
     hkMemoryRouter* stackReleaser = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v17 = (v8 + 0xF) & 0xFFFFFFF0;
-    if (v8 > stackReleaser->stack.slabSize || poseLocalOut + v17 != (char*)stackReleaser->stack.cur || (char*)stackReleaser->stack.firstNonLifoEnd == poseLocalOut)
-        hkLifoAllocator_slowBlockFree(stackReleaser, poseLocalOut, v17);
+    int trimBytes = (allocBytes + 0xF) & 0xFFFFFFF0;
+    if (allocBytes > stackReleaser->stack.slabSize || poseLocalOut + trimBytes != (char*)stackReleaser->stack.cur || (char*)stackReleaser->stack.firstNonLifoEnd == poseLocalOut)
+        hkLifoAllocator_slowBlockFree(stackReleaser, poseLocalOut, trimBytes);
     else
         stackReleaser->stack.cur = poseLocalOut;
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int allocatedBytes = (v8 + 0xF) & 0xFFFFFFF0;
-    if (v8 > result->stack.slabSize || poseWorldSpaceOut + allocatedBytes != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == poseWorldSpaceOut) {
+    int allocatedBytes = (allocBytes + 0xF) & 0xFFFFFFF0;
+    if (allocBytes > result->stack.slabSize || poseWorldSpaceOut + allocatedBytes != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == poseWorldSpaceOut) {
         hkLifoAllocator_slowBlockFree(result, poseWorldSpaceOut, allocatedBytes);
         return (unsigned int*)result;
     }

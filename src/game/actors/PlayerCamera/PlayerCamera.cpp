@@ -1291,26 +1291,26 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
 
             float cur_x = cameraPos[0];
             if (cur_x != pos2.x || pos2.y != cameraPos[1] || pos2.z != cameraPos[2]) {
-                float p1z = pos1.z;
-                float firstDeltaZ = p1z - cameraPos[2];
-                float p1y = pos1.y;
-                float firstDeltaY = p1y - cameraPos[1];
-                float p1x = pos1.x;
-                float firstDeltaX = p1x - cur_x;
+                float pivotZ = pos1.z;
+                float firstDeltaZ = pivotZ - cameraPos[2];
+                float pivotY = pos1.y;
+                float firstDeltaY = pivotY - cameraPos[1];
+                float pivotX = pos1.x;
+                float firstDeltaX = pivotX - cur_x;
 
-                float p2z = pos2.z;
-                float secondDeltaZ = p1z - p2z;
-                float p2y = pos2.y;
-                float secondDeltaY = p1y - p2y;
-                float p2x = pos2.x;
-                float secondDeltaX = p1x - p2x;
+                float cameraZ = pos2.z;
+                float secondDeltaZ = pivotZ - cameraZ;
+                float cameraY = pos2.y;
+                float secondDeltaY = pivotY - cameraY;
+                float cameraX = pos2.x;
+                float secondDeltaX = pivotX - cameraX;
 
                 float dist1_sq = firstDeltaX * firstDeltaX + firstDeltaY * firstDeltaY + firstDeltaZ * firstDeltaZ;
                 float dist2_sq = secondDeltaX * secondDeltaX + secondDeltaY * secondDeltaY + secondDeltaZ * secondDeltaZ;
                 if (dist2_sq < dist1_sq) {
-                    float d2z = p2z - cameraPos[2];
-                    float d2y = p2y - cameraPos[1];
-                    float d2x = p2x - cur_x;
+                    float d2z = cameraZ - cameraPos[2];
+                    float d2y = cameraY - cameraPos[1];
+                    float d2x = cameraX - cur_x;
                     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist1_sq)));
                     if (len > kFloat_1em6_copy2) {
                         float inv = kFloat_1_copy10 / len;

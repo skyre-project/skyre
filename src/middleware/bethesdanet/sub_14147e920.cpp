@@ -17,9 +17,9 @@ extern "C" char DAT_141b211c0[];
 extern "C" char DAT_141b211e0[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_14147e920(void** self, void** functionPtr /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, unsigned long long a4) {
+extern "C" void* sub_14147e920(void** self, void** functionPtr /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (medium) */) {
     void** copy;
-    if (a4 >= 0x10) {
+    if (size >= 0x10) {
         self[0] = out;
         out[0] = bnet_std_Functional_SecureSocket_OnTcpConnected_Base_vftable;
         out[1] = functionPtr[0];

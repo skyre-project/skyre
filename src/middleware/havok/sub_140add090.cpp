@@ -11,9 +11,10 @@ static_assert(sizeof(Struct_140add090_a1) == 0x18, "Struct_140add090_a1 layout")
 }
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void sub_140add090(Struct_140add090_a1* a1) {
-    void* v2 = a1->unk10;
-    if (v2)
-        hkReferencedObject_RemoveReference((RefObj*)v2);
-    a1->unk10 = 0;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140add090(Struct_140add090_a1* self /* src: GUESS (high) */) {
+    void* ref = self->unk10;
+    if (ref)
+        hkReferencedObject_RemoveReference((RefObj*)ref);
+    self->unk10 = 0;
 }

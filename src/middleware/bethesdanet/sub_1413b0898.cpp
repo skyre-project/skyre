@@ -4,6 +4,6 @@
 extern "C" void* bnet_Task_delete_b0a10(void* self, char flags);  // 1413b0a10
 
 // The second argument is passed through unchanged, as the retail jump does; src: GUESS (confidence: low) (rdx is not touched before the jump)
-extern "C" void* sub_1413b0898(void* a1 /* src: GUESS (high) */, char flags /* src: GUESS (low) */) {
-    return bnet_Task_delete_b0a10((char*)a1 - 0x18, flags);
+extern "C" void* sub_1413b0898(void* self /* src: GUESS (high) */, char flags /* src: GUESS (low) */) {
+    return bnet_Task_delete_b0a10((char*)self - 0x18, flags);
 }

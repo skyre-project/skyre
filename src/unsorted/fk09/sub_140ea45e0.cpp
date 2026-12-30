@@ -17,7 +17,7 @@ struct Struct_140ea45e0_a1 {
 static_assert(sizeof(Struct_140ea45e0_a1) == 0x23B8, "Struct_140ea45e0_a1 layout");
 }
 
-extern "C" void scePad_SendStartReports(void* a1);  // 140ea4520
+extern "C" void scePad_SendStartReports(void* padState);  // 140ea4520
 
 extern "C" void sub_140ea45e0(Struct_140ea45e0_a1* controller /* src: GUESS (medium) */) {
     if (controller) {

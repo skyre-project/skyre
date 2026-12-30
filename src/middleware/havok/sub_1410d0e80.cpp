@@ -5,11 +5,11 @@
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 extern "C" char DAT_141a95950[];
 
-extern "C" char* sub_1410d0e80(hkbSetNodePropertyCommand* a1, unsigned a2) {
-    if (a1) {
-        *(void**)a1 = hkbSetNodePropertyCommand_vftable;
-        hkStringPtr_ctor_a77c0((char*)&a1->nodeName);
-        return hkStringPtr_ctor_a77c0((char*)&a1->propertyName);
+extern "C" char* sub_1410d0e80(hkbSetNodePropertyCommand* self /* src: GUESS (medium) */, unsigned a2) {
+    if (self) {
+        *(void**)self = hkbSetNodePropertyCommand_vftable;
+        hkStringPtr_ctor_a77c0((char*)&self->nodeName);
+        return hkStringPtr_ctor_a77c0((char*)&self->propertyName);
     }
     return 0;
 }

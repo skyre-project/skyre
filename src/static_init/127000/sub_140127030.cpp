@@ -16,17 +16,18 @@ extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
-extern "C" __int64* sub_140127030(Struct_140127030_a1* a1) {
-  __int64 v2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64* sub_140127030(Struct_140127030_a1* cell /* src: GUESS (medium) */) {
+  __int64 innerBuffer;
   try {
-    v2 = *(__int64*)a1;
+    innerBuffer = *(__int64*)cell;
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate((void*)v2, false);
-    ReleaseMenuTexture((void**)&a1->unk10);
-    operator_delete_sized((__int64*)a1, 0x18);
+    MemoryManager_Instance_cbuffer.Deallocate((void*)innerBuffer, false);
+    ReleaseMenuTexture((void**)&cell->unk10);
+    operator_delete_sized((__int64*)cell, 0x18);
   } catch (...) {
     throw;
   }
-  return (__int64*)a1;
+  return (__int64*)cell;
 }

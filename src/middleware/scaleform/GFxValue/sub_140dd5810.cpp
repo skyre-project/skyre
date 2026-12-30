@@ -18,15 +18,16 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" void* GASFnCall_Arg(GASFnCall* o, int flag);
 extern "C" void GASIme_BroadcastOnSetConversionMode(void* o, long long* out);  // 140dd2150
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd5810(GASFnCall* self /* src: GUESS (medium) */) {
     Struct_140d192f0* rdi = (Struct_140d192f0*)self->Env;
     if (rdi) {
-        char* v3 = (char*)GASFnCall_Arg(self, 0);
+        char* argValue = (char*)GASFnCall_Arg(self, 0);
         long long imeName;
-        GASValue_ToStringImpl(v3, &imeName, (long long)rdi, -1, 0);
+        GASValue_ToStringImpl(argValue, &imeName, (long long)rdi, -1, 0);
         GASIme_BroadcastOnSetConversionMode((Struct_140d192f0*)self->Env, &imeName);
-        Struct_140dd5810_v4* v4 = (Struct_140dd5810_v4*)imeName;
-        if (--v4->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v4);
+        Struct_140dd5810_v4* stringNode = (Struct_140dd5810_v4*)imeName;
+        if (--stringNode->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)stringNode);
     }
 }

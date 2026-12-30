@@ -10,13 +10,14 @@ extern "C" void* DAT_143210ec0;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141791770() {
     try {
-        Opaque_141791770_v0* v0 = (Opaque_141791770_v0*)(g_FreeGlobalMMAllocation_data);
-        if (v0) {
+        Opaque_141791770_v0* allocBuf = (Opaque_141791770_v0*)(g_FreeGlobalMMAllocation_data);
+        if (allocBuf) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+            MemoryManager_Instance_cbuffer.Deallocate(allocBuf, false);
             g_FreeGlobalMMAllocation_data = 0;
         }
     } catch (...) {

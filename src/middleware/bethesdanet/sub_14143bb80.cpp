@@ -64,7 +64,7 @@ struct FmtTmp {
 };
 }
 
-extern "C" void sub_14143bb80(void* a1, Struct_14143bb80_p* p) {
+extern "C" void sub_14143bb80(void* url /* src: GUESS (medium) */, Struct_14143bb80_p* p) {
     if (((char*)p)[0x28]) {
         FmtTmp t;
         t.v12 = 0;
@@ -76,7 +76,7 @@ extern "C" void sub_14143bb80(void* a1, Struct_14143bb80_p* p) {
         char* s = *(char**)r;
         if (r->unk10 == *(long long*)r)
             s = (char*)r->unk20;
-        bnet_Url_AppendParameter(a1, "categoryID", s);
+        bnet_Url_AppendParameter(url, "categoryID", s);
     }
     if (((char*)p)[0x38]) {
         FmtTmp t;
@@ -89,28 +89,28 @@ extern "C" void sub_14143bb80(void* a1, Struct_14143bb80_p* p) {
         char* s = *(char**)r;
         if (r->unk10 == *(long long*)r)
             s = (char*)r->unk20;
-        bnet_Url_AppendParameter(a1, "platformID", s);
+        bnet_Url_AppendParameter(url, "platformID", s);
     }
     if (((char*)p)[0x44]) {
         void* s = GetPlatformName_3c120(p->unk40);
-        bnet_Url_AppendParameter(a1, "platformName", s);
+        bnet_Url_AppendParameter(url, "platformName", s);
     }
     if (p->unk60) {
         char* s = p->unk48;
         if (p->unk58 == s)
             s = (char*)&p->unk68;
-        bnet_Url_AppendParameter(a1, "productName", s);
+        bnet_Url_AppendParameter(url, "productName", s);
     }
     if (p->unkA8) {
         char* s = p->unk90;
         if (p->unkA0 == s)
             s = (char*)&p->unkB0;
-        bnet_Url_AppendParameter(a1, "categoryName", s);
+        bnet_Url_AppendParameter(url, "categoryName", s);
     }
     if (p->unkF0) {
         char* s = p->unkD8;
         if (p->unkE8 == s)
             s = (char*)&p->unkF8;
-        bnet_Url_AppendParameter(a1, "franchiseName", s);
+        bnet_Url_AppendParameter(url, "franchiseName", s);
     }
 }

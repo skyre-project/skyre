@@ -41,29 +41,30 @@ extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" char DAT_141820b98[];
 extern "C" void* DAT_1420bce08;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ae0ec0(Obj* self) {
-    Struct_140ae0ec0_a1* a1 = (Struct_140ae0ec0_a1*)self;
-    int n = a1->unk70 - 1;
+    Struct_140ae0ec0_a1* node = (Struct_140ae0ec0_a1*)self;
+    int n = node->unk70 - 1;
     long long i = n;
     if (n >= 0) {
-        char* p = (char*)&((Struct_140ae0ec0_unk68_el*)a1->unk68)[(long long)n].unk30[0];
+        char* p = (char*)&((Struct_140ae0ec0_unk68_el*)node->unk68)[(long long)n].unk30[0];
         do {
             --i;
             *(void**)p = hkBaseObject_vftable;
             p -= 0x80;
         } while (i >= 0);
     }
-    unsigned cap = a1->unk74;
-    a1->unk70 = 0;
+    unsigned cap = node->unk74;
+    node->unk70 = 0;
     if ((int)cap >= 0) {
         void* mgr = &hkContainerHeapAllocator_s_alloc;
-        ((hkMemoryAllocator*)mgr)->bufFree(a1->unk68, (cap & 0x3fffffffu) << 7);
+        ((hkMemoryAllocator*)mgr)->bufFree(node->unk68, (cap & 0x3fffffffu) << 7);
     }
-    a1->unk68 = 0;
-    a1->unk74 = 0x80000000u;
+    node->unk68 = 0;
+    node->unk74 = 0x80000000u;
 
-    int k = a1->unk58 - 1;
-    char* buf = (char*)a1->unk50;
+    int k = node->unk58 - 1;
+    char* buf = (char*)node->unk50;
     if (k >= 0) {
         char* e = (char*)&((Struct_140ae0ec0_buf_el*)buf)[(long long)k].unk58[0];
         do {
@@ -72,14 +73,14 @@ extern "C" void sub_140ae0ec0(Obj* self) {
             --k;
         } while (k >= 0);
     }
-    unsigned cap2 = a1->unk5C;
-    a1->unk58 = 0;
+    unsigned cap2 = node->unk5C;
+    node->unk58 = 0;
     if ((int)cap2 >= 0) {
         void* mgr = &hkContainerHeapAllocator_s_alloc;
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)mgr)->bufFree)((hkMemoryAllocator*)mgr, a1->unk50, (cap2 & 0x3fffffffu) * 0x60u);
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)mgr)->bufFree)((hkMemoryAllocator*)mgr, node->unk50, (cap2 & 0x3fffffffu) * 0x60u);
     }
-    a1->unk50 = 0;
-    a1->unk5C = 0x80000000u;
-    hkStringPtr_dtor(&a1->unk38);
+    node->unk50 = 0;
+    node->unk5C = 0x80000000u;
+    hkStringPtr_dtor(&node->unk38);
     return hkbNode_dtor_d1a70(self);
 }

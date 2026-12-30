@@ -18,20 +18,20 @@ struct Struct_140e68780_a1 {
 };
 static_assert(sizeof(Struct_140e68780_a1) == 0x1C0, "Struct_140e68780_a1 layout");
 }
-extern "C" char* sub_140e68780(Struct_140e68780_a1* a1) {
-    a1->unk04 = 0x1010101;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
+extern "C" char* sub_140e68780(Struct_140e68780_a1* resetTarget /* src: GUESS (low) */) {
+    resetTarget->unk04 = 0x1010101;
+    resetTarget->unk00 = 0;
+    resetTarget->unk08 = 0;
     for (int o = 0x10; o <= 0x1a0; o += 8)
-        *(unsigned long long*)((char*)a1 + o) = 0;
-    a1->unk1A8 = 0x3fffffff;
-    a1->unk1B0 = 0x7149f2ca;
-    a1->unk1B4 = 0x7149f2ca;
-    a1->unk1B8 = 0xf149f2ca;
-    a1->unk1BC = 0xf149f2ca;
+        *(unsigned long long*)((char*)resetTarget + o) = 0;
+    resetTarget->unk1A8 = 0x3fffffff;
+    resetTarget->unk1B0 = 0x7149f2ca;
+    resetTarget->unk1B4 = 0x7149f2ca;
+    resetTarget->unk1B8 = 0xf149f2ca;
+    resetTarget->unk1BC = 0xf149f2ca;
     for (int o = 0x1c0; o <= 0x1f8; o += 8)
-        *(unsigned long long*)((char*)a1 + o) = 0;
+        *(unsigned long long*)((char*)resetTarget + o) = 0;
     for (int o = 0x208; o <= 0x360; o += 8)
-        *(unsigned long long*)((char*)a1 + o) = 0;
-    return (char*)a1;
+        *(unsigned long long*)((char*)resetTarget + o) = 0;
+    return (char*)resetTarget;
 }

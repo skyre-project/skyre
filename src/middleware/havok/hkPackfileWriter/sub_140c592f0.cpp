@@ -76,7 +76,7 @@ extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(void* self, const char* str);  // 140aaf000
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
-extern "C" void hkRelocationInfo_dtor(char* a1);  // 140b32080
+extern "C" void hkRelocationInfo_dtor(char* self);  // 140b32080
 extern "C" int hkPackfileWriter_notDuplicateMetaData(char* self, char* pointer, char* klass);  // 140c59820
 extern "C" int hkPackfileWriter_sectionTagToIndex(char* self, void* sectionTag);  // 140c599f0
 extern "C" __int64 chasePointers(__int64 object, __int64 objectClass, __int64 relocations, char saveSerializeIgnored);  // 140c59b30
@@ -101,13 +101,13 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
         if (pointer) {
             if (hkPackfileWriter_notDuplicateMetaData((char*)self, (char*)pointer, (char*)klass) && (object == key || hkMapBase_findKey(&self->knownObjects, key) > self->knownObjects.hashMod)) {
                 hkMapBase_insert_a6a60((Map*)&self->knownObjects, &hkContainerHeapAllocator_s_alloc, object, self->pendingWrites.size);
-                unsigned long long v10 = key;
+                unsigned long long writeKey = key;
                 if (key != object) {
                     hkMapBase_insert_a6a60((Map*)&self->knownObjects, &hkContainerHeapAllocator_s_alloc, key, self->pendingWrites.size);
                     hkMapBase_insert_a6a60((Map*)&self->replacements, &hkContainerHeapAllocator_s_alloc, key, object);
-                    v10 = key;
+                    writeKey = key;
                 }
-                self->addPendingWrite(v10, (hkClass*)objectClass, object, declaredClass, sectionTag);
+                self->addPendingWrite(writeKey, (hkClass*)objectClass, object, declaredClass, sectionTag);
                 char writeSerializedFalse = self->startOptions.writeSerializedFalse;
                 int index = 0;
                 Collector col;
@@ -163,9 +163,9 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
         void* stream[4];
         char buf[528];
         hkErrStream_ctor(stream, buf, 0x200);
-        unsigned long long v17 = hkClass_getName(declaredClass);
+        unsigned long long declaredName = hkClass_getName(declaredClass);
         void* s1 = hkOstream_write_char_const(stream, "Found an un-registered class derived from ");
-        void* s2 = hkOstream_write_char_const(s1, (const char*)v17);
+        void* s2 = hkOstream_write_char_const(s1, (const char*)declaredName);
         void* s3 = hkOstream_write_char_const(s2, ". Derived class will not be serialized unless added to class registry.\n");
         void* s4 = hkOstream_write_char_const(s3, "All saved pointers to this object will be set to NULL.\n");
         hkOstream_write_char_const(s4, "Saved file will not generate warnings (or asserts) on load but NULL pointers may cause runtime crashes.");

@@ -20,7 +20,7 @@ extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, void* b);  // 1412b2ab0
 extern "C" void sub_1412b71c0();
-extern "C" long long bnet_Mods_SearchPlayerContent(void* a1, long long key, void* filter, void* a4);  // 1412e6950
+extern "C" long long bnet_Mods_SearchPlayerContent(void* self, long long key, void* filter, void* factory);  // 1412e6950
 extern "C" void* BSPlatform_BSAsyncRequest_ctor_34960(void* self, void* a2, void* src);  // 141334960
 extern "C" void DestroyObject_3b7b0(void*** a);  // 14133b7b0
 extern "C" long long bnet_Mods_SearchParams_SetDefaults(void* self);  // 14133d920

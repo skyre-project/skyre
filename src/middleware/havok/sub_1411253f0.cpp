@@ -12,18 +12,18 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-extern "C" void* sub_1411253f0(void* a1, char a2) {
-    ((char**)a1)[2] = hkKdTreeCastCollector_vftable;
-    ((char**)a1)[1] = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
-    ((char**)a1)[0] = hkpBroadPhaseCastCollector_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+extern "C" void* sub_1411253f0(void* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    ((char**)self)[2] = hkKdTreeCastCollector_vftable;
+    ((char**)self)[1] = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
+    ((char**)self)[0] = hkpBroadPhaseCastCollector_vftable;
+    if ((deleteFlags & 1) != 0) {
+        if ((deleteFlags & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = v->heap;
-            obj->blockFree(a1, 0xC0);
-            return a1;
+            obj->blockFree(self, 0xC0);
+            return self;
         }
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0xC0);
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0xC0);
     }
-    return a1;
+    return self;
 }

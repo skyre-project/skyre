@@ -32,6 +32,7 @@ struct Arr {
 typedef long long (*FreeFn)(void*, void*, unsigned int);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b5e430(hkpWorld* self, hkpPhantom* phantom) {
     int broadPhaseQuerySize = self->broadPhaseQuerySize;
     Arr arr;
@@ -43,10 +44,10 @@ extern "C" long long sub_140b5e430(hkpWorld* self, hkpPhantom* phantom) {
     if (broadPhaseQuerySize) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         current = (char*)Value->stack.cur;
-        long long v7 = (0x10 * broadPhaseQuerySize + 0x7F) & 0xFFFFFF80;
-        char* newCurrent = current + (int)v7;
-        if ((int)v7 > Value->stack.slabSize || newCurrent > (char*)Value->stack.end)
-            current = hkLifoAllocator_allocateFromNewSlab(Value, v7);
+        long long scratchBytes = (0x10 * broadPhaseQuerySize + 0x7F) & 0xFFFFFF80;
+        char* newCurrent = current + (int)scratchBytes;
+        if ((int)scratchBytes > Value->stack.slabSize || newCurrent > (char*)Value->stack.end)
+            current = hkLifoAllocator_allocateFromNewSlab(Value, scratchBytes);
         else
             Value->stack.cur = newCurrent;
     } else {
@@ -70,18 +71,18 @@ extern "C" long long sub_140b5e430(hkpWorld* self, hkpPhantom* phantom) {
         hkpTypedBroadPhaseDispatcher_addPairs((long long)self->broadPhaseDispatcher, arr.data, arr.size, filter);
         size = arr.size;
     }
-    char* v13 = copy;
+    char* arrBase = copy;
     if (copy == arr.data)
         size = 0;
     arr.size = size;
     int allocatedBytes = (0x10 * savedBroadPhaseQuerySize + 0x7F) & 0xFFFFFF80;
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    long long v16 = (allocatedBytes + 0xF) & 0xFFFFFFF0;
+    long long alignedBytes = (allocatedBytes + 0xF) & 0xFFFFFFF0;
     long long ret;
-    if (allocatedBytes > result->stack.slabSize || v13 + (int)v16 != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == v13) {
-        ret = hkLifoAllocator_slowBlockFree(result, v13, v16);
+    if (allocatedBytes > result->stack.slabSize || arrBase + (int)alignedBytes != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == arrBase) {
+        ret = hkLifoAllocator_slowBlockFree(result, arrBase, alignedBytes);
     } else {
-        result->stack.cur = v13;
+        result->stack.cur = arrBase;
         ret = (long long)result;
     }
     arr.size = 0;

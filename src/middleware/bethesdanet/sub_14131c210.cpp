@@ -25,40 +25,41 @@ struct Pair {
 };
 }
 
-extern "C" void** sub_14131c210(void** a1, uint64_t* a2, uint64_t* a3, uint64_t* a4, char** a5, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_14131c210(void** out /* src: GUESS (medium) */, uint64_t* sharedSession /* src: GUESS (medium) */, uint64_t* gameSessionRef /* src: GUESS (medium) */, uint64_t* accountRef /* src: GUESS (medium) */, char** adjustSlot /* src: GUESS (medium) */, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* mem = g_bnet_ModDetails_dtor_pItem(0x1b8);
-    uint64_t ref4 = a4[1];
+    uint64_t ref4 = accountRef[1];
     Pair pair = {0, 0};
-    Struct_14131c210_p5* p5 = (Struct_14131c210_p5*)*a5;
-    void* adj = p5 ? (char*)&p5->unk08 : nullptr;
+    Struct_14131c210_p5* extra = (Struct_14131c210_p5*)*adjustSlot;
+    void* adj = extra ? (char*)&extra->unk08 : nullptr;
     if (ref4) {
         _InterlockedIncrement((volatile long*)(ref4 + 8));
-        ref4 = a4[1];
+        ref4 = accountRef[1];
     }
-    uint64_t val4 = a4[0];
+    uint64_t val4 = accountRef[0];
     pair.b = ref4;
-    uint64_t ref3 = a3[1];
+    uint64_t ref3 = gameSessionRef[1];
     pair.a = val4;
 
     Pair gameSession = {0, 0};
     if (ref3) {
         _InterlockedIncrement((volatile long*)(ref3 + 8));
-        ref3 = a3[1];
+        ref3 = gameSessionRef[1];
     }
-    uint64_t val3 = a3[0];
+    uint64_t val3 = gameSessionRef[0];
     gameSession.b = ref3;
-    uint64_t ref2 = a2[1];
+    uint64_t ref2 = sharedSession[1];
     gameSession.a = val3;
 
     Pair copy = {0, 0};
     if (ref2) {
         _InterlockedIncrement((volatile long*)(ref2 + 8));
-        ref2 = a2[1];
+        ref2 = sharedSession[1];
     }
-    copy.a = a2[0];
+    copy.a = sharedSession[0];
     copy.b = ref2;
 
-    a1[0] = bnet_GameAccountLinkResolveOperation_ctor(mem, &copy, &gameSession, &pair, adj, list, callback);
-    a1[1] = (void*)bnet_DeleteObject_1d670;
-    return a1;
+    out[0] = bnet_GameAccountLinkResolveOperation_ctor(mem, &copy, &gameSession, &pair, adj, list, callback);
+    out[1] = (void*)bnet_DeleteObject_1d670;
+    return out;
 }

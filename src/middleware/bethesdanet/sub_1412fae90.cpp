@@ -34,23 +34,24 @@ static_assert(sizeof(Struct_1412fae90_a1) == 0xB7C8, "Struct_1412fae90_a1 layout
 // sub_1412fae90: copy-shared-ptr into member at a1+0xB7C0 via sub_141386f00, then release source control block.
 extern "C" void sub_141386f00(void* self, long long result, void* sp);
 
-extern "C" long long sub_1412fae90(Struct_1412fae90_a1* self /* src: GUESS (medium) */, long long out /* src: GUESS (low) */, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412fae90(Struct_1412fae90_a1* self /* src: GUESS (medium) */, long long out /* src: GUESS (low) */, void** sharedRef /* src: GUESS (medium) */) {
     try {
         struct {
             void* p;
             volatile long* c;
-        } v8;
-        v8.p = 0;
-        v8.c = 0;
-        volatile Struct_1412fae90_c* c = (Struct_1412fae90_c*)a3[1];
+        } sharedCopy;
+        sharedCopy.p = 0;
+        sharedCopy.c = 0;
+        volatile Struct_1412fae90_c* c = (Struct_1412fae90_c*)sharedRef[1];
         if (c) {
             _InterlockedIncrement((volatile long*)&c->unk08);
-            c = (Struct_1412fae90_c*)a3[1];
+            c = (Struct_1412fae90_c*)sharedRef[1];
         }
-        v8.p = a3[0];
-        v8.c = &c->unk00;
-        sub_141386f00(&self->unkB7C0, out, &v8);
-        volatile Struct_1412fae90_v6* controlBlock = (Struct_1412fae90_v6*)a3[1];
+        sharedCopy.p = sharedRef[0];
+        sharedCopy.c = &c->unk00;
+        sub_141386f00(&self->unkB7C0, out, &sharedCopy);
+        volatile Struct_1412fae90_v6* controlBlock = (Struct_1412fae90_v6*)sharedRef[1];
         if (controlBlock) {
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
                 (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);

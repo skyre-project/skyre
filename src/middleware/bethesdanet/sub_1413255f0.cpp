@@ -13,18 +13,18 @@ static_assert(sizeof(Struct_1413255f0_v7) == 0xC, "Struct_1413255f0_v7 layout");
 }
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Entitlements_SearchRequest_ctor_cd870(void*, void*, void*, void*);  // 1413cd870
-extern "C" long long sub_1413255f0(void** a1, void* options /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+extern "C" long long sub_1413255f0(void** sharedSession /* src: GUESS (medium) */, void* options /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_1413255f0_v7* controlBlock = (Struct_1413255f0_v7*)a1[1];
+    Struct_1413255f0_v7* controlBlock = (Struct_1413255f0_v7*)sharedSession[1];
     struct {
         void* first;
         void* second;
     } copy = {0, 0};
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_1413255f0_v7*)a1[1];
+        controlBlock = (Struct_1413255f0_v7*)sharedSession[1];
     }
-    void* sessionObject = a1[0];
+    void* sessionObject = sharedSession[0];
     copy.first = sessionObject;
     copy.second = controlBlock;
     return bnet_Entitlements_SearchRequest_ctor_cd870(obj, &copy, options, callback);

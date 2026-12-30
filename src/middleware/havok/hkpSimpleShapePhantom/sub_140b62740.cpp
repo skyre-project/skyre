@@ -15,6 +15,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpSimpleShapePhantom* sub_140b62740(hkpSimpleShapePhantom* self) {
     void** obj = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
     hkpSimpleShapePhantom* v3 = (hkpSimpleShapePhantom*)((hkMemoryAllocator*)obj)->blockAlloc(0x1c0);
@@ -25,28 +26,28 @@ extern "C" hkpSimpleShapePhantom* sub_140b62740(hkpSimpleShapePhantom* self) {
     if (m < self->overlapListeners.size) {
         if (memory >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(simpleShapePhantom->overlapListeners.data, (unsigned int)(8 * m));
-        int v13 = 8 * self->overlapListeners.size;
-        simpleShapePhantom->overlapListeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v13);
-        simpleShapePhantom->overlapListeners.capacityAndFlags = v13 / 8;
+        int byteSize = 8 * self->overlapListeners.size;
+        simpleShapePhantom->overlapListeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteSize);
+        simpleShapePhantom->overlapListeners.capacityAndFlags = byteSize / 8;
     }
-    void** v6 = (void**)simpleShapePhantom->overlapListeners.data;
-    long long v7 = self->overlapListeners.size;
-    simpleShapePhantom->overlapListeners.size = (int)v7;
-    if ((int)v7 > 0) {
-        ptrdiff_t sourceOffset = (char*)self->overlapListeners.data - (char*)v6;
+    void** cursor = (void**)simpleShapePhantom->overlapListeners.data;
+    long long count = self->overlapListeners.size;
+    simpleShapePhantom->overlapListeners.size = (int)count;
+    if ((int)count > 0) {
+        ptrdiff_t sourceOffset = (char*)self->overlapListeners.data - (char*)cursor;
         do {
-            *v6 = *(void**)((char*)v6 + sourceOffset);
-            ++v6;
-            --v7;
-        } while (v7);
+            *cursor = *(void**)((char*)cursor + sourceOffset);
+            ++cursor;
+            --count;
+        } while (count);
     }
     m = simpleShapePhantom->phantomListeners.capacityAndFlags & 0x3fffffff;
     if (m < self->phantomListeners.size) {
         if (simpleShapePhantom->phantomListeners.capacityAndFlags >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(simpleShapePhantom->phantomListeners.data, (unsigned int)(8 * m));
-        int v13 = 8 * self->phantomListeners.size;
-        simpleShapePhantom->phantomListeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v13);
-        simpleShapePhantom->phantomListeners.capacityAndFlags = v13 / 8;
+        int byteSize = 8 * self->phantomListeners.size;
+        simpleShapePhantom->phantomListeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteSize);
+        simpleShapePhantom->phantomListeners.capacityAndFlags = byteSize / 8;
     }
     void** data = (void**)simpleShapePhantom->phantomListeners.data;
     long long size = self->phantomListeners.size;

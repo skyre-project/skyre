@@ -26,10 +26,11 @@ __forceinline void rel_slot(void* p) {
 }
 }
 
-extern "C" void sub_141416a80(Struct_141416a80_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141416a80(Struct_141416a80_a1* self /* src: GUESS (medium) */) {
     unsigned long long i = 0;
-    if (a1->unk18) {
-        char* p = (char*)&a1->unk68;
+    if (self->unk18) {
+        char* p = (char*)&self->unk68;
         do {
             void** s = (void**)p;
             if (s[0]) {
@@ -38,15 +39,15 @@ extern "C" void sub_141416a80(Struct_141416a80_a1* a1) {
                 s[1] = 0;
                 s[2] = 0;
             }
-            void* v5 = *(void**)(p - 0x48);
-            if (v5) {
-                rel_slot(v5);
+            void* payload = *(void**)(p - 0x48);
+            if (payload) {
+                rel_slot(payload);
                 *(void**)(p - 0x48) = 0;
                 *(void**)(p - 0x40) = 0;
                 *(void**)(p - 0x38) = 0;
             }
             ++i;
             p += 0xB0;
-        } while (i < a1->unk18);
+        } while (i < self->unk18);
     }
 }

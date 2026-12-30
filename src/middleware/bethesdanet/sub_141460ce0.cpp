@@ -237,10 +237,11 @@ extern "C" void* bnet_DeleteObject_5d1c0(void* p);  // 14145d1c0
 extern "C" SharedPair* sub_14145fec0(void* out, void* tag, void* a1, void* z, void* pA1);
 extern "C" SharedPair* sub_1414600a0(void* out, void* tag, void* queue, void* z, void* pA1);
 extern "C" void* bnet_Composite_bnet_ta_ThreadSafe_ctor(void* p);  // 141460280
-extern "C" void bnet_SharedStateHolder_Release(void** a1);  // 14146c0b0
+extern "C" void bnet_SharedStateHolder_Release(void** self);  // 14146c0b0
 extern "C" void* sub_14147c510(void* p);
 
-extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0_a2* object /* src: GUESS (low) */, void** a3, void* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0_a2* object /* src: GUESS (low) */, void** origin /* src: GUESS (low) */, void* factory /* src: GUESS (low) */) {
     EHGuard eh;
 
     bnet_Composite_bnet_ta_ThreadSafe_ctor(self);
@@ -253,7 +254,7 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
     sub1->unk10 = nullptr;
 
     Struct_141460ce0_lock1* lock1 = (Struct_141460ce0_lock1*)g_bnet_ModDetails_dtor_pItem(0x38);
-    void* v38 = lock1;
+    void* lockRef = lock1;
     lock1->unk08 = 1;
     lock1->unk00 = vtbl_141ae87c8;
     bnet_CriticalSection_ctor(&lock1->unk10);
@@ -284,8 +285,8 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
     ((void**)unk2228)[1] = nullptr;
     unk2228->unk10 = 0;
 
-    self->unk2240 = *a3;
-    (*(void (**)(void*, void*))(*(void***)a4 + 3))(a4, &self->unk2248);
+    self->unk2240 = *origin;
+    (*(void (**)(void*, void*))(*(void***)factory + 3))(factory, &self->unk2248);
 
     self->unk2258 = 0;
     self->unk2260 = 0;
@@ -297,10 +298,10 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
 
     RefBlock* leftoverCtrl = nullptr;
     if (*(const char*)object != 0) {
-        void* v40 = self;
+        void* selfPtr = self;
         void* emptyTask = nullptr;
         SharedPair sharedPair;
-        SharedPair* res = sub_14145fec0(&sharedPair, &v38, self, &emptyTask, &v40);
+        SharedPair* res = sub_14145fec0(&sharedPair, &lockRef, self, &emptyTask, &selfPtr);
         void* p = res->ptr;
         RefBlock* c = (RefBlock*)res->ctrl;
         res->ptr = nullptr;
@@ -311,11 +312,11 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
         ReleaseRefBlock(old);
         leftoverCtrl = (RefBlock*)sharedPair.ctrl;
     } else {
-        void* v31 = self;
+        void* selfRef = self;
         void* v32_0 = nullptr;
         char allocatorTag;
-        uint64_t v37[14];
-        SharedPair* res = sub_1414600a0(v37, &allocatorTag, self, &v32_0, &v31);
+        uint64_t pairBuffer[14];
+        SharedPair* res = sub_1414600a0(pairBuffer, &allocatorTag, self, &v32_0, &selfRef);
         void* p = res->ptr;
         RefBlock* c = (RefBlock*)res->ctrl;
         res->ptr = nullptr;
@@ -324,7 +325,7 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
         RefBlock* old = (RefBlock*)self->unk2288;
         self->unk2288 = c;
         ReleaseRefBlock(old);
-        leftoverCtrl = (RefBlock*)v37[1];
+        leftoverCtrl = (RefBlock*)pairBuffer[1];
     }
     ReleaseRefBlock(leftoverCtrl);
 

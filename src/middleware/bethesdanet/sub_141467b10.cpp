@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_141467b10_self) == 0x18, "Struct_141467b10_self layo
 }
 extern "C" __int64 sub_141484e40(void* self, __int64 result, __int64, int unk1, __int64 unk2, __int64 unk3);
 
-extern "C" __int64 sub_141467b10(Struct_141467b10_self* self, __int64 out /* src: GUESS (low) */, __int64 a3, int a4, __int64 a5, __int64 a6) {
-    sub_141484e40(&self->unk10, out, a3, a4, a5, a6);
+extern "C" __int64 sub_141467b10(Struct_141467b10_self* self, __int64 out /* src: GUESS (low) */, __int64 inputA /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */, __int64 extraA /* src: GUESS (medium) */, __int64 extraB /* src: GUESS (medium) */) {
+    sub_141484e40(&self->unk10, out, inputA, flags, extraA, extraB);
     return out;
 }

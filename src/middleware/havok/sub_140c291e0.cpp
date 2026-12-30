@@ -68,6 +68,7 @@ extern "C" void hkpStorageExtendedMeshShape_addTrianglesSubpart(char* self, char
 extern "C" void hkpStorageExtendedMeshShape_addShapesSubpart(char* self, char* part);  // 140c29ed0
 extern "C" void hkpExtendedMeshShape_recalcAabbExtents(char* a1, long long a2, long long a3);  // 140c58460
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkpStorageExtendedMeshShape* sub_140c291e0(hkpStorageExtendedMeshShape* self, Struct_140c291e0_a2* object /* src: GUESS (low) */) {
     int index = 0;
     int innerIndex = 0;
@@ -75,7 +76,7 @@ extern "C" hkpStorageExtendedMeshShape* sub_140c291e0(hkpStorageExtendedMeshShap
     unsigned short* cursor;
     long long unk128;
     long long unk120;
-    int v11;
+    int allocBytes;
 
     self->ctor(object->unk13C, object->unkF8);
     *(void**)self = hkpStorageExtendedMeshShape_vftable;
@@ -100,12 +101,12 @@ extern "C" hkpStorageExtendedMeshShape* sub_140c291e0(hkpStorageExtendedMeshShap
     if (weldingCapacity < object->unk128) {
         if (self->weldingInfo.capacityAndFlags >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->weldingInfo.data, (unsigned int)(2 * weldingCapacity));
-        v11 = 2 * object->unk128;
+        allocBytes = 2 * object->unk128;
         {
-            void* r = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v11);
+            void* r = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
             self->weldingInfo.data = r;
         }
-        self->weldingInfo.capacityAndFlags = v11 / 2;
+        self->weldingInfo.capacityAndFlags = allocBytes / 2;
     }
     cursor = (unsigned short*)self->weldingInfo.data;
     unk128 = object->unk128;

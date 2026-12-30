@@ -4,8 +4,8 @@
 #include "types/hkbBehaviorGraphData.h"
 #include <stdint.h>
 
-extern "C" uint32_t sub_140acd730(const hkbBehaviorGraph* a1) {
-    const hkbBehaviorGraphData* p = a1->data;
+extern "C" uint32_t sub_140acd730(const hkbBehaviorGraph* self /* src: GUESS (high) */) {
+    const hkbBehaviorGraphData* p = self->data;
     if (p)
         return p->attributeDefaults.size;
     return 0;

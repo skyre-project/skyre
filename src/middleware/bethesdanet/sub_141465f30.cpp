@@ -30,11 +30,12 @@ struct SharedLockGuard {
 };
 }
 
-extern "C" bool sub_141465f30(Struct_141465f30_a1* a1) {
-    bool v3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_141465f30(Struct_141465f30_a1* self /* src: GUESS (medium) */) {
+    bool finished;
     {
-        SharedLockGuard g((char*)&a1->unkE0);
-        v3 = bnet_Task_IsFinished(a1);
+        SharedLockGuard g((char*)&self->unkE0);
+        finished = bnet_Task_IsFinished(self);
     }
-    return v3 && a1->unk2280 == 0 && a1->unk2260 == 0 && a1->unk2248 == 0;
+    return finished && self->unk2280 == 0 && self->unk2260 == 0 && self->unk2248 == 0;
 }

@@ -20,22 +20,23 @@ extern "C" void sub_1411a3d10(void* p, void* q);
 extern "C" char DAT_141ab7728[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GVClass_141ab7728* sub_1411899b0(Struct_1411899b0_a1* a1) {
-    GVClass_141ab7728* v3;
-    GRendererD3D1xImpl_ReleaseQueuedResources(a1);
-    EnterCriticalSection((LPCRITICAL_SECTION)&a1->unk640);
-    v3 = (GVClass_141ab7728*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x70, 0);
-    if (v3) {
-        sub_1411a3d10(v3, &a1->unk630);
-        *(void**)v3 = DAT_141ab7728;
-        v3->unk38 = nullptr;
-        v3->unk40 = nullptr;
-        v3->unk48 = a1;
-        *(void**)&v3->unk50 = nullptr;
-        *(void**)&v3->unk58 = nullptr;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GVClass_141ab7728* sub_1411899b0(Struct_1411899b0_a1* renderer /* src: GUESS (medium) */) {
+    GVClass_141ab7728* newNode;
+    GRendererD3D1xImpl_ReleaseQueuedResources(renderer);
+    EnterCriticalSection((LPCRITICAL_SECTION)&renderer->unk640);
+    newNode = (GVClass_141ab7728*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x70, 0);
+    if (newNode) {
+        sub_1411a3d10(newNode, &renderer->unk630);
+        *(void**)newNode = DAT_141ab7728;
+        newNode->unk38 = nullptr;
+        newNode->unk40 = nullptr;
+        newNode->unk48 = renderer;
+        *(void**)&newNode->unk50 = nullptr;
+        *(void**)&newNode->unk58 = nullptr;
     } else {
-        v3 = nullptr;
+        newNode = nullptr;
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unk640);
-    return v3;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&renderer->unk640);
+    return newNode;
 }

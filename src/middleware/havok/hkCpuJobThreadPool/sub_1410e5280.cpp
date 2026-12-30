@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_1410e5280_a1) == 0x10, "Struct_1410e5280_a1 layout")
 }
 extern "C" void hkSemaphoreBusyWait_ctor(void* p, int a, unsigned int n);  // 140c03bd0
 
-extern "C" void* sub_1410e5280(Struct_1410e5280_a1* a1) {
-    hkSemaphoreBusyWait_ctor(&a1->unk08, 0, 0xC);
-    return a1;
+extern "C" void* sub_1410e5280(Struct_1410e5280_a1* self /* src: GUESS (high) */) {
+    hkSemaphoreBusyWait_ctor(&self->unk08, 0, 0xC);
+    return self;
 }

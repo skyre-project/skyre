@@ -5,7 +5,8 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* DAT_1420d6368;
 extern "C" void* bnet_CustomData_StringValue_ctor(void* rcx, void* rdx);  // 141409a90
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1414094c0(void) {
-    void* v0 = g_bnet_ModDetails_dtor_pItem(0xB0);
-    return bnet_CustomData_StringValue_ctor(v0, DAT_1420d6368);
+    void* stringValue = g_bnet_ModDetails_dtor_pItem(0xB0);
+    return bnet_CustomData_StringValue_ctor(stringValue, DAT_1420d6368);
 }

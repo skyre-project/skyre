@@ -11,20 +11,21 @@ __forceinline float dot3(__m128 v) {
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140c01ac0(__m128* point /* src: GUESS (medium) */, __m128* start /* src: GUESS (medium) */, __m128* end /* src: GUESS (medium) */, __m128* pointOnEdge /* src: GUESS (medium) */) {
-    __m128 p0 = *start;
-    __m128 d = _mm_sub_ps(*end, p0);
-    float t = dot3(_mm_mul_ps(_mm_sub_ps(*point, p0), d));
+    __m128 startVec = *start;
+    __m128 d = _mm_sub_ps(*end, startVec);
+    float t = dot3(_mm_mul_ps(_mm_sub_ps(*point, startVec), d));
     float len2 = dot3(_mm_mul_ps(d, d));
     if (t > 0.0f) {
         if (!(t >= len2)) {
             float s = t / len2;
-            *pointOnEdge = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(s), d), p0);
+            *pointOnEdge = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(s), d), startVec);
             return 0;
         }
         *pointOnEdge = *end;
         return 4;
     }
-    *pointOnEdge = p0;
+    *pointOnEdge = startVec;
     return 8;
 }

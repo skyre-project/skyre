@@ -25,25 +25,26 @@ struct Entry {
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" float hkbClipGenerator_getDurationLocalTime(hkbClipGenerator* self);  // 140ae9710
 extern "C" float hkbClipGenerator_computeStartTime(char* self_);  // 140aea620
-extern "C" void* hkbClipGenerator_activateInternal(void* a1);  // 140aeb420
+extern "C" void* hkbClipGenerator_activateInternal(void* clip);  // 140aeb420
 extern "C" void hkbClipGenerator_deactivateInternal(char* a);  // 140aeb5b0
 
 extern "C" void** DAT_1420bce08;
 extern "C" signed char DAT_1420c2520;
 
-extern "C" void sub_140ae9230(hkbClipGenerator* self, float a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ae9230(hkbClipGenerator* self, float decayTime /* src: GUESS (medium) */) {
     if (self->mode == 2)
         return;
 
-    hkaDefaultAnimationControl* v5 = self->animationControl;
+    hkaDefaultAnimationControl* control = self->animationControl;
     float totalWeight = 0.0f;
-    float cur = hkbClipGenerator_computeStartTime((char*)self) + v5->cropStartAmountLocalTime;
+    float cur = hkbClipGenerator_computeStartTime((char*)self) + control->cropStartAmountLocalTime;
     float diff = self->localTime - cur;
     if (diff < 0.0f) {
-        hkaAnimationBinding* v8 = v5->binding;
-        hkaAnimation* v9;
-        if (v8 && (v9 = v8->animation) != 0)
-            diff += v9->duration;
+        hkaAnimationBinding* v8 = control->binding;
+        hkaAnimation* animPtr;
+        if (v8 && (animPtr = v8->animation) != 0)
+            diff += animPtr->duration;
         else
             diff = 0.0f;
     }
@@ -52,7 +53,7 @@ extern "C" void sub_140ae9230(hkbClipGenerator* self, float a2) {
     hkbClipGenerator_activateInternal(self);
 
     ArrData* arr = (ArrData*)&self->echos;
-    if (a2 == 0.0f) {
+    if (decayTime == 0.0f) {
         int cap = arr->cap & 0x3FFFFFFFu;
         if (cap < 0) {
             int newCap = cap * 2;
@@ -94,7 +95,7 @@ extern "C" void sub_140ae9230(hkbClipGenerator* self, float a2) {
             minIdx = count;
         }
         float remWeight = 1.0f - totalWeight;
-        float rate = -1.0f / a2;
+        float rate = -1.0f / decayTime;
         Entry* dst = &((Entry*)arr->data)[minIdx];
         dst->time = diff;
         dst->rate = rate;

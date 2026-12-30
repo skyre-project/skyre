@@ -41,12 +41,13 @@ inline float maxf(float a, float b) { return a > b ? a : b; }
 inline long long stateWord(char* obj) { return *(long long*)&((Struct_140e206d0_obj*)obj)->unk34[0]; }
 }  // namespace
 
-extern "C" long long sub_140e206d0(char* shapeBase /* src: GUESS (medium) */, float* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140e206d0(char* shapeBase /* src: GUESS (medium) */, float* bounds /* src: GUESS (medium) */) {
     alignas(16) char obj[0x88];
-    a2[0] = 1.0e10f;
-    a2[1] = 1.0e10f;
-    a2[2] = -1.0e10f;
-    a2[3] = -1.0e10f;
+    bounds[0] = 1.0e10f;
+    bounds[1] = 1.0e10f;
+    bounds[2] = -1.0e10f;
+    bounds[3] = -1.0e10f;
     GFxSwfPathData_PathsIterator_ctor(obj, shapeBase);
     long long result = stateWord(obj);
     while ((char)result != 1) {
@@ -65,70 +66,70 @@ extern "C" long long sub_140e206d0(char* shapeBase /* src: GUESS (medium) */, fl
                     GFxSwfPathData_PathsIterator_ReadNext(obj);
                 while (obj[0x34] == 3);
             }
-            float v5 = ((Struct_140e206d0_obj*)obj)->unk40;
-            float v6 = ((Struct_140e206d0_obj*)obj)->unk44;
+            float startX = ((Struct_140e206d0_obj*)obj)->unk40;
+            float startY = ((Struct_140e206d0_obj*)obj)->unk44;
             if (((Struct_140e206d0_obj*)obj)->unk84 < 0) {
-                v5 = v5 * ((Struct_140e206d0_obj*)obj)->unk80;
-                v6 = v6 * ((Struct_140e206d0_obj*)obj)->unk80;
+                startX = startX * ((Struct_140e206d0_obj*)obj)->unk80;
+                startY = startY * ((Struct_140e206d0_obj*)obj)->unk80;
             }
-            float t0 = minf(a2[0], v5);
-            float t1 = minf(a2[1], v6);
-            a2[0] = t0;
-            a2[1] = t1;
-            float t2 = maxf(a2[2], v5);
-            float t3 = maxf(a2[3], v6);
-            a2[3] = t3;
-            a2[2] = t2;
+            float t0 = minf(bounds[0], startX);
+            float t1 = minf(bounds[1], startY);
+            bounds[0] = t0;
+            bounds[1] = t1;
+            float t2 = maxf(bounds[2], startX);
+            float t3 = maxf(bounds[3], startY);
+            bounds[3] = t3;
+            bounds[2] = t2;
             for (;;) {
                 if (it.p[0x34] >= 0)
                     break;
                 GFxSwfPathData_PathsIterator_EdgesIterator_GetEdge(&it, &seg, 0);
-                float v11 = seg.d;
-                float v12 = seg.c;
+                float endY = seg.d;
+                float endX = seg.c;
                 if (seg.isCurve) {
-                    float v13 = seg.a;
-                    float v14 = seg.b;
-                    float v15 = (v13 * 2.0f - v5) - v12;
-                    if (v15 != 0.0f) {
-                        float v16 = (v13 - v5) / v15;
-                        if (v16 > 0.0f && 1.0f > v16) {
-                            float yy = (((v11 - v14) * v16 + v14) - ((v14 - v6) * v16 + v6)) * v16 + ((v14 - v6) * v16 + v6);
-                            float xx = (((v12 - v13) * v16 + v13) - ((v13 - v5) * v16 + v5)) * v16 + ((v13 - v5) * v16 + v5);
-                            float m0 = minf(a2[0], xx);
-                            a2[1] = minf(a2[1], yy);
-                            float m3 = a2[3];
-                            a2[0] = m0;
-                            float m2 = maxf(a2[2], xx);
-                            a2[3] = maxf(m3, yy);
-                            a2[2] = m2;
+                    float controlX = seg.a;
+                    float controlY = seg.b;
+                    float curveTerm = (controlX * 2.0f - startX) - endX;
+                    if (curveTerm != 0.0f) {
+                        float rootT = (controlX - startX) / curveTerm;
+                        if (rootT > 0.0f && 1.0f > rootT) {
+                            float yy = (((endY - controlY) * rootT + controlY) - ((controlY - startY) * rootT + startY)) * rootT + ((controlY - startY) * rootT + startY);
+                            float xx = (((endX - controlX) * rootT + controlX) - ((controlX - startX) * rootT + startX)) * rootT + ((controlX - startX) * rootT + startX);
+                            float m0 = minf(bounds[0], xx);
+                            bounds[1] = minf(bounds[1], yy);
+                            float m3 = bounds[3];
+                            bounds[0] = m0;
+                            float m2 = maxf(bounds[2], xx);
+                            bounds[3] = maxf(m3, yy);
+                            bounds[2] = m2;
                         }
                     }
-                    float v22 = (v14 * 2.0f - v6) - v11;
-                    if (v22 != 0.0f) {
-                        float v23 = (v14 - v6) / v22;
-                        if (v23 > 0.0f && 1.0f > v23) {
-                            float yy = (((v11 - v14) * v23 + v14) - ((v14 - v6) * v23 + v6)) * v23 + ((v14 - v6) * v23 + v6);
-                            float xx = (((v12 - v13) * v23 + v13) - ((v13 - v5) * v23 + v5)) * v23 + ((v13 - v5) * v23 + v5);
-                            float m0 = a2[0];
-                            a2[1] = minf(a2[1], yy);
-                            float m3 = maxf(a2[3], yy);
-                            a2[0] = minf(m0, xx);
-                            float m2 = maxf(a2[2], xx);
-                            a2[3] = m3;
-                            a2[2] = m2;
+                    float curveTermY = (controlY * 2.0f - startY) - endY;
+                    if (curveTermY != 0.0f) {
+                        float rootU = (controlY - startY) / curveTermY;
+                        if (rootU > 0.0f && 1.0f > rootU) {
+                            float yy = (((endY - controlY) * rootU + controlY) - ((controlY - startY) * rootU + startY)) * rootU + ((controlY - startY) * rootU + startY);
+                            float xx = (((endX - controlX) * rootU + controlX) - ((controlX - startX) * rootU + startX)) * rootU + ((controlX - startX) * rootU + startX);
+                            float m0 = bounds[0];
+                            bounds[1] = minf(bounds[1], yy);
+                            float m3 = maxf(bounds[3], yy);
+                            bounds[0] = minf(m0, xx);
+                            float m2 = maxf(bounds[2], xx);
+                            bounds[3] = m3;
+                            bounds[2] = m2;
                         }
                     }
                 }
-                v5 = v12;
-                v6 = v11;
-                float u0 = minf(a2[0], v12);
-                float u1 = minf(a2[1], v11);
-                a2[0] = u0;
-                float u2 = maxf(a2[2], v12);
-                a2[1] = u1;
-                float u3 = maxf(a2[3], v11);
-                a2[3] = u3;
-                a2[2] = u2;
+                startX = endX;
+                startY = endY;
+                float u0 = minf(bounds[0], endX);
+                float u1 = minf(bounds[1], endY);
+                bounds[0] = u0;
+                float u2 = maxf(bounds[2], endX);
+                bounds[1] = u1;
+                float u3 = maxf(bounds[3], endY);
+                bounds[3] = u3;
+                bounds[2] = u2;
             }
             result = stateWord(obj);
         }

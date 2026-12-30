@@ -37,6 +37,7 @@ extern "C" void* crt_memset(void* dst, int val, unsigned long long n);  // 1415a
 extern "C" void AtExit_MovementHandlerAgentTable(void);  // 14179da50
 extern "C" void sub_1417b7640(void);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f4ee0() {
     try {
         void* name = MovementPlannerAgentNavmeshBounds_GetName();
@@ -54,8 +55,8 @@ extern "C" int sub_1400f4ee0() {
                 crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
             }
         }
-        void* v4 = (void*)&DAT_143351130;
-        BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)name, (long long*)&v4);
+        void* factorySlot = (void*)&DAT_143351130;
+        BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)name, (long long*)&factorySlot);
         DAT_143351130 = (void*)AutoRegisterMovementAgentCreator_MovementPlannerAgentNavmeshBounds_vftable;
         MovementAgent_RegisterSaveType((char)0xF, name);
         return crt_atexit(sub_1417b7640);

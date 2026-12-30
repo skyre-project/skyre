@@ -63,7 +63,7 @@ static_assert(sizeof(Struct_1407e7c00_v7) == 0xF4, "Struct_1407e7c00_v7 layout")
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char* Actor_GetCharController(char* a);  // 140675310
 extern "C" void hkpAllRayHitTempCollector_ctor(void* self);  // 1406b9ee0
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(char* self, int layer, unsigned long long mask);  // 14107cb70
 
 extern "C" char vtbl_1417fde48[];
@@ -157,21 +157,22 @@ struct RefPtr {
 
 }  // namespace
 
-extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* pos /* src: GUESS (low) */, Actor* target /* src: GUESS (low) */) {
-    Struct_1407e7c00_sub40* sub40 = (Struct_1407e7c00_sub40*)a1->data.objectReference;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium) */, float* pos /* src: GUESS (low) */, Actor* target /* src: GUESS (low) */) {
+    Struct_1407e7c00_sub40* sub40 = (Struct_1407e7c00_sub40*)explosion->data.objectReference;
     if ((sub40->unkDC >> 4) & 1) {
         return true;
     }
 
-    Struct_1407e7c00_v7* v7 = nullptr;
+    Struct_1407e7c00_v7* targetNode = nullptr;
     if (target) {
-        v7 = (Struct_1407e7c00_v7*)target->Get3D2();
+        targetNode = (Struct_1407e7c00_v7*)target->Get3D2();
     }
     if ((char*)target == TESObjectREFR_pPlayerRefr) {
         char* g = g_pPlayer;
-        v7 = (Struct_1407e7c00_v7*)(*(char*(__fastcall**)(char*, uint32_t))(*(char**)g + 0x378))(g, 0);
+        targetNode = (Struct_1407e7c00_v7*)(*(char*(__fastcall**)(char*, uint32_t))(*(char**)g + 0x378))(g, 0);
     }
-    if (!v7 || v7->unkF0 == 0) {
+    if (!targetNode || targetNode->unkF0 == 0) {
         return false;
     }
 
@@ -186,9 +187,9 @@ extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* pos /* src: GUESS (l
 
     bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2B, 0x26206);
 
-    float target_x = v7->unkE4;
-    float target_y = v7->unkE8;
-    float target_z = v7->unkEC;
+    float target_x = targetNode->unkE4;
+    float target_y = targetNode->unkE8;
+    float target_z = targetNode->unkEC;
 
     alignas(16) RayCastInfo rayInfo;
     rayInfo.enable_flag = 0;
@@ -220,9 +221,9 @@ extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* pos /* src: GUESS (l
     }
 
     float scale = fExplosionLOSBufferDistance;
-    float dz = scale * a1->negativeVelocity.z;
-    float dy = scale * a1->negativeVelocity.y;
-    float dx = scale * a1->negativeVelocity.x;
+    float dz = scale * explosion->negativeVelocity.z;
+    float dy = scale * explosion->negativeVelocity.y;
+    float dx = scale * explosion->negativeVelocity.x;
 
     float sx = dx + pos[0];
     pos[0] = sx;
@@ -237,25 +238,25 @@ extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* pos /* src: GUESS (l
 
     __m128 start_vec;
     start_vec.m128_i32[3] = 0;
-    __m128 v23 = start_vec;
-    v23.m128_f32[0] = sx * hk_scale;
-    v23 = _mm_shuffle_ps(v23, v23, 0xE1);
-    v23.m128_f32[0] = sy * hk_scale;
-    v23 = _mm_shuffle_ps(v23, v23, 0xC6);
-    v23.m128_f32[0] = sz * hk_scale;
-    start_vec = _mm_shuffle_ps(v23, v23, 0xC9);
+    __m128 startScaled = start_vec;
+    startScaled.m128_f32[0] = sx * hk_scale;
+    startScaled = _mm_shuffle_ps(startScaled, startScaled, 0xE1);
+    startScaled.m128_f32[0] = sy * hk_scale;
+    startScaled = _mm_shuffle_ps(startScaled, startScaled, 0xC6);
+    startScaled.m128_f32[0] = sz * hk_scale;
+    start_vec = _mm_shuffle_ps(startScaled, startScaled, 0xC9);
     rayInfo.start = start_vec;
 
     __m128 end_vec;
     end_vec.m128_i32[3] = 0;
     rayInfo.unk90 = kVec4_Zero_copy2;
-    __m128 v26 = end_vec;
-    v26.m128_f32[0] = target_x * hk_scale;
-    v26 = _mm_shuffle_ps(v26, v26, 0xE1);
-    v26.m128_f32[0] = target_y * hk_scale;
-    v26 = _mm_shuffle_ps(v26, v26, 0xC6);
-    v26.m128_f32[0] = target_z * hk_scale;
-    end_vec = _mm_shuffle_ps(v26, v26, 0xC9);
+    __m128 endScaled = end_vec;
+    endScaled.m128_f32[0] = target_x * hk_scale;
+    endScaled = _mm_shuffle_ps(endScaled, endScaled, 0xE1);
+    endScaled.m128_f32[0] = target_y * hk_scale;
+    endScaled = _mm_shuffle_ps(endScaled, endScaled, 0xC6);
+    endScaled.m128_f32[0] = target_z * hk_scale;
+    end_vec = _mm_shuffle_ps(endScaled, endScaled, 0xC9);
     rayInfo.end = end_vec;
 
     TempCollector collector;
@@ -277,7 +278,7 @@ extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* pos /* src: GUESS (l
         float diff_y = (target_y - pos[1]) * frac;
         float diff_x = (target_x - pos[0]) * frac;
 
-        if ((double)a1->negativeVelocity.z < thresh_dir) {
+        if ((double)explosion->negativeVelocity.z < thresh_dir) {
             float dist_sq = (diff_x * diff_x + diff_y * diff_y) + diff_z * diff_z;
             float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist_sq)));
             if (dist < fExplosionLOSBuffer) {
@@ -287,7 +288,7 @@ extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* pos /* src: GUESS (l
             }
         }
 
-        unsigned handle = a1->actorOwner;
+        unsigned handle = explosion->actorOwner;
         RefPtr ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.ptr);
         if (!ref.ptr || (ref.ptr[0x13] & 1) == 0) {

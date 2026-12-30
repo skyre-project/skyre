@@ -18,15 +18,15 @@ struct Struct_1412cda50_a1 {
 };
 static_assert(sizeof(Struct_1412cda50_a1) == 0x10, "Struct_1412cda50_a1 layout");
 }
-extern "C" void* sub_1412cda50(Struct_1412cda50_a1* a1) {
+extern "C" void* sub_1412cda50(Struct_1412cda50_a1* callable /* src: GUESS (medium) */) {
     try {
-        void* (*fn)(void*) = *(void* (**)(void*))((Struct_1412cda50_a1_2*)a1)->unk10;
+        void* (*fn)(void*) = *(void* (**)(void*))((Struct_1412cda50_a1_2*)callable)->unk10;
         if (fn) {
-            void* r = fn(a1->unk08);
-            a1->unk08 = 0;
+            void* r = fn(callable->unk08);
+            callable->unk08 = 0;
             return r;
         }
-        a1->unk08 = 0;
+        callable->unk08 = 0;
         return fn;
     } catch (...) {
         throw;

@@ -30,11 +30,11 @@ struct Vec96 {
 };
 }
 
-extern "C" void* sub_1412c1dc0(Vec96* a1, Elem96* a2, Elem96* a3) {
-    uint64_t count = a3 - a2;
-    Elem96* first = a1->first;
-    uint64_t size = a1->last - first;
-    uint64_t cap = a1->end - first;
+extern "C" void* sub_1412c1dc0(Vec96* dest /* src: GUESS (medium) */, Elem96* source /* src: GUESS (medium) */, Elem96* sourceEnd /* src: GUESS (medium) */) {
+    uint64_t count = sourceEnd - source;
+    Elem96* first = dest->first;
+    uint64_t size = dest->last - first;
+    uint64_t cap = dest->end - first;
 
     if (count > cap) {
         if (count > 0x2AAAAAAAAAAAAAAULL) {
@@ -54,9 +54,9 @@ extern "C" void* sub_1412c1dc0(Vec96* a1, Elem96* a2, Elem96* a3) {
         if (first && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
             g_bnet_ModDetails_dtor_ptr(first);
         }
-        a1->first = nullptr;
-        a1->last = nullptr;
-        a1->end = nullptr;
+        dest->first = nullptr;
+        dest->last = nullptr;
+        dest->end = nullptr;
 
         if (new_cap != 0) {
             if (new_cap > 0x2AAAAAAAAAAAAAAULL) {
@@ -64,26 +64,26 @@ extern "C" void* sub_1412c1dc0(Vec96* a1, Elem96* a2, Elem96* a3) {
             }
             uint64_t bytes = new_cap * 0x60;
             Elem96* mem = (Elem96*)g_bnet_ModDetails_dtor_pItem(bytes);
-            a1->first = mem;
-            a1->last = mem;
-            a1->end = (Elem96*)((char*)a1->first + bytes);
+            dest->first = mem;
+            dest->last = mem;
+            dest->end = (Elem96*)((char*)dest->first + bytes);
         }
 
-        void* res = std_vector_Ucopy_688d0(a1, a2, a3, a1->first);
-        a1->last = (Elem96*)res;
+        void* res = std_vector_Ucopy_688d0(dest, source, sourceEnd, dest->first);
+        dest->last = (Elem96*)res;
         return res;
     }
 
     if (count <= size) {
         Elem96* new_last = (Elem96*)((Struct_1412c1dc0_first_el*)first)[count].unk00;
-        void* res = std_Copy_unchecked(a2, a3, first);
-        a1->last = new_last;
+        void* res = std_Copy_unchecked(source, sourceEnd, first);
+        dest->last = new_last;
         return res;
     } else {
-        Elem96* mid = (Elem96*)((Struct_1412c1dc0_first_el*)a2)[size].unk00;
-        std_Copy_unchecked(a2, mid, first);
-        void* res = std_vector_Ucopy_688d0(a1, mid, a3, a1->last);
-        a1->last = (Elem96*)res;
+        Elem96* mid = (Elem96*)((Struct_1412c1dc0_first_el*)source)[size].unk00;
+        std_Copy_unchecked(source, mid, first);
+        void* res = std_vector_Ucopy_688d0(dest, mid, sourceEnd, dest->last);
+        dest->last = (Elem96*)res;
         return res;
     }
 }

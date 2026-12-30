@@ -3,6 +3,6 @@
 
 extern "C" void* bnet_ChunkRequest_delete(void* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 141470730
 
-extern "C" void* sub_14147065c(char* a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
-    return bnet_ChunkRequest_delete(a1 - 0x18, flags);
+extern "C" void* sub_14147065c(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return bnet_ChunkRequest_delete(self - 0x18, flags);
 }

@@ -5,9 +5,9 @@ extern "C" void* bnet_Account_RetrieveTask_ctor(void* p, void* req, void* a3v, l
 extern "C" void bnet_DeleteObject_1d7f0(void* a1);  // 14131d7f0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void** sub_14131c7d0(void** a1, long long req /* src: GUESS (medium) */, void** a3, long long a4, __int64 a5) {
+extern "C" void** sub_14131c7d0(void** out /* src: GUESS (medium) */, long long req /* src: GUESS (medium) */, void** sessionRef /* src: GUESS (medium) */, long long parentRef /* src: GUESS (medium) */, __int64 a5) {
     void* v = g_bnet_ModDetails_dtor_pItem(0x178);
-    a1[0] = bnet_Account_RetrieveTask_ctor(v, (void*)req, *a3, (long long*)a4, a5);
-    a1[1] = (void*)bnet_DeleteObject_1d7f0;
-    return a1;
+    out[0] = bnet_Account_RetrieveTask_ctor(v, (void*)req, *sessionRef, (long long*)parentRef, a5);
+    out[1] = (void*)bnet_DeleteObject_1d7f0;
+    return out;
 }

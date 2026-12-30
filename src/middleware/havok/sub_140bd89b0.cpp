@@ -25,26 +25,26 @@ static_assert(sizeof(Struct_140bd89b0_a1) == 0x10, "Struct_140bd89b0_a1 layout")
 extern "C" __int64 hkStringPtr_dtor(void* elem);  // 140aa77d0
 extern "C" char DAT_1420bce08[];
 
-extern "C" __int64 sub_140bd89b0(Struct_140bd89b0_a1* a1) {
-    int i = a1->size - 1;
+extern "C" __int64 sub_140bd89b0(Struct_140bd89b0_a1* self /* src: GUESS (high) */) {
+    int i = self->size - 1;
     __int64 result = 0;
     try {
         if (i >= 0) {
-            char* p = (char*)(a1->data)[(__int64)i].unk00;
+            char* p = (char*)(self->data)[(__int64)i].unk00;
             do {
                 result = hkStringPtr_dtor(p);
                 p -= 0x10;
                 --i;
             } while (i >= 0);
         }
-        a1->size = 0;
-        int v8 = a1->capacityAndFlags;
+        self->size = 0;
+        int v8 = self->capacityAndFlags;
         if (v8 >= 0) {
             unsigned int n = (unsigned int)v8 & 0x3fffffffu;
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->data, 0x10u * n);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->data, 0x10u * n);
         }
-        a1->capacityAndFlags = 0x80000000u;
-        a1->data = 0;
+        self->capacityAndFlags = 0x80000000u;
+        self->data = 0;
         return result;
     } catch (...) {
         throw;

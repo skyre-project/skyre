@@ -37,34 +37,34 @@ struct Container {
 
 extern "C" void** DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" char* hkGeometryUtils_Node_Edge_assign(char* a1, char* a2);  // 141110980
+extern "C" char* hkGeometryUtils_Node_Edge_assign(char* dest, char* source);  // 141110980
 extern "C" void* hkGeometryUtils_Node_Edge_ctor_10b30(void* self, void* src);  // 141110b30
 
-extern "C" Container* sub_1411104e0(Container* a1, const Container* a2) {
-    a1->arr.cap = 0x80000000;
-    a1->arr.data = nullptr;
-    a1->arr.size = 0;
-    a1->field0 = a2->field0;
+extern "C" Container* sub_1411104e0(Container* dest /* src: GUESS (medium) */, const Container* source /* src: GUESS (medium) */) {
+    dest->arr.cap = 0x80000000;
+    dest->arr.data = nullptr;
+    dest->arr.size = 0;
+    dest->field0 = source->field0;
 
-    intptr_t newSize = a2->arr.size;
-    int oldSize = a1->arr.size;
+    intptr_t newSize = source->arr.size;
+    int oldSize = dest->arr.size;
     int common = newSize;
     if ((int)newSize > oldSize)
         common = oldSize;
 
-    int cap = a1->arr.cap & 0x3FFFFFFF;
+    int cap = dest->arr.cap & 0x3FFFFFFF;
     if (cap < (int)newSize) {
         int doubleCap = cap * 2;
         int req = newSize;
         if ((int)newSize < doubleCap)
             req = doubleCap;
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &a1->arr, req, 0x38);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &dest->arr, req, 0x38);
     }
 
     int rem = oldSize - (int)newSize - 1;
     intptr_t idx = rem;
     if (idx >= 0) {
-        char* p = (char*)a1->arr.data + newSize * 0x38 + 0x24 + idx * 0x38;
+        char* p = (char*)dest->arr.data + newSize * 0x38 + 0x24 + idx * 0x38;
         do {
             int c1 = *(int*)p;
             *(int*)(p - 4) = 0;
@@ -91,8 +91,8 @@ extern "C" Container* sub_1411104e0(Container* a1, const Container* a2) {
         } while (idx >= 0);
     }
 
-    char* src = (char*)a2->arr.data;
-    char* dst = (char*)a1->arr.data;
+    char* src = (char*)source->arr.data;
+    char* dst = (char*)dest->arr.data;
     if (common > 0) {
         intptr_t diff = src - dst;
         intptr_t count = (unsigned int)common;
@@ -103,8 +103,8 @@ extern "C" Container* sub_1411104e0(Container* a1, const Container* a2) {
         } while (count);
     }
 
-    char* src2 = (char*)(a2->arr.data)[(intptr_t)common].unk00;
-    char* dst2 = (char*)(a1->arr.data)[(intptr_t)common].unk00;
+    char* src2 = (char*)(source->arr.data)[(intptr_t)common].unk00;
+    char* dst2 = (char*)(dest->arr.data)[(intptr_t)common].unk00;
     int extra = (int)newSize - common;
     if (extra > 0) {
         intptr_t diff2 = src2 - dst2;
@@ -117,6 +117,6 @@ extern "C" Container* sub_1411104e0(Container* a1, const Container* a2) {
         } while (count2);
     }
 
-    a1->arr.size = newSize;
-    return a1;
+    dest->arr.size = newSize;
+    return dest;
 }

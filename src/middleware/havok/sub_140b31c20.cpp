@@ -21,17 +21,18 @@ struct Pair {
 };
 }
 
-extern "C" int sub_140b31c20(char* a1, int fromOffset /* src: GUESS (low) */, char* a3, ArrData* object /* src: GUESS (low) */) {
-    char* stream = (char*)hkOArchive_getStreamWriter(a3);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140b31c20(char* text /* src: GUESS (medium) */, int fromOffset /* src: GUESS (low) */, char* writer /* src: GUESS (medium) */, ArrData* object /* src: GUESS (low) */) {
+    char* stream = (char*)hkOArchive_getStreamWriter(writer);
     objectCopierPadUp(stream, 2);
-    char* v9 = (char*)hkOArchive_getStreamWriter(a3);
+    char* streamRef = (char*)hkOArchive_getStreamWriter(writer);
     Pair pair;
     pair.lo = fromOffset;
-    pair.hi = (*(int (**)(void*))(*(char**)v9 + 0x40))(v9);
+    pair.hi = (*(int (**)(void*))(*(char**)streamRef + 0x40))(streamRef);
     if (object->size == (int)(object->cap & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, object, 8);
     object->data[object->size++] = *(void**)&pair;
-    int r = hkString_strLen(a1);
-    ((void (*)(char*, char*, int))hkOArchive_writeRaw)(a3, a1, r + 1);
+    int r = hkString_strLen(text);
+    ((void (*)(char*, char*, int))hkOArchive_writeRaw)(writer, text, r + 1);
     return 0;
 }

@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1409a6f90_a1) == 0x30, "Struct_1409a6f90_a1 layout")
 }
 extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" bool Upsell_IsAvailable(void* self);  // 140611be0
-extern "C" __int64 Journal_HelpTopics_FillList(char* topicList, char* a2);  // 1409a7b90
+extern "C" __int64 Journal_HelpTopics_FillList(char* topicList, char* context);  // 1409a7b90
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 
@@ -50,13 +50,13 @@ struct DispatchData {
 };
 }
 
-extern "C" void sub_1409a6f90(Struct_1409a6f90_a1* a1) {
+extern "C" void sub_1409a6f90(Struct_1409a6f90_a1* entry /* src: GUESS (medium) */) {
     bool inv = !Upsell_IsAvailable(g_ReleaseHeldObjectAndClearGlobal_pMainMenu);
-    GFxValue v(*(const GFxValue*)a1->unk28);
+    GFxValue v(*(const GFxValue*)entry->unk28);
     char* target = (char*)BGSDefaultObjectManager_GetDefaultObject((int)inv + 0x171);
     if (target && (v.type & 0x8F) == 7) {
         DispatchData d;
-        d.owner = (char*)a1;
+        d.owner = (char*)entry;
         d.val = &v;
         d.flag = 0;
         Journal_HelpTopics_FillList(target, (char*)&d);

@@ -13,9 +13,9 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_1413c9910(long long* a1, long long* a2, void* token /* src: GUESS (medium) */, int* providerPtr /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" long long sub_1413c9910(long long* account /* src: GUESS (medium) */, long long* session /* src: GUESS (medium) */, void* token /* src: GUESS (medium) */, int* providerPtr /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* h = g_bnet_ModDetails_dtor_pItem(0x23048);
-    long long c = a2[1];
+    long long c = session[1];
     // splitlocal_fix: retail stack record rsp+0x60..0x65 {v18 +0x0, v19 +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v18[0x0 + 0x10];
     using slf_v18_t0 = int;
@@ -31,19 +31,19 @@ extern "C" long long sub_1413c9910(long long* a1, long long* a2, void* token /* 
     pair.c = 0;
     if (c) {
         _InterlockedIncrement((volatile long*)(c + 8));
-        c = a2[1];
+        c = session[1];
     }
-    pair.p = a2[0];
+    pair.p = session[0];
     pair.c = c;
     Pair copy;
     copy.p = 0;
     copy.c = 0;
-    long long c1 = a1[1];
+    long long c1 = account[1];
     if (c1) {
         _InterlockedIncrement((volatile long*)(c1 + 8));
-        c1 = a1[1];
+        c1 = account[1];
     }
-    copy.p = a1[0];
+    copy.p = account[0];
     copy.c = c1;
     (void)isLinking;
     return bnet_Session_GameAccountExternalLinkRequest_ctor(h, &copy, &pair, token, &provider, callback);

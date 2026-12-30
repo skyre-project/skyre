@@ -10,11 +10,12 @@ struct Struct_1412ac150_self {
 };
 static_assert(sizeof(Struct_1412ac150_self) == 0x18, "Struct_1412ac150_self layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412ac150(Struct_141299bd0* self) {
     try {
-        void (*v2)(void*) = *(void (**)(void*))(&self->unk88);
-        if (v2)
-            v2(self->unk80);
+        void (*dropFn)(void*) = *(void (**)(void*))(&self->unk88);
+        if (dropFn)
+            dropFn(self->unk80);
         self->unk80 = 0;
         void* (*r)(void*) = *(void* (**)(void*))((Struct_1412ac150_self*)self)->unk10;
         void* result = (void*)r;

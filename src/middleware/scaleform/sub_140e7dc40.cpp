@@ -20,17 +20,18 @@ static_assert(sizeof(Struct_140e7dc40_p) == 0x20, "Struct_140e7dc40_p layout");
 }
 extern "C" unsigned int GFxFontCompactor_GlyphEnd(char* self, unsigned int start);  // 140e81930
 
-extern "C" unsigned int sub_140e7dc40(Struct_140e7dc40_a1* self /* src: GUESS (medium) */, unsigned int a2) {
-    unsigned int v4 = 0;
-    unsigned int i = GFxFontCompactor_GlyphEnd((char*)self, a2);  // retail passes the caller's own argument on (it was left to chance; droppedarg_audit.py, 2026-11-11)
-    if (a2 < i) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140e7dc40(Struct_140e7dc40_a1* self /* src: GUESS (medium) */, unsigned int start /* src: GUESS (medium) */) {
+    unsigned int hash = 0;
+    unsigned int i = GFxFontCompactor_GlyphEnd((char*)self, start);  // retail passes the caller's own argument on (it was left to chance; droppedarg_audit.py, 2026-11-11)
+    if (start < i) {
         Struct_140e7dc40_p* p = (Struct_140e7dc40_p*)self->unk18;
         char** chunks = (char**)p->unk18;
-        while (a2 < i) {
-            unsigned int lo = a2 & 0xFFF;
-            unsigned int hi = a2++ >> 0xC;
-            v4 = (unsigned char)(*(chunks + hi))[lo] ^ (0x21 * v4);
+        while (start < i) {
+            unsigned int lo = start & 0xFFF;
+            unsigned int hi = start++ >> 0xC;
+            hash = (unsigned char)(*(chunks + hi))[lo] ^ (0x21 * hash);
         }
     }
-    return v4;
+    return hash;
 }

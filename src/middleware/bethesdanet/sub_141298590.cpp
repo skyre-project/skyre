@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_141298590_p) == 0x18, "Struct_141298590_p layout");
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 
-extern "C" void sub_141298590(Struct_141298590_a1* a1) {
-    Struct_141298590_p* p = (Struct_141298590_p*)&a1->unk80;
+extern "C" void sub_141298590(Struct_141298590_a1* self /* src: GUESS (medium) */) {
+    Struct_141298590_p* p = (Struct_141298590_p*)&self->unk80;
     if (p->unk00) {
         BSTArrayHeapAllocator_Deallocate((void**)p);
         p->unk10 = 0;

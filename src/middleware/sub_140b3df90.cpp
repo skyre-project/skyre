@@ -21,13 +21,14 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b3df90(Struct_140b3df90_self* a1, unsigned char flags /* src: GUESS (medium) */) {
     Struct_140b3df90_self* self = a1;
-    int v2 = self->unk7C;
+    int capacityBits = self->unk7C;
     self->unk78 = 0;
-    if (v2 >= 0) {
+    if (capacityBits >= 0) {
         (*(void (**)(void*, void*, unsigned))(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(
-            hkContainerHeapAllocator_s_alloc, self->unk70, ((unsigned)v2 & 0x3fffffffu) << 4);
+            hkContainerHeapAllocator_s_alloc, self->unk70, ((unsigned)capacityBits & 0x3fffffffu) << 4);
     }
     self->unk70 = 0;
     self->unk7C = 0x80000000u;

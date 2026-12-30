@@ -9,16 +9,16 @@ extern "C" char DAT_1419f5f20[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140b7cf70(hkpPhantomOverlapListener* a1, char a2) {
-    *(char**)a1 = hkpPhantomOverlapListener_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+extern "C" void* sub_140b7cf70(hkpPhantomOverlapListener* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    *(char**)self = hkpPhantomOverlapListener_vftable;
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = tls->heap;
-            obj->blockFree(a1, 8);
-            return a1;
+            obj->blockFree(self, 8);
+            return self;
         }
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 8);
+        ((void (*)(void*, unsigned))crt_global_delete)(self, 8);
     }
-    return a1;
+    return self;
 }

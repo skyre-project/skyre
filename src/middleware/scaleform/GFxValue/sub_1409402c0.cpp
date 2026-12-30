@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1409402c0_inner) == 0x10, "Struct_1409402c0_inner la
 }
 
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" unsigned int ItemList_Item_GetFilterFlag(char* a1);  // 140915090
+extern "C" unsigned int ItemList_Item_GetFilterFlag(char* entry);  // 140915090
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 
 namespace {
@@ -69,44 +69,44 @@ struct SearchCtx {
 
 }  // namespace
 
-extern "C" void sub_1409402c0(SearchCtx* a1, void** a2, ItemList* a3) {
-    if (*a2 && a3 && a1->item) {
-        a1->index = 0;
-        a1->found = false;
-        if (!a3->updatePending) {
-            unsigned int num = a3->items.size;
+extern "C" void sub_1409402c0(SearchCtx* search /* src: GUESS (medium) */, void** menuView /* src: GUESS (medium) */, ItemList* itemList /* src: GUESS (medium) */) {
+    if (*menuView && itemList && search->item) {
+        search->index = 0;
+        search->found = false;
+        if (!itemList->updatePending) {
+            unsigned int num = itemList->items.size;
             if (num) {
-                char** cur = (char**)a3->items.data;
+                char** cur = (char**)itemList->items.data;
                 char** end = cur + num;
                 while (cur != end) {
                     Struct_1409402c0_elem* elem = (Struct_1409402c0_elem*)*cur;
                     ContainerItemEntry* inner = (ContainerItemEntry*)elem->unk08;
-                    if (inner->boundObject == a1->item) {
+                    if (inner->boundObject == search->item) {
                         ExtraDataListNode* extraList = inner->extraList;
                         void* extra = extraList ? (void*)extraList->next : 0;
-                        if (extra == a1->extra) {
-                            if (ItemList_Item_GetFilterFlag((char*)elem) == a1->count) {
-                                a1->found = true;
+                        if (extra == search->extra) {
+                            if (ItemList_Item_GetFilterFlag((char*)elem) == search->count) {
+                                search->found = true;
                                 break;
                             }
                         }
                     }
-                    ++a1->index;
+                    ++search->index;
                     ++cur;
                 }
             }
         }
-        if (a1->found) {
+        if (search->found) {
             GFxValue list;
             GFxValue idx;
-            void* view = *a2;
+            void* view = *menuView;
             (*(void (**)(void*, const char*, GFxValue*, void*, unsigned int))(*(char**)view + 0xB8))(
                 view, "_root.GetInventoryItemList", &list, 0, 0);
-            idx.SetNumber((double)(unsigned int)a1->index);
+            idx.SetNumber((double)(unsigned int)search->index);
             list.SetMember("selectedIndex", idx);
         }
-        a1->item = 0;
-        a1->extra = 0;
-        a1->count = 0;
+        search->item = 0;
+        search->extra = 0;
+        search->count = 0;
     }
 }

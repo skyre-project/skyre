@@ -14,10 +14,10 @@ struct Struct_140d72d90_out {
 static_assert(sizeof(Struct_140d72d90_out) == 0x10, "Struct_140d72d90_out layout");
 }
 
-extern "C" void* sub_140d72d90(GResourceFormatter* self, GFmtResource__TAttrs* out, void* a3) {
+extern "C" void* sub_140d72d90(GResourceFormatter* self, GFmtResource__TAttrs* out, void* argCtx /* src: GUESS (medium) */) {
     char* obj = (char*)self->pRP;
     if (obj) {
-        (*(void* (**)(void*, void*, void*, void*))(*(char**)obj + 0x10))(obj, out, &self->Value, a3);
+        (*(void* (**)(void*, void*, void*, void*))(*(char**)obj + 0x10))(obj, out, &self->Value, argCtx);
         return out;
     } else {
         (*(unsigned long long*)out) = 0;

@@ -10,10 +10,11 @@ struct Struct_140e6c810_out {
 };
 static_assert(sizeof(Struct_140e6c810_out) == 0x10, "Struct_140e6c810_out layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e6c810(GImageInfoBase* self, Struct_140e6c810_out* out) {
-    int v4 = self->vtbl->GetHeight(self);
+    int heightValue = self->vtbl->GetHeight(self);
     out->unk08 = self->vtbl->GetWidth(self);
     out->unk00 = 0;
-    out->unk0C = v4;
+    out->unk0C = heightValue;
     return out;
 }

@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
-extern "C" void* sub_140143470(FilterSideBar* self, char a2) {
+extern "C" void* sub_140143470(FilterSideBar* self, char freeFlag /* src: GUESS (medium) */) {
     *(void**)self = FilterSideBar_vftable;
     Sizing_mpSizer_DeleteAllChildren((char*)self->unk58);
     char* v = (char*)self->unk68;
@@ -27,7 +27,7 @@ extern "C" void* sub_140143470(FilterSideBar* self, char a2) {
         *(void**)&self->unk78 = 0;
     }
     self->UI_element::Destruct();
-    if (a2 & 1)
+    if (freeFlag & 1)
         ((void (*)(void*))operator_delete_sized)((char*)self);
     return (char*)self;
 }

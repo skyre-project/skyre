@@ -45,22 +45,23 @@ struct Guard {
 };
 }
 
-extern "C" long long* sub_1412a7650(long long* a1, unsigned long long* a2) {
-    Pair p10 = {0, 0};
-    Pair p12 = {0, 0};
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_1412a7650(long long* out /* src: GUESS (medium) */, unsigned long long* source /* src: GUESS (medium) */) {
+    Pair emptyPair = {0, 0};
+    Pair tempPair = {0, 0};
     Guard g;
     unsigned char flags = 0;
     char* obj = (char*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     *(char**)obj = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocat;
     Struct_1412a7650_self* self = (Struct_1412a7650_self*)obj;
     long long* src;
-    if (a2[1]) {
-        src = (*(long long* (**)(void*, Pair*, char*, unsigned, unsigned, unsigned long long))(*(char**)a2[1] + 0x10))((void*)a2[1], &p12, (char*)&self->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
+    if (source[1]) {
+        src = (*(long long* (**)(void*, Pair*, char*, unsigned, unsigned, unsigned long long))(*(char**)source[1] + 0x10))((void*)source[1], &tempPair, (char*)&self->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
         flags = 2;
         self->unk08 = *src;
     } else {
-        p10.del = 0;
-        src = (long long*)&p10;
+        emptyPair.del = 0;
+        src = (long long*)&emptyPair;
         flags = 4;
         self->unk08 = 0;
     }
@@ -69,9 +70,9 @@ extern "C" long long* sub_1412a7650(long long* a1, unsigned long long* a2) {
     src[1] = 0;
     if (flags & 4) {
         flags &= ~4u;
-        if (p10.del) p10.del(p10.val);
+        if (emptyPair.del) emptyPair.del(emptyPair.val);
     }
-    if ((flags & 2) && p12.del) p12.del(p12.val);
+    if ((flags & 2) && tempPair.del) tempPair.del(tempPair.val);
     self->unk78 = -1;
     self->unk80 = 0;
     self->unk88 = 0;
@@ -83,10 +84,10 @@ extern "C" long long* sub_1412a7650(long long* a1, unsigned long long* a2) {
     self->unk2C0 = 0;
     self->unk4C0 = 0;
     self->unk4C8 = 0;
-    self->unk78 = a2[0xF];
-    self->unk4C0 = a2[0x98];
+    self->unk78 = source[0xF];
+    self->unk4C0 = source[0x98];
     *(char**)obj = bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocator_bnet_Legal;
-    *a1 = (long long)obj;
-    a1[1] = (long long)bnet_DeleteObject_a8ea0;
-    return a1;
+    *out = (long long)obj;
+    out[1] = (long long)bnet_DeleteObject_a8ea0;
+    return out;
 }

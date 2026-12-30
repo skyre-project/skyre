@@ -18,6 +18,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void UI_element_dtor(long long* self);  // 1415e7980
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140135860(UI_homePage* uiHomePage, char flags /* src: GUESS (low) */) {
     UI_homePage* const self_ = (UI_homePage*)((long long)uiHomePage);
     Struct_140135860_p* p = (Struct_140135860_p*)((long long)uiHomePage);
@@ -27,14 +28,14 @@ extern "C" long long sub_140135860(UI_homePage* uiHomePage, char flags /* src: G
     }
     BSTArrayBase_dtor_e0ca0((char*)&p->unkF0);
     BSTArrayHeapAllocator_dtor((char*)&p->unkE0);
-    unsigned long long v5 = *(unsigned long long*)&self_->unk98;
-    if (v5) {
-        if (((self_->unkA8 - v5) & 0xFFFFFFFFFFFFFFFCULL) >= 0x1000) {
-            if ((v5 - *(unsigned long long*)(v5 - 8) - 8) > 0x1F)
+    unsigned long long storageBuffer = *(unsigned long long*)&self_->unk98;
+    if (storageBuffer) {
+        if (((self_->unkA8 - storageBuffer) & 0xFFFFFFFFFFFFFFFCULL) >= 0x1000) {
+            if ((storageBuffer - *(unsigned long long*)(storageBuffer - 8) - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
-            v5 = *(unsigned long long*)(v5 - 8);
+            storageBuffer = *(unsigned long long*)(storageBuffer - 8);
         }
-        ((void (*)(void*))operator_delete_sized)((void*)v5);
+        ((void (*)(void*))operator_delete_sized)((void*)storageBuffer);
         *(unsigned long long*)&self_->unk98 = 0;
         self_->unkA0 = 0;
         self_->unkA8 = 0;

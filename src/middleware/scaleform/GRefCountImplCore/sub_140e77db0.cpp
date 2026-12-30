@@ -36,9 +36,9 @@ extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
-extern "C" void* sub_140e77db0(Struct_140e77db0_self* a1, void* prenderer /* src: GUESS (medium) */, int rendererFlags /* src: GUESS (medium) */) {
+extern "C" void* sub_140e77db0(Struct_140e77db0_self* rendererState /* src: GUESS (medium) */, void* prenderer /* src: GUESS (medium) */, int rendererFlags /* src: GUESS (medium) */) {
     unsigned int renderCaps[4];
-    Struct_140e77db0_self* self = a1;
+    Struct_140e77db0_self* self = rendererState;
     *(void* volatile*)&self->unk00 = (void*)GRefCountImplCore_vftable;
     self->unk00 = DAT_141a3fed0;
     self->unk10 = 1;
@@ -61,5 +61,5 @@ extern "C" void* sub_140e77db0(Struct_140e77db0_self* a1, void* prenderer /* src
     } else {
         *(unsigned long long*)&((Struct_140e77db0_self_2*)self)->unk2C = 0;
     }
-    return a1;
+    return rendererState;
 }

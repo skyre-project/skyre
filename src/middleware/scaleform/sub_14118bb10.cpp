@@ -13,13 +13,14 @@ static_assert(sizeof(Struct_14118bb10_p) == 0x8, "Struct_14118bb10_p layout");
 }
 extern "C" void* GRenderer_Cxform_Transform(void*, void*, void*);  // 140d6ea60
 
-extern "C" int sub_14118bb10(GVClass_141ab7768* self /* src: GUESS (medium) */, int* a2) {
-    int sourceColor = *a2;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_14118bb10(GVClass_141ab7768* self /* src: GUESS (medium) */, int* colorIn /* src: GUESS (low) */) {
+    int sourceColor = *colorIn;
     union {
-        char v6;
+        char transformBuf;
         char v6_room[0x10];
     };  // stackobj: retail rsp0+0x10 next 0x18 room 0x18; sub_140d6ea60 touches 0x4 through it
-    Struct_14118bb10_p* p = (Struct_14118bb10_p*)GRenderer_Cxform_Transform(&self->unk534, &v6, &sourceColor);
+    Struct_14118bb10_p* p = (Struct_14118bb10_p*)GRenderer_Cxform_Transform(&self->unk534, &transformBuf, &sourceColor);
     self->unk7D8 = 1;
     int result = p->unk00;
     self->unk7E0 = result;

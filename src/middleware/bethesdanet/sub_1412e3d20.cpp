@@ -106,28 +106,29 @@ bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);
 void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);
 }
 
-extern "C" char* sub_1412e3d20(char* a1, unsigned long long key /* src: GUESS (medium) */, char** mediaId /* src: GUESS (medium) */, Obj* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_1412e3d20(char* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, char** mediaId /* src: GUESS (medium) */, Obj* factory /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         Holder h25;
-        Holder* r = a4->vftable->clone(a4, &h25);
-        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000006ULL, r);
+        Holder* r = factory->vftable->clone(factory, &h25);
+        bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000006ULL, r);
     } else {
         Holder h18;
-        a4->vftable->clone(a4, &h18);
+        factory->vftable->clone(factory, &h18);
         ((Struct_1412e3d20_ptr*)h18.ptr)->unk4B8 = key;
 
-        Out v20;
-        bnet_UserRegistry_Find(&v20, key);
+        Out registryOut;
+        bnet_UserRegistry_Find(&registryOut, key);
 
-        SP v24(v20.sp);
-        if (std_shared_ptr_ReleaseAndTest(&v24)) {
+        SP refCheck(registryOut.sp);
+        if (std_shared_ptr_ReleaseAndTest(&refCheck)) {
             if (*mediaId && **mediaId != 0) {
                 void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
-                SP v21(v20.sp);
-                void* res = bnet_Mods_DeleteMediaRequest_ctor(mem, &v21, mediaId, &h18);
+                SP userRef(registryOut.sp);
+                void* res = bnet_Mods_DeleteMediaRequest_ctor(mem, &userRef, mediaId, &h18);
                 Holder h22(res, (void (*)(void*))bnet_DeleteObject_d74c0);
                 Struct_1412e3d20_ctx* ctx = (Struct_1412e3d20_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, a1, &h22);
+                bnet_Network_StartRequest(ctx->unk1A70, self, &h22);
                 if (h22.deleter) {
                     h22.deleter(h22.ptr);
                 }
@@ -142,11 +143,11 @@ extern "C" char* sub_1412e3d20(char* a1, unsigned long long key /* src: GUESS (m
                         bnet_ReportLog_bdk_internal((void*)4, "info.mediaId cannot be null or empty.");
                     }
                 }
-                bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000001ULL, &h18);
+                bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000001ULL, &h18);
             }
         } else {
-            bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h18);
+            bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x3000000000000ULL, &h18);
         }
     }
-    return a1;
+    return self;
 }

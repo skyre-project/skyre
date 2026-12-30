@@ -6,10 +6,10 @@ extern "C" long long scePad_LockDeviceTable(void);  // 140ea49b0
 extern "C" void scePad_CloseDeviceRecord(void* p);  // 140ea5ba0
 extern "C" void scePad_UnlockDeviceTable();  // 140ea49e0
 
-extern "C" void sub_140ea7fd0(Opaque_140ea7fd0_a1* a1) {
+extern "C" void sub_140ea7fd0(Opaque_140ea7fd0_a1* deviceRecord /* src: GUESS (medium) */) {
     if (!scePad_LockDeviceTable()) {
-        if (a1)
-            scePad_CloseDeviceRecord(a1);
+        if (deviceRecord)
+            scePad_CloseDeviceRecord(deviceRecord);
         scePad_UnlockDeviceTable();
     }
 }

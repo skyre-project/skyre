@@ -15,14 +15,14 @@ static_assert(sizeof(Struct_141446f40_p) == 0x78, "Struct_141446f40_p layout");
 
 extern "C" void bnet_WinHttpDownloadRequest_CloseRequestHandle(void* self);  // 141446a90
 
-extern "C" void sub_141446f40(void* a1) {
-    Struct_141446f40_p* p = (Struct_141446f40_p*)a1;
+extern "C" void sub_141446f40(void* self /* src: GUESS (high) */) {
+    Struct_141446f40_p* p = (Struct_141446f40_p*)self;
     if (!WinHttpQueryDataAvailable(*(HINTERNET*)&p->unk68, nullptr)) {
         DWORD err = GetLastError();
         if (!p->unk74) {
             if (err) {
                 p->unk74 = err;
-                bnet_WinHttpDownloadRequest_CloseRequestHandle(a1);
+                bnet_WinHttpDownloadRequest_CloseRequestHandle(self);
             }
         }
     }

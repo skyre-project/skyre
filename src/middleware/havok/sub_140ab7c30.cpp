@@ -6,6 +6,7 @@
 #include "types/hkOArchive.h"
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140ab7c30(hkOArchive* self, char* buffer, int sizeelem, int nelem) {
     char* cursor = buffer;
     if (!self->byteSwap) {
@@ -13,17 +14,17 @@ extern "C" __int64 sub_140ab7c30(hkOArchive* self, char* buffer, int sizeelem, i
         return ((__int64 (*)(hkStreamWriter*, char*, unsigned))(*(const hkStreamWriter_vtbl**)obj)->write)((hkStreamWriter*)obj, buffer, nelem * sizeelem);
     }
     char buf[0x200];
-    int v8 = 0x200;
+    int chunkSize = 0x200;
     int remaining = nelem * sizeelem;
     int elementsPerChunk = 0x200 / sizeelem;
     int tailBytes = remaining % 0x200;
     __int64 result = tailBytes / sizeelem;
-    for (; remaining > 0; cursor += v8) {
+    for (; remaining > 0; cursor += chunkSize) {
         if (remaining < 0x200) {
-            v8 = tailBytes;
+            chunkSize = tailBytes;
             elementsPerChunk = tailBytes / sizeelem;
         }
-        hkString_memCpy(buf, cursor, (char*)(size_t)(unsigned)v8);
+        hkString_memCpy(buf, cursor, (char*)(size_t)(unsigned)chunkSize);
         if (sizeelem == 2) {
             char* p = buf;
             if (elementsPerChunk > 0) {
@@ -72,9 +73,9 @@ extern "C" __int64 sub_140ab7c30(hkOArchive* self, char* buffer, int sizeelem, i
             } while (n);
         }
         char* obj = (char*)self->writer;
-        ((hkStreamWriter*)obj)->write(buf, v8);
-        result = v8;
-        remaining -= v8;
+        ((hkStreamWriter*)obj)->write(buf, chunkSize);
+        result = chunkSize;
+        remaining -= chunkSize;
     }
     return result;
 }

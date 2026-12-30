@@ -54,7 +54,8 @@ static_assert(sizeof(Struct_1409177f0_v13) == 0x18, "Struct_1409177f0_v13 layout
 }
 extern "C" float EffectItem_GetCost(char* self, char* playerCharacter);  // 140148a60
 
-extern "C" long long sub_1409177f0(Struct_1409177f0* sortedArray /* src: GUESS (medium) */, unsigned int* itemEffectPtr /* src: GUESS (medium) */, long long* a3, unsigned char* out /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1409177f0(Struct_1409177f0* sortedArray /* src: GUESS (medium) */, unsigned int* itemEffectPtr /* src: GUESS (medium) */, long long* itemRef /* src: GUESS (medium) */, unsigned char* out /* src: GUESS (medium) */) {
     unsigned int result = 0xFFFFFFFFu;
     *out = 0;
     unsigned int cnt = sortedArray->unk18;
@@ -66,7 +67,7 @@ extern "C" long long sub_1409177f0(Struct_1409177f0* sortedArray /* src: GUESS (
         return lowIndex;
     while (result == 0xFFFFFFFFu) {
         char* unk08 = (char*)sortedArray->unk08;
-        Struct_1409177f0_v13* itemSource = (Struct_1409177f0_v13*)*(char**)a3;
+        Struct_1409177f0_v13* itemSource = (Struct_1409177f0_v13*)*(char**)itemRef;
         unsigned int middleIndex = lowIndex + (unsigned int)((int)(highIndex - (int)lowIndex) >> 1);
         unsigned int unk10 = itemSource->unk10;
         unsigned int middleItem = ARRAY_ELEMENT(Struct_1409177f0_unk08_el, unk08, middleIndex)->unk00;
@@ -75,12 +76,12 @@ extern "C" long long sub_1409177f0(Struct_1409177f0* sortedArray /* src: GUESS (
             middleMagicItem = nullptr;
         else
             middleMagicItem = (char*)(*(long long*)((Struct_1409177f0_unk00_el*)itemSource->unk00)[(long long)middleItem].unk00);
-        char* v19;
+        char* middleEffect;
         if (middleMagicItem && (ARRAY_ELEMENT(Struct_1409177f0_unk08_el, unk08, middleIndex)->unk04 < ((Struct_1409177f0_v17*)middleMagicItem)->unk68)) {
             unsigned int idx = ARRAY_ELEMENT(Struct_1409177f0_unk08_el, unk08, middleIndex)->unk04;
-            v19 = ((char**)(((Struct_1409177f0_v17*)middleMagicItem)->unk58))[(long long)idx];
+            middleEffect = ((char**)(((Struct_1409177f0_v17*)middleMagicItem)->unk58))[(long long)idx];
         } else {
-            v19 = 0;
+            middleEffect = 0;
         }
         char* insertedMagicItem;
         if (*itemEffectPtr >= unk10)
@@ -94,7 +95,7 @@ extern "C" long long sub_1409177f0(Struct_1409177f0* sortedArray /* src: GUESS (
             insertedEffect = 0;
         }
         float effectiveCost = EffectItem_GetCost(insertedEffect, 0);
-        float middleCost = EffectItem_GetCost(v19, 0);
+        float middleCost = EffectItem_GetCost(middleEffect, 0);
         if (effectiveCost > middleCost) {
             highIndex = (int)middleIndex - 1;
         } else if (middleCost <= effectiveCost) {

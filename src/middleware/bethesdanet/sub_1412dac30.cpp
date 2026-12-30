@@ -17,9 +17,9 @@ struct Rec {
 };
 }
 
-extern "C" long long sub_1412dac30(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long a2, long long* callback /* src: GUESS (low) */) {
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, a2);
-    *(long long*)(*callback + 0x90) = a2;
+extern "C" long long sub_1412dac30(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long error /* src: GUESS (medium) */, long long* callback /* src: GUESS (low) */) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, error);
+    *(long long*)(*callback + 0x90) = error;
     *(long long*)(*callback + 0x78) = self->operation;
     Rec r;
     r.obj = *callback;

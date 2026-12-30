@@ -24,18 +24,19 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da0ea0(GASFnCall* fnCall) {
     char buffer[24];
     if (GASFnCall_CheckThisPtr((void**)fnCall, 0xF)) {
         unsigned long long thisPtr = (unsigned long long)fnCall->ThisPtr;
         Struct_140da0ea0_v3* matrixObject = 0;
-        unsigned long long v4 = thisPtr - 0x20;
-        if (!thisPtr) v4 = 0;
-        if (v4) {
+        unsigned long long thisBase = thisPtr - 0x20;
+        if (!thisPtr) thisBase = 0;
+        if (thisBase) {
             char* heap = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
-            char* v7 = (*(char* (**)(void*, int))(*(char**)heap + 0x50))(heap, 0x68);
-            if (v7) matrixObject = (Struct_140da0ea0_v3*)GASMatrixObject_ctor(v7, (char*)fnCall->Env);
-            unsigned long long matrixTwips = GASMatrixObject_GetMatrixTwips(v4, buffer, (char*)fnCall->Env);
+            char* matrixMemory = (*(char* (**)(void*, int))(*(char**)heap + 0x50))(heap, 0x68);
+            if (matrixMemory) matrixObject = (Struct_140da0ea0_v3*)GASMatrixObject_ctor(matrixMemory, (char*)fnCall->Env);
+            unsigned long long matrixTwips = GASMatrixObject_GetMatrixTwips(thisBase, buffer, (char*)fnCall->Env);
             GASMatrixObject_SetMatrix((char*)matrixObject, (char*)fnCall->Env, matrixTwips);
             GASValue_SetAsObject((char*)fnCall->Result, (char*)matrixObject);
             if (matrixObject) {

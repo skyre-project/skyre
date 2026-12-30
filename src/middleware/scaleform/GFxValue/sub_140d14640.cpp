@@ -36,12 +36,13 @@ extern "C" void sub_140cf8160(char* a, char* b, char* c, char* d);
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
 extern "C" char* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d14640(GASObjectInterface* self, Struct_140d14640_a2* pmovieView, GFxASUserData* puserData, char isdobj) {
     if (self->pUserDataHolder)
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, self->pUserDataHolder);
     int allocInfo = 0x143;
     Struct_140d14640_v8* holder = (Struct_140d14640_v8*)(char*)((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->AllocAutoHeap_E((GMemoryHeap*)GMemory_pGlobalHeap, (char*)self, 0x10, &allocInfo);
-    Struct_140d14640_v9* v9 = 0;
+    Struct_140d14640_v9* character = 0;
     if (holder) {
         holder->unk00 = pmovieView;
         holder->unk08 = puserData;
@@ -54,10 +55,10 @@ extern "C" void sub_140d14640(GASObjectInterface* self, Struct_140d14640_a2* pmo
         char* copy;
         if (isdobj) {
             if ((unsigned)((int (*)(GASObjectInterface*))self->vtbl->GASObjectInterface_02)(self)-2 <= 3)
-                v9 = (Struct_140d14640_v9*)((char*)self - 0x98);
-            char* characterHandle = (char*)v9->unkD0;
+                character = (Struct_140d14640_v9*)((char*)self - 0x98);
+            char* characterHandle = (char*)character->unkD0;
             if (!characterHandle)
-                characterHandle = (char*)(GFxASCharacter_CreateCharacterHandle((long long*)v9));
+                characterHandle = (char*)(GFxASCharacter_CreateCharacterHandle((long long*)character));
             curIsdobj = isdobj;
             copy = characterHandle;
         } else {

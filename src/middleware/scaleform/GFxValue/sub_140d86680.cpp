@@ -57,7 +57,7 @@ extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* p, un
 extern "C" unsigned long long GStringLH_CopyConstructHelper(unsigned long long* out, unsigned long long* src);  // 140cfe4b0
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
 extern "C" long long GHashSetBase_dtor_854c0(long long* a1);  // 140d854c0
-extern "C" void BSTHashMap_CheckAndGrow_857b0(unsigned long long** tbl, unsigned long long a2);  // 140d857b0
+extern "C" void BSTHashMap_CheckAndGrow_857b0(unsigned long long** tbl, unsigned long long heapOwner);  // 140d857b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {
@@ -76,11 +76,12 @@ inline void releaseKey(unsigned long long key) {
 }
 }
 
-extern "C" long long sub_140d86680(unsigned long long* a1, unsigned long long a2, unsigned long long a3) {
-    if (a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d86680(unsigned long long* tableRef /* src: GUESS (medium) */, unsigned long long heapOwner /* src: GUESS (medium) */, unsigned long long requestedSize /* src: GUESS (medium) */) {
+    if (requestedSize) {
         unsigned long long cap;
-        if (a3 >= 8) {
-            unsigned long long x = a3 - 1;
+        if (requestedSize >= 8) {
+            unsigned long long x = requestedSize - 1;
             float f = (float)(long long)x;
             if ((long long)x < 0)
                 f = f + 1.8446744e19f;
@@ -90,26 +91,26 @@ extern "C" long long sub_140d86680(unsigned long long* a1, unsigned long long a2
         }
         int flags = 2;
         void* mm = GMemory_pGlobalHeap;
-        Struct_140d854c0* v35 = (Struct_140d854c0*)(*(MmAlloc*)(*(char**)mm + 0x70))(mm, a2, (cap << 5) + 0x10, &flags);
-        v35->unk00 = 0;
-        v35->unk08 = cap - 1;
+        Struct_140d854c0* newTable = (Struct_140d854c0*)(*(MmAlloc*)(*(char**)mm + 0x70))(mm, heapOwner, (cap << 5) + 0x10, &flags);
+        newTable->unk00 = 0;
+        newTable->unk08 = cap - 1;
         for (unsigned long long k = 0; k != cap; ++k)
-            E((unsigned long long*)v35, k)
+            E((unsigned long long*)newTable, k)
             [2] = 0xFFFFFFFFFFFFFFFEULL;
 
-        if (*a1) {
+        if (*tableRef) {
             unsigned long long off = 0;
-            unsigned long long left = ((unsigned long long*)*a1)[1] + 1;
+            unsigned long long left = ((unsigned long long*)*tableRef)[1] + 1;
             do {
-                char* old = (char*)*a1;
+                char* old = (char*)*tableRef;
                 if (((Struct_140d86680_old*)((char*)old + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
                     Struct_140d86680_slot* slot = (Struct_140d86680_slot*)(old + off + 0x20);
                     GString__DataDesc* sp = (GString__DataDesc*)(slot->unk00 & ~3ULL);
                     unsigned long long h = GString_BernsteinHashFunctionCIS(&sp->Data[0], *(unsigned long long*)sp & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
-                    BSTHashMap_CheckAndGrow_857b0((unsigned long long**)&v35, a2);
-                    unsigned long long b = v35->unk08 & h;
-                    ++v35->unk00;
-                    Struct_140d854c0* base = v35;
+                    BSTHashMap_CheckAndGrow_857b0((unsigned long long**)&newTable, heapOwner);
+                    unsigned long long b = newTable->unk08 & h;
+                    ++newTable->unk00;
+                    Struct_140d854c0* base = newTable;
                     Struct_140d86680_e* e = (Struct_140d86680_e*)E((unsigned long long*)base, b);
                     unsigned long long link = e->unk10;
                     if (link == 0xFFFFFFFFFFFFFFFEULL) {
@@ -152,18 +153,18 @@ extern "C" long long sub_140d86680(unsigned long long* a1, unsigned long long a2
                 --left;
             } while (left);
             GMemoryHeap* mm2 = GMemory_pGlobalHeap;
-            (*(MmFree*)(*(char**)mm2 + 0x60))(mm2, *a1, 0x7FFFFFFFFFFFFFFFULL);
+            (*(MmFree*)(*(char**)mm2 + 0x60))(mm2, *tableRef, 0x7FFFFFFFFFFFFFFFULL);
         }
-        *a1 = (unsigned long long)v35;
-        v35 = 0;
-        return GHashSetBase_dtor_854c0((long long*)&v35);
+        *tableRef = (unsigned long long)newTable;
+        newTable = 0;
+        return GHashSetBase_dtor_854c0((long long*)&newTable);
     }
-    long long result = *a1;
+    long long result = *tableRef;
     if (result) {
         unsigned long long off = 0;
         unsigned long long left = ((unsigned long long*)result)[1] + 1;
         do {
-            char* t = (char*)*a1;
+            char* t = (char*)*tableRef;
             if (((Struct_140d86680_t*)((char*)t + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
                 releaseKey(((Struct_140d86680_t*)((char*)t + off))->unk20);
                 ((Struct_140d86680_t*)((char*)t + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
@@ -172,8 +173,8 @@ extern "C" long long sub_140d86680(unsigned long long* a1, unsigned long long a2
             --left;
         } while (left);
         void* mm = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (void*)(*a1));
-        *a1 = 0;
+        ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (void*)(*tableRef));
+        *tableRef = 0;
         result = 0;
     }
     return result;

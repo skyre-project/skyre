@@ -24,10 +24,10 @@ extern "C" void bnet_WinHttpTransport_CloseRequestHandle(char* self);  // 141343
 extern "C" __declspec(dllimport) BOOL WinHttpReceiveResponse(void* h, LPVOID reserved);
 
 // Handles WinHTTP response receipt: bumps counter, receives response, records error and finalises on failure.
-extern "C" void sub_141343bc0(Struct_141343bc0_self* self, unsigned int a2) {
+extern "C" void sub_141343bc0(Struct_141343bc0_self* self, unsigned int bytesWritten /* src: GUESS (medium) */) {
     (void)*(volatile unsigned int*)&self->unk20C;
-    self->unk3198 += a2;
-    bnet_HttpTransport_OnBytesWritten((char*)self, a2);
+    self->unk3198 += bytesWritten;
+    bnet_HttpTransport_OnBytesWritten((char*)self, bytesWritten);
     if (self->unk190) {
         _InterlockedExchange8((volatile char*)&self->unk31A2, 1);
         return;

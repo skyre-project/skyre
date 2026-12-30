@@ -52,8 +52,9 @@ extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned lo
 extern "C" void hkbUtils_collectNodesLeafFirst(void* a, void* b, int c, void* d, long long e);  // 140aef720
 extern "C" void hkStringPtr_dtor(char* a, char* b);  // 140aa77d0
 
-extern "C" unsigned int sub_140aef4f0(Struct_140aef4f0_a1* a1, ArrData* object /* src: GUESS (low) */, ArrData* a3, ArrData* namesOut /* src: GUESS (medium) */) {
-    Struct_140aef4f0_v5* unk58 = (Struct_140aef4f0_v5*)a1->unk58;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140aef4f0(Struct_140aef4f0_a1* owner /* src: GUESS (medium) */, ArrData* object /* src: GUESS (low) */, ArrData* unnamedOut /* src: GUESS (medium) */, ArrData* namesOut /* src: GUESS (medium) */) {
+    Struct_140aef4f0_v5* unk58 = (Struct_140aef4f0_v5*)owner->unk58;
     ArrData arr;
     arr.data = 0;
     arr.size = 0;
@@ -61,35 +62,35 @@ extern "C" unsigned int sub_140aef4f0(Struct_140aef4f0_a1* a1, ArrData* object /
     hkbUtils_collectNodesLeafFirst(unk58->unk80, unk58, 0, &arr, 0);
     unsigned int result = 0;
     char slot[80];
-    hkbContext_ctor(slot, (char*)a1, 0, 0, 0);
+    hkbContext_ctor(slot, (char*)owner, 0, 0, 0);
     long long size = arr.size;
     if (size > 0) {
         long long offset = 0;
-        unsigned long long v23;
+        unsigned long long nameStr;
         do {
-            hkStringPtr_ctor_a76c0((char*)&v23);
-            char r = (*(char (**)(void*, void*))(*(char**)(*(char**)&((Struct_140aef4f0_data*)((char*)arr.data + offset))->unk50) + 0x50))(((Struct_140aef4f0_data*)((char*)arr.data + offset))->unk50, &v23);
+            hkStringPtr_ctor_a76c0((char*)&nameStr);
+            char r = (*(char (**)(void*, void*))(*(char**)(*(char**)&((Struct_140aef4f0_data*)((char*)arr.data + offset))->unk50) + 0x50))(((Struct_140aef4f0_data*)((char*)arr.data + offset))->unk50, &nameStr);
             if (r) {
                 if (object->size == (object->cap & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, object, 8);
-                void** v16 = (void**)object->data + object->size;
-                *v16 = ((Struct_140aef4f0_data*)((char*)arr.data + offset))->unk50;
+                void** objSlot = (void**)object->data + object->size;
+                *objSlot = ((Struct_140aef4f0_data*)((char*)arr.data + offset))->unk50;
                 ++object->size;
-                hkStringPtr_dtor((char*)&v23, (char*)v16);
+                hkStringPtr_dtor((char*)&nameStr, (char*)objSlot);
             } else {
-                if (a3->size == (a3->cap & 0x3FFFFFFF))
-                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a3, 8);
-                void** v16 = (void**)a3->data + a3->size;
-                *v16 = ((Struct_140aef4f0_data*)((char*)arr.data + offset))->unk50;
-                ++a3->size;
+                if (unnamedOut->size == (unnamedOut->cap & 0x3FFFFFFF))
+                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unnamedOut, 8);
+                void** objSlot = (void**)unnamedOut->data + unnamedOut->size;
+                *objSlot = ((Struct_140aef4f0_data*)((char*)arr.data + offset))->unk50;
+                ++unnamedOut->size;
                 if (namesOut->size == (namesOut->cap & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, namesOut, 8);
                 void** newName = (void**)namesOut->data + namesOut->size;
                 if (newName)
-                    hkStringPtr_ctor_a7740((unsigned long long*)newName, &v23);
+                    hkStringPtr_ctor_a7740((unsigned long long*)newName, &nameStr);
                 ++namesOut->size;
                 ++result;
-                hkStringPtr_dtor((char*)&v23, (char*)v16);
+                hkStringPtr_dtor((char*)&nameStr, (char*)objSlot);
             }
             offset += 0x90;
             --size;

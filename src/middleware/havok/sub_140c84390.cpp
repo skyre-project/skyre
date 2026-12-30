@@ -82,32 +82,33 @@ __forceinline __m128 xform(__m128 x, __m128 m0, __m128 m1, __m128 m2, __m128 m3)
 }
 }
 
-extern "C" void* sub_140c84390(hkpCapsuleCapsuleAgent* a1, __m128** a2, __m128** a3, hkpCollisionInput* a4, void** a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c84390(hkpCapsuleCapsuleAgent* a1, __m128** bodyA /* src: GUESS (medium) */, __m128** bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void** collector /* src: GUESS (medium) */) {
     Struct_140c84390_Value* Value = (Struct_140c84390_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c84390_v9* v9 = (Struct_140c84390_v9*)Value->unk08;
-    if ((unsigned long long)v9 < Value->unk18) {
-        v9->unk00 = str_TtCapsCaps;
-        unsigned long long v10 = __rdtsc();
-        v9->unk08 = v10;
-        Value->unk08 = (unsigned long long)&v9->unk10;
+    Struct_140c84390_v9* startRec = (Struct_140c84390_v9*)Value->unk08;
+    if ((unsigned long long)startRec < Value->unk18) {
+        startRec->unk00 = str_TtCapsCaps;
+        unsigned long long stamp = __rdtsc();
+        startRec->unk08 = stamp;
+        Value->unk08 = (unsigned long long)&startRec->unk10;
     }
 
-    // splitlocal_fix: retail stack record rsp+0x70..0xa0 {v36 +0x0, v37 +0x10} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x70..0xa0 {contactA +0x0, contactB +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v36[0x0 + 0x40];  // + v38 / v39 at +0x30 / +0x38 (retail rsp+0xa0 / +0xa8)
     using slf_v36_t0 = __m128;
-    slf_v36_t0& v36 = *reinterpret_cast<slf_v36_t0*>(slf_v36 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v36_t0) <= 0x10, "splitlocal_fix: v36 overruns its retail slot");
+    slf_v36_t0& contactA = *reinterpret_cast<slf_v36_t0*>(slf_v36 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v36_t0) <= 0x10, "splitlocal_fix: contactA overruns its retail slot");
     using slf_v36_t1 = __m128[2];
-    slf_v36_t1& v37 = *reinterpret_cast<slf_v36_t1*>(slf_v36 + 0x0 + 0x10);
-    static_assert(sizeof(slf_v36_t1) <= 0x20, "splitlocal_fix: v37 overruns its retail slot");
-    // splitlocal_fix: retail stack record rsp+0x30..0x50 {v32 +0x0, v33 +0x10} as ONE object (were separate locals)
+    slf_v36_t1& contactB = *reinterpret_cast<slf_v36_t1*>(slf_v36 + 0x0 + 0x10);
+    static_assert(sizeof(slf_v36_t1) <= 0x20, "splitlocal_fix: contactB overruns its retail slot");
+    // splitlocal_fix: retail stack record rsp+0x30..0x50 {pointOutA +0x0, pointOutB +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v32[0x0 + 0x20];
     using slf_v32_t0 = __m128;
-    slf_v32_t0& v32 = *reinterpret_cast<slf_v32_t0*>(slf_v32 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v32_t0) <= 0x10, "splitlocal_fix: v32 overruns its retail slot");
+    slf_v32_t0& pointOutA = *reinterpret_cast<slf_v32_t0*>(slf_v32 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v32_t0) <= 0x10, "splitlocal_fix: pointOutA overruns its retail slot");
     using slf_v32_t1 = __m128;
-    slf_v32_t1& v33 = *reinterpret_cast<slf_v32_t1*>(slf_v32 + 0x0 + 0x10);
-    static_assert(sizeof(slf_v32_t1) <= 0x10, "splitlocal_fix: v33 overruns its retail slot");
+    slf_v32_t1& pointOutB = *reinterpret_cast<slf_v32_t1*>(slf_v32 + 0x0 + 0x10);
+    static_assert(sizeof(slf_v32_t1) <= 0x10, "splitlocal_fix: pointOutB overruns its retail slot");
     // splitlocal_fix: retail stack record rsp+0x50..0x70 {v34 +0x0, v35 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v34[0x0 + 0x20];
     using slf_v34_t0 = char;
@@ -117,20 +118,20 @@ extern "C" void* sub_140c84390(hkpCapsuleCapsuleAgent* a1, __m128** a2, __m128**
     slf_v34_t1& v35 = *reinterpret_cast<slf_v34_t1*>(slf_v34 + 0x0 + 0x10);
     static_assert(sizeof(slf_v34_t1) <= 0x10, "splitlocal_fix: v35 overruns its retail slot");
 
-    __m128* v11 = a2[2];
-    __m128 m0 = v11[0], m1 = v11[1], m2 = v11[2], m3 = v11[3];
-    __m128* p = *a2 + 4;
+    __m128* motionA = bodyA[2];
+    __m128 m0 = motionA[0], m1 = motionA[1], m2 = motionA[2], m3 = motionA[3];
+    __m128* p = *bodyA + 4;
     int cnt = 1;
     do {
         __m128 x = *p;
-        // retail stores `[p + (v37 - *a2) - 0x40]`: v37[0] then v36; indexed (see sub_140c27690, 2026-11-16)
+        // retail stores `[p + (contactB - *bodyA) - 0x40]`: contactB[0] then contactA; indexed (see sub_140c27690, 2026-11-16)
         reinterpret_cast<__m128*>(slf_v36)[cnt] = xform(x, m0, m1, m2, m3);
         p -= 1;
         --cnt;
     } while (cnt >= 0);
 
-    __m128* v13 = *a3;
-    __m128* w21 = a3[2];
+    __m128* v13 = *bodyB;
+    __m128* w21 = bodyB[2];
     __m128 n0 = w21[0], n1 = w21[1], n2 = w21[2], n3 = w21[3];
     __m128* q = v13 + 4;
     int cnt2 = 1;
@@ -141,22 +142,22 @@ extern "C" void* sub_140c84390(hkpCapsuleCapsuleAgent* a1, __m128** a2, __m128**
         --cnt2;
     } while (cnt2 >= 0);
 
-    if (!hkCollideCapsuleUtilClostestPointCapsVsCaps(&v36, ((Struct_140c84390_a2*)(*a2))->unk20, &v34, ((Struct_140c84390_v13*)v13)->unk20, a4->tolerance, &v32)) {
-        v36 = v32;
-        v37[0] = v33;
-        *reinterpret_cast<__m128***>(slf_v36 + 0x30) = a2;  // v38: part of the record the callback reads
-        *reinterpret_cast<__m128***>(slf_v36 + 0x38) = a3;  // v39
-        v37[1] = v33;
-        (*(void (**)(void*, void*))(*(char**)a5 + 8))(a5, &v36);
+    if (!hkCollideCapsuleUtilClostestPointCapsVsCaps(&contactA, ((Struct_140c84390_a2*)(*bodyA))->unk20, &v34, ((Struct_140c84390_v13*)v13)->unk20, input->tolerance, &pointOutA)) {
+        contactA = pointOutA;
+        contactB[0] = pointOutB;
+        *reinterpret_cast<__m128***>(slf_v36 + 0x30) = bodyA;  // v38: part of the record the callback reads
+        *reinterpret_cast<__m128***>(slf_v36 + 0x38) = bodyB;  // v39
+        contactB[1] = pointOutB;
+        (*(void (**)(void*, void*))(*(char**)collector + 8))(collector, &contactA);
     }
 
     Struct_140c84390_result* result = (Struct_140c84390_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c84390_v31* v31 = (Struct_140c84390_v31*)result->unk08;
-    if ((unsigned long long)v31 < result->unk18) {
-        v31->unk00 = str_Et;
-        unsigned long long v10 = __rdtsc();
-        v31->unk08 = v10;
-        result->unk08 = (unsigned long long)&v31->unk10;
+    Struct_140c84390_v31* endRec = (Struct_140c84390_v31*)result->unk08;
+    if ((unsigned long long)endRec < result->unk18) {
+        endRec->unk00 = str_Et;
+        unsigned long long stamp = __rdtsc();
+        endRec->unk08 = stamp;
+        result->unk08 = (unsigned long long)&endRec->unk10;
     }
     return result;
 }

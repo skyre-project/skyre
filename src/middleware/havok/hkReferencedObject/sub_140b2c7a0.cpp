@@ -31,7 +31,7 @@ struct VecStr {
 extern "C" char DAT_1420bce00[];
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14325cbc0[];
-extern "C" long long hkbUtils_collectNodesByClass(void* linker, void* a2, void* graph, unsigned flags, void* a5);  // 140aefb90
+extern "C" long long hkbUtils_collectNodesByClass(void* linker, void* a2, void* graph, unsigned flags, void* outNodes);  // 140aefb90
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad370
 extern "C" int hkStringBuf_lastIndexOf_ad8d0(char* self, char ch, int a, int b);  // 140aad8d0
 extern "C" void hkStringBuf_slice(char* self, unsigned long long a, int idx);  // 140aae290
@@ -39,6 +39,7 @@ extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 
 extern "C" void sub_140ae7340(char* a, char* b);
 extern "C" void sub_140b2c7a0(void* node, void* referenceBehaviors);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140b2c7a0(void* node /* name src: FO4_PDB */, void* referenceBehaviors /* name src: FO4_PDB */) {
     Vec arr;
     VecStr buf;
@@ -50,22 +51,22 @@ extern "C" void sub_140b2c7a0(void* node /* name src: FO4_PDB */, void* referenc
     if (arr.count > 0) {
         unsigned long long off = 0;
         do {
-            Struct_140b2c7a0_v5* v5 = (Struct_140b2c7a0_v5*)*(void**)((char*)arr.data + off);
-            uintptr_t m = *(uintptr_t*)&v5->unk48 & ~(uintptr_t)1;
+            Struct_140b2c7a0_v5* refGen = (Struct_140b2c7a0_v5*)*(void**)((char*)arr.data + off);
+            uintptr_t m = *(uintptr_t*)&refGen->unk48 & ~(uintptr_t)1;
             if (m != 0) {
                 hkStringBuf_ctor_ad370((char*)&buf, (const char*)m);
                 int idx = hkStringBuf_lastIndexOf_ad8d0((char*)&buf, 0x2E, 0, 0x7FFFFFFF);
                 if (idx != -1)
                     hkStringBuf_slice((char*)&buf, 0, idx);
-                void* v7 = hkCachedHashMap_getWithDefault(referenceBehaviors, buf.data, 0);
-                sub_140ae7340((char*)v5, (char*)v7);
-                if (v7)
-                    sub_140b2c7a0(v7, referenceBehaviors);
+                void* refTarget = hkCachedHashMap_getWithDefault(referenceBehaviors, buf.data, 0);
+                sub_140ae7340((char*)refGen, (char*)refTarget);
+                if (refTarget)
+                    sub_140b2c7a0(refTarget, referenceBehaviors);
                 buf.count = 0;
                 if (buf.cap >= 0)
                     ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(buf.data, (unsigned)(buf.cap & 0x3fffffff));
             } else {
-                sub_140ae7340((char*)v5, 0);
+                sub_140ae7340((char*)refGen, 0);
             }
             ++i;
             off += 8;

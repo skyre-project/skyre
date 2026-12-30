@@ -98,17 +98,18 @@ struct ChildInput {
 }
 
 // sub_140c8eae0  name: hkpMultiSphereAgent::linearCast  // src: LE_MAP (?linearCast@hkpMultiSphereAgent@@UAEXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z, matched by call graph: the one unmatched callee of a matched caller)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140c8eae0: transform sphere entries and invoke child collision callback
 void hkpMultiSphereAgent::linearCast_140c8eae0(void* a2__p, void* a3__p, void* a4__p, void* a5__p, void* a6__p) {
     SKD_FN(140c8eae0);
     Struct_140c8eae0_self* self = (Struct_140c8eae0_self*)this;
-    Struct_140c8eae0_a2* a2 = (Struct_140c8eae0_a2*)a2__p;
-    Opaque_140c8eae0_a3* a3 = (Opaque_140c8eae0_a3*)a3__p;
-    Opaque_140c8eae0_a4* a4 = (Opaque_140c8eae0_a4*)a4__p;
-    Opaque_140c8eae0_a5* a5 = (Opaque_140c8eae0_a5*)a5__p;
-    Opaque_140c8eae0_a6* a6 = (Opaque_140c8eae0_a6*)a6__p;
-    const TransformContext* src = (const TransformContext*)a2->unk10;
-    const __m128* spheres = (const __m128*)a2->unk00;
+    Struct_140c8eae0_a2* castIn = (Struct_140c8eae0_a2*)a2__p;
+    Opaque_140c8eae0_a3* bodyA = (Opaque_140c8eae0_a3*)a3__p;
+    Opaque_140c8eae0_a4* bodyB = (Opaque_140c8eae0_a4*)a4__p;
+    Opaque_140c8eae0_a5* castInfo = (Opaque_140c8eae0_a5*)a5__p;
+    Opaque_140c8eae0_a6* collectorOut = (Opaque_140c8eae0_a6*)a6__p;
+    const TransformContext* src = (const TransformContext*)castIn->unk10;
+    const __m128* spheres = (const __m128*)castIn->unk00;
 
     TransformContext localCtx;
     localCtx.m0 = src->m0;
@@ -137,7 +138,7 @@ void hkpMultiSphereAgent::linearCast_140c8eae0(void* a2__p, void* a3__p, void* a
 
     ChildInput input;
     input.ctx = &localCtx;
-    input.parentInput = a2;
+    input.parentInput = castIn;
 
     if (idx >= 0) {
         const __m128* cur = spheres + (int64_t)idx + 3;
@@ -146,7 +147,7 @@ void hkpMultiSphereAgent::linearCast_140c8eae0(void* a2__p, void* a3__p, void* a
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), localCtx.m0);
             __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), localCtx.m1);
             __m128 z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), localCtx.m2);
-            const TransformContext* curSrc = (const TransformContext*)a2->unk10;
+            const TransformContext* curSrc = (const TransformContext*)castIn->unk10;
             localCtx.m3 = _mm_add_ps(_mm_add_ps(_mm_add_ps(y, x), z), curSrc->m3);
 
             sphereShape.radius = *(const float*)((const char*)cur + 0xC);
@@ -155,7 +156,7 @@ void hkpMultiSphereAgent::linearCast_140c8eae0(void* a2__p, void* a3__p, void* a
 
             Struct_140c8eae0_target* target = holder->unk08;
             typedef void (*Fn)(void*, ChildInput*, void*, void*, void*, void*);
-            (*(Fn*)(target->unk00)->unk28)(target, &input, a3, a4, a5, a6);
+            (*(Fn*)(target->unk00)->unk28)(target, &input, bodyA, bodyB, castInfo, collectorOut);
 
             --cur;
             --idx;

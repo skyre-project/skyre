@@ -77,7 +77,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
 extern "C" float DAT_141b5be28;
 
-extern "C" void* hkpLimitedHingeConstraintData_ctor(void* a1);  // 140b64410
+extern "C" void* hkpLimitedHingeConstraintData_ctor(void* self);  // 140b64410
 extern "C" void hkpLimitedHingeConstraintData_setMotor(char* self, char* motor);  // 140b64ca0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
@@ -109,41 +109,41 @@ struct Alloc110 {
 };
 }  // namespace
 
-extern "C" void sub_14108f230(hkLimitedHingeConstraintCinfo* a1, Struct_14108f230_a2* a2, Struct_14108f230_a3* a3) {
+extern "C" void sub_14108f230(hkLimitedHingeConstraintCinfo* cinfoIn /* src: GUESS (medium) */, Struct_14108f230_a2* dataOut /* src: GUESS (medium) */, Struct_14108f230_a3* cloneOpts /* src: GUESS (medium) */) {
     TagScope scope(0x32);
-    Struct_14108f230_src* src = (Struct_14108f230_src*)a1->unk08;
-    if (!a2) {
-        a2 = (Struct_14108f230_a2*)hkpLimitedHingeConstraintData_ctor(Alloc110::operator new(0x110));
+    Struct_14108f230_src* src = (Struct_14108f230_src*)cinfoIn->unk08;
+    if (!dataOut) {
+        dataOut = (Struct_14108f230_a2*)hkpLimitedHingeConstraintData_ctor(Alloc110::operator new(0x110));
     }
 
-    _mm_storeu_ps((float*)&a2->unk30, _mm_loadu_ps((const float*)&src->unk30));
-    _mm_storeu_ps((float*)&a2->unk40, _mm_loadu_ps((const float*)&src->unk40));
-    _mm_storeu_ps((float*)&a2->unk50, _mm_loadu_ps((const float*)&src->unk50));
-    _mm_storeu_ps((float*)&a2->unk60, _mm_loadu_ps((const float*)&src->unk60));
-    _mm_storeu_ps((float*)&a2->unk70, _mm_loadu_ps((const float*)&src->unk70));
-    _mm_storeu_ps((float*)&a2->unk80, _mm_loadu_ps((const float*)&src->unk80));
-    _mm_storeu_ps((float*)&a2->unk90, _mm_loadu_ps((const float*)&src->unk90));
-    _mm_storeu_ps((float*)&a2->unkA0, _mm_loadu_ps((const float*)&src->unkA0));
+    _mm_storeu_ps((float*)&dataOut->unk30, _mm_loadu_ps((const float*)&src->unk30));
+    _mm_storeu_ps((float*)&dataOut->unk40, _mm_loadu_ps((const float*)&src->unk40));
+    _mm_storeu_ps((float*)&dataOut->unk50, _mm_loadu_ps((const float*)&src->unk50));
+    _mm_storeu_ps((float*)&dataOut->unk60, _mm_loadu_ps((const float*)&src->unk60));
+    _mm_storeu_ps((float*)&dataOut->unk70, _mm_loadu_ps((const float*)&src->unk70));
+    _mm_storeu_ps((float*)&dataOut->unk80, _mm_loadu_ps((const float*)&src->unk80));
+    _mm_storeu_ps((float*)&dataOut->unk90, _mm_loadu_ps((const float*)&src->unk90));
+    _mm_storeu_ps((float*)&dataOut->unkA0, _mm_loadu_ps((const float*)&src->unkA0));
 
-    a2->unkE0 = src->unkE0;
-    a2->unkE8 = src->unkE8;
-    a2->unkEC = src->unkEC;
+    dataOut->unkE0 = src->unkE0;
+    dataOut->unkE8 = src->unkE8;
+    dataOut->unkEC = src->unkEC;
 
-    float scale = a3->unk68;
+    float scale = cloneOpts->unk68;
     if (scale != kFloat_1_copy10) {
         __m128 v = _mm_set_ss(scale);
         v = _mm_shuffle_ps(v, v, 0);
-        _mm_storeu_ps((float*)&a2->unk60, _mm_mul_ps(v, _mm_loadu_ps((const float*)&a2->unk60)));
-        _mm_storeu_ps((float*)&a2->unkA0, _mm_mul_ps(v, _mm_loadu_ps((const float*)&a2->unkA0)));
+        _mm_storeu_ps((float*)&dataOut->unk60, _mm_mul_ps(v, _mm_loadu_ps((const float*)&dataOut->unk60)));
+        _mm_storeu_ps((float*)&dataOut->unkA0, _mm_mul_ps(v, _mm_loadu_ps((const float*)&dataOut->unkA0)));
     }
 
     void* sub = src->unkD0;
     if (sub) {
         char* cloned = (*(char*(__fastcall**)(void*))(*(char**)sub + 0x18))(sub);
-        hkpLimitedHingeConstraintData_setMotor((char*)a2, cloned);
+        hkpLimitedHingeConstraintData_setMotor((char*)dataOut, cloned);
         hkReferencedObject_RemoveReference((RefObj*)cloned);
-        a2->unkC2 = src->unkC2;
+        dataOut->unkC2 = src->unkC2;
     }
 
-    ((void(__fastcall*)(char*, char*, char*))hkConstraintCinfo_CloneData)((char*)a1, (char*)a2, (char*)a3);
+    ((void(__fastcall*)(char*, char*, char*))hkConstraintCinfo_CloneData)((char*)cinfoIn, (char*)dataOut, (char*)cloneOpts);
 }

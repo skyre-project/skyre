@@ -37,12 +37,12 @@ static_assert(sizeof(Hdr) == 0x20, "hkpConstraintOwner is 0x20 bytes");
 }
 
 // hkpConstraintOwner-style removal of a constraint from the owner list.
-extern "C" __int64 sub_140b66a50(hkpCachingShapePhantom* self, __int64* a2) {
+extern "C" __int64 sub_140b66a50(hkpCachingShapePhantom* self, __int64* constraint /* src: GUESS (medium) */) {
     Hdr h;
     h.vt = (void*)hkpConstraintOwner_vftable;
     h.tag = 0x1ffff;
     __int64 result = (__int64)hkpConstraintOwner_vftable;
-    if (*a2 == 0)
+    if (*constraint == 0)
         return result;
 
     int remaining = self->collisionDetails.size - 1;
@@ -51,7 +51,7 @@ extern "C" __int64 sub_140b66a50(hkpCachingShapePhantom* self, __int64* a2) {
         __int64 nextIndex = remaining;
         char* cursor = (char*)&ARRAY_ELEMENT(Struct_hkpCachingShapePhantom_collisionDetails_data_el, (*(char**)&self->collisionDetails.data), remaining)->unk08[0];
         while (true) {
-            if (*(__int64**)cursor == a2) {
+            if (*(__int64**)cursor == constraint) {
                 found = true;
                 break;
             }
@@ -65,7 +65,7 @@ extern "C" __int64 sub_140b66a50(hkpCachingShapePhantom* self, __int64* a2) {
     if (found) {
         Ctx c;
         c.self = (char*)self;
-        c.key = a2;
+        c.key = constraint;
         c.flag = 1;
         __int64 earlyIndex = self->overlapListeners.size - 1;
         for (; earlyIndex >= 0; --earlyIndex) {
@@ -95,7 +95,7 @@ extern "C" __int64 sub_140b66a50(hkpCachingShapePhantom* self, __int64* a2) {
 
     Ctx c;
     c.self = (char*)self;
-    c.key = a2;
+    c.key = constraint;
     c.flag = 0;
     __int64 listenerIndex = self->overlapListeners.size - 1;
     for (; listenerIndex >= 0; --listenerIndex) {

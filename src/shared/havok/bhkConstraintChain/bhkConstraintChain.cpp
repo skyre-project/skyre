@@ -176,7 +176,7 @@ struct RefObj;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_143263fc0[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" char* hkpConstraintChainInstance_ctor(char* a1, char* a2);  // 140b783b0
+extern "C" char* hkpConstraintChainInstance_ctor(char* self, char* entityRef);  // 140b783b0
 extern "C" void hkpConstraintChainInstance_addEntity(char* self, char* obj);  // 140b785b0
 extern "C" void bhkWorld_Add_49ef0(char* self, char* obj);  // 141049ef0
 namespace {

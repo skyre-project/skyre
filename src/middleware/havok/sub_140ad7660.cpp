@@ -134,14 +134,14 @@ extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 extern "C" void bhkWorld_CastSphere(__int64 self, int collisionFilterInfo, __int64 translation, float radius, float a5, void* collector);  // 140afbeb0
 
 extern "C" void sub_140ad7660(
-    __int64 a1,
+    __int64 filterProp /* src: GUESS (medium) */,
     __int64 translation /* src: GUESS (medium) */,
-    float a3,
-    __int64 a4,
-    ArrData* a5,
+    float radius /* src: GUESS (medium) */,
+    __int64 world /* src: GUESS (medium) */,
+    ArrData* hits /* src: GUESS (medium) */,
     int collisionFilterInfo /* src: GUESS (medium) */,
-    bool a7,
-    bool a8) {
+    bool skipMatch /* src: GUESS (medium) */,
+    bool skipUnset /* src: GUESS (medium) */) {
     Struct_140ad7660_tls* tls = (Struct_140ad7660_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad7660_cur* cur = (Struct_140ad7660_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -158,8 +158,8 @@ extern "C" void sub_140ad7660(
     collector.hitsCapAndFlags = 0x80000008;
     collector.hitsSize = 0;
 
-    hkpWorld_lock(a4);
-    bhkWorld_CastSphere(a4, collisionFilterInfo, translation, kFloat_0p001, a3 - kFloat_0p001, &collector);
+    hkpWorld_lock(world);
+    bhkWorld_CastSphere(world, collisionFilterInfo, translation, kFloat_0p001, radius - kFloat_0p001, &collector);
 
     char* base = collector.hitsData;
     int count = collector.hitsSize;
@@ -169,7 +169,7 @@ extern "C" void sub_140ad7660(
             Struct_140ad7660_collidable* collidable = (Struct_140ad7660_collidable*)it->unk30;
             if (collidable->unk28 == 1) {
                 Struct_140ad7660_body* body = (Struct_140ad7660_body*)((char*)collidable + (int8_t)collidable->unk20);
-                if (a7 || a8) {
+                if (skipMatch || skipUnset) {
                     int64_t propCount = body->unkC0;
                     int64_t idx = 0;
                     int64_t propVal = 0;
@@ -185,15 +185,15 @@ extern "C" void sub_140ad7660(
                         propVal = props[idx].value;
                     }
                 check_props:
-                    if (a7 && propVal == a1)
+                    if (skipMatch && propVal == filterProp)
                         goto next_hit;
-                    if (a8 && !propVal)
+                    if (skipUnset && !propVal)
                         goto next_hit;
                 }
 
-                if (a5->size == (a5->capAndFlags & 0x3FFFFFFF))
-                    hkArrayUtil_reserveMore((void***)(&hkContainerHeapAllocator_s_alloc), a5, 8);
-                a5->data[a5->size++] = body;
+                if (hits->size == (hits->capAndFlags & 0x3FFFFFFF))
+                    hkArrayUtil_reserveMore((void***)(&hkContainerHeapAllocator_s_alloc), hits, 8);
+                hits->data[hits->size++] = body;
                 count = collector.hitsSize;
                 base = collector.hitsData;
             }
@@ -202,7 +202,7 @@ extern "C" void sub_140ad7660(
         } while ((char*)it != (char*)&((Struct_140ad7660_base_el*)base)[(int64_t)count]);
     }
 
-    hkpWorld_unlock((char*)a4);
+    hkpWorld_unlock((char*)world);
 
     Struct_140ad7660_tlsEnd* tlsEnd = (Struct_140ad7660_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad7660_curEnd* curEnd = (Struct_140ad7660_curEnd*)tlsEnd->unk08;

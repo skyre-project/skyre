@@ -4,6 +4,6 @@
 
 extern "C" uint64_t DAT_141a27b00;
 
-extern "C" bool sub_140d0b150(double a1) {
-    return *(uint64_t*)&a1 == DAT_141a27b00;
+extern "C" bool sub_140d0b150(double number /* src: GUESS (high) */) {
+    return *(uint64_t*)&number == DAT_141a27b00;
 }

@@ -159,14 +159,15 @@ struct IntArray : AllocBase, SizeBase {
 
 }  // namespace
 
-extern "C" void sub_14127cd00(Struct_14127cd00_a1* a1, int idx /* src: GUESS (low) */, const char* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14127cd00(Struct_14127cd00_a1* self /* src: GUESS (medium) */, int idx /* src: GUESS (low) */, const char* jsonText /* src: GUESS (medium) */) {
     if (idx == 0) {
-        a1->unk28 = 0;
+        self->unk28 = 0;
         JsonValue root(0);
         JsonReader reader;
         bool parsed;
         {
-            StdString input(a3);
+            StdString input(jsonText);
             parsed = (char)Json_Reader_parse_88c20((char*)&reader, (unsigned long long*)&input, &root, true) != 0;
         }
         if (parsed) {
@@ -174,16 +175,16 @@ extern "C" void sub_14127cd00(Struct_14127cd00_a1* a1, int idx /* src: GUESS (lo
             if (!Json_Value_isNull((char*)&supVer) && Json_Value_isString((char*)&supVer)) {
                 const char* verStr = Json_Value_asCString((JVal*)&supVer);
                 if (verStr) {
-                    IntArray v20;
-                    SplitToNumbers(verStr, (char*)&v20);
-                    IntArray v18;
+                    IntArray supportedVersion;
+                    SplitToNumbers(verStr, (char*)&supportedVersion);
+                    IntArray currentVersion;
                     const char* curVer = sub_140eac4d0();
-                    SplitToNumbers(curVer, (char*)&v18);
-                    unsigned int* p18 = v18.data;
-                    if (v20.size >= 2 && v18.size >= 2) {
-                        unsigned int* p20 = v20.data;
-                        if (p20[0] > p18[0] || (p20[0] == p18[0] && (int)p20[1] > (int)p18[1])) {
-                            a1->unk28 = 2;
+                    SplitToNumbers(curVer, (char*)&currentVersion);
+                    unsigned int* currentParts = currentVersion.data;
+                    if (supportedVersion.size >= 2 && currentVersion.size >= 2) {
+                        unsigned int* supportedParts = supportedVersion.data;
+                        if (supportedParts[0] > currentParts[0] || (supportedParts[0] == currentParts[0] && (int)supportedParts[1] > (int)currentParts[1])) {
+                            self->unk28 = 2;
                         }
                     }
                 }
@@ -192,26 +193,26 @@ extern "C" void sub_14127cd00(Struct_14127cd00_a1* a1, int idx /* src: GUESS (lo
             if (!Json_Value_isNull((char*)&msgVal)) {
                 StdString msgStr;
                 if (BSPlatform_Translations_TranslateToString((char*)&msgVal, (__m128i*)&msgStr)) {
-                    BSString_Set_0d710((BSStr*)&a1->unk70, msgStr.c_str(), 0);
+                    BSString_Set_0d710((BSStr*)&self->unk70, msgStr.c_str(), 0);
                 }
             }
-            a1->unk80 = 1;
+            self->unk80 = 1;
             JsonValue credVal(Json_Value_at_7d8b0(&root, "CreditsAvailableForPurchase"));
             if (!Json_Value_isNull((char*)&credVal) && Json_Value_isBool((char*)&credVal)) {
-                a1->unk80 = Json_Value_asBool((char*)&credVal);
+                self->unk80 = Json_Value_asBool((char*)&credVal);
             }
         }
     } else {
         if ((unsigned int)(idx - 0x26) <= 1 || idx == 0x2d) {
-            a1->unk28 = 0;
+            self->unk28 = 0;
         } else {
-            a1->unk28 = 1;
+            self->unk28 = 1;
         }
     }
 
-    void* cb = a1->unk68;
+    void* cb = self->unk68;
     if (cb) {
-        int status = a1->unk28;
+        int status = self->unk28;
         (*(void (**)(void*, int*))(*(char**)cb + 0x10))(cb, &status);
     }
 }

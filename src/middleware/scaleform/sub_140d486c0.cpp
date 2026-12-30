@@ -38,11 +38,12 @@ static_assert(sizeof(Struct_140d486c0_v3) == 0x10, "Struct_140d486c0_v3 layout")
 extern "C" void* GFxCharacterHandle_ResolveCharacter(void* a, void* b);  // 140d37030
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxSprite* sub_140d486c0(char* self, unsigned int controllerIdx) {
-    void* v2 = ((Struct_140d486c0_self_el*)((Struct_140d486c0_self_h*)self)->unk2678)[((Struct_140d486c0_self*)((char*)self + (unsigned long long)controllerIdx))->unk2B4C].unk00;
-    if (!v2)
+    void* controllerHandle = ((Struct_140d486c0_self_el*)((Struct_140d486c0_self_h*)self)->unk2678)[((Struct_140d486c0_self*)((char*)self + (unsigned long long)controllerIdx))->unk2B4C].unk00;
+    if (!controllerHandle)
         return nullptr;
-    Struct_140d486c0_v3* character = (Struct_140d486c0_v3*)GFxCharacterHandle_ResolveCharacter(v2, self);
+    Struct_140d486c0_v3* character = (Struct_140d486c0_v3*)GFxCharacterHandle_ResolveCharacter(controllerHandle, self);
     void* result = character;
     if (!character)
         return nullptr;

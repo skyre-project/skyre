@@ -43,14 +43,15 @@ extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  /
 extern "C" void AddLanguageHeader(Client* self, SP sp);  // 1413d40c0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_14135d370(Struct_14134b2f0* self, unsigned long long* session /* src: GUESS (low) */, unsigned char* parameter /* src: GUESS (low) */, unsigned long long* callback /* src: GUESS (low) */) {
-    unsigned long long v21[506];
-    Struct_14135d370_v8* urlText = (Struct_14135d370_v8*)bnet_Construct_bnet_Url_AppendSearchParams_d2010(v21, str_ugcmodsV2CollectionMe);
+    unsigned long long urlBuffer[506];
+    Struct_14135d370_v8* urlText = (Struct_14135d370_v8*)bnet_Construct_bnet_Url_AppendSearchParams_d2010(urlBuffer, str_ugcmodsV2CollectionMe);
     if (parameter[0x359]) {
-        const char* v9 = str_false;
+        const char* draftText = str_false;
         if (parameter[0x358])
-            v9 = str_true;
-        bnet_Url_AppendParameter(v21, str_draft, (void*)v9);
+            draftText = str_true;
+        bnet_Url_AppendParameter(urlBuffer, str_draft, (void*)draftText);
     }
     void* unk20 = (void*)((unsigned long long*)urlText)[0];
     if (((unsigned long long*)urlText)[2] == ((unsigned long long*)urlText)[0])
@@ -64,26 +65,26 @@ extern "C" char* sub_14135d370(Struct_14134b2f0* self, unsigned long long* sessi
     callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_5d7f0(self);
-    void* v16 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v16);
-    if (v21[0]) {
+    void* acceptType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
+    if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v21[0]);
-        v21[0] = 0;
-        v21[1] = 0;
-        v21[2] = 0;
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)urlBuffer[0]);
+        urlBuffer[0] = 0;
+        urlBuffer[1] = 0;
+        urlBuffer[2] = 0;
     }
     self->unk00 = DAT_141af5cb8;
     bnet_Request_AddStandardHeaders(self);
-    SP v17;
-    v17.p = 0;
-    v17.c = 0;
+    SP sessionToken;
+    sessionToken.p = 0;
+    sessionToken.c = 0;
     volatile long* c1 = (volatile long*)session[1];
     if (c1)
         _InterlockedIncrement(c1 + 2);
-    v17.p = (void*)session[0];
-    v17.c = (volatile long*)session[1];
-    bnet_Request_AddSessionToken((Client*)self, v17, false);
+    sessionToken.p = (void*)session[0];
+    sessionToken.c = (volatile long*)session[1];
+    bnet_Request_AddSessionToken((Client*)self, sessionToken, false);
     if (parameter[0x158]) {
         SP copy;
         copy.p = 0;

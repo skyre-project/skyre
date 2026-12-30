@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140ea0c90_i) == 0x48, "Struct_140ea0c90_i layout");
 
 extern "C" void GFxGlyphSlotQueue_releaseSlot(void* self, void* node);  // 140ea2440
 
-extern "C" void** sub_140ea0c90(GFxGlyphSlotQueue* self, GFxGlyphDynaSlot* from, GFxGlyphDynaSlot* glyphDynaSlot, __int16 a4) {
+extern "C" void** sub_140ea0c90(GFxGlyphSlotQueue* self, GFxGlyphDynaSlot* from, GFxGlyphDynaSlot* glyphDynaSlot, __int16 newWidth /* src: GUESS (medium) */) {
     Struct_140ea0c90_i* i = (Struct_140ea0c90_i*)from;
     for (;;) {
         char* unk20 = (char*)i->unk20;
@@ -96,8 +96,8 @@ extern "C" void** sub_140ea0c90(GFxGlyphSlotQueue* self, GFxGlyphDynaSlot* from,
         i = (Struct_140ea0c90_i*)unk20;
     }
     GFxGlyphNode* root = from->pRoot;
-    from->w = a4;
-    root->Rect_w = a4;
+    from->w = newWidth;
+    root->Rect_w = newWidth;
     ((Struct_140ea0c90_unk00*)from->pPrev)->unk08 = from->pNext;
     *(void**)from->pNext = from->pPrev;
     from->pNext = self->unk50;

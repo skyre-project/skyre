@@ -44,9 +44,9 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_141ad8440[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** a2) {
-    a2[0] = 0;
-    a2[1] = 0;
+extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** authOut /* src: GUESS (medium) */) {
+    authOut[0] = 0;
+    authOut[1] = 0;
     char* obj = *(char**)object;
     if (obj && obj[0xa]) {
         char* ticketSource = (char*)((void* (*)(char*))BSWin32SystemUtility_func)(object);
@@ -68,9 +68,9 @@ extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** a2) 
             } else {
                 authInfo = 0;
             }
-            a2[0] = &authInfo->unk10;
-            Struct_1412a6b80_v7* controlBlock = (Struct_1412a6b80_v7*)a2[1];
-            a2[1] = authInfo;
+            authOut[0] = &authInfo->unk10;
+            Struct_1412a6b80_v7* controlBlock = (Struct_1412a6b80_v7*)authOut[1];
+            authOut[1] = authInfo;
             if (controlBlock) {
                 if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
                     (*(void (**)(char*))(controlBlock->unk00))((char*)controlBlock);
@@ -80,5 +80,5 @@ extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** a2) 
             }
         }
     }
-    return a2;
+    return authOut;
 }

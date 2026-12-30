@@ -11,11 +11,11 @@ struct ClearSlot {
 };
 }
 
-extern "C" void* sub_141461d50(void** a1) {
-    ClearSlot g = {a1};
-    InvokeFn f = (InvokeFn)a1[1];
+extern "C" void* sub_141461d50(void** self /* src: GUESS (high) */) {
+    ClearSlot g = {self};
+    InvokeFn f = (InvokeFn)self[1];
     if (f) {
-        return f(*a1);
+        return f(*self);
     }
     return nullptr;
 }

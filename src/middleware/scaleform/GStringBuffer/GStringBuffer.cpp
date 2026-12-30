@@ -102,15 +102,16 @@ GStringBuffer* GStringBuffer::Construct_140cfcac0(const char* name /* src: GUESS
 }
 
 // sub_140cff3c0  name: GStringBuffer::fk05_ComputeRoundedCapacity  // src: GUESS (confidence: low) (rounds a2 up to a power of two with min 16, stores at a1+0x18)
-// sub_140cff3c0: rounds a2 up to a power of two (min 0x10) and stores it at a1 + 0x18.
-void GStringBuffer::fk05_ComputeRoundedCapacity(u64 a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140cff3c0: rounds requestedSize up to a power of two (min 0x10) and stores it at bufferObj + 0x18.
+void GStringBuffer::fk05_ComputeRoundedCapacity(u64 requestedSize /* src: GUESS (medium) */) {
     SKD_FN(140cff3c0);
-    void* a1 = (void*)this;
-    if (a2 <= 0x10) {
-        *reinterpret_cast<uint64_t*>(static_cast<char*>(a1) + 0x18) = 0x10;
+    void* bufferObj = (void*)this;
+    if (requestedSize <= 0x10) {
+        *reinterpret_cast<uint64_t*>(static_cast<char*>(bufferObj) + 0x18) = 0x10;
     } else {
-        unsigned int shift = UpperLog2(a2 - 1);
+        unsigned int shift = UpperLog2(requestedSize - 1);
         u64 val = static_cast<int64_t>(1 << shift);
-        *reinterpret_cast<uint64_t*>(static_cast<char*>(a1) + 0x18) = (val == a2) ? a2 : val;
+        *reinterpret_cast<uint64_t*>(static_cast<char*>(bufferObj) + 0x18) = (val == requestedSize) ? requestedSize : val;
     }
 }

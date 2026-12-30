@@ -42,6 +42,7 @@ inline __m128 lerpSub(const __m128& a, const __m128& b, __m128 t, const __m128& 
 }
 
 // Splits a transform interpolation (transform) into up to N linear/slerp steps; output in outBuf (hkQsTransform-like blocks)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140aa7d80(__m128* transform /* src: GUESS (medium) */, __m128* outBuf /* src: GUESS (low) */) {
     *(__m128**)outBuf = transform;
     hkTransform_setInverse(outBuf + 0x16, transform);
@@ -52,53 +53,53 @@ extern "C" void sub_140aa7d80(__m128* transform /* src: GUESS (medium) */, __m12
     hkRotation_set((float*)(outBuf + 0x12), (const float*)&vq);
     outBuf[0x15] = lerpSub(transform[4], transform[5], t0, transform[8], outBuf + 0x12);
 
-    float v16 = ((const float*)(transform + 5))[3];
-    if (!(v16 < 0.0f || v16 > 0.0f)) {  // ucomiss ZF: equal or unordered
+    float endW = ((const float*)(transform + 5))[3];
+    if (!(endW < 0.0f || endW > 0.0f)) {  // ucomiss ZF: equal or unordered
         ((int*)(outBuf + 0x11))[0] = 0;
         return;
     }
-    float v17 = ((const float*)(transform + 9))[3];
+    float angle = ((const float*)(transform + 9))[3];
     float one = F(kFloat_1_copy10);
-    float inv = one / v16;
-    float v20;
-    if (!(v17 > F(kFloat_0p3926991))) {
+    float inv = one / endW;
+    float sqAngle;
+    if (!(angle > F(kFloat_0p3926991))) {
         outBuf[1] = outBuf[0x12];
         outBuf[2] = outBuf[0x13];
         outBuf[3] = outBuf[0x14];
         outBuf[4] = outBuf[0x15];
-        v20 = v17 * v17;
-    } else if (!(v17 > F(kFloat_0p7853982))) {
-        float a4w = ((const float*)(transform + 4))[3];
-        float tt = ((inv * F(kFloat_0p5_copy3) + a4w) - a4w) * v16;
+        sqAngle = angle * angle;
+    } else if (!(angle > F(kFloat_0p7853982))) {
+        float startW = ((const float*)(transform + 4))[3];
+        float tt = ((inv * F(kFloat_0p5_copy3) + startW) - startW) * endW;
         __m128 t = _mm_shuffle_ps(_mm_set_ss(tt), _mm_set_ss(tt), 0);
         __m128 q = nlerp(transform[6], transform[7], t);
         hkRotation_set((float*)(outBuf + 1), (const float*)&q);
         outBuf[4] = lerpSub(transform[4], transform[5], t, transform[8], outBuf + 1);
-        v20 = (v17 * v17) * F(kFloat_0p25);
+        sqAngle = (angle * angle) * F(kFloat_0p25);
     } else {
-        v20 = 0.0f;
+        sqAngle = 0.0f;
         ((int*)(outBuf + 0x11))[0] = 0;
-        float v29 = v17 * 2.5464789867401123f + one;
-        float step = one / v29;
+        float stepCount = angle * 2.5464789867401123f + one;
+        float step = one / stepCount;
         float k = one;
-        if (v29 > one) {
-            float a4w = ((const float*)(transform + 4))[3];
-            float a5w = ((const float*)(transform + 5))[3];
+        if (stepCount > one) {
+            float startW = ((const float*)(transform + 4))[3];
+            float spanW = ((const float*)(transform + 5))[3];
             do {
                 int n = ((int*)(outBuf + 0x11))[0];
                 __m128* blk = outBuf + 4 * (long long)n;
                 ((int*)(outBuf + 0x11))[0] = n + 1;
-                float tt = (((k * step) * inv) + a4w - a4w) * a5w;
+                float tt = (((k * step) * inv) + startW - startW) * spanW;
                 __m128 t = _mm_shuffle_ps(_mm_set_ss(tt), _mm_set_ss(tt), 0);
                 __m128 q = nlerp(transform[6], transform[7], t);
                 hkRotation_set((float*)(blk + 1), (const float*)&q);
                 k = k + F(kFloat_2_copy2);
                 blk[4] = lerpSub(transform[4], transform[5], t, transform[8], blk + 1);
                 ((int*)(blk + 4))[3] = 0x3f8a8c15;
-            } while (k < v29);
+            } while (k < stepCount);
         }
         return;
     }
     ((int*)(outBuf + 0x11))[0] = 1;
-    ((float*)(outBuf + 4))[3] = one / (one - v20 * F(kFloat_0p5_copy3));
+    ((float*)(outBuf + 4))[3] = one / (one - sqAngle * F(kFloat_0p5_copy3));
 }

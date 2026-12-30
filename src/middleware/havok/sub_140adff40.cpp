@@ -6,20 +6,20 @@ extern "C" char DAT_1419c0800[];
 extern "C" char DAT_1419de8b0[];
 
 // hkbPoseMatchingGenerator constructor: field init, base sub-object ctor at +0x38, returns this.
-extern "C" hkbPoseMatchingGenerator* sub_140adff40(hkbPoseMatchingGenerator* a1) {
-    a1->cachedBindables.capacityAndFlags = 0x80000000;
-    a1->cachedBindables.data = 0;
-    a1->cachedBindables.size = 0;
-    a1->areBindablesCached = 0;
-    *(void**)a1 = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0((char*)&a1->name);
-    a1->id = 0xFFFF;
-    a1->childrenInternalStates.data = 0;
-    a1->childrenInternalStates.size = 0;
-    a1->childrenInternalStates.capacityAndFlags = 0x80000000;
-    a1->sortedChildren.data = 0;
-    a1->sortedChildren.size = 0;
-    a1->sortedChildren.capacityAndFlags = 0x80000000;
-    *(void**)a1 = hkbPoseMatchingGenerator_vftable;
-    return a1;
+extern "C" hkbPoseMatchingGenerator* sub_140adff40(hkbPoseMatchingGenerator* self /* src: GUESS (high) */) {
+    self->cachedBindables.capacityAndFlags = 0x80000000;
+    self->cachedBindables.data = 0;
+    self->cachedBindables.size = 0;
+    self->areBindablesCached = 0;
+    *(void**)self = hkbNode_vftable;
+    hkStringPtr_ctor_a77c0((char*)&self->name);
+    self->id = 0xFFFF;
+    self->childrenInternalStates.data = 0;
+    self->childrenInternalStates.size = 0;
+    self->childrenInternalStates.capacityAndFlags = 0x80000000;
+    self->sortedChildren.data = 0;
+    self->sortedChildren.size = 0;
+    self->sortedChildren.capacityAndFlags = 0x80000000;
+    *(void**)self = hkbPoseMatchingGenerator_vftable;
+    return self;
 }

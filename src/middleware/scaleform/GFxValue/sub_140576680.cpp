@@ -5,17 +5,18 @@
 
 extern "C" char* ImageRequest_GetName(char* a);  // 14116f610
 
-extern "C" bool sub_140576680(char* a1, const char* a2) {
-    char* requestName = ImageRequest_GetName(a1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140576680(char* request /* src: GUESS (medium) */, const char* expectedName /* src: GUESS (medium) */) {
+    char* requestName = ImageRequest_GetName(request);
     if (requestName && *requestName) {
-        char* v5 = ImageRequest_GetName(a1);
-        if (_stricmp(v5, a2) == 0)
+        char* currentName = ImageRequest_GetName(request);
+        if (_stricmp(currentName, expectedName) == 0)
             return true;
     }
-    char* secondName = ImageRequest_GetName(a1);
+    char* secondName = ImageRequest_GetName(request);
     if (secondName && *secondName)
         return false;
-    if (a2 && *a2)
+    if (expectedName && *expectedName)
         return false;
     return true;
 }

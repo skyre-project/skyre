@@ -233,9 +233,9 @@ extern "C" float DAT_1417fde5c;
 extern "C" void* vtbl_141867f78;
 extern "C" void* DAT_1420bce00;
 extern "C" void* DAT_1431ec8d8;
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" void hkpBoxShape_setHalfExtents(void* self, void* halfExtents);  // 140b37030
-extern "C" void hkpWorld_getPenetrations(hkpWorld* self, void* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
+extern "C" void hkpWorld_getPenetrations(hkpWorld* self, void* a2, hkpCollisionInput* cdInput, void* a4);  // 140b5a960
 extern "C" void NiMatrix3_FromEulerAnglesZXY(M3* out, float ax2, float ax3, float ax4);  // 140edf900
 extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject* self);  // 141047ba0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0

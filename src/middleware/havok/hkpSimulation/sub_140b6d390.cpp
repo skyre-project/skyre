@@ -113,7 +113,7 @@ extern "C" void* DAT_1420bce08;
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" unsigned long long hkMemorySystem_getInstance();  // 140abfb50
 extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(hkpProcessCollisionInput* self, void* p, int count);  // 140b67210
 extern "C" void hkpTypedBroadPhaseDispatcher_removeDuplicates(PairArr* added, PairArr* removed);  // 140c03d90
@@ -121,7 +121,8 @@ extern "C" void hkpTypedBroadPhaseDispatcher_addPairs(char* self, char** e, int 
 extern "C" void hkpTypedBroadPhaseDispatcher_removePairs(char* tbl, char** pair, int n);  // 140c042b0
 extern "C" void SetHkOutOfMemoryState(unsigned int a);  // 140c1eca0
 
-extern "C" void sub_140b6d390(char** a1, unsigned int a2, hkpWorld* a3) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140b6d390(char** entities /* src: GUESS (high) */, unsigned int numEntities /* src: GUESS (high) */, hkpWorld* world /* src: GUESS (high) */) {
     TraceBuf* tb0 = (TraceBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b6d390_c0* c0 = (Struct_140b6d390_c0*)tb0->cur;
     if ((char*)c0 < tb0->end) {
@@ -132,7 +133,7 @@ extern "C" void sub_140b6d390(char** a1, unsigned int a2, hkpWorld* a3) {
     }
 
     PairArr added;
-    int32_t cap1 = a3->broadPhaseUpdateSize;
+    int32_t cap1 = world->broadPhaseUpdateSize;
     added.data = nullptr;
     added.size = 0;
     added.capacityAndFlags = 0x80000000;
@@ -152,7 +153,7 @@ extern "C" void sub_140b6d390(char** a1, unsigned int a2, hkpWorld* a3) {
     }
     added.data = buf1;
     added.capacityAndFlags = cap1 | 0x80000000;
-    int32_t cap2 = a3->broadPhaseUpdateSize;
+    int32_t cap2 = world->broadPhaseUpdateSize;
     added.localData = buf1;
 
     PairArr removed;
@@ -178,7 +179,7 @@ extern "C" void sub_140b6d390(char** a1, unsigned int a2, hkpWorld* a3) {
     removed.localData = buf2;
 
     hkMemoryRouter* lifo3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int32_t szAabb = ((a2 << 5) + 0x7F) & ~0x7F;
+    int32_t szAabb = ((numEntities << 5) + 0x7F) & ~0x7F;
     char* aabbBuf = (char*)lifo3->stack.cur;
     char* next3 = aabbBuf + szAabb;
     if (szAabb > lifo3->stack.slabSize || next3 > (char*)lifo3->stack.end) {
@@ -188,7 +189,7 @@ extern "C" void sub_140b6d390(char** a1, unsigned int a2, hkpWorld* a3) {
     }
 
     hkMemoryRouter* lifo4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int32_t szPtrs = ((a2 * 8) + 0x7F) & ~0x7F;
+    int32_t szPtrs = ((numEntities * 8) + 0x7F) & ~0x7F;
     char* ptrBuf = (char*)lifo4->stack.cur;
     char* next4 = ptrBuf + szPtrs;
     if (szPtrs > lifo4->stack.slabSize || next4 > (char*)lifo4->stack.end) {
@@ -199,25 +200,25 @@ extern "C" void sub_140b6d390(char** a1, unsigned int a2, hkpWorld* a3) {
 
     TraceStep(hkMonitorStream_m_instance, "StCalcAabbs");
 
-    int32_t count = (int32_t)a2 - 1;
+    int32_t count = (int32_t)numEntities - 1;
     char* curAabb = aabbBuf;
     if (count >= 0) {
-        intptr_t diff = ptrBuf - (char*)a1;
+        intptr_t diff = ptrBuf - (char*)entities;
         do {
-            Struct_140b6d390_item* item = (Struct_140b6d390_item*)*a1;
+            Struct_140b6d390_item* item = (Struct_140b6d390_item*)*entities;
             Struct_140b6d390_p20* p20 = (Struct_140b6d390_p20*)&item->unk20;
-            uint32_t* p50 = &p20->unk30;
-            *(char**)((char*)a1 + diff) = (char*)&p20->unk24;
-            if (p50[0] > p50[4]) {
-                hkpEntityAabbUtil_entityBatchRecalcAabb(a3->collisionInput, &item, 1);
+            uint32_t* cursor = &p20->unk30;
+            *(char**)((char*)entities + diff) = (char*)&p20->unk24;
+            if (cursor[0] > cursor[4]) {
+                hkpEntityAabbUtil_entityBatchRecalcAabb(world->collisionInput, &item, 1);
             }
             uint32_t* dst = (uint32_t*)curAabb;
             for (int i = 0; i < 2; ++i) {
-                uint32_t v1 = p50[1];
-                uint32_t v2 = p50[2];
-                uint32_t v3 = p50[3];
-                uint32_t v0 = p50[0];
-                p50 += 4;
+                uint32_t v1 = cursor[1];
+                uint32_t v2 = cursor[2];
+                uint32_t v3 = cursor[3];
+                uint32_t v0 = cursor[0];
+                cursor += 4;
                 dst[0] = v0;
                 dst[1] = v1;
                 dst[2] = v2;
@@ -225,15 +226,15 @@ extern "C" void sub_140b6d390(char** a1, unsigned int a2, hkpWorld* a3) {
                 dst += 4;
             }
             curAabb += 0x20;
-            ++a1;
+            ++entities;
             --count;
         } while (count >= 0);
     }
 
     TraceStep(hkMonitorStream_m_instance, "St3AxisSweep");
 
-    hkpBroadPhase* bp = a3->broadPhase;
-    bp->updateAabbsUint32(ptrBuf, aabbBuf, a2, &added, &removed);
+    hkpBroadPhase* bp = world->broadPhase;
+    bp->updateAabbsUint32(ptrBuf, aabbBuf, numEntities, &added, &removed);
 
     {
         Lifo* lifo = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -259,7 +260,7 @@ extern "C" void sub_140b6d390(char** a1, unsigned int a2, hkpWorld* a3) {
         hkpTypedBroadPhaseDispatcher_removeDuplicates(&added, &removed);
 
         TraceStep(hkMonitorStream_m_instance, "StRemoveAgt");
-        hkpTypedBroadPhaseDispatcher_removePairs((char*)a3->broadPhaseDispatcher, removed.data, removed.size);
+        hkpTypedBroadPhaseDispatcher_removePairs((char*)world->broadPhaseDispatcher, removed.data, removed.size);
 
         int32_t addSz = added.size;
         bhkMemorySystem* memObj = (bhkMemorySystem*)hkMemorySystem_getInstance();
@@ -270,9 +271,9 @@ extern "C" void sub_140b6d390(char** a1, unsigned int a2, hkpWorld* a3) {
         }
 
         TraceStep(hkMonitorStream_m_instance, "StAddAgt");
-        Struct_140b6d390_d0* d0 = (Struct_140b6d390_d0*)*(char**)&a3->collisionFilter;
+        Struct_140b6d390_d0* d0 = (Struct_140b6d390_d0*)*(char**)&world->collisionFilter;
         char** cmp = d0 ? (char**)&d0->unk10 : nullptr;
-        hkpTypedBroadPhaseDispatcher_addPairs((char*)a3->broadPhaseDispatcher, added.data, added.size, cmp);
+        hkpTypedBroadPhaseDispatcher_addPairs((char*)world->broadPhaseDispatcher, added.data, added.size, cmp);
     }
 
     TraceStep(hkMonitorStream_m_instance, "lt");

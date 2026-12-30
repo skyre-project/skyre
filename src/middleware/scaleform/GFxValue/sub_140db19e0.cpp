@@ -37,18 +37,19 @@ extern "C" void GASValue_SetNumber(char* p, double d);  // 140d2e430
 extern "C" double GASNumberUtil_NaN();  // 140d0b210
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db19e0(GASFnCall* object /* src: GUESS (low) */) {
     if (!GASFnCall_CheckThisPtr((void**)object, 8)) {
         GASFnCall_ThisPtrError((char*)object, str_String, 0, 0);
         return;
     }
     Struct_140db19e0_v2* unk10 = (Struct_140db19e0_v2*)object->ThisPtr;
-    char* v3 = unk10 ? (char*)&unk10->unk48 : (char*)0x68;
+    char* stringBase = unk10 ? (char*)&unk10->unk48 : (char*)0x68;
     if (object->NArgs >= 1) {
-        char* v4 = GASFnCall_Arg((char*)object, 0);
-        int innerIndex = GASValue_ToNumber((Val*)v4, (char*)object->Env);
-        if (innerIndex >= 0 && innerIndex < (int)GASString_GetLength((long long*)v3)) {
-            unsigned int charAt = GASString_GetCharAt((char***)v3, innerIndex);
+        char* indexArg = GASFnCall_Arg((char*)object, 0);
+        int innerIndex = GASValue_ToNumber((Val*)indexArg, (char*)object->Env);
+        if (innerIndex >= 0 && innerIndex < (int)GASString_GetLength((long long*)stringBase)) {
+            unsigned int charAt = GASString_GetCharAt((char***)stringBase, innerIndex);
             GASValue_SetNumber((char*)object->Result, charAt);
             return;
         }

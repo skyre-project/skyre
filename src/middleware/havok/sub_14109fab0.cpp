@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_14109fab0_mem) == 0xA, "Struct_14109fab0_mem layout"
 }
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-extern "C" void* hkpHingeConstraintData_ctor(char* a1);  // 140b62cf0
+extern "C" void* hkpHingeConstraintData_ctor(char* self);  // 140b62cf0
 extern "C" void hkConstraintCinfo_CloneData(void*, void*, void*);  // 1410910a0
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -85,7 +85,7 @@ struct TagScope {
 };
 }  // namespace
 
-extern "C" void sub_14109fab0(hkHingeConstraintCinfo* self, Struct_14109fab0_data* data, Struct_14109fab0_a3* a3) {
+extern "C" void sub_14109fab0(hkHingeConstraintCinfo* self, Struct_14109fab0_data* data, Struct_14109fab0_a3* cloneOpts /* src: GUESS (medium) */) {
     TagScope tag(0x32);
     const Struct_14109fab0_src* src = (Struct_14109fab0_src*)self->unk08;
     if (!data) {
@@ -103,12 +103,12 @@ extern "C" void sub_14109fab0(hkHingeConstraintCinfo* self, Struct_14109fab0_dat
     _mm_storeu_ps(&data->unk90, _mm_loadu_ps(&src->unk90));
     __m128 pivotB = _mm_loadu_ps(&src->unkA0);
     _mm_storeu_ps(&data->unkA0, pivotB);
-    float scale = a3->unk68;
+    float scale = cloneOpts->unk68;
     if (scale != 1.0f && data) {
         __m128 s = _mm_set_ss(scale);
         s = _mm_shuffle_ps(s, s, 0x00);
         _mm_storeu_ps(&data->unk60, _mm_mul_ps(s, _mm_loadu_ps(&data->unk60)));
         _mm_storeu_ps(&data->unkA0, _mm_mul_ps(pivotB, s));
     }
-    hkConstraintCinfo_CloneData(self, data, a3);
+    hkConstraintCinfo_CloneData(self, data, cloneOpts);
 }

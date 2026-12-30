@@ -20,21 +20,22 @@ extern "C" unsigned int sub_140c63cd0(char* a);
 extern "C" void hkDataObjectDict_writeAccess(char* a, char* b, char* c, unsigned int d);  // 140c5f220
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_140c60210(hkDataObjectDict* a1, char* a2, const void* a3, unsigned int a4) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140c60210(hkDataObjectDict* self /* src: GUESS (high) */, char* key /* src: GUESS (high) */, const void* source /* src: GUESS (high) */, unsigned int elemCount /* src: GUESS (high) */) {
     struct Out {
         void* p;
         int v;
         int pad;
     };  // 0x10 slot at rsp+0x20 (callee writes qword +0, dword +8)
-    unsigned int v5 = 4 * a4;
-    unsigned int idx = sub_140c63cd0((char*)(uintptr_t)a4);
+    unsigned int byteCount = 4 * elemCount;
+    unsigned int idx = sub_140c63cd0((char*)(uintptr_t)elemCount);
     Out out;
-    // hkfix: retail passes its own a2 (rdx survives the 7-byte sub_140c63cd0) as the member key in r8; it was nullptr.
-    hkDataObjectDict_writeAccess((char*)a1, (char*)&out, a2, idx);
+    // hkfix: retail passes its own key (rdx survives the 7-byte sub_140c63cd0) as the member key in r8; it was nullptr.
+    hkDataObjectDict_writeAccess((char*)self, (char*)&out, key, idx);
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    void* v9 = obj->blockAlloc(v5);
-    hkString_memCpy((char*)v9, (char*)a3, (char*)(uintptr_t)v5);
-    ((Struct_140c60210_unk18_el*)(char*)a1->unk18)[(long long)out.v].unk08 = v9;
-    return v9;
+    void* dest = obj->blockAlloc(byteCount);
+    hkString_memCpy((char*)dest, (char*)source, (char*)(uintptr_t)byteCount);
+    ((Struct_140c60210_unk18_el*)(char*)self->unk18)[(long long)out.v].unk08 = dest;
+    return dest;
 }

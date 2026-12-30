@@ -32,6 +32,7 @@ extern "C" char DAT_141a104f8[];
 extern "C" char DAT_143271810[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140c293b0(hkpStorageExtendedMeshShape* self) {
     hkpStorageExtendedMeshShape* storageExtendedMeshShape = self;
     *(void**)storageExtendedMeshShape = hkpStorageExtendedMeshShape_vftable;
@@ -57,11 +58,11 @@ extern "C" long long sub_140c293b0(hkpStorageExtendedMeshShape* self) {
     storageExtendedMeshShape->shapesSubparts.size = 0;
     int storageIndex = 0;
     if (storageExtendedMeshShape->shapestorage.size > 0) {
-        long long v7 = 0;
+        long long shapeOffset = 0;
         do {
-            hkReferencedObject_RemoveReference(*(RefObj**)((char*)storageExtendedMeshShape->shapestorage.data + v7));
+            hkReferencedObject_RemoveReference(*(RefObj**)((char*)storageExtendedMeshShape->shapestorage.data + shapeOffset));
             ++storageIndex;
-            v7 += 8;
+            shapeOffset += 8;
         } while (storageIndex < storageExtendedMeshShape->shapestorage.size);
     }
     *(void**)&storageExtendedMeshShape->materialClass = hkpStorageExtendedMeshShapeMaterialClass;

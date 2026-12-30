@@ -27,7 +27,7 @@ __forceinline float bitsToFloat(unsigned b) {
 }
 }
 
-extern "C" void sub_140b9d140(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVector4f* a3) {
+extern "C" void sub_140b9d140(hkpCharacterProxy* self /* src: GUESS (medium) */, hkStepInfo* stepInfo /* src: GUESS (medium) */, clib::hkVector4f* velocityOut /* src: GUESS (medium) */) {
     char buf0[0x200];
     char buf1[0x200];
     PointCollector hitsA;
@@ -44,7 +44,7 @@ extern "C" void sub_140b9d140(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
     hitsB.data = buf0;
     hitsB.maxDist = bitsToFloat(0x7F7FFFEEu);
 
-    hkpCharacterProxy_integrateImplementation(a1, a2, a3, 0, &hitsA, &hitsB);
+    hkpCharacterProxy_integrateImplementation(self, stepInfo, velocityOut, 0, &hitsA, &hitsB);
 
     hitsB.vt = hkpAllCdPointCollector_vftable;
     hitsB.size = 0;

@@ -71,7 +71,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl sub_140403010(void* p);
-extern "C" long long NiPointer_dtor_03190(void** a1);  // 140403190
+extern "C" long long NiPointer_dtor_03190(void** refSlot);  // 140403190
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0

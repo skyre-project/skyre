@@ -14,8 +14,9 @@ __forceinline void mmFree(void* p, unsigned int n) {
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140c2a780(hkpStorageExtendedMeshShape__ShapeSubpartStorage* shapeSubpartStorage) {
-    int capacityAndFlags, storageFlags, v4;
+    int capacityAndFlags, storageFlags, indexFlags;
     *(void**)shapeSubpartStorage = hkpStorageExtendedMeshShape_ShapeSubpartStorage_vftable;
     capacityAndFlags = shapeSubpartStorage->materialIndices16.capacityAndFlags;
     shapeSubpartStorage->materialIndices16.size = 0;
@@ -29,10 +30,10 @@ extern "C" void** sub_140c2a780(hkpStorageExtendedMeshShape__ShapeSubpartStorage
         mmFree(shapeSubpartStorage->materials.data, 16u * (unsigned int)storageFlags);
     shapeSubpartStorage->materials.data = 0;
     shapeSubpartStorage->materials.capacityAndFlags = 0x80000000;
-    v4 = shapeSubpartStorage->materialIndices.capacityAndFlags;
+    indexFlags = shapeSubpartStorage->materialIndices.capacityAndFlags;
     shapeSubpartStorage->materialIndices.size = 0;
-    if (v4 >= 0)
-        mmFree(shapeSubpartStorage->materialIndices.data, (unsigned int)v4 & 0x3fffffffu);
+    if (indexFlags >= 0)
+        mmFree(shapeSubpartStorage->materialIndices.data, (unsigned int)indexFlags & 0x3fffffffu);
     shapeSubpartStorage->materialIndices.data = 0;
     shapeSubpartStorage->materialIndices.capacityAndFlags = 0x80000000;
     *(void**)shapeSubpartStorage = hkBaseObject_vftable;

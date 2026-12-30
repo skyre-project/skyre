@@ -32,43 +32,43 @@ struct Rec {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_140c67630(Struct_140c66710* self /* src: GUESS (medium) */, __m128i* a2, __m128i* object /* src: GUESS (low) */, int a4) {
+extern "C" unsigned long long sub_140c67630(Struct_140c66710* self /* src: GUESS (medium) */, __m128i* keyIn /* src: GUESS (medium) */, __m128i* object /* src: GUESS (low) */, int extraFlag /* src: GUESS (medium) */) {
     int copy = 0;
     int sum = 0;
-    __m128i v17 = *a2;
+    __m128i keyCopy = *keyIn;
     char isSubclass;
     char hasVtable;
     Rec valueRecord;
     long long valuePair;
 
-    int i = hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_getFirstIndex(&self->unk10, &v17);
+    int i = hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_getFirstIndex(&self->unk10, &keyCopy);
     while (i != -1) {
         Ent* e = ((Ent*)(self->unk10)) + i;
-        v17 = *(__m128i*)e;
-        unsigned long long q1 = v17.m128i_u64[1];
+        keyCopy = *(__m128i*)e;
+        unsigned long long q1 = keyCopy.m128i_u64[1];
         if ((unsigned char)q1)
-            *(__m128i*)v17.m128i_i64[0] = *object;
+            *(__m128i*)keyCopy.m128i_i64[0] = *object;
         else
-            *(long long*)v17.m128i_i64[0] = object->m128i_i64[0];
+            *(long long*)keyCopy.m128i_i64[0] = object->m128i_i64[0];
         sum += ((q1 >> 8) & 0xff) != 0;
         i = e->next;
     }
-    v17 = *a2;
-    hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_removeKey(&self->unk10, &v17);
+    keyCopy = *keyIn;
+    hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_removeKey(&self->unk10, &keyCopy);
     __m128i saved = *object;
     long long node = object->m128i_i64[1];
-    v17 = saved;
+    keyCopy = saved;
     int isReferenced = 0;
     if (*hkClass_hasVtable((char*)node, (bool*)&hasVtable)) {
         if (*hkClass_isSuperClass(hkReferencedObjectClass, (bool*)&isSubclass, (void*)node))
             isReferenced = 1;
     }
-    ((int*)&valuePair)[1] = a4;
-    valueRecord.a = v17;
+    ((int*)&valuePair)[1] = extraFlag;
+    valueRecord.a = keyCopy;
     if (isReferenced)
         copy = sum;
     ((int*)&valuePair)[0] = copy;
     valueRecord.b = valuePair;
-    v17 = *a2;
-    return hkMapBase_hkDataObject_Handle_Copier_LiveObjectInfo_insert(&self->unk38, hkContainerHeapAllocator_s_alloc, &v17, &valueRecord);
+    keyCopy = *keyIn;
+    return hkMapBase_hkDataObject_Handle_Copier_LiveObjectInfo_insert(&self->unk38, hkContainerHeapAllocator_s_alloc, &keyCopy, &valueRecord);
 }

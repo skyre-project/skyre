@@ -77,7 +77,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void BGSInstancedQuestObjective_GetDisplayText(void* self, void* a2);  // 140391bf0
 extern "C" unsigned char PlayerCharacter_GetQuestTargetArray(char* self, unsigned long long* a2, unsigned long long* a3);  // 14074ae00
 extern "C" void** BSScrapMap_unsigned_int_unsigned_int_dtor(char* self);  // 140995a50
-extern "C" void MapMenu_UpdateTargets(void* a1, void* a2);  // 14099a810
+extern "C" void MapMenu_UpdateTargets(void* targetList, void* ctx);  // 14099a810
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -145,7 +145,8 @@ struct InputArray {
 
 }  // namespace
 
-extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputArray* a2, int a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputArray* inputList /* src: GUESS (low) */, int contextFlags /* src: GUESS (low) */) {
     uint32_t count = object->count;
 
     union {
@@ -159,12 +160,12 @@ extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputAr
     BSTArrayBase_ctor((char*)&u.arr.size);
 
     InputElement* data = nullptr;
-    if (a2->count)
-        data = a2->data;
+    if (inputList->count)
+        data = inputList->data;
 
     while (true) {
-        uint32_t cnt = a2->count;
-        InputElement* end = cnt ? (a2->data + cnt) : nullptr;
+        uint32_t cnt = inputList->count;
+        InputElement* end = cnt ? (inputList->data + cnt) : nullptr;
         if (data == end)
             break;
 
@@ -188,7 +189,7 @@ extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputAr
                 callParams.f0 = questReference;
                 callParams.f8 = object;
                 callParams.f10 = unk08;
-                callParams.f18 = a3;
+                callParams.f18 = contextFlags;
                 callParams.f20 = &objectiveText;
                 callParams.f28 = &u.arr;
                 MapMenu_UpdateTargets(data->ptr, &callParams);
@@ -213,22 +214,22 @@ extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputAr
     if (reloadedCount > count) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        void* v15 = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, nullptr);
+        void* scrapHeapRef = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, nullptr);
 
         uint32_t diff = reloadedCount - count;
         u.map.count = 0;
         u.map.vftable = vtbl_141985ca0;
-        u.map.allocator = v15;
+        u.map.allocator = scrapHeapRef;
         u.map.capacity = diff;
         uint32_t byteSize = diff * 8;
-        u.map.buckets = (ScrapNode**)ScrapHeap_Allocate((char*)v15, byteSize, 8);
+        u.map.buckets = (ScrapNode**)ScrapHeap_Allocate((char*)scrapHeapRef, byteSize, 8);
         memset(u.map.buckets, 0, byteSize);
 
         if (count < reloadedCount) {
             uint64_t position = (uint64_t)count * 0x38;
             do {
-                char* v17 = object->data;
-                uint32_t searchedKey = *(uint32_t*)&((Struct_140999330_v17*)((char*)v17 + position))->unk08;
+                char* objectData = object->data;
+                uint32_t searchedKey = *(uint32_t*)&((Struct_140999330_v17*)((char*)objectData + position))->unk08;
                 uint32_t bucketIndex = (*(uint32_t (**)(ScrapMap*, uint32_t))((Struct_140999330_vftable*)u.map.vftable)->unk08)(&u.map, searchedKey);
                 ScrapNode* next = u.map.buckets[bucketIndex];
                 if (next) {
@@ -238,10 +239,10 @@ extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputAr
                             goto LABEL_32;
                     }
                     *(uint32_t*)&((Struct_140999330_data_el*)object->data)[next->val].unk20 = count;
-                    *(uint32_t*)&((Struct_140999330_v17*)((char*)v17 + position))->unk18 = 4;
+                    *(uint32_t*)&((Struct_140999330_v17*)((char*)objectData + position))->unk18 = 4;
                 }
             LABEL_32:
-                uint32_t insertedKey = *(uint32_t*)&((Struct_140999330_v17*)((char*)v17 + position))->unk08;
+                uint32_t insertedKey = *(uint32_t*)&((Struct_140999330_v17*)((char*)objectData + position))->unk08;
                 uint64_t insertBucket = (*(uint32_t (**)(ScrapMap*, uint32_t))((Struct_140999330_vftable*)u.map.vftable)->unk08)(&u.map, insertedKey);
                 ScrapNode* reloadedNext = u.map.buckets[insertBucket];
                 if (reloadedNext) {

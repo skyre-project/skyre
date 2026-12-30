@@ -32,7 +32,7 @@ extern "C" long long* BSFixedString_ctor_b1090(void* dst, BSStringPool__Entry* s
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" void* BSSimpleList_char_const_ptr64_dtor(void* self, char a2);  // 140eb40b0
 extern "C" unsigned char sub_140eb4180(char* a);
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, void* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, void* outPath);  // 140ec0e50
 extern "C" unsigned short SplitPathAtLastSeparator(void* src, void* p2, void* p3);  // 140ec0f70
 extern "C" unsigned int FileFinder_PlatformBuildFileList(const char* a1, const char* a2, void** a3);  // 140ec3fb0
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c

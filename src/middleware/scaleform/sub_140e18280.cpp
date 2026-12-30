@@ -13,14 +13,14 @@ extern "C" char DAT_141a3de90[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140e18280(GFxFontDataCompactedGfx* a1) {
-    (*(void**)a1) = DAT_141a3e080;
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->unk68);
-    GRefCountImplCore_dtor_f3100((void**)a1 + 8);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *(void**)&a1->Container);
-    Opaque_140e18280_v2* textureGlyphData = (Opaque_140e18280_v2*)((void*)a1->pTextureGlyphData);
+extern "C" void sub_140e18280(GFxFontDataCompactedGfx* self /* src: GUESS (high) */) {
+    (*(void**)self) = DAT_141a3e080;
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk68);
+    GRefCountImplCore_dtor_f3100((void**)self + 8);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *(void**)&self->Container);
+    Opaque_140e18280_v2* textureGlyphData = (Opaque_140e18280_v2*)((void*)self->pTextureGlyphData);
     if (textureGlyphData)
         GRefCountNTSImpl_Release(textureGlyphData);
-    (*(void**)a1) = GFxFont_vftable;
-    GRefCountImplCore_dtor_f3100((void**)a1);
+    (*(void**)self) = GFxFont_vftable;
+    GRefCountImplCore_dtor_f3100((void**)self);
 }

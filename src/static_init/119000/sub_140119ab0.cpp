@@ -20,16 +20,16 @@ struct Struct_140119ab0_self {
 static_assert(sizeof(Struct_140119ab0_self) == 0x40, "Struct_140119ab0_self layout");
 }
 
-extern "C" void* sub_140119ab0(void* a1, Struct_140119ab0_a2* a2) {
+extern "C" void* sub_140119ab0(void* dest /* src: GUESS (low) */, Struct_140119ab0_a2* source /* src: GUESS (low) */) {
     try {
-        Struct_140119ab0_self* self = (Struct_140119ab0_self*)a1;
+        Struct_140119ab0_self* self = (Struct_140119ab0_self*)dest;
         self->unk38 = 0;
-        void** v = (void**)a2->unk38;
+        void** v = (void**)source->unk38;
         if (v) {
-            void* r = (*(void* (**)(void*, void*))(*(char**)v))(v, a1);
+            void* r = (*(void* (**)(void*, void*))(*(char**)v))(v, dest);
             self->unk38 = r;
         }
-        return a1;
+        return dest;
     } catch (...) {
         throw;
     }

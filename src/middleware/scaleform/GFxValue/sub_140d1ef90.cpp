@@ -48,41 +48,42 @@ extern "C" char DAT_141a28cd0[];
 extern "C" void GArrayData_GPtr_Resize_177d0(void*, void*, long long);  // 140d177d0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
-extern "C" void* sub_140d1ef90(GASEnvironment* a1) {
-    GASGlobalContext* p = (GASGlobalContext*)(void*)a1->StringContext_pContext;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140d1ef90(GASEnvironment* environment /* src: GUESS (high) */) {
+    GASGlobalContext* p = (GASGlobalContext*)(void*)environment->StringContext_pContext;
     GMemoryHeap* o = (GMemoryHeap*)p->pHeap;
-    Struct_140d1ef90_v2* v2 = (Struct_140d1ef90_v2*)o->vtbl->Alloc_A(o, 0x88, 0);
-    if (v2) {
+    Struct_140d1ef90_v2* frameObj = (Struct_140d1ef90_v2*)o->vtbl->Alloc_A(o, 0x88, 0);
+    if (frameObj) {
         void* t = 0;
-        GFxASCharacter* c = a1->Target;
+        GFxASCharacter* c = environment->Target;
         if (c) {
             Struct_140d1ef90_s* s = (Struct_140d1ef90_s*)((void* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)c)->vf15)(c);
             t = s->unk28->unk18;
         }
-        v2->unk08 = t;
-        v2->unk00 = DAT_141a28cd0;
-        v2->unk10 = 1;
-        v2->unk20 = 0;
-        v2->unk28 = 0;
-        v2->unk30 = 0;
-        v2->unk38 = 0;
-        v2->unk40 = 0;
-        v2->unk48 = 0;
-        v2->unk68 = 0;
+        frameObj->unk08 = t;
+        frameObj->unk00 = DAT_141a28cd0;
+        frameObj->unk10 = 1;
+        frameObj->unk20 = 0;
+        frameObj->unk28 = 0;
+        frameObj->unk30 = 0;
+        frameObj->unk38 = 0;
+        frameObj->unk40 = 0;
+        frameObj->unk48 = 0;
+        frameObj->unk68 = 0;
     } else {
-        v2 = 0;
+        frameObj = 0;
     }
-    GArrayData_GPtr_Resize_177d0(&a1->LocalFrames, &a1->LocalFrames, (long long)a1->LocalFrames_Size + 1);
-    char* end = (char*)&((unsigned long long*)a1->LocalFrames)[(long long)a1->LocalFrames_Size];
-    if (v2)
-        v2->unk10 = (v2->unk10 + 1) & 0x8fffffffu;
-    *(void**)(end - 8) = v2;
-    if (v2) {
-        unsigned int ecx = v2->unk10;
+    GArrayData_GPtr_Resize_177d0(&environment->LocalFrames, &environment->LocalFrames, (long long)environment->LocalFrames_Size + 1);
+    char* end = (char*)&((unsigned long long*)environment->LocalFrames)[(long long)environment->LocalFrames_Size];
+    if (frameObj)
+        frameObj->unk10 = (frameObj->unk10 + 1) & 0x8fffffffu;
+    *(void**)(end - 8) = frameObj;
+    if (frameObj) {
+        unsigned int ecx = frameObj->unk10;
         if ((ecx & 0x3ffffffu) != 0) {
-            v2->unk10 = ecx - 1;
-            GRefCountBaseGC_323_ReleaseInternal((char*)v2);
+            frameObj->unk10 = ecx - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)frameObj);
         }
     }
-    return v2;
+    return frameObj;
 }

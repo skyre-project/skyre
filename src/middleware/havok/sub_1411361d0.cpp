@@ -20,7 +20,7 @@ struct Struct_1411361d0_a1 {
 };
 static_assert(sizeof(Struct_1411361d0_a1) == 0x20, "Struct_1411361d0_a1 layout");
 }
-extern "C" void hkAabbTreeNodeManager_reserve_37fa0(void* self, unsigned short key, void* a2, void* a3);  // 141137fa0
+extern "C" void hkAabbTreeNodeManager_reserve_37fa0(void* self, unsigned short key, void* slotOut, void* idxIn);  // 141137fa0
 
 struct Opaque_1411361d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1411361d0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

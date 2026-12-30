@@ -44,9 +44,10 @@ extern "C" void GRendererD3D1xImpl_ApplyPShaderCxform(GVClass_141ab7768* self, v
 extern "C" void GRendererD3D1xImpl_SetPixelShader(GVClass_141ab7768* self, int v);  // 14118ff70
 extern "C" __int64 GRendererD3D1xImpl_ApplyColor(GVClass_141ab7768* self, unsigned int* p);  // 141188340
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_141188040(Struct_141188040_a1* self /* src: GUESS (medium) */, GVClass_141ab7768* renderer /* src: GUESS (medium) */) {
     unsigned int vertexFormat;
-    __m128i v13;
+    __m128i blendFactor;
     int samplerIndex = 0;
     unsigned int unk720;
     __int64 result = 0;
@@ -58,11 +59,11 @@ extern "C" __int64 sub_141188040(Struct_141188040_a1* self /* src: GUESS (medium
 
     if (renderer->unk490 && !renderer->unk4A0) {
         void* obj = renderer->unk498;
-        v13 = *(const __m128i*)kVec4_1;
+        blendFactor = *(const __m128i*)kVec4_1;
         unsigned int blendState = 0;
         if (unk720 < 0xF)
             blendState = unk720;
-        ((void (*)(void*, void*, void*, int))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((void**)((Struct_141188040_renderer_h*)renderer)->unk3D8)[(long long)kBlendModeToBlendStateIndex[blendState]], &v13, -1);
+        ((void (*)(void*, void*, void*, int))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((void**)((Struct_141188040_renderer_h*)renderer)->unk3D8)[(long long)kBlendModeToBlendStateIndex[blendState]], &blendFactor, -1);
     }
 
     if (*(unsigned int*)self == 1) {

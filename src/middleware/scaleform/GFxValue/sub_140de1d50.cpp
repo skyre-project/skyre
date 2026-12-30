@@ -10,9 +10,9 @@ extern "C" char GASBlurFilterCtorFunction_GlobalCtor(char* fnCall);  // 140de256
 extern "C" char DAT_141a3a958[];
 extern "C" char DAT_141a3a9e0[];
 
-extern "C" void** sub_140de1d50(GASBlurFilterCtorFunction* a1, Opaque_140de1d50_a2** str /* src: GUESS (medium) */) {
-    GASCFunctionObject_ctor_16080((void**)a1, (void**)str, (void*)GASBlurFilterCtorFunction_GlobalCtor);
-    *(void**)a1 = DAT_141a3a958;
-    a1->unk20 = DAT_141a3a9e0;
-    return (void**)a1;
+extern "C" void** sub_140de1d50(GASBlurFilterCtorFunction* blurCtorFunction /* src: GUESS (medium) */, Opaque_140de1d50_a2** str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)blurCtorFunction, (void**)str, (void*)GASBlurFilterCtorFunction_GlobalCtor);
+    *(void**)blurCtorFunction = DAT_141a3a958;
+    blurCtorFunction->unk20 = DAT_141a3a9e0;
+    return (void**)blurCtorFunction;
 }

@@ -11,14 +11,15 @@ extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" char GFxMovieRoot_SetModalClip(char* a, void* b, unsigned int c);  // 140d52310
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc6390(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     char result = ((char (*)(unsigned char*))GASValue_DropRefs)((unsigned char*)resultValue);
     resultValue->T = 0;
     if (fnCall->NArgs >= 1) {
-        char* v4 = (char*)((void* (*)(char*))GASEnvironment_GetMovieRoot)((char*)fnCall->Env);
-        void* v5 = GASFnCall_Arg((char*)fnCall, 0);
-        GFxASCharacter* asCharacter = GASValue_ToASCharacter((char*)v5, fnCall->Env);
+        char* movieBase = (char*)((void* (*)(char*))GASEnvironment_GetMovieRoot)((char*)fnCall->Env);
+        void* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
+        GFxASCharacter* asCharacter = GASValue_ToASCharacter((char*)argumentSlot, fnCall->Env);
         unsigned int controllerIdx;
         if (fnCall->NArgs < 2) {
             controllerIdx = 0;
@@ -31,7 +32,7 @@ extern "C" char sub_140dc6390(GASFnCall* fnCall) {
             pmovie = asCharacter;
         else
             pmovie = 0;
-        return GFxMovieRoot_SetModalClip(v4, pmovie, controllerIdx);
+        return GFxMovieRoot_SetModalClip(movieBase, pmovie, controllerIdx);
     }
     return result;
 }

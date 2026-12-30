@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_140c044e0_v25) == 0x30, "Struct_140c044e0_v25 layout
 struct Lifo;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
-extern "C" void hkpSimpleWorldRayCaster_castRay_046f0(void* self, char* a2, char* a3, void* collisionFilter, char* a5, char* output);  // 140c046f0
+extern "C" void hkpSimpleWorldRayCaster_castRay_046f0(void* self, char* broadphase, char* rayInput, void* collisionFilter, char* a5, char* output);  // 140c046f0
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" unsigned int DAT_14325a844;
@@ -119,28 +119,28 @@ extern "C" void* sub_140c044e0(Opaque_140c044e0_a1* self, char* broadphase, Stru
     }
     int remaining = numRays - 2;
     Struct_140c044e0_a3* unk30 = (Struct_140c044e0_a3*)((Struct_140c044e0_a3_2*)inputArray)->unk30;
-    __m128 v16 = _mm_min_ps(*(__m128*)inputArray, *(__m128*)inputArray->unk10);
+    __m128 boundsMin = _mm_min_ps(*(__m128*)inputArray, *(__m128*)inputArray->unk10);
     __m128 boundsMaximum = _mm_max_ps(*(__m128*)inputArray, *(__m128*)inputArray->unk10);
     __m128 buf[2];
-    buf[0] = v16;
+    buf[0] = boundsMin;
     buf[1] = boundsMaximum;
     if (remaining >= 0) {
         do {
             --remaining;
-            v16 = _mm_min_ps(_mm_min_ps(v16, *(__m128*)unk30->unk10), *(__m128*)unk30);
+            boundsMin = _mm_min_ps(_mm_min_ps(boundsMin, *(__m128*)unk30->unk10), *(__m128*)unk30);
             boundsMaximum = _mm_max_ps(_mm_max_ps(boundsMaximum, *(__m128*)unk30->unk10), *(__m128*)unk30);
             ++unk30;
         } while (remaining >= 0);
         buf[1] = boundsMaximum;
-        buf[0] = v16;
+        buf[0] = boundsMin;
     }
     int numHits = (*(int (**)(void*, unsigned long long, void*))(*(char**)broadphase + 0xD0))(broadphase, timeStamp, Value);
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v20 = (numHits + 0x7F) & -128;
+    int scratchBytes = (numHits + 0x7F) & -128;
     char* current = (char*)memoryRouter->stack.cur;
-    char* newCurrent = current + v20;
-    if (v20 > memoryRouter->stack.slabSize || newCurrent > (char*)memoryRouter->stack.end)
-        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)memoryRouter, v20);
+    char* newCurrent = current + scratchBytes;
+    if (scratchBytes > memoryRouter->stack.slabSize || newCurrent > (char*)memoryRouter->stack.end)
+        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)memoryRouter, scratchBytes);
     else
         memoryRouter->stack.cur = newCurrent;
     (*(void (**)(void*, __m128*, char*))(*(char**)broadphase + 0xE0))(broadphase, buf, current);
@@ -150,8 +150,8 @@ extern "C" void* sub_140c044e0(Opaque_140c044e0_a1* self, char* broadphase, Stru
         outputs += 0x60;
     }
     hkMemoryRouter* object = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int size = (v20 + 0xF) & -16;
-    if (v20 > object->stack.slabSize || current + size != (char*)object->stack.cur || (char*)object->stack.firstNonLifoEnd == current)
+    int size = (scratchBytes + 0xF) & -16;
+    if (scratchBytes > object->stack.slabSize || current + size != (char*)object->stack.cur || (char*)object->stack.firstNonLifoEnd == current)
         hkLifoAllocator_slowBlockFree(object, current, size);
     else
         object->stack.cur = current;

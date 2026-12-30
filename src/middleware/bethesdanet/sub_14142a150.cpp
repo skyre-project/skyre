@@ -4,8 +4,8 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" unsigned bnet_Json_CollectElements_8(char* root, char* path, unsigned long long* a3);  // 1413f14f0
-extern "C" void* bnet_JsonValue_DeleteList_260b0(char* a1);  // 1414260b0
+extern "C" unsigned bnet_Json_CollectElements_8(char* root, char* path, unsigned long long* members);  // 1413f14f0
+extern "C" void* bnet_JsonValue_DeleteList_260b0(char* self);  // 1414260b0
 extern "C" char* JsonValue_Create(char* node);  // 141426d60
 extern "C" char* bnet_FixedVector_bnet_OwnedPointer_assign_Move(char* self, char* a2);  // 141428690
 extern "C" long long bnet_FixedVector_push_back_2bd20(long long* self, long long* item);  // 14142bd20
@@ -111,10 +111,10 @@ struct ItemVec {
 
 }  // namespace
 
-extern "C" unsigned sub_14142a150(char** json /* src: GUESS (low) */, char* path /* src: GUESS (medium) */, char* a3) {
+extern "C" unsigned sub_14142a150(char** json /* src: GUESS (low) */, char* path /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */) {
     RawVec raw;
     unsigned err = bnet_Json_CollectElements_8(*json, path, reinterpret_cast<unsigned long long*>(&raw));
-    if (a3 && !err) {
+    if (out && !err) {
         ItemVec items;
         char** cur = raw.inline_buf;
         char** finish;
@@ -130,7 +130,7 @@ extern "C" unsigned sub_14142a150(char** json /* src: GUESS (low) */, char* path
             bnet_FixedVector_push_back_2bd20(reinterpret_cast<long long*>(&items), reinterpret_cast<long long*>(&temp));
         }
 
-        bnet_FixedVector_bnet_OwnedPointer_assign_Move(a3, reinterpret_cast<char*>(&items));
+        bnet_FixedVector_bnet_OwnedPointer_assign_Move(out, reinterpret_cast<char*>(&items));
     }
     return err;
 }

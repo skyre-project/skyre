@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_141450530_constructed_first) == 0x15B8, "Struct_1414
 extern "C" void* bnet_Catalog_ItemDetails_ctor(void* record);  // 141443200
 extern "C" void std_Uninitialized_move_52180(char* first, char* last, char* dest, void* alloc, char tag1, char tag2);  // 141452180
 extern "C" void std_vector_Change_array_55540(void* self, void* records, unsigned long long size, unsigned long long capacity);  // 141455540
-extern "C" void std_Destroy_range_0x1938(void* a1, void* a2, void* a3);  // 1414558b0
+extern "C" void std_Destroy_range_0x1938(void* a1, void* a2, void* last);  // 1414558b0
 extern "C" __declspec(noreturn) void std_vector_Xlen_56440();
 extern "C" void sub_141456740(void* a, void* b);
 extern "C" void* (*DAT_143356368)(size_t);

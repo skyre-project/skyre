@@ -11,7 +11,7 @@ extern "C" void* hkpSymmetricAgent_hkpBvTreeAgent_staticGetPenetrations(void* a1
 extern "C" void* hkpSymmetricAgent_hkpBvTreeAgent_staticGetClosestPoints(void* bodyB, void* bodyA, void* input, void* a4);  // 140c7eb50
 extern "C" void hkpSymmetricAgent_staticLinearCast_7ebd0();  // 140c7ebd0
 extern "C" __int64 hkpBvTreeStreamAgent_createShapeBvAgent(__int64 bodyA, __int64 bodyB, void* input, __int64 mgr);  // 140c7f660
-extern "C" void hkpBvTreeAgent_staticGetPenetrations(char* a1, char* a2, long long* a3, char* a4);  // 140c7bff0
+extern "C" void hkpBvTreeAgent_staticGetPenetrations(char* bodyA, char* bodyB, long long* input, char* collector);  // 140c7bff0
 extern "C" void hkpBvTreeAgent_staticGetClosestPoints();  // 140c7c290
 extern "C" void hkpBvTreeAgent_staticLinearCast();  // 140c7c550
 

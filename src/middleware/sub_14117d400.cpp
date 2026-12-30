@@ -22,15 +22,15 @@ struct Struct_14117d400_unk00 {
 static_assert(sizeof(Struct_14117d400_unk00) == 0x68, "Struct_14117d400_unk00 layout");
 }
 
-extern "C" void sub_14117d400(GHeapRoot* a1, __int64* a2) {
-    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_14117d400_a1*)a1)->unk888);
-    a2[0] = (*(__int64 (**)(void*))((Struct_14117d400_unk00*)a1->SysAllocWrapper)->unk58)(a1);
-    a2[1] = (*(__int64 (**)(void*))((Struct_14117d400_unk00*)a1->SysAllocWrapper)->unk60)(a1);
-    a2[2] = a1->Starter_Granulator_Footprint;
-    a2[3] = (long long)a1->Starter_Granulator_Footprint - ((long long)a1->Starter_Granulator_Allocator_FreeBlocks << (long long)a1->Starter_Granulator_Allocator_MinShift);
-    a2[4] = a1->Bookkeeper_Footprint;
-    a2[5] = (long long)a1->Bookkeeper_Footprint - ((long long)a1->Bookkeeper_Allocator_Bin_FreeBlocks << (long long)a1->Bookkeeper_Allocator_MinAlignShift);
-    a2[6] = 0;
-    a2[7] = 0;
-    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_14117d400_a1*)a1)->unk888);
+extern "C" void sub_14117d400(GHeapRoot* heap /* src: GUESS (medium) */, __int64* statsOut /* src: GUESS (medium) */) {
+    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_14117d400_a1*)heap)->unk888);
+    statsOut[0] = (*(__int64 (**)(void*))((Struct_14117d400_unk00*)heap->SysAllocWrapper)->unk58)(heap);
+    statsOut[1] = (*(__int64 (**)(void*))((Struct_14117d400_unk00*)heap->SysAllocWrapper)->unk60)(heap);
+    statsOut[2] = heap->Starter_Granulator_Footprint;
+    statsOut[3] = (long long)heap->Starter_Granulator_Footprint - ((long long)heap->Starter_Granulator_Allocator_FreeBlocks << (long long)heap->Starter_Granulator_Allocator_MinShift);
+    statsOut[4] = heap->Bookkeeper_Footprint;
+    statsOut[5] = (long long)heap->Bookkeeper_Footprint - ((long long)heap->Bookkeeper_Allocator_Bin_FreeBlocks << (long long)heap->Bookkeeper_Allocator_MinAlignShift);
+    statsOut[6] = 0;
+    statsOut[7] = 0;
+    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_14117d400_a1*)heap)->unk888);
 }

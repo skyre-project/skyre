@@ -8,9 +8,9 @@ extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  /
 extern "C" char DAT_1419bf1a4[];
 
 struct Opaque_140aaf220_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140aaf220(hkOstream* a1, const Opaque_140aaf220_a2* a2) {
+extern "C" void* sub_140aaf220(hkOstream* ostream /* src: GUESS (medium) */, const Opaque_140aaf220_a2* number /* src: GUESS (medium) */) {
     char Buffer[10040];
-    hkString_snprintf(Buffer, 10024, str_64u, a2);
-    hkOstream_write_hkStringBuf_const((void**)a1->writer, Buffer);
-    return a1;
+    hkString_snprintf(Buffer, 10024, str_64u, number);
+    hkOstream_write_hkStringBuf_const((void**)ostream->writer, Buffer);
+    return ostream;
 }

@@ -5,12 +5,12 @@ struct Pair139 {
     long long first;
     long long second;
 };
-extern "C" Pair139* sub_14139ea20(Pair139* self, long long* a2, long long a3) {
+extern "C" Pair139* sub_14139ea20(Pair139* self, long long* source /* src: GUESS (high) */, long long deleter /* src: GUESS (high) */) {
     try {
-        long long v = *a2;
-        *a2 = 0;
+        long long v = *source;
+        *source = 0;
         self->first = v;
-        self->second = a3;
+        self->second = deleter;
     } catch (...) {
         throw;
     }

@@ -7,13 +7,14 @@
 
 extern "C" int hkString_strCmp(void* a, void* b);  // 140aa58f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char* sub_140c65ae0(hkDataClassNative* self, unsigned char* out /* src: GUESS (medium) */, hkDataClassImpl* dataClassImpl /* src: FO4_PDB */) {
     hkDataClassImpl* /* src: FO4_PDB */ ancestor = dataClassImpl;
     if (ancestor) {
         for (;;) {
-            void* v6 = (void*)self->getName();
+            void* selfName = (void*)self->getName();
             void* ancestorName = (void*)ancestor->getName();
-            if (!hkString_strCmp(ancestorName, v6)) {
+            if (!hkString_strCmp(ancestorName, selfName)) {
                 *out = 1;
                 return out;
             }

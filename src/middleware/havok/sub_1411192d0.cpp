@@ -12,6 +12,7 @@ struct ArrF {
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrF* d, int count, int elemSize);  // 140aa36f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411192d0(ArrF* a) {
     int n = a->count - 1;
     float* src = a->data;
@@ -53,10 +54,10 @@ extern "C" void sub_1411192d0(ArrF* a) {
     long long nc = ((char*)dst - (char*)a->data) >> 4;
     int cap = a->cap & 0x3fffffffu;
     if (cap < (int)nc) {
-        int v14 = 2 * cap;
-        int v15 = nc;
-        if (v15 < v14) v15 = v14;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, a, v15, 16);
+        int doubleCap = 2 * cap;
+        int reqCount = nc;
+        if (reqCount < doubleCap) reqCount = doubleCap;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, a, reqCount, 16);
     }
     a->count = nc;
 }

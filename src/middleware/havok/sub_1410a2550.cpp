@@ -22,27 +22,27 @@ extern "C" char DAT_1420bce08[];
 
 typedef long long (*FreeFn)(void*, void*, unsigned);
 
-extern "C" long long sub_1410a2550(Struct_1410a2550_a1* a1) {
-    unsigned n = a1->unk6C;
-    a1->unk68 = 0;
+extern "C" long long sub_1410a2550(Struct_1410a2550_a1* self /* src: GUESS (medium) */) {
+    unsigned n = self->unk6C;
+    self->unk68 = 0;
     if ((int)n >= 0) {
-        ((FreeFn)(*(void***)hkContainerHeapAllocator_s_alloc)[4])(hkContainerHeapAllocator_s_alloc, a1->unk60, (n & 0x3fffffff) << 3);
+        ((FreeFn)(*(void***)hkContainerHeapAllocator_s_alloc)[4])(hkContainerHeapAllocator_s_alloc, self->unk60, (n & 0x3fffffff) << 3);
     }
-    a1->unk60 = 0;
-    a1->unk6C = 0x80000000u;
-    unsigned m = a1->unk5C;
-    a1->unk58 = 0;
+    self->unk60 = 0;
+    self->unk6C = 0x80000000u;
+    unsigned m = self->unk5C;
+    self->unk58 = 0;
     if ((int)m >= 0) {
-        ((FreeFn)(*(void***)hkContainerHeapAllocator_s_alloc)[4])(hkContainerHeapAllocator_s_alloc, a1->bodies, (m & 0x3fffffff) * 0x90);
+        ((FreeFn)(*(void***)hkContainerHeapAllocator_s_alloc)[4])(hkContainerHeapAllocator_s_alloc, self->bodies, (m & 0x3fffffff) * 0x90);
     }
-    a1->bodies = 0;
-    a1->unk5C = 0x80000000u;
-    long long result = a1->unk4C;
-    a1->unk48 = 0;
+    self->bodies = 0;
+    self->unk5C = 0x80000000u;
+    long long result = self->unk4C;
+    self->unk48 = 0;
     if ((int)result >= 0) {
-        result = ((FreeFn)(*(void***)hkContainerHeapAllocator_s_alloc)[4])(hkContainerHeapAllocator_s_alloc, a1->constraints, ((unsigned)result & 0x3fffffff) * 0x190);
+        result = ((FreeFn)(*(void***)hkContainerHeapAllocator_s_alloc)[4])(hkContainerHeapAllocator_s_alloc, self->constraints, ((unsigned)result & 0x3fffffff) * 0x190);
     }
-    a1->unk4C = 0x80000000u;
-    a1->constraints = 0;
+    self->unk4C = 0x80000000u;
+    self->constraints = 0;
     return result;
 }

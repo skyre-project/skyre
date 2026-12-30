@@ -14,12 +14,12 @@ static_assert(sizeof(Struct_140db6210_self) == 0xB0, "Struct_140db6210_self layo
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long GASObject_Finalize_GC(void* self);  // 140d125c0
 
-extern "C" long long sub_140db6210(void* a1) {
-    Struct_140db6210_self* self = (Struct_140db6210_self*)a1;
+extern "C" long long sub_140db6210(void* objectBase /* src: GUESS (high) */) {
+    Struct_140db6210_self* self = (Struct_140db6210_self*)objectBase;
     void* v = self->unkA8;
     if (v) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *(void**)v);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unkA8);
     }
-    return GASObject_Finalize_GC(a1);
+    return GASObject_Finalize_GC(objectBase);
 }

@@ -33,7 +33,7 @@ struct HdrGuard {
 };
 }
 
-extern "C" char* sub_141390360(Struct_141390360_a1* dst /* src: GUESS (medium) */, Struct_141390360_a2* a2) {
+extern "C" char* sub_141390360(Struct_141390360_a1* dst /* src: GUESS (medium) */, Struct_141390360_a2* source /* src: GUESS (high) */) {
     uint64_t* o = (uint64_t*)dst;
     try {
         o[0] = 0;
@@ -44,33 +44,33 @@ extern "C" char* sub_141390360(Struct_141390360_a1* dst /* src: GUESS (medium) *
         if (o[0] != o[1])
             o[1] = o[0];
         o[3] = 0;
-        if (a2->unk00 == a2->unk08) {
+        if (source->unk00 == source->unk08) {
             uint64_t i = 0;
-            uint64_t n = a2->unk18;
+            uint64_t n = source->unk18;
             if (n) {
                 unsigned short* d = &dst->unk20;
                 do {
-                    *d = *(unsigned short*)((char*)d + ((char*)a2 - (char*)dst));
+                    *d = *(unsigned short*)((char*)d + ((char*)source - (char*)dst));
                     ++i;
                     ++d;
-                    n = a2->unk18;
+                    n = source->unk18;
                 } while (i < n);
             }
             o[3] = n;
-            if (a2->unk00 != a2->unk08)
-                a2->unk08 = a2->unk00;
-            a2->unk18 = 0;
+            if (source->unk00 != source->unk08)
+                source->unk08 = source->unk00;
+            source->unk18 = 0;
         } else {
-            if ((char*)dst != (char*)a2) {
-                o[0] = a2->unk00;
-                o[1] = a2->unk08;
-                o[2] = a2->unk10;
-                a2->unk00 = 0;
-                a2->unk08 = 0;
-                a2->unk10 = 0;
+            if ((char*)dst != (char*)source) {
+                o[0] = source->unk00;
+                o[1] = source->unk08;
+                o[2] = source->unk10;
+                source->unk00 = 0;
+                source->unk08 = 0;
+                source->unk10 = 0;
             }
-            o[3] = a2->unk18;
-            a2->unk18 = 0;
+            o[3] = source->unk18;
+            source->unk18 = 0;
         }
     } catch (...) { throw; }
     return (char*)dst;

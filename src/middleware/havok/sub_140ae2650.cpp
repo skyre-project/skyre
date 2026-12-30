@@ -10,18 +10,19 @@ extern "C" void hkbCompiledExpressionSet_dtor_e0a60(hkbCompiledExpressionSet*); 
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkbCompiledExpressionSet* sub_140ae2650(hkbCompiledExpressionSet* a1, char a2) {
-    hkbCompiledExpressionSet_dtor_e0a60(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x38);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbCompiledExpressionSet* sub_140ae2650(hkbCompiledExpressionSet* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkbCompiledExpressionSet_dtor_e0a60(self);
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(self, 0x38);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v5 = (w == 0xFFFF) ? 0x38u : (unsigned int)w;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x38u : (unsigned int)w;
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
-    obj->blockFree(a1, v5);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

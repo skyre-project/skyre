@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1405fdb70_a1) == 0x50, "Struct_1405fdb70_a1 layout")
 extern "C" void BSTArray_dtor_85690(void* p);  // 140585690
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void sub_1405fdb70(Struct_1405fdb70_a1* a1) {
-    BSTArray_dtor_85690(&a1->unk48);
-    FreeBlockAndNull((void**)&a1->unk38);
-    FreeBlockAndNull((void**)&a1->unk18);
+extern "C" void sub_1405fdb70(Struct_1405fdb70_a1* self /* src: GUESS (medium) */) {
+    BSTArray_dtor_85690(&self->unk48);
+    FreeBlockAndNull((void**)&self->unk38);
+    FreeBlockAndNull((void**)&self->unk18);
 }

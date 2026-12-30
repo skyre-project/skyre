@@ -41,9 +41,10 @@ extern "C" int GASValue_ToInt32(char* a, char* b);  // 140d0dfc0
 extern "C" char GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc3480(GASFnCall* fnCall) {
     GASValue* result = fnCall->Result;
-    char v3 = ((char (*)(unsigned char*))GASValue_DropRefs)((unsigned char*)result);
+    char dropResult = ((char (*)(unsigned char*))GASValue_DropRefs)((unsigned char*)result);
     result->T = 0;
     GASEnvironment* environment = fnCall->Env;
     if (environment) {
@@ -51,8 +52,8 @@ extern "C" char sub_140dc3480(GASFnCall* fnCall) {
         long long beginIndex = 0;
         unsigned int controllerIndex = 0;
         if (*(unsigned char*)&environment->StringContext_pContext->GFxExtensions == 1 && fnCall->NArgs >= 3) {
-            char* v8 = GASFnCall_Arg((char*)fnCall, 2);
-            controllerIndex = ((unsigned long long (*)(char*, char*))GASValue_ToUInt32)(v8, (char*)environment);
+            char* controllerArgument = GASFnCall_Arg((char*)fnCall, 2);
+            controllerIndex = ((unsigned long long (*)(char*, char*))GASValue_ToUInt32)(controllerArgument, (char*)environment);
             reloadedEnvironment = (char*)fnCall->Env;
         }
         char* r = ((char* (*)(char*))GASEnvironment_GetMovieRoot)(reloadedEnvironment);
@@ -67,20 +68,20 @@ extern "C" char sub_140dc3480(GASFnCall* fnCall) {
                 if ((*(int (**)(void*))(*(char**)unk08 + 0x160))(unk08) == 4) {
                     long long endIndex = 0x7FFFFFFFFFFFFFFFLL;
                     if (fnCall->NArgs >= 2) {
-                        char* v15 = GASFnCall_Arg((char*)fnCall, 0);
-                        beginIndex = (int)GASValue_ToInt32(v15, (char*)fnCall->Env);
+                        char* beginArgument = GASFnCall_Arg((char*)fnCall, 0);
+                        beginIndex = (int)GASValue_ToInt32(beginArgument, (char*)fnCall->Env);
                         char* endArgument = GASFnCall_Arg((char*)fnCall, 1);
                         endIndex = (int)GASValue_ToInt32(endArgument, (char*)fnCall->Env);
                     }
                     (*(void (**)(void*, long long, long long))(*(char**)unk08 + 0x2F0))(unk08, beginIndex, endIndex);
                 }
-                v3 = GRefCountNTSImpl_Release(unk08);
+                dropResult = GRefCountNTSImpl_Release(unk08);
             } else {
                 if (--focusedProxy->unk00 == 0)
-                    v3 = ((char (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, focusedProxy);
+                    dropResult = ((char (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, focusedProxy);
                 *focusedSlot = 0;
             }
         }
     }
-    return v3;
+    return dropResult;
 }

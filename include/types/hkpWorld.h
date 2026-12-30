@@ -178,7 +178,7 @@ struct hkpWorld : public hkReferencedObject {
     SKD_METHOD void removePhantomBatch(long long* ents, unsigned n); // sub_140b56780
     SKD_METHOD unsigned long long* CastRay(void* input /* src: GUESS (medium) */, void* output /* src: GUESS (medium) */); // sub_140b598c0
     SKD_METHOD void* addConstraint(void* item__p);      // sub_140b55940
-    SKD_METHOD void getPenetrations(void* a2__p, hkpCollisionInput* a3, hkpCdBodyPairCollector* collector /* src: GUESS (low) */); // sub_140b5a960
+    SKD_METHOD void getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: GUESS (high) */, hkpCdBodyPairCollector* collector /* src: GUESS (low) */); // sub_140b5a960
 };
 
 static_assert(sizeof(hkpWorld) == 0x430, "hkpWorld layout");

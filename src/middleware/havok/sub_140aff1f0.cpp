@@ -10,14 +10,14 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140aff1f0(hkbCharacterControllerSceneModifier* a1, char a2) {
-    hkbCharacterControllerSceneModifier* self = a1;
+extern "C" void* sub_140aff1f0(hkbCharacterControllerSceneModifier* node /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkbCharacterControllerSceneModifier* self = node;
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x28);
-        return a1;
+    if ((deleteFlags & 1) == 0)
+        return node;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(node, 0x28);
+        return node;
     }
     unsigned short w = self->memSizeAndFlags;
     unsigned int sz;
@@ -27,6 +27,6 @@ extern "C" void* sub_140aff1f0(hkbCharacterControllerSceneModifier* a1, char a2)
         sz = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, sz);
-    return a1;
+    obj->blockFree(node, sz);
+    return node;
 }

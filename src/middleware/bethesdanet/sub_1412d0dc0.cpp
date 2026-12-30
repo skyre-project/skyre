@@ -43,13 +43,14 @@ struct TempHolder {
 };
 }  // namespace
 
-extern "C" void* sub_1412d0dc0(Struct_1412d0dc0_a1* a1) {
-    Struct_1412d0dc0_v2* v2 = (Struct_1412d0dc0_v2*)g_bnet_ModDetails_dtor_pItem(0xCE0);
-    v2->unk00 = vtbl_141ae1758;
-    __int64* rsi = (__int64*)&v2->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412d0dc0(Struct_1412d0dc0_a1* source /* src: GUESS (medium) */) {
+    Struct_1412d0dc0_v2* dest = (Struct_1412d0dc0_v2*)g_bnet_ModDetails_dtor_pItem(0xCE0);
+    dest->unk00 = vtbl_141ae1758;
+    __int64* rsi = (__int64*)&dest->unk08;
     rsi[0] = 0;
     rsi[1] = 0;
-    __int64* rbx = (__int64*)&a1->unk08;
+    __int64* rbx = (__int64*)&source->unk08;
     if (rsi != rbx) {
         __int64 rcx = *rbx;
         if (rcx && rcx == (__int64)(rbx + 2)) {
@@ -74,8 +75,8 @@ extern "C" void* sub_1412d0dc0(Struct_1412d0dc0_a1* a1) {
             bnet_std_Functional_assign_d1d10(rsi, rbx);
         }
     }
-    bnet_CallbackParams_CallbackParams_MoveText((char*)&v2->unk78, (char*)&a1->unk78);
-    v2->unkCD8 = a1->unkCD8;
-    v2->unk00 = vtbl_141ae1778;
-    return v2;
+    bnet_CallbackParams_CallbackParams_MoveText((char*)&dest->unk78, (char*)&source->unk78);
+    dest->unkCD8 = source->unkCD8;
+    dest->unk00 = vtbl_141ae1778;
+    return dest;
 }

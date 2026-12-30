@@ -23,10 +23,10 @@ extern "C" char StringToNumber(double*, void*);  // 140d0dc20
 extern "C" char Scaleform_GFx_NumberUtil_IsNaN(double);  // 140d0d400
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char*, long long);  // 140d0dda0
 
-extern "C" bool sub_140d0dde0(GASValue* p1, GASEnvironment* environment /* src: GUESS (medium) */) {
-    char c = *(char*)p1;
+extern "C" bool sub_140d0dde0(GASValue* operand /* src: GUESS (high) */, GASEnvironment* environment /* src: GUESS (medium) */) {
+    char c = *(char*)operand;
     if (c == 5) {
-        Struct_140d0dde0_arr* arr = (Struct_140d0dde0_arr*)p1->unk08;
+        Struct_140d0dde0_arr* arr = (Struct_140d0dde0_arr*)operand->unk08;
         if (arr->unk18 != 0) {
             if ((unsigned char)environment->StringContext_SWFVersion > 6)
                 return true;
@@ -38,8 +38,8 @@ extern "C" bool sub_140d0dde0(GASValue* p1, GASEnvironment* environment /* src: 
             }
         }
     } else if (c == 3) {
-        double d = *(double*)&p1->unk08;
-        unsigned long long bits = (unsigned long long)p1->unk08;
+        double d = *(double*)&operand->unk08;
+        unsigned long long bits = (unsigned long long)operand->unk08;
         if ((bits & 0x7ff0000000000000ULL) != 0x7ff0000000000000ULL ||
             (bits & 0xfffffffffffffULL) == 0) {
             if (d != 0.0)
@@ -48,12 +48,12 @@ extern "C" bool sub_140d0dde0(GASValue* p1, GASEnvironment* environment /* src: 
         }
     } else {
         if (c == 4)
-            return *(int*)&p1->unk08 != 0;
+            return *(int*)&operand->unk08 != 0;
         if (c == 2)
-            return ((char*)p1)[8];
+            return ((char*)operand)[8];
         if (c != 6) {
             if (c == 7) {
-                return GASValue_ToASCharacter((char*)p1, (long long)environment) != 0;
+                return GASValue_ToASCharacter((char*)operand, (long long)environment) != 0;
             }
             if (c != 8) {
                 if (c != 0xb)
@@ -61,7 +61,7 @@ extern "C" bool sub_140d0dde0(GASValue* p1, GASEnvironment* environment /* src: 
                 return true;
             }
         }
-        return p1->unk08 != nullptr;
+        return operand->unk08 != nullptr;
     }
     return false;
 }

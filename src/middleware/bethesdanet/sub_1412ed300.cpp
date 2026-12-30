@@ -19,9 +19,9 @@ struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
 
-extern "C" unsigned sub_1412ed300(Struct_1412ed300_a1* a1) {
-    // retail: the functor is {lea 0x1417e16e8, a1} at rsp+0x28 (was an invented C++ class with a compiler vtable
+extern "C" unsigned sub_1412ed300(Struct_1412ed300_a1* array /* src: GUESS (medium) */) {
+    // retail: the functor is {lea 0x1417e16e8, array} at rsp+0x28 (was an invented C++ class with a compiler vtable
     // and no array pointer)
-    void* f[2] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)a1};
-    return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)f, a1->unk08, 8u);
+    void* f[2] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)array};
+    return BSTArrayBase_AddUninitialized((unsigned*)&array->unk10, (IAllocatorFunctor*)f, array->unk08, 8u);
 }

@@ -1803,7 +1803,7 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
     TagScope_1406e9d90 ts(tlsTagSlot, 0x75);
 
     unsigned local_res8[2];
-    long long playerRefAddr = 0, local_38 = 0;
+    long long playerRefAddr = 0, retainedRef = 0;
     local_res8[0] = *(long long*)&actorRef->dialogueItemTarget;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(local_res8, (char**)&playerRefAddr);
     Struct_1406e9d90_heldRef* acquiredRef = (Struct_1406e9d90_heldRef*)playerRefAddr;  // src: GUESS (medium) (copy of resolved handle target)
@@ -1813,13 +1813,13 @@ long long AIProcess::ProcessGreet(Actor* actorRef /* src: GUESS (low) */, TESTop
             p = playerRefAddr;
         if (p != 0) {
             _InterlockedExchangeAdd((long*)&((Struct_1406e9d90_p*)p)->unk28[0], 1);
-            local_38 = p;
+            retainedRef = p;
         }
     }
-    Struct_1406e9d90_heldRef* heldRef = (Struct_1406e9d90_heldRef*)local_38;  // src: GUESS (medium) (refcounted reference held for the call)
+    Struct_1406e9d90_heldRef* heldRef = (Struct_1406e9d90_heldRef*)retainedRef;  // src: GUESS (medium) (refcounted reference held for the call)
     actorRef->dialogueItemTarget = BSUntypedPointerHandle_16_10_hNull;
     this->topicToSay = (long long)processTarget;
-    DialogueItem* process = processTarget->CreateDialogueItem(actorRef, (Actor*)local_38, dialogueParam, 0, 0);  // src: GUESS (medium) (process object returned by sub_1403ef230)
+    DialogueItem* process = processTarget->CreateDialogueItem(actorRef, (Actor*)retainedRef, dialogueParam, 0, 0);  // src: GUESS (medium) (process object returned by sub_1403ef230)
     if (process == nullptr) {
         result = 0;
     } else {
@@ -3096,8 +3096,8 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
                     this->high->StartSpeech(responseItem, ref, target, payloadKey, flag);
                 }
 
-                HighProcessData* v2b = this->high;
-                if (v2b->greetTopic) {
+                HighProcessData* greetHigh = this->high;
+                if (greetHigh->greetTopic) {
                     if (!this->GetWaitingforLipFile()) {
                         DialogueItem_RunResult(this->high->greetTopic, 0, false);
                         DialogueItem_NextResponse(this->high->greetTopic);
@@ -3106,8 +3106,8 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
             }
 
             if (target && !TestBit32(ref->boolBits, 12)) {
-                HighProcessData* v2c = this->high;
-                v2c->greetingTimer = fAIGreetingTimer;
+                HighProcessData* timerHigh = this->high;
+                timerHigh->greetingTimer = fAIGreetingTimer;
             }
         }
     }

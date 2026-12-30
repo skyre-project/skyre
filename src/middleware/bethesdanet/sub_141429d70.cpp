@@ -13,12 +13,12 @@ static_assert(sizeof(Struct_141429d70_obj) == 0x18, "Struct_141429d70_obj layout
 extern "C" void bnet_JsonValue_FreeCallback(char* a);  // 1414261c0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-// Allocates a 16-byte {a,b} record copied from **a1 (or zeroed) and fills a2 = {rec, sub_1414261c0}.
-extern "C" void** sub_141429d70(void*** a1, void** a2) {
+// Allocates a 16-byte {a,b} record copied from **source (or zeroed) and fills out = {rec, sub_1414261c0}.
+extern "C" void** sub_141429d70(void*** source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     try {
         void** v;
-        if (*a1) {
-            Struct_141429d70_obj* obj = (Struct_141429d70_obj*)**a1;
+        if (*source) {
+            Struct_141429d70_obj* obj = (Struct_141429d70_obj*)**source;
             unsigned long long b = obj->unk08;
             unsigned long long c = obj->unk10;
             v = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
@@ -29,9 +29,9 @@ extern "C" void** sub_141429d70(void*** a1, void** a2) {
             v[0] = 0;
             v[1] = 0;
         }
-        a2[0] = v;
-        a2[1] = (void*)&bnet_JsonValue_FreeCallback;
-        return a2;
+        out[0] = v;
+        out[1] = (void*)&bnet_JsonValue_FreeCallback;
+        return out;
     } catch (...) {
         throw;
     }

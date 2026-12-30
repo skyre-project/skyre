@@ -11,16 +11,17 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
 // hkpMoppBvTreeShape base-chain teardown: resets vtables, releases owned shapes.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b41370(hkpMoppBvTreeShape* p) {
     *(void**)p = hkpMoppBvTreeShape_vftable;
     *(void**)&p->child = hkpSingleShapeContainer_vftable;
-    hkpShape* v2 = p->child.childShape;
-    if (v2)
-        hkReferencedObject_RemoveReference((RefObj*)v2);
+    hkpShape* childRef = p->child.childShape;
+    if (childRef)
+        hkReferencedObject_RemoveReference((RefObj*)childRef);
     *(void**)&p->child = hkpShapeContainer_vftable;
-    hkpMoppCode* v3 = p->code;
+    hkpMoppCode* codeRef = p->code;
     *(void**)p = hkMoppBvTreeShapeBase_vftable;
-    hkReferencedObject_RemoveReference((RefObj*)v3);
+    hkReferencedObject_RemoveReference((RefObj*)codeRef);
     *(void**)p = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

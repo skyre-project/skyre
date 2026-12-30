@@ -85,7 +85,7 @@ static_assert(sizeof(Struct_140c4bb00_a1) == 0x8, "Struct_140c4bb00_a1 layout");
 }
 extern "C" void* DAT_1420bce00;
 extern "C" long long hkContainerTempAllocator_Allocator_bufAlloc(long long a1, long long reqNumBytesInOut);
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);
 extern "C" long long hkaQuantizedAnimation_sampleFullPose_4bdb0(void* self, void* bonesOut, long long floatsOut, long long boneWeightsOut, long long floatWeightsOut, long long referencePose, long long referenceFloats, long long bonesScratch0, long long bonesScratch1, long long floatsScratch0, long long floatsScratch1, float a12, char useSlerp, int frameSteppingTolerance);
 // 140c4bdb0
 namespace {
@@ -101,11 +101,12 @@ struct HkAlloc {
 }
 
 // sub_140bfe6a0  name: hkaQuantizedAnimation::hkaQuantizedAnimation  // src: EXE (RTTI hkaQuantizedAnimation; stores its vtable into this last (constructor), in no vtable slot)
+// locals: src: GUESS (confidence: low) (named from their use)
 // hkaQuantizedAnimation ctor: sets vtable/fields, allocates+fills two 16B-element arrays, calls helpers, frees.
 char* hkaQuantizedAnimation::ctor(char* binding /* name src: FO4_PDB */, char* skeleton /* name src: FO4_PDB */, void* a4__p) {
     SKD_FN(140bfe6a0);
-    Q16* a4 = (Q16*)a4__p;
-    long long v7 = 0;
+    Q16* quantTemplate = (Q16*)a4__p;
+    long long secondBuf = 0;
     int sz;
     hkaAnimation_ctor((char*)this, ((Struct_140bfe6a0_binding*)binding)->unk18, skeleton);
     *(void**)this = hkaQuantizedAnimation_vftable;
@@ -114,81 +115,82 @@ char* hkaQuantizedAnimation::ctor(char* binding /* name src: FO4_PDB */, char* s
     *(unsigned int*)&this->data.capacityAndFlags = 0x80000000;
 
     int n1 = ((Struct_140bfe6a0_skeleton*)skeleton)->unk30;
-    long long v9 = n1;
-    int v8 = n1;
-    char* v10;
+    long long firstCount = n1;
+    int firstCap = n1;
+    char* frameBuf;
     if (n1) {
         sz = 0x10 * n1;
-        v10 = (char*)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&sz);
-        v8 = sz / 16;
+        frameBuf = (char*)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&sz);
+        firstCap = sz / 16;
     } else {
-        v10 = 0;
+        frameBuf = 0;
     }
-    Arr v23;
-    v23.p = v10;
-    v23.cap = 0x80000000;
-    v23.n = v9;
-    if (v8) v23.cap = v8;
-    long long c = v9;
-    if ((int)v9 > 0) {
-        char* p = v10;
+    Arr firstArr;
+    firstArr.p = frameBuf;
+    firstArr.cap = 0x80000000;
+    firstArr.n = firstCount;
+    if (firstCap) firstArr.cap = firstCap;
+    long long c = firstCount;
+    if ((int)firstCount > 0) {
+        char* p = frameBuf;
         do {
-            if (p) *(Q16*)p = *a4;
+            if (p) *(Q16*)p = *quantTemplate;
             p += 16;
             --c;
         } while (c);
     }
 
     int n2 = ((Struct_140bfe6a0_skeleton*)skeleton)->unk60;
-    long long v15 = n2;
-    int v14 = n2;
+    long long secondCount = n2;
+    int secondCap = n2;
     if (n2) {
         sz = 0x10 * n2;
-        v7 = (long long)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&sz);
-        v14 = sz / 16;
+        secondBuf = (long long)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&sz);
+        secondCap = sz / 16;
     }
-    Arr v20;
-    v20.p = (void*)v7;
-    v20.n = v15;
-    v20.cap = 0x80000000;
-    if (v14) v20.cap = v14;
-    long long c2 = v15;
-    if ((int)v15 > 0) {
-        char* p2 = (char*)v7;
+    Arr secondArr;
+    secondArr.p = (void*)secondBuf;
+    secondArr.n = secondCount;
+    secondArr.cap = 0x80000000;
+    if (secondCap) secondArr.cap = secondCap;
+    long long c2 = secondCount;
+    if ((int)secondCount > 0) {
+        char* tailPtr = (char*)secondBuf;
         do {
-            if (p2) *(Q16*)p2 = *a4;
-            p2 += 16;
+            if (tailPtr) *(Q16*)tailPtr = *quantTemplate;
+            tailPtr += 16;
             --c2;
         } while (c2);
     }
 
-    char v26[88];
-    sub_140bfef30(v26, (char*)this);
-    hkaQuantizedAnimationBuilder_initialize(v26, binding, skeleton, &v23, &v20);
+    char builderState[88];
+    sub_140bfef30(builderState, (char*)this);
+    hkaQuantizedAnimationBuilder_initialize(builderState, binding, skeleton, &firstArr, &secondArr);
 
-    if (v20.cap >= 0) {
-        unsigned s = (v20.cap & 0x3fffffff) * 16;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree((void*)v7, s);
+    if (secondArr.cap >= 0) {
+        unsigned s = (secondArr.cap & 0x3fffffff) * 16;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree((void*)secondBuf, s);
     }
-    if (v23.cap >= 0) {
-        unsigned s = (v23.cap & 0x3fffffff) * 16;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(v10, s);
+    if (firstArr.cap >= 0) {
+        unsigned s = (firstArr.cap & 0x3fffffff) * 16;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(frameBuf, s);
     }
     return (char*)this;
 }
 
 // sub_140bfeaf0  name: hkaQuantizedAnimation::hkaQuantizedAnimation  // src: EXE (RTTI hkaQuantizedAnimation; stores its vtable into this last (constructor), in no vtable slot)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // hkaQuantizedAnimation ctor: init base/members, run two sub-inits, release two arrays via allocator vtable.
 char* hkaQuantizedAnimation::ctor_feaf0(char* binding /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, char* transformParamsPerTrack /* name src: FO4_PDB */, char* floatParamsPerTrack /* name src: FO4_PDB */) {
     SKD_FN(140bfeaf0);
-    char v12[56];
+    char builderState[56];
     ((void (*)(char* a, char* b, int))hkaAnimation_ctor)((char*)this, ((Struct_140bfeaf0_binding*)binding)->unk18, skeleton);
     *(void**)this = hkaQuantizedAnimation_vftable;
     this->data.data = nullptr;
     this->data.size = 0;
     *(unsigned int*)&this->data.capacityAndFlags = 0x80000000u;
-    sub_140bfef30(v12, (char*)this);
-    ((void (*)(char* a, char* b, long long c, char* d, char* e))hkaQuantizedAnimationBuilder_initialize)(v12, binding, skeleton, transformParamsPerTrack, floatParamsPerTrack);
+    sub_140bfef30(builderState, (char*)this);
+    ((void (*)(char* a, char* b, long long c, char* d, char* e))hkaQuantizedAnimationBuilder_initialize)(builderState, binding, skeleton, transformParamsPerTrack, floatParamsPerTrack);
     ReleaseArr(transformParamsPerTrack);
     ReleaseArr(floatParamsPerTrack);
     return (char*)this;
@@ -227,66 +229,66 @@ void hkaQuantizedAnimation::swizzleEndian32(unsigned char* p, int count) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c4bb00: allocates 4 temporary Havok buffers, invokes sub_140c4bdb0, and frees the buffers.
 // static
-void hkaQuantizedAnimation::sampleFullPose(void* a1__p, void* a2__p, __int64 floatsOut /* src: GUESS (medium) */, __int64 boneWeightsOut /* src: GUESS (medium) */, __int64 floatWeightsOut /* src: GUESS (medium) */, __int64 referencePose /* src: GUESS (medium) */, __int64 referenceFloats /* src: GUESS (medium) */, float a8, char useSlerp /* src: GUESS (medium) */, float a10) {
+void hkaQuantizedAnimation::sampleFullPose(void* a1__p, void* a2__p, __int64 floatsOut /* src: GUESS (medium) */, __int64 boneWeightsOut /* src: GUESS (medium) */, __int64 floatWeightsOut /* src: GUESS (medium) */, __int64 referencePose /* src: GUESS (medium) */, __int64 referenceFloats /* src: GUESS (medium) */, float sampleTime /* src: GUESS (medium) */, char useSlerp /* src: GUESS (medium) */, float blendWeight /* src: GUESS (medium) */) {
     SKD_FN(140c4bb00);
-    Struct_140c4bb00_a1* a1 = (Struct_140c4bb00_a1*)a1__p;
+    Struct_140c4bb00_a1* anim = (Struct_140c4bb00_a1*)a1__p;
     Opaque_140c4bb00_a2* bonesOut = (Opaque_140c4bb00_a2*)a2__p;
     HkAlloc* mem = (HkAlloc*)&hkContainerTempAllocator_s_alloc;
 
-    int n1 = (a1->unk02 + 3) & ~3;
-    __int64 p1;
+    int n1 = (anim->unk02 + 3) & ~3;
+    __int64 poseBuf;
     if (n1) {
         int bytes1 = n1 * 0x30;
-        p1 = mem->bufAlloc(&bytes1);
+        poseBuf = mem->bufAlloc(&bytes1);
         n1 = bytes1 / 0x30;
     } else {
-        p1 = 0;
+        poseBuf = 0;
     }
     int cap1 = n1 ? n1 : (int)0x80000000;
 
-    int n2 = (a1->unk02 + 3) & ~3;
-    __int64 p2;
+    int n2 = (anim->unk02 + 3) & ~3;
+    __int64 weightBuf;
     if (n2) {
         int bytes2 = n2 * 0x30;
-        p2 = mem->bufAlloc(&bytes2);
+        weightBuf = mem->bufAlloc(&bytes2);
         n2 = bytes2 / 0x30;
     } else {
-        p2 = 0;
+        weightBuf = 0;
     }
     int cap2 = n2 ? n2 : (int)0x80000000;
 
-    int n3 = (a1->unk04 + 3) & ~3;
-    __int64 p3;
+    int n3 = (anim->unk04 + 3) & ~3;
+    __int64 floatBuf;
     if (n3) {
         int bytes3 = n3 * 4;
-        p3 = mem->bufAlloc(&bytes3);
+        floatBuf = mem->bufAlloc(&bytes3);
         n3 = bytes3 / 4;
     } else {
-        p3 = 0;
+        floatBuf = 0;
     }
     int cap3 = n3 ? n3 : (int)0x80000000;
 
-    int n4 = (a1->unk04 + 3) & ~3;
-    __int64 p4 = 0;
+    int n4 = (anim->unk04 + 3) & ~3;
+    __int64 floatWeightBuf = 0;
     if (n4) {
         int bytes4 = n4 * 4;
-        p4 = mem->bufAlloc(&bytes4);
+        floatWeightBuf = mem->bufAlloc(&bytes4);
         n4 = bytes4 / 4;
     }
     int cap4 = n4 ? n4 : (int)0x80000000;
 
-    hkaQuantizedAnimation_sampleFullPose_4bdb0(a1, bonesOut, floatsOut, boneWeightsOut, floatWeightsOut, referencePose, referenceFloats, p1, p2, p3, p4, a8, useSlerp, *(int*)&a10);
+    hkaQuantizedAnimation_sampleFullPose_4bdb0(anim, bonesOut, floatsOut, boneWeightsOut, floatWeightsOut, referencePose, referenceFloats, poseBuf, weightBuf, floatBuf, floatWeightBuf, sampleTime, useSlerp, *(int*)&blendWeight);
 
     if (cap4 >= 0) {
-        mem->bufFree(p4, (cap4 & 0x3FFFFFFF) * 4);
+        mem->bufFree(floatWeightBuf, (cap4 & 0x3FFFFFFF) * 4);
     }
     if (cap3 >= 0) {
-        mem->bufFree(p3, (cap3 & 0x3FFFFFFF) * 4);
+        mem->bufFree(floatBuf, (cap3 & 0x3FFFFFFF) * 4);
     }
     if (cap2 >= 0) {
-        mem->bufFree(p2, (cap2 & 0x3FFFFFFF) * 0x30);
+        mem->bufFree(weightBuf, (cap2 & 0x3FFFFFFF) * 0x30);
     }
     if (cap1 >= 0) {
-        mem->bufFree(p1, (cap1 & 0x3FFFFFFF) * 0x30);
+        mem->bufFree(poseBuf, (cap1 & 0x3FFFFFFF) * 0x30);
     }
 }

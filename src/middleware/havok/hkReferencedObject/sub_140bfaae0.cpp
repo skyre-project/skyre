@@ -4,10 +4,10 @@
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 
-extern "C" void sub_140bfaae0(RefObj** a1, hkReferencedObject* a2) {
-    if (a2)
-        a2->AddReference();
+extern "C" void sub_140bfaae0(RefObj** a1, hkReferencedObject* newRef /* src: GUESS (high) */) {
+    if (newRef)
+        newRef->AddReference();
     if (*a1)
         hkReferencedObject_RemoveReference(*a1);
-    *a1 = (RefObj*)a2;
+    *a1 = (RefObj*)newRef;
 }

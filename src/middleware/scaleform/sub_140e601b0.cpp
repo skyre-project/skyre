@@ -18,10 +18,10 @@ struct Struct_140e601b0_self {
 static_assert(sizeof(Struct_140e601b0_self) == 0x40, "Struct_140e601b0_self layout");
 }
 
-extern "C" long long sub_140e601b0(void* a1, void** text, unsigned int version);
+extern "C" long long sub_140e601b0(void* node, void** text, unsigned int version);
 
-extern "C" long long sub_140e601b0(void* a1, void** text, unsigned int version) {
-    Struct_140e601b0_self* self = (Struct_140e601b0_self*)a1;
+extern "C" long long sub_140e601b0(void* node /* src: GUESS (medium) */, void** text, unsigned int version) {
+    Struct_140e601b0_self* self = (Struct_140e601b0_self*)node;
     void** ar = text;
     long long result;
     unsigned long long i;

@@ -107,10 +107,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" void hkbWorld_beginStepMultithreaded(void* a1, float a2, void* rec, void* tls);  // 140ad9dc0
 extern "C" unsigned char hkbWorld_getMoreJobsMultithreaded(void* a1, void* a3, void* tls);  // 140ad9e20
-extern "C" void hkJobQueue_processAllJobs(void* a3);  // 140bf9330
+extern "C" void hkJobQueue_processAllJobs(void* queue);  // 140bf9330
 
 struct Opaque_140ad9bf0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140ad9bf0(Opaque_140ad9bf0_a1* a1, float a2, hkJobQueue* queue /* src: LE_MAP */, hkJobThreadPool* a4 /* src: LE_MAP */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140ad9bf0(Opaque_140ad9bf0_a1* a1, float dt /* src: GUESS (medium) */, hkJobQueue* queue /* src: LE_MAP */, hkJobThreadPool* a4 /* src: LE_MAP */) {
     Struct_140ad9bf0_tv* tv = (Struct_140ad9bf0_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad9bf0_r8* r8 = (Struct_140ad9bf0_r8*)tv->unk08;
     if ((char*)r8 < (char*)tv->unk18) {
@@ -120,53 +121,53 @@ extern "C" void* sub_140ad9bf0(Opaque_140ad9bf0_a1* a1, float a2, hkJobQueue* qu
         r8->unk08 = t;
         tv->unk08 = &r8->unk18;
     }
-    hkbWorld_beginStepMultithreaded(a1, a2, r8, tv);
-    Struct_140ad9bf0_v11* v11 = (Struct_140ad9bf0_v11*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad9bf0_p* p = (Struct_140ad9bf0_p*)v11->unk08;
-    if ((char*)p < (char*)v11->unk18) {
+    hkbWorld_beginStepMultithreaded(a1, dt, r8, tv);
+    Struct_140ad9bf0_v11* monStage = (Struct_140ad9bf0_v11*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140ad9bf0_p* p = (Struct_140ad9bf0_p*)monStage->unk08;
+    if ((char*)p < (char*)monStage->unk18) {
         p->unk00 = "Ststage1";
         unsigned long long t = __rdtsc();
         p->unk08 = t;
-        v11->unk08 = &p->unk10;
+        monStage->unk08 = &p->unk10;
     }
     int ebx = 0;
-    Struct_140ad9bf0_v15* v15 = 0;
-    if (hkbWorld_getMoreJobsMultithreaded(a1, queue, v11)) {
+    Struct_140ad9bf0_v15* stageRec = 0;
+    if (hkbWorld_getMoreJobsMultithreaded(a1, queue, monStage)) {
         for (;;) {
             a4->processAllJobs(queue, 0x15);
             hkJobQueue_processAllJobs(queue);
             a4->waitForCompletion();
             if (++ebx == 1) {
-                v15 = (Struct_140ad9bf0_v15*)TlsGetValue(hkMonitorStream_m_instance);
-                Struct_140ad9bf0_q* q = (Struct_140ad9bf0_q*)v15->unk08;
-                if ((char*)q < (char*)v15->unk18) {
+                stageRec = (Struct_140ad9bf0_v15*)TlsGetValue(hkMonitorStream_m_instance);
+                Struct_140ad9bf0_q* q = (Struct_140ad9bf0_q*)stageRec->unk08;
+                if ((char*)q < (char*)stageRec->unk18) {
                     *(const char**)q = "Ststage2";
                     unsigned long long t = __rdtsc();
                     q->unk08 = t;
-                    v15->unk08 = ((Struct_140ad9bf0_q_2*)q)->unk10;
+                    stageRec->unk08 = ((Struct_140ad9bf0_q_2*)q)->unk10;
                 }
             } else if (ebx == 2) {
-                v15 = (Struct_140ad9bf0_v15*)TlsGetValue(hkMonitorStream_m_instance);
-                Struct_140ad9bf0_q* q = (Struct_140ad9bf0_q*)v15->unk08;
-                if ((char*)q < (char*)v15->unk18) {
+                stageRec = (Struct_140ad9bf0_v15*)TlsGetValue(hkMonitorStream_m_instance);
+                Struct_140ad9bf0_q* q = (Struct_140ad9bf0_q*)stageRec->unk08;
+                if ((char*)q < (char*)stageRec->unk18) {
                     *(const char**)q = "Ststage3";
                     unsigned long long t = __rdtsc();
                     q->unk08 = t;
-                    v15->unk08 = ((Struct_140ad9bf0_q_2*)q)->unk10;
+                    stageRec->unk08 = ((Struct_140ad9bf0_q_2*)q)->unk10;
                 }
             }
-            if (!hkbWorld_getMoreJobsMultithreaded(a1, queue, v15))
+            if (!hkbWorld_getMoreJobsMultithreaded(a1, queue, stageRec))
                 break;
         }
     }
     void* result = TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad9bf0_v19* v19 = (Struct_140ad9bf0_v19*)result;
-    Struct_140ad9bf0_s* s = (Struct_140ad9bf0_s*)v19->unk08;
-    if ((char*)s < (char*)v19->unk18) {
+    Struct_140ad9bf0_v19* endRec = (Struct_140ad9bf0_v19*)result;
+    Struct_140ad9bf0_s* s = (Struct_140ad9bf0_s*)endRec->unk08;
+    if ((char*)s < (char*)endRec->unk18) {
         s->unk00 = "lt";
         result = (void*)__rdtsc();
         s->unk08 = (unsigned int)(uintptr_t)result;
-        v19->unk08 = &s->unk10;
+        endRec->unk08 = &s->unk10;
     }
     return result;
 }

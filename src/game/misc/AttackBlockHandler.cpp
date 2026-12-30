@@ -141,7 +141,7 @@ struct Struct_1407b20d0_a3 {
 static_assert(sizeof(Struct_1407b20d0_a3) == 0x20, "Struct_1407b20d0_a3 layout");
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" char** ButtonEvent_Init(char* self, int a2, int a3, float a4, float a5);  // 140cfb060
+extern "C" char** ButtonEvent_Init(char* self, int deviceType, int buttonCode, float a4, float a5);  // 140cfb060
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
@@ -191,16 +191,17 @@ void* AttackBlockHandler::DeletingDtor(unsigned int freeFlag /* src: GUESS (medi
 }
 
 // sub_1407b24e0  name: AttackBlockHandler::HandleDualAttackEvent  // src: FO4_PDB (?HandleDualAttackEvent@AttackBlockHandler@@IEAAXAEBVButtonEvent@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.9, gap 5.2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407b24e0: state-machine dispatch on (buttonEvent+0x28, buttonEvent+0x2c) floats with a1+0x9c state word.
 char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* buttonEvent /* src: GUESS (low) */) {
     SKD_FN(1407b24e0);
     char result;  // src: GUESS (high)
-    ButtonEvent* a2c = buttonEvent;  // src: GUESS (medium)
+    ButtonEvent* pressEvent = buttonEvent;  // src: GUESS (medium)
     result = g_pPlayer->HasCastableSpell(0);
     if (result) {
         result = g_pPlayer->HasCastableSpell(1);
         if (result) {
-            if (a2c->value == 0.0f || a2c->heldDownSecs != 0.0f) {
+            if (pressEvent->value == 0.0f || pressEvent->heldDownSecs != 0.0f) {
                 result = AttackBlockHandler_HandleMagicEvent(this, buttonEvent, 0);
             } else {
                 PlayerCharacter* mgr = g_pPlayer;  // src: GUESS (low)
@@ -215,8 +216,8 @@ char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* buttonEvent /* src: 
             return result;
         }
     }
-    float inputX = a2c->value;  // src: GUESS (medium)
-    if (inputX != 0.0f && a2c->heldDownSecs == 0.0f) {
+    float inputX = pressEvent->value;  // src: GUESS (medium)
+    if (inputX != 0.0f && pressEvent->heldDownSecs == 0.0f) {
         result = PlayerControls_pInstance->DoAction(0x35, 2);
         // state 0 -> 3 transition; the 0x35 sub-call above is kept before the check
         if (*(int*)&this->unk7C[32] == 0) {
@@ -228,12 +229,12 @@ char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* buttonEvent /* src: 
         return result;
     }
     if (inputX != 0.0f) {
-        float inputY = a2c->heldDownSecs;  // src: GUESS (medium)
+        float inputY = pressEvent->heldDownSecs;  // src: GUESS (medium)
         if (*(int*)&this->unk7C[32] == 3 && inputY >= 0.0f)
             AttackBlockHandler_HandlePowerAttacks(this, inputY);
         return result;
     }
-    if (a2c->heldDownSecs >= 0.0f) {
+    if (pressEvent->heldDownSecs >= 0.0f) {
         result = PlayerControls_pInstance->DoAction(0x36, 2);
         if (*(int*)&this->unk7C[32] == 3) {
             *(long long*)&this->unk7C[32] = 0;

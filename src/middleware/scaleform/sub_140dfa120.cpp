@@ -20,10 +20,10 @@ extern "C" void GFxFontHandle_dtor(void* p);  // 140df9f10
 extern "C" char DAT_141a3c438[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140dfa120(GFxFontManager* a1) {
-    ((void**)a1)[0] = DAT_141a3c438;
+extern "C" void sub_140dfa120(GFxFontManager* self /* src: GUESS (high) */) {
+    ((void**)self)[0] = DAT_141a3c438;
 
-    int* p = (int*)a1->pIMECandidateFont;
+    int* p = (int*)self->pIMECandidateFont;
     if (p) {
         if ((*p)-- == 1) {
             GFxFontHandle_dtor(p);
@@ -32,13 +32,13 @@ extern "C" void sub_140dfa120(GFxFontManager* a1) {
         }
     }
 
-    volatile long* rc = (volatile long*)(((uintptr_t)a1->FontMapEntry & ~(uintptr_t)3) + 8);
+    volatile long* rc = (volatile long*)(((uintptr_t)self->FontMapEntry & ~(uintptr_t)3) + 8);
     if (_InterlockedExchangeAdd(rc, -1) == 1) {
         void* mm = GMemory_pGlobalHeap;
         ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (char*)rc - 8);
     }
 
-    int* q = (int*)a1->pEmptyFont;
+    int* q = (int*)self->pEmptyFont;
     if (q) {
         if ((*q)-- == 1) {
             GFxFontHandle_dtor(q);
@@ -47,21 +47,21 @@ extern "C" void sub_140dfa120(GFxFontManager* a1) {
         }
     }
 
-    Struct_140dfa120* arr = (Struct_140dfa120*)a1->CreatedFonts;
+    Struct_140dfa120* arr = (Struct_140dfa120*)self->CreatedFonts;
     if (arr) {
         unsigned long long idx = 0;
         unsigned long long n = arr->unk08 + 1;
         do {
-            char* base = (char*)a1->CreatedFonts;
+            char* base = (char*)self->CreatedFonts;
             if (((Struct_140dfa120_base*)((char*)base + idx))->unk10 != 0xFFFFFFFFFFFFFFFEull)
                 *(unsigned long long*)(base + idx + 0x10) = 0xFFFFFFFFFFFFFFFEull;
             idx += 0x18;
             --n;
         } while (n);
         void* mm = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, a1->CreatedFonts);
-        a1->CreatedFonts = 0;
+        ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, self->CreatedFonts);
+        self->CreatedFonts = 0;
     }
 
-    GRefCountImplCore_dtor_f3100((void**)a1);
+    GRefCountImplCore_dtor_f3100((void**)self);
 }

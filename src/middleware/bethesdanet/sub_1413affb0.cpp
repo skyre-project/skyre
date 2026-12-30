@@ -12,7 +12,7 @@ struct Struct_1413affb0_self {
 static_assert(sizeof(Struct_1413affb0_self) == 0x10, "Struct_1413affb0_self layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_af930(void* out, void* self8, void* a3, unsigned long long a4);  // 1413af930
+extern "C" void* bnet_std_Functional_ctor_af930(void* out, void* self8, void* a3, unsigned long long storageSize);  // 1413af930
 
 namespace {
 struct CbGuard {
@@ -24,9 +24,9 @@ struct CbGuard {
 };
 }
 
-extern "C" void* sub_1413affb0(Struct_1413affb0_self* self, void* out, void* a3, unsigned long long a4) {
+extern "C" void* sub_1413affb0(Struct_1413affb0_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CbGuard g;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_af930(&g, &self->unk08, a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_af930(&g, &self->unk08, buffer, room);
     ((unsigned long long*)out)[0] = functional[0];
     ((unsigned long long*)out)[1] = functional[1];
     functional[0] = 0;

@@ -14,10 +14,10 @@ struct Rec {
 };
 }
 // Releases an array of 0x20-byte records (element lists + buffer) in reverse order.
-extern "C" void sub_140dd70b0(void* a1, unsigned long long a2) {
-    if (!a2) return;
-    unsigned long long n = a2;
-    Rec* p = (Rec*)((char*)a1 + (a2 << 5) - 0x18);
+extern "C" void sub_140dd70b0(void* recordBase /* src: GUESS (medium) */, unsigned long long recordCount /* src: GUESS (medium) */) {
+    if (!recordCount) return;
+    unsigned long long n = recordCount;
+    Rec* p = (Rec*)((char*)recordBase + (recordCount << 5) - 0x18);
     do {
         unsigned long long cnt = p->count;
         unsigned long long i = 0;

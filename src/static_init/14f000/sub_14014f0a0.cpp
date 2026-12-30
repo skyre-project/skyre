@@ -34,9 +34,9 @@ extern "C" unsigned DAT_1420766cc;
 extern "C" void* DAT_1420766d8;
 extern "C" void* DAT_1420766e8;
 
-extern "C" bool sub_14014f0a0(Struct_14014f0a0_a1* a1, Struct_14014f0a0_a2* a2) {
-    unsigned a = a1->unk14;
-    unsigned b = a2->unk14;
+extern "C" bool sub_14014f0a0(Struct_14014f0a0_a1* formA /* src: GUESS (medium) */, Struct_14014f0a0_a2* formB /* src: GUESS (medium) */) {
+    unsigned a = formA->unk14;
+    unsigned b = formB->unk14;
     unsigned long long key = ((unsigned long long)(a >= b ? a : b) << 32) | (a >= b ? b : a);
     unsigned out;
     BSCRC32_CRC_8Bytes(&out, key);

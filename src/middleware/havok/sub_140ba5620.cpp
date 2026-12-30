@@ -26,16 +26,16 @@ extern "C" char DAT_1419fa4f8[];
 extern "C" char DAT_1419fa510[];
 extern "C" char DAT_1419fa528[];
 
-extern "C" hkpConstrainedSystemFilter* sub_140ba5620(hkpConstrainedSystemFilter* a1, char* a2) {
-    hkpCollisionFilter_ctor((char*)a1);
-    *(char**)&a1->otherFilter = a2;
-    (*(char**)a1) = hkpConstrainedSystemFilter_vftable;
-    ((Struct_140ba5620_a1*)a1)->unk10 = hkpConstrainedSystemFilter_vftable_10;
-    ((Struct_140ba5620_a1*)a1)->unk18 = hkpConstrainedSystemFilter_vftable_18;
-    ((Struct_140ba5620_a1*)a1)->unk20 = hkpConstrainedSystemFilter_vftable_20;
-    ((Struct_140ba5620_a1*)a1)->unk28 = hkpConstrainedSystemFilter_vftable_28;
-    ((Struct_140ba5620_a1*)a1)->unk48 = hkpConstrainedSystemFilter_vftable_48;
+extern "C" hkpConstrainedSystemFilter* sub_140ba5620(hkpConstrainedSystemFilter* self /* src: GUESS (high) */, char* a2) {
+    hkpCollisionFilter_ctor((char*)self);
+    *(char**)&self->otherFilter = a2;
+    (*(char**)self) = hkpConstrainedSystemFilter_vftable;
+    ((Struct_140ba5620_a1*)self)->unk10 = hkpConstrainedSystemFilter_vftable_10;
+    ((Struct_140ba5620_a1*)self)->unk18 = hkpConstrainedSystemFilter_vftable_18;
+    ((Struct_140ba5620_a1*)self)->unk20 = hkpConstrainedSystemFilter_vftable_20;
+    ((Struct_140ba5620_a1*)self)->unk28 = hkpConstrainedSystemFilter_vftable_28;
+    ((Struct_140ba5620_a1*)self)->unk48 = hkpConstrainedSystemFilter_vftable_48;
     if (a2)
         hkReferencedObject_AddReference(a2);
-    return a1;
+    return self;
 }

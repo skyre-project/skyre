@@ -21,36 +21,37 @@ extern "C" char DAT_1420bce08[];
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void hkpArrayAction_referenceBodies(hkpArrayAction* self);  // 140ca1be0
 
-extern "C" hkpArrayAction* sub_140ca1800(hkpArrayAction* a1, Struct_140ca1800_a2* a2, char* a3) {
-    *(int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = hkpAction_vftable_2;
-    a1->world = 0;
-    a1->island = 0;
-    *(char**)&a1->userData = a3;
-    hkStringPtr_ctor_a76c0((char*)&a1->name);
-    *(void**)a1 = hkpArrayAction_vftable;
-    a1->entities.data = 0;
-    a1->entities.size = 0;
-    a1->entities.capacityAndFlags = 0x80000000;
-    int cap = a1->entities.capacityAndFlags & 0x3fffffff;
-    if (cap < a2->unk08) {
-        if (a1->entities.capacityAndFlags >= 0) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkpArrayAction* sub_140ca1800(hkpArrayAction* action /* src: GUESS (medium) */, Struct_140ca1800_a2* bodyList /* src: GUESS (medium) */, char* userInfo /* src: GUESS (medium) */) {
+    *(int*)&action->memSizeAndFlags = 0x1ffff;
+    *(void**)action = hkpAction_vftable_2;
+    action->world = 0;
+    action->island = 0;
+    *(char**)&action->userData = userInfo;
+    hkStringPtr_ctor_a76c0((char*)&action->name);
+    *(void**)action = hkpArrayAction_vftable;
+    action->entities.data = 0;
+    action->entities.size = 0;
+    action->entities.capacityAndFlags = 0x80000000;
+    int cap = action->entities.capacityAndFlags & 0x3fffffff;
+    if (cap < bodyList->unk08) {
+        if (action->entities.capacityAndFlags >= 0) {
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(0, (unsigned)(8 * cap));
         }
-        int v9 = 8 * a2->unk08;
-        a1->entities.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v9);
-        a1->entities.capacityAndFlags = v9 / 8;
+        int bytesNeeded = 8 * bodyList->unk08;
+        action->entities.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&bytesNeeded);
+        action->entities.capacityAndFlags = bytesNeeded / 8;
     }
-    long long* dst = (long long*)a1->entities.data;
-    long long n = a2->unk08;
-    a1->entities.size = n;
-    long long* src = (long long*)a2->unk00;
+    long long* dst = (long long*)action->entities.data;
+    long long n = bodyList->unk08;
+    action->entities.size = n;
+    long long* src = (long long*)bodyList->unk00;
     if (n > 0) {
         do {
             *dst++ = *src++;
             --n;
         } while (n);
     }
-    hkpArrayAction_referenceBodies(a1);
-    return a1;
+    hkpArrayAction_referenceBodies(action);
+    return action;
 }

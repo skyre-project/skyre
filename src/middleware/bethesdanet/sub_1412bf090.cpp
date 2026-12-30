@@ -96,10 +96,10 @@ extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 14127
 extern "C" void FixedString_Append_71270(char* self, const char* text, unsigned long long length);  // 141271270
 extern "C" long long bnet_FixedVector_push_back_74a60(long long* self, long long* item);  // 141274a60
 extern "C" void* bnet_Buffer_Close_81c30(void** self);  // 141281c30
-extern "C" void* bnet_Buffer_dtor_81dd0(void** a1);  // 141281dd0
+extern "C" void* bnet_Buffer_dtor_81dd0(void** holder);  // 141281dd0
 extern "C" void* bnet_Buffer_Close_81e30(void** self);  // 141281e30
 extern "C" void bnet_SearchParams_Clear(char* self);  // 141281fb0
-extern "C" char* bnet_Optional_value_84170(char* a1);  // 141284170
+extern "C" char* bnet_Optional_value_84170(char* self);  // 141284170
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
@@ -117,7 +117,7 @@ extern "C" long long std_optional_dtor_c1fa0(long long* self);  // 1412c1fa0
 extern "C" void DestroyObject_c2570(void*** a);  // 1412c2570
 extern "C" long long bnet_FixedVector_push_back_c3b90(long long* self, long long text);  // 1412c3b90
 extern "C" unsigned int sub_1412e28b0();
-extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long key, long long filter, char** a4);  // 1412e6950
+extern "C" long long bnet_Mods_SearchPlayerContent(long long self, long long key, long long filter, char** factory);  // 1412e6950
 
 extern "C" void* vtbl_141ad1848[];
 extern "C" void* vtbl_141ad18c8[];
@@ -134,11 +134,12 @@ struct EHGuard {
 };
 }
 
-extern "C" int64_t sub_1412bf090(uint64_t** a1, const char* object /* src: GUESS (low) */, uint64_t a3, uint64_t a4, Struct_1412bf090_v9* callbackStorage) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int64_t sub_1412bf090(uint64_t** owner /* src: GUESS (low) */, const char* object /* src: GUESS (low) */, uint64_t a3, uint64_t limit /* src: GUESS (low) */, Struct_1412bf090_v9* callbackStorage) {
     EHGuard eh;
     int64_t result = -1;
 
-    if (*a1 && *((uint8_t*)*a1 + 0xA)) {
+    if (*owner && *((uint8_t*)*owner + 0xA)) {
         alignas(16) char req[0x5E0];
         alignas(16) char cb[0x500];
         char str_buf[0x60];
@@ -206,7 +207,7 @@ extern "C" int64_t sub_1412bf090(uint64_t** a1, const char* object /* src: GUESS
         if (!((Struct_1412bf090_req*)req)->unk28)
             ((Struct_1412bf090_req*)req)->unk28 = 1;
 
-        ((Struct_1412bf090_req*)req)->unk30 = a4;
+        ((Struct_1412bf090_req*)req)->unk30 = limit;
         if (!((Struct_1412bf090_req*)req)->unk38)
             ((Struct_1412bf090_req*)req)->unk38 = 1;
 
@@ -305,12 +306,12 @@ extern "C" int64_t sub_1412bf090(uint64_t** a1, const char* object /* src: GUESS
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             uint64_t* memory = (uint64_t*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
-            uint64_t* v21 = memory;
+            uint64_t* block = memory;
             temp_qword = (uint64_t)memory;
             if (memory) {
                 ((void* (*)(void*, void*)) & BSAsyncRequestBase_ctor)(memory, out_res);
-                *v21 = (uint64_t)vtbl_141ad1848;
-                uint64_t* rdi_ptr = v21 + 9;
+                *block = (uint64_t)vtbl_141ad1848;
+                uint64_t* rdi_ptr = block + 9;
                 rdi_ptr[7] = 0;
                 uint64_t unk38 = callbackStorage->unk38;
                 if (unk38) {
@@ -327,9 +328,9 @@ extern "C" int64_t sub_1412bf090(uint64_t** a1, const char* object /* src: GUESS
                     }
                 }
             } else {
-                v21 = nullptr;
+                block = nullptr;
             }
-            BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)v21);
+            BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)block);
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::SearchPlayerContent", 0, 0);
         }
 

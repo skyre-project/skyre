@@ -102,7 +102,7 @@ struct ProcessCollisionInput {
 };
 }
 
-extern "C" char* sub_140b35b10(char* a1, Struct_140b35b10_a2* a2, void* a3, Struct_140b35b10_a4* a4, void* a5, float a6, void* a7) {
+extern "C" char* sub_140b35b10(char* a1, Struct_140b35b10_a2* shapeA /* src: GUESS (medium) */, void* motionA /* src: GUESS (medium) */, Struct_140b35b10_a4* shapeB /* src: GUESS (medium) */, void* motionB /* src: GUESS (medium) */, float a6, void* penOut /* src: GUESS (medium) */) {
     ConvexListFilter clf;
     CollidableTemp bodyB;
     CollidableTemp bodyA;
@@ -124,8 +124,8 @@ extern "C" char* sub_140b35b10(char* a1, Struct_140b35b10_a2* a2, void* a3, Stru
     input.forceAcceptContactPoints = 0;
     input.dispatcher = a1;
 
-    bodyA.shape = a2;
-    bodyA.motion = a3;
+    bodyA.shape = shapeA;
+    bodyA.motion = motionA;
     bodyA.parent = nullptr;
     bodyA.shapeKey = 0xFFFFFFFF;
     bodyA.broadPhaseHandleType = 0;
@@ -139,8 +139,8 @@ extern "C" char* sub_140b35b10(char* a1, Struct_140b35b10_a2* a2, void* a3, Stru
     bodyA.handleFlags = 0;
     bodyA.ForceCollideOntoPpu = reinterpret_cast<char*>(&bodyA) - reinterpret_cast<char*>(&bodyA.handleId);
 
-    bodyB.motion = a5;
-    bodyB.shape = a4;
+    bodyB.motion = motionB;
+    bodyB.shape = shapeB;
     bodyB.parent = nullptr;
     bodyB.shapeKey = 0xFFFFFFFF;
     bodyB.broadPhaseHandleType = 0;
@@ -154,12 +154,12 @@ extern "C" char* sub_140b35b10(char* a1, Struct_140b35b10_a2* a2, void* a3, Stru
     bodyB.ForceCollideOntoPpu = reinterpret_cast<char*>(&bodyB) - reinterpret_cast<char*>(&bodyB.handleId);
     bodyB.handleFlags = 0;
 
-    int64_t typeB = *(int32_t*)&a4->unk18;
-    int64_t typeA = *(int32_t*)&a2->unk18;
+    int64_t typeB = *(int32_t*)&shapeB->unk18;
+    int64_t typeA = *(int32_t*)&shapeA->unk18;
     uint8_t agentIdx = *reinterpret_cast<uint8_t*>(a1 + (typeA << 5) + typeB + 0x2B0);
     typedef void(__fastcall * GetPenetrationsFn)(CollidableTemp*, CollidableTemp*, ProcessCollisionInput*, void*);
     GetPenetrationsFn fn = *(GetPenetrationsFn*)&((Struct_140b35b10_a1_el*)((Struct_140b35b10_a1_h*)a1)->unkAC0)[agentIdx].unk00[0];
-    fn(&bodyA, &bodyB, &input, a7);
+    fn(&bodyA, &bodyB, &input, penOut);
 
     clf.vftable = vtbl_141820b98;
     return hkpRayCollidableFilter_dtor_3cef0(reinterpret_cast<char*>(&ncf));

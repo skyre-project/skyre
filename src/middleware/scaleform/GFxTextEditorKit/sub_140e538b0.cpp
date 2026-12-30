@@ -8,8 +8,8 @@ extern "C" void GFxTextEditorKit_SetCursorPos(void* self, unsigned long long cur
 extern "C" long long GFxTextDocView_SetSelection(void* obj, unsigned long long a2, unsigned long long a3);  // 140e4fe30
 
 // +0x88 is a flag byte not covered by the inferred layout, so it is accessed by offset.
-extern "C" long long sub_140e538b0(GFxTextEditorKit* self /* src: GUESS (medium) */, u64 arg2 /* src: GUESS (low) */, u64 cursor /* src: GUESS (low) */) {
+extern "C" long long sub_140e538b0(GFxTextEditorKit* self /* src: GUESS (medium) */, u64 anchor /* src: GUESS (low) */, u64 cursor /* src: GUESS (low) */) {
     if ((self->Flags & 1) == 0 || (self->Flags & 2) != 0)
         GFxTextEditorKit_SetCursorPos(self, cursor, (self->Flags & 2) != 0);
-    return GFxTextDocView_SetSelection(*(void**)&self->pDocView, arg2, cursor);
+    return GFxTextDocView_SetSelection(*(void**)&self->pDocView, anchor, cursor);
 }

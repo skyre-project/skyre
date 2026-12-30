@@ -6,20 +6,20 @@ extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" char DAT_1419c0800[];
 extern "C" char DAT_1419df890[];
 
-extern "C" hkbModifierWrapper* sub_140b07300(hkbModifierWrapper* a1) {
-    *(int*)&a1->memSizeAndFlags = 0x1ffff;
-    a1->variableBindingSet = 0;
-    a1->cachedBindables.data = 0;
-    a1->cachedBindables.size = 0;
-    a1->cachedBindables.capacityAndFlags = 0x80000000;
-    a1->areBindablesCached = 0;
-    *(void**)a1 = hkbNode_vftable;
-    *(void**)&a1->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&a1->name);
-    a1->id = 0xffff;
-    a1->cloneState = 0;
-    a1->enable = 1;
-    *(void**)a1 = hkbModifierWrapper_vftable;
-    a1->modifier = 0;
-    return a1;
+extern "C" hkbModifierWrapper* sub_140b07300(hkbModifierWrapper* self /* src: GUESS (high) */) {
+    *(int*)&self->memSizeAndFlags = 0x1ffff;
+    self->variableBindingSet = 0;
+    self->cachedBindables.data = 0;
+    self->cachedBindables.size = 0;
+    self->cachedBindables.capacityAndFlags = 0x80000000;
+    self->areBindablesCached = 0;
+    *(void**)self = hkbNode_vftable;
+    *(void**)&self->userData = 0;
+    hkStringPtr_ctor_a76c0((char*)&self->name);
+    self->id = 0xffff;
+    self->cloneState = 0;
+    self->enable = 1;
+    *(void**)self = hkbModifierWrapper_vftable;
+    self->modifier = 0;
+    return self;
 }

@@ -74,6 +74,7 @@ extern "C" char* hkbFootIkDriver_getInternalLegData(char* a);  // 140ad4290
 extern "C" void setFootIkControls(void* self, void* output, void* legs, unsigned int numLegs);  // 140b27890
 
 struct Opaque_140b0a8d0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_140b0a8d0(hkbFootIkControlsModifier* self, char** context /* name src: FO4_PDB */, Opaque_140b0a8d0_a3* inOut /* name src: FO4_PDB */) {
     Struct_140b0a8d0_Value* Value = (Struct_140b0a8d0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b0a8d0_v7* unk08 = (Struct_140b0a8d0_v7*)Value->unk08;
@@ -82,14 +83,14 @@ extern "C" uint64_t* sub_140b0a8d0(hkbFootIkControlsModifier* self, char** conte
         unk08->unk08 = __rdtsc();
         Value->unk08 = (uint64_t)&unk08->unk10;
     }
-    void* v9 = 0;
-    unsigned int v10 = 0;
+    void* legData = 0;
+    unsigned int legCount = 0;
     char* footIkDriver = ((Struct_140b0a8d0_context*)(*context))->unk40;
     if (footIkDriver) {
-        v9 = *(void**)hkbFootIkDriver_getInternalLegData(footIkDriver);
-        v10 = ((Struct_140b0a8d0_ret*)(hkbFootIkDriver_getInternalLegData(footIkDriver)))->unk08;
+        legData = *(void**)hkbFootIkDriver_getInternalLegData(footIkDriver);
+        legCount = ((Struct_140b0a8d0_ret*)(hkbFootIkDriver_getInternalLegData(footIkDriver)))->unk08;
     }
-    setFootIkControls(self, inOut, v9, v10);
+    setFootIkControls(self, inOut, legData, legCount);
     Struct_140b0a8d0_result* result = (Struct_140b0a8d0_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b0a8d0_result* monitorStream = result;
     Struct_140b0a8d0_v14* monitorEntry = (Struct_140b0a8d0_v14*)result->unk08;

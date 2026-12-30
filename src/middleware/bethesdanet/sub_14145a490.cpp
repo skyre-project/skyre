@@ -44,12 +44,12 @@ __forceinline void releaseSlots(void** s) {
 }
 }
 
-extern "C" void sub_14145a490(Struct_14145a490_a1* a1) {
-    sub_1413bc3d0(&a1->unk9C0);
-    releaseSlots((void**)&a1->unk960);
-    releaseSlots((void**)&a1->unk918);
-    releaseSlots((void**)&a1->unk8D0);
-    releaseSlots((void**)&a1->unk888);
-    releaseSlots((void**)&a1->unk808);
-    releaseSlots(&((Struct_14145a490_a1_2*)a1)->unk00);
+extern "C" void sub_14145a490(Struct_14145a490_a1* self /* src: GUESS (high) */) {
+    sub_1413bc3d0(&self->unk9C0);
+    releaseSlots((void**)&self->unk960);
+    releaseSlots((void**)&self->unk918);
+    releaseSlots((void**)&self->unk8D0);
+    releaseSlots((void**)&self->unk888);
+    releaseSlots((void**)&self->unk808);
+    releaseSlots(&((Struct_14145a490_a1_2*)self)->unk00);
 }

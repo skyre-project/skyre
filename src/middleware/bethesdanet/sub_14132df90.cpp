@@ -36,7 +36,7 @@ struct FuncImplNoAlloc {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_14132df90(Struct_14132df90_a1* a1, Struct_14132df90_a2* object /* src: GUESS (low) */) {
+extern "C" unsigned sub_14132df90(Struct_14132df90_a1* self /* src: GUESS (medium) */, Struct_14132df90_a2* object /* src: GUESS (low) */) {
     char* unk00 = object->unk00;
     unsigned result = 2;
     if (unk00) {
@@ -52,7 +52,7 @@ extern "C" unsigned sub_14132df90(Struct_14132df90_a1* a1, Struct_14132df90_a2* 
         BSTArrayHeapAllocator_Deallocate((void**)object);
         object->unk10 = 0;
     }
-    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08))
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08))
         return 5;
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v11 (f), class 25
     typedef FuncImplNoAlloc f_ff_t;
@@ -61,7 +61,7 @@ extern "C" unsigned sub_14132df90(Struct_14132df90_a1* a1, Struct_14132df90_a2* 
     f.a = (char*)object;
     f.r = &result;
     *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage
-    unsigned long long key = (*(unsigned long long (**)(char*, void*))(*(char**)a1 + 0x68))((char*)a1, &f);
+    unsigned long long key = (*(unsigned long long (**)(char*, void*))(*(char**)self + 0x68))((char*)self, &f);
     BSPlatform_BSAsyncRequestMap_Wait(key);
     return result;
 }

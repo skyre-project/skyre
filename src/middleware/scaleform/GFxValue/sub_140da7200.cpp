@@ -32,8 +32,8 @@ extern "C" void GASFnCall_ThisPtrError(char* a, char* b, ...);  // 140d0dd80
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" void GASRectangleObject_GetProperties_a8f10(char* self, char* strings, char* values);  // 140da8f10
-extern "C" long long GASRectangleObject_SetProperties_a9970(char* a1, void** a2, char* a3);  // 140da9970
-extern "C" long long GFxObject_GetPointProperties_af0a0(char* environment, char* a2, char* a3);  // 140daf0a0
+extern "C" long long GASRectangleObject_SetProperties_a9970(char* a1, void** a2, char* outputRect);  // 140da9970
+extern "C" long long GFxObject_GetPointProperties_af0a0(char* environment, char* targetObject, char* outputPair);  // 140daf0a0
 
 namespace {
 struct GASVal {
@@ -50,28 +50,29 @@ struct GASVal {
 };
 }
 
-extern "C" void sub_140da7200(GASFnCall* a1) {
-    if (a1->NArgs <= 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140da7200(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (fnCall->NArgs <= 0)
         return;
 
-    if (!GASFnCall_CheckThisPtr((void**)a1, 0x11)) {
-        GASFnCall_ThisPtrError((char*)a1, "Rectangle", 0, 0);
+    if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x11)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Rectangle", 0, 0);
         return;
     }
 
-    char* p = (char*)a1->ThisPtr;
+    char* p = (char*)fnCall->ThisPtr;
     char* obj = p ? (p - 0x20) : nullptr;
 
-    char* arg0 = GASFnCall_Arg(a1, 0);
-    Struct_140da7200_ptObj* ptObj = (Struct_140da7200_ptObj*)GASValue_ToObject(arg0, (long long*)a1->Env);
-    GASEnvironment* env = a1->Env;
+    char* pointArg = GASFnCall_Arg(fnCall, 0);
+    Struct_140da7200_ptObj* ptObj = (Struct_140da7200_ptObj*)GASValue_ToObject(pointArg, (long long*)fnCall->Env);
+    GASEnvironment* env = fnCall->Env;
 
     GASVal rect[4];
     if (!ptObj) {
         GASRectangleObject_GetProperties_a8f10(obj, (char*)(Struct_140db5180**)&env->StringContext_pContext, (char*)rect);
         rect[0].SetNumber(GASNumberUtil_NaN());
         rect[1].SetNumber(GASNumberUtil_NaN());
-        GASRectangleObject_SetProperties_a9970(obj, (void**)&a1->Env->StringContext_pContext, (char*)rect);
+        GASRectangleObject_SetProperties_a9970(obj, (void**)&fnCall->Env->StringContext_pContext, (char*)rect);
         return;
     }
 
@@ -81,21 +82,21 @@ extern "C" void sub_140da7200(GASFnCall* a1) {
     unsigned int objType = (*(unsigned int (**)(char*))(*(uintptr_t*)&ptObj->unk20 + 0x10))((char*)&ptObj->unk20);
     if (objType != 0x10 &&
         (pt[0].v.type == 0 || pt[0].v.type == 0xA || pt[1].v.type == 0 || pt[1].v.type == 0xA)) {
-        GASRectangleObject_GetProperties_a8f10(obj, (char*)&a1->Env->StringContext_pContext, (char*)rect);
+        GASRectangleObject_GetProperties_a8f10(obj, (char*)&fnCall->Env->StringContext_pContext, (char*)rect);
         rect[0].SetNumber(GASNumberUtil_NaN());
         rect[1].SetNumber(GASNumberUtil_NaN());
-        GASRectangleObject_SetProperties_a9970(obj, (void**)&a1->Env->StringContext_pContext, (char*)rect);
+        GASRectangleObject_SetProperties_a9970(obj, (void**)&fnCall->Env->StringContext_pContext, (char*)rect);
         return;
     }
 
-    GASRectangleObject_GetProperties_a8f10(obj, (char*)&a1->Env->StringContext_pContext, (char*)rect);
-    double x = GASValue_ToNumber(&pt[0].v, (char*)a1->Env);
-    double rx = GASValue_ToNumber(&rect[0].v, (char*)a1->Env);
+    GASRectangleObject_GetProperties_a8f10(obj, (char*)&fnCall->Env->StringContext_pContext, (char*)rect);
+    double x = GASValue_ToNumber(&pt[0].v, (char*)fnCall->Env);
+    double rx = GASValue_ToNumber(&rect[0].v, (char*)fnCall->Env);
     rect[0].SetNumber(x + rx);
 
-    double y = GASValue_ToNumber(&pt[1].v, (char*)a1->Env);
-    double ry = GASValue_ToNumber(&rect[1].v, (char*)a1->Env);
+    double y = GASValue_ToNumber(&pt[1].v, (char*)fnCall->Env);
+    double ry = GASValue_ToNumber(&rect[1].v, (char*)fnCall->Env);
     rect[1].SetNumber(y + ry);
 
-    GASRectangleObject_SetProperties_a9970(obj, (void**)&a1->Env->StringContext_pContext, (char*)rect);
+    GASRectangleObject_SetProperties_a9970(obj, (void**)&fnCall->Env->StringContext_pContext, (char*)rect);
 }

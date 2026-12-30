@@ -44,7 +44,7 @@ extern "C" void* FixedString_FixedString_Format_fff60(void* a1, int a2, __int64 
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 extern "C" char JsonWriter_BeginArray_Named(char* self, const char* text);  // 141300c80
-extern "C" char JsonWriter_BeginArray(char* a1);  // 141300d00
+extern "C" char JsonWriter_BeginArray(char* self);  // 141300d00
 extern "C" long long JsonWriter_EndArray(long long* writer);  // 141300d40
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" char JsonWriter_BeginObject_AsMember(char* self);  // 141301190

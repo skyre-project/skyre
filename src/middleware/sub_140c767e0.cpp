@@ -14,6 +14,7 @@ struct ArrData {
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c767e0(char* self, int alignment /* src: GUESS (low) */) {
     ArrData d;
     long long result = (*(long long (**)(char*))(*(char**)self + 0x40))(self);
@@ -24,10 +25,10 @@ extern "C" long long sub_140c767e0(char* self, int alignment /* src: GUESS (low)
     d.data = d.buf;
     char* data = d.data;
     if (alignment > 0x20) {
-        int v8 = alignment;
+        int reserveSize = alignment;
         if (alignment < 0x40)
-            v8 = 0x40;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &d, v8, 1);
+            reserveSize = 0x40;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &d, reserveSize, 1);
         data = d.data;
         size = d.size;
     }

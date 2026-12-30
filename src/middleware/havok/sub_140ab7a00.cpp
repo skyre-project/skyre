@@ -3,7 +3,8 @@
 #include "types/hkDisplaySerializeOStream.h"
 extern "C" long long hkOArchive_writeArrayGeneric(void* self, int* data, unsigned int size, int flag);  // 140ab7c30
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140ab7a00(hkDisplaySerializeOStream* self, int number /* src: GUESS (medium) */) {
-    int v3 = number;
-    return hkOArchive_writeArrayGeneric(self, &v3, 4u, 1);
+    int copy = number;
+    return hkOArchive_writeArrayGeneric(self, &copy, 4u, 1);
 }

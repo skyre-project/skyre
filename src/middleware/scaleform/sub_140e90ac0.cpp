@@ -13,7 +13,7 @@ struct Struct_140e90ac0_a1 {
 static_assert(sizeof(Struct_140e90ac0_a1) == 0x320, "Struct_140e90ac0_a1 layout");
 }
 
-extern "C" void* GArrayPagedBase_allocatePage_8eb40(char* vec, unsigned long long a2);  // 140e8eb40
+extern "C" void* GArrayPagedBase_allocatePage_8eb40(char* vec, unsigned long long page);  // 140e8eb40
 
 namespace {
 struct PagedU32Array {

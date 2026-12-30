@@ -9,6 +9,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
 // SideBar scalar deleting dtor: vtable reset, member teardown, optional free(this, 0xF8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140134c00(SideBar* self, unsigned char flags)
 {
     typedef void (*Free1)(void*);
@@ -16,14 +17,14 @@ extern "C" void* sub_140134c00(SideBar* self, unsigned char flags)
     ((long long*)self)[0] = (long long)SideBar_vftable;
     Sizing_mpSizer_DeleteAllChildren((char*)((long long*)self)[0xB]);
     vector_Tidy_0cf70((long long*)self + 0x1A);
-    long long v4 = ((long long*)self)[0xD];
-    if (v4) {
-        if ((unsigned long long)(8 * ((((long long*)self)[0xF] - v4) >> 3)) >= 0x1000) {
-            if ((unsigned long long)(v4 - *(long long*)(v4 - 8) - 8) > 0x1F)
+    long long slotBuffer = ((long long*)self)[0xD];
+    if (slotBuffer) {
+        if ((unsigned long long)(8 * ((((long long*)self)[0xF] - slotBuffer) >> 3)) >= 0x1000) {
+            if ((unsigned long long)(slotBuffer - *(long long*)(slotBuffer - 8) - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
-            v4 = *(long long*)(v4 - 8);
+            slotBuffer = *(long long*)(slotBuffer - 8);
         }
-        ((Free1)operator_delete_sized)((void*)v4);
+        ((Free1)operator_delete_sized)((void*)slotBuffer);
         ((long long*)self)[0xD] = 0;
         ((long long*)self)[0xE] = 0;
         ((long long*)self)[0xF] = 0;

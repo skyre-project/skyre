@@ -102,7 +102,7 @@ struct ContactEvent {
 };
 }  // namespace
 
-extern "C" void sub_140c87e50(Struct_140c87e50_a1* a1, __m128** a2, Struct_140c87e50_a3* a3, void* a4) {
+extern "C" void sub_140c87e50(Struct_140c87e50_a1* multiSphere /* src: GUESS (medium) */, __m128** triBody /* src: GUESS (medium) */, Struct_140c87e50_a3* input /* src: GUESS (medium) */, void* collector /* src: GUESS (medium) */) {
     Struct_140c87e50_tls* tls = (Struct_140c87e50_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c87e50_cur* cur = (Struct_140c87e50_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -111,10 +111,10 @@ extern "C" void sub_140c87e50(Struct_140c87e50_a1* a1, __m128** a2, Struct_140c8
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    __m128* triTransform = a2[2];
-    __m128* triShape = a2[0];
+    __m128* triTransform = triBody[2];
+    __m128* triShape = triBody[0];
     intptr_t i = 2;
-    Struct_140c87e50_msShape* msShape = (Struct_140c87e50_msShape*)a1->unk00;
+    Struct_140c87e50_msShape* msShape = (Struct_140c87e50_msShape*)multiSphere->unk00;
 
     __m128 t0 = triTransform[0];
     __m128 t1 = triTransform[1];
@@ -135,7 +135,7 @@ extern "C" void sub_140c87e50(Struct_140c87e50_a1* a1, __m128** a2, Struct_140c8
         --i;
     } while (i >= 0);
 
-    __m128* msTransform = (__m128*)a1->unk10;
+    __m128* msTransform = (__m128*)multiSphere->unk10;
     __m128* spheresSrc = (__m128*)&msShape->unk30;
     intptr_t numSpheres = msShape->unk20;
     __m128 transformedSpheres[8];
@@ -168,12 +168,12 @@ extern "C" void sub_140c87e50(Struct_140c87e50_a1* a1, __m128** a2, Struct_140c8
             HitOut hit;
             hkpCollideTriangleUtil_closestPointTriangle(curSphere, transformedTri, triFeature, &hit.normal, nullptr);
             float dist = hit.dist;
-            if (dist < radiusSum + a3->unk10) {
+            if (dist < radiusSum + input->unk10) {
                 __m128 triRadius = _mm_load_ss(&triShape[2].m128_f32[0]);
                 __m128 dVec = _mm_sub_ss(triRadius, _mm_set_ss(dist));
                 ContactEvent ev;
-                ev.bodyA = a1;
-                ev.bodyB = a2;
+                ev.bodyA = multiSphere;
+                ev.bodyB = triBody;
                 __m128 norm = hit.normal;
                 __m128 scaled = _mm_mul_ps(_mm_shuffle_ps(dVec, dVec, 0x00), norm);
                 __m128 normWithDepth = norm;
@@ -181,7 +181,7 @@ extern "C" void sub_140c87e50(Struct_140c87e50_a1* a1, __m128** a2, Struct_140c8
                 ev.pos = _mm_add_ps(scaled, *curSphere);
                 ev.sepNormal = normWithDepth;
                 ev.normal2 = normWithDepth;
-                (*(void (**)(void*, ContactEvent*))(*(char**)a4 + 8))(a4, &ev);
+                (*(void (**)(void*, ContactEvent*))(*(char**)collector + 8))(collector, &ev);
             }
             ++curSphere;
             ++origSphere;

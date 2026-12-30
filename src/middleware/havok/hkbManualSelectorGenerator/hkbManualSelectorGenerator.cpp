@@ -186,7 +186,7 @@ unsigned char hkbManualSelectorGenerator::Activate_034e0() {
 // sub_140b03500  name: hkbManualSelectorGenerator::Update  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of hkbNode; the name our header has for it from CommonLib; LE: update)
 // sub_140b03500: TtMSG::requestUpdateActiveNodes - trace record, index-change check, dirty flag, trace record.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* hkbManualSelectorGenerator::Update_03500(void* a2) {
+void* hkbManualSelectorGenerator::Update_03500(void* contextPtr /* src: GUESS (medium) */) {
     SKD_FN(140b03500);
     long long currentGeneratorIndex = (signed char)this->currentGeneratorIndex;
     this->currentGeneratorIndex = ((char (*)(void*))sub_140b03970)(this);
@@ -204,7 +204,7 @@ void* hkbManualSelectorGenerator::Update_03500(void* a2) {
     if ((int)currentGeneratorIndex != reloadedCurrentGeneratorIndex) {
         char* arr = (char*)this->generators.data;
         if (((long long*)arr)[currentGeneratorIndex] != ((long long*)arr)[(long long)(signed char)reloadedCurrentGeneratorIndex]) {
-            Struct_140b03500_obj* obj = (Struct_140b03500_obj*)*(char**)a2;
+            Struct_140b03500_obj* obj = (Struct_140b03500_obj*)*(char**)contextPtr;
             Struct_140b03500_p* p = (Struct_140b03500_p*)obj->unk58;
             p->unk12E = 1;
         }
@@ -223,11 +223,11 @@ void* hkbManualSelectorGenerator::Update_03500(void* a2) {
 }
 
 // sub_140b03710  name: hkbManualSelectorGenerator::isValid  // src: LE_MAP (?isValid@hkbManualSelectorGenerator@@UBE_NAAVhkStringPtr@@@Z, matched by vtable slot 0xa of hkbManualSelectorGenerator)
-char hkbManualSelectorGenerator::isValid_03710(void* a2) {
+char hkbManualSelectorGenerator::isValid_03710(void* error /* src: GUESS (high) */) {
     SKD_FN(140b03710);
     long long n = this->generators.size;
     if ((int)n == 0) {
-        hkStringPtr_ctor_a77f0(a2, (void*)"You must have at least one child generator.");
+        hkStringPtr_ctor_a77f0(error, (void*)"You must have at least one child generator.");
         return 0;
     }
     if ((int)n > 0) {
@@ -239,13 +239,13 @@ char hkbManualSelectorGenerator::isValid_03710(void* a2) {
             if (i >= n)
                 goto check_index;
         }
-        hkStringPtr_ctor_a77f0(a2, (void*)"At least one of the child generators is null.");
+        hkStringPtr_ctor_a77f0(error, (void*)"At least one of the child generators is null.");
         return 0;
     }
 check_index: {
     char v = (unsigned char)this->selectedGeneratorIndex;
     if (v < 0 || v >= (int)n) {
-        hkStringPtr_ctor_a77f0(a2, (void*)"The selected generator is out of range.");
+        hkStringPtr_ctor_a77f0(error, (void*)"The selected generator is out of range.");
         return 0;
     }
     return 1;
@@ -260,10 +260,10 @@ int hkbManualSelectorGenerator::UpdateSync_03820(char** contextPtr /* src: GUESS
     Struct_140b03820_v6* unk58 = (Struct_140b03820_v6*)character->unk58;
     long long idx = (signed char)(char)this->currentGeneratorIndex;
     Struct_140b03820_elem* elem = (Struct_140b03820_elem*)((char**)this->generators.data)[idx];
-    char* v7 = (char*)elem;
+    char* nodeRef = (char*)elem;
     if (elem->unk42 == 2)
-        v7 = hkbBehaviorGraph_getNodeClone_ce660((char*)unk58, (char*)elem);
-    int result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unk58->unkA0, v7, 0);
+        nodeRef = hkbBehaviorGraph_getNodeClone_ce660((char*)unk58, (char*)elem);
+    int result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unk58->unkA0, nodeRef, 0);
     ((Struct_140b03820_a3*)context)->unk89 = 1;
     char* unk98 = unk58->unk98;
     char* base = *(char**)unk98;

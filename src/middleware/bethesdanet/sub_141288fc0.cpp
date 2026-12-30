@@ -2,8 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void BSPlatform_CatalogItem_dtor(void* p);  // 1412893f0
 
-extern "C" void sub_141288fc0(long long* a1) {
-    long long last = a1[1];
-    for (long long i = a1[0]; i != last; i += 0x150)
+extern "C" void sub_141288fc0(long long* holder /* src: GUESS (medium) */) {
+    long long last = holder[1];
+    for (long long i = holder[0]; i != last; i += 0x150)
         BSPlatform_CatalogItem_dtor((void*)i);
 }

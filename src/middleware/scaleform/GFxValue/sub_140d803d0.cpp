@@ -2,8 +2,8 @@
 // sub_140d803d0: XOR-fold of qwords [+0x10..+0x50] followed by t ^ (t >> 7).
 #include <stdint.h>
 
-extern "C" unsigned __int64 sub_140d803d0(unsigned __int64* a1) {
-    unsigned __int64 s = a1[2] ^ a1[3] ^ a1[4] ^ a1[5] ^ a1[6] ^ a1[7] ^ a1[8] ^ a1[9] ^ a1[10];
-    unsigned __int64 t = a1[2] ^ a1[3] ^ a1[4] ^ a1[5] ^ a1[6] ^ a1[7] ^ a1[8] ^ a1[9] ^ a1[10];
+extern "C" unsigned __int64 sub_140d803d0(unsigned __int64* words /* src: GUESS (medium) */) {
+    unsigned __int64 s = words[2] ^ words[3] ^ words[4] ^ words[5] ^ words[6] ^ words[7] ^ words[8] ^ words[9] ^ words[10];
+    unsigned __int64 t = words[2] ^ words[3] ^ words[4] ^ words[5] ^ words[6] ^ words[7] ^ words[8] ^ words[9] ^ words[10];
     return t ^ (s >> 7);
 }

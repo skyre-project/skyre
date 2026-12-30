@@ -40,6 +40,7 @@ extern "C" void GFxValue_ReleaseManagedValue(GFxValue* a);  // 140cf6e60
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140cf4d20(GFxMovieRoot* self, GFxValue* pvalue, void* pstring) {
     GFxSprite* obj = self->pLevel0Movie;
     Struct_140cf4d20_v6* environment = (Struct_140cf4d20_v6*)((void* (*)(void*))obj->vtbl->vf1C)(obj);
@@ -48,14 +49,14 @@ extern "C" void sub_140cf4d20(GFxMovieRoot* self, GFxValue* pvalue, void* pstrin
     if ((pvalue->Type & 0x40) != 0)
         GFxValue_ReleaseManagedValue(pvalue);
     pvalue->Type = 0x85;
-    alignas(8) unsigned char v10_ff[0x20];  // frame_fix: retail frame object v10 (v10), class 20
+    alignas(8) unsigned char v10_ff[0x20];  // frame_fix: retail frame object stringValue (stringValue), class 20
     typedef char v10_ff_t[16];
-    v10_ff_t& v10 = *reinterpret_cast<v10_ff_t*>(v10_ff + 0x0);
-    v10[0] = 5;
-    ((Struct_140cf4d20_v10*)v10)->unk08 = (char*)stringNode;
+    v10_ff_t& stringValue = *reinterpret_cast<v10_ff_t*>(v10_ff + 0x0);
+    stringValue[0] = 5;
+    ((Struct_140cf4d20_v10*)stringValue)->unk08 = (char*)stringNode;
     ++stringNode->RefCount;
-    GFxMovieRoot_ASValue2GFxValue(self, environment, v10, pvalue);
-    GASValue_dtor(v10);
+    GFxMovieRoot_ASValue2GFxValue(self, environment, stringValue, pvalue);
+    GASValue_dtor(stringValue);
     if (--stringNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)stringNode);
 }

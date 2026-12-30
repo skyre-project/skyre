@@ -28,22 +28,22 @@ struct ArrData {
 };
 
 extern "C" void* DAT_14325bb10;
-extern "C" __int64 hkMemoryTracker_AppendBlock_Callback(__int64 a1, __int64 a2, bool isUsed, __int64 a4, ArrData* a5);  // 140ac23b0
+extern "C" __int64 hkMemoryTracker_AppendBlock_Callback(__int64 a1, __int64 second, bool isUsed, __int64 a4, ArrData* a5);  // 140ac23b0
 
 }  // namespace
-extern "C" uint8_t* sub_140ac22d0(Struct_140ac22d0_a1* a1, void* a2, uint64_t a3) {
+extern "C" uint8_t* sub_140ac22d0(Struct_140ac22d0_a1* self /* src: GUESS (medium) */, void* owner /* src: GUESS (medium) */, uint64_t target /* src: GUESS (medium) */) {
     ArrData arr;
     arr.data = nullptr;
     arr.size = 0;
     arr.capAndFlags = 0x80000000u;
 
     typedef int(__fastcall * VFunc60)(void*, void*, ArrData*);
-    VFunc60 fn = *(VFunc60*)&((Struct_140ac22d0_a2*)(*(char**)a2))->unk60[0];
-    int res = fn(a2, (void*)&hkMemoryTracker_AppendBlock_Callback, &arr);
+    VFunc60 fn = *(VFunc60*)&((Struct_140ac22d0_a2*)(*(char**)owner))->unk60[0];
+    int res = fn(owner, (void*)&hkMemoryTracker_AppendBlock_Callback, &arr);
     if (res == 1) {
         int cap = arr.capAndFlags;
         void* alloc = hkDefaultMemoryTrackerAllocator_s_allocator;
-        a1->unk00 = res;
+        self->unk00 = res;
         arr.size = 0;
         if (cap >= 0) {
             typedef void(__fastcall * FreeFn)(void*, void*, unsigned int);
@@ -53,16 +53,16 @@ extern "C" uint8_t* sub_140ac22d0(Struct_140ac22d0_a1* a1, void* a2, uint64_t a3
         uint64_t* p = arr.data;
         uint64_t* end = p + (long long)arr.size * 2;
         if (p < end) {
-            while (*p != a3) {
+            while (*p != target) {
                 p += 2;
                 if (p >= end)
                     goto not_found;
             }
-            a1->unk00 = 1;
+            self->unk00 = 1;
             goto cleanup;
         }
     not_found:
-        a1->unk00 = 0;
+        self->unk00 = 0;
     cleanup:
         int cap = arr.capAndFlags;
         void* alloc = hkDefaultMemoryTrackerAllocator_s_allocator;
@@ -72,5 +72,5 @@ extern "C" uint8_t* sub_140ac22d0(Struct_140ac22d0_a1* a1, void* a2, uint64_t a3
             (*(FreeFn*)(*(char**)alloc + 0x20))(alloc, arr.data, (cap & 0x3FFFFFFF) << 4);
         }
     }
-    return (uint8_t*)a1;
+    return (uint8_t*)self;
 }

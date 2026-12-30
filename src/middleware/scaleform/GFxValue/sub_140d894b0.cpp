@@ -74,6 +74,7 @@ struct ArgsB {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d894b0(GASFnCall* self /* src: GUESS (medium) */) {
     char* thisObj = (char*)self->ThisPtr;
     if (!thisObj || ((int (*)(char*))(*(void***)thisObj)[0x10 / 8])(thisObj) != 4) {
@@ -84,13 +85,13 @@ extern "C" void sub_140d894b0(GASFnCall* self /* src: GUESS (medium) */) {
     }
     Struct_140d894b0_v3* textFormatObject = 0;
     Struct_140d894b0_v4* thisPtr = (Struct_140d894b0_v4*)self->ThisPtr;
-    unsigned long long v5 = -1;
-    unsigned long long v6 = 0;
+    unsigned long long rangeEnd = -1;
+    unsigned long long rangeBegin = 0;
     if (self->NArgs >= 1) {
         double d = GASValue_ToNumber(GASFnCall_Arg((char*)self, 0), (char*)self->Env);
         double clampedBegin = 0.0 > d ? 0.0 : d;  // MAXSD xmm1(0.0), xmm0(d)
         if (!(clampedBegin < 0.0))
-            v6 = (unsigned)(long long)clampedBegin;
+            rangeBegin = (unsigned)(long long)clampedBegin;
     }
     int nArgs = self->NArgs;
     double endNumber;
@@ -107,20 +108,20 @@ extern "C" void sub_140d894b0(GASFnCall* self /* src: GUESS (medium) */) {
     if (haveEnd) {
         double clampedEnd = 0.0 > endNumber ? 0.0 : endNumber;
         if (!(clampedEnd < 0.0))
-            v5 = (unsigned)(long long)clampedEnd;
+            rangeEnd = (unsigned)(long long)clampedEnd;
     }
-    if (v6 > v5) {
+    if (rangeBegin > rangeEnd) {
         unsigned char* resultValue = (unsigned char*)self->Result;
         GASValue_DropRefs(resultValue);
         *resultValue = 0;
         return;
     }
-    char* v14 = *(char**)&self->Env->StringContext_pContext->pHeap;
+    char* heapRef = *(char**)&self->Env->StringContext_pContext->pHeap;
     ArgsA A;
     ArgsB B;
     A.f0 = 1;
-    GFxValue_ctor_fcc30(A.arr1, v14);
-    GFxValue_ctor_fcc30(A.arr2, v14);
+    GFxValue_ctor_fcc30(A.arr1, heapRef);
+    GFxValue_ctor_fcc30(A.arr2, heapRef);
     A.q28 = 0;
     A.q30 = 0;
     A.f38 = 0xff000000;
@@ -132,11 +133,11 @@ extern "C" void sub_140d894b0(GASFnCall* self /* src: GUESS (medium) */) {
     B.q8 = 0;
     B.q10 = 0;
     B.f18 = 0;
-    TextDocument_GetTextAndParagraphFormat(((Struct_140d894b0_documentHolder*)(*(long long*)documentHolder))->unk10, &A, &B, v6, v5);
+    TextDocument_GetTextAndParagraphFormat(((Struct_140d894b0_documentHolder*)(*(long long*)documentHolder))->unk10, &A, &B, rangeBegin, rangeEnd);
     GMemoryHeap* heap2 = (GMemoryHeap*)(*(void**)&self->Env->StringContext_pContext->pHeap);
-    char* v17 = (char*)heap2->vtbl->Alloc_A(heap2, 0xd0, 0);
-    if (v17)
-        textFormatObject = (Struct_140d894b0_v3*)GASTextFormatObject_ctor(v17, (char*)self->Env);
+    char* formatMemory = (char*)heap2->vtbl->Alloc_A(heap2, 0xd0, 0);
+    if (formatMemory)
+        textFormatObject = (Struct_140d894b0_v3*)GASTextFormatObject_ctor(formatMemory, (char*)self->Env);
     GASTextFormatObject_SetTextFormat((char*)textFormatObject, (char*)&self->Env->StringContext_pContext, &A);
     GASTextFormatObject_SetParagraphFormat((char*)textFormatObject, (char*)&self->Env->StringContext_pContext, &B);
     GASValue_SetAsObject((unsigned char*)self->Result, (char*)textFormatObject);

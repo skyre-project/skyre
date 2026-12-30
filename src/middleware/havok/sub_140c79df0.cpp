@@ -102,7 +102,7 @@ struct CdPoint {
 };
 }  // namespace
 
-extern "C" void sub_140c79df0(__m128** a1, __m128** a2, Struct_140c79df0_a3* a3, void* a4) {
+extern "C" void sub_140c79df0(__m128** boxA /* src: GUESS (medium) */, __m128** boxB /* src: GUESS (medium) */, Struct_140c79df0_a3* settings /* src: GUESS (medium) */, void* collector /* src: GUESS (medium) */) {
     Struct_140c79df0_tls* tls = (Struct_140c79df0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c79df0_cur* cur = (Struct_140c79df0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -112,17 +112,17 @@ extern "C" void sub_140c79df0(__m128** a1, __m128** a2, Struct_140c79df0_a3* a3,
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    const __m128* shapeB = a2[0];
-    const __m128* shapeA = a1[0];
+    const __m128* shapeB = boxB[0];
+    const __m128* shapeA = boxA[0];
     __m128 rB = _mm_load_ss((const float*)&shapeB[2]);
     __m128 rA = _mm_load_ss((const float*)&shapeA[2]);
     __m128 extB = _mm_add_ps(_mm_shuffle_ps(rB, rB, 0), shapeB[3]);
     __m128 extA = _mm_add_ps(_mm_shuffle_ps(rA, rA, 0), shapeA[3]);
 
     __m128 relXf[4];
-    hkTransform_setMulInverseMul_a4460(relXf, a1[2], a2[2]);
+    hkTransform_setMulInverseMul_a4460(relXf, boxA[2], boxB[2]);
 
-    float tol = *(const float*)&a3->unk10;
+    float tol = *(const float*)&settings->unk10;
     __m128 tolS = _mm_load_ss(&tol);
     __m128 tolV = _mm_shuffle_ps(tolS, tolS, 0);
 
@@ -134,12 +134,12 @@ extern "C" void sub_140c79df0(__m128** a1, __m128** a2, Struct_140c79df0_a3* a3,
     ctx.relXf[3] = relXf[3];
     ctx.eps = kFloat_0p01_copy3;
     ctx.tolVec = tolV;
-    ctx.xfA = a1[2];
-    ctx.xfB = a2[2];
+    ctx.xfA = boxA[2];
+    ctx.xfB = boxB[2];
     ctx.tolerance = tol;
-    ctx.bodyA = a1;
+    ctx.bodyA = boxA;
     ctx.extTolA = _mm_add_ps(tolV, extA);
-    ctx.bodyB = a2;
+    ctx.bodyB = boxB;
     ctx.zero20 = 0;
     ctx.radiusA = extA;
     ctx.radiusB = extB;
@@ -154,9 +154,9 @@ extern "C" void sub_140c79df0(__m128** a1, __m128** a2, Struct_140c79df0_a3* a3,
         cdPt.pos = ptOut.pos;
         cdPt.normal = ptOut.normal;
         cdPt.unweldedNormal = ptOut.normal;
-        cdPt.bodyA = a1;
-        cdPt.bodyB = a2;
-        (*(void (**)(void*, CdPoint*))(*(uintptr_t*)a4 + 8))(a4, &cdPt);
+        cdPt.bodyA = boxA;
+        cdPt.bodyB = boxB;
+        (*(void (**)(void*, CdPoint*))(*(uintptr_t*)collector + 8))(collector, &cdPt);
     }
 
     Struct_140c79df0_tlsEnd* tlsEnd = (Struct_140c79df0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);

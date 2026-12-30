@@ -31,29 +31,29 @@ __forceinline void release_ptr(void* p) {
 }
 }
 
-extern "C" void sub_1413fbc70(Struct_1413fbc70_a1* a1) {
-    if (((char*)a1)[0xd8]) {
-        void* p = a1->unk68;
+extern "C" void sub_1413fbc70(Struct_1413fbc70_a1* self /* src: GUESS (high) */) {
+    if (((char*)self)[0xd8]) {
+        void* p = self->unk68;
         if (p) {
             release_ptr(p);
-            a1->unk68 = 0;
-            a1->unk70 = 0;
-            a1->unk78 = 0;
+            self->unk68 = 0;
+            self->unk70 = 0;
+            self->unk78 = 0;
         }
-        p = a1->unk30;
+        p = self->unk30;
         if (p) {
             release_ptr(p);
-            a1->unk30 = 0;
-            a1->unk38 = 0;
-            a1->unk40 = 0;
+            self->unk30 = 0;
+            self->unk38 = 0;
+            self->unk40 = 0;
         }
-        p = a1->unk00;
+        p = self->unk00;
         if (p) {
             release_ptr(p);
-            a1->unk00 = 0;
-            a1->unk08 = 0;
-            a1->unk10 = 0;
+            self->unk00 = 0;
+            self->unk08 = 0;
+            self->unk10 = 0;
         }
-        ((char*)a1)[0xd8] = 0;
+        ((char*)self)[0xd8] = 0;
     }
 }

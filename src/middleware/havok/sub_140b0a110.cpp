@@ -63,6 +63,7 @@ struct RbElem {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkbEventRangeDataArray* sub_140b0a110(hkbEventsFromRangeModifier* self, hkbContext* context) {
     hkbEventRangeDataArray* result = self->eventRanges;
     if (result && result->eventData.size > 0) {
@@ -86,7 +87,7 @@ extern "C" hkbEventRangeDataArray* sub_140b0a110(hkbEventsFromRangeModifier* sel
                     char* nodeClone = hkbBehaviorGraph_getNodeClone_ce660((char*)context->character->behaviorGraph, (char*)self);
                     Struct_140b0a110_v14* unk18 = (Struct_140b0a110_v14*)eventQueue->unk18;
                     int idx = ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->unk08;
-                    void* p1 = ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->unk10;
+                    void* payload = ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->unk10;
                     if (unk18) {
                         if (eventQueue->unk20) {
                             if (idx >= 0)
@@ -98,7 +99,7 @@ extern "C" hkbEventRangeDataArray* sub_140b0a110(hkbEventsFromRangeModifier* sel
                     RbElem e;
                     e.idx = idx;
                     e.pad = 0;
-                    e.p1 = p1;
+                    e.p1 = payload;
                     e.p2 = nodeClone;
                     int unk08 = eventQueue->unk08;
                     if (eventQueue->unk14 >= unk08) {

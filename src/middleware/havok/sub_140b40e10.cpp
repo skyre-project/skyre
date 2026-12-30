@@ -17,13 +17,14 @@ extern "C" char DAT_1419e9c38[];
 extern "C" char DAT_141820b98[];
 extern "C" void* DAT_1420bce08;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b40e10(hkpRemoveTerminalsMoppModifier* p) {
     *(void**)p = hkpRemoveTerminalsMoppModifier_vftable;
     ((Struct_140b40e10_p*)p)->unk10 = hkpRemoveTerminalsMoppModifier_vftable_10;
-    int v2 = p->removeInfo.capacityAndFlags;
+    int capFlags = p->removeInfo.capacityAndFlags;
     p->removeInfo.size = 0;
-    if (v2 >= 0) {
-        unsigned n = ((unsigned)v2 & 0x3fffffffu) << 2;
+    if (capFlags >= 0) {
+        unsigned n = ((unsigned)capFlags & 0x3fffffffu) << 2;
         (*(void (**)(void*, void*, unsigned))(((char*)hkContainerHeapAllocator_s_alloc) + 0x20))(
             &hkContainerHeapAllocator_s_alloc, p->removeInfo.data, n);
     }

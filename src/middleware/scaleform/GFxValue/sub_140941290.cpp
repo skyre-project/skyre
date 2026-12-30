@@ -24,26 +24,26 @@ extern "C" unsigned long long ActorEquipManager_UnequipObject(
 extern "C" void* DAT_1431a42f8;
 extern "C" long long DAT_143230778;
 
-extern "C" char* sub_140941290(ContainerItemEntry* a1, int a2, char a3) {
-    if (!a1 || !a2)
+extern "C" char* sub_140941290(ContainerItemEntry* entry /* src: GUESS (medium) */, int requiredCount /* src: GUESS (medium) */, char allowUnequip /* src: GUESS (medium) */) {
+    if (!entry || !requiredCount)
         return nullptr;
 
-    ExtraDataListNode* pSlot = a1->extraList;
+    ExtraDataListNode* pSlot = entry->extraList;
     char* item = pSlot ? (char*)pSlot->next : nullptr;
     int level = item ? (int)(int16_t)ExtraDataList_GetCount_648f0(item) : 0;
 
-    char* res = (a2 <= level) ? item : nullptr;
+    char* res = (requiredCount <= level) ? item : nullptr;
     if (!res)
         return nullptr;
 
     if (!ExtraDataList_IsWorn(res, 1, 0))
         return res;
 
-    if (level < (int)InventoryEntryData_GetCountDelta((char*)a1))
+    if (level < (int)InventoryEntryData_GetCountDelta((char*)entry))
         return nullptr;
 
-    if (!a3) {
-        if ((uint8_t)ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, g_pPlayer, (long long)a1->boundObject, (long long)res, 1, 0, 0, 0, 0, 0, 0))
+    if (!allowUnequip) {
+        if ((uint8_t)ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, g_pPlayer, (long long)entry->boundObject, (long long)res, 1, 0, 0, 0, 0, 0, 0))
             res = nullptr;
     }
     return res;

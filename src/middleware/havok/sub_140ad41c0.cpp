@@ -27,33 +27,33 @@ struct Struct_140ad41c0_a1 {
 static_assert(sizeof(Struct_140ad41c0_a1) == 0x50, "Struct_140ad41c0_a1 layout");
 }
 
-extern "C" __int64 sub_140ad41c0(Struct_140ad41c0_a1* a1) {
+extern "C" __int64 sub_140ad41c0(Struct_140ad41c0_a1* self /* src: GUESS (high) */) {
     int i = 0;
     __int64 result = 0;
-    if (a1->unk18 > 0) {
+    if (self->unk18 > 0) {
         __int64 off = 0;
         do {
-            result = a1->unk10;
+            result = self->unk10;
             char* obj = ((Struct_140ad41c0_off*)((char*)off + result))->unk20;
             if (obj) {
                 (*(void (**)(void*, int))(*(char**)obj))(obj, 1);
-                result = a1->unk10;
+                result = self->unk10;
                 *(__int64*)&((Struct_140ad41c0_off*)((char*)off + result))->unk20 = 0;
-                result = a1->unk10;
+                result = self->unk10;
                 _mm_store_ps((float*)(off + result), _mm_setzero_ps());
-                result = a1->unk10;
+                result = self->unk10;
                 ((Struct_140ad41c0_off*)((char*)off + result))->unk28 = 0;
-                result = a1->unk10;
+                result = self->unk10;
                 ((Struct_140ad41c0_off*)((char*)off + result))->unk2C = 0;
-                result = a1->unk10;
+                result = self->unk10;
                 ((Struct_140ad41c0_off*)((char*)off + result))->unk2D = 0;
             }
             ++i;
             off += 0x30;
-        } while (i < a1->unk18);
+        } while (i < self->unk18);
     }
-    a1->unk40 = 0;
-    a1->unk48 = 0;
-    a1->unk4C = 0;
+    self->unk40 = 0;
+    self->unk48 = 0;
+    self->unk4C = 0;
     return result;
 }

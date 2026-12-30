@@ -83,7 +83,7 @@ struct ChildKey {
 // sub_140c8e460: hkpShapeCollectionAgent constructor. Sets up the agent (vtable, inline-storage hkArray of 16-byte
 // entries at +0x18), then iterates the collection shape's child keys, asking the dispatcher whether each child pair
 // is interesting and, if so, appending {key, child-agent created via the per-shape-type create function}.
-char* hkpShapeCollectionAgent::ctor(void** a2, char* a3, char** a4, char* a5) {
+char* hkpShapeCollectionAgent::ctor(void** bodyInfo /* src: GUESS (medium) */, char* stateCtx /* src: GUESS (medium) */, char** dispCtx /* src: GUESS (medium) */, char* a5) {
     SKD_FN(140c8e460);
     Struct_140c8e460_arr* arr = (Struct_140c8e460_arr*)&this->agents;
     *(char**)&this->contactMgr = a5;
@@ -94,9 +94,9 @@ char* hkpShapeCollectionAgent::ctor(void** a2, char* a3, char** a4, char* a5) {
     this->agents.capacityAndFlags = 0x80000004;
 
     ChildKey k;
-    k.body = a2;
-    k.parentVal = a2[2];
-    void** coll = (void**)(*(char* (**)(void*))(*(char**)a2[0] + 0x20))(a2[0]);
+    k.body = bodyInfo;
+    k.parentVal = bodyInfo[2];
+    void** coll = (void**)(*(char* (**)(void*))(*(char**)bodyInfo[0] + 0x20))(bodyInfo[0]);
     int want = (*(int (**)(void*))((char*)*coll + 0x8))(coll);
     int cap = arr->unk0C & 0x3FFFFFFF;
     if (cap < want) {
@@ -113,18 +113,18 @@ char* hkpShapeCollectionAgent::ctor(void** a2, char* a3, char** a4, char* a5) {
         unsigned char buf[512];
         k.shape = (*(void* (**)(void*, unsigned, void*))((char*)*coll + 0x28))(coll, key, buf);
         k.key = key;
-        char* disp = a4[3] + 0x18;
-        unsigned char* r = (*(unsigned char* (**)(void*, char**, char**, char*, void**, void*, unsigned))(*(char**)disp + 8))(disp, &a5, a4, a3, a2, coll, key);
+        char* disp = dispCtx[3] + 0x18;
+        unsigned char* r = (*(unsigned char* (**)(void*, char**, char**, char*, void**, void*, unsigned))(*(char**)disp + 8))(disp, &a5, dispCtx, stateCtx, bodyInfo, coll, key);
         if (*r) {
             int n = arr->unk08;
             arr->unk08 = n + 1;
             Struct_140c8e460_entry* entry = &((Struct_140c8e460_entry*)(*(char**)arr))[(long long)n];
-            Struct_140c8e460_tbl* tbl = (Struct_140c8e460_tbl*)*a4;
+            Struct_140c8e460_tbl* tbl = (Struct_140c8e460_tbl*)*dispCtx;
             char* e = (char*)&tbl->unk6B0;
-            if (!((Struct_140c8e460_a4*)a4)->unk28)
+            if (!((Struct_140c8e460_a4*)dispCtx)->unk28)
                 e = (char*)&tbl->unk2B0;
-            unsigned char ty = *(unsigned char*)(((Struct_140c8e460_a3*)(*(char**)a3))->unk18 + e + 0x20 * (long long)((Struct_140c8e460_shape*)k.shape)->unk18);
-            entry->unk08 = (*(void* (**)(ChildKey*, char*, char**, char*))((char*)tbl + 0x28 * (unsigned)ty + 0xAB0))(&k, a3, a4, saved);
+            unsigned char ty = *(unsigned char*)(((Struct_140c8e460_a3*)(*(char**)stateCtx))->unk18 + e + 0x20 * (long long)((Struct_140c8e460_shape*)k.shape)->unk18);
+            entry->unk08 = (*(void* (**)(ChildKey*, char*, char**, char*))((char*)tbl + 0x28 * (unsigned)ty + 0xAB0))(&k, stateCtx, dispCtx, saved);
             entry->unk00 = key;
         }
         key = (*(unsigned (**)(void*, unsigned))((char*)*coll + 0x18))(coll, key);

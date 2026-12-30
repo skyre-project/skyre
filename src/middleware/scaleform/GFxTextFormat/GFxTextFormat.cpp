@@ -392,12 +392,13 @@ char* GFxTextFormat::SetFontName(const char* src /* src: GUESS (medium) */, unsi
 }
 
 // sub_140e00970  name: GFxTextFormat::SetUnderline  // src: LE_MAP (matched by hand, confidence: medium: body, callers; GFxTextFormat::SetUnderline: sets bit 2 of the format's flags and marks it as present; the member "underline" of the TextFormat objects is set by it)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140e00970: updates flag bit 0x4 at +0x40 and sets dirty bit 0x40 at +0x42
 void GFxTextFormat::SetUnderline(bool enable /* src: GUESS (low) */) {
     SKD_FN(140e00970);
-    Struct_140d403b0* a1 = (Struct_140d403b0*)this;
-    uint8_t v = (uint8_t)(char)a1->unk40;
+    Struct_140d403b0* self = (Struct_140d403b0*)this;
+    uint8_t v = (uint8_t)(char)self->unk40;
     uint8_t next = enable ? (uint8_t)(v | 4) : (uint8_t)(v & 0xFB);
-    a1->unk42 |= 0x40;
-    a1->unk40 = (char)next;
+    self->unk42 |= 0x40;
+    self->unk40 = (char)next;
 }

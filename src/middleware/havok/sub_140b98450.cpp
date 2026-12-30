@@ -5,10 +5,10 @@
 
 extern "C" char DAT_1419f6990[];
 
-extern "C" long long sub_140b98450(long long a1) {
-    hkpCharacterStateManager* self = (hkpCharacterStateManager*)a1;
+extern "C" long long sub_140b98450(long long managerRaw /* src: GUESS (high) */) {
+    hkpCharacterStateManager* self = (hkpCharacterStateManager*)managerRaw;
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = hkpCharacterStateManager_vftable;
     __stosq((unsigned long long*)&self->registeredState[0], 0, 0xb);
-    return a1;
+    return managerRaw;
 }

@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_141387710_p) == 0x229, "Struct_141387710_p layout");
 }
 extern "C" bool bnet_TaskList_IsFinished_Locked(void* self);  // 1412fc140
 
-extern "C" bool sub_141387710(void* a1) {
-    Struct_141387710_p* p = (Struct_141387710_p*)a1;
+extern "C" bool sub_141387710(void* self /* src: GUESS (medium) */) {
+    Struct_141387710_p* p = (Struct_141387710_p*)self;
     if (p->unk1B0) return false;
     if (p->unk228) return false;
-    if (!bnet_TaskList_IsFinished_Locked(a1)) return false;
+    if (!bnet_TaskList_IsFinished_Locked(self)) return false;
     return p->unk11 != 0;
 }

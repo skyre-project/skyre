@@ -18,16 +18,17 @@ static_assert(sizeof(Struct_140ba1a60_p) == 0x28, "Struct_140ba1a60_p layout");
 extern "C" char vtbl_1419fac20[];
 
 // sub_140ba1a60  name: hkpPhysicsData::hkpPhysicsData  // src: EXE (RTTI hkpPhysicsData; constructor stores vtbl_1419fac20)
+// locals: src: GUESS (confidence: high) (named from their use)
 // hkpPhysicsData::hkpPhysicsData
 void* hkpPhysicsData::Construct_140ba1a60() {
     SKD_FN(140ba1a60);
-    Struct_140ba1a60_p* a1 = (Struct_140ba1a60_p*)this;
-    hkpPhysicsData* p = (hkpPhysicsData*)a1;
+    Struct_140ba1a60_p* self = (Struct_140ba1a60_p*)this;
+    hkpPhysicsData* p = (hkpPhysicsData*)self;
     (*(unsigned int*)&p->memSizeAndFlags) = 0x1FFFF;
     ((*(void**)p)) = vtbl_1419fac20;
     p->systems.data = 0;
     p->systems.size = 0;
     p->systems.capacityAndFlags = 0x80000000u;
     p->worldCinfo = 0;
-    return a1;
+    return self;
 }

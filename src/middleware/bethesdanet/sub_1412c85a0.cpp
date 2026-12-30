@@ -9,17 +9,17 @@ struct Struct_1412c85a0_a1 {
 };
 static_assert(sizeof(Struct_1412c85a0_a1) == 0x18, "Struct_1412c85a0_a1 layout");
 }
-extern "C" void* sub_1412c85a0(Struct_1412c85a0_a1* a1) {
+extern "C" void* sub_1412c85a0(Struct_1412c85a0_a1* callable /* src: GUESS (medium) */) {
     typedef void* (*fn_t)(void*);
     void* r;
     try {
-        fn_t f = *(fn_t*)&a1->unk10;
+        fn_t f = *(fn_t*)&callable->unk10;
         if (f) {
-            r = f(a1->unk08);
-            a1->unk08 = 0;
+            r = f(callable->unk08);
+            callable->unk08 = 0;
         } else {
             r = (void*)f;
-            a1->unk08 = 0;
+            callable->unk08 = 0;
         }
     } catch (...) {
         throw;

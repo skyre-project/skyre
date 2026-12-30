@@ -2,8 +2,9 @@
 // sub_1412b4e70: maps sub_141290fc0() status/type code to internal enum
 extern "C" unsigned int bnet_GetConfigNumber_90fc0(void);  // 141290fc0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1412b4e70(void) {
-    unsigned int v0 = 7;
+    unsigned int resultCode = 7;
     switch (bnet_GetConfigNumber_90fc0()) {
     case 2:
         return 3;
@@ -16,10 +17,10 @@ extern "C" unsigned int sub_1412b4e70(void) {
     case 6:
         return 4;
     case 7:
-        v0 = 5;
+        resultCode = 5;
         break;
     default:
         break;
     }
-    return v0;
+    return resultCode;
 }

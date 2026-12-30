@@ -4,10 +4,10 @@
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 extern "C" char DAT_141864f48[];
 
-extern "C" void sub_141055100(char* a1) {
+extern "C" void sub_141055100(char* self /* src: GUESS (high) */) {
     try {
-        *(void**)a1 = hkConstraintCinfo_vftable;
-        hkConstraintCinfo_SetData(a1, 0);
+        *(void**)self = hkConstraintCinfo_vftable;
+        hkConstraintCinfo_SetData(self, 0);
     } catch (...) {
         throw;
     }

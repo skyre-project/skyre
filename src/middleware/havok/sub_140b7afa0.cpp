@@ -5,9 +5,9 @@
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
-extern "C" __int64 sub_140b7afa0(hkpPhysicsSystem* a1, int a2) {
+extern "C" __int64 sub_140b7afa0(hkpPhysicsSystem* sys /* src: GUESS (high) */, int a2) {
     __int64 idx = a2;
-    hkpPhysicsSystem* base = a1;
+    hkpPhysicsSystem* base = sys;
     hkReferencedObject_RemoveReference(((RefObj**)base->rigidBodies.data)[idx]);
     int n = --base->rigidBodies.size;
     __int64 result = n;

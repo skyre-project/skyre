@@ -16,9 +16,9 @@ struct Buf {
 };
 }
 
-extern "C" void* sub_140aad610(Buf* a1, hkStringBuf* a2 /* src: FO4_PDB */) {
-    Buf* b = a1;
-    hkStringBuf* s = a2;
+extern "C" void* sub_140aad610(Buf* dest /* src: GUESS (high) */, hkStringBuf* source /* src: FO4_PDB */) {
+    Buf* b = dest;
+    hkStringBuf* s = source;
     if ((b->cap & 0x3fffffff) < s->string.size) {
         hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerTempAllocator_s_alloc;
         if (b->cap >= 0)
@@ -38,5 +38,5 @@ extern "C" void* sub_140aad610(Buf* a1, hkStringBuf* a2 /* src: FO4_PDB */) {
             --cnt;
         } while (cnt);
     }
-    return a1;
+    return dest;
 }

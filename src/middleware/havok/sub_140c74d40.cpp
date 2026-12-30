@@ -26,13 +26,13 @@ static_assert(sizeof(Struct_140c74d40_p) == 0x28, "Struct_140c74d40_p layout");
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140c74d40(Struct_140c74d40_p* a1) {
-    Struct_140c74d40_p* p = a1;
+extern "C" long long sub_140c74d40(Struct_140c74d40_p* freeList /* src: GUESS (medium) */) {
+    Struct_140c74d40_p* p = freeList;
     long long result = p->unk20;
     if ((int)result == -1) {
         unsigned unk08 = p->unk08;
         if (unk08 == (p->unk0C & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a1, 8);
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, freeList, 8);
         ++*(int*)&p->unk08;
         return unk08;
     }

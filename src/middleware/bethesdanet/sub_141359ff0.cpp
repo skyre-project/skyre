@@ -36,16 +36,17 @@ __forceinline void release_slot(void** s) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141359ff0(Struct_141359ff0_self* self) {
-    void** a1 = (void**)self;
-    release_slot(a1 + 0x19C);
+    void** target = (void**)self;
+    release_slot(target + 0x19C);
     std_vector_dtor_59cc0(&self->unkCC8);
     std_vector_dtor_59d70(&self->unkCB0);
     std_vector_dtor_59e90(&self->unkC98);
     bnet_Buffer_Close_6dff0(&self->unkC30);
-    release_slot(a1 + 0x82);
-    release_slot(a1 + 0x76);
-    release_slot(a1 + 0x30);
-    release_slot(a1 + 0x0C);
-    release_slot(a1 + 0x00);
+    release_slot(target + 0x82);
+    release_slot(target + 0x76);
+    release_slot(target + 0x30);
+    release_slot(target + 0x0C);
+    release_slot(target + 0x00);
 }

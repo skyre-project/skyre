@@ -63,22 +63,22 @@ extern "C" RefObj* GFxCharacterHandle_ResolveCharacter(void* self, void* poot); 
 extern "C" void* GFxMoviePreloadTask_ctor(void* moviePreloadTask, void* src, void* url, bool stripped, bool quietOpen);  // 140d3e620
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" GFxLoadQueueEntryMT_LoadMovie* sub_140d3ddb0(GFxLoadQueueEntryMT_LoadMovie* a1, Struct_140d3db60* a2, GFxMovieRoot* poot /* src: GUESS (medium) */) {
-    *(void**)&a1->pQueueEntry = a2;
-    a1->pNext = nullptr;
-    *(void**)a1 = vtbl_141a2ad40;
-    a1->pPrev = nullptr;
-    *(void**)&a1->pMovieRoot = poot;
-    a1->pPreloadTask = 0;
-    a1->pNewChar = nullptr;
-    a1->pOldChar = 0;
-    a1->NewCharId = 0x10001;
+extern "C" GFxLoadQueueEntryMT_LoadMovie* sub_140d3ddb0(GFxLoadQueueEntryMT_LoadMovie* loadEntry /* src: GUESS (medium) */, Struct_140d3db60* queueRecord /* src: GUESS (medium) */, GFxMovieRoot* poot /* src: GUESS (medium) */) {
+    *(void**)&loadEntry->pQueueEntry = queueRecord;
+    loadEntry->pNext = nullptr;
+    *(void**)loadEntry = vtbl_141a2ad40;
+    loadEntry->pPrev = nullptr;
+    *(void**)&loadEntry->pMovieRoot = poot;
+    loadEntry->pPreloadTask = 0;
+    loadEntry->pNewChar = nullptr;
+    loadEntry->pOldChar = 0;
+    loadEntry->NewCharId = 0x10001;
 
-    GFxLoadQueueEntry* queueEntry = a1->pQueueEntry;
+    GFxLoadQueueEntry* queueEntry = loadEntry->pQueueEntry;
     bool flag = false;
-    a1->CharSwitched = 0;
-    a1->BytesLoaded = 0;
-    a1->FirstFrameLoaded = 0;
+    loadEntry->CharSwitched = 0;
+    loadEntry->BytesLoaded = 0;
+    loadEntry->FirstFrameLoaded = 0;
 
     void* character = (void*)queueEntry->pCharacter;
     if (character) {
@@ -137,20 +137,20 @@ after_flag:
     if (mem) {
         created = GFxMoviePreloadTask_ctor(
             mem,
-            a1->pMovieRoot,
-            &a1->pQueueEntry->URL,
+            loadEntry->pMovieRoot,
+            &loadEntry->pQueueEntry->URL,
             flag,
-            *(bool*)&a2->unk28);
+            *(bool*)&queueRecord->unk28);
     }
 
-    RefObj* old = (RefObj*)a1->pPreloadTask;
+    RefObj* old = (RefObj*)loadEntry->pPreloadTask;
     if (old)
         RefCountImpl_Release(old);
-    *(void**)&a1->pPreloadTask = created;
+    *(void**)&loadEntry->pPreloadTask = created;
 
-    char* mgr = (char*)&a1->pMovieRoot->unk10;
+    char* mgr = (char*)&loadEntry->pMovieRoot->unk10;
     RefObj* state = (*(RefObj * (**)(void*, uint32_t))(*(char**)mgr + 0x18))(mgr, 0x17);
-    (*(void (**)(RefObj*, void*))((Struct_140d3ddb0_vftable_2*)state->vftable)->unk08)(state, a1->pPreloadTask);
+    (*(void (**)(RefObj*, void*))((Struct_140d3ddb0_vftable_2*)state->vftable)->unk08)(state, loadEntry->pPreloadTask);
     RefCountImpl_Release(state);
-    return a1;
+    return loadEntry;
 }

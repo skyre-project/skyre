@@ -43,14 +43,14 @@ struct GFxValue {
 };
 }  // namespace
 
-extern "C" void sub_140572cc0(void* a1, Struct_140572cc0_a2* a2, Struct_140572cc0_a3* a3) {
+extern "C" void sub_140572cc0(void* a1, Struct_140572cc0_a2* definition /* src: GUESS (medium) */, Struct_140572cc0_a3* movie /* src: GUESS (medium) */) {
     (void)a1;
-    const char* str = a2->unk88;
+    const char* str = definition->unk88;
     const char* val = &str_Empty_19;
     if (str) {
         val = str;
     }
     GFxValue v(val);
-    bool resolve = (a3->unk08 & 0x8F) == 8;
-    GFxValue_ObjectInterface_SetMember((void**)a3->unk00, a3->unk10, "downloadDefinition", &v, resolve);
+    bool resolve = (movie->unk08 & 0x8F) == 8;
+    GFxValue_ObjectInterface_SetMember((void**)movie->unk00, movie->unk10, "downloadDefinition", &v, resolve);
 }

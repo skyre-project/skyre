@@ -28,6 +28,7 @@ struct __declspec(align(16)) M4 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140df0aa0(GFxDisplayContext* self, GFxDisplayContextTransforms* oldXform, GFxCharacter* pchar, unsigned* pmatrix, M4* pmatrix3D, GRenderer__Cxform* pcxform) {
     GMatrix2D* src = oldXform->pParentMatrix;
     pmatrix[0] = ((unsigned*)src)[0];
@@ -61,28 +62,28 @@ extern "C" char sub_140df0aa0(GFxDisplayContext* self, GFxDisplayContextTransfor
     M4* m1 = oldXform->pParentMatrix3D ? (M4*)oldXform->pParentMatrix3D : identity;
     *pmatrix3D = *m1;
     M4* m2 = pchar->pMatrix3D_1 ? *(M4**)&pchar->pMatrix3D_1 : identity;
-    M4 v25 = *m2;
-    M4 v29;
+    M4 matrixCopy = *m2;
+    M4 scratchMatrix;
     char matrixStorage[64];
     if (GFxASCharacter_IsUsedAsMask((char*)pchar, 0) && !self->Is3D) {
         char* parentMatrix = sub_140d008a0(matrixStorage, (char*)(void*)self->pParentMatrix);
-        v29 = v25;
-        MultiplyMatrix4x4(&v25, &v29, parentMatrix);
+        scratchMatrix = matrixCopy;
+        MultiplyMatrix4x4(&matrixCopy, &scratchMatrix, parentMatrix);
         self->Is3D = 1;
     } else {
         ret = self->Is3D;
         if (ret == 1) {
             char* characterMatrix = sub_140d008a0(matrixStorage, (char*)&pchar->Matrix_1);
-            v29 = v25;
-            MultiplyMatrix4x4(&v25, &v29, characterMatrix);
+            scratchMatrix = matrixCopy;
+            MultiplyMatrix4x4(&matrixCopy, &scratchMatrix, characterMatrix);
             ret = self->Is3D;
         }
         if (!ret)
             return ret;
     }
 
-    v29 = *pmatrix3D;
-    MultiplyMatrix4x4(pmatrix3D, &v25, &v29);
+    scratchMatrix = *pmatrix3D;
+    MultiplyMatrix4x4(pmatrix3D, &matrixCopy, &scratchMatrix);
     char* ctx = (char*)((GFxRenderConfig*)((void*)self->pRenderConfig))->pRenderer;
     *(void**)&self->pParentMatrix3D = pmatrix3D;
     ((void (*)(void*, void*))(*(void***)ctx)[0xb8 / 8])(ctx, pmatrix3D);

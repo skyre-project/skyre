@@ -39,35 +39,36 @@ extern "C" void GString_AppendString_fde30(unsigned long long* self, const char*
 extern "C" void GASGlobalContext_Unescape(void* p, unsigned long long n, long long a);  // 140d2efd0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" char sub_140d47e20(void* a1, long long punescapedStr /* src: GUESS (medium) */, int* fileLength /* src: GUESS (low) */) {
-    int dataLength = (*(int (**)(void*))(*(char**)a1 + 0x30))(a1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140d47e20(void* stream /* src: GUESS (medium) */, long long punescapedStr /* src: GUESS (medium) */, int* fileLength /* src: GUESS (low) */) {
+    int dataLength = (*(int (**)(void*))(*(char**)stream + 0x30))(stream);
     *fileLength = dataLength;
     if (dataLength) {
-        unsigned long long v15;
-        GString_ctor_fc9d0(&v15);
+        unsigned long long textBuffer;
+        GString_ctor_fc9d0(&textBuffer);
         Struct_140d47e20_v7* object = (Struct_140d47e20_v7*)((void* (*)(void*, int, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, *fileLength, 0);
-        (*(void (**)(void*, void*, unsigned int))(*(char**)a1 + 0x50))(a1, object, *fileLength);
+        (*(void (**)(void*, void*, unsigned int))(*(char**)stream + 0x50))(stream, object, *fileLength);
         unsigned short w = object->unk00;
-        int v9 = *fileLength;
+        int bytesRead = *fileLength;
         if (w == 0xFEFF) {
-            GString_AppendString_fde30(&v15, &object->unk02, v9 / 2 - 1);
+            GString_AppendString_fde30(&textBuffer, &object->unk02, bytesRead / 2 - 1);
         } else if (w == 0xFFFE) {
-            int charCount = v9 / 2 - 1;
+            int charCount = bytesRead / 2 - 1;
             if (charCount > 0) {
                 for (long long i = 0; i < charCount; ++i) {
                     unsigned short* p = &((unsigned short*)((Struct_140d47e20_object_h*)object)->unk02)[i];
                     *p = _rotl16(*p, 8);
                 }
             }
-            GString_AppendString_fde30(&v15, &object->unk02, charCount);
+            GString_AppendString_fde30(&textBuffer, &object->unk02, charCount);
         } else {
-            if (v9 > 2 && w == 0xBBEF && (unsigned char)object->unk02 == 0xBF) {
-                GString_AppendString_fdd30(&v15, (char*)&object->unk03, v9 - 3);
+            if (bytesRead > 2 && w == 0xBBEF && (unsigned char)object->unk02 == 0xBF) {
+                GString_AppendString_fdd30(&textBuffer, (char*)&object->unk03, bytesRead - 3);
             } else {
-                GString_AppendString_fdd30(&v15, (char*)object, v9);
+                GString_AppendString_fdd30(&textBuffer, (char*)object, bytesRead);
             }
         }
-        Struct_140d47e20_ref* ref = (Struct_140d47e20_ref*)(v15 & 0xFFFFFFFFFFFFFFFCULL);
+        Struct_140d47e20_ref* ref = (Struct_140d47e20_ref*)(textBuffer & 0xFFFFFFFFFFFFFFFCULL);
         GASGlobalContext_Unescape(&ref->unk0C, ref->unk00 & 0x7FFFFFFFFFFFFFFFULL, punescapedStr);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
         if (_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1) {

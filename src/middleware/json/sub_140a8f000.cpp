@@ -3,12 +3,12 @@
 #include "types/Struct_140a848d0.h"
 extern "C" char Json_OurReader_readToken(Struct_140a848d0* self, void* p);  // 140a8bb80
 
-extern "C" char sub_140a8f000(Struct_140a848d0* self /* src: GUESS (medium) */, unsigned int* a2) {
+extern "C" char sub_140a8f000(Struct_140a848d0* self /* src: GUESS (medium) */, unsigned int* token /* src: GUESS (high) */) {
     char result;
     if (!self->unkBC)
-        return Json_OurReader_readToken(self, a2);
+        return Json_OurReader_readToken(self, token);
     do {
-        result = Json_OurReader_readToken(self, a2);
-    } while (*a2 == 0xC);
+        result = Json_OurReader_readToken(self, token);
+    } while (*token == 0xC);
     return result;
 }

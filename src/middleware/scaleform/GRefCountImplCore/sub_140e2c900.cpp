@@ -79,59 +79,60 @@ extern "C" void GRectPacker_ctor(void* a);  // 140e84800
 extern "C" char* sub_140e853c0(char* a);
 extern "C" void sub_140e2cae0(void* a, void* b);
 
-extern "C" void sub_140e2c900(void* a1, void* a2, void* object /* src: GUESS (low) */, void* a4, void* a5, void* a6, void* a7, char a8) {
-    if (a1 && object) {
-        Struct_140e2c900_v13* v13 = (Struct_140e2c900_v13*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x228, 0);
-        if (v13) {
-            v13->unk10 = a1;
-            v13->unk00 = GRefCountImplCore_vftable;
-            v13->unk08 = 1;
-            v13->unk00 = GFxFontGlyphPacker_vftable;
-            v13->unk18 = 0x30;
-            v13->unk1C = 3;
-            v13->unk20 = 0x400;
-            v13->unk24 = 0x400;
-            v13->unk28 = a6;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140e2c900(void* ownerStorage /* src: GUESS (low) */, void* outResult /* src: GUESS (low) */, void* object /* src: GUESS (low) */, void* fontRef /* src: GUESS (low) */, void* glyphRef /* src: GUESS (low) */, void* pageSizeLimit /* src: GUESS (low) */, void* packerFlags /* src: GUESS (low) */, char useFlag /* src: GUESS (low) */) {
+    if (ownerStorage && object) {
+        Struct_140e2c900_v13* packerObj = (Struct_140e2c900_v13*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x228, 0);
+        if (packerObj) {
+            packerObj->unk10 = ownerStorage;
+            packerObj->unk00 = GRefCountImplCore_vftable;
+            packerObj->unk08 = 1;
+            packerObj->unk00 = GFxFontGlyphPacker_vftable;
+            packerObj->unk18 = 0x30;
+            packerObj->unk1C = 3;
+            packerObj->unk20 = 0x400;
+            packerObj->unk24 = 0x400;
+            packerObj->unk28 = pageSizeLimit;
             RefCountImpl_AddRef(object);
-            v13->unk30 = object;
-            if (a4)
-                RefCountImpl_AddRef(a4);
-            v13->unk38 = a4;
-            if (a5)
-                RefCountImpl_AddRef(a5);
-            v13->unk40 = a5;
-            v13->unk48 = a7;
-            GRectPacker_ctor(&v13->unk50);
-            sub_140e853c0((char*)&v13->unk108);
-            v13->unk1A8 = 0x3f800000;
-            v13->unk1AC = 0x3d800000;
-            v13->unk1B0 = 0;
-            v13->unk1B8 = 0;
-            v13->unk1C0 = 0;
-            v13->unk1C8 = 0;
-            v13->unk1D0 = 0;
-            v13->unk1D8 = 0;
-            v13->unk1E0 = 0;
-            v13->unk1E8 = 0;
-            v13->unk1F0 = 0;
-            v13->unk20C = 0;
-            v13->unk210 = 0;
-            v13->unk1F8 = 0x7fffffff;
-            v13->unk1FC = 0x80000001;
-            v13->unk200 = 0x3f800000;
-            *(long long*)((Struct_140e2c900_v13_2*)v13)->unk204 = 0x3f800000LL;
-            v13->unk218 = 0;
-            v13->unk220 = a8;
-            Struct_140e2c900_v14* unk10 = (Struct_140e2c900_v14*)v13->unk10;
+            packerObj->unk30 = object;
+            if (fontRef)
+                RefCountImpl_AddRef(fontRef);
+            packerObj->unk38 = fontRef;
+            if (glyphRef)
+                RefCountImpl_AddRef(glyphRef);
+            packerObj->unk40 = glyphRef;
+            packerObj->unk48 = packerFlags;
+            GRectPacker_ctor(&packerObj->unk50);
+            sub_140e853c0((char*)&packerObj->unk108);
+            packerObj->unk1A8 = 0x3f800000;
+            packerObj->unk1AC = 0x3d800000;
+            packerObj->unk1B0 = 0;
+            packerObj->unk1B8 = 0;
+            packerObj->unk1C0 = 0;
+            packerObj->unk1C8 = 0;
+            packerObj->unk1D0 = 0;
+            packerObj->unk1D8 = 0;
+            packerObj->unk1E0 = 0;
+            packerObj->unk1E8 = 0;
+            packerObj->unk1F0 = 0;
+            packerObj->unk20C = 0;
+            packerObj->unk210 = 0;
+            packerObj->unk1F8 = 0x7fffffff;
+            packerObj->unk1FC = 0x80000001;
+            packerObj->unk200 = 0x3f800000;
+            *(long long*)((Struct_140e2c900_v13_2*)packerObj)->unk204 = 0x3f800000LL;
+            packerObj->unk218 = 0;
+            packerObj->unk220 = useFlag;
+            Struct_140e2c900_v14* unk10 = (Struct_140e2c900_v14*)packerObj->unk10;
             if (unk10)
-                *(__m128i*)&v13->unk18 = *(__m128i*)&unk10->unk18;
-            v13->unk50 = v13->unk20;
-            v13->unk54 = v13->unk24;
+                *(__m128i*)&packerObj->unk18 = *(__m128i*)&unk10->unk18;
+            packerObj->unk50 = packerObj->unk20;
+            packerObj->unk54 = packerObj->unk24;
         } else {
-            v13 = 0;
+            packerObj = 0;
         }
-        sub_140e2cae0(v13, a2);
-        if (v13)
-            GRefCountNTSImpl_Release(v13);
+        sub_140e2cae0(packerObj, outResult);
+        if (packerObj)
+            GRefCountNTSImpl_Release(packerObj);
     }
 }

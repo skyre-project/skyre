@@ -18,16 +18,16 @@ extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw
 extern "C" unsigned int sub_140e09260(void* self);
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
-extern "C" void sub_140dcf080(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x2B)) {
-        GASFnCall_ThisPtrError((char*)a1, "TextSnapshot", 0, 0);
+extern "C" void sub_140dcf080(GASFnCall* fnCall /* src: GUESS (high) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x2B)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "TextSnapshot", 0, 0);
         return;
     }
-    char* p = (char*)a1->ThisPtr;
+    char* p = (char*)fnCall->ThisPtr;
     Struct_140dcf080_obj* obj = (Struct_140dcf080_obj*)(p ? (p - 0x20) : nullptr);
     if (obj) {
         unsigned int count = sub_140e09260(&obj->unk68);
-        GASValue* retVal = a1->Result;
+        GASValue* retVal = fnCall->Result;
         if (retVal->T >= 5) {
             GASValue_DropRefs((unsigned char*)retVal);
         }

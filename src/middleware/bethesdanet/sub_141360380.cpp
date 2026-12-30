@@ -19,10 +19,10 @@ struct Struct_141360380_self {
 static_assert(sizeof(Struct_141360380_self) == 0x23030, "Struct_141360380_self layout");
 }
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" void* sub_141360380(Struct_141360380_self* self, void** out, void* a3) {
+extern "C" void* sub_141360380(Struct_141360380_self* self, void** out, void* status /* src: GUESS (medium) */) {
     try {
         void* v;
-        self->unk23028->unk90 = a3;
+        self->unk23028->unk90 = status;
         v = self->unk23028;
         self->unk23028 = 0;
         out[0] = v;

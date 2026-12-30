@@ -48,12 +48,12 @@ struct TargetArg {
 
 }  // namespace
 
-extern "C" void sub_14057fd40(Struct_14057fd40_a1* a1, void* key /* src: GUESS (medium) */, int a3, TargetArg* a4) {
+extern "C" void sub_14057fd40(Struct_14057fd40_a1* owner /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, int funcIndex /* src: GUESS (medium) */, TargetArg* target /* src: GUESS (medium) */) {
     GFxValue val;
-    void* obj = *reinterpret_cast<void**>((char*)((Struct_14057fd40_a1_2*)a1)->unk10);
-    char* ptr = a1 ? (char*)&a1->unk30 : nullptr;
+    void* obj = *reinterpret_cast<void**>((char*)((Struct_14057fd40_a1_2*)owner)->unk10);
+    char* ptr = owner ? (char*)&owner->unk30 : nullptr;
     (*reinterpret_cast<void (**)(void*, GFxValue*, char*, int64_t)>(*reinterpret_cast<char**>(obj) + 0x78))(
-        obj, &val, ptr, a3);
-    char resolve = ((a4->flags & 0x8F) == 8) ? 1 : 0;
-    GFxValue_ObjectInterface_SetMember(a4->self, a4->slot2, key, &val, resolve);
+        obj, &val, ptr, funcIndex);
+    char resolve = ((target->flags & 0x8F) == 8) ? 1 : 0;
+    GFxValue_ObjectInterface_SetMember(target->self, target->slot2, key, &val, resolve);
 }

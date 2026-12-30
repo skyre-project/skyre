@@ -6,15 +6,16 @@
 
 extern "C" void GMutexImpl_Unlock(void* a, void* b);  // 140e14e50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e142a0(GVClass_141a3dc40* mutex /* src: GUESS (medium) */) {
-    Struct_140e13690* v1 = (Struct_140e13690*)mutex->unk20;
-    if (v1->unk0C == 0)
+    Struct_140e13690* mutexImpl = (Struct_140e13690*)mutex->unk20;
+    if (mutexImpl->unk0C == 0)
         return &mutex->unk18;
-    if (v1->unk0C == 0)
-        return &v1->unk10;
-    if (WaitForSingleObject((HANDLE)v1->unk00, 0))
+    if (mutexImpl->unk0C == 0)
+        return &mutexImpl->unk10;
+    if (WaitForSingleObject((HANDLE)mutexImpl->unk00, 0))
         return &mutex->unk18;
-    ++v1->unk0C;
-    GMutexImpl_Unlock(v1, mutex);
-    return &v1->unk10;
+    ++mutexImpl->unk0C;
+    GMutexImpl_Unlock(mutexImpl, mutex);
+    return &mutexImpl->unk10;
 }

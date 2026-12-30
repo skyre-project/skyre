@@ -39,25 +39,25 @@ extern "C" void hkReferencedObject_AddReference(void* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
 
-extern "C" void sub_140c5f4c0(hkDataClassDict* self /* src: GUESS (medium) */, void* a2, int a3, void** a4, int a5, void* a6) {
+extern "C" void sub_140c5f4c0(hkDataClassDict* self /* src: GUESS (medium) */, void* fieldKey /* src: GUESS (medium) */, int fieldType /* src: GUESS (medium) */, void** fieldRef /* src: GUESS (medium) */, int a5, void* a6) {
     hkReferencedObject_AddReference(g_InternedStringRefCounted);
-    if (*a4)
-        hkReferencedObject_AddReference(*a4);
+    if (*fieldRef)
+        hkReferencedObject_AddReference(*fieldRef);
     hkReferencedObject_RemoveReference(g_InternedStringRefCounted);
     Struct_140c5f4c0_arr* arr = (Struct_140c5f4c0_arr*)&self->memberInfo;
-    void* unk08 = *a4;
+    void* unk08 = *fieldRef;
     if (arr->unk08 == (self->memberInfoCapacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(((Struct_140c5f4c0_a1_unk10*)self->world)->unk18, arr, 0x28);
     Struct_140c5f4c0_v11* entry = &((Struct_140c5f4c0_v11*)(*(char**)arr))[arr->unk08];
     if (entry) {
-        entry->unk00 = a2;
+        entry->unk00 = fieldKey;
         if (unk08)
             hkReferencedObject_AddReference(unk08);
         entry->unk08 = unk08;
         entry->unk1C = a5;
         entry->unk20 = a6;
         entry->unk10 = 0;
-        entry->unk18 = a3;
+        entry->unk18 = fieldType;
     }
     ++arr->unk08;
     if (unk08)

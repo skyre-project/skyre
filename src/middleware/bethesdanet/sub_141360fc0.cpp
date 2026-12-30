@@ -2,14 +2,14 @@
 // sub_141360fc0: if a1[1] is non-null, call it with a1[0], then zero a1[0]; return the result.
 typedef void* (*FnT)(void*);
 
-extern "C" void* sub_141360fc0(void** a1) {
+extern "C" void* sub_141360fc0(void** ownedSlot /* src: GUESS (medium) */) {
     try {
-        void* result = a1[1];
+        void* result = ownedSlot[1];
         if (result) {
-            result = ((FnT)result)(a1[0]);
-            a1[0] = 0;
+            result = ((FnT)result)(ownedSlot[0]);
+            ownedSlot[0] = 0;
         } else {
-            a1[0] = 0;
+            ownedSlot[0] = 0;
         }
         return result;
     } catch (...) {

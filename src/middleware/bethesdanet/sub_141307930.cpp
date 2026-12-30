@@ -5,7 +5,8 @@ typedef void* (*AllocFn_143356368)(unsigned int);
 extern "C" AllocFn_143356368 DAT_143356368;
 extern "C" long long bnet_NotificationUser_ctor(void* p, long long vt);  // 141390650
 
-extern "C" long long sub_141307930(long long a1) {
-    void* v2 = g_bnet_ModDetails_dtor_pItem(0x13E8);
-    return bnet_NotificationUser_ctor(v2, a1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141307930(long long vtable /* src: GUESS (medium) */) {
+    void* created = g_bnet_ModDetails_dtor_pItem(0x13E8);
+    return bnet_NotificationUser_ctor(created, vtable);
 }

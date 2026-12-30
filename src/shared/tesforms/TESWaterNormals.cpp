@@ -228,8 +228,8 @@ void TESWaterNormals::Update() {
     float uvC = form->texScroll[2].red;  // src: GUESS (low)
     float uvD = form->texScroll[2].green;  // src: GUESS (low)
     float uvLast = prop->unk118;
-    float p11c = prop->unk11C;
-    _mm_storeu_ps(&prop->unk110, _mm_set_ps(p11c, uvLast, uvD, uvC));
+    float uvFourth = prop->unk11C;
+    _mm_storeu_ps(&prop->unk110, _mm_set_ps(uvFourth, uvLast, uvD, uvC));
 }
 
 // sub_14052eff0  name: TESWaterNormals::~TESWaterNormals  // src: COMMONLIB (vtable slot 0x0: virtual ~TESWaterNormals())

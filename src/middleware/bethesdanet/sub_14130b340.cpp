@@ -42,7 +42,8 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char DAT_141ae91a8[];
 extern "C" char DAT_141ae91c0[];
 extern "C" void* bnet_DeleteObject_0b720(void* callback);  // 14130b720
-extern "C" __int64* sub_14130b340(__int64* a1, __int64* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64* sub_14130b340(__int64* out /* src: GUESS (medium) */, __int64* source /* src: GUESS (medium) */) {
     Guard g;
     Pair16 lo;
     Pair16 hi;
@@ -50,20 +51,20 @@ extern "C" __int64* sub_14130b340(__int64* a1, __int64* a2) {
     unsigned char flags;
     Struct_14130b340_self* self = (Struct_14130b340_self*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     self->unk00 = bnet_detail_CallbackImpl_1_SessionAuthResult_vftable;
-    __int64 v5 = a2[1];
-    __int64 v8;
-    if (v5) {
-        VCall5 f = *(VCall5*)(*(char**)v5 + 0x10);
-        r = f((void*)v5, &hi, &self->unk18, 0x60, 0);
+    __int64 callable = source[1];
+    __int64 copied;
+    if (callable) {
+        VCall5 f = *(VCall5*)(*(char**)callable + 0x10);
+        r = f((void*)callable, &hi, &self->unk18, 0x60, 0);
         flags = 2;
-        v8 = *r;
+        copied = *r;
     } else {
         lo.fn = 0;
         r = (__int64*)&lo;
         flags = 4;
-        v8 = 0;
+        copied = 0;
     }
-    self->unk08 = v8;
+    self->unk08 = copied;
     self->unk10 = r[1];
     r[0] = 0;
     r[1] = 0;
@@ -83,10 +84,10 @@ extern "C" __int64* sub_14130b340(__int64* a1, __int64* a2) {
     self->unk2C0 = 0;
     self->unk4C0 = 0;
     self->unk4C8 = 0;
-    self->unk78 = a2[0xF];
-    self->unk4C0 = a2[0x98];
+    self->unk78 = source[0xF];
+    self->unk4C0 = source[0x98];
     self->unk00 = bnet_Callback_SessionAuthResult_vftable;
-    *a1 = (__int64)self;
-    a1[1] = (__int64)bnet_DeleteObject_0b720;
-    return a1;
+    *out = (__int64)self;
+    out[1] = (__int64)bnet_DeleteObject_0b720;
+    return out;
 }

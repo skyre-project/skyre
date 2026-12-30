@@ -407,9 +407,9 @@ void Precipitation::Update(float deltaTime /* src: GUESS (low) */) {
             *(uint32_t*)&this->lastParticleDensity = prev84;
             Struct_14040eed0_subData* subData = (Struct_14040eed0_subData*)*(char**)&currSub->data.data;  // src: GUESS (medium)
             Precipitation_fCurrentCubeSize = subData->unk28;
-            float v2c = subData->unk2C;  // src: GUESS (medium)
-            this->currentParticleDensity = v2c;
-            float absV2c = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(v2c), *(__m128*)kMask_AllA));  // src: GUESS (low)
+            float particleDensity = subData->unk2C;  // src: GUESS (medium)
+            this->currentParticleDensity = particleDensity;
+            float absV2c = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(particleDensity), *(__m128*)kMask_AllA));  // src: GUESS (low)
             if (absV2c <= kFloat_0p0001) {
                 this->currentParticleDensity = 1.0f;
             }

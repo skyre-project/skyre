@@ -16,9 +16,9 @@ extern "C" void FixedString_Append_a91c0(unsigned long long* self, const char* t
 
 #define EH(x) try { x; } catch (...) { throw; }
 
-extern "C" void* sub_1413a7e90(char* buf /* src: GUESS (low) */, char* a2) {
+extern "C" void* sub_1413a7e90(char* buf /* src: GUESS (low) */, char* source /* src: GUESS (medium) */) {
     unsigned long long* d = (unsigned long long*)buf;
-    unsigned long long* s = (unsigned long long*)a2;
+    unsigned long long* s = (unsigned long long*)source;
     d[0] = s[0];
     unsigned long long* dc = d + 1;
     unsigned long long* sc = s + 1;
@@ -45,7 +45,7 @@ extern "C" void* sub_1413a7e90(char* buf /* src: GUESS (low) */, char* a2) {
     ((Struct_1413a7e90_dc*)sc)->unk20 = 0;
     sc[1] = sc[0];
     d[0xFF] = s[0xFF];
-    EH(bnet_DownloadParams_DownloadParams_Move(buf + 0x800, a2 + 0x800));
+    EH(bnet_DownloadParams_DownloadParams_Move(buf + 0x800, source + 0x800));
     d[0x185] = s[0x185];
     return buf;
 }

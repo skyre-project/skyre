@@ -14,13 +14,13 @@ extern "C" char DAT_141b03368[];
 extern "C" char DAT_141b03380[];
 extern "C" void bnet_DeleteObject_a6b50(long long);  // 1413a6b50
 
-extern "C" long long* sub_1413a9530(unsigned long long* a1, long long* out /* src: GUESS (medium) */) {
+extern "C" long long* sub_1413a9530(unsigned long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     try {
         CbTmp tA = {0, 0};
         CbTmp tB = {0, 0};
         Struct_14127e600* newCallback = (Struct_14127e600*)g_bnet_ModDetails_dtor_pItem(0x4D0);
         newCallback->unk00 = DAT_141b03368;
-        void* callable = (void*)a1[1];
+        void* callable = (void*)source[1];
         long long unk08;
         long long* movedPair;
         unsigned char cleanupFlags;
@@ -57,8 +57,8 @@ extern "C" long long* sub_1413a9530(unsigned long long* a1, long long* out /* sr
         newCallback->unk2C0 = 0;
         newCallback->unk4C0 = 0;
         newCallback->unk4C8 = 0;
-        newCallback->unk78 = a1[0xF];
-        newCallback->unk4C0 = a1[0x98];
+        newCallback->unk78 = source[0xF];
+        newCallback->unk4C0 = source[0x98];
         newCallback->unk00 = DAT_141b03380;
         *out = (long long)newCallback;
         out[1] = (long long)bnet_DeleteObject_a6b50;

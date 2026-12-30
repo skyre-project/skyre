@@ -64,10 +64,11 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140db3780(GASFnCall* fnCall) {
-    alignas(8) unsigned char v18_ff[0x20];  // frame_fix: retail frame object v18 (v18,v19), class 20
+    alignas(8) unsigned char v18_ff[0x20];  // frame_fix: retail frame object defaultValue (defaultValue,v19), class 20
     typedef char v18_ff_t[8];
-    v18_ff_t& v18 = *reinterpret_cast<v18_ff_t*>(v18_ff + 0x0);
+    v18_ff_t& defaultValue = *reinterpret_cast<v18_ff_t*>(v18_ff + 0x0);
     typedef long long v19_ff_t;
     v19_ff_t& unk10 = *reinterpret_cast<v19_ff_t*>(v18_ff + 0x8);
     char buffer[32];
@@ -87,10 +88,10 @@ extern "C" long long sub_140db3780(GASFnCall* fnCall) {
             ownsCopy = 0;
             cleanupFlags = 2;
             Struct_140db3780_v9* unkF0 = (Struct_140db3780_v9*)fnCall->Env->StringContext_pContext;
-            v18[0] = 5;
+            defaultValue[0] = 5;
             unk10 = unkF0->unk10;
             ++((Struct_140db3780_v19*)unk10)->unk10;
-            value = v18;
+            value = defaultValue;
         } else {
             long long firstArgument = GASFnCall_Arg((char*)fnCall, 0);
             value = (char*)GASValue_ctor_0b700(argumentCopy, (char*)firstArgument);
@@ -98,7 +99,7 @@ extern "C" long long sub_140db3780(GASFnCall* fnCall) {
         }
         GASValue_ctor_0b700(buffer, value);
         if (cleanupFlags)
-            GASValue_dtor(v18);
+            GASValue_dtor(defaultValue);
         if (ownsCopy)
             GASValue_dtor(argumentCopy);
         (*(void (**)(void*, void*, void*))(*(char**)stringObject + 0x18))(stringObject, fnCall->Env, buffer);
@@ -117,9 +118,9 @@ extern "C" long long sub_140db3780(GASFnCall* fnCall) {
             resultValue->unk08 = stringNode;
             result = (Struct_140db3780_result*)stringNode;
             ++stringNode->unk10;
-            Struct_140db3780_v16* v16 = (Struct_140db3780_v16*)stringNode;
-            if ((v16->unk10)-- == 1)
-                GASStringNode_ReleaseNode((Obj*)v16);
+            Struct_140db3780_v16* nodeHandle = (Struct_140db3780_v16*)stringNode;
+            if ((nodeHandle->unk10)-- == 1)
+                GASStringNode_ReleaseNode((Obj*)nodeHandle);
         } else {
             GASValue* emptyResult = fnCall->Result;
             Struct_140d67a50* unkF0 = (Struct_140d67a50*)environment->StringContext_pContext;

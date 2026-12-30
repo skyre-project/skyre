@@ -16,17 +16,18 @@ static_assert(sizeof(Struct_140bfe300_p) == 0x10, "Struct_140bfe300_p layout");
 extern "C" float crt_cosf(float);  // 1415a98e8
 extern "C" float crt_sinf(float);  // 1415a98ee
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bfe300(Struct_140bfe300_p* vector /* src: GUESS (low) */) {
     Struct_140bfe300_p* p = vector;
     float y = p->unk04;
     float c1 = crt_cosf(p->unk08);
-    float v3 = c1 * p->unk00;
+    float horizLen = c1 * p->unk00;
     float c2 = crt_cosf(y);
-    float v6 = c2 * v3;
+    float xComp = c2 * horizLen;
     float s1 = crt_sinf(y);
-    float v8 = s1 * v3;
+    float zComp = s1 * horizLen;
     float s2 = crt_sinf(p->unk08);
-    float v9 = s2 * p->unk00;
-    *(__m128*)p = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss(v6), _mm_set_ss(v9)),
-                                  _mm_unpacklo_ps(_mm_set_ss(v8), _mm_setzero_ps()));
+    float yComp = s2 * p->unk00;
+    *(__m128*)p = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss(xComp), _mm_set_ss(yComp)),
+                                  _mm_unpacklo_ps(_mm_set_ss(zComp), _mm_setzero_ps()));
 }

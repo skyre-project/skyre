@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_14118f880_p) == 0x18, "Struct_14118f880_p layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_14118f880(Struct_14118f880_p* self, void* a2, unsigned long long n) {
+extern "C" void sub_14118f880(Struct_14118f880_p* self, void* heapOwner /* src: GUESS (medium) */, unsigned long long n) {
     Struct_14118f880_p* p = self;
     if (n < (unsigned long long)p->unk10) return;
     void* old = p->unk00;
@@ -28,7 +28,7 @@ extern "C" void sub_14118f880(Struct_14118f880_p* self, void* a2, unsigned long 
         }
         int v = 2;
         void* mgr = GMemory_pGlobalHeap;
-        p->unk00 = ((GMemoryHeap*)mgr)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mgr, a2, sz, &v);
+        p->unk00 = ((GMemoryHeap*)mgr)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mgr, heapOwner, sz, &v);
         p->unk10 = (void*)cnt;
     } else {
         if (old) {

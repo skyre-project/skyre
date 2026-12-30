@@ -50,9 +50,10 @@ extern "C" long long sub_1402b5ed0(void** a1);
 extern "C" char DAT_141820be0[];
 extern "C" void* DAT_1431def00;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1402b4cf0(Struct_1402b4cf0_a1* physicsData /* src: GUESS (medium) */) {
     try {
-        Struct_1402b4cf0_v2* v2 = (Struct_1402b4cf0_v2*)&physicsData->unk4860;
+        Struct_1402b4cf0_v2* cursor = (Struct_1402b4cf0_v2*)&physicsData->unk4860;
         int remaining = 4;
         EHVectorConstructorIterator(&physicsData->unk4860, 8, 4,
                                     (void(__cdecl*)(void*))sub_1402b5ed0,
@@ -72,15 +73,15 @@ extern "C" char* sub_1402b4cf0(Struct_1402b4cf0_a1* physicsData /* src: GUESS (m
         physicsData->unk49B8 = 0;
         physicsData->unk49C0 = 0;
         do {
-            *(unsigned long long*)((char*)v2 - 0x4860) = 0;
-            volatile long* v4 = *(volatile long**)v2;
-            if (v4) {
-                *(void**)v2 = 0;
-                if (_InterlockedExchangeAdd(v4 + 2, -1) == 1)
-                    (*(void (**)(void*))(*(char**)v4 + 8))((void*)v4);
+            *(unsigned long long*)((char*)cursor - 0x4860) = 0;
+            volatile long* oldRef = *(volatile long**)cursor;
+            if (oldRef) {
+                *(void**)cursor = 0;
+                if (_InterlockedExchangeAdd(oldRef + 2, -1) == 1)
+                    (*(void (**)(void*))(*(char**)oldRef + 8))((void*)oldRef);
             }
-            v2->unk30 = pDefText;
-            v2 = (Struct_1402b4cf0_v2*)((Struct_1402b4cf0_v2_2*)v2)->unk08;
+            cursor->unk30 = pDefText;
+            cursor = (Struct_1402b4cf0_v2*)((Struct_1402b4cf0_v2_2*)cursor)->unk08;
             --remaining;
         } while (remaining);
         r->AddReference();

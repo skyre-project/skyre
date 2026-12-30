@@ -11,9 +11,9 @@ static_assert(sizeof(Struct_1413609e0_a1) == 0xB0, "Struct_1413609e0_a1 layout")
 }
 extern "C" void sub_141361130(void*);
 
-extern "C" void sub_1413609e0(Struct_1413609e0_a1* a1) {
-    if (a1) {
-        sub_141361130(&a1->unkA8);
-        sub_141361130(a1);
+extern "C" void sub_1413609e0(Struct_1413609e0_a1* self /* src: GUESS (medium) */) {
+    if (self) {
+        sub_141361130(&self->unkA8);
+        sub_141361130(self);
     }
 }

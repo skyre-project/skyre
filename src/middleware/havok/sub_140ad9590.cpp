@@ -27,23 +27,23 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" char* hkbCharacter_activate(hkbCharacter* self);  // 140ad7a00
 extern "C" void** DAT_1420bce08;
 
-extern "C" void sub_140ad9590(Struct_140ad7a00* a1, hkbCharacter* a2, bool a3) {
-    a2->AddReference();
+extern "C" void sub_140ad9590(Struct_140ad7a00* a1, hkbCharacter* character /* src: GUESS (high) */, bool activate /* src: GUESS (high) */) {
+    character->AddReference();
     ArrData* arr = (ArrData*)((Struct_140ad9590_a1*)a1)->unk20;
     if (arr->size == (arr->capAndFlags & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
     }
-    ((char**)arr->data)[arr->size++] = (char*)a2;
-    a2->world = a1;
-    if (a3) {
-        hkbCharacter_activate(a2);
+    ((char**)arr->data)[arr->size++] = (char*)character;
+    character->world = a1;
+    if (activate) {
+        hkbCharacter_activate(character);
     }
     int i = 0;
     if (a1->unk38 > 0) {
         int64_t offset = 0;
         do {
             void* listener = *(void**)((char*)a1->unk30 + offset);
-            (*(void (**)(void*, char*))(*(char**)listener + 8))(listener, (char*)a2);
+            (*(void (**)(void*, char*))(*(char**)listener + 8))(listener, (char*)character);
             ++i;
             offset += 8;
         } while (i < a1->unk38);

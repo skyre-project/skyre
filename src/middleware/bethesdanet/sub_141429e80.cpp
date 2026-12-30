@@ -4,8 +4,8 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" unsigned bnet_Json_CollectElements_8(char* root, char* path, unsigned long long* a3);  // 1413f14f0
-extern "C" void* bnet_JsonValue_DeleteList_260b0(char* a1);  // 1414260b0
+extern "C" unsigned bnet_Json_CollectElements_8(char* root, char* path, unsigned long long* members);  // 1413f14f0
+extern "C" void* bnet_JsonValue_DeleteList_260b0(char* self);  // 1414260b0
 extern "C" char* JsonValue_Create(char* node);  // 141426d60
 extern "C" char* bnet_FixedVector_bnet_OwnedPointer_assign_Move(char* self, char* a2);  // 141428690
 extern "C" long long bnet_FixedVector_push_back_2bd20(long long* self, long long* item);  // 14142bd20
@@ -114,9 +114,9 @@ struct ItemVec {
 
 }  // namespace
 
-extern "C" char* sub_141429e80(char** a1, char* a2, char* path /* src: GUESS (medium) */) {
+extern "C" char* sub_141429e80(char** context /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */) {
     RawVec raw;
-    bnet_Json_CollectElements_8(*a1, path, reinterpret_cast<unsigned long long*>(&raw));
+    bnet_Json_CollectElements_8(*context, path, reinterpret_cast<unsigned long long*>(&raw));
 
     {
         ItemVec items;
@@ -134,12 +134,12 @@ extern "C" char* sub_141429e80(char** a1, char* a2, char* path /* src: GUESS (me
             bnet_FixedVector_push_back_2bd20(reinterpret_cast<long long*>(&items), reinterpret_cast<long long*>(&temp));
         }
 
-        reinterpret_cast<uint64_t*>(a2)[0] = 0;
-        reinterpret_cast<uint64_t*>(a2)[1] = 0;
-        reinterpret_cast<uint64_t*>(a2)[2] = 0;
-        reinterpret_cast<uint64_t*>(a2)[3] = 0;
-        bnet_FixedVector_bnet_OwnedPointer_assign_Move(a2, reinterpret_cast<char*>(&items));
+        reinterpret_cast<uint64_t*>(out)[0] = 0;
+        reinterpret_cast<uint64_t*>(out)[1] = 0;
+        reinterpret_cast<uint64_t*>(out)[2] = 0;
+        reinterpret_cast<uint64_t*>(out)[3] = 0;
+        bnet_FixedVector_bnet_OwnedPointer_assign_Move(out, reinterpret_cast<char*>(&items));
     }
 
-    return a2;
+    return out;
 }

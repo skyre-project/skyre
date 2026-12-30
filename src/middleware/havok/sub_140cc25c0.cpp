@@ -191,6 +191,7 @@ struct Ctx {
 static_assert(sizeof(Ctx) == 0x180, "retail GSK input");
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA, Struct_140cc25c0_b3* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector) {
     Struct_140cc25c0_Value* Value = (Struct_140cc25c0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140cc25c0_v9* unk08 = (Struct_140cc25c0_v9*)Value->unk08;
@@ -210,7 +211,7 @@ extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA
         monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
     }
 
-    hkpGskBaseAgent* p1 = self;
+    hkpGskBaseAgent* agent = self;
     Struct_140cc25c0_b2* b2 = bodyA;
     Struct_140cc25c0_b3* b3 = bodyB;
     Struct_140cc25c0_v14* shapeA = (Struct_140cc25c0_v14*)b2->unk00;
@@ -219,9 +220,9 @@ extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA
     __m128 btoa[4];
     hkTransform_setMulInverseMul_a4460(btoa, (const __m128*)b2->unk10, (const __m128*)b3->unk10);
 
-    unsigned char b21 = p1->cache.dimB;
-    unsigned char b22 = p1->cache.unk0A;
-    unsigned char b20 = p1->cache.dimA;
+    unsigned char b21 = agent->cache.dimB;
+    unsigned char b22 = agent->cache.unk0A;
+    unsigned char b20 = agent->cache.dimA;
 
     Ctx c;
     c.v25 = b21;
@@ -232,30 +233,30 @@ extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA
 
     char* vertsA = c.vertsA;
     char* vertsB = c.vertsB;
-    (*(void (**)(void*, void*, long long, void*))(shapeA->unk00)->unk78)(shapeA, &(*(unsigned char(*)[8])(&p1->cache.vertices)), b20, vertsA);
+    (*(void (**)(void*, void*, long long, void*))(shapeA->unk00)->unk78)(shapeA, &(*(unsigned char(*)[8])(&agent->cache.vertices)), b20, vertsA);
     (*(void (**)(void*, void*, unsigned int, void*))(shapeB->unk00)->unk78)(
-        shapeB, (unsigned char*)&((Struct_140cc25c0_vertices_el*)(&(*(unsigned char(*)[8])(&p1->cache.vertices))))[(long long)c.v24], c.v25, vertsB);
+        shapeB, (unsigned char*)&((Struct_140cc25c0_vertices_el*)(&(*(unsigned char(*)[8])(&agent->cache.vertices))))[(long long)c.v24], c.v25, vertsB);
 
     __m128 separatingNormalOut;
     int featureError = hkpGsk_getClosestFeature(&c, shapeA, shapeB, btoa, &separatingNormalOut);
     if ((c.v28 >> 32) != 0)
-        hkpGsk_exitAndExportCacheImpl(&c, &(*(unsigned char(*)[8])(&p1->cache.vertices)));
+        hkpGsk_exitAndExportCacheImpl(&c, &(*(unsigned char(*)[8])(&agent->cache.vertices)));
 
     if (featureError) {
-        *(__m128*)&(*(unsigned char(*)[12])(&p1->separatingNormal)) = _mm_setzero_ps();
+        *(__m128*)&(*(unsigned char(*)[12])(&agent->separatingNormal)) = _mm_setzero_ps();
     } else {
-        float v19 = (separatingNormalOut.m128_f32[3] - shapeA->unk20) - shapeB->unk20;
+        float separatingDist = (separatingNormalOut.m128_f32[3] - shapeA->unk20) - shapeB->unk20;
         __m128 A = *(__m128*)((&b2->unk10) == nullptr ? 0 : 0);  // placeholder replaced below
         (void)A;
         __m128 m2 = *(__m128*)b2->unk10;
-        *(__m128*)&(*(unsigned char(*)[12])(&p1->separatingNormal)) = _mm_add_ps(
+        *(__m128*)&(*(unsigned char(*)[12])(&agent->separatingNormal)) = _mm_add_ps(
             _mm_add_ps(
                 _mm_mul_ps(_mm_shuffle_ps(separatingNormalOut, separatingNormalOut, 0x55), *(__m128*)(b2->unk10)->unk10),
                 _mm_mul_ps(_mm_shuffle_ps(separatingNormalOut, separatingNormalOut, 0x0), *(__m128*)b2->unk10)),
             _mm_mul_ps(_mm_shuffle_ps(separatingNormalOut, separatingNormalOut, 0xAA), *(__m128*)(b2->unk10)->unk20));
         (void)m2;
-        (((Struct_140cc25c0_p1_2*)p1)->unk3C) = v19;
-        if (v19 >= 0.0f)
+        (((Struct_140cc25c0_p1_2*)agent)->unk3C) = separatingDist;
+        if (separatingDist >= 0.0f)
             goto LABEL_12;
     }
     collector->addCdBodyPair((hkpCdBody*)bodyA, (hkpCdBody*)bodyB);

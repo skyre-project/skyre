@@ -127,8 +127,8 @@ struct OuterHolder {
 
 }  // namespace
 
-extern "C" void sub_140be4550(hkbClipGenerator* node /* src: GUESS (low) */, Struct_140be4550_a2* a2, Struct_140be4550_a3* a3) {
-    if (a2->unk0C == a2->unk10)
+extern "C" void sub_140be4550(hkbClipGenerator* node /* src: GUESS (low) */, Struct_140be4550_a2* nameMap /* src: GUESS (medium) */, Struct_140be4550_a3* remapTable /* src: GUESS (medium) */) {
+    if (nameMap->unk0C == nameMap->unk10)
         return;
 
     hkaDefaultAnimationControl* outer = node->animationControl;
@@ -158,27 +158,27 @@ extern "C" void sub_140be4550(hkbClipGenerator* node /* src: GUESS (low) */, Str
                 unsigned hash = 0;
                 BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
 
-                uintptr_t buckets = (uintptr_t)a2->unk28;
+                uintptr_t buckets = (uintptr_t)nameMap->unk28;
                 if (buckets) {
-                    uint32_t mask = a2->unk0C - 1;
+                    uint32_t mask = nameMap->unk0C - 1;
                     Struct_140be4550_entry* entry = &((Struct_140be4550_entry*)buckets)[(hash & mask)];
                     if ((uintptr_t)entry->unk10 != 0) {
                         while ((char*)entry->unk00 != fs.data) {
                             entry = (Struct_140be4550_entry*)(uintptr_t)entry->unk10;
-                            if ((uintptr_t)entry == (uintptr_t)a2->unk18)
+                            if ((uintptr_t)entry == (uintptr_t)nameMap->unk18)
                                 goto next_elem;
                         }
 
                         int32_t id = entry->unk08;
                         if (id != -1) {
-                            if (a3 && id >= 0) {
+                            if (remapTable && id >= 0) {
                                 int64_t key = (int64_t)(id + 1);
-                                int32_t mapMask = a3->unk2C;
+                                int32_t mapMask = remapTable->unk2C;
                                 if (mapMask <= 0) {
                                     id = -1;
                                 } else {
                                     uint32_t idx = (uint32_t)((uint64_t)key >> 4) * 0x9E3779B1U & (uint32_t)mapMask;
-                                    uintptr_t table = (uintptr_t)a3->unk20;
+                                    uintptr_t table = (uintptr_t)remapTable->unk20;
                                     int64_t curKey = *(int64_t*)&((Struct_140be4550_table_el*)table)[idx].unk00;
                                     if (curKey == -1) {
                                         id = -1;

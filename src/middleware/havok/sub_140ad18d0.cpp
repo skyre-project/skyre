@@ -8,12 +8,13 @@
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ad18d0(hkbEventQueue* self) {
     int n = self->capacity;
     if (n != 0) {
-        void* p0 = self->events;
+        void* eventBuf = self->events;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr = tls->heap;
-        mgr->blockFree(p0, n * 24);
+        mgr->blockFree(eventBuf, n * 24);
     }
 }

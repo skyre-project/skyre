@@ -25,6 +25,7 @@ struct Struct_1410d0940_a1 {
 static_assert(sizeof(Struct_1410d0940_a1) == 0x50, "Struct_1410d0940_a1 layout");
 }
 extern "C" char DAT_1420bce08[];
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_1410d0940(hkpCompressedMeshShape__Chunk* self) {
     long long result;
     int capacityAndFlags = self->weldingInfo.capacityAndFlags;
@@ -45,10 +46,10 @@ extern "C" long long sub_1410d0940(hkpCompressedMeshShape__Chunk* self) {
         result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->indices.data, 2 * (reloadedCapacityAndFlags & 0x3fffffff));
     self->indices.data = 0;
     self->indices.capacityAndFlags = 0x80000000;
-    int v6 = self->vertices.capacityAndFlags;
+    int vertCapFlags = self->vertices.capacityAndFlags;
     self->vertices.size = 0;
-    if (v6 >= 0)
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->vertices.data, 2 * (v6 & 0x3fffffff));
+    if (vertCapFlags >= 0)
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->vertices.data, 2 * (vertCapFlags & 0x3fffffff));
     self->vertices.capacityAndFlags = 0x80000000;
     self->vertices.data = 0;
     return result;

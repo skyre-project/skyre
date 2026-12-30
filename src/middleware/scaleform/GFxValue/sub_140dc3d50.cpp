@@ -52,7 +52,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" char DAT_141a36760[];
 extern "C" char DAT_141a367a8[];
 extern "C" char DAT_141a36850[];
@@ -63,6 +63,7 @@ extern "C" char DAT_141a36990[];
 extern "C" char DAT_141a36a38[];
 extern "C" char DAT_141a36660[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140dc3d50(Struct_140dc3d50_a1* self, long long* stringContext /* src: GUESS (medium) */, Struct_140dc3d50_a3* pprototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
     unsigned char flags;
     unsigned char buffer[56];
@@ -70,10 +71,10 @@ extern "C" char* sub_140dc3d50(Struct_140dc3d50_a1* self, long long* stringConte
     self->__vftable = GASSelection_vftable;
     self->objectInterfaceVtable = GASSelection_vftable_GASObjectInterface;
     if (self->pProto == 0) {
-        long long* v8 = (long long*)(*stringContext + 0x280);
+        long long* memberKey = (long long*)(*stringContext + 0x280);
         flags = 3;
         buffer[0] = 0xA;
-        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, stringContext, v8, (char*)buffer, &flags);
+        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, stringContext, memberKey, (char*)buffer, &flags);
         GASValue_dtor((char*)buffer);
     }
     if (pprototype)

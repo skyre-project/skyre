@@ -7,11 +7,11 @@ extern "C" char DAT_141a15ca8[];
 
 typedef char* (*Fn2)(char*, int);
 
-extern "C" char* sub_140c47950(hkxScene* a1, int a2) {
-    if (a1) {
-        *(void**)a1 = hkxScene_vftable;
-        ((Fn2)hkStringPtr_ctor_a77c0)((char*)&a1->modeller, a2);
-        return ((Fn2)hkStringPtr_ctor_a77c0)((char*)&a1->asset, a2);
+extern "C" char* sub_140c47950(hkxScene* scene /* src: GUESS (medium) */, int a2) {
+    if (scene) {
+        *(void**)scene = hkxScene_vftable;
+        ((Fn2)hkStringPtr_ctor_a77c0)((char*)&scene->modeller, a2);
+        return ((Fn2)hkStringPtr_ctor_a77c0)((char*)&scene->asset, a2);
     }
     return 0;
 }

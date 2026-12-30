@@ -29,6 +29,7 @@ struct PtrArr {
 }  // namespace
 
 // Removes a pointer from a pointer-array container held at a1+0x48 (or clears a1+0x48 when in single-slot mode).
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140e1eb70(Struct_140e1eb70_a1* self, void* disposeHandler /* src: GUESS (low) */) {
     if (self->HandlerArrayFlag) {
         PtrArr* unk48 = (PtrArr*)self->pHandler;
@@ -63,12 +64,12 @@ extern "C" void sub_140e1eb70(Struct_140e1eb70_a1* self, void* disposeHandler /*
                 if (index >= object->size)
                     return;
             }
-            void* v9 = object->data[0];
+            void* survivor = object->data[0];
             if (object) {
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->data);
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
             }
-            self->pHandler = v9;
+            self->pHandler = survivor;
             self->HandlerArrayFlag = 0;
         }
     } else if (self->pHandler == disposeHandler) {

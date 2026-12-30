@@ -14,16 +14,17 @@ static_assert(sizeof(Struct_1413acba0_self) == 0x438, "Struct_1413acba0_self lay
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413acba0(void* rcx) {
     if (!rcx)
         return;
     Struct_1413acba0_self* self = (Struct_1413acba0_self*)rcx;
     try {
-        void* v2 = self->unk420;
-        if (v2) {
+        void* stringBuffer = self->unk420;
+        if (stringBuffer) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr(v2);
+                    g_bnet_ModDetails_dtor_ptr(stringBuffer);
             }
             self->unk420 = 0;
             self->unk428 = 0;

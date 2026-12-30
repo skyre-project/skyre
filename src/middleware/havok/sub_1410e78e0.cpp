@@ -30,16 +30,16 @@ struct ArrData {
 }  // namespace
 
 extern "C" void* DAT_1420bce08;
-extern "C" bool sub_1410e7460(float* a1, Struct_1410e7460* a2, void* a3);
+extern "C" bool sub_1410e7460(float* quantCfg, Struct_1410e7460* pointSet, void* pieceList);
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
 struct Opaque_1410e78e0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" bool sub_1410e78e0(Struct_1410e78e0_a1* a1, Struct_1410e7460* a2, Opaque_1410e78e0_a3* a3) {
-    bool res = sub_1410e7460((float*)a1, a2, a3);
-    if (res && ((Struct_1410e78e0_a0*)a1)->unkD0 != 0) {
-        ArrData* arr = (ArrData*)a1->unkC0;
+extern "C" bool sub_1410e78e0(Struct_1410e78e0_a1* quantCfg /* src: GUESS (medium) */, Struct_1410e7460* pointSet /* src: GUESS (medium) */, Opaque_1410e78e0_a3* pieceList /* src: GUESS (medium) */) {
+    bool res = sub_1410e7460((float*)quantCfg, pointSet, pieceList);
+    if (res && ((Struct_1410e78e0_a0*)quantCfg)->unkD0 != 0) {
+        ArrData* arr = (ArrData*)quantCfg->unkC0;
         int oldSize = arr->size;
-        int addCount = a2->unk18;
+        int addCount = pointSet->unk18;
         int newSize = oldSize + addCount;
         int cap = arr->cap & 0x3FFFFFFF;
         if (cap < newSize) {

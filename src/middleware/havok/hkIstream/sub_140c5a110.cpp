@@ -12,10 +12,11 @@ static_assert(sizeof(Struct_140c5a110_a1) == 0x18, "Struct_140c5a110_a1 layout")
 }
 extern "C" int ReadInteger(void* p, char* flag);  // 140c5a740
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140c5a110(Struct_140c5a110_a1* self, int* out /* src: GUESS (medium) */) {
-    char v6;
-    int integer = ReadInteger(self->unk10, &v6);
-    if (v6)
+    char negative;
+    int integer = ReadInteger(self->unk10, &negative);
+    if (negative)
         integer = -integer;
     *out = integer;
     return (long long)self;

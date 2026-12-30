@@ -33,7 +33,7 @@ extern "C" unsigned long long Scaleform_Render_Text_DocView_EditCommand(char* a,
 extern "C" void GRefCountNTSImpl_Release(char* a);  // 140cf3270
 extern "C" char DAT_141a273a8[];
 
-extern "C" unsigned long long sub_140e53160(GFxTextEditorKit* self /* src: GUESS (high) */, unsigned long long boundA /* src: GUESS (low) */, unsigned long long boundB /* src: GUESS (low) */, bool a4 /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_140e53160(GFxTextEditorKit* self /* src: GUESS (high) */, unsigned long long boundA /* src: GUESS (low) */, unsigned long long boundB /* src: GUESS (low) */, bool useStyled /* src: GUESS (medium) */) {
     unsigned long long maxOffset = boundA;  // src: GUESS (medium)
     unsigned long long result = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
     unsigned long long buf2[2];  // src: GUESS (low)
@@ -51,7 +51,7 @@ extern "C" unsigned long long sub_140e53160(GFxTextEditorKit* self /* src: GUESS
         minOffset = boundA;
         maxOffset = boundB;
     }
-    if (a4 && (unsigned long long)stream->pStyledText) {
+    if (useStyled && (unsigned long long)stream->pStyledText) {
         Struct_140e53160_ref* ref = (Struct_140e53160_ref*)sub_140d93fb0((char*)stream);  // src: GUESS (low)
         if (ref) {
             // take a reference on the object while it is in use

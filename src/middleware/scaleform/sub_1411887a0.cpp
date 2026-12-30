@@ -20,17 +20,17 @@ static_assert(sizeof(Struct_1411887a0_a2) == 0x20, "Struct_1411887a0_a2 layout")
 #pragma strict_gs_check(on)
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
-extern "C" __int64 sub_1411887a0(GVClass_141ab7768* a1, Struct_1411887a0_a2* a2) {
+extern "C" __int64 sub_1411887a0(GVClass_141ab7768* renderer /* src: GUESS (medium) */, Struct_1411887a0_a2* cxformValues /* src: GUESS (medium) */) {
     unsigned int v[8];
-    v[0] = a2->unk00;
-    v[1] = a2->unk08;
-    v[2] = a2->unk10;
-    v[3] = a2->unk18;
-    ((float*)v)[4] = a2->unk04 * 0.0039215689f;
-    ((float*)v)[5] = a2->unk0C * 0.0039215689f;
-    ((float*)v)[6] = a2->unk14 * 0.0039215689f;
-    ((float*)v)[7] = a2->unk1C * 0.0039215689f;
-    char* obj = (char*)a1->unk498;
-    char* arg = (char*)a1->unk3B0;
+    v[0] = cxformValues->unk00;
+    v[1] = cxformValues->unk08;
+    v[2] = cxformValues->unk10;
+    v[3] = cxformValues->unk18;
+    ((float*)v)[4] = cxformValues->unk04 * 0.0039215689f;
+    ((float*)v)[5] = cxformValues->unk0C * 0.0039215689f;
+    ((float*)v)[6] = cxformValues->unk14 * 0.0039215689f;
+    ((float*)v)[7] = cxformValues->unk1C * 0.0039215689f;
+    char* obj = (char*)renderer->unk498;
+    char* arg = (char*)renderer->unk3B0;
     return ((__int64 (*)(void*, void*, int, int, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->UpdateSubresource)(obj, arg, 0, 0, v, 0, 0);
 }

@@ -7,18 +7,18 @@ extern "C" char DAT_141b21410[];
 extern "C" char DAT_141b213ec[];
 extern "C" char DAT_141b21408[];
 
-extern "C" char* sub_141487a90(char* a1, const char* a2) {
-    if (!((StricmpFn)bnet_StrICmp)(a2, str_online)) {
-        *(unsigned short*)a1 = 0x101;
-        return a1;
-    } else if (!((StricmpFn)bnet_StrICmp)(a2, str_idle)) {
-        *(unsigned short*)a1 = 0x103;
-        return a1;
+extern "C" char* sub_141487a90(char* out /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
+    if (!((StricmpFn)bnet_StrICmp)(text, str_online)) {
+        *(unsigned short*)out = 0x101;
+        return out;
+    } else if (!((StricmpFn)bnet_StrICmp)(text, str_idle)) {
+        *(unsigned short*)out = 0x103;
+        return out;
     } else {
-        if (!((StricmpFn)bnet_StrICmp)(a2, str_offline))
-            *(unsigned short*)a1 = 0x102;
+        if (!((StricmpFn)bnet_StrICmp)(text, str_offline))
+            *(unsigned short*)out = 0x102;
         else
-            a1[1] = 0;
-        return a1;
+            out[1] = 0;
+        return out;
     }
 }

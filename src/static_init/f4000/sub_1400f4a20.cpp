@@ -46,6 +46,7 @@ extern "C" char DAT_14324f418[];
 extern "C" int DAT_14324f738;
 extern "C" unsigned int DAT_14369a278;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f4a20()
 {
     try {
@@ -66,9 +67,9 @@ extern "C" int sub_1400f4a20()
                 crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
             }
         }
-        long long* v4 = (long long*)&DAT_1433510d0;
-        char v3;
-        ((unsigned long long (*)(char*, void*, long long**, char*))BSTScatterTable_InsertOrAssign_a3560)(MovementControllerAI_LoadSet_static_data_4, throughVariableName, &v4, &v3);
+        long long* factorySlot = (long long*)&DAT_1433510d0;
+        char inserted;
+        ((unsigned long long (*)(char*, void*, long long**, char*))BSTScatterTable_InsertOrAssign_a3560)(MovementControllerAI_LoadSet_static_data_4, throughVariableName, &factorySlot, &inserted);
         DAT_1433510d0 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentAnglePassThrough_vftable;
         MovementAgent_RegisterSaveType(4, throughVariableName);
         return crt_atexit(sub_1417b7570);

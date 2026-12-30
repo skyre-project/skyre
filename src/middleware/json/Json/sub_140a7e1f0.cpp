@@ -5,9 +5,9 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_1419b59f8[];
 
-extern "C" void* sub_140a7e1f0(Json__StreamWriter__Factory* self, char a2) {
+extern "C" void* sub_140a7e1f0(Json__StreamWriter__Factory* self, char dtorFlags /* src: GUESS (medium) */) {
     *(void**)self = Json_StreamWriter_Factory_vftable;
-    if ((a2 & 1) != 0)
+    if ((dtorFlags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 8);
     return self;
 }

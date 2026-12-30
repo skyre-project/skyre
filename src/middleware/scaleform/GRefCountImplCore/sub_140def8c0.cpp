@@ -63,8 +63,8 @@ extern "C" char DAT_1420cce50[];
 extern "C" char DAT_1420cd868[];
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 
-extern "C" void* sub_140def8c0(GFxDisplayContext* a1) {
-    GFxDisplayContext* p = a1;
+extern "C" void* sub_140def8c0(GFxDisplayContext* displayContext /* src: GUESS (medium) */) {
+    GFxDisplayContext* p = displayContext;
     *(void**)&p->pParentMatrix = g_MapMenu_GetVisibleRect_vector;
     p->pParentMatrix3D = 0;
     *(void**)&p->pParentCxform = GRenderer_Cxform_Identity;
@@ -94,5 +94,5 @@ extern "C" void* sub_140def8c0(GFxDisplayContext* a1) {
     *(unsigned int*)&p->PixelScale = 0x3F800000u;
     (((Struct_140def8c0_p_2*)p)->unkE0) = 0;
     p->pRealParentCxform = nullptr;
-    return a1;
+    return displayContext;
 }

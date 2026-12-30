@@ -14,10 +14,10 @@ extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_1413887b0(Struct_1413887b0_a1* a1) {
+extern "C" unsigned int sub_1413887b0(Struct_1413887b0_a1* self /* src: GUESS (medium) */) {
     long long o[2];
     unsigned char r;
-    bnet_SharedState_Lock_879b0(&a1->unk08, o);
+    bnet_SharedState_Lock_879b0(&self->unk08, o);
     if (o[0]) {
         r = (*(unsigned char (**)(void*))(*(char**)o[0] + 0x28))((void*)o[0]);
     } else {

@@ -101,6 +101,7 @@ static_assert(offsetof(SolverState, in) == 0x68, "in");
 static_assert(offsetof(SolverState, out) == 0x70, "out");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c2cf30(__m128* simplexIn /* src: GUESS (low) */, __m128* simplexOut /* src: GUESS (low) */) {
     int* cntp = (int*)&simplexIn[5];
     float remaining = simplexIn[4].m128_f32[0];
@@ -133,21 +134,21 @@ extern "C" void sub_140c2cf30(__m128* simplexIn /* src: GUESS (low) */, __m128* 
                 Struct_140c2cf30_rec* rec = (Struct_140c2cf30_rec*)&((Struct_140c2cf30_unk28_el*)(((Struct_140c2cf30_a2*)simplexOut)->unk28))[k];
                 if (rec->unk0C != 0) continue;
                 Struct_140c2cf30_plane* plane = (Struct_140c2cf30_plane*)&((Struct_140c2cf30_unk48_el*)(((Struct_140c2cf30_a1*)simplexIn)->unk48))[k];
-                __m128 p1 = *(__m128*)&plane->unk10;
-                __m128 p0 = *(__m128*)plane;
-                __m128 v = _mm_mul_ps(_mm_sub_ps(simplexOut[1], p1), p0);
-                float v22 = -(_mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xAA)) +
+                __m128 planeOffset = *(__m128*)&plane->unk10;
+                __m128 planeNormal = *(__m128*)plane;
+                __m128 v = _mm_mul_ps(_mm_sub_ps(simplexOut[1], planeOffset), planeNormal);
+                float gapRate = -(_mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xAA)) +
                               (_mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55)) + _mm_cvtss_f32(v)));
-                if (!(v22 > 0.0f)) continue;
+                if (!(gapRate > 0.0f)) continue;
                 __m128 nacc = _mm_xor_ps(_mm_set_ss(acc), _mm_castsi128_ps(_mm_cvtsi32_si128(0x80000000)));
-                __m128 w = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(nacc, nacc, 0), p1), simplexOut[0]), p0);
+                __m128 w = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(nacc, nacc, 0), planeOffset), simplexOut[0]), planeNormal);
                 float s = (_mm_cvtss_f32(_mm_shuffle_ps(w, w, 0xAA)) + plane->unk0C) +
                           (_mm_cvtss_f32(_mm_shuffle_ps(w, w, 0x55)) + _mm_cvtss_f32(w));
                 if (!(s > 1.1920929e-7f)) s = 0.0f;
                 float cand = s + ((Struct_140c2cf30_unk28_el*)(((Struct_140c2cf30_a2*)simplexOut)->unk28))[k].unk08;
-                if (cand < v22 * best) {
+                if (cand < gapRate * best) {
                     bestIdx = k;
-                    best = cand / v22;
+                    best = cand / gapRate;
                 }
             }
         }

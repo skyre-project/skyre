@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_141467b40_self) == 0x18, "Struct_141467b40_self layo
 }
 extern "C" void sub_14147b200(void* self, long long result, int a3, int a4, long long a5, long long callback);
 
-extern "C" long long sub_141467b40(Struct_141467b40_self* self, long long out /* src: GUESS (low) */, int a3, int a4, long long a5, long long callback /* src: GUESS (medium) */) {
-    sub_14147b200(&self->unk10, out, a3, a4, a5, callback);
+extern "C" long long sub_141467b40(Struct_141467b40_self* self, long long out /* src: GUESS (low) */, int a3, int limit /* src: GUESS (medium) */, long long extra /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+    sub_14147b200(&self->unk10, out, a3, limit, extra, callback);
     return out;
 }

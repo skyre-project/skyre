@@ -19,12 +19,12 @@ static_assert(sizeof(Struct_140c84a40_r) == 0x1E, "Struct_140c84a40_r layout");
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_141a1a570[];
 
-extern "C" hkpCapsuleCapsuleAgent* sub_140c84a40(void* a1, void* a2, void* a3, hkpSimpleConstraintContactMgr* a4) {
+extern "C" hkpCapsuleCapsuleAgent* sub_140c84a40(void* a1, void* a2, void* a3, hkpSimpleConstraintContactMgr* mgr /* src: GUESS (medium) */) {
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = v->heap;
     hkpCapsuleCapsuleAgent* r = (hkpCapsuleCapsuleAgent*)obj->blockAlloc(0x20);
     *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
-    r->contactMgr = a4;
+    r->contactMgr = mgr;
     *(void**)r = hkpCapsuleCapsuleAgent_vftable;
     *(unsigned int*)&r->contactPointId = 0xFFFFFFFFu;
     ((Struct_140c84a40_r*)r)->unk1C = 0xFFFF;

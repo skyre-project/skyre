@@ -101,11 +101,11 @@ static_assert(offsetof(StackRecord2, f240) == 0x240, "StackRecord2 layout");
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_141485790(Struct_141485790_a1* a1, char* a2) {
-    StackRecord2 rec(a2);
+extern "C" void sub_141485790(Struct_141485790_a1* self /* src: GUESS (medium) */, char* record /* src: GUESS (medium) */) {
+    StackRecord2 rec(record);
     StackRecord2* volatile pRec = &rec;
     (void)pRec;
-    Struct_141485790_v4* socketTask = (Struct_141485790_v4*)a1->unk08;
+    Struct_141485790_v4* socketTask = (Struct_141485790_v4*)self->unk08;
     if (rec.f18) {
         char* s = rec.sso;
         if (rec.str[2] != rec.str[0]) {

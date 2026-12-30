@@ -17,17 +17,18 @@ extern "C" void GFxTextCompositionString_HighlightText(Struct_140d90240* a, unsi
 extern "C" long long GRefCountNTSImpl_Release(void* a);  // 140cf3270
 
 // Bump refcount on a sub-object, notify it, flag a virtual-query result, then tail-call release.
-extern "C" long long sub_140d94550(GFxEditTextCharacter* self, unsigned long long position, unsigned long long a3, int styleCategory) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d94550(GFxEditTextCharacter* self, unsigned long long position, unsigned long long highlightLength /* src: GUESS (medium) */, int styleCategory) {
     Struct_140d8f0a0* result = (Struct_140d8f0a0*)self->unk118;
     Struct_140d8f7e0* unk180 = result->unk180;
     if (unk180) {
         Struct_140d90240* unk28 = unk180->unk28;
         if (unk28) {
             ++*(int*)&unk28->unk08;
-            GFxTextCompositionString_HighlightText(unk28, position, a3, styleCategory);
-            Struct_140d94550_v5* v5 = (Struct_140d94550_v5*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
-            if (v5)
-                v5->unk25E0 |= 0x400u;
+            GFxTextCompositionString_HighlightText(unk28, position, highlightLength, styleCategory);
+            Struct_140d94550_v5* movieRoot = (Struct_140d94550_v5*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
+            if (movieRoot)
+                movieRoot->unk25E0 |= 0x400u;
             return GRefCountNTSImpl_Release(unk28);
         }
     }

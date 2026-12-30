@@ -31,9 +31,9 @@ struct SmallBufVec {
 };
 }
 
-extern "C" unsigned int sub_1414298c0(long long** a1, char* a2, SmallBufVec* a3) {
+extern "C" unsigned int sub_1414298c0(long long** context /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, SmallBufVec* out /* src: GUESS (medium) */) {
     SmallBufVec tmp;
-    int err = JsonReadBoolArray(**a1, a2, (long long*)&tmp);
+    int err = JsonReadBoolArray(**context, path, (long long*)&tmp);
     unsigned int res;
     if (err == 0) {
         res = 0;
@@ -51,31 +51,31 @@ extern "C" unsigned int sub_1414298c0(long long** a1, char* a2, SmallBufVec* a3)
         }
     }
 
-    if (a3) {
-        if (a3->heap_count)
-            std_vector_bool_clear((unsigned long long*)a3);
-        a3->inline_size = 0;
+    if (out) {
+        if (out->heap_count)
+            std_vector_bool_clear((unsigned long long*)out);
+        out->inline_size = 0;
         if (tmp.heap_count == 0) {
             unsigned long long n = tmp.inline_size;
             if (n)
-                memcpy(a3->buf, tmp.buf, n);
-            a3->inline_size = n;
+                memcpy(out->buf, tmp.buf, n);
+            out->inline_size = n;
             tmp.inline_size = 0;
         } else {
-            if (a3 != &tmp) {
-                std_vector_bool_clear((unsigned long long*)a3);
-                if (a3->begin && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr(a3->begin);
-                a3->begin = tmp.begin;
-                a3->end = tmp.end;
-                a3->cap = tmp.cap;
+            if (out != &tmp) {
+                std_vector_bool_clear((unsigned long long*)out);
+                if (out->begin && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+                    g_bnet_ModDetails_dtor_ptr(out->begin);
+                out->begin = tmp.begin;
+                out->end = tmp.end;
+                out->cap = tmp.cap;
                 tmp.begin = nullptr;
                 tmp.end = nullptr;
                 tmp.cap = nullptr;
-                a3->heap_count = tmp.heap_count;
+                out->heap_count = tmp.heap_count;
                 tmp.heap_count = 0;
             }
-            a3->inline_size = tmp.inline_size;
+            out->inline_size = tmp.inline_size;
             tmp.inline_size = 0;
         }
     }

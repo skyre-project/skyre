@@ -11,17 +11,18 @@ extern "C" void* hkaInterleavedUncompressedAnimation_dtor_fab20(void* self);  //
 struct Opaque_140b2eda0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b2eda0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b2eda0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140b2eda0(hkRootLevelContainer__NamedVariant* self, Opaque_140b2eda0_a2* a2, Opaque_140b2eda0_a3* a3, Opaque_140b2eda0_a4* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_140b2eda0(hkRootLevelContainer__NamedVariant* self, Opaque_140b2eda0_a2* a2, Opaque_140b2eda0_a3* newRef /* src: GUESS (medium) */, Opaque_140b2eda0_a4* a4) {
     hkStringPtr_ctor_a76c0((char*)self);
     hkStringPtr_ctor_a76c0((char*)&self->className);
-    unsigned long long v8 = 0;
-    *(unsigned long long*)&self->variant = v8;
+    unsigned long long nameValue = 0;
+    *(unsigned long long*)&self->variant = nameValue;
     hkStringPtr_ctor_a77f0(self, a2);
-    hkRefVariant_set(&self->variant, a3, a4);
+    hkRefVariant_set(&self->variant, newRef, a4);
     if (hkaInterleavedUncompressedAnimation_dtor_fab20(&self->variant)) {
         void* variantClass = hkaInterleavedUncompressedAnimation_dtor_fab20(&self->variant);
-        v8 = hkClass_getName((char*)variantClass);
+        nameValue = hkClass_getName((char*)variantClass);
     }
-    hkStringPtr_ctor_a77f0(&self->className, (void*)v8);
+    hkStringPtr_ctor_a77f0(&self->className, (void*)nameValue);
     return (char*)self;
 }

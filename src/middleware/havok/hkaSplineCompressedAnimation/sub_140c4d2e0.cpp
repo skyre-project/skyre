@@ -73,13 +73,13 @@ extern "C" unsigned long long hkaSplineCompressedAnimation_sampleScale(hkaSpline
 extern "C" unsigned __int64 hkaSplineCompressedAnimation_sampleFloat(hkaSplineCompressedAnimation* self, float time, unsigned char quantizedTime, unsigned char mask, int quantization, unsigned __int64* data, float* out);  // 140c4d880
 
 extern "C" void sub_140c4d2e0(
-    unsigned int a1,
-    float a2,
-    unsigned int a3,
-    clib::hkQsTransformf* a4,
-    unsigned int a5,
-    float* a6,
-    hkaAnimation__DataChunk* a7) {
+    unsigned int frame /* src: GUESS (medium) */,
+    float fraction /* src: GUESS (medium) */,
+    unsigned int transformCount /* src: GUESS (medium) */,
+    clib::hkQsTransformf* transformOut /* src: GUESS (medium) */,
+    unsigned int floatCount /* src: GUESS (medium) */,
+    float* floatOut /* src: GUESS (medium) */,
+    hkaAnimation__DataChunk* chunk /* src: GUESS (medium) */) {
     Struct_140c4d2e0_tls* tls = (Struct_140c4d2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c4d2e0_cur* cur = (Struct_140c4d2e0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -88,35 +88,35 @@ extern "C" void sub_140c4d2e0(
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    hkaAnimation__DataChunk* ctx = a7;
+    hkaAnimation__DataChunk* ctx = chunk;
     int chunkIdx = 0;
     hkaSplineCompressedAnimation* spline = (hkaSplineCompressedAnimation*)ctx->data;
     int numFrames = spline->maxFramesPerBlock;
     int span = numFrames - 1;
-    int div = a1 / (unsigned int)span;
+    int div = frame / (unsigned int)span;
     if (div > 0)
         chunkIdx = div;
     int maxChunk = spline->numBlocks - 1;
     if (chunkIdx < maxChunk)
         maxChunk = chunkIdx;
 
-    unsigned int localFrame = a1 - span * maxChunk;
+    unsigned int localFrame = frame - span * maxChunk;
     unsigned char* dataBase = (unsigned char*)(((Struct_140c4d2e0_ctx_2*)ctx)->unk10);
     unsigned char* pTracks = dataBase;
 
-    a7 = (hkaAnimation__DataChunk*)(dataBase + spline->maskAndQuantizationSize);
+    chunk = (hkaAnimation__DataChunk*)(dataBase + spline->maskAndQuantizationSize);
 
-    float u = ((float)(int64_t)localFrame + a2) * spline->frameDuration;
+    float u = ((float)(int64_t)localFrame + fraction) * spline->frameDuration;
     int64_t knotIdx = u * spline->blockInverseDuration * (float)span;
 
-    if (a3) {
-        unsigned char* outTransform = (unsigned char*)&a4->scale;
-        uint64_t count = a3;
+    if (transformCount) {
+        unsigned char* outTransform = (unsigned char*)&transformOut->scale;
+        uint64_t count = transformCount;
         do {
             unsigned int mask = pTracks[0];
-            hkaSplineCompressedAnimation_sampleTranslation(spline, u, (unsigned char)knotIdx, pTracks[1], mask & 3, (unsigned long long*)&a7, outTransform - 0x20);
-            hkaSplineCompressedAnimation_sampleRotation(spline, u, (unsigned char)knotIdx, pTracks[2], (mask >> 2) & 0xF, (unsigned long long*)&a7, (unsigned long long)(outTransform - 0x10));
-            hkaSplineCompressedAnimation_sampleScale(spline, u, (unsigned char)knotIdx, pTracks[3], mask >> 6, (unsigned long long*)&a7, (__m128*)outTransform);
+            hkaSplineCompressedAnimation_sampleTranslation(spline, u, (unsigned char)knotIdx, pTracks[1], mask & 3, (unsigned long long*)&chunk, outTransform - 0x20);
+            hkaSplineCompressedAnimation_sampleRotation(spline, u, (unsigned char)knotIdx, pTracks[2], (mask >> 2) & 0xF, (unsigned long long*)&chunk, (unsigned long long)(outTransform - 0x10));
+            hkaSplineCompressedAnimation_sampleScale(spline, u, (unsigned char)knotIdx, pTracks[3], mask >> 6, (unsigned long long*)&chunk, (__m128*)outTransform);
             outTransform += 0x30;
             pTracks += 4;
             --count;
@@ -126,14 +126,14 @@ extern "C" void sub_140c4d2e0(
     unsigned int* floatOffsetPtr = (unsigned int*)(((Struct_140c4d2e0_ctx_2*)ctx)->unk20);
     unsigned char* floatData = (unsigned char*)(((Struct_140c4d2e0_ctx_2*)ctx)->unk10) + *floatOffsetPtr;
     unsigned char* floatTracks = (unsigned char*)(((Struct_140c4d2e0_ctx_2*)ctx)->unk10) + (int64_t)(spline->numberOfTransformTracks << 2);
-    a7 = (hkaAnimation__DataChunk*)floatData;
+    chunk = (hkaAnimation__DataChunk*)floatData;
 
-    if (a5) {
-        float* outFloats = a6;
-        uint64_t count = a5;
+    if (floatCount) {
+        float* outFloats = floatOut;
+        uint64_t count = floatCount;
         do {
             unsigned char b = *floatTracks++;
-            hkaSplineCompressedAnimation_sampleFloat(spline, u, knotIdx, b & 0xF9, (b >> 1) & 3, (unsigned __int64*)&a7, outFloats);
+            hkaSplineCompressedAnimation_sampleFloat(spline, u, knotIdx, b & 0xF9, (b >> 1) & 3, (unsigned __int64*)&chunk, outFloats);
             outFloats += 1;
             --count;
         } while (count);

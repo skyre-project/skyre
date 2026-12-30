@@ -37,14 +37,14 @@ struct ScopedLock {
 typedef unsigned (*Slot3)(void*, void*, void*, void*, bool);
 }
 
-extern "C" unsigned sub_140ed14f0(BSResource___A0xac99f91c__GlobalLocations* self, void* a2, void* a3, void* a4, bool flag) {
+extern "C" unsigned sub_140ed14f0(BSResource___A0xac99f91c__GlobalLocations* self, void* requestBuf /* src: GUESS (low) */, void* requestInfo /* src: GUESS (low) */, void* requestExtra /* src: GUESS (low) */, bool flag) {
     ScopedLock g((char*)&self->lock);
     LNode* n = (LNode*)self->head;
     unsigned r = 1;
     for (; n; n = n->next) {
         if (!r) break;
-        if (a2)
-            r = ((Slot3)(*(void***)n->obj)[3])(n->obj, a2, a3, a4, flag);
+        if (requestBuf)
+            r = ((Slot3)(*(void***)n->obj)[3])(n->obj, requestBuf, requestInfo, requestExtra, flag);
         else
             r = 2;
     }

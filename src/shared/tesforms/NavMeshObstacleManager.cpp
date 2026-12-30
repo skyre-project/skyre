@@ -818,7 +818,7 @@ static_assert(sizeof(Struct_1404ce230_node) == 0x18, "Struct_1404ce230_node layo
 }
 struct IAllocatorFunctor_1404ce230;
 struct ScrapArray;
-extern "C" void sub_1404cf130(NavMeshObstacleManager* a1, void** a2);
+extern "C" void sub_1404cf130(NavMeshObstacleManager* obstacleManager, void** refObject);
 extern "C" void NavMeshObstacleManager_RemoveActivationListener(NavMeshObstacleManager* t, void** o);  // 1404cf210
 extern "C" char NavMeshObstacleManager_UpdateObstacleDataForReference(TESObjectREFR* a1, void** a2);  // 1404d0a00
 extern "C" char vtbl_1417e1408[];

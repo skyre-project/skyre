@@ -44,35 +44,36 @@ struct TagScope {
 };
 }
 
-extern "C" bool sub_140bcf690(BShkbAnimationGraph* self, unsigned long long* a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" bool sub_140bcf690(BShkbAnimationGraph* self, unsigned long long* eventKey /* src: GUESS (high) */) {
     char** tlsArr = (char**)__readgsqword(0x58);
     unsigned* slot = (unsigned*)(tlsArr[g_tls_index] + 0x768);
     TagScope tag(slot, 0x3a);
-    bool v6 = false;
+    bool handled = false;
     hkbBehaviorGraph* a = self->behaviorGraph;
     if (a && a->isActive) {
         BShkbHkxDB__ProjectDBData* d = self->projectDBData;
         if (d && d->phkbProjectData) {
-            unsigned v19;
-            BSCRC32_CRC_8Bytes(&v19, *a2);
+            unsigned keyHash;
+            BSCRC32_CRC_8Bytes(&keyHash, *eventKey);
             Struct_140bcf690_bucket* bucket = (Struct_140bcf690_bucket*)d->eventIdMapEntries;
             if (bucket) {
-                Struct_140bcf690_e* e = &((Struct_140bcf690_e*)bucket)[(v19 & (unsigned)(d->eventIdMapCapacity - 1))];
+                Struct_140bcf690_e* e = &((Struct_140bcf690_e*)bucket)[(keyHash & (unsigned)(d->eventIdMapCapacity - 1))];
                 if (e->unk10) {
-                    while (e->unk00 != *a2) {
+                    while (e->unk00 != *eventKey) {
                         e = (Struct_140bcf690_e*)e->unk10;
                         if ((unsigned long long)e == (unsigned long long)d->eventIdMapSentinel)
-                            return v6;
+                            return handled;
                     }
-                    unsigned v11 = e->unk08;
-                    ahkpWorld* v13;
+                    unsigned eventIndex = e->unk08;
+                    ahkpWorld* world;
                     bhkSerializable* r12 = (bhkSerializable*)self->physicsWorld;
                     if (r12)
-                        v13 = r12->GetWorld2();
+                        world = r12->GetWorld2();
                     else
-                        v13 = 0;
+                        world = 0;
                     char buf[120];
-                    hkbContext_ctor(buf, (char*)&self->characterInstance, (char*)v13, 0, 0);
+                    hkbContext_ctor(buf, (char*)&self->characterInstance, (char*)world, 0, 0);
                     hkbBehaviorGraph* v14 = self->behaviorGraph;
                     // ONE 0x18-byte event record (retail rsp+0x38: id; +0x40: payload, sender = 0), was two locals
                     struct {
@@ -81,14 +82,14 @@ extern "C" bool sub_140bcf690(BShkbAnimationGraph* self, unsigned long long* a2)
                         unsigned long long payload;
                         unsigned long long sender;
                     } ev;
-                    ev.id = v11;
+                    ev.id = eventIndex;
                     ev.payload = 0;
                     ev.sender = 0;
                     ((void (*)(hkbBehaviorGraph*, void*, void*))(*(const hkbBehaviorGraph_vtbl**)v14)->handleEvent)(v14, buf, &ev);
-                    v6 = buf[0x30] != 0;
+                    handled = buf[0x30] != 0;
                 }
             }
         }
     }
-    return v6;
+    return handled;
 }

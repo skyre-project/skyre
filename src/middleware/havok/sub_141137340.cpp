@@ -16,11 +16,11 @@ struct ArrHdr {
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" __int64 sub_141137340(__int64 a1, int a2) {
+extern "C" __int64 sub_141137340(__int64 a1, int nodeIdx /* src: GUESS (medium) */) {
     ArrHdr* d = (ArrHdr*)(a1 + 0x10);
     if (d->size == (int)(d->cap & 0x3FFFFFFFu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)d, 4);
     __int64 result = (__int64)d->data;
-    d->data[d->size++] = a2;
+    d->data[d->size++] = nodeIdx;
     return result;
 }

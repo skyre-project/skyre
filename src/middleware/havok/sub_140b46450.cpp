@@ -34,9 +34,9 @@ extern "C" void** DAT_1420bce08;
 extern "C" __m128 DAT_141867480;
 extern "C" __m128 DAT_141867490;
 
-extern "C" void sub_140b46450(const hkpMultiRayShape* a1, const __m128* a2, void* a3, __m128* a4) {
+extern "C" void sub_140b46450(const hkpMultiRayShape* shape /* src: GUESS (medium) */, const __m128* xform /* src: GUESS (medium) */, void* a3, __m128* aabbOut /* src: GUESS (medium) */) {
     (void)a3;
-    int count = a1->rays.size;
+    int count = shape->rays.size;
     InplaceArr local;
     __m128* buf = local.storage;
     local.arr.data = buf;
@@ -49,13 +49,13 @@ extern "C" void sub_140b46450(const hkpMultiRayShape* a1, const __m128* a2, void
         buf = (__m128*)local.arr.data;
     }
 
-    const __m128* srcBase = (const __m128*)a1->rays.data;
-    __m128 col0 = a2[0];
-    __m128 col1 = a2[1];
-    __m128 col2 = a2[2];
-    __m128 col3 = a2[3];
+    const __m128* srcBase = (const __m128*)shape->rays.data;
+    __m128 col0 = xform[0];
+    __m128 col1 = xform[1];
+    __m128 col2 = xform[2];
+    __m128 col3 = xform[3];
 
-    int64_t idx = 2 * ((const int)a1->rays.size) - 1;
+    int64_t idx = 2 * ((const int)shape->rays.size) - 1;
     local.arr.size = count;
     __m128* dst = &buf[idx];
     const __m128* src = &srcBase[idx];
@@ -87,8 +87,8 @@ extern "C" void sub_140b46450(const hkpMultiRayShape* a1, const __m128* a2, void
     }
 
     int cap = local.arr.capAndFlags;
-    a4[0] = minV;
-    a4[1] = maxV;
+    aabbOut[0] = minV;
+    aabbOut[1] = maxV;
     local.arr.size = 0;
     if (cap >= 0) {
         typedef void (*FreeFn)(void***, void*, unsigned int);

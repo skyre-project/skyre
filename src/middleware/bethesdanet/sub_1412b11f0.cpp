@@ -27,49 +27,50 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsi
 extern "C" void BSTArray_DestroyItems_af040(void* arr, unsigned idx, unsigned n);  // 1412af040
 extern "C" void sub_1412af5c0(void* arr, unsigned idx, unsigned n);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1412b11f0(Struct_1412b11f0_self* self, unsigned want /* src: GUESS (medium) */) {
     bool r = true;
-    unsigned v8;
-    unsigned v9;
+    unsigned oldCount;
+    unsigned oldCapacity;
     if (want == 0) {
         Struct_1412b11f0_data* data = (Struct_1412b11f0_data*)self->unk00;
         if (data) {
             unsigned n = self->unk10;
             if (n) {
                 char* p = (char*)&data->unk18;
-                unsigned v7 = n;
+                unsigned remaining = n;
                 do {
                     FreeBlockAndNull((void**)(p + 0x10));
                     FreeBlockAndNull((void**)p);
                     p += 0x38;
-                    --v7;
-                } while (v7);
+                    --remaining;
+                } while (remaining);
             }
         }
         goto done;
     }
-    v8 = self->unk10;
-    if (want == v8) {
+    oldCount = self->unk10;
+    if (want == oldCount) {
         r = true;
         goto done;
     }
-    v9 = self->unk08;
-    if (want <= v9) {
-        if (want < v8) {
-            sub_1412af5c0(self, want, v8 - want);
+    oldCapacity = self->unk08;
+    if (want <= oldCapacity) {
+        if (want < oldCount) {
+            sub_1412af5c0(self, want, oldCount - want);
             goto done;
         }
         goto grow;
     }
-    if (v9)
-        r = BSTArrayHeapAllocator_Reallocate((void**)self, want, v8, 0, 0, 0x38);
+    if (oldCapacity)
+        r = BSTArrayHeapAllocator_Reallocate((void**)self, want, oldCount, 0, 0, 0x38);
     else
         r = BSTArrayHeapAllocator_Allocate((void**)self, want, 0x38);
     if (!r)
         return false;
-    v8 = self->unk10;
+    oldCount = self->unk10;
 grow:
-    BSTArray_DestroyItems_af040(self, v8, want - v8);
+    BSTArray_DestroyItems_af040(self, oldCount, want - oldCount);
 done:
     self->unk10 = want;
     return r;

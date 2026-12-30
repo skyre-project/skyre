@@ -17,16 +17,16 @@ extern "C" char* sub_140112ef0(char* self);
 extern "C" uint64_t* std_string_ctor_0cbc0(uint64_t* self, uint64_t* other);  // 14010cbc0
 extern "C" void sub_140112ee0(char* a, char* b);
 
-extern "C" __int64 sub_140112970(__int64 a1, __int64 a2, __int64* a3, __int64 a4) {
-  Struct_140112970_obj* obj = (Struct_140112970_obj*)sub_140112ef0((char*)a1);
+extern "C" __int64 sub_140112970(__int64 heapOwner /* src: GUESS (medium) */, __int64 a2, __int64* keySource /* src: GUESS (medium) */, __int64 a4) {
+  Struct_140112970_obj* obj = (Struct_140112970_obj*)sub_140112ef0((char*)heapOwner);
   try {
     obj->unk18 = 0;
-    uint64_t v = (uint64_t)*a3;
+    uint64_t v = (uint64_t)*keySource;
     std_string_ctor_0cbc0((uint64_t*)&obj->unk20, (uint64_t*)v);
     obj->unk40 = 0;
     return (__int64)obj;
   } catch (...) {
-    sub_140112ee0((char*)a1, (char*)obj);
+    sub_140112ee0((char*)heapOwner, (char*)obj);
     throw;
   }
 }

@@ -39,14 +39,14 @@ static_assert(sizeof(Struct_14125f020_s) == 0x5750, "Struct_14125f020_s layout")
 extern "C" void sub_14126ae70(void* self, void* other);
 extern "C" void GetDownloadInfo_92260(void* a, void* b, void* c, void* d, void* e);  // 141292260
 
-extern "C" void sub_14125f020(void* object /* src: GUESS (low) */, void* a2) {
+extern "C" void sub_14125f020(void* object /* src: GUESS (low) */, void* source /* src: GUESS (medium) */) {
     Struct_14125f020_p* p = (Struct_14125f020_p*)object;
-    Struct_14125f020_s* s = (Struct_14125f020_s*)a2;
-    sub_14126ae70(object, a2);
+    Struct_14125f020_s* s = (Struct_14125f020_s*)source;
+    sub_14126ae70(object, source);
     p->unk10C = s->unk7C7;
     p->unk10D = s->unk7C1;
     p->unk10E = s->unk7C3;
     p->unk104 = s->unk7C8;
     p->unkF8 = s->unk5748;
-    GetDownloadInfo_92260(a2, &p->unk88, &p->unk98, &p->unkB0, &p->unk138);
+    GetDownloadInfo_92260(source, &p->unk88, &p->unk98, &p->unkB0, &p->unk138);
 }

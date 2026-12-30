@@ -2,8 +2,8 @@
 // sub_140e16170: mode-dispatched index computation with child vfunc call (60 bytes)
 #include "types/GBufferedFile.h"
 
-extern "C" int sub_140e16170(GBufferedFile* a1) {
-    GBufferedFile* self = a1;
+extern "C" int sub_140e16170(GBufferedFile* bufferedFile /* src: GUESS (high) */) {
+    GBufferedFile* self = bufferedFile;
     if (self->BufferMode == 1)
         return self->Pos + *(int*)&self->FilePos - self->DataSize;
     char* child = (char*)(void*)self->pFile;

@@ -10,6 +10,7 @@ extern "C" void hkBufferedStreamWriter_dtor_ac9a0(hkBufferedStreamWriter* p);  /
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkBufferedStreamWriter* sub_140aacd60(hkBufferedStreamWriter* self, char flags) {
     hkBufferedStreamWriter_dtor_ac9a0(self);
     if (!(flags & 1))
@@ -19,13 +20,13 @@ extern "C" hkBufferedStreamWriter* sub_140aacd60(hkBufferedStreamWriter* self, c
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned v5;
+    unsigned allocSize;
     if (memSizeAndFlags == 0xFFFF)
-        v5 = 0x30;
+        allocSize = 0x30;
     else
-        v5 = memSizeAndFlags;
+        allocSize = memSizeAndFlags;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

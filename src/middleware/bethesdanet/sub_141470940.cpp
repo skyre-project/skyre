@@ -138,32 +138,33 @@ struct TempContext {
 
 }  // namespace
 
-extern "C" void sub_141470940(Struct_141470940_a1* a1) {
-    if (a1->unk190 != 0) {
-        _InterlockedExchange8((volatile char*)&a1->unk198, 0);
-        if (_InterlockedExchange8((volatile char*)&a1->unk11, 1) == 0) {
-            (*(void (**)(char*))(*(uint64_t*)a1 + 0x20))((char*)a1);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141470940(Struct_141470940_a1* self /* src: GUESS (low) */) {
+    if (self->unk190 != 0) {
+        _InterlockedExchange8((volatile char*)&self->unk198, 0);
+        if (_InterlockedExchange8((volatile char*)&self->unk11, 1) == 0) {
+            (*(void (**)(char*))(*(uint64_t*)self + 0x20))((char*)self);
         }
     }
 
-    bnet_TaskList_TakeNewTasks_Thunk(a1);
+    bnet_TaskList_TakeNewTasks_Thunk(self);
 
-    char* v3 = a1->unk28;
-    char* v4 = a1->unk20;
-    char* v5 = v4;
-    char* v6;
-    if (v4 == v3) {
-        v5 = (char*)&a1->unk40;
-        v6 = (char*)a1 + ((a1->unk38 + 4) << 4);
+    char* inlineEnd = self->unk28;
+    char* dataBegin = self->unk20;
+    char* cursor = dataBegin;
+    char* end;
+    if (dataBegin == inlineEnd) {
+        cursor = (char*)&self->unk40;
+        end = (char*)self + ((self->unk38 + 4) << 4);
     } else {
-        v6 = v4 + (a1->unk38 << 4);
+        end = dataBegin + (self->unk38 << 4);
     }
 
-    if (v5 != v6) {
-        if (v4 == v3) {
-            v4 = (char*)&a1->unk40;
+    if (cursor != end) {
+        if (dataBegin == inlineEnd) {
+            dataBegin = (char*)&self->unk40;
         }
-        Struct_141470940_v7* v7 = (Struct_141470940_v7*)*(char**)v4;
+        Struct_141470940_v7* v7 = (Struct_141470940_v7*)*(char**)dataBegin;
         if (!(*(bool (**)(char*))(*(uint64_t*)v7 + 0x30))((char*)v7)) {
             if (!v7->unk10) {
                 (*(void (**)(char*))(*(uint64_t*)v7 + 0x10))((char*)v7);
@@ -173,20 +174,20 @@ extern "C" void sub_141470940(Struct_141470940_a1* a1) {
         }
         (*(void (**)(char*))(*(uint64_t*)v7 + 0x30))((char*)v7);
         if (v7->unk08 != nullptr) {
-            (*(void (**)(char*, void*))(*(uint64_t*)a1 + 0x28))((char*)a1, v7->unk08);
+            (*(void (**)(char*, void*))(*(uint64_t*)self + 0x28))((char*)self, v7->unk08);
         }
     }
 
-    (*(void (**)(char*))(*(uint64_t*)a1 + 0x38))((char*)a1);
+    (*(void (**)(char*))(*(uint64_t*)self + 0x38))((char*)self);
 
-    if (a1->unk198 != 0) {
+    if (self->unk198 != 0) {
         int64_t freq = _Query_perf_frequency();
         int64_t counter = _Query_perf_counter();
         int64_t sec_ns = (counter / freq) * 1000000000LL;
         int64_t rem_ns = ((counter % freq) * 1000000000LL) / freq;
-        if (sec_ns + rem_ns >= (int64_t)a1->unk1A0) {
+        if (sec_ns + rem_ns >= (int64_t)self->unk1A0) {
             SharedPtr sp;
-            void* v12 = *std_shared_ptr_shared_ptr_FromAt18(&a1->unk148, &sp);
+            void* handleValue = *std_shared_ptr_shared_ptr_FromAt18(&self->unk148, &sp);
             volatile long* ctrl = sp.ctrl;
             if (ctrl) {
                 if (_InterlockedExchangeAdd(ctrl + 2, -1) == 1) {
@@ -197,52 +198,52 @@ extern "C" void sub_141470940(Struct_141470940_a1* a1) {
                 }
             }
 
-            if (v12) {
-                long long v21 = 0;
-                void* v14 = a1->unk180;
+            if (handleValue) {
+                long long zeroId = 0;
+                void* topicRef = self->unk180;
                 void* raw = g_bnet_ModDetails_dtor_pItem(0x368);
-                void* v16;
+                void* newTask;
                 {
-                    TempContext ctx(((char*)a1));
-                    v16 = ListenOperation_ctor(raw, (long long*)&a1->unk148, v14, &v21, &ctx);
+                    TempContext ctx(((char*)self));
+                    newTask = ListenOperation_ctor(raw, (long long*)&self->unk148, topicRef, &zeroId, &ctx);
                 }
                 void* rec[2];
-                rec[0] = v16;
+                rec[0] = newTask;
                 rec[1] = (void*)bnet_DeleteObject_8be50;
-                ((void (*)(char*, void**))(*(uint64_t*)a1->unk18))((char*)&a1->unk18, rec);
-                _InterlockedExchange8((volatile char*)&a1->unk198, 0);
+                ((void (*)(char*, void**))(*(uint64_t*)self->unk18))((char*)&self->unk18, rec);
+                _InterlockedExchange8((volatile char*)&self->unk198, 0);
             } else {
-                a1->unk194 = 0;
-                Struct_141470940_p170* p170 = (Struct_141470940_p170*)a1->unk170;
-                p170->unk88 = 0x3000000000002ULL;
-                char* p170_call = a1->unk170;
+                self->unk194 = 0;
+                Struct_141470940_p170* pending = (Struct_141470940_p170*)self->unk170;
+                pending->unk88 = 0x3000000000002ULL;
+                char* p170_call = self->unk170;
                 void* res = (*(void* (**)(char*))(*(uint64_t*)p170_call + 0x10))(p170_call);
-                a1->unk140 = res;
-                void* old170 = a1->unk170;
-                a1->unk170 = nullptr;
+                self->unk140 = res;
+                void* old170 = self->unk170;
+                self->unk170 = nullptr;
                 {
                     ScopedTaskRec task(old170, bnet_DeleteObject_09e30);
-                    bnet_JobQueueSet_Push_dd9e0((char**)&a1->unk188, (long long*)&task);
+                    bnet_JobQueueSet_Push_dd9e0((char**)&self->unk188, (long long*)&task);
                 }
-                _InterlockedExchange8((volatile char*)&a1->unk198, 0);
+                _InterlockedExchange8((volatile char*)&self->unk198, 0);
             }
         }
     } else {
-        char* v18 = (*(char* (**)(char*))(*(uint64_t*)a1 + 0x40))((char*)a1);
-        int64_t v19 = a1->unk38;
-        int64_t count = (*(int64_t (**)(char*))(*(uint64_t*)v18 + 0x28))(v18);
-        if (count + v19 == 0) {
-            if (a1->unk190 != 0) {
-                Struct_141470940_p170* p170 = (Struct_141470940_p170*)a1->unk170;
-                p170->unk88 = 0x200000000000BULL;
+        char* queueRef = (*(char* (**)(char*))(*(uint64_t*)self + 0x40))((char*)self);
+        int64_t queued = self->unk38;
+        int64_t count = (*(int64_t (**)(char*))(*(uint64_t*)queueRef + 0x28))(queueRef);
+        if (count + queued == 0) {
+            if (self->unk190 != 0) {
+                Struct_141470940_p170* pending = (Struct_141470940_p170*)self->unk170;
+                pending->unk88 = 0x200000000000BULL;
             }
-            char* p170_call = a1->unk170;
-            a1->unk140 = (*(void* (**)(char*))(*(uint64_t*)p170_call + 0x10))(p170_call);
-            void* old170 = a1->unk170;
-            a1->unk170 = nullptr;
+            char* p170_call = self->unk170;
+            self->unk140 = (*(void* (**)(char*))(*(uint64_t*)p170_call + 0x10))(p170_call);
+            void* old170 = self->unk170;
+            self->unk170 = nullptr;
             {
                 ScopedTaskRec task(old170, bnet_DeleteObject_09e30);
-                bnet_JobQueueSet_Push_dd9e0((char**)&a1->unk188, (long long*)&task);
+                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk188, (long long*)&task);
             }
         }
     }

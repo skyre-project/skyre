@@ -15,19 +15,19 @@ static_assert(sizeof(Struct_1412d8d40_r9) == 0xC, "Struct_1412d8d40_r9 layout");
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Mods_ListAuthoredCollectionRequest_ctor(void*, void*, void*, void*);  // 14135d370
 
-extern "C" void* sub_1412d8d40(void** a1, void* a2, void* a3) {
+extern "C" void* sub_1412d8d40(void** sharedRef /* src: GUESS (medium) */, void* a2, void* a3) {
     struct Pair {
         void* p;
         void* q;
     };
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_1412d8d40_r9* r9 = (Struct_1412d8d40_r9*)a1[1];
+    Struct_1412d8d40_r9* r9 = (Struct_1412d8d40_r9*)sharedRef[1];
     Pair v = {0, 0};
     if (r9) {
         _InterlockedIncrement((volatile long*)&r9->unk08);
-        r9 = (Struct_1412d8d40_r9*)a1[1];
+        r9 = (Struct_1412d8d40_r9*)sharedRef[1];
     }
-    void* rax = a1[0];
+    void* rax = sharedRef[0];
     v.q = r9;
     v.p = rax;
     return bnet_Mods_ListAuthoredCollectionRequest_ctor(obj, &v, a2, a3);

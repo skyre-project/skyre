@@ -22,12 +22,13 @@ extern "C" char DAT_141a33d78[];
 extern "C" char DAT_141a33e20[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASObject* sub_140db5ee0(GASObject* self /* src: GUESS (medium) */, char flags) {
     self->__vftable = GASPrototype_GASBooleanObject_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASBooleanObject_GASEnvironment_vftable_20;
-    void** v4 = (void**)self + 0xE;
-    *v4 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
-    GASPrototypeBase_dtor((Rec*)v4);
+    void** protoBase = (void**)self + 0xE;
+    *protoBase = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
+    GASPrototypeBase_dtor((Rec*)protoBase);
     GASObject_dtor(self);
     if (flags & 1) {
         if (!(flags & 4)) {

@@ -37,36 +37,36 @@ struct VecTemp {
 }
 
 extern "C" bool sub_14144e260(
-    char** a1,
+    char** context /* src: GUESS (medium) */,
     char* a2,
     void (*a3)(void*, long long, char*, char*, int),
-    long long* a4,
-    bool a5,
-    bool a6,
+    long long* list /* src: GUESS (medium) */,
+    bool optional /* src: GUESS (medium) */,
+    bool nullable /* src: GUESS (medium) */,
     int a7) {
     VecTemp v;
-    unsigned int err = ReadJsonArray_f1f30(a1[1], a2, (long long*)&v);
+    unsigned int err = ReadJsonArray_f1f30(context[1], a2, (long long*)&v);
     if (!err) {
         void** end = v.last;
         uint64_t count = end - v.first;
-        if (count > (uint64_t)((a4[2] - a4[0]) / 0x1598LL)) {
+        if (count > (uint64_t)((list[2] - list[0]) / 0x1598LL)) {
             if (count > 0xBDAF3C6349B99ULL) {
                 std_vector_Xlen_56520();
             }
-            std_vector_Reallocate_56070(a4, count);
+            std_vector_Reallocate_56070(list, count);
             end = v.last;
         }
         for (void** i = v.first; i != end; ++i) {
-            long long cur = a4[1];
-            if (a4[2] == cur) {
-                std_vector_Emplace_reallocate_50fd0(a4, cur);
+            long long cur = list[1];
+            if (list[2] == cur) {
+                std_vector_Emplace_reallocate_50fd0(list, cur);
             } else {
                 memset((void*)cur, 0, 0x1598);
                 bnet_Catalog_ItemDetails_ctor((void*)cur);
-                a4[1] += 0x1598LL;
+                list[1] += 0x1598LL;
             }
-            a3(*i, a4[1] - 0x1598LL, a1[2], a1[3], a7);
-            if (*(long long*)a1[2] != 0) {
+            a3(*i, list[1] - 0x1598LL, context[2], context[3], a7);
+            if (*(long long*)context[2] != 0) {
                 return false;
             }
         }
@@ -74,28 +74,28 @@ extern "C" bool sub_14144e260(
     }
 
     if (err == 0x22) {
-        if (!a6) {
-            FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], a2);
-            *(long long*)a1[2] = 0x1000000010002LL;
+        if (!nullable) {
+            FixedText512_Format(context[3], "%s: \"%s\" was null in JSON", context[0], a2);
+            *(long long*)context[2] = 0x1000000010002LL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", context[3] + 0x10);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", context[3] + 0x10);
                 }
             }
         }
     } else {
-        if (!a5) {
-            FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], a2);
-            *(long long*)a1[2] = 0x1000000010001LL;
+        if (!optional) {
+            FixedText512_Format(context[3], "%s: \"%s\" not found in JSON", context[0], a2);
+            *(long long*)context[2] = 0x1000000010001LL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", context[0], a2);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", context[0], a2);
                 }
             }
         }

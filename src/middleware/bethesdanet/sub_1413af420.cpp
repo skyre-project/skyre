@@ -24,16 +24,16 @@ struct LockRelease {
     }
 };
 }
-extern "C" float sub_1413af420(Struct_1413af420_a1* a1) {
-    char* lk = (char*)&a1->unk30;
+extern "C" float sub_1413af420(Struct_1413af420_a1* self /* src: GUESS (medium) */) {
+    char* lk = (char*)&self->unk30;
     if (lk) ((void (*)(void*))bnet_SharedMutex_lock)(lk);
     LockRelease g{lk};
     float v;
-    if ((*(unsigned char (**)(void*))(*(char**)((char*)a1 - 0x120) + 0x30))((char*)a1 - 0x120)) {
+    if ((*(unsigned char (**)(void*))(*(char**)((char*)self - 0x120) + 0x30))((char*)self - 0x120)) {
         v = kFloat_1_copy10;
     } else {
         v = kFloat_0p99;
-        float x = a1->unk28;
+        float x = self->unk28;
         if (!(x > v)) v = x;
     }
     return v;

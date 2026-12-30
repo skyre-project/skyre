@@ -126,7 +126,7 @@ extern "C" void hkAgent1nMachine_Process(void* a, void* b, long long c, long lon
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, long long n, unsigned int m);  // 140aa3430
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_140c34cc0(hkBvTreeAgent3* self /* src: GUESS (medium) */, hkpAgent3ProcessInput* agent3ProcessInput, Struct_140c34cc0_a3* agentData /* src: GUESS (medium) */, __int64 unusedArg3 /* src: GUESS (low) */, clib::hkVector4f* a5) {
+extern "C" __int64 sub_140c34cc0(hkBvTreeAgent3* self /* src: GUESS (medium) */, hkpAgent3ProcessInput* agent3ProcessInput, Struct_140c34cc0_a3* agentData /* src: GUESS (medium) */, __int64 unusedArg3 /* src: GUESS (low) */, clib::hkVector4f* outBuf /* src: GUESS (medium) */) {
     Struct_140c34cc0_Value* Value = (Struct_140c34cc0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34cc0_v8* unk08 = (Struct_140c34cc0_v8*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
@@ -148,7 +148,7 @@ extern "C" __int64 sub_140c34cc0(hkBvTreeAgent3* self /* src: GUESS (medium) */,
     int numShapeKeys = hkBvTreeAgent3_calcAabbAndQueryTree((unsigned long long)self->unk00, (unsigned long long)self->unk08, bFromA, &self->unk80,
                                                            (unsigned long long)self->unk18, 0, current, 0x800);
     hkpShape* Q = *(hkpShape**)self->unk08;
-    long long v15 = (long long)Q->getContainer();
+    long long containerB = (long long)Q->getContainer();
     Struct_140c34cc0_v16* monitorStream = (Struct_140c34cc0_v16*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34cc0_v17* timerCommand = (Struct_140c34cc0_v17*)monitorStream->unk08;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
@@ -157,17 +157,17 @@ extern "C" __int64 sub_140c34cc0(hkBvTreeAgent3* self /* src: GUESS (medium) */,
         timerCommand->unk08 = t;
         monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
     }
-    long long v13 = 0;
+    long long keyBufOpt = 0;
     if (numShapeKeys >= 0)
-        v13 = current;
-    hkAgent1nMachine_Process(&agentData->unk08, self, v15, v13, (__int64)a5);
-    Struct_140c34cc0_v19* v19 = (Struct_140c34cc0_v19*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c34cc0_v20* v20 = (Struct_140c34cc0_v20*)v19->unk08;
-    if ((unsigned long long)v20 < v19->unk18) {
-        v20->unk00 = str_lt;
+        keyBufOpt = current;
+    hkAgent1nMachine_Process(&agentData->unk08, self, containerB, keyBufOpt, (__int64)outBuf);
+    Struct_140c34cc0_v19* endTls = (Struct_140c34cc0_v19*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c34cc0_v20* endCmd = (Struct_140c34cc0_v20*)endTls->unk08;
+    if ((unsigned long long)endCmd < endTls->unk18) {
+        endCmd->unk00 = str_lt;
         unsigned long long t = __rdtsc();
-        v20->unk08 = t;
-        v19->unk08 = (unsigned long long)&v20->unk10;
+        endCmd->unk08 = t;
+        endTls->unk08 = (unsigned long long)&endCmd->unk10;
     }
     hkMemoryRouter* stackAllocator = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     if (stackAllocator->stack.slabSize < 0x2000 || (unsigned long long)current + 0x2000 != (unsigned long long)stackAllocator->stack.cur || (long long)stackAllocator->stack.firstNonLifoEnd == current)

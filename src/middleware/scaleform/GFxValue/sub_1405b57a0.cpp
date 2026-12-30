@@ -32,17 +32,18 @@ struct Rec {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_1405b57a0() {
     Rec rec;
-    void* v6[9];
+    void* callback[9];
     const char* initialText;
     unsigned result;
 
     if (ContentMenu_TestFlags(g_ContentMenu, (char*)1) && !ContentMenu_TestFlags(g_ContentMenu, (char*)0x10) && g_pTESDataHandler && (!g_ModManagerMenu_AdvanceMovie_flag || g_MainInitializeAfterDataLoad_flag)) {
-        v6[0] = std_void_BSPlatform_BNetResult_vftable;
-        v6[1] = (void*)ModManagerMenu_OnLoginDone;
-        v6[7] = v6;
-        ContentMenu_StartLogin(g_ContentMenu, (char*)v6);
+        callback[0] = std_void_BSPlatform_BNetResult_vftable;
+        callback[1] = (void*)ModManagerMenu_OnLoginDone;
+        callback[7] = callback;
+        ContentMenu_StartLogin(g_ContentMenu, (char*)callback);
     }
     if (ContentMenu_TestFlags(g_ContentMenu, (char*)4) && g_MainInitializeAfterDataLoad_flag && !g_ModManagerMenu_DeleteObject_byte)
         ModManagerMenu_Close();

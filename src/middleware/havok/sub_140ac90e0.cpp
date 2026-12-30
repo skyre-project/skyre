@@ -39,7 +39,7 @@ extern "C" unsigned long long hkpRagdollConstraintData_getPlaneMotor(char* a);  
 extern "C" unsigned long long hkpRagdollConstraintData_getTwistMotor(char* a);  // 140b657e0
 extern "C" void hkpLimitedHingeConstraintData_setMotorEnabled(char* a, char* b, char* c);  // 140b64c60
 
-extern "C" int sub_140ac90e0(hkbRagdollDriver* self, char* a2, int* a3, float* a4) {
+extern "C" int sub_140ac90e0(hkbRagdollDriver* self, char* pose /* src: GUESS (medium) */, int* selectors /* src: GUESS (medium) */, float* weights /* src: GUESS (medium) */) {
     int n = 0;
     long long count = ((hkaSkeleton*)(*(char**)&self->ragdoll->skeleton))->bones.size;
     if (count <= 0)
@@ -52,10 +52,10 @@ extern "C" int sub_140ac90e0(hkbRagdollDriver* self, char* a2, int* a3, float* a
         Struct_140ac90e0_rec* rec = (Struct_140ac90e0_rec*)((char**)t->constraints.data)[idx];
         if (!rec || !rec->unk10)
             continue;
-        long long sel = a3[k];
+        long long sel = selectors[k];
         Struct_140ac90e0_node* node = (Struct_140ac90e0_node*)rec->unk18;
-        float* ent = (sel == -1) ? nullptr : (float*)&((Struct_140ac90e0_a2_el*)a2)[sel];
-        float w = a4[k];
+        float* ent = (sel == -1) ? nullptr : (float*)&((Struct_140ac90e0_a2_el*)pose)[sel];
+        float w = weights[k];
         bool zero = !ent || !(*ent < 0.0f || *ent > 0.0f) || !(w < 0.0f || w > 0.0f);
         int kind = ((hkpConstraintData*)node)->getType();
         char* arg = nullptr;

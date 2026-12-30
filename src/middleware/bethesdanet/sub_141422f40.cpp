@@ -68,47 +68,48 @@ __forceinline void release_ctl(volatile long* v) {
 }
 }
 
-extern "C" char* sub_141422f40(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_141422f40(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, void** callback /* src: GUESS (medium) */) {
     bool z = bnet_Library_IsRunning();
-    Struct_141422f40_vt* vt = (Struct_141422f40_vt*)*a3;
+    Struct_141422f40_vt* vt = (Struct_141422f40_vt*)*callback;
     if (!z) {
         Fn16 clonedCallback;
-        char* v8 = (*(char* (**)(void*, void*))vt->unk18)(a3, &clonedCallback);
-        bnet_MakeErrorResult_AndQueueCallback_da290(object, (void*)0x1000000000006ULL, (Holder*)v8);
+        char* clonedHolder = (*(char* (**)(void*, void*))vt->unk18)(callback, &clonedCallback);
+        bnet_MakeErrorResult_AndQueueCallback_da290(object, (void*)0x1000000000006ULL, (Holder*)clonedHolder);
         if (clonedCallback.f)
             clonedCallback.f(clonedCallback.d);
     } else {
-        Fn16 v15;
-        (*(void (**)(void*, void*))vt->unk18)(a3, &v15);
-        ((Struct_141422f40_d*)v15.d)->unk4B8 = key;
-        Sp v17;
-        bnet_UserRegistry_Find((Out*)&v17, key);
-        if (DAT_14335a1c0 == v17.lo) {
-            bnet_MakeErrorResult_AndQueueCallback_da290(object, (void*)0x3000000000000ULL, (Holder*)&v15);
-            release_ctl(v17.hi);
-            if (v15.f)
-                v15.f(v15.d);
+        Fn16 callbackCopy;
+        (*(void (**)(void*, void*))vt->unk18)(callback, &callbackCopy);
+        ((Struct_141422f40_d*)callbackCopy.d)->unk4B8 = key;
+        Sp registryEntry;
+        bnet_UserRegistry_Find((Out*)&registryEntry, key);
+        if (DAT_14335a1c0 == registryEntry.lo) {
+            bnet_MakeErrorResult_AndQueueCallback_da290(object, (void*)0x3000000000000ULL, (Holder*)&callbackCopy);
+            release_ctl(registryEntry.hi);
+            if (callbackCopy.f)
+                callbackCopy.f(callbackCopy.d);
         } else {
-            Sp v20;
-            v20.lo = 0;
-            v20.hi = 0;
-            if (v17.hi)
-                _InterlockedIncrement(v17.hi + 2);
-            v20 = v17;
+            Sp entryCopy;
+            entryCopy.lo = 0;
+            entryCopy.hi = 0;
+            if (registryEntry.hi)
+                _InterlockedIncrement(registryEntry.hi + 2);
+            entryCopy = registryEntry;
             unsigned long long requestHolder[5];
-            void* operation = bnet_Operation_ctor(requestHolder, &v20);
-            void* v11 = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x1a8);
+            void* operation = bnet_Operation_ctor(requestHolder, &entryCopy);
+            void* chunkRequest = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x1a8);
             Fn16 h;
-            h.d = bnet_ChunkRequest_ctor(v11, operation, 0, &v15);
+            h.d = bnet_ChunkRequest_ctor(chunkRequest, operation, 0, &callbackCopy);
             h.f = bnet_DeleteObject_22b50;
             bnet_Operation_dtor_03f90((void**)requestHolder);
             Struct_141422f40_v12* globalContext = (Struct_141422f40_v12*)bnet_GetGlobalContext();
             bnet_Client_QueueTask_22c30(globalContext->unk1A70, object, &h.d);
             if (h.f)
                 h.f(h.d);
-            release_ctl(v17.hi);
-            if (v15.f)
-                v15.f(v15.d);
+            release_ctl(registryEntry.hi);
+            if (callbackCopy.f)
+                callbackCopy.f(callbackCopy.d);
         }
     }
     return object;

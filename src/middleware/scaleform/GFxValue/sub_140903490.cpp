@@ -61,10 +61,10 @@ struct ItemArray {
 
 }  // namespace
 
-extern "C" void sub_140903490(ItemArray* a1, bool a2) {
-    uint32_t count = a1->size;
+extern "C" void sub_140903490(ItemArray* items /* src: GUESS (high) */, bool freeStorage /* src: GUESS (high) */) {
+    uint32_t count = items->size;
     if (count) {
-        Owner** cur = a1->data;
+        Owner** cur = items->data;
         Owner** end = cur + count;
         if (cur != end) {
             do {
@@ -73,10 +73,10 @@ extern "C" void sub_140903490(ItemArray* a1, bool a2) {
             } while (cur != end);
         }
     }
-    if (a1->data) {
-        if (a2) {
-            BSTArrayHeapAllocator_Deallocate((void**)a1);
+    if (items->data) {
+        if (freeStorage) {
+            BSTArrayHeapAllocator_Deallocate((void**)items);
         }
-        a1->size = 0;
+        items->size = 0;
     }
 }

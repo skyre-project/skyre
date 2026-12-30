@@ -28,21 +28,22 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce00[];
 
 struct Opaque_140cbdbd0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned char sub_140cbdbd0(ArrData* self /* src: GUESS (medium) */, Opaque_140cbdbd0_a2* object /* src: GUESS (low) */, void* variant /* src: GUESS (medium) */, int a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char sub_140cbdbd0(ArrData* self /* src: GUESS (medium) */, Opaque_140cbdbd0_a2* object /* src: GUESS (low) */, void* variant /* src: GUESS (medium) */, int storeFlag /* src: GUESS (medium) */) {
     unsigned long long handle[2];
     unsigned char result = hkDataObject_getHandle(object, handle);
     if (handle[0] != 0 || handle[1] != 0) {
         if (self->size == (int)(self->cap & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, self, 0x20);
-        __m128i v8 = _mm_loadu_si128((__m128i*)handle);
+        __m128i handleVec = _mm_loadu_si128((__m128i*)handle);
         int idx = self->size;
         Struct_140cbdbd0_p* p = &((Struct_140cbdbd0_p*)self->data)[(long long)idx];
         self->size = idx + 1;
-        _mm_storeu_si128((__m128i*)p, v8);
+        _mm_storeu_si128((__m128i*)p, handleVec);
         p->unk10 = variant;
-        p->unk19 = a4 != 0;
+        p->unk19 = storeFlag != 0;
         p->unk18 = 1;
-        return a4 != 0;
+        return storeFlag != 0;
     }
     return result;
 }

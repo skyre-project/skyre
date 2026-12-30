@@ -68,11 +68,11 @@ struct Span {
 };
 }
 
-extern "C" void sub_14013d4f0(void* a1, char* first, char* last, char* out) {
+extern "C" void sub_14013d4f0(void* ctxRoot /* src: GUESS (medium) */, char* first, char* last, char* out) {
     Span s;
     s.a = out;
     s.b = out;
-    s.c = a1;
+    s.c = ctxRoot;
     try {
         if (first != last) {
             Struct_14013d4f0_p* p = (Struct_14013d4f0_p*)first;

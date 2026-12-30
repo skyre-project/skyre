@@ -73,8 +73,8 @@ extern "C" void** DAT_1420bce08;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" char* hkDataClass_ctor(char* a, char* b);  // 140c5b3d0
 extern "C" void hkDataClass_dtor(...);  // 140c5b3e0
 extern "C" unsigned char hkDataClass_isNull(void* a);  // 140c5b3f0
@@ -82,14 +82,15 @@ extern "C" void hkDataClass_getName(char* a);  // 140c5b400
 extern "C" char* hkDataClass_getParent(char** self, char* parentOut);  // 140c5b420
 extern "C" long long hkDataClass_getCinfo(void** self, char* cinfo);  // 140c5b5d0
 
-extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1* a1, void* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1* classPair /* src: GUESS (low) */, void* rootClass /* src: GUESS (low) */) {
     unsigned int flags = 0;
-    void* v30 = nullptr;
-    *(int*)&v30 = 0;
-    void* cur = a2;
+    void* cinfoHandle = nullptr;
+    *(int*)&cinfoHandle = 0;
+    void* cur = rootClass;
 
-    void* c0 = a1->unk00;
-    void* res = (*(void* (**)(void*, void*))(*(char**)c0 + 0x48))(c0, a2);
+    void* c0 = classPair->unk00;
+    void* res = (*(void* (**)(void*, void*))(*(char**)c0 + 0x48))(c0, rootClass);
     if (res) {
         return (hkDataClassImpl*)res;
     }
@@ -100,15 +101,15 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
     arr.cap = 0x80000000u;
     hkArrayUtil_reserve(&hkContainerTempAllocator_s_alloc, &arr, 10, 0x28);
 
-    if (a2) {
+    if (rootClass) {
         do {
-            void* c0_loop = a1->unk00;
+            void* c0_loop = classPair->unk00;
             if ((*(void* (**)(void*, void*))(*(char**)c0_loop + 0x48))(c0_loop, cur)) {
                 break;
             }
-            void* c1_loop = a1->unk08;
-            char* v6 = (*(char* (**)(void*, void*))(*(char**)c1_loop + 0x48))(c1_loop, cur);
-            hkDataClass_ctor((char*)&v30, v6);
+            void* c1_loop = classPair->unk08;
+            char* childCls = (*(char* (**)(void*, void*))(*(char**)c1_loop + 0x48))(c1_loop, cur);
+            hkDataClass_ctor((char*)&cinfoHandle, childCls);
 
             int sz = arr.size;
             if (sz == (arr.cap & 0x3FFFFFFF)) {
@@ -125,24 +126,24 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
                 base = arr.data;
             }
             arr.size = sz + 1;
-            hkDataClass_getCinfo(&v30, (char*)&((Struct_140cbe460_a1_el*)base)[sz]);
+            hkDataClass_getCinfo(&cinfoHandle, (char*)&((Struct_140cbe460_a1_el*)base)[sz]);
 
-            char* v33;
-            char* v32;
-            char* t1 = hkDataClass_getParent((char**)&v30, (char*)&v33);
+            char* nextHandle;
+            char* parentHandle;
+            char* t1 = hkDataClass_getParent((char**)&cinfoHandle, (char*)&nextHandle);
             if (hkDataClass_isNull(t1)) {
                 cur = nullptr;
             } else {
                 flags |= 1u;
-                char* t2 = hkDataClass_getParent((char**)&v30, (char*)&v32);
+                char* t2 = hkDataClass_getParent((char**)&cinfoHandle, (char*)&parentHandle);
                 cur = ((void* (*)(char*))hkDataClass_getName)(t2);
             }
             if (flags & 1u) {
                 flags &= ~1u;
-                hkDataClass_dtor(&v32);
+                hkDataClass_dtor(&parentHandle);
             }
-            hkDataClass_dtor(&v33);
-            hkDataClass_dtor(&v30);
+            hkDataClass_dtor(&nextHandle);
+            hkDataClass_dtor(&cinfoHandle);
         } while (cur);
     }
 
@@ -150,17 +151,17 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
     if (idx >= 0) {
         ptrdiff_t off = 0x28LL * idx;
         do {
-            void* c0_step = a1->unk00;
+            void* c0_step = classPair->unk00;
             (*(void (**)(void*, char*))(*(char**)c0_step + 0x18))(c0_step, arr.data + off);
             off -= 0x28;
             --idx;
         } while (idx >= 0);
     }
 
-    void* c1 = a1->unk08;
-    void** v14 = (void**)(*(void* (**)(void*, void*))(*(char**)c1 + 0x48))(c1, a2);
-    int count = (*(int (**)(void*))((char*)*v14 + 0x48))(v14);
-    for (int i = 0; i < count; count = (*(int (**)(void*))((char*)*v14 + 0x48))(v14)) {
+    void* c1 = classPair->unk08;
+    void** elemArr = (void**)(*(void* (**)(void*, void*))(*(char**)c1 + 0x48))(c1, rootClass);
+    int count = (*(int (**)(void*))((char*)*elemArr + 0x48))(elemArr);
+    for (int i = 0; i < count; count = (*(int (**)(void*))((char*)*elemArr + 0x48))(elemArr)) {
         Elem50 elem;
         elem.f0 = 0;
         elem.f8 = 0;
@@ -168,16 +169,16 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140cbe460(Struct_140cbe460_a1
         elem.obj = nullptr;
         elem.f20 = 0;
         elem.f28 = 0;
-        (*(void (**)(void*, int, Elem50*))((char*)*v14 + 0x50))(v14, i, &elem);
+        (*(void (**)(void*, int, Elem50*))((char*)*elemArr + 0x50))(elemArr, i, &elem);
         if (elem.obj) {
             void* child = (*(void* (**)(void*))(*(char**)elem.obj + 0x10))(elem.obj);
-            sub_140cbe460(a1, child);
+            sub_140cbe460(classPair, child);
         }
         ++i;
     }
 
-    void* c0_end = a1->unk00;
-    void* finalRes = (*(void* (**)(void*, void*))(*(char**)c0_end + 0x48))(c0_end, a2);
+    void* c0_end = classPair->unk00;
+    void* finalRes = (*(void* (**)(void*, void*))(*(char**)c0_end + 0x48))(c0_end, rootClass);
 
     ptrdiff_t k = arr.size - 1;
     if (k >= 0) {

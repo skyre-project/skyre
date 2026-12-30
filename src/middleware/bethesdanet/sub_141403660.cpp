@@ -9,9 +9,9 @@ extern "C" void std_Destroy_range_0xAB58(void* b, void* e, void* self);  // 1413
 extern "C" char* ReturnArgument_02c70(char* a);  // 141402c70
 extern "C" void sub_1414046f0(char* a, char* b);
 
-extern "C" __int64 sub_141403660(__int64* allocator /* src: GUESS (medium) */, __int64 a2) {
+extern "C" __int64 sub_141403660(__int64* allocator /* src: GUESS (medium) */, __int64 capacity /* src: GUESS (medium) */) {
     __int64 usedCount = (allocator[1] - allocator[0]) / 0xAB58;
-    __int64 byteCount = 0xAB58 * a2;
+    __int64 byteCount = 0xAB58 * capacity;
     char* newBuffer = (char*)g_bnet_ModDetails_dtor_pItem(byteCount);  // allocation is outside the try (retail EH state)
     char* v11;
     try {

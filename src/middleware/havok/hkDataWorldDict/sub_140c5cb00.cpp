@@ -30,7 +30,7 @@ extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 
 extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
 extern "C" void hkCachedHashMap_insert_b5b10(void* t, const char* key, void* val);  // 140ab5b10
 extern "C" void* hkDataClass_getName(char* a);  // 140c5b400
-extern "C" void hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase(char* self, long long key, int a3, int a4, char* a5);  // 140c606d0
+extern "C" void hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase(char* self, long long key, int recurse, int collectObjects, char* a5);  // 140c606d0
 extern "C" void hkDataObjectDict_removeMember(void* obj, void* name);  // 140c62420
 extern "C" int sub_140c60ae0(void* a, void* b);
 extern "C" int hkSerializeMultiMap_getFirstIndex_60ad0(void* a, void* b);  // 140c60ad0

@@ -27,8 +27,8 @@ extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  //
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
 extern "C" void bnet_WinHttpDownloadRequest_CloseRequestHandle(void* self);  // 141446a90
 
-extern "C" void sub_141447170(void* a1) {
-    Struct_141447170_p* p = (Struct_141447170_p*)a1;
+extern "C" void sub_141447170(void* self /* src: GUESS (high) */) {
+    Struct_141447170_p* p = (Struct_141447170_p*)self;
     if (!WinHttpReceiveResponse(p->unk68, nullptr)) {
         if (GetLastError() == 0x2F0C && !bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 4)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 4)
@@ -40,7 +40,7 @@ extern "C" void sub_141447170(void* a1) {
         if (!p->unk74) {
             if (e) {
                 p->unk74 = e;
-                bnet_WinHttpDownloadRequest_CloseRequestHandle(a1);
+                bnet_WinHttpDownloadRequest_CloseRequestHandle(self);
             }
         }
     }

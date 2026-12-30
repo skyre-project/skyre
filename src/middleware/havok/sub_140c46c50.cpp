@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140c46c50_self) == 0x10, "Struct_140c46c50_self layo
 
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void sub_140c46c50(Struct_140c46c50_self* a1, int size /* src: GUESS (medium) */) {
-    Struct_140c46c50_self* self = a1;
+extern "C" void sub_140c46c50(Struct_140c46c50_self* vec /* src: GUESS (medium) */, int size /* src: GUESS (medium) */) {
+    Struct_140c46c50_self* self = vec;
     int newQuads = (size + 3) >> 2;
     int oldQuads = (self->unk08 + 3) >> 2;
     if (oldQuads == newQuads)

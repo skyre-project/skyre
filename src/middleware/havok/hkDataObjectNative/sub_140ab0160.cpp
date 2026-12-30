@@ -10,9 +10,9 @@ struct Struct_140ab0160_a2 {
 };
 static_assert(sizeof(Struct_140ab0160_a2) == 0x10, "Struct_140ab0160_a2 layout");
 }
-extern "C" long long hkClassMemberAccessor_connect(long long self, long long a2, long long a3, long long a4);  // 140ab0540
+extern "C" long long hkClassMemberAccessor_connect(long long self, long long a2, long long a3, long long memberName);  // 140ab0540
 
-extern "C" long long sub_140ab0160(long long a1, hkVariant* var /* src: FO4_PDB */ /* name src: FO4_PDB */, long long memberName /* name src: FO4_PDB */) {
-    hkClassMemberAccessor_connect(a1, (long long)var->object, (long long)var->class_, memberName);
-    return a1;
+extern "C" long long sub_140ab0160(long long self /* src: GUESS (medium) */, hkVariant* var /* src: FO4_PDB */ /* name src: FO4_PDB */, long long memberName /* name src: FO4_PDB */) {
+    hkClassMemberAccessor_connect(self, (long long)var->object, (long long)var->class_, memberName);
+    return self;
 }

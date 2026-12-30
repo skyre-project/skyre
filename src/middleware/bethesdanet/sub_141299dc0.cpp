@@ -59,6 +59,6 @@ struct Obj141299dc0 : BaseBuf {
 };
 }  // namespace
 
-extern "C" void sub_141299dc0(Obj141299dc0* a1) {
-    a1->Obj141299dc0::~Obj141299dc0();
+extern "C" void sub_141299dc0(Obj141299dc0* self /* src: GUESS (high) */) {
+    self->Obj141299dc0::~Obj141299dc0();
 }

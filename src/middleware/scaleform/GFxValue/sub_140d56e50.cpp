@@ -59,11 +59,11 @@ inline void setNum(char* v5, long long* holder, long long nameOff, float twips) 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d56e50(GASFnCall* fnCall) {
     Struct_140d56e50_v2* result = (Struct_140d56e50_v2*)GFx_SpriteGetTarget(fnCall);
-    char* v3 = (char*)result;
+    char* ownSprite = (char*)result;
     if (result) {
         if (fnCall->NArgs > 0) {
-            void* v4 = GASFnCall_Arg((char*)fnCall, 0);
-            result = (Struct_140d56e50_v2*)(GASValue_ToASCharacter(v4, fnCall->Env));
+            void* targetArgument = GASFnCall_Arg((char*)fnCall, 0);
+            result = (Struct_140d56e50_v2*)(GASValue_ToASCharacter(targetArgument, fnCall->Env));
         }
         GASObject* object = 0;
         char* targetSprite;
@@ -74,20 +74,20 @@ extern "C" char sub_140d56e50(GASFnCall* fnCall) {
         float boundsRect[4];
         boundsRect[0] = boundsRect[1] = boundsRect[2] = boundsRect[3] = 0;
         float matrix[6];
-        float v24[6];
-        float v22[6];
+        float worldMatrix[6];
+        float boundsMatrix[6];
         GFxMatrix2D_SetIdentity(matrix);
         if (targetSprite) {
-            if (targetSprite != v3) {
-                GFxMatrix2D_SetIdentity(v24);
-                GFxCharacter_GetWorldMatrix_35960(targetSprite, (unsigned*)v24);
-                GMatrix2D_SetInverse(matrix, v24);
-                GFxMatrix2D_SetIdentity(v24);
-                GFxCharacter_GetWorldMatrix_35960(v3, (unsigned*)v24);
-                GMatrix2D_Prepend(matrix, v24);
+            if (targetSprite != ownSprite) {
+                GFxMatrix2D_SetIdentity(worldMatrix);
+                GFxCharacter_GetWorldMatrix_35960(targetSprite, (unsigned*)worldMatrix);
+                GMatrix2D_SetInverse(matrix, worldMatrix);
+                GFxMatrix2D_SetIdentity(worldMatrix);
+                GFxCharacter_GetWorldMatrix_35960(ownSprite, (unsigned*)worldMatrix);
+                GMatrix2D_Prepend(matrix, worldMatrix);
             }
-            GFxMatrix2D_SetIdentity(v22);
-            float* rect = (*(Vf68*)(*(char**)v3 + 0x68))(v3, v24, v22);
+            GFxMatrix2D_SetIdentity(boundsMatrix);
+            float* rect = (*(Vf68*)(*(char**)ownSprite + 0x68))(ownSprite, worldMatrix, boundsMatrix);
             GMatrix2D_EncloseTransform(matrix, boundsRect, rect);
         }
         char* heap = *(char**)&fnCall->Env->StringContext_pContext->pHeap;

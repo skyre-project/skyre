@@ -25,26 +25,27 @@ extern "C" WOut* bnet_Request_BuildAgentText(WOut* out);  // 141349950
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 }  // namespace
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_141361410(void* self /* src: GUESS (medium) */) {
     unsigned long long buf[1016];
-    V5 v5;
+    V5 headerKey;
     void* rbx = bnet_Request_BuildAgentText((WOut*)buf);
-    v5.a = 0;
-    v5.c = 0;
-    v5.d = 0;
-    v5.e = 0;
-    v5.b = 0;
+    headerKey.a = 0;
+    headerKey.c = 0;
+    headerKey.d = 0;
+    headerKey.e = 0;
+    headerKey.b = 0;
     unsigned long long n = wcslen16((const unsigned short*)wstr_XBNETAgent);
-    FixedStringW_48_Append((long long*)&v5, (const unsigned short*)wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860((char*)self, &v5, rbx);
+    FixedStringW_48_Append((long long*)&headerKey, (const unsigned short*)wstr_XBNETAgent, n);
+    bnet_Request_AddHeader_49860((char*)self, &headerKey, rbx);
     void* result = g_bnet_ModDetails_dtor_ptr;
-    if (v5.a) {
+    if (headerKey.a) {
         if (g_bnet_ModDetails_dtor_pItem && result) {
-            ((FnT)result)((void*)v5.a);
+            ((FnT)result)((void*)headerKey.a);
             result = g_bnet_ModDetails_dtor_ptr;
         }
-        v5.a = 0;
-        v5.c = 0;
+        headerKey.a = 0;
+        headerKey.c = 0;
     }
     if (buf[0] && g_bnet_ModDetails_dtor_pItem) {
         if (result)

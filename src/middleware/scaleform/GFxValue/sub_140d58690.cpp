@@ -21,21 +21,21 @@ extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
 
 }  // namespace
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d58690(GASFnCall* a1) {
-    long long ptarget = GFx_SpriteGetTarget((char*)a1);
+extern "C" void sub_140d58690(GASFnCall* fnCall /* src: GUESS (high) */) {
+    long long ptarget = GFx_SpriteGetTarget((char*)fnCall);
     if (!ptarget)
         return;
 
-    int argc = a1->NArgs;
+    int argc = fnCall->NArgs;
     if (argc <= 0)
         return;
 
     int method = 0;
     if (argc > 1) {
-        long long ctx = (long long)a1->Env;
-        char* arg1 = GASFnCall_Arg((char*)a1, 1);
+        long long ctx = (long long)fnCall->Env;
+        char* methodArgument = GASFnCall_Arg((char*)fnCall, 1);
         long long s1;
-        GASValue_ToStringImpl(arg1, &s1, ctx, -1, 0);
+        GASValue_ToStringImpl(methodArgument, &s1, ctx, -1, 0);
         void* s2 = nullptr;
         GASString_ToLower(&s1, &s2);
         Obj* o1 = (Obj*)s1;
@@ -53,10 +53,10 @@ extern "C" void sub_140d58690(GASFnCall* a1) {
             GASStringNode_ReleaseNode(o2);
     }
 
-    long long ctx = (long long)a1->Env;
-    char* arg0 = GASFnCall_Arg((char*)a1, 0);
+    long long ctx = (long long)fnCall->Env;
+    char* urlArgument = GASFnCall_Arg((char*)fnCall, 0);
     long long s0;
-    GASValue_ToStringImpl(arg0, &s0, ctx, -1, 0);
+    GASValue_ToStringImpl(urlArgument, &s0, ctx, -1, 0);
     Obj* o0 = (Obj*)s0;
     const char* url = o0->str;
     long long target = (*(long long (**)(long long))(*(char**)ptarget + 0xA8))(ptarget);

@@ -46,7 +46,7 @@ extern "C" void hkCpuPairGetClosestPointsImplementation(void* a, void* b, void* 
 extern "C" long long hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, unsigned int d);  // 140bf9980
 
 struct Opaque_141124cf0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_141124cf0(Opaque_141124cf0_lpCriticalSection* lpCriticalSection, Struct_141124cf0_a2* a2) {
+extern "C" long long sub_141124cf0(Opaque_141124cf0_lpCriticalSection* lpCriticalSection, Struct_141124cf0_a2* closestJob /* src: GUESS (medium) */) {
     Struct_141124cf0_v* v = (Struct_141124cf0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141124cf0_c* c = (Struct_141124cf0_c*)v->unk08;
     if ((unsigned long long)c < v->unk18) {
@@ -54,8 +54,8 @@ extern "C" long long sub_141124cf0(Opaque_141124cf0_lpCriticalSection* lpCritica
         c->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&c->unk10;
     }
-    hkCpuPairGetClosestPointsImplementation(a2, a2->unk20, a2->unk38,
-                                            a2->unk40);
+    hkCpuPairGetClosestPointsImplementation(closestJob, closestJob->unk20, closestJob->unk38,
+                                            closestJob->unk40);
     v = (Struct_141124cf0_v*)TlsGetValue(hkMonitorStream_m_instance);
     c = (Struct_141124cf0_c*)v->unk08;
     if ((unsigned long long)c < v->unk18) {
@@ -63,5 +63,5 @@ extern "C" long long sub_141124cf0(Opaque_141124cf0_lpCriticalSection* lpCritica
         c->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&c->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a2, a2, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, closestJob, closestJob, 0);
 }

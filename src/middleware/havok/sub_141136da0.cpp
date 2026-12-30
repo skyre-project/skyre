@@ -60,7 +60,7 @@ extern "C" void** DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkAabbTree_collectNodesInternal(char* self, int rootIndex, ArrData* innerNodes, ArrData* leaves);  // 141135590
 extern "C" unsigned long long hkAabbTreeNodeManager_getNode(char* a, char* b);  // 141135e90
-extern "C" __int64 hkAabbTreeNodeManager_releaseNode_37340(__int64 a1, int a2);  // 141137340
+extern "C" __int64 hkAabbTreeNodeManager_releaseNode_37340(__int64 a1, int nodeIdx);  // 141137340
 extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_buildBranch(char* self, void* boxes, void* userData, int count, void* node, ArrData* leaves, char usesOldLeaves);  // 1411343e0
 extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_refitNode(char* self, void* node, int index, unsigned int next);  // 141135c80
 extern "C" void sub_141134cf0(char* a1, void* a2, int a3);
@@ -96,49 +96,49 @@ struct HkArr {
 };
 }
 
-extern "C" void sub_141136da0(Struct_141136da0_a1* a1) {
+extern "C" void sub_141136da0(Struct_141136da0_a1* tree /* src: GUESS (medium) */) {
     HkArr<4> arr4;
     HkArr<4> arr3;
 
-    hkAabbTree_collectNodesInternal((char*)a1, a1->unk18, &arr3.d, &arr4.d);
+    hkAabbTree_collectNodesInternal((char*)tree, tree->unk18, &arr3.d, &arr4.d);
 
     int n3 = arr3.d.size;
     for (int i = 0; i < n3; ++i) {
         int val = ((int*)arr3.d.data)[i];
-        if (val != a1->unk18) {
-            hkAabbTreeNodeManager_releaseNode_37340((__int64)&a1->unk20, val);
+        if (val != tree->unk18) {
+            hkAabbTreeNodeManager_releaseNode_37340((__int64)&tree->unk20, val);
             n3 = arr3.d.size;
         }
     }
 
     int n4 = arr4.d.size;
-    a1->unk1C = n4;
+    tree->unk1C = n4;
     if (n4 != 0) {
         HkArr<0x20> arr2(n4);
-        int count = a1->unk1C;
+        int count = tree->unk1C;
         HkArr<8> arr1(count);
 
-        for (int i = 0; i < a1->unk1C; ++i) {
+        for (int i = 0; i < tree->unk1C; ++i) {
             int idx = ((int*)arr4.d.data)[i];
-            LeafRes* res = (LeafRes*)hkAabbTreeNodeManager_getNode((char*)&a1->unk20, (char*)(uintptr_t)(unsigned int)idx);
+            LeafRes* res = (LeafRes*)hkAabbTreeNodeManager_getNode((char*)&tree->unk20, (char*)(uintptr_t)(unsigned int)idx);
             Elem32* dst = &((Elem32*)arr2.d.data)[i];
             dst->a = res->a;
             dst->b = res->b;
             ((uint64_t*)arr1.d.data)[i] = res->c;
         }
 
-        int finalCount = a1->unk1C;
+        int finalCount = tree->unk1C;
         if (finalCount == 1) {
             uint64_t v = *(uint64_t*)arr1.d.data;
-            Struct_141136da0_p* p = (Struct_141136da0_p*)a1->unk10;
+            Struct_141136da0_p* p = (Struct_141136da0_p*)tree->unk10;
             p->unk28 |= 0x80000000;
             p->unk20 = v;
-            a1->unk10->unk2C = 0x7FFFFFFF;
+            tree->unk10->unk2C = 0x7FFFFFFF;
         } else {
-            hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_buildBranch((char*)a1, arr2.d.data, arr1.d.data, finalCount, a1->unk10, &arr4.d, 1);
+            hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_buildBranch((char*)tree, arr2.d.data, arr1.d.data, finalCount, tree->unk10, &arr4.d, 1);
         }
 
-        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_refitNode((char*)a1, a1->unk10, a1->unk18, 0x7FFFFFFFu);
-        sub_141134cf0((char*)a1, a1->unk10, 0);
+        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_refitNode((char*)tree, tree->unk10, tree->unk18, 0x7FFFFFFFu);
+        sub_141134cf0((char*)tree, tree->unk10, 0);
     }
 }

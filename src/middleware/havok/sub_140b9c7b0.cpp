@@ -4,10 +4,11 @@ extern "C" char* hkStringPtr_ctor_a77c0(char* a, int b, char* c, char* d, void* 
 extern "C" char DAT_1419ebee8[];
 extern "C" char DAT_1419f9fc0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140b9c7b0() {
-    char v1[64];
+    char strBuf[64];
     char* c;
     char* d;
-    hkStringPtr_ctor_a77c0(v1, 0, c, d, hkpAction_vftable_2);
+    hkStringPtr_ctor_a77c0(strBuf, 0, c, d, hkpAction_vftable_2);
     return (void**)hkpAngularDashpotAction_vftable;
 }

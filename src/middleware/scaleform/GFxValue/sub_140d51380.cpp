@@ -222,7 +222,7 @@ extern "C" long long GArrayDataCC_dtor(void** self);  // 140d1c780
 extern "C" char GASRefCountCollector_ForceCollect(void* self);  // 140d256a0
 extern "C" unsigned int GASRefCountCollector_ForceEmergencyCollect(char* self);  // 140d256f0
 extern "C" void GASGlobalContext_Init(void* self, GFxMovieRoot* proot);  // 140d28d60
-extern "C" long long GASGlobalContext_PreClean(char* a1, char a2);  // 140d2c950
+extern "C" long long GASGlobalContext_PreClean(char* globalCtx, char rebuild);  // 140d2c950
 extern "C" void EmptyFunction_2f100(void* a1);  // 140d2f100
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
 extern "C" long long GHashSetBase_dtor_3f290(long long* self);  // 140d3f290
@@ -231,9 +231,9 @@ extern "C" void GArrayDataBase_Reserve_50380(Struct_140d5f1e0* self, char* pheap
 extern "C" void GArrayDataBase_GFxMovieRoot_LevelInfo_Resize(char* self, unsigned long long n);  // 140d50df0
 extern "C" long long GFxMovieRoot_ResolveStickyVariables(GFxMovieRoot* self, long long* character);  // 140d510a0
 extern "C" char GFxMovieRoot_SetLevelMovie(char* self, unsigned int level, int* psprite);  // 140d52090
-extern "C" char* GFxSprite_ctor(char* self, char* a2, long long pbindingDefImpl, GFxMovieRoot* a4, char* pparent, int* a6, bool a7);  // 140d5a340
+extern "C" char* GFxSprite_ctor(char* self, char* spriteDef, long long pbindingDefImpl, GFxMovieRoot* movieRoot, char* pparent, int* characterId, bool isRootSprite);  // 140d5a340
 extern "C" unsigned long long GFxSprite_SetLevel(char* a1, unsigned int a2);  // 140d65cc0
-extern "C" __int64 GFxKeyboardState_ResetState(char* a1);  // 140ded560
+extern "C" __int64 GFxKeyboardState_ResetState(char* keyboardState);  // 140ded560
 extern "C" bool GFxTextAllocator_PurgeUnreferenced(char* self, bool noShrink);  // 140dfe5b0
 extern "C" bool GFxTextAllocator_PurgeUnreferencedEntries(char* self, bool noShrink);  // 140dfe870
 
@@ -328,10 +328,10 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
     self->pPlayListHead = nullptr;
     char hadImeFocus = 0;
 
-    RefObj* v19 = (*(RefObj * (**)(void*, uint32_t))((Struct_140d51380_unk10*)self->unk10)->unk18)(&self->unk10, 0x1B);
-    if (v19 && (*(bool (**)(void*, void*))(*(char**)v19 + 0x90))(v19, self)) {
+    RefObj* imeInterface = (*(RefObj * (**)(void*, uint32_t))((Struct_140d51380_unk10*)self->unk10)->unk18)(&self->unk10, 0x1B);
+    if (imeInterface && (*(bool (**)(void*, void*))(*(char**)imeInterface + 0x90))(imeInterface, self)) {
         hadImeFocus = 1;
-        (*(void (**)(void*, void*))(*(char**)v19 + 0x88))(v19, nullptr);
+        (*(void (**)(void*, void*))(*(char**)imeInterface + 0x88))(imeInterface, nullptr);
     }
 
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->pIMECandidateListStyle);
@@ -357,11 +357,11 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
     if (self->FocusGroupsCnt > 0) {
         do {
             size_t playerOffset = (size_t)innerIndex * 0x50;
-            char* v26 = ((Struct_140d51380_self*)((char*)self + playerOffset))->unk2678;
-            if (v26) {
-                if (--*(int32_t*)v26 <= 0) {
-                    GFxCharacterHandle_dtor(v26);
-                    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v26);
+            char* groupHandle = ((Struct_140d51380_self*)((char*)self + playerOffset))->unk2678;
+            if (groupHandle) {
+                if (--*(int32_t*)groupHandle <= 0) {
+                    GFxCharacterHandle_dtor(groupHandle);
+                    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, groupHandle);
                 }
             }
             *(uint64_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->unk2678 = 0;
@@ -504,7 +504,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
             } while (remaining);
 
             if (hadImeFocus) {
-                (*(void (**)(void*, void*))(*(char**)v19 + 0x88))(v19, self);
+                (*(void (**)(void*, void*))(*(char**)imeInterface + 0x88))(imeInterface, self);
             }
 
             ((void (*)(void*, float, uint32_t))(*(const GFxMovieRoot_vtbl**)self)->vf25)(self, 0.0f, 0);
@@ -512,16 +512,16 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
             GASRefCountCollector_ForceCollect(((Struct_140d51380_unk28*)(*(void**)&self->MemContext))->unk18);
             GRefCountNTSImpl_Release(sprite);
 
-            if (v19)
-                RefCountImpl_Release(v19);
+            if (imeInterface)
+                RefCountImpl_Release(imeInterface);
             if (pdefImpl)
                 GFxResource_Release_07fb0(pdefImpl);
             return;
         }
     }
 
-    if (v19)
-        RefCountImpl_Release(v19);
+    if (imeInterface)
+        RefCountImpl_Release(imeInterface);
     if (pdefImpl)
         GFxResource_Release_07fb0(pdefImpl);
 }

@@ -3,13 +3,13 @@
 // sub_140cc1ac0: compare two floats via sub_140cc1a60 class codes; store bool result into *a1, return a1
 extern "C" int hkFloatParseUtil_getFloatType(float);  // 140cc1a60
 
-extern "C" bool* sub_140cc1ac0(bool* a1, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */) {
+extern "C" bool* sub_140cc1ac0(bool* resultOut /* src: GUESS (high) */, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */) {
     int floatType = hkFloatParseUtil_getFloatType(value0);
     if (floatType == hkFloatParseUtil_getFloatType(value1)) {
         bool isSame = floatType != 5 || value0 == value1;
-        *a1 = isSame;
+        *resultOut = isSame;
     } else {
-        *a1 = 0;
+        *resultOut = 0;
     }
-    return a1;
+    return resultOut;
 }

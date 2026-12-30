@@ -129,9 +129,9 @@ extern "C" char DAT_1419c09c0[];
 
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
-extern "C" void hkpWorldCallbackUtil_fireIslandPostCollideCallback(void* a1, void* a2, void* a3);  // 140b6c110
-extern "C" void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(void* a1, void* a2, int a3, void* a4, void* a5);  // 1410d4790
-extern "C" void hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(void* a1, void* a2, void* input);  // 1410d5280
+extern "C" void hkpWorldCallbackUtil_fireIslandPostCollideCallback(void* world, void* island, void* stepInfo);  // 140b6c110
+extern "C" void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(void* a1, void* entities, int entityCount, void* world, void* exportFlag);  // 1410d4790
+extern "C" void hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(void* sim, void* island, void* input);  // 1410d5280
 
 namespace {
 
@@ -168,15 +168,15 @@ __forceinline void UnlockWorld(char* world) {
 
 }  // namespace
 
-extern "C" void sub_1410d5600(Struct_1410d5600_a1* a1, hkStepInfo* a2) {
+extern "C" void sub_1410d5600(Struct_1410d5600_a1* sim /* src: GUESS (medium) */, hkStepInfo* stepInfo /* src: GUESS (medium) */) {
     TimerBegin(str_TtCollide);
 
-    if (a1->unk38) {
-        int64_t idx = a1->unk48 - 1;
+    if (sim->unk38) {
+        int64_t idx = sim->unk48 - 1;
         if (idx >= 0) {
             int64_t off = idx * 0x90;
             do {
-                char* base = (char*)a1->unk40;
+                char* base = (char*)sim->unk40;
                 Struct_1410d5600_obj* obj = (Struct_1410d5600_obj*)((Struct_1410d5600_base*)((char*)base + off))->unk10;
                 if (obj->unk160 == 5)
                     obj = (Struct_1410d5600_obj*)((Struct_1410d5600_base*)((char*)base + off))->unk18;
@@ -187,45 +187,45 @@ extern "C" void sub_1410d5600(Struct_1410d5600_a1* a1, hkStepInfo* a2) {
                 --idx;
             } while (idx >= 0);
         }
-        a1->unk48 = 0;
+        sim->unk48 = 0;
     }
 
-    *(__m128i*)((Struct_1410d5600_unk18*)a1->unk18)->unk2B0 = _mm_load_si128((const __m128i*)a2);
-    *(__m128i*)(a1->unk18->unkC8)->unk60 = _mm_load_si128((const __m128i*)a2);
+    *(__m128i*)((Struct_1410d5600_unk18*)sim->unk18)->unk2B0 = _mm_load_si128((const __m128i*)stepInfo);
+    *(__m128i*)(sim->unk18->unkC8)->unk60 = _mm_load_si128((const __m128i*)stepInfo);
 
-    Struct_1410d5600_w* w = (Struct_1410d5600_w*)a1->unk18;
+    Struct_1410d5600_w* w = (Struct_1410d5600_w*)sim->unk18;
     float f = w->unk3D4;
-    w->unk3CC = w->unk3E0 * a2->deltaTime;
-    w->unk3D0 = f * a2->invDeltaTime;
+    w->unk3CC = w->unk3E0 * stepInfo->deltaTime;
+    w->unk3D0 = f * stepInfo->invDeltaTime;
 
-    ++a1->unk18->unkF8;
-    Struct_1410d5600_w* w1 = (Struct_1410d5600_w*)a1->unk18;
+    ++sim->unk18->unkF8;
+    Struct_1410d5600_w* w1 = (Struct_1410d5600_w*)sim->unk18;
     for (int i = 0; i < w1->unk48; ++i) {
         Struct_1410d5600_island* island = (Struct_1410d5600_island*)((char**)w1->unk40)[i];
-        hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(a1, island->unk60, island->unk68, a1->unk18, nullptr);
+        hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(sim, island->unk60, island->unk68, sim->unk18, nullptr);
         if (hkOutOfMemoryState == 1) {
-            UnlockWorld((char*)a1->unk18);
+            UnlockWorld((char*)sim->unk18);
             TimerEnd();
             return;
         }
     }
 
-    UnlockWorld((char*)a1->unk18);
+    UnlockWorld((char*)sim->unk18);
 
-    ++a1->unk18->unkF8;
-    Struct_1410d5600_w* w2 = (Struct_1410d5600_w*)a1->unk18;
+    ++sim->unk18->unkF8;
+    Struct_1410d5600_w* w2 = (Struct_1410d5600_w*)sim->unk18;
     for (int j = 0; j < w2->unk48; ++j) {
         void* island = ((void**)w2->unk40)[j];
-        hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(a1, island, a1->unk18->unkC8);
+        hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(sim, island, sim->unk18->unkC8);
         if (hkOutOfMemoryState == 1)
             break;
-        if (a1->unk18->unk250) {
+        if (sim->unk18->unk250) {
             TimerBegin(str_TtIslandPostCollideCb);
-            hkpWorldCallbackUtil_fireIslandPostCollideCallback(a1->unk18, island, a2);
+            hkpWorldCallbackUtil_fireIslandPostCollideCallback(sim->unk18, island, stepInfo);
             TimerEnd();
         }
     }
 
-    UnlockWorld((char*)a1->unk18);
+    UnlockWorld((char*)sim->unk18);
     TimerEnd();
 }

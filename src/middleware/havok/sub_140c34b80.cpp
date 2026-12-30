@@ -73,7 +73,7 @@ extern "C" void hkLifoAllocator_slowBlockFree(void*, void*, int);  // 140aa3430
 
 struct Opaque_140c34b80_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int* sub_140c34b80(hkpAgent3ProcessInput* self /* src: LE_MAP */, Struct_140c34b80_a2* agentEntry /* src: GUESS (medium) */, Opaque_140c34b80_a3* a3, hkpShapeKeyTrackConsumer* a4) {
+extern "C" unsigned int* sub_140c34b80(hkpAgent3ProcessInput* self /* src: LE_MAP */, Struct_140c34b80_a2* agentEntry /* src: GUESS (medium) */, Opaque_140c34b80_a3* keyStream /* src: GUESS (medium) */, hkpShapeKeyTrackConsumer* keyConsumer /* src: GUESS (medium) */) {
     Struct_140c34b80_Value* Value = (Struct_140c34b80_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34b80_cur* cur = (Struct_140c34b80_cur*)Value->unk08;
     if ((char*)cur < (char*)Value->unk18) {
@@ -83,16 +83,16 @@ extern "C" unsigned int* sub_140c34b80(hkpAgent3ProcessInput* self /* src: LE_MA
     }
     unsigned int numShapeKeys = *(unsigned int*)agentEntry;
     hkpShape* inner = (hkpShape*)*(void**)self->bodyB;
-    long long v12 = (long long)inner->getContainer();
-    void* v14 = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(a3, numShapeKeys);
-    hkAgent1nMachine_Process(agentEntry->unk08, self, v12, v14, a4);
+    long long container = (long long)inner->getContainer();
+    void* keyBuf = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(keyStream, numShapeKeys);
+    hkAgent1nMachine_Process(agentEntry->unk08, self, container, keyBuf, keyConsumer);
     int alignedSize = (4u * numShapeKeys + 0x87u) & 0xFFFFFF80u;
-    hkMemoryRouter* v16 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* stackRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = (alignedSize + 0xF) & 0xFFFFFFF0;
-    if (alignedSize > v16->stack.slabSize || (char*)v14 + size != (char*)v16->stack.cur || v16->stack.firstNonLifoEnd == v14)
-        hkLifoAllocator_slowBlockFree(v16, v14, size);
+    if (alignedSize > stackRouter->stack.slabSize || (char*)keyBuf + size != (char*)stackRouter->stack.cur || stackRouter->stack.firstNonLifoEnd == keyBuf)
+        hkLifoAllocator_slowBlockFree(stackRouter, keyBuf, size);
     else
-        v16->stack.cur = v14;
+        stackRouter->stack.cur = keyBuf;
     Struct_140c34b80_V2* V2 = (Struct_140c34b80_V2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34b80_c2* c2 = (Struct_140c34b80_c2*)V2->unk08;
     if ((char*)c2 < (char*)V2->unk18) {

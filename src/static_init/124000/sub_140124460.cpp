@@ -30,6 +30,7 @@ extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long n);  
 extern "C" char* DAT_14369ae40;
 
 // Map lower_bound on a string key; writes result node to *a2 and returns a2.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140124460(long long unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, Struct_140123fa0* object /* src: GUESS (low) */) {
     Struct_140124460_rbp* rbp = (Struct_140124460_rbp*)g_pMapNode;
     char* rbx = rbp->unk08;
@@ -39,17 +40,17 @@ extern "C" void* sub_140124460(long long unusedArg /* src: GUESS (low) */, void*
         char* curRbp = (char*)rbp;
         Struct_140124460_v6* unk10 = (Struct_140124460_v6*)rbx;
         for (;;) {
-            const char* v9 = (char*)object;
+            const char* keyChars = (char*)object;
             if (cap >= 0x10)
-                v9 = *(const char**)object;
+                keyChars = *(const char**)object;
             const char* unk20 = (char*)&unk10->unk20;
             if (unk10->unk38 >= 0x10)
                 unk20 = (const char*)unk10->unk20;
             unsigned long long unk30 = unk10->unk30;
-            unsigned long long v12 = unk30;
+            unsigned long long commonLen = unk30;
             if (n < unk30)
-                v12 = n;
-            int r = crt_memcmp(unk20, v9, v12);
+                commonLen = n;
+            int r = crt_memcmp(unk20, keyChars, commonLen);
             if (r < 0 || (r == 0 && unk30 < n)) {
                 unk10 = (Struct_140124460_v6*)unk10->unk10;
             } else {

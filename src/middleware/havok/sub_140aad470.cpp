@@ -14,13 +14,13 @@ static_assert(sizeof(Struct_140aad470_p) == 0x18, "Struct_140aad470_p layout");
 }
 extern "C" void* hkStringBuf_appendJoin(void* self, const char* s0, const char* s1, const char* s2, long long s3, long long s4, long long s5);  // 140aae040
 
-extern "C" void* sub_140aad470(Struct_140aad470_p* a1, long long s0 /* name src: FO4_PDB */, long long s1 /* name src: FO4_PDB */, long long s2 /* name src: FO4_PDB */, long long s3 /* name src: FO4_PDB */, long long s4 /* name src: FO4_PDB */, long long s5 /* name src: FO4_PDB */) {
-    Struct_140aad470_p* p = a1;
+extern "C" void* sub_140aad470(Struct_140aad470_p* builder /* src: GUESS (medium) */, long long s0 /* name src: FO4_PDB */, long long s1 /* name src: FO4_PDB */, long long s2 /* name src: FO4_PDB */, long long s3 /* name src: FO4_PDB */, long long s4 /* name src: FO4_PDB */, long long s5 /* name src: FO4_PDB */) {
+    Struct_140aad470_p* p = builder;
     p->unk08 = 0;
     p->string = &p->unk10;
     p->unk0C = 0x80000080u;
     p->unk10 = 0;
     ++p->unk08;
-    hkStringBuf_appendJoin(a1, (const char*)s0, (const char*)s1, (const char*)s2, s3, s4, s5);
-    return a1;
+    hkStringBuf_appendJoin(builder, (const char*)s0, (const char*)s1, (const char*)s2, s3, s4, s5);
+    return builder;
 }

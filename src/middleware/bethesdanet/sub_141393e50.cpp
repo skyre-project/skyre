@@ -34,7 +34,7 @@ extern "C" char off_141B00480[];
 extern "C" char off_141B00498[];
 extern "C" void bnet_DeleteObject_8bad0(void* p);  // 14138bad0
 
-extern "C" long long* sub_141393e50(long long* a1, long long* out /* src: GUESS (medium) */) {
+extern "C" long long* sub_141393e50(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     struct Pr {
         long long p;
         void (*d)(long long);
@@ -45,8 +45,8 @@ extern "C" long long* sub_141393e50(long long* a1, long long* out /* src: GUESS 
     long long* movedPair;
     unsigned cleanupFlags;
     long long unk08;
-    if (a1[1]) {
-        movedPair = (*(long long* (**)(void*, Pr*, char*, unsigned, int))(*(char**)a1[1] + 0x10))((void*)a1[1], &t2, (char*)&rb->unk18, 0x60, 0);
+    if (source[1]) {
+        movedPair = (*(long long* (**)(void*, Pr*, char*, unsigned, int))(*(char**)source[1] + 0x10))((void*)source[1], &t2, (char*)&rb->unk18, 0x60, 0);
         cleanupFlags = 4;
         unk08 = *movedPair;
     } else {
@@ -75,8 +75,8 @@ extern "C" long long* sub_141393e50(long long* a1, long long* out /* src: GUESS 
     rb->unk2C0 = 0;
     rb->unk4C0 = 0;
     rb->unk4C8 = 0;
-    rb->unk78 = a1[0xF];
-    rb->unk4C0 = a1[0x98];
+    rb->unk78 = source[0xF];
+    rb->unk4C0 = source[0x98];
     rb->unk00 = off_141B00498;
     *out = (long long)rb;
     out[1] = (long long)bnet_DeleteObject_8bad0;

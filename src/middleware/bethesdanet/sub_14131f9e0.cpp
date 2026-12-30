@@ -2,7 +2,7 @@
 // sub_14131f9e0: calls sub_14131f4d0(a1, 0x3000000000000, a2) and returns a1.
 #include <windows.h>
 extern "C" void bnet_MakeOperation_AndQueueCallback_1f4d0(void*, long long, void*);  // 14131f4d0
-extern "C" void* sub_14131f9e0(void* a1, void* a2) {
-    bnet_MakeOperation_AndQueueCallback_1f4d0(a1, 0x3000000000000LL, a2);
-    return a1;
+extern "C" void* sub_14131f9e0(void* self /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
+    bnet_MakeOperation_AndQueueCallback_1f4d0(self, 0x3000000000000LL, source);
+    return self;
 }

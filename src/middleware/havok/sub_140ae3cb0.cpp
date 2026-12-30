@@ -28,11 +28,12 @@ extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" void crt_global_delete(Obj*);  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Obj* sub_140ae3cb0(Obj* self, unsigned char flags) {
-    int v4 = ((Struct_140ae3cb0_self*)self)->unk5C;
+    int capacity = ((Struct_140ae3cb0_self*)self)->unk5C;
     ((Struct_140ae3cb0_self*)self)->unk58 = 0;
-    if (v4 >= 0) {
-        unsigned v = (unsigned)v4 & 0x3fffffffu;
+    if (capacity >= 0) {
+        unsigned v = (unsigned)capacity & 0x3fffffffu;
         ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, ((Struct_140ae3cb0_self*)self)->unk50, 0x70 * v);
     }
     ((Struct_140ae3cb0_self*)self)->unk50 = 0;
@@ -46,13 +47,13 @@ extern "C" Obj* sub_140ae3cb0(Obj* self, unsigned char flags) {
         return self;
     }
     unsigned short w = ((Struct_140ae3cb0_self*)self)->unk08;
-    unsigned v8;
+    unsigned allocSize;
     if (w == 0xFFFF)
-        v8 = 0x60;
+        allocSize = 0x60;
     else
-        v8 = w;
+        allocSize = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* h = tls->heap;
-    h->blockFree(self, v8);
+    h->blockFree(self, allocSize);
     return self;
 }

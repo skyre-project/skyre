@@ -40,28 +40,28 @@ __forceinline void FreeTriple(char* a, int off) {
 }
 }
 
-extern "C" void sub_14134e120(Struct_14134e120_a1* a1) {
-    std_vector_0xE0_dtor(&a1->unkEB0);
-    std_vector_0xE0_dtor(&a1->unkE98);
-    bnet_AccountRecord_dtor((char*)&a1->unk8F0);
-    bnet_Buffer_Close_6dff0(&a1->unk888);
-    bnet_Buffer_Close_6ded0((void**)&a1->unk6E8);
-    if (((char*)a1)[0x6e0]) ((char*)a1)[0x6e0] = 0;
-    if (((char*)a1)[0x6d0]) ((char*)a1)[0x6d0] = 0;
-    if (((char*)a1)[0x6b0]) {
-        FreeTriple((char*)a1, 0x668);
-        ((char*)a1)[0x6b0] = 0;
+extern "C" void sub_14134e120(Struct_14134e120_a1* self /* src: GUESS (high) */) {
+    std_vector_0xE0_dtor(&self->unkEB0);
+    std_vector_0xE0_dtor(&self->unkE98);
+    bnet_AccountRecord_dtor((char*)&self->unk8F0);
+    bnet_Buffer_Close_6dff0(&self->unk888);
+    bnet_Buffer_Close_6ded0((void**)&self->unk6E8);
+    if (((char*)self)[0x6e0]) ((char*)self)[0x6e0] = 0;
+    if (((char*)self)[0x6d0]) ((char*)self)[0x6d0] = 0;
+    if (((char*)self)[0x6b0]) {
+        FreeTriple((char*)self, 0x668);
+        ((char*)self)[0x6b0] = 0;
     }
-    if (((char*)a1)[0x660]) {
-        FreeTriple((char*)a1, 0x618);
-        ((char*)a1)[0x660] = 0;
+    if (((char*)self)[0x660]) {
+        FreeTriple((char*)self, 0x618);
+        ((char*)self)[0x660] = 0;
     }
-    FreeTriple((char*)a1, 0x5d0);
-    FreeTriple((char*)a1, 0x570);
-    FreeTriple((char*)a1, 0x528);
-    FreeTriple((char*)a1, 0x3f8);
-    FreeTriple((char*)a1, 0x2d8);
-    FreeTriple((char*)a1, 0x1b8);
-    FreeTriple((char*)a1, 0x158);
-    FreeTriple((char*)a1, 0x0);
+    FreeTriple((char*)self, 0x5d0);
+    FreeTriple((char*)self, 0x570);
+    FreeTriple((char*)self, 0x528);
+    FreeTriple((char*)self, 0x3f8);
+    FreeTriple((char*)self, 0x2d8);
+    FreeTriple((char*)self, 0x1b8);
+    FreeTriple((char*)self, 0x158);
+    FreeTriple((char*)self, 0x0);
 }

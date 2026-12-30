@@ -28,13 +28,14 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsi
 extern "C" void BSTArray_BSTSmartPointer_DestroyRange(void* a, unsigned b, unsigned c);  // 1412727d0
 extern "C" void sub_141272440(void* a, unsigned b, unsigned c);
 
-extern "C" bool sub_1412730a0(Struct_1412730a0_a1* a1, unsigned want /* src: GUESS (medium) */) {
-    bool v4 = true;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_1412730a0(Struct_1412730a0_a1* pointerArray /* src: GUESS (medium) */, unsigned want /* src: GUESS (medium) */) {
+    bool allocOk = true;
     if (want == 0) {
-        if (a1->unk00) {
-            unsigned c = a1->unk10;
+        if (pointerArray->unk00) {
+            unsigned c = pointerArray->unk10;
             if (c) {
-                char* p = a1->unk00 + 8;
+                char* p = pointerArray->unk00 + 8;
                 unsigned n = c;
                 do {
                     Struct_1412730a0_rbx* rbx = (Struct_1412730a0_rbx*)*(char**)p;
@@ -53,27 +54,27 @@ extern "C" bool sub_1412730a0(Struct_1412730a0_a1* a1, unsigned want /* src: GUE
         goto done;
     }
     {
-        unsigned cnt = a1->unk10;
+        unsigned cnt = pointerArray->unk10;
         if (want == cnt)
             goto done;
-        unsigned cap = a1->unk08;
+        unsigned cap = pointerArray->unk08;
         if (want <= cap) {
             if (want < cnt)
-                BSTArray_BSTSmartPointer_DestroyRange(a1, want, cnt - want);
+                BSTArray_BSTSmartPointer_DestroyRange(pointerArray, want, cnt - want);
             else
-                sub_141272440(a1, cnt, want - cnt);
+                sub_141272440(pointerArray, cnt, want - cnt);
             goto done;
         }
         if (cap)
-            v4 = BSTArrayHeapAllocator_Reallocate((void**)a1, want, cnt, 0, 0, 0x10);
+            allocOk = BSTArrayHeapAllocator_Reallocate((void**)pointerArray, want, cnt, 0, 0, 0x10);
         else
-            v4 = BSTArrayHeapAllocator_Allocate((void**)a1, want, 0x10);
-        if (!v4)
-            return v4;
-        cnt = a1->unk10;
-        sub_141272440(a1, cnt, want - cnt);
+            allocOk = BSTArrayHeapAllocator_Allocate((void**)pointerArray, want, 0x10);
+        if (!allocOk)
+            return allocOk;
+        cnt = pointerArray->unk10;
+        sub_141272440(pointerArray, cnt, want - cnt);
     }
 done:
-    a1->unk10 = want;
-    return v4;
+    pointerArray->unk10 = want;
+    return allocOk;
 }

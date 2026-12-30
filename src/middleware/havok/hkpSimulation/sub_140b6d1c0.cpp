@@ -42,8 +42,8 @@ extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(__int64 a, unsig
 extern "C" __int64 hkpSimulation_collideEntitiesNarrowPhaseDiscrete(__int64 a, __int64 b, unsigned c, void* d, int e);  // 140b6da30
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" __int64 sub_140b6d1c0(hkpSimulation* a1, __int64 entities /* src: GUESS (medium) */, unsigned numEntities /* src: GUESS (medium) */, hkpWorld* a4, __m128i* a5, int findExtraContacts /* src: GUESS (medium) */) {
-    hkpProcessCollisionInput* r10 = a4->collisionInput;
+extern "C" __int64 sub_140b6d1c0(hkpSimulation* simulation /* src: GUESS (medium) */, __int64 entities /* src: GUESS (medium) */, unsigned numEntities /* src: GUESS (medium) */, hkpWorld* world /* src: GUESS (medium) */, __m128i* a5, int findExtraContacts /* src: GUESS (medium) */) {
+    hkpProcessCollisionInput* r10 = world->collisionInput;
     __declspec(align(16)) unsigned char blk[0x98];
     _mm_store_si128((__m128i*)(blk + 0x00), _mm_load_si128((__m128i*)&r10->dispatcher));
     _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk10, _mm_load_si128((__m128i*)&r10->tolerance));
@@ -70,15 +70,15 @@ extern "C" __int64 sub_140b6d1c0(hkpSimulation* a1, __int64 entities /* src: GUE
     ((Struct_140b6d1c0_blk*)blk)->unk90 = (long long)r10->config;
 
     __m128i v11 = _mm_load_si128(a5);
-    ++a4->criticalOperationsLockCount;
+    ++world->criticalOperationsLockCount;
     _mm_store_si128((__m128i*)&((Struct_140b6d1c0_blk*)blk)->unk60[0], v11);
-    hkpSimulation_collideEntitiesBroadPhaseDiscrete(entities, numEntities, a4);
-    __int64 result = hkpSimulation_collideEntitiesNarrowPhaseDiscrete((__int64)a1, entities, numEntities, blk, findExtraContacts);
-    if (--a4->criticalOperationsLockCount == 0 && !a4->blockExecutingPendingOperations) {
-        if (a4->pendingOperationsCount)
-            hkpWorld_executePendingOperations((char*)a4);
-        if (a4->pendingOperationQueueCount == 1 && a4->pendingBodyOperationsCount)
-            hkpWorld_executePendingBodyOperations((char*)a4);
+    hkpSimulation_collideEntitiesBroadPhaseDiscrete(entities, numEntities, world);
+    __int64 result = hkpSimulation_collideEntitiesNarrowPhaseDiscrete((__int64)simulation, entities, numEntities, blk, findExtraContacts);
+    if (--world->criticalOperationsLockCount == 0 && !world->blockExecutingPendingOperations) {
+        if (world->pendingOperationsCount)
+            hkpWorld_executePendingOperations((char*)world);
+        if (world->pendingOperationQueueCount == 1 && world->pendingBodyOperationsCount)
+            hkpWorld_executePendingBodyOperations((char*)world);
     }
     if (((Struct_140b6d1c0_blk*)blk)->unk78) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

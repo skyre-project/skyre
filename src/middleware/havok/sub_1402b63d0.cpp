@@ -11,6 +11,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkReferencedObject* sub_1402b63d0(hkReferencedObject* self, char flags) {
     try {
         *(void**)self = hkBaseObject_vftable;
@@ -21,13 +22,13 @@ extern "C" hkReferencedObject* sub_1402b63d0(hkReferencedObject* self, char flag
             return self;
         }
         unsigned short memSizeAndFlags = self->memSizeAndFlags;
-        unsigned int v4;
+        unsigned int allocSize;
         if (memSizeAndFlags == 0xFFFF)
-            v4 = 0x10;
+            allocSize = 0x10;
         else
-            v4 = memSizeAndFlags;
+            allocSize = memSizeAndFlags;
         hkMemoryAllocator* allocator = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
-        allocator->blockFree(self, v4);
+        allocator->blockFree(self, allocSize);
         return self;
     } catch (...) {
         throw;

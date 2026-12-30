@@ -16,23 +16,24 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" hkResourceHandle* /* src: LE_MAP */ sub_140b333a0(hkMemoryResourceContainer* a1, __int64 name /* name src: FO4_PDB */, __int64 object /* name src: FO4_PDB */, __int64 klass /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkResourceHandle* /* src: LE_MAP */ sub_140b333a0(hkMemoryResourceContainer* container /* src: GUESS (high) */, __int64 name /* name src: FO4_PDB */, __int64 object /* name src: FO4_PDB */, __int64 klass /* name src: FO4_PDB */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryResourceHandle* v9 = (hkMemoryResourceHandle*)(char*)value->heap->blockAlloc(0x30);
-    v9->memSizeAndFlags = 0x30;
-    char* v10 = hkMemoryResourceHandle_ctor_32b50(v9);
-    (*(void (**)(char*, __int64))(*(char**)v10 + 0x28))(v10, name);
-    (*(void (**)(char*, __int64, __int64))(*(char**)v10 + 0x40))(v10, object, klass);
-    hkReferencedObject_AddReference(v10);
-    if (a1->resourceHandles.size == (int)((unsigned int)a1->resourceHandles.capacityAndFlags & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->resourceHandles, 8);
-    __int64* v11 = &((__int64*)a1->resourceHandles.data)[a1->resourceHandles.size];
+    hkMemoryResourceHandle* rawHandle = (hkMemoryResourceHandle*)(char*)value->heap->blockAlloc(0x30);
+    rawHandle->memSizeAndFlags = 0x30;
+    char* handle = hkMemoryResourceHandle_ctor_32b50(rawHandle);
+    (*(void (**)(char*, __int64))(*(char**)handle + 0x28))(handle, name);
+    (*(void (**)(char*, __int64, __int64))(*(char**)handle + 0x40))(handle, object, klass);
+    hkReferencedObject_AddReference(handle);
+    if (container->resourceHandles.size == (int)((unsigned int)container->resourceHandles.capacityAndFlags & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&container->resourceHandles, 8);
+    __int64* v11 = &((__int64*)container->resourceHandles.data)[container->resourceHandles.size];
     if (v11) {
-        hkReferencedObject_AddReference(v10);
-        *v11 = (__int64)v10;
+        hkReferencedObject_AddReference(handle);
+        *v11 = (__int64)handle;
     }
-    ++a1->resourceHandles.size;
-    hkReferencedObject_RemoveReference((RefObj*)v10);
-    hkReferencedObject_RemoveReference((RefObj*)v10);
-    return (hkResourceHandle*)v10;
+    ++container->resourceHandles.size;
+    hkReferencedObject_RemoveReference((RefObj*)handle);
+    hkReferencedObject_RemoveReference((RefObj*)handle);
+    return (hkResourceHandle*)handle;
 }

@@ -7,7 +7,7 @@
 #include "types/GASMovieClipObject.h"
 #include "types/GASEnvironment.h"
 extern "C" void GASMovieClipObject_SetMemberCommon(char* self, char* stringContext, void* name, void* value);  // 140d66250
-extern "C" char GASObject_SetMember(char* a1, char* environment, void* a3, void* a4, char* a5);  // 140d13d30
+extern "C" char GASObject_SetMember(char* owner, char* environment, void* a3, void* newVal, char* propFlags);  // 140d13d30
 
 extern "C" char sub_140d661f0(GASMovieClipObject* self, GASEnvironment* environment, GASString* name, GASValue* value, GASPropFlags* flags) {
     GASMovieClipObject_SetMemberCommon((char*)self - 0x20, (char*)&environment->StringContext_pContext, name, value);

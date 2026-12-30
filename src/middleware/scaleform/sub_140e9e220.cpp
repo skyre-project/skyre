@@ -33,6 +33,7 @@ static_assert(sizeof(Struct_140e9e220_v9) == 0x23C0, "Struct_140e9e220_v9 layout
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" __int64 sub_140e9e220(GFxGlyphSlotQueue* self);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e9e220(GFxGlyphSlotQueue* self) {
     Struct_140e9e220* p = (Struct_140e9e220*)self->GlyphHTable;
     if (p) {
@@ -49,23 +50,23 @@ extern "C" __int64 sub_140e9e220(GFxGlyphSlotQueue* self) {
         self->GlyphHTable = 0;
     }
     __int64 result = ((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, self->Bands);
-    Struct_140e9e220_v7* v7 = (Struct_140e9e220_v7*)self->Glyphs;
-    char* v8;
-    if (v7) {
+    Struct_140e9e220_v7* glyphNode = (Struct_140e9e220_v7*)self->Glyphs;
+    char* nextGlyph;
+    if (glyphNode) {
         do {
-            v8 = v7->unk1BC8;
-            result = ((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, v7);
-            v7 = (Struct_140e9e220_v7*)v8;
-        } while (v8);
+            nextGlyph = glyphNode->unk1BC8;
+            result = ((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, glyphNode);
+            glyphNode = (Struct_140e9e220_v7*)nextGlyph;
+        } while (nextGlyph);
     }
-    Struct_140e9e220_v9* v9 = (Struct_140e9e220_v9*)self->Slots;
-    char* v10;
-    if (v9) {
+    Struct_140e9e220_v9* slotNode = (Struct_140e9e220_v9*)self->Slots;
+    char* nextSlot;
+    if (slotNode) {
         do {
-            v10 = v9->unk23B8;
-            result = ((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, v9);
-            v9 = (Struct_140e9e220_v9*)v10;
-        } while (v10);
+            nextSlot = slotNode->unk23B8;
+            result = ((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, slotNode);
+            slotNode = (Struct_140e9e220_v9*)nextSlot;
+        } while (nextSlot);
     }
     return result;
 }

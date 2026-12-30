@@ -107,8 +107,8 @@ struct FxResponseArgs1 {
 
 }  // namespace
 
-extern "C" void sub_1409a2760(Journal_QuestsTab* a1) {
-    Struct_1409a2760_params* params = (Struct_1409a2760_params*)a1->titleList.value;
+extern "C" void sub_1409a2760(Journal_QuestsTab* tabMenu /* src: GUESS (medium) */) {
+    Struct_1409a2760_params* params = (Struct_1409a2760_params*)tabMenu->titleList.value;
     int expected = (int)(long long)params->unk28;
     Struct_1409a2760_form* form = (Struct_1409a2760_form*)TESForm_GetFormByNumericID(params->unk10);
     if (form && form->unk1A == 0x4D && form->unk50 == expected) {
@@ -120,6 +120,6 @@ extern "C" void sub_1409a2760(Journal_QuestsTab* a1) {
             GFxValue tmp(next);
             resp.Add(tmp);
         }
-        FxDelegateArgs_Respond((long long)a1, (long long*)&resp);
+        FxDelegateArgs_Respond((long long)tabMenu, (long long*)&resp);
     }
 }

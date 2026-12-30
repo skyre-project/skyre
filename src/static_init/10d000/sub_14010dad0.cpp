@@ -38,7 +38,7 @@ struct AllocFunctor {
 }
 
 // BSTArray-style slot allocate + string assign; returns slot index or -1.
-extern "C" unsigned sub_14010dad0(Struct_14010dad0_a1* object /* src: GUESS (low) */, char** a2) {
+extern "C" unsigned sub_14010dad0(Struct_14010dad0_a1* object /* src: GUESS (low) */, char** source /* src: GUESS (medium) */) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = (char*)object;
@@ -50,8 +50,8 @@ extern "C" unsigned sub_14010dad0(Struct_14010dad0_a1* object /* src: GUESS (low
         e->unk00 = 0;
         e->unk08 = 0;
         const char* text = str_Empty_19;
-        if (*a2)
-            text = *a2;
+        if (*source)
+            text = *source;
         BSString_Set_0d710((BSStr*)e, text, 0);
     }
     return index;

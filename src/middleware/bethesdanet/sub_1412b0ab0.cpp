@@ -63,20 +63,21 @@ struct TempPair {
 };
 }  // namespace
 
-extern "C" void** sub_1412b0ab0(Struct_1412b0ab0_a1* a1, void** a2) {
-    Struct_1412b0ab0_v4* v4 = (Struct_1412b0ab0_v4*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    v4->unk00 = vtbl_141ad7f90;
-    Struct_1412b0ab0_dst* dst = (Struct_1412b0ab0_dst*)&v4->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1412b0ab0(Struct_1412b0ab0_a1* source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+    Struct_1412b0ab0_v4* result = (Struct_1412b0ab0_v4*)g_bnet_ModDetails_dtor_pItem(0x4C8);
+    result->unk00 = vtbl_141ad7f90;
+    Struct_1412b0ab0_dst* dst = (Struct_1412b0ab0_dst*)&result->unk08;
     ((long long*)dst)[0] = 0;
     ((long long*)dst)[1] = 0;
-    Struct_1412b0ab0_src* src = (Struct_1412b0ab0_src*)&a1->unk08;
+    Struct_1412b0ab0_src* src = (Struct_1412b0ab0_src*)&source->unk08;
     if ((long long*)dst != (long long*)src) {
-        long long v6 = ((long long*)src)[0];
-        if (v6 && (char*)v6 == (char*)&src->unk10) {
+        long long movedSource = ((long long*)src)[0];
+        if (movedSource && (char*)movedSource == (char*)&src->unk10) {
             TempPair tmp;
             typedef long long* (*MoveFn)(long long, TempPair*, char*, size_t);
-            MoveFn fn = *(MoveFn*)(*(char**)v6 + 0x18);
-            long long* r = fn(v6, &tmp, (char*)&dst->unk10, 0x60);
+            MoveFn fn = *(MoveFn*)(*(char**)movedSource + 0x18);
+            long long* r = fn(movedSource, &tmp, (char*)&dst->unk10, 0x60);
             bnet_OwnedPointer_assign_acdb0((long long*)dst, r);
             if (tmp.fn)
                 tmp.fn(tmp.p);
@@ -94,10 +95,10 @@ extern "C" void** sub_1412b0ab0(Struct_1412b0ab0_a1* a1, void** a2) {
             bnet_OwnedPointer_assign_acdb0((long long*)dst, (long long*)src);
         }
     }
-    bnet_CallbackParams_ctor_abaf0((char*)&v4->unk78, (char*)&a1->unk78);
-    v4->unk4C0 = a1->unk4C0;
-    v4->unk00 = vtbl_141ad7fb0;
-    a2[0] = v4;
-    a2[1] = (void*)bnet_DeleteObject_a9060;
-    return a2;
+    bnet_CallbackParams_ctor_abaf0((char*)&result->unk78, (char*)&source->unk78);
+    result->unk4C0 = source->unk4C0;
+    result->unk00 = vtbl_141ad7fb0;
+    out[0] = result;
+    out[1] = (void*)bnet_DeleteObject_a9060;
+    return out;
 }

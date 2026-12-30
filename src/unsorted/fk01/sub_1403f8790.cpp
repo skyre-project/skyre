@@ -176,7 +176,7 @@ extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
 extern "C" void ConstrainCartToHorse_f9650(char* self, char* ownerB);  // 1403f9650
 extern "C" void AttachWheelActions(Obj* a1);  // 1403f9c70
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" char* hkpUnaryAction_ctor(char* self, char* a2, char* flag);  // 140b500c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970

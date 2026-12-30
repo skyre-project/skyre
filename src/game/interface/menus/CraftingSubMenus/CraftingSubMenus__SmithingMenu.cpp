@@ -502,7 +502,7 @@ extern "C" float Smithing_GetQualityMultiplier(float a1);  // 1404219d0
 extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float a1);  // 140421a40
 extern "C" float GamePlayFormulas_CalculateItemHealthArmorBonus(float x, TESObjectARMO* o);  // 140421ab0
 extern "C" void BSTArray_QuickSort_0x30(void* arr, int (*cmp)(void**, void**), unsigned int first, unsigned int last);  // 1409170c0
-extern "C" void CraftingSubMenus_SmithingMenu_FillEntryList(char* a1, Struct_1409217e0* a2);  // 140917ba0
+extern "C" void CraftingSubMenus_SmithingMenu_FillEntryList(char* menu, Struct_1409217e0* snapshot);  // 140917ba0
 extern "C" void CraftingSubMenus_SmithingMenu_SetChosenItem(CraftingSubMenus__SmithingMenu* self, unsigned idx);  // 140925f70
 extern "C" int CompareInventoryEntriesByName(void** a1, void** a2);  // 140926da0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20

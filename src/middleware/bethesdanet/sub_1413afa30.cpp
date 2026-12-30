@@ -14,15 +14,15 @@ static_assert(sizeof(Struct_1413afa30_v7) == 0xC, "Struct_1413afa30_v7 layout");
 }
 extern "C" long long bnet_SessionQuickCreateRequest_ctor(void*, void*, long long, long long);  // 141434be0
 extern "C" char DAT_143356368[];
-extern "C" long long sub_1413afa30(long long* a1, long long info /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" long long sub_1413afa30(long long* source /* src: GUESS (medium) */, long long info /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = ((void* (*)(unsigned))(*(void**)g_bnet_ModDetails_dtor_pItem))(0x23048);
-    Struct_1413afa30_v7* controlBlock = (Struct_1413afa30_v7*)a1[1];
+    Struct_1413afa30_v7* controlBlock = (Struct_1413afa30_v7*)source[1];
     unsigned long long v[2] = {0, 0};
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_1413afa30_v7*)a1[1];
+        controlBlock = (Struct_1413afa30_v7*)source[1];
     }
-    long long sessionObject = *a1;
+    long long sessionObject = *source;
     v[1] = (unsigned long long)controlBlock;
     v[0] = sessionObject;
     return bnet_SessionQuickCreateRequest_ctor(obj, v, info, callback);

@@ -27,8 +27,8 @@ extern "C" char DAT_141a2b938[];
 extern "C" char DAT_141a3c950[];
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 
-extern "C" void* sub_140e07f10(GFxStaticTextCharacterDef* a1) {
-    Struct_140e07f10_p* p = (Struct_140e07f10_p*)a1;
+extern "C" void* sub_140e07f10(GFxStaticTextCharacterDef* self /* src: GUESS (high) */) {
+    Struct_140e07f10_p* p = (Struct_140e07f10_p*)self;
     p->unk00 = GFxResource_vftable;
     p->unk08 = 1;
     p->unk10 = 0;
@@ -41,5 +41,5 @@ extern "C" void* sub_140e07f10(GFxStaticTextCharacterDef* a1) {
     p->unk50 = 0;
     p->unk58 = 0;
     p->unk60 = 0;
-    return a1;
+    return self;
 }

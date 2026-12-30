@@ -44,43 +44,44 @@ extern "C" void ItemCard_SetItem(void* p, void* q, int r);  // 1409472c0
 extern "C" char GFxValue_ObjectInterface_HasMember(void* self, char* slot2, char* key, char resolve);  // 140cf5ef0
 extern "C" void GFxValue_ObjectInterface_DeleteMember(void* self, char* slot2, char* key, char resolve);  // 140cf4dd0
 
-extern "C" __int64 sub_1409174d0(Struct_1409174d0_a1* a1, InventoryEntryData* a2) {
-    __int64 result = (a1->unk88 & 0x8f) - 6;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1409174d0(Struct_1409174d0_a1* subMenu /* src: GUESS (medium) */, InventoryEntryData* item /* src: GUESS (medium) */) {
+    __int64 result = (subMenu->unk88 & 0x8f) - 6;
     if ((unsigned)result <= 2) {
-        if (a2) {
-            ItemCard_SetItem(a1->unk28, a2, 0);
+        if (item) {
+            ItemCard_SetItem(subMenu->unk28, item, 0);
         } else {
-            // splitlocal_fix: retail stack record rsp+0x38..0x44 {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x38..0x44 {valueData +0x0, valueFlags +0x8} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v8[0x8 + 0x18];
             using slf_v8_t0 = long long;
-            slf_v8_t0& v8 = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x8 + 0x0);
-            static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+            slf_v8_t0& valueData = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x8 + 0x0);
+            static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: valueData overruns its retail slot");
             using slf_v8_t1 = int;
-            slf_v8_t1& v9 = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x8 + 0x8);
-            static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
-            v8 = 0;
-            v9 = 3;
+            slf_v8_t1& valueFlags = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x8 + 0x8);
+            static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: valueFlags overruns its retail slot");
+            valueData = 0;
+            valueFlags = 3;
             // GFxValue member +0x10 (retail keeps it in the record; as a separate local the callee read garbage and wrote past the record)
-            long long& v10 = *reinterpret_cast<long long*>(slf_v8 + 0x8 + 0x10);
-            v10 = 0;
-            Struct_1409174d0_p* p = (Struct_1409174d0_p*)a1->unk28;
-            GFxValue_ObjectInterface_SetMember(*(void***)p, p->unk10, str_type, &v8,
+            long long& valueObj = *reinterpret_cast<long long*>(slf_v8 + 0x8 + 0x10);
+            valueObj = 0;
+            Struct_1409174d0_p* p = (Struct_1409174d0_p*)subMenu->unk28;
+            GFxValue_ObjectInterface_SetMember(*(void***)p, p->unk10, str_type, &valueData,
                                                (p->unk08 & 0x8f) == 8);
-            if ((v9 >> 6) & 1)
-                GFxValue_ObjectInterface_ObjectRelease((void*)v8, (char*)&v8, (int*)v10);
+            if ((valueFlags >> 6) & 1)
+                GFxValue_ObjectInterface_ObjectRelease((void*)valueData, (char*)&valueData, (int*)valueObj);
         }
-        if (!a1->unkF8) {
-            Struct_1409174d0_p* p = (Struct_1409174d0_p*)a1->unk28;
+        if (!subMenu->unkF8) {
+            Struct_1409174d0_p* p = (Struct_1409174d0_p*)subMenu->unk28;
             if (GFxValue_ObjectInterface_HasMember(*(void**)p, p->unk10, str_name,
                                                    (p->unk08 & 0x8f) == 8)) {
-                p = (Struct_1409174d0_p*)a1->unk28;
+                p = (Struct_1409174d0_p*)subMenu->unk28;
                 GFxValue_ObjectInterface_DeleteMember(*(void**)p, p->unk10, str_name,
                                                       (p->unk08 & 0x8f) == 8);
             }
         }
-        ((CraftingSubMenus__CraftingSubMenu*)a1)->SetItemCardInfo((ItemCard*)a1->unk28);
-        return GFxValue_ObjectInterface_SetMember((void**)a1->unk80, (char*)a1->unk90, str_itemInfo,
-                                                  a1->unk28, (a1->unk88 & 0x8f) == 8);
+        ((CraftingSubMenus__CraftingSubMenu*)subMenu)->SetItemCardInfo((ItemCard*)subMenu->unk28);
+        return GFxValue_ObjectInterface_SetMember((void**)subMenu->unk80, (char*)subMenu->unk90, str_itemInfo,
+                                                  subMenu->unk28, (subMenu->unk88 & 0x8f) == 8);
     }
     return result;
 }

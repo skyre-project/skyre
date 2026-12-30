@@ -33,9 +33,9 @@ struct Scratch {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void __fastcall sub_14064aef0(Struct_14064aef0_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
+extern "C" void __fastcall sub_14064aef0(Struct_14064aef0_a1* self /* src: GUESS (medium) */, int* flagArg /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
     Scratch s;
-    if (*a2 == 0) {
+    if (*flagArg == 0) {
         void* content = BSPlatform_BSUserContent_ctor_84ba0(s.v, other);
         BSPlatform_AddUserContentEntry(self->unk08 + 0xD8, content);
     } else {

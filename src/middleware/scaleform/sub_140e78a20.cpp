@@ -65,7 +65,7 @@ extern "C" void GFxScale9GridInfo_Compute(void* self);  // 140dedb80
 extern "C" float* GFxScale9GridInfo_AdjustBounds(void* self, float* result, float* rect);  // 140deda30
 extern "C" void GCompoundShape_SetCurveTolerance(void* dst, float value);  // 140e636a0
 extern "C" __int64 GFxShapeBase_ApplyScale9Grid(char* shape, float* grid);  // 140e26920
-extern "C" bool GCompoundShape_PointInShape(void* a1, float a2, float a3, void* nonZero);  // 140e630a0
+extern "C" bool GCompoundShape_PointInShape(void* pathContainer, float a2, float a3, void* nonZero);  // 140e630a0
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" __int64 GFxMorphCharacterDef_Path_AddForTessellation(char* self, void* shape);  // 140e784b0
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
@@ -81,21 +81,22 @@ struct RectF {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* a1, float* a2, bool a3, char* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* morph /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, bool buildShape /* src: GUESS (medium) */, char* character /* src: GUESS (medium) */) {
     bool res = false;
-    float* v8 = nullptr;
+    float* scaleGrid = nullptr;
 
-    if (a4 && (a4[0x96] & 1) != 0) {
-        v8 = (float*)GFxCharacter_CreateScale9Grid(a4, 1.0f);
-        if (v8)
-            GFxScale9GridInfo_Compute(v8);
+    if (character && (character[0x96] & 1) != 0) {
+        scaleGrid = (float*)GFxCharacter_CreateScale9Grid(character, 1.0f);
+        if (scaleGrid)
+            GFxScale9GridInfo_Compute(scaleGrid);
     }
 
-    bool needUpdate = ((char)a1->Shape_Flags & 0x10) == 0;
-    float x1 = a1->Shape_Bound_Left;
-    float y1 = a1->Shape_Bound_Top;
-    float x2 = a1->Shape_Bound_Right;
-    float y2 = a1->Shape_Bound_Bottom;
+    bool needUpdate = ((char)morph->Shape_Flags & 0x10) == 0;
+    float x1 = morph->Shape_Bound_Left;
+    float y1 = morph->Shape_Bound_Top;
+    float x2 = morph->Shape_Bound_Right;
+    float y2 = morph->Shape_Bound_Bottom;
 
     RectF bounds;
     bounds.x1 = x1;
@@ -104,7 +105,7 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* a1, float* a2, bool 
     bounds.y2 = y2;
 
     if (needUpdate) {
-        void* subObj = &a1->Shape;
+        void* subObj = &morph->Shape;
         (*(void(__fastcall**)(void*, RectF*))(*(char**)subObj + 0x28))(subObj, &bounds);
         y2 = bounds.y2;
         x2 = bounds.x2;
@@ -112,9 +113,9 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* a1, float* a2, bool 
         x1 = bounds.x1;
     }
 
-    if (v8) {
+    if (scaleGrid) {
         RectF tmp;
-        float* r = GFxScale9GridInfo_AdjustBounds(v8, &tmp.x1, &bounds.x1);
+        float* r = GFxScale9GridInfo_AdjustBounds(scaleGrid, &tmp.x1, &bounds.x1);
         y2 = r[3];
         x2 = r[2];
         y1 = r[1];
@@ -125,11 +126,11 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* a1, float* a2, bool 
         bounds.y2 = y2;
     }
 
-    float px = a2[0];
+    float px = point[0];
     if (x2 >= px && px >= x1) {
-        float py = a2[1];
+        float py = point[1];
         if (y2 >= py && py >= y1) {
-            if (!a3) {
+            if (!buildShape) {
                 res = true;
             } else {
                 GMemoryHeap* heap = GMemory_pGlobalHeap;
@@ -161,15 +162,15 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* a1, float* a2, bool 
 
                 GCompoundShape_SetCurveTolerance(&obj->unk10, 10.0f);
 
-                if ((uint64_t)a1->Paths_Size > 0) {
+                if ((uint64_t)morph->Paths_Size > 0) {
                     uint32_t i = 0;
                     uint64_t idx = 0;
                     do {
-                        GFxMorphCharacterDef__Path* elem = (GFxMorphCharacterDef__Path*)((Struct_140e78a20_unk160_el*)a1->Paths)[idx].unk00;
+                        GFxMorphCharacterDef__Path* elem = (GFxMorphCharacterDef__Path*)((Struct_140e78a20_unk160_el*)morph->Paths)[idx].unk00;
                         if (elem->NewShape != 0) {
-                            if (v8)
-                                GFxShapeBase_ApplyScale9Grid((char*)&obj->unk10, v8);
-                            if (GCompoundShape_PointInShape(&obj->unk10, a2[0], a2[1], nullptr)) {
+                            if (scaleGrid)
+                                GFxShapeBase_ApplyScale9Grid((char*)&obj->unk10, scaleGrid);
+                            if (GCompoundShape_PointInShape(&obj->unk10, point[0], point[1], nullptr)) {
                                 res = true;
                                 goto cleanup;
                             }
@@ -179,12 +180,12 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* a1, float* a2, bool 
                         }
                         ++i;
                         idx = i;
-                    } while (idx < (uint64_t)a1->Paths_Size);
+                    } while (idx < (uint64_t)morph->Paths_Size);
                 }
 
-                if (v8)
-                    GFxShapeBase_ApplyScale9Grid((char*)&obj->unk10, v8);
-                res = GCompoundShape_PointInShape(&obj->unk10, a2[0], a2[1], nullptr);
+                if (scaleGrid)
+                    GFxShapeBase_ApplyScale9Grid((char*)&obj->unk10, scaleGrid);
+                res = GCompoundShape_PointInShape(&obj->unk10, point[0], point[1], nullptr);
 
             cleanup:
                 if (obj)
@@ -193,8 +194,8 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* a1, float* a2, bool 
         }
     }
 
-    if (v8)
-        GRefCountNTSImpl_Release(v8);
+    if (scaleGrid)
+        GRefCountNTSImpl_Release(scaleGrid);
 
     return (unsigned int)(bool)(res);
 }

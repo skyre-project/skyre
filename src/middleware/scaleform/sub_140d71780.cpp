@@ -68,7 +68,7 @@ struct Struct_140d71780_e0 {
 };
 static_assert(sizeof(Struct_140d71780_e0) == 0x10, "Struct_140d71780_e0 layout");
 }
-extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2);
+extern "C" void sub_140d71780(GMsgFormat* msgFormat, unsigned long long entryIndex);
 struct SV {
     const char* p;
     unsigned long long n;
@@ -88,21 +88,21 @@ __forceinline static char* ent(char* a1, unsigned long long i) {
     return i >= 0x10 ? ((Struct_ent_a0*)a1)->unk48 + 0x18 * i - 0x180 : (char*)&((Struct_VSLOT_a1_el*)((Struct_VSLOT_a1_h*)a1)->unk60)[i];
 }
 
-extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2) {
-    Struct_140d71780_e0* e0 = (Struct_140d71780_e0*)ent((char*)a1, a2);
+extern "C" void sub_140d71780(GMsgFormat* msgFormat /* src: GUESS (medium) */, unsigned long long entryIndex /* src: GUESS (medium) */) {
+    Struct_140d71780_e0* e0 = (Struct_140d71780_e0*)ent((char*)msgFormat, entryIndex);
     if (e0->unk00 != 2)
         return;
     Struct_140d71780_o* o = (Struct_140d71780_o*)e0->unk08;
     unsigned char flags = VSLOT(o, 0x30, FlagsFn)(o);
     if (flags) {
         if (flags & 2) {
-            unsigned long long j = a2 - 1;
+            unsigned long long j = entryIndex - 1;
             unsigned char found = 0;
-            if (a2 != 0x100000000ull) {
+            if (entryIndex != 0x100000000ull) {
                 for (;;) {
                     if (found)
                         goto doneA;
-                    Struct_140d71780_e* e = (Struct_140d71780_e*)ent((char*)a1, j);
+                    Struct_140d71780_e* e = (Struct_140d71780_e*)ent((char*)msgFormat, j);
                     int t = *(int*)e;
                     if (t == 0) {
                         SV a, b;
@@ -127,7 +127,7 @@ extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2) {
                             found = 1;
                         } else {
                             SV t1, t2;
-                            sub_140d71780(a1, j);
+                            sub_140d71780(msgFormat, j);
                             if (!IsSpace_72b30(VSLOT(k, 0x20, TextFn)(k, &t1))) {
                                 VSLOT(o, 0x38, PutFn)(o, VSLOT(k, 0x20, TextFn)(k, &t2));
                                 found = 1;
@@ -151,13 +151,13 @@ extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2) {
         }
     doneA:
         if (flags & 1) {
-            unsigned long long j = a2 - 1;
+            unsigned long long j = entryIndex - 1;
             unsigned char found = 0;
-            if (a2 != 0x100000000ull) {
+            if (entryIndex != 0x100000000ull) {
                 for (;;) {
                     if (found)
                         goto doneB;
-                    Struct_140d71780_e* e = (Struct_140d71780_e*)ent((char*)a1, j);
+                    Struct_140d71780_e* e = (Struct_140d71780_e*)ent((char*)msgFormat, j);
                     int t = *(int*)e;
                     if (t == 0) {
                         SV a, b;
@@ -171,7 +171,7 @@ extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2) {
                         char* k = e->unk08;
                         SV t1, t2;
                         VSLOT(k, 0x30, FlagsFn)(k);
-                        sub_140d71780(a1, j);
+                        sub_140d71780(msgFormat, j);
                         if (!IsSpace_72b30(VSLOT(k, 0x20, TextFn)(k, &t1))) {
                             VSLOT(o, 0x38, PutFn)(o, VSLOT(k, 0x20, TextFn)(k, &t2));
                             found = 1;
@@ -194,14 +194,14 @@ extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2) {
         }
     doneB:
         if (flags & 4) {
-            unsigned long long k2 = a2 + 1;
+            unsigned long long k2 = entryIndex + 1;
             unsigned char found = 0;
-            unsigned long long n = (*(unsigned long long*)&a1->Data);
+            unsigned long long n = (*(unsigned long long*)&msgFormat->Data);
             if (k2 < n) {
                 for (;;) {
                     if (found)
                         goto doneC;
-                    Struct_140d71780_e* e = (Struct_140d71780_e*)ent((char*)a1, k2);
+                    Struct_140d71780_e* e = (Struct_140d71780_e*)ent((char*)msgFormat, k2);
                     int t = *(int*)e;
                     if (t == 0) {
                         SV a, b;
@@ -215,7 +215,7 @@ extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2) {
                         char* k = e->unk08;
                         SV t1, t2;
                         VSLOT(k, 0x30, FlagsFn)(k);
-                        sub_140d71780(a1, k2);
+                        sub_140d71780(msgFormat, k2);
                         if (!IsSpace_72b30(VSLOT(k, 0x20, TextFn)(k, &t1))) {
                             VSLOT(o, 0x48, PutFn)(o, VSLOT(k, 0x20, TextFn)(k, &t2));
                             found = 1;
@@ -242,12 +242,12 @@ extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2) {
             char* target;
             unsigned long long idx;
             if (m - 1 == 0) {
-                unsigned long long j = a2 - 1;
-                if (a2 == 0x100000000ull)
+                unsigned long long j = entryIndex - 1;
+                if (entryIndex == 0x100000000ull)
                     goto fin;
                 do {
-                    if (*(int*)ent((char*)a1, j) == 2) {
-                        target = ((Struct_140d71780_ret*)(ent((char*)a1, j)))->unk08;
+                    if (*(int*)ent((char*)msgFormat, j) == 2) {
+                        target = ((Struct_140d71780_ret*)(ent((char*)msgFormat, j)))->unk08;
                         VSLOT(target, 0x30, FlagsFn)(target);
                         idx = j;
                         goto apply;
@@ -256,13 +256,13 @@ extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2) {
                 } while (j != 0xffffffffull);
                 goto fin;
             } else if (m - 2 == 0) {
-                unsigned long long n = (*(unsigned long long*)&a1->Data);
-                unsigned long long j = a2 + 1;
+                unsigned long long n = (*(unsigned long long*)&msgFormat->Data);
+                unsigned long long j = entryIndex + 1;
                 if (j >= n)
                     goto fin;
                 for (;;) {
-                    if (*(int*)ent((char*)a1, j) == 2) {
-                        target = ((Struct_140d71780_ret*)(ent((char*)a1, j)))->unk08;
+                    if (*(int*)ent((char*)msgFormat, j) == 2) {
+                        target = ((Struct_140d71780_ret*)(ent((char*)msgFormat, j)))->unk08;
                         VSLOT(target, 0x30, FlagsFn)(target);
                         idx = j;
                         goto apply;
@@ -273,14 +273,14 @@ extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2) {
                 }
             } else if (m - 2 == 1) {
                 unsigned char want = (unsigned char)VSLOT(o, 0x60, IntFn)(o);
-                unsigned long long n = (*(unsigned long long*)&a1->Data);
+                unsigned long long n = (*(unsigned long long*)&msgFormat->Data);
                 unsigned char cnt = 0;
                 if (n) {
                     unsigned long long i = 0;
                     for (;;) {
-                        if (*(int*)ent((char*)a1, i) == 2) {
+                        if (*(int*)ent((char*)msgFormat, i) == 2) {
                             if (cnt == want) {
-                                target = ((Struct_140d71780_ret*)(ent((char*)a1, i)))->unk08;
+                                target = ((Struct_140d71780_ret*)(ent((char*)msgFormat, i)))->unk08;
                                 idx = i;
                                 goto apply;
                             }
@@ -294,7 +294,7 @@ extern "C" void sub_140d71780(GMsgFormat* a1, unsigned long long a2) {
             }
             goto fin;
         apply:
-            sub_140d71780(a1, idx);
+            sub_140d71780(msgFormat, idx);
             VSLOT(o, 0x68, ObjFn)(o, target);
         }
     }

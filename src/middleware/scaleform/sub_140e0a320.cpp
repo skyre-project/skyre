@@ -24,8 +24,8 @@ extern "C" void sub_140e0a320(__int64* buffer /* src: GUESS (medium) */, __int64
             buffer[2] = roundedCount;
             return;
         }
-        int allocFlags = 2;  // src: GUESS (low)
-        buffer[0] = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)allocHint, byteSize, &allocFlags);
+        int statId = 2;  // src: GUESS (low)
+        buffer[0] = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)allocHint, byteSize, &statId);
     }
     buffer[2] = roundedCount;
 }

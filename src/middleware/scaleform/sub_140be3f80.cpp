@@ -4,9 +4,9 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a08db8[];
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void* sub_140be3f80(BShkbUtils__GraphInspectionFunctor* self, char a2) {
+extern "C" void* sub_140be3f80(BShkbUtils__GraphInspectionFunctor* self, char freeFlags /* src: GUESS (high) */) {
     *(void**)self = BShkbUtils_GraphInspectionFunctor_vftable;
-    if ((a2 & 1) != 0)
+    if ((freeFlags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 8);
     return self;
 }

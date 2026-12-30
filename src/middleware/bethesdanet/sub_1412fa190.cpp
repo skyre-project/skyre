@@ -154,62 +154,62 @@ struct EhGuard {
 };
 }  // namespace
 
-extern "C" char* sub_1412fa190(Struct_1412fa190_a1* a1, Struct_1412fa190_a2* a2) {
+extern "C" char* sub_1412fa190(Struct_1412fa190_a1* dest /* src: GUESS (high) */, Struct_1412fa190_a2* source /* src: GUESS (high) */) {
     EhGuard g;
 
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    FixedString_Append_59dd0((char*)a1, (char*)&a2->unk10, a2->unk08);
-    a2->unk08 = 0;
-    a2->unk10 = 0;
+    dest->unk08 = 0;
+    dest->unk10 = 0;
+    FixedString_Append_59dd0((char*)dest, (char*)&source->unk10, source->unk08);
+    source->unk08 = 0;
+    source->unk10 = 0;
 
-    Struct_1412fa190_s1* s1 = (Struct_1412fa190_s1*)&a1->unk110;
+    Struct_1412fa190_s1* s1 = (Struct_1412fa190_s1*)&dest->unk110;
     s1->unk08 = 0;
     s1->unk10 = 0;
-    FixedString_Append_5a110(s1, (char*)&a2->unk120, a2->unk118);
-    a2->unk118 = 0;
-    a2->unk120 = 0;
+    FixedString_Append_5a110(s1, (char*)&source->unk120, source->unk118);
+    source->unk118 = 0;
+    source->unk120 = 0;
 
-    a1->unk1E8 = a2->unk1E8;
+    dest->unk1E8 = source->unk1E8;
 
-    Struct_1412fa190_s2* s2 = (Struct_1412fa190_s2*)&a1->unk1F0;
+    Struct_1412fa190_s2* s2 = (Struct_1412fa190_s2*)&dest->unk1F0;
     s2->unk08 = 0;
     s2->unk10 = 0;
-    FixedString_Append_5a110(s2, (char*)&a2->unk200, a2->unk1F8);
-    a2->unk1F8 = 0;
-    a2->unk200 = 0;
+    FixedString_Append_5a110(s2, (char*)&source->unk200, source->unk1F8);
+    source->unk1F8 = 0;
+    source->unk200 = 0;
 
-    a1->unk2C8 = a2->unk2C8;
+    dest->unk2C8 = source->unk2C8;
 
-    Struct_1412fa190_s3* s3 = (Struct_1412fa190_s3*)&a1->unk2D0;
+    Struct_1412fa190_s3* s3 = (Struct_1412fa190_s3*)&dest->unk2D0;
     s3->unk08 = 0;
     s3->unk10 = 0;
-    FixedString_159_Append((char*)s3, (char*)&a2->unk2E0, a2->unk2D8);
-    a2->unk2D8 = 0;
-    a2->unk2E0 = 0;
+    FixedString_159_Append((char*)s3, (char*)&source->unk2E0, source->unk2D8);
+    source->unk2D8 = 0;
+    source->unk2E0 = 0;
 
-    Struct_1412fa190_s4* s4 = (Struct_1412fa190_s4*)&a1->unk380;
+    Struct_1412fa190_s4* s4 = (Struct_1412fa190_s4*)&dest->unk380;
     s4->unk08 = 0;
     s4->unk10 = 0;
-    FixedString_Append_59ee0((char*)s4, (char*)&a2->unk390, a2->unk388);
-    a2->unk388 = 0;
-    a2->unk390 = 0;
+    FixedString_Append_59ee0((char*)s4, (char*)&source->unk390, source->unk388);
+    source->unk388 = 0;
+    source->unk390 = 0;
 
-    a1->unk3F8 = a2->unk3F8;
-    a1->unk400 = a2->unk400;
-    a1->unk404 = a2->unk404;
-    a1->unk408 = a2->unk408;
-    a1->unk40C = a2->unk40C;
+    dest->unk3F8 = source->unk3F8;
+    dest->unk400 = source->unk400;
+    dest->unk404 = source->unk404;
+    dest->unk408 = source->unk408;
+    dest->unk40C = source->unk40C;
 
-    sub_1412fa3c0(&a1->unk410, &a2->unk410);
+    sub_1412fa3c0(&dest->unk410, &source->unk410);
 
-    a1->unk1871 = a2->unk1871;
-    a1->unk1872 = a2->unk1872;
-    a1->unk1873 = a2->unk1873;
-    a1->unk1874 = a2->unk1874;
+    dest->unk1871 = source->unk1871;
+    dest->unk1872 = source->unk1872;
+    dest->unk1873 = source->unk1873;
+    dest->unk1874 = source->unk1874;
 
-    uint64_t* t1 = (uint64_t*)&a1->unk1878;
-    uint64_t* t2 = (uint64_t*)&a2->unk1878;
+    uint64_t* t1 = (uint64_t*)&dest->unk1878;
+    uint64_t* t2 = (uint64_t*)&source->unk1878;
     if (t1 != t2) {
         Struct_1412fa190_head* head = (Struct_1412fa190_head*)*t1;
         std_Tree_Erase_ff3f0(t1, head->unk08);
@@ -227,6 +227,6 @@ extern "C" char* sub_1412fa190(Struct_1412fa190_a1* a1, Struct_1412fa190_a2* a2)
         t2[1] = tmp1;
     }
 
-    a1->unk1888 = a2->unk1888;
-    return (char*)a1;
+    dest->unk1888 = source->unk1888;
+    return (char*)dest;
 }

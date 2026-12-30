@@ -12,6 +12,6 @@ struct Opaque_14117c610_self;
 extern "C" void* DAT_14333fdf0;
 extern "C" long long GHeapRoot_ArenaIsEmpty(void* root, void* a2, void* a3, void* a4);  // 14117c590
 
-extern "C" long long sub_14117c610(Opaque_14117c610_self* self, Opaque_14117c610_a2* arena /* src: GUESS (medium) */, Opaque_14117c610_a3* a3, Opaque_14117c610_a4* a4) {
-    return GHeapRoot_ArenaIsEmpty(Scaleform_HeapPT_GlobalRoot, arena, a3, a4);
+extern "C" long long sub_14117c610(Opaque_14117c610_self* self, Opaque_14117c610_a2* arena /* src: GUESS (medium) */, Opaque_14117c610_a3* arenaInfo /* src: GUESS (low) */, Opaque_14117c610_a4* arenaExtra /* src: GUESS (low) */) {
+    return GHeapRoot_ArenaIsEmpty(Scaleform_HeapPT_GlobalRoot, arena, arenaInfo, arenaExtra);
 }

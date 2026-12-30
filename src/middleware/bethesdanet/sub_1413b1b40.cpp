@@ -61,7 +61,7 @@ extern "C" unsigned bnet_User_GetBaseLanguage_Locked(char* session);  // 1413058
 extern "C" void DestroyObject_b2110(void*** a);  // 1413b2110
 extern "C" void* bnet_DeleteObject_0b720(void* callback);  // 14130b720
 extern "C" void* bnet_Session_ExternalAuthRequest_ctor(void* self, void* a2, void* a3, void* callback);  // 141435330
-extern "C" void bnet_DeleteSessionTokenRequest_b1960(char* a1);  // 1413b1960
+extern "C" void bnet_DeleteSessionTokenRequest_b1960(char* self);  // 1413b1960
 extern "C" void** bnet_MakeHttpTask(void** out, void** target, void* arg);  // 1413e55a0
 extern "C" long long* bnet_unknown_GetShared(void* self, void* out);  // 141305a60
 extern "C" void bnet_TaskList_AddTask(char* thisAdj, void* h);  // 141382d60
@@ -91,6 +91,7 @@ __forceinline void Release(volatile long* c) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** session /* src: GUESS (low) */, void* a3, long long function /* src: GUESS (low) */, long long a5, long long callback /* src: GUESS (medium) */) {
     Shared shared = {0, 0};
     volatile long* controlBlock = (volatile long*)session[1];
@@ -125,18 +126,18 @@ extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** session /* src:
     Pair pair;
     pair.obj = object;
     pair.fn = (void (*)(void*))bnet_DeleteObject_0b720;
-    void* v11 = g_bnet_ModDetails_dtor_pItem(0x23048);
+    void* requestMemory = g_bnet_ModDetails_dtor_pItem(0x23048);
     Req req;
     req.flag = 1;
     req.id = baseLanguage;
-    Pair v21;
-    v21.obj = bnet_Session_ExternalAuthRequest_ctor(v11, a3, &req, &pair);
-    v21.fn = (void (*)(void*))bnet_DeleteSessionTokenRequest_b1960;
-    Pair v27;
+    Pair authRequest;
+    authRequest.obj = bnet_Session_ExternalAuthRequest_ctor(requestMemory, a3, &req, &pair);
+    authRequest.fn = (void (*)(void*))bnet_DeleteSessionTokenRequest_b1960;
+    Pair httpTaskHolder;
     long long unusedTask = 0, unusedDeleter = 0;
     (void)unusedTask;
     (void)unusedDeleter;
-    void** httpTask = bnet_MakeHttpTask((void**)&v27, (void**)&v21, 0);
+    void** httpTask = bnet_MakeHttpTask((void**)&httpTaskHolder, (void**)&authRequest, 0);
     Pair taskHolder;
     taskHolder.obj = httpTask[0];
     taskHolder.fn = (void (*)(void*))httpTask[1];
@@ -146,12 +147,12 @@ extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** session /* src:
     long long sharedObject = *bnet_unknown_GetShared(&self->unk158, &sharedStorage);
     Release(sharedStorage.c);
     if (sharedObject) {
-        Pair v26;
-        v26.obj = taskHolder.obj;
-        v26.fn = taskHolder.fn;
+        Pair taskCopy;
+        taskCopy.obj = taskHolder.obj;
+        taskCopy.fn = taskHolder.fn;
         taskHolder.obj = 0;
         taskHolder.fn = 0;
-        bnet_TaskList_AddTask((char*)&self->unk18, &v26);
+        bnet_TaskList_AddTask((char*)&self->unk18, &taskCopy);
         if (taskHolder.fn) {
             taskHolder.fn(taskHolder.obj);
             taskHolder.obj = 0;
@@ -160,12 +161,12 @@ extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** session /* src:
         taskHolder.fn(taskHolder.obj);
         taskHolder.obj = 0;
     }
-    if (v27.fn)
-        v27.fn(v27.obj);
-    v27.obj = 0;
-    if (v21.fn)
-        v21.fn(v21.obj);
-    v21.obj = 0;
+    if (httpTaskHolder.fn)
+        httpTaskHolder.fn(httpTaskHolder.obj);
+    httpTaskHolder.obj = 0;
+    if (authRequest.fn)
+        authRequest.fn(authRequest.obj);
+    authRequest.obj = 0;
     if (pair.fn)
         pair.fn(pair.obj);
     Release((volatile long*)session[1]);

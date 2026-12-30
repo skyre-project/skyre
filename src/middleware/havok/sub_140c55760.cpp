@@ -22,25 +22,26 @@ struct ChainCtx {
 
 extern "C" void hkMatrix6_multiplyVector(Pair128* dst, void* mat, const Pair128* src);  // 140cb9b40
 
-extern "C" void sub_140c55760(ChainCtx* a1, Pair128* a2) {
-    Pair128* outBase = a2 + 1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c55760(ChainCtx* chain /* src: GUESS (medium) */, Pair128* outVecs /* src: GUESS (medium) */) {
+    Pair128* outBase = outVecs + 1;
     int i = 0;
-    a2->lo = _mm_setzero_ps();
-    a2->hi = _mm_setzero_ps();
-    if (a1->count > 0) {
+    outVecs->lo = _mm_setzero_ps();
+    outVecs->hi = _mm_setzero_ps();
+    if (chain->count > 0) {
         int64_t off50 = 0;
         do {
-            char* p50 = a1->p50;
+            char* refBase = chain->p50;
             int64_t off38 = (int64_t)i * 0x3C0;
             Pair128 tmp;
-            hkMatrix6_multiplyVector(&tmp, a1->p38 + off38, &outBase[i - 1]);
-            char* mat2 = a1->p38 + 0xC0 + off38;
-            const Pair128* ref = (const Pair128*)(p50 + off50);
+            hkMatrix6_multiplyVector(&tmp, chain->p38 + off38, &outBase[i - 1]);
+            char* mat2 = chain->p38 + 0xC0 + off38;
+            const Pair128* ref = (const Pair128*)(refBase + off50);
             tmp.lo = _mm_sub_ps(ref->lo, tmp.lo);
             tmp.hi = _mm_sub_ps(ref->hi, tmp.hi);
             hkMatrix6_multiplyVector(&outBase[i], mat2, &tmp);
             ++i;
             off50 += 0x20;
-        } while (i < a1->count);
+        } while (i < chain->count);
     }
 }

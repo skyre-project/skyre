@@ -21,11 +21,12 @@ extern "C" char DAT_141b0fa00[];
 extern "C" char DAT_141b0fa10[];
 extern "C" void sub_141448b90_decl_unused();
 extern "C" unsigned char ReadJsonUInt64(void* context, void* name, void* out, char optional, char nullable);  // 141448b90
-extern "C" bool bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char optional, char nullable);  // 1413ee540: retail sets only al; callers test al
+extern "C" bool bnet_Json_ReadString_Required(unsigned long long* context, unsigned long long memberName, unsigned long long out, char optional, char nullable);  // 1413ee540: retail sets only al; callers test al
 extern "C" void bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
 extern "C" void UnescapeJsonText_bf730(void* a, void* b);  // 1413bf730
 
-extern "C" void sub_1413ff420(void* object /* src: GUESS (low) */, Struct_1413ff420_a2* a2, void* a3, void* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413ff420(void* object /* src: GUESS (low) */, Struct_1413ff420_a2* version /* src: GUESS (medium) */, void* error /* src: GUESS (medium) */, void* request /* src: GUESS (medium) */) {
     // splitlocal_fix: retail stack record rsp+0x30..0x50 {v6 +0x0, v7 +0x8, v8 +0x10, v9 +0x18} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v6[0x0 + 0x20];
     using slf_v6_t0 = void*;
@@ -40,25 +41,25 @@ extern "C" void sub_1413ff420(void* object /* src: GUESS (low) */, Struct_1413ff
     using slf_v6_t3 = void* volatile;
     slf_v6_t3& requestSlot = *reinterpret_cast<slf_v6_t3*>(slf_v6 + 0x0 + 0x18);
     static_assert(sizeof(slf_v6_t3) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
-    errorSlot = a3;
-    requestSlot = a4;
+    errorSlot = error;
+    requestSlot = request;
     v6 = str_ConvertContentVersion;
     curObject = object;
-    void* v10[5];
-    v10[0] = str_ConvertContentVersion;
-    v10[1] = object;
-    v10[2] = a3;
-    v10[3] = a4;
+    void* versionContext[5];
+    versionContext[0] = str_ConvertContentVersion;
+    versionContext[1] = object;
+    versionContext[2] = error;
+    versionContext[3] = request;
     if (bnet_Json_ReadString_Required((unsigned long long*)&v6, (unsigned long long)str_ContentId,
-                                      (unsigned long long)&a2->unk98, 0, 0) &&
-        ReadJsonUInt64(v10, str_loadOrder, &a2->unk90, 0, 0)) {
+                                      (unsigned long long)&version->unk98, 0, 0) &&
+        ReadJsonUInt64(versionContext, str_loadOrder, &version->unk90, 0, 0)) {
         v6 = nullptr;
         curObject = 0;
         if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, str_noteIdServer, (unsigned long long*)&v6))
-            UnescapeJsonText_bf730(&v6, a2);
+            UnescapeJsonText_bf730(&v6, version);
         v6 = nullptr;
         curObject = 0;
         if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, str_noteIdClient, (unsigned long long*)&v6))
-            UnescapeJsonText_bf730(&v6, &a2->unk48);
+            UnescapeJsonText_bf730(&v6, &version->unk48);
     }
 }

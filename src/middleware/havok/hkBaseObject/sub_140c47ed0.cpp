@@ -10,22 +10,22 @@ extern "C" void hkStringPtr_dtor(void* a1, __int64 a2, __int64 a3, __int64 a4); 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" __int64 hkxAttributeHolder_dtor_a1fb0(hkxAttributeHolder* a1);  // 140ca1fb0
 
-extern "C" __int64 sub_140c47ed0(hkxNodeSelectionSet* a1, __int64 a2, __int64 a3, __int64 a4) {
+extern "C" __int64 sub_140c47ed0(hkxNodeSelectionSet* self /* src: GUESS (medium) */, __int64 extraA /* src: GUESS (medium) */, __int64 extraB /* src: GUESS (medium) */, __int64 extraC /* src: GUESS (medium) */) {
     __int64* arr;
     __int64 i;
     int m;
-    hkStringPtr_dtor(&a1->name, a2, a3, a4);
-    arr = (long long*)a1->selectedNodes.data;
-    for (i = a1->selectedNodes.size - 1; i >= 0; arr[i--] = 0) {
+    hkStringPtr_dtor(&self->name, extraA, extraB, extraC);
+    arr = (long long*)self->selectedNodes.data;
+    for (i = self->selectedNodes.size - 1; i >= 0; arr[i--] = 0) {
         __int64 v = arr[i];
         if (v)
             hkReferencedObject_RemoveReference((RefObj*)v);
     }
-    m = a1->selectedNodes.capacityAndFlags;
-    a1->selectedNodes.size = 0;
+    m = self->selectedNodes.capacityAndFlags;
+    self->selectedNodes.size = 0;
     if (m >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->selectedNodes.data, 8 * (m & 0x3fffffff));
-    a1->selectedNodes.data = 0;
-    a1->selectedNodes.capacityAndFlags = 0x80000000;
-    return hkxAttributeHolder_dtor_a1fb0(a1);
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->selectedNodes.data, 8 * (m & 0x3fffffff));
+    self->selectedNodes.data = 0;
+    self->selectedNodes.capacityAndFlags = 0x80000000;
+    return hkxAttributeHolder_dtor_a1fb0(self);
 }

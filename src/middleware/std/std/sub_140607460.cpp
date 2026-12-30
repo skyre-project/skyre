@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_140607460_a1) == 0x10, "Struct_140607460_a1 layout")
 
 typedef long long (*ThunkFn)(unsigned int, long long);
 
-extern "C" long long sub_140607460(Struct_140607460_a1* self /* src: GUESS (medium) */, unsigned int* a2, long long* a3) {
+extern "C" long long sub_140607460(Struct_140607460_a1* self /* src: GUESS (medium) */, unsigned int* keyArg /* src: GUESS (low) */, long long* payloadArg /* src: GUESS (low) */) {
     try {
-        return ((*(ThunkFn*)&self->unk08))(*a2, *a3);
+        return ((*(ThunkFn*)&self->unk08))(*keyArg, *payloadArg);
     } catch (...) {
         throw;
     }

@@ -27,6 +27,7 @@ struct AllocFunctor {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_141270060(Struct_141270060_self* self, unsigned long long* src) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -37,9 +38,9 @@ extern "C" unsigned sub_141270060(Struct_141270060_self* self, unsigned long lon
         unsigned long long* e = (unsigned long long*)(*(char**)self + ((unsigned long long)idx << 4));
         e[0] = 0;
         e[1] = 0;
-        unsigned long long v6 = src[1];
-        if (v6)
-            _InterlockedIncrement((volatile long*)(v6 + 8));
+        unsigned long long refBlock = src[1];
+        if (refBlock)
+            _InterlockedIncrement((volatile long*)(refBlock + 8));
         e[0] = src[0];
         e[1] = src[1];
     }

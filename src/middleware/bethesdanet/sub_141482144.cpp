@@ -3,6 +3,6 @@
 
 extern "C" void* bnet_SSPIChannelHandler_delete(void* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 141482bb0
 
-extern "C" void* sub_141482144(void* a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
-    return bnet_SSPIChannelHandler_delete((char*)a1 - 0x178, flags);
+extern "C" void* sub_141482144(void* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return bnet_SSPIChannelHandler_delete((char*)self - 0x178, flags);
 }

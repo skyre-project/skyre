@@ -19,7 +19,7 @@ typedef unsigned long long u64;
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_1411a4b90(Struct_1411a4b90_a1* self /* src: GUESS (medium) */, char* a2) {
+extern "C" void sub_1411a4b90(Struct_1411a4b90_a1* self /* src: GUESS (medium) */, char* removed /* src: GUESS (low) */) {
     if (self->unk28) {
         u64* unk30 = (u64*)self->unk30;
         unsigned index = 0;
@@ -28,7 +28,7 @@ extern "C" void sub_1411a4b90(Struct_1411a4b90_a1* self /* src: GUESS (medium) *
             u64* handlers;
             for (;;) {
                 handlers = unk30;
-                if (((u64*)unk30[0])[curIndex] == (u64)a2) {
+                if (((u64*)unk30[0])[curIndex] == (u64)removed) {
                     u64 handlerCount = unk30[1];
                     if (handlerCount == 1) {
                         if ((unk30[2] & 0xFFFFFFFFFFFFFFFEULL) != 0) {
@@ -65,7 +65,7 @@ extern "C" void sub_1411a4b90(Struct_1411a4b90_a1* self /* src: GUESS (medium) *
             *(u64*)&self->unk30 = lastHandler;
             self->unk28 = 0;
         }
-    } else if ((u64)self->unk30 == (u64)a2) {
+    } else if ((u64)self->unk30 == (u64)removed) {
         self->unk30 = 0;
     }
 }

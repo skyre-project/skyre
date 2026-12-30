@@ -22,9 +22,9 @@ extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 14
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
 extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
-extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, long long a2);  // 1414627a0
-extern "C" long long* bnet_SharedState_Lock_67070(long long* a1, long long* out);  // 141467070
-extern "C" void bnet_WebSocket_LogConnectRequest(void* a1, const wchar_t* a2, const wchar_t* a3, const HeaderList* a4);  // 141468c30
+extern "C" long long FixedString_FixedString_Copy_627a0(long long dest, long long source);  // 1414627a0
+extern "C" long long* bnet_SharedState_Lock_67070(long long* handle, long long* out);  // 141467070
+extern "C" void bnet_WebSocket_LogConnectRequest(void* logSink, const wchar_t* host, const wchar_t* path, const HeaderList* a4);  // 141468c30
 
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(long long);
@@ -89,27 +89,27 @@ struct StrBuf {
 }  // namespace
 
 extern "C" void** sub_141467b70(
-    long long* a1,
-    void** a2,
-    const wchar_t* a3,
-    uint16_t a4,
-    const wchar_t* a5,
+    long long* state /* src: GUESS (medium) */,
+    void** out /* src: GUESS (medium) */,
+    const wchar_t* url /* src: GUESS (medium) */,
+    uint16_t port /* src: GUESS (medium) */,
+    const wchar_t* text /* src: GUESS (medium) */,
     const HeaderList* a6,
-    char** a7,
-    void* a8) {
+    char** queue /* src: GUESS (medium) */,
+    void* callback /* src: GUESS (medium) */) {
     LockGuard lk;
-    bnet_SharedState_Lock_67070(a1, lk.obj);
+    bnet_SharedState_Lock_67070(state, lk.obj);
     void* conn = (void*)lk.obj[0];
     if (conn) {
         HeaderList h1 = *a6;
-        bnet_WebSocket_LogConnectRequest(a1, a3, a5, &h1);
+        bnet_WebSocket_LogConnectRequest(state, url, text, &h1);
         HeaderList h2 = *a6;
         (*(void (**)(void*, void**, const wchar_t*, uint16_t, const wchar_t*, HeaderList*, char**, void*))(*(char**)conn))(
-            conn, a2, a3, a4, a5, &h2, a7, a8);
+            conn, out, url, port, text, &h2, queue, callback);
     } else {
         ProxyGuard pg(0x2000000000013LL);
         PairGuard req;
-        (*(void (**)(void*, long long*))(*(char**)a8 + 0x18))(a8, req.p);
+        (*(void (**)(void*, long long*))(*(char**)callback + 0x18))(callback, req.p);
         *(void**)(req.p[0] + 0x78) = pg.px.p[1];
         *(long long*)(req.p[0] + 0x88) = 0x2000000000013LL;
         {
@@ -122,9 +122,9 @@ extern "C" void** sub_141467b70(
             tmp.p[1] = req.p[1];
             req.p[0] = 0;
             req.p[1] = 0;
-            bnet_JobQueueSet_Push_dd9e0(a7, tmp.p);
+            bnet_JobQueueSet_Push_dd9e0(queue, tmp.p);
         }
-        bnet_AsyncOperationProxy_ctor_b3440(a2, pg.px.p);
+        bnet_AsyncOperationProxy_ctor_b3440(out, pg.px.p);
     }
-    return a2;
+    return out;
 }

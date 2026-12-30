@@ -15,15 +15,15 @@ struct Pair {
     FnRelease f;
 };
 extern "C" void* bnet_std_Functional_ctor_c76a0(void*, void*, void*, unsigned long long);  // 1412c76a0
-extern "C" void* sub_1412cb780(Struct_1412cb780_a1* self /* src: GUESS (medium) */, void* a2, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" void* sub_1412cb780(Struct_1412cb780_a1* self /* src: GUESS (medium) */, void* dest /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Pair tmp;
     Pair* functional = (Pair*)bnet_std_Functional_ctor_c76a0(&tmp, &self->unk08, buffer, room);
-    Pair* out = (Pair*)a2;
+    Pair* out = (Pair*)dest;
     out->a = functional->a;
     out->f = functional->f;
     functional->a = 0;
     functional->f = 0;
     if (tmp.f)
         tmp.f(tmp.a);
-    return a2;
+    return dest;
 }

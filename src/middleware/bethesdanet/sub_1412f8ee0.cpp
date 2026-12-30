@@ -125,21 +125,21 @@ extern "C" unsigned long long GetGlobal_91000();  // 141291000
 extern "C" double ReturnZero_90ed0();  // 141290ed0
 extern "C" double ReturnZero_90eb0();  // 141290eb0
 
-extern "C" char* sub_1412f8ee0(Struct_1412f8ee0_a1* a1) {
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    a1->unk118 = 0;
-    a1->unk120 = 0;
-    a1->unk1E8 = Return3_90ec0();
-    a1->unk1F8 = 0;
-    a1->unk200 = 0;
-    a1->unk2C8 = sub_141290fb0();
-    a1->unk2D8 = 0;
-    a1->unk2E0 = 0;
-    a1->unk388 = 0;
-    a1->unk390 = 0;
-    a1->unk3F8 = 0;
-    Struct_1412f8ee0_rdi* rdi = (Struct_1412f8ee0_rdi*)&a1->options;
+extern "C" char* sub_1412f8ee0(Struct_1412f8ee0_a1* self /* src: GUESS (medium) */) {
+    self->unk08 = 0;
+    self->unk10 = 0;
+    self->unk118 = 0;
+    self->unk120 = 0;
+    self->unk1E8 = Return3_90ec0();
+    self->unk1F8 = 0;
+    self->unk200 = 0;
+    self->unk2C8 = sub_141290fb0();
+    self->unk2D8 = 0;
+    self->unk2E0 = 0;
+    self->unk388 = 0;
+    self->unk390 = 0;
+    self->unk3F8 = 0;
+    Struct_1412f8ee0_rdi* rdi = (Struct_1412f8ee0_rdi*)&self->options;
     rdi->unk00 = 1;
     rdi->unk04 = 1;
     rdi->unk08 = 0;
@@ -173,9 +173,9 @@ extern "C" char* sub_1412f8ee0(Struct_1412f8ee0_a1* a1) {
     rbx->unk1450 = ReturnZero_90eb0();
     rbx->unk1458 = 0;
     *(unsigned int*)((Struct_1412f8ee0_rdi_2*)rdi)->unk1471 = 0;
-    Struct_1412f8ee0_p* p = (Struct_1412f8ee0_p*)&a1->entries;
+    Struct_1412f8ee0_p* p = (Struct_1412f8ee0_p*)&self->entries;
     p->unk00 = 0;
     p->unk08 = 0;
     *(void**)&p->unk00 = std_Tree_Buyheadnode_0xD8(p);
-    return (char*)a1;
+    return (char*)self;
 }

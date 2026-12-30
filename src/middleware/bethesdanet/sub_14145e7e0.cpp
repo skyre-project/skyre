@@ -4,9 +4,9 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141b1d8a8[];
 
-extern "C" void** sub_14145e7e0(void** a1) {
+extern "C" void** sub_14145e7e0(void** callback /* src: GUESS (medium) */) {
     void** r = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     *r = DAT_141b1d8a8;
-    r[1] = *a1;
+    r[1] = *callback;
     return r;
 }

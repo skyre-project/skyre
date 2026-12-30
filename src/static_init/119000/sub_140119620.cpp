@@ -23,34 +23,35 @@ __forceinline char* CurSlot(char** a1) {
 }
 }
 
-extern "C" long long sub_140119620(char** a1, const char* text /* src: GUESS (medium) */, Struct_140119620_a3* a3) {
-    // splitlocal_fix: retail stack record rsp+0x28..0x68 {local (retail v11) +0x0, v12 +0x38} as ONE object (were separate locals)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140119620(char** buttonList /* src: GUESS (low) */, const char* text /* src: GUESS (medium) */, Struct_140119620_a3* bindingSource /* src: GUESS (low) */) {
+    // splitlocal_fix: retail stack record rsp+0x28..0x68 {local (retail v11) +0x0, callbackResult +0x38} as ONE object (were separate locals)
     alignas(16) unsigned char slf_local[0x8 + 0x40];
     using slf_local_t0 = char[0x38];
     slf_local_t0& local = *reinterpret_cast<slf_local_t0*>(slf_local + 0x8 + 0x0);
     static_assert(sizeof(slf_local_t0) <= 0x38, "splitlocal_fix: local overruns its retail slot");
     using slf_local_t1 = long long;
-    slf_local_t1& v12 = *reinterpret_cast<slf_local_t1*>(slf_local + 0x8 + 0x38);
-    static_assert(sizeof(slf_local_t1) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
-    UI_Button3_SetText(CurSlot(a1), text);
+    slf_local_t1& callbackResult = *reinterpret_cast<slf_local_t1*>(slf_local + 0x8 + 0x38);
+    static_assert(sizeof(slf_local_t1) <= 0x8, "splitlocal_fix: callbackResult overruns its retail slot");
+    UI_Button3_SetText(CurSlot(buttonList), text);
     {
-        char* e = CurSlot(a1);
+        char* e = CurSlot(buttonList);
         (*(void (**)(void*, bool))(*(char**)e + 0x30))(e, true);
     }
-    v12 = 0;
+    callbackResult = 0;
     {
-        char* v7 = a3->unk38;
-        if (v7)
-            v12 = (*(long long (**)(void*, void*))(*(char**)v7))(v7, local);
+        char* bindingFirst = bindingSource->unk38;
+        if (bindingFirst)
+            callbackResult = (*(long long (**)(void*, void*))(*(char**)bindingFirst))(bindingFirst, local);
     }
-    UI_Button3_AddCallback(CurSlot(a1), (Fn*)local);
-    long long result = (long long)*a1;
-    ++*(int*)(*a1 + 0xd4);
+    UI_Button3_AddCallback(CurSlot(buttonList), (Fn*)local);
+    long long result = (long long)*buttonList;
+    ++*(int*)(*buttonList + 0xd4);
     {
-        char* v10 = a3->unk38;
-        if (v10) {
-            result = (*(long long (**)(void*, bool))(*(char**)v10 + 0x20))(v10, v10 != (char*)a3);
-            a3->unk38 = 0;
+        char* bindingLast = bindingSource->unk38;
+        if (bindingLast) {
+            result = (*(long long (**)(void*, bool))(*(char**)bindingLast + 0x20))(bindingLast, bindingLast != (char*)bindingSource);
+            bindingSource->unk38 = 0;
         }
     }
     return result;

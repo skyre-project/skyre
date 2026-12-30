@@ -61,10 +61,11 @@ extern "C" char DAT_141b05dd0[];
 extern "C" char DAT_141b074f8[];
 extern "C" char DAT_141b07520[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
     bnet_Account_DeviceAuthRequest_StoreErrorMessage((char*)self, (char*)object);
     long long unk1E30 = bnet_ResultFromCoreError(object->unk0C, object->unk10, object->unk1E30);
-    char v18 = 0;
+    char validFlag = 0;
     if (bnet_HttpResponse_HasError((char*)object)) {
         char* unk23028 = self->unk23028;
         unk23028[0x80] = 0;
@@ -76,12 +77,12 @@ extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium)
         out[1] = (void*)bnet_DeleteObject_09e30;
     } else {
         char* json = bnet_HttpResponse_GetJson((char*)object);
-        int r = bnet_JsonNode_ReadBool(json, "valid", &v18);
+        int r = bnet_JsonNode_ReadBool(json, "valid", &validFlag);
         Struct_1413be280_v11* unk23028 = (Struct_1413be280_v11*)self->unk23028;
         if (r == 0) {
             unk23028->unk88 = unk1E30;
             char* resultOperation = self->unk23028;
-            resultOperation[0x80] = v18;
+            resultOperation[0x80] = validFlag;
             resultOperation[0x4C0] = 1;
             char* answerOperation = self->unk23028;
             self->unk23028 = 0;

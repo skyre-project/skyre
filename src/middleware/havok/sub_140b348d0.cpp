@@ -12,10 +12,10 @@ extern "C" void hkpCollisionDispatcher_internalRegisterCollisionAgent(hkpCollisi
 struct Rec {
     long long q[5];
 };
-extern "C" void sub_140b348d0(hkpCollisionDispatcher* self, char* rec, int p3, int p4) {
+extern "C" void sub_140b348d0(hkpCollisionDispatcher* self, char* rec, int typeA /* src: GUESS (medium) */, int typeB /* src: GUESS (medium) */) {
     *(Rec*)&((Struct_140b348d0_agent2Func_el*)(&self->agent2Func[0]))[(long long)self->numAgent2Types].unk00[0] = *(Rec*)rec;
-    hkpCollisionDispatcher_internalRegisterCollisionAgent(self, &self->agent2Types[0], self->numAgent2Types, p3, p4, p3, p4, self->debugAgent2Table.unk00, 0);
+    hkpCollisionDispatcher_internalRegisterCollisionAgent(self, &self->agent2Types[0], self->numAgent2Types, typeA, typeB, typeA, typeB, self->debugAgent2Table.unk00, 0);
     if (rec[0x21] != 0)
-        hkpCollisionDispatcher_internalRegisterCollisionAgent(self, &self->agent2TypesPred[0], self->numAgent2Types, p3, p4, p3, p4, self->debugAgent2TablePred.unk00, 0);
+        hkpCollisionDispatcher_internalRegisterCollisionAgent(self, &self->agent2TypesPred[0], self->numAgent2Types, typeA, typeB, typeA, typeB, self->debugAgent2TablePred.unk00, 0);
     self->numAgent2Types += 1;
 }

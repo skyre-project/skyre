@@ -65,12 +65,13 @@ extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" int FindJsonMemberDefault(char* a, const char* b, void* c);  // 1413e6bd0
 extern "C" unsigned long long ConvertMediaUploadCompleteResponse(void* json, unsigned long long mediaId, unsigned long long* error, unsigned long long request);  // 141400da0
 
-extern "C" uint64_t* sub_141363a60(uint64_t* client /* src: GUESS (medium) */, uint64_t* a2, Struct_14134a900* reply /* src: GUESS (medium) */) {
-    void* resp = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t* sub_141363a60(uint64_t* client /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
+    void* resp = out;
     sub_141363ea0(client, reply);
     long long err = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
     if (bnet_HttpResponse_HasError((char*)reply)) {
-        (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, err);
+        (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, err);
     } else {
         unsigned long long parseErr = 0;
         ErrBuf errBuf;
@@ -87,13 +88,13 @@ extern "C" uint64_t* sub_141363a60(uint64_t* client /* src: GUESS (medium) */, u
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in MediaUploadInitiateRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, 0x1000000010001LL);
+            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, 0x1000000010001LL);
         } else {
             Buf tmp;
             ConvertMediaUploadCompleteResponse(resp, (unsigned long long)&tmp, &parseErr, (unsigned long long)&errBuf);
             if (parseErr) {
                 (*(void (**)(uint64_t*, const char*))(*client + 0x30))(client, errBuf.msg);
-                (*(void (**)(uint64_t*, uint64_t*, unsigned long long))(*client + 0x20))(client, a2, parseErr);
+                (*(void (**)(uint64_t*, uint64_t*, unsigned long long))(*client + 0x20))(client, out, parseErr);
             } else {
                 Struct_141363a60_ctx* ctx = (Struct_141363a60_ctx*)client[0x4605];
                 Buf* dst = (Buf*)&ctx->unk80;
@@ -125,12 +126,12 @@ extern "C" uint64_t* sub_141363a60(uint64_t* client /* src: GUESS (medium) */, u
                 tmp.p1 = tmp.p0;
                 ctx->unk500 = 1;
                 *(uint64_t*)(client[0x4605] + 0xC8) = 0;
-                uint64_t v11 = client[0x4605];
+                uint64_t resultObject = client[0x4605];
                 client[0x4605] = 0;
-                a2[0] = v11;
-                a2[1] = (uint64_t)&bnet_DeleteObject_09e30;
+                out[0] = resultObject;
+                out[1] = (uint64_t)&bnet_DeleteObject_09e30;
             }
         }
     }
-    return a2;
+    return out;
 }

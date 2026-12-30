@@ -223,28 +223,28 @@ extern "C" long long sub_140d9d6c0(GFxEditTextCharacter* self, char* text /* src
             InlineBuf b90;
             InlineBuf b93;
             TextArg textArg;
-            StrBuf strBuf, v95;
+            StrBuf strBuf, wideText;
             textArg.text = 0;
             b90.ptr = b90.buf;
             b93.ptr = b93.buf;
             strBuf.data = (unsigned short*)b90.buf;
             strBuf.inl = b90.buf;
-            v95.data = (unsigned short*)b93.buf;
-            v95.inl = b93.buf;
+            wideText.data = (unsigned short*)b93.buf;
+            wideText.inl = b93.buf;
             textArg.buf = &strBuf;
             textArg.flags = 0;
             b90.n = 0x200;
             b93.n = 0x200;
             strBuf.size = 0;
             strBuf.cap = 0x200;
-            v95.size = 0;
-            v95.cap = 0x200;
+            wideText.size = 0;
+            wideText.cap = 0x200;
             textArg.name = name;
             if (!(unsigned char)curFlagA || (((unsigned (*)(void*))VT(translator, 8))(translator) & 1) != 0) {
                 long long textLength = Utf8Length((const unsigned char*)putf8str, -1);
-                GFxWStringBuffer_Resize(&v95, (long long)(int)(textLength + 1));
-                GUTF8Util_DecodeString(v95.data, putf8str, -1);
-                textArg.text = v95.data;
+                GFxWStringBuffer_Resize(&wideText, (long long)(int)(textLength + 1));
+                GUTF8Util_DecodeString(wideText.data, putf8str, -1);
+                textArg.text = wideText.data;
                 if ((unsigned char)curFlagA) textArg.flags |= 4;
                 ((void (*)(void*, void*))VT(translator, 0x10))(translator, &textArg);
             } else {
@@ -257,9 +257,9 @@ extern "C" long long sub_140d9d6c0(GFxEditTextCharacter* self, char* text /* src
                 Struct_140d9d6c0* firstStyleSheet = (Struct_140d9d6c0*)self->unk170;
                 long long firstStyles = (firstStyleSheet && firstStyleSheet->unk00) ? (long long)(firstStyleSheet->unk00 + 0x68) : 0;
                 GFxTextDocView_ParseHtml_4f680((char*)self->unk118, putf8str, -1, (*(unsigned char*)&self->unk160 & 0x10) != 0, 0, (void*)firstStyles, &defTxtFmt, &defParaFmt);
-                GFxStyledText_GetText_41460(((Struct_140d9d6c0_x118*)(*(char**)&self->unk118))->unk10, &v95);
-                if (((((unsigned (*)(void*))VT(translator, 8))(translator)) >> 1) & 1) Scaleform_WStringBuffer_StripTrailingNewLines(&v95);
-                textArg.text = v95.data;
+                GFxStyledText_GetText_41460(((Struct_140d9d6c0_x118*)(*(char**)&self->unk118))->unk10, &wideText);
+                if (((((unsigned (*)(void*))VT(translator, 8))(translator)) >> 1) & 1) Scaleform_WStringBuffer_StripTrailingNewLines(&wideText);
+                textArg.text = wideText.data;
                 ((void (*)(void*, void*))VT(translator, 0x10))(translator, &textArg);
                 GFxTextParagraphFormat_FreeTabStops((char*)&defParaFmt);
                 GFxTextFormat_dtor((char*)&defTxtFmt);
@@ -268,9 +268,9 @@ extern "C" long long sub_140d9d6c0(GFxEditTextCharacter* self, char* text /* src
             isHandled = (flags & 1) != 0;
             if (isHandled) {
                 if ((flags & 2) != 0) {
-                    long long v26 = allocHeap((char*)self);
+                    long long imageHeap = allocHeap((char*)self);
                     Rq defTxtFmt;
-                    initRq(&defTxtFmt, v26);
+                    initRq(&defTxtFmt, imageHeap);
                     Rq2 defParaFmt;
                     initRq2(&defParaFmt);
                     GFxEditTextCharacter_GetInitialFormats(self, (char*)&defTxtFmt, &defParaFmt);
@@ -300,7 +300,7 @@ extern "C" long long sub_140d9d6c0(GFxEditTextCharacter* self, char* text /* src
                 }
                 wasParsed = 1;
             }
-            GWStringBuffer_dtor(&v95);
+            GWStringBuffer_dtor(&wideText);
             GWStringBuffer_dtor(&strBuf);
             RefCountImpl_Release(translator);
             if (!isHandled) {
@@ -312,9 +312,9 @@ extern "C" long long sub_140d9d6c0(GFxEditTextCharacter* self, char* text /* src
     if (skipTo45) {
         // LABEL_45
         if ((unsigned char)curFlagA) {
-            long long v34 = allocHeap((char*)self);
+            long long fallbackHeap = allocHeap((char*)self);
             Rq defTxtFmt;
-            initRq(&defTxtFmt, v34);
+            initRq(&defTxtFmt, fallbackHeap);
             Rq2 defParaFmt;
             initRq2(&defParaFmt);
             GFxEditTextCharacter_GetInitialFormats(self, (char*)&defTxtFmt, &defParaFmt);

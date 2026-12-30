@@ -5,11 +5,11 @@
 extern "C" void GFxDrawingContext_Clear(void* p);  // 140e06d90
 extern "C" unsigned int sub_140d35d50(char* a);
 
-extern "C" GFxMovieRoot* sub_140d5d660(GFxSprite* a1) {
-    if (a1->pDrawingAPI)
-        GFxDrawingContext_Clear(a1->pDrawingAPI);
-    sub_140d35d50((char*)a1);
-    GFxMovieRoot* r = a1->pRoot;
+extern "C" GFxMovieRoot* sub_140d5d660(GFxSprite* sprite /* src: GUESS (medium) */) {
+    if (sprite->pDrawingAPI)
+        GFxDrawingContext_Clear(sprite->pDrawingAPI);
+    sub_140d35d50((char*)sprite);
+    GFxMovieRoot* r = sprite->pRoot;
     r->Flags |= 0x400u;
     return r;
 }

@@ -9,11 +9,11 @@ extern "C" char DAT_141b5a1e8[];
 extern "C" void* DAT_14369acd8;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void** sub_140133b80(UI_DialogMessage* self, char a2) {
+extern "C" void** sub_140133b80(UI_DialogMessage* self, char freeFlag /* src: GUESS (medium) */) {
     g_UI_DialogMessage_dtor_pUI_DialogMessage = 0;
     *((void**)self) = (void*)UI_DialogMessage_vftable;
     self->Destruct();
-    if ((a2 & 1) != 0)
+    if ((freeFlag & 1) != 0)
         operator_delete_sized((void*)((void**)self), 0xb0u);
     return ((void**)self);
 }

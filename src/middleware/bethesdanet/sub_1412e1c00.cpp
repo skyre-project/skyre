@@ -38,6 +38,7 @@ extern "C" void bnet_MakeOperation_AndQueueCallback_da600(void* a, unsigned long
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412e1c00(void* object /* src: GUESS (low) */, void** contentIdPtr /* src: GUESS (medium) */, void** callback /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning(object)) {
         Slot s;
@@ -49,9 +50,9 @@ extern "C" void* sub_1412e1c00(void* object /* src: GUESS (low) */, void** conte
     Pair p;
     (*(void (**)(void*, Pair*))((char*)*callback + 0x18))(callback, &p);
     if (*contentIdPtr && *(char*)*contentIdPtr) {
-        void* v10 = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
+        void* requestMem = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
         Slot s;
-        s.obj = bnet_Mods_GetContentRequest_ctor_57630(v10, contentIdPtr, &p);
+        s.obj = bnet_Mods_GetContentRequest_ctor_57630(requestMem, contentIdPtr, &p);
         s.fn = bnet_DeleteObject_d7200;
         s.a = 0;
         s.b = 0;

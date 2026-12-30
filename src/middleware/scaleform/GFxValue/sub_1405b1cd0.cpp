@@ -29,10 +29,10 @@ extern "C" char* DAT_143210eb0;
 extern "C" void* DAT_1432111a8;
 extern "C" char DAT_143211220[];
 
-extern "C" bool ContentMenu_GetMovieMember(char* a1, void* a2, char* pval);  // 1405702b0
-extern "C" bool ContentMenu_SetMovieMember(void* movieObject, void* key, void* a3);  // 1405702f0
-extern "C" long long ContentMenu_AddImageToObject(char* menu, char* a2, char* movieObject);  // 1405709d0
-extern "C" void ContentMenu_SetDownloadDefinition(char* a1, void* a2, void* a3);  // 140572cc0
+extern "C" bool ContentMenu_GetMovieMember(char* a1, void* key, char* pval);  // 1405702b0
+extern "C" bool ContentMenu_SetMovieMember(void* movieObject, void* key, void* replacement);  // 1405702f0
+extern "C" long long ContentMenu_AddImageToObject(char* menu, char* imageName, char* movieObject);  // 1405709d0
+extern "C" void ContentMenu_SetDownloadDefinition(char* a1, void* definition, void* movie);  // 140572cc0
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" unsigned char InstalledContent_HasEntry(char* self, char* a2);  // 1406081b0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -101,11 +101,11 @@ __forceinline char* FindTagI(char* str, const char* tag) {
 
 }  // namespace
 
-extern "C" void sub_1405b1cd0(Struct_1405b1bf0* a1) {
+extern "C" void sub_1405b1cd0(Struct_1405b1bf0* modEntry /* src: GUESS (high) */) {
     GFxValue entry;
     GFxValue strVal;
 
-    char* idStr = (char*)a1->unkE8;
+    char* idStr = (char*)modEntry->unkE8;
     if (!idStr)
         idStr = str_Empty_19;
 
@@ -119,11 +119,11 @@ extern "C" void sub_1405b1cd0(Struct_1405b1bf0* a1) {
                 Rec tmpRec;
                 char tmpRec_room[0x30];
             };  // stackobj: retail rsp0-0x1b8 next 0x28 room 0x180; sub_140584b00 touches 0x24 through it
-            BSPlatform_ContentId_ContentId_Copy(&tmpRec, (const Rec*)((Struct_1405b1cd0_a1*)a1)->unkD0);
+            BSPlatform_ContentId_ContentId_Copy(&tmpRec, (const Rec*)((Struct_1405b1cd0_a1*)modEntry)->unkD0);
             if ((uint8_t)sub_141256c10((char*)g_pBSPlatform_BSBethesdaPlatform, &tmpRec)) {
                 entry.SetMember("blacklisted", GFxValue(true));
             } else {
-                char* idStr2 = (char*)a1->unkE8;
+                char* idStr2 = (char*)modEntry->unkE8;
                 if (!idStr2)
                     idStr2 = str_Empty_19;
                 ContentMenu_SetMovieMember(g_ContentMenu, idStr2, &entry);
@@ -132,7 +132,7 @@ extern "C" void sub_1405b1cd0(Struct_1405b1bf0* a1) {
 
         char destination[260];
         memset(destination, 0, sizeof(destination));
-        const char* srcTitle = (const char*)a1->unk08;
+        const char* srcTitle = (const char*)modEntry->unk08;
         if (!srcTitle)
             srcTitle = str_Empty_19;
         strcpy_s(destination, sizeof(destination), srcTitle);
@@ -146,41 +146,41 @@ extern "C" void sub_1405b1cd0(Struct_1405b1bf0* a1) {
         GFxMovieView_CreateString(g_pMovieView, &strVal, destination);
         entry.SetMember("text", strVal);
 
-        char* authorStr = (char*)a1->unk38;
+        char* authorStr = (char*)modEntry->unk38;
         if (!authorStr)
             authorStr = str_Empty_19;
         GFxMovieView_CreateString(g_pMovieView, &strVal, authorStr);
         entry.SetMember("author", strVal);
 
-        entry.SetMember("downloads", GFxValue((double)(int64_t)a1->unk168));
-        entry.SetMember("favorites", GFxValue((double)(int64_t)a1->unk160));
+        entry.SetMember("downloads", GFxValue((double)(int64_t)modEntry->unk168));
+        entry.SetMember("favorites", GFxValue((double)(int64_t)modEntry->unk160));
 
-        char* contentIdStr = (char*)a1->unkE8;
+        char* contentIdStr = (char*)modEntry->unkE8;
         if (!contentIdStr)
             contentIdStr = str_Empty_19;
         GFxMovieView_CreateString(g_pMovieView, &strVal, contentIdStr);
         entry.SetMember("contentId", strVal);
         entry.SetMember("imageTextureName", strVal);
 
-        ContentMenu_SetDownloadDefinition(g_ContentMenu, a1, &entry);
+        ContentMenu_SetDownloadDefinition(g_ContentMenu, modEntry, &entry);
 
-        entry.SetMember("version", GFxValue((double)a1->unk98));
-        entry.SetMember("fileSizeDisplay", GFxValue((double)a1->unk138));
-        entry.SetMember("fileSizeUpper", GFxValue((double)(a1->unk138 >> 32)));
-        entry.SetMember("fileSizeLower", GFxValue((double)*(uint32_t*)&a1->unk138));
-        entry.SetMember("rating", GFxValue((double)a1->unk154));
-        entry.SetMember("ratingCount", GFxValue((double)(int64_t)a1->unk158));
-        entry.SetMember("WIP", GFxValue(a1->unk103));
+        entry.SetMember("version", GFxValue((double)modEntry->unk98));
+        entry.SetMember("fileSizeDisplay", GFxValue((double)modEntry->unk138));
+        entry.SetMember("fileSizeUpper", GFxValue((double)(modEntry->unk138 >> 32)));
+        entry.SetMember("fileSizeLower", GFxValue((double)*(uint32_t*)&modEntry->unk138));
+        entry.SetMember("rating", GFxValue((double)modEntry->unk154));
+        entry.SetMember("ratingCount", GFxValue((double)(int64_t)modEntry->unk158));
+        entry.SetMember("WIP", GFxValue(modEntry->unk103));
         entry.SetMember("imageLoadState", GFxValue(0.0));
 
-        ContentMenu_AddImageToObject(g_ContentMenu, (char*)a1, (char*)&entry);
+        ContentMenu_AddImageToObject(g_ContentMenu, (char*)modEntry, (char*)&entry);
 
         {
             union {
                 Rec tmpRec2;
                 char tmpRec2_room[0x30];
             };  // stackobj: retail rsp0-0x1b8 next 0x28 room 0x180; sub_140584b00 touches 0x24 through it
-            BSPlatform_ContentId_ContentId_Copy(&tmpRec2, (const Rec*)((Struct_1405b1cd0_a1*)a1)->unkD0);
+            BSPlatform_ContentId_ContentId_Copy(&tmpRec2, (const Rec*)((Struct_1405b1cd0_a1*)modEntry)->unkD0);
             if (InstalledContent_HasEntry(g_pInstalledContent, (char*)&tmpRec2)) {
                 entry.SetMember("downloaded", GFxValue(true));
                 entry.SetMember("installed", GFxValue(true));

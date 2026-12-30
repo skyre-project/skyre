@@ -71,7 +71,8 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_141a1a358[];
 extern "C" char DAT_1419c09c0[];
-extern "C" void* sub_140c81990(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c81990(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* a3, hkpCdBodyPairCollector* collector /* src: GUESS (medium) */) {
     Struct_140c81990_v* v = (Struct_140c81990_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c81990_cur* cur = (Struct_140c81990_cur*)v->unk08;
     if ((char*)cur < (char*)v->unk18) {
@@ -80,24 +81,24 @@ extern "C" void* sub_140c81990(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* 
         cur->unk08 = t;
         v->unk08 = (unsigned long long)&cur->unk10;
     }
-    __m128 d = _mm_sub_ps(*(__m128*)((Struct_140c81990_motion*)a2->motion)->unk30,
-                          *(__m128*)((Struct_140c81990_motion*)a1->motion)->unk30);
+    __m128 d = _mm_sub_ps(*(__m128*)((Struct_140c81990_motion*)bodyB->motion)->unk30,
+                          *(__m128*)((Struct_140c81990_motion*)bodyA->motion)->unk30);
     __m128 m = _mm_mul_ps(d, d);
     float t1 = _mm_cvtss_f32(_mm_shuffle_ps(m, m, 0x55)) + _mm_cvtss_f32(m);
     float dist = _mm_cvtss_f32(_mm_shuffle_ps(m, m, 0xAA)) + t1;
-    float s = ((Struct_140c81990_shape*)a1->shape)->unk20 + ((Struct_140c81990_shape*)a2->shape)->unk20;
+    float s = ((Struct_140c81990_shape*)bodyA->shape)->unk20 + ((Struct_140c81990_shape*)bodyB->shape)->unk20;
     float rsum = s * s;
     if (dist < rsum)
-        a4->addCdBodyPair(a1, a2);
+        collector->addCdBodyPair(bodyA, bodyB);
     void* ret = TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c81990_v2* v2 = (Struct_140c81990_v2*)ret;
-    Struct_140c81990_cur2* cur2 = (Struct_140c81990_cur2*)v2->unk08;
-    if ((char*)cur2 < (char*)v2->unk18) {
+    Struct_140c81990_v2* endTls = (Struct_140c81990_v2*)ret;
+    Struct_140c81990_cur2* cur2 = (Struct_140c81990_cur2*)endTls->unk08;
+    if ((char*)cur2 < (char*)endTls->unk18) {
         cur2->unk00 = str_Et;
         unsigned long long t = __rdtsc();
         ret = (void*)t;
         cur2->unk08 = t;
-        v2->unk08 = (unsigned long long)&cur2->unk10;
+        endTls->unk08 = (unsigned long long)&cur2->unk10;
     }
     return ret;
 }

@@ -7,26 +7,26 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3c2f8[];
 extern "C" void GString_ctor_fc9d0(void*);  // 140cfc9d0
 
-extern "C" void* sub_140df7540(GFxLoadStates* a1) {
-    (*(void**)a1) = GRefCountImplCore_vftable;
-    a1->RefCount = 1;
-    (*(void**)a1) = GFxLoadStates_vftable;
-    a1->pBindStates = 0;
-    a1->pLog = 0;
-    a1->pParseControl = 0;
-    a1->pProgressHandler = 0;
-    a1->pTaskManager = 0;
-    a1->pFontCacheManager = 0;
-    a1->pRenderConfig = 0;
-    a1->pJpegSupport = 0;
-    a1->pZlibSupport = 0;
-    a1->pPNGSupport = 0;
-    a1->pWeakResourceLib = 0;
-    a1->pLoaderImpl = 0;
-    GString_ctor_fc9d0(&a1->RelativePath);
-    a1->ThreadedLoading = 0;
-    a1->SubstituteFontMovieDefs = 0;
-    a1->unk88 = 0;
-    a1->unk90 = 0;
-    return a1;
+extern "C" void* sub_140df7540(GFxLoadStates* loadStates /* src: GUESS (high) */) {
+    (*(void**)loadStates) = GRefCountImplCore_vftable;
+    loadStates->RefCount = 1;
+    (*(void**)loadStates) = GFxLoadStates_vftable;
+    loadStates->pBindStates = 0;
+    loadStates->pLog = 0;
+    loadStates->pParseControl = 0;
+    loadStates->pProgressHandler = 0;
+    loadStates->pTaskManager = 0;
+    loadStates->pFontCacheManager = 0;
+    loadStates->pRenderConfig = 0;
+    loadStates->pJpegSupport = 0;
+    loadStates->pZlibSupport = 0;
+    loadStates->pPNGSupport = 0;
+    loadStates->pWeakResourceLib = 0;
+    loadStates->pLoaderImpl = 0;
+    GString_ctor_fc9d0(&loadStates->RelativePath);
+    loadStates->ThreadedLoading = 0;
+    loadStates->SubstituteFontMovieDefs = 0;
+    loadStates->unk88 = 0;
+    loadStates->unk90 = 0;
+    return loadStates;
 }

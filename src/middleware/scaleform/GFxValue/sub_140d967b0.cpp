@@ -81,19 +81,19 @@ extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
 
-extern "C" char* sub_140d967b0(Struct_140d967b0_a1* a1, GASFnCall* a2, int depth /* src: GUESS (medium) */, const Struct_140d967b0_a4* current /* src: GUESS (low) */) {
-    a1->unk00 = current->unk00;
-    a1->unk04 = current->unk04;
-    a1->unk08 = current->unk08;
-    a1->unk0C = current->unk0C;
+extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medium) */, GASFnCall* fnCall /* src: GUESS (medium) */, int depth /* src: GUESS (medium) */, const Struct_140d967b0_a4* current /* src: GUESS (low) */) {
+    styleOut->unk00 = current->unk00;
+    styleOut->unk04 = current->unk04;
+    styleOut->unk08 = current->unk08;
+    styleOut->unk0C = current->unk0C;
 
-    if ((*(int32_t*)(uint32_t*)&a2->NArgs) < 1)
-        return (char*)a1;
+    if ((*(int32_t*)(uint32_t*)&fnCall->NArgs) < 1)
+        return (char*)styleOut;
 
-    char* argVal = GASFnCall_Arg(a2, depth);
-    Struct_140d967b0_obj* obj = (Struct_140d967b0_obj*)GASValue_ToObject(argVal, (long long*)(Struct_140d192f0*)a2->Env);
+    char* argVal = GASFnCall_Arg(fnCall, depth);
+    Struct_140d967b0_obj* obj = (Struct_140d967b0_obj*)GASValue_ToObject(argVal, (long long*)(Struct_140d192f0*)fnCall->Env);
     if (!obj)
-        return (char*)a1;
+        return (char*)styleOut;
 
     Val val;
     val.data[0] = 0;
@@ -108,13 +108,13 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* a1, GASFnCall* a2, int depth
 
     using GetMemberFn = bool(__fastcall*)(char*, char*, void*, char*);
 
-    Struct_140d192f0* env = (Struct_140d192f0*)a2->Env;
+    Struct_140d192f0* env = (Struct_140d192f0*)fnCall->Env;
     char* pool = ((Struct_140d967b0_unkF0*)env->unkF0)->unk4F8;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "textColor", 9u, 0);
     ++tmp.strObj->refCount;
     bool hasProp = (*(GetMemberFn*)(obj->unk20)->unk20)(
         (char*)&obj->unk20,
-        (char*)(Struct_140d192f0*)a2->Env,
+        (char*)(Struct_140d192f0*)fnCall->Env,
         &tmp,
         val.data);
     Obj* s = tmp.strObj;
@@ -122,30 +122,30 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* a1, GASFnCall* a2, int depth
         GASStringNode_ReleaseNode(s);
 
     if (hasProp) {
-        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)a2->Env, -1, 0);
+        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)fnCall->Env, -1, 0);
         s = tmp.strObj;
         int cmp = strcmp(s->pStr, "none");
         if (--s->refCount == 0)
             GASStringNode_ReleaseNode(s);
         if (cmp == 0) {
-            a1->unk0C &= ~0x10u;
+            styleOut->unk0C &= ~0x10u;
         } else {
-            tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)a2->Env);
+            tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)fnCall->Env);
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
-                uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)a2->Env);
-                a1->unk0C |= 0x10u;
-                a1->unk04 = col | 0xFF000000u;
+                uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
+                styleOut->unk0C |= 0x10u;
+                styleOut->unk04 = col | 0xFF000000u;
             }
         }
     }
 
-    env = (Struct_140d192f0*)a2->Env;
+    env = (Struct_140d192f0*)fnCall->Env;
     pool = ((Struct_140d967b0_unkF0*)env->unkF0)->unk4F8;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "backgroundColor", 15u, 0);
     ++tmp.strObj->refCount;
     hasProp = (*(GetMemberFn*)(obj->unk20)->unk20)(
         (char*)&obj->unk20,
-        (char*)(Struct_140d192f0*)a2->Env,
+        (char*)(Struct_140d192f0*)fnCall->Env,
         &tmp,
         val.data);
     s = tmp.strObj;
@@ -153,30 +153,30 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* a1, GASFnCall* a2, int depth
         GASStringNode_ReleaseNode(s);
 
     if (hasProp) {
-        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)a2->Env, -1, 0);
+        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)fnCall->Env, -1, 0);
         s = tmp.strObj;
         int cmp = strcmp(s->pStr, "none");
         if (--s->refCount == 0)
             GASStringNode_ReleaseNode(s);
         if (cmp == 0) {
-            a1->unk0C &= ~0x08u;
+            styleOut->unk0C &= ~0x08u;
         } else {
-            tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)a2->Env);
+            tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)fnCall->Env);
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
-                uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)a2->Env);
-                a1->unk0C |= 0x08u;
-                a1->unk00 = col | 0xFF000000u;
+                uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
+                styleOut->unk0C |= 0x08u;
+                styleOut->unk00 = col | 0xFF000000u;
             }
         }
     }
 
-    env = (Struct_140d192f0*)a2->Env;
+    env = (Struct_140d192f0*)fnCall->Env;
     pool = ((Struct_140d967b0_unkF0*)env->unkF0)->unk4F8;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "underlineColor", 14u, 0);
     ++tmp.strObj->refCount;
     hasProp = (*(GetMemberFn*)(obj->unk20)->unk20)(
         (char*)&obj->unk20,
-        (char*)(Struct_140d192f0*)a2->Env,
+        (char*)(Struct_140d192f0*)fnCall->Env,
         &tmp,
         val.data);
     s = tmp.strObj;
@@ -184,30 +184,30 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* a1, GASFnCall* a2, int depth
         GASStringNode_ReleaseNode(s);
 
     if (hasProp) {
-        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)a2->Env, -1, 0);
+        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)fnCall->Env, -1, 0);
         s = tmp.strObj;
         int cmp = strcmp(s->pStr, "none");
         if (--s->refCount == 0)
             GASStringNode_ReleaseNode(s);
         if (cmp == 0) {
-            a1->unk0C &= ~0x20u;
+            styleOut->unk0C &= ~0x20u;
         } else {
-            tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)a2->Env);
+            tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)fnCall->Env);
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
-                uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)a2->Env);
-                a1->unk0C |= 0x20u;
-                a1->unk08 = col | 0xFF000000u;
+                uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
+                styleOut->unk0C |= 0x20u;
+                styleOut->unk08 = col | 0xFF000000u;
             }
         }
     }
 
-    env = (Struct_140d192f0*)a2->Env;
+    env = (Struct_140d192f0*)fnCall->Env;
     pool = ((Struct_140d967b0_unkF0*)env->unkF0)->unk4F8;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "underlineStyle", 14u, 0);
     ++tmp.strObj->refCount;
     hasProp = (*(GetMemberFn*)(obj->unk20)->unk20)(
         (char*)&obj->unk20,
-        (char*)(Struct_140d192f0*)a2->Env,
+        (char*)(Struct_140d192f0*)fnCall->Env,
         &tmp,
         val.data);
     s = tmp.strObj;
@@ -215,24 +215,24 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* a1, GASFnCall* a2, int depth
         GASStringNode_ReleaseNode(s);
 
     if (hasProp) {
-        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)a2->Env, -1, 0);
+        GASValue_ToStringImpl(val.data, &tmp.ll, (long long)(Struct_140d192f0*)fnCall->Env, -1, 0);
         Obj* styleObj = tmp.strObj;
         const char* cstr = styleObj->pStr;
         uint8_t flags;
         if (strcmp(cstr, "dotted") == 0) {
-            flags = (a1->unk0C & 0xF8u) | 3u;
+            flags = (styleOut->unk0C & 0xF8u) | 3u;
         } else if (strcmp(cstr, "single") == 0) {
-            flags = (a1->unk0C & 0xF8u) | 1u;
+            flags = (styleOut->unk0C & 0xF8u) | 1u;
         } else if (strcmp(cstr, "thick") == 0) {
-            flags = (a1->unk0C & 0xF8u) | 2u;
+            flags = (styleOut->unk0C & 0xF8u) | 2u;
         } else if (strcmp(cstr, "ditheredSingle") == 0) {
-            flags = (a1->unk0C & 0xF8u) | 4u;
+            flags = (styleOut->unk0C & 0xF8u) | 4u;
         } else {
-            flags = a1->unk0C & 0xF8u;
+            flags = styleOut->unk0C & 0xF8u;
             if (strcmp(cstr, "ditheredThick") == 0)
                 flags |= 5u;
         }
-        a1->unk0C = flags;
+        styleOut->unk0C = flags;
         if (--styleObj->refCount == 0)
             GASStringNode_ReleaseNode(styleObj);
     }
@@ -245,5 +245,5 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* a1, GASFnCall* a2, int depth
         GRefCountBaseGC_323_ReleaseInternal((char*)obj);
     }
 
-    return (char*)a1;
+    return (char*)styleOut;
 }

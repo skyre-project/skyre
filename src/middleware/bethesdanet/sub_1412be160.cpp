@@ -64,11 +64,12 @@ struct Release {
 };
 }
 
-extern "C" unsigned int sub_1412be160(void** a1, Struct_1412be160_a2* a2) {
-    unsigned v15 = 2;
-    void** arr = (void**)a2->unk00;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_1412be160(void** owner /* src: GUESS (medium) */, Struct_1412be160_a2* requests /* src: GUESS (medium) */) {
+    unsigned status = 2;
+    void** arr = (void**)requests->unk00;
     if (arr) {
-        size_t n = a2->unk10;
+        size_t n = requests->unk10;
         if (n) {
             char* e = (char*)arr;
             do {
@@ -78,11 +79,11 @@ extern "C" unsigned int sub_1412be160(void** a1, Struct_1412be160_a2* a2) {
                 --n;
             } while (n);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)a2);
-        a2->unk10 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)requests);
+        requests->unk10 = 0;
     }
-    if (*a1 && ((unsigned char*)*a1)[0xa]) {
-        Caps v11 = {(void*)a2, &v15};
+    if (*owner && ((unsigned char*)*owner)[0xa]) {
+        Caps v11 = {(void*)requests, &status};
         alignas(8) unsigned char impl_ff[0x40];  // frame_fix: retail frame object v12 (impl), class 25
         typedef FuncImpl impl_ff_t;
         impl_ff_t& impl = *reinterpret_cast<impl_ff_t*>(impl_ff + 0x0);
@@ -91,7 +92,7 @@ extern "C" unsigned int sub_1412be160(void** a1, Struct_1412be160_a2* a2) {
         void*** volatile v14 = &impl.vt;
         Release g = {&v11};
         *(void**)((char*)&impl + 0x38) = &impl;  // frame_fix: std::function _Impl -> its own storage
-        sub_1412c05e0(a1, &v11, &impl);
+        sub_1412c05e0(owner, &v11, &impl);
         Struct_1412be160_s* s = (Struct_1412be160_s*)v11.a;
         unsigned i = 0;
         if (s->unk70) {
@@ -100,7 +101,7 @@ extern "C" unsigned int sub_1412be160(void** a1, Struct_1412be160_a2* a2) {
                 ++i;
             } while (i < s->unk70);
         }
-        v15 = s->unk50;
+        status = s->unk50;
     }
-    return v15;
+    return status;
 }

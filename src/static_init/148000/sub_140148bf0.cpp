@@ -4,20 +4,21 @@
 #include "types/Effect.h"
 extern "C" float MagicFormulas_GetMagicEffectCost(float a, int b, int c, float d, bool e, bool f);  // 140421d10
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140148bf0(Effect* self) {
-    EffectSetting* v1 = (EffectSetting*)self->baseEffect;
+    EffectSetting* setting = (EffectSetting*)self->baseEffect;
     int r8v, r10v;
-    if (v1) {
-        r8v = *(int*)&(*(clib::EffectSetting__EffectSettingData*)&v1->data).castingType;
-        r10v = *(int*)&(*(clib::EffectSetting__EffectSettingData*)&v1->data).delivery;
+    if (setting) {
+        r8v = *(int*)&(*(clib::EffectSetting__EffectSettingData*)&setting->data).castingType;
+        r10v = *(int*)&(*(clib::EffectSetting__EffectSettingData*)&setting->data).delivery;
     } else {
         r8v = 3;
         r10v = 5;
     }
-    unsigned ecx = (*(clib::EffectSetting__EffectSettingData*)&v1->data).flags;
+    unsigned ecx = (*(clib::EffectSetting__EffectSettingData*)&setting->data).flags;
     float d = (ecx & 0x400) ? 0.0f : *(float*)self;
     int c = (ecx & 0x200) ? 0 : *(int*)&self->effectItem.duration;
     int b = (ecx & 0x800) ? 0 : *(int*)&self->effectItem.area;
-    float a = (*(clib::EffectSetting__EffectSettingData*)&v1->data).baseCost;
+    float a = (*(clib::EffectSetting__EffectSettingData*)&setting->data).baseCost;
     self->cost = MagicFormulas_GetMagicEffectCost(a, b, c, d, r10v == 2, r8v == 2);
 }

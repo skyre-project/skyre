@@ -14,22 +14,23 @@ static_assert(sizeof(Struct_1412d9040_p7) == 0xC, "Struct_1412d9040_p7 layout");
 }
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" __int64 bnet_Mods_UpdateMediaRequest_ctor(void* self, void* pair, __int64 media, __int64 callback);  // 141362ed0
-extern "C" __int64 sub_1412d9040(__int64* a1, __int64 media /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1412d9040(__int64* sharedRef /* src: GUESS (medium) */, __int64 media /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
     struct Pair {
         __int64 lo;
         __int64 hi;
     };
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_1412d9040_p7* p7 = (Struct_1412d9040_p7*)a1[1];
+    Struct_1412d9040_p7* controlBlock = (Struct_1412d9040_p7*)sharedRef[1];
     Pair pair;
     pair.lo = 0;
     pair.hi = 0;
-    if (p7) {
-        _InterlockedIncrement((volatile long*)&p7->unk08);
-        p7 = (Struct_1412d9040_p7*)a1[1];
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        controlBlock = (Struct_1412d9040_p7*)sharedRef[1];
     }
-    __int64 sessionObject = *a1;
-    pair.hi = (__int64)p7;
+    __int64 sessionObject = *sharedRef;
+    pair.hi = (__int64)controlBlock;
     pair.lo = sessionObject;
     return bnet_Mods_UpdateMediaRequest_ctor(obj, &pair, media, callback);
 }

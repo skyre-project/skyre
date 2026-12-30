@@ -20,9 +20,9 @@ struct Struct_1412f9bf0_a1 {
 };
 static_assert(sizeof(Struct_1412f9bf0_a1) == 0x18, "Struct_1412f9bf0_a1 layout");
 }
-// Release a refcounted pointer at a1+0x10 (strong count +8, weak count +0xC; vtbl[0]=destroy, vtbl[1]=free).
-extern "C" void sub_1412f9bf0(Struct_1412f9bf0_a1* a1) {
-    Struct_1412f9bf0_r* r = (Struct_1412f9bf0_r*)a1->unk10;
+// Release a refcounted pointer at self+0x10 (strong count +8, weak count +0xC; vtbl[0]=destroy, vtbl[1]=free).
+extern "C" void sub_1412f9bf0(Struct_1412f9bf0_a1* self /* src: GUESS (medium) */) {
+    Struct_1412f9bf0_r* r = (Struct_1412f9bf0_r*)self->unk10;
     if (r) {
         volatile long* strong = (volatile long*)&r->unk08;
         volatile long* weak = (volatile long*)&r->unk0C;

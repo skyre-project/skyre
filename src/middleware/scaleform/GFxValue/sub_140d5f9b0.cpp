@@ -30,13 +30,14 @@ struct Hold {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d5f9b0(GASFnCall* fnCall) {
     GFxASCharacter* targetSprite = (GFxASCharacter*)GASObjectInterface_ToSprite_14810((void**)fnCall->ThisPtr);
     if (targetSprite)
         ++targetSprite->RefCount;
-    char* v4 = GASFnCall_Arg((char*)fnCall, 0);
+    char* prototypeArgument = GASFnCall_Arg((char*)fnCall, 0);
     Hold h;
-    GASValue_ToFunction(v4, (long long*)&h, fnCall->Env);
+    GASValue_ToFunction(prototypeArgument, (long long*)&h, fnCall->Env);
     long long psrcObj = h.a + 0x20;
     if (!h.a)
         psrcObj = 0;

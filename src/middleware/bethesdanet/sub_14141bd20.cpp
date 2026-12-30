@@ -13,13 +13,13 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
-extern "C" char* FixedString_FixedString_Move_7c470(char* dst, char* a2);  // 14137c470
+extern "C" char* FixedString_FixedString_Move_7c470(char* dst, char* source);  // 14137c470
 extern "C" void std_vector_Emplace_reallocate_const_T(void* vec, void* pos, void* val);  // 141415aa0
 extern "C" long long std_vector_bnet_TransferEntry_Reallocate(long long* a1, long long capacity);  // 141417050
 extern "C" __declspec(noreturn) void std_vector_Xlen_17110();
 extern "C" void* Pair_ctor(void* dst, const void* src);  // 141418e50
 extern "C" void std_vector_bnet_SystemName_Emplace_reallocate(void* vec, void* pos, const void* val);  // 141418f70
-extern "C" void* std_vector_dtor_1af00(char* a1);  // 14141af00
+extern "C" void* std_vector_dtor_1af00(char* self);  // 14141af00
 
 namespace {
 struct ElemB0 {

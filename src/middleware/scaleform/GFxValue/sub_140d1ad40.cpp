@@ -48,7 +48,7 @@ __forceinline char* Take(Arena* ar) {
 }
 }
 
-extern "C" long long sub_140d1ad40(void* src /* src: GUESS (medium) */, const char* fmt /* src: GUESS (medium) */, long long a3, unsigned long long* extra /* src: GUESS (medium) */) {
+extern "C" long long sub_140d1ad40(void* src /* src: GUESS (medium) */, const char* fmt /* src: GUESS (medium) */, long long formatCtx /* src: GUESS (medium) */, unsigned long long* extra /* src: GUESS (medium) */) {
     // retail: ONE formatter object at rsp+0x20 (0x3f8): state +0, bump arena at +0x1e0 (Hex-Rays v22, rsp+0x200);
     // the constructor sub_140d70350 initialises all of it (arena top / remaining included)
     struct {
@@ -63,7 +63,7 @@ extern "C" long long sub_140d1ad40(void* src /* src: GUESS (medium) */, const ch
     GMsgFormat_Parse((char*)&it, fmt);
     while (GMsgFormat_NextFormatter((char*)&it)) {
         char* p = Take(&ar);
-        char* obj = p ? sub_140d70550(p, (char*)&it, a3) : 0;
+        char* obj = p ? sub_140d70550(p, (char*)&it, formatCtx) : 0;
         GMsgFormat_AddFormatter((char*)&it, obj, 1);
     }
     ++it.flag;

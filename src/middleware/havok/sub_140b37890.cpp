@@ -17,24 +17,25 @@ extern "C" char DAT_1419e6b78[];
 extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void* sub_140b37890(hkpConvexTransformShapeBase* a1, unsigned char a2) {
-    hkpConvexTransformShapeBase* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b37890(hkpConvexTransformShapeBase* shape /* src: GUESS (high) */, unsigned char flags /* src: GUESS (high) */) {
+    hkpConvexTransformShapeBase* self = shape;
     *(void**)&self->childShape = hkpSingleShapeContainer_vftable;
     hkpShape* member = self->childShape.childShape;
     if (member)
         hkReferencedObject_RemoveReference((RefObj*)member);
     *(void**)&self->childShape = hkpShapeContainer_vftable;
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x40);
-        return a1;
+    if ((flags & 1) == 0)
+        return shape;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(shape, 0x40);
+        return shape;
     }
-    unsigned short v5 = self->memSizeAndFlags;
-    unsigned int v6 = (v5 == 0xFFFF) ? 0x40u : (unsigned int)v5;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int allocSize = (memSize == 0xFFFF) ? 0x40u : (unsigned int)memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(shape, allocSize);
+    return shape;
 }

@@ -9,17 +9,17 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkXmlTagfileReader* sub_140c2bd10(hkXmlTagfileReader* a1, char a2) {
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x10);
-        return a1;
+extern "C" hkXmlTagfileReader* sub_140c2bd10(hkXmlTagfileReader* reader /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    *(void**)reader = hkBaseObject_vftable;
+    if ((deleteFlags & 1) == 0)
+        return reader;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(reader, 0x10);
+        return reader;
     }
-    unsigned short w = a1->memSizeAndFlags;
+    unsigned short w = reader->memSizeAndFlags;
     unsigned v = (w == 0xFFFF) ? 0x10u : (unsigned)w;
     hkMemoryAllocator* obj = (hkMemoryAllocator*)(((void**)TlsGetValue(hkMemoryRouter_s_memoryRouter))[0xB]);
-    obj->blockFree(a1, v);
-    return a1;
+    obj->blockFree(reader, v);
+    return reader;
 }

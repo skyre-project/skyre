@@ -36,43 +36,43 @@ inline unsigned int bitLength(unsigned int v) {
 }
 }  // namespace
 
-extern "C" void sub_140e260f0(GFxPathPacker* a1, int a2, int a3, unsigned int a4) {
+extern "C" void sub_140e260f0(GFxPathPacker* self /* src: GUESS (medium) */, int deltaX /* src: GUESS (medium) */, int deltaY /* src: GUESS (medium) */, unsigned int numBits /* src: GUESS (medium) */) {
     Rec20 v;
-    v.a = a2;
-    v.b = a3;
-    v.c = a2;
-    v.d = a3;
+    v.a = deltaX;
+    v.b = deltaY;
+    v.c = deltaX;
+    v.d = deltaY;
     v.flag = 1;
     v.pad[0] = v.pad[1] = v.pad[2] = 0;
-    unsigned long long filled = a1->EdgesIndex;
-    if (filled < a1->unk28) {
-        *(Rec20*)((Struct_140e260f0_unk20_el*)a1->Edges)[filled].unk00 = v;
+    unsigned long long filled = self->EdgesIndex;
+    if (filled < self->unk28) {
+        *(Rec20*)((Struct_140e260f0_unk20_el*)self->Edges)[filled].unk00 = v;
     } else {
-        unsigned long long cur = a1->unk28;
-        unsigned long long cap = a1->unk30;
+        unsigned long long cur = self->unk28;
+        unsigned long long cap = self->unk30;
         unsigned long long n = cur + 1;
         if (n >= cur) {
             if (n >= cap)
-                GArrayDataBase_Reserve_2b2d0(&a1->Edges, &a1->Edges, n + (n >> 2));
+                GArrayDataBase_Reserve_2b2d0(&self->Edges, &self->Edges, n + (n >> 2));
         } else if (n < (cap >> 1)) {
-            GArrayDataBase_Reserve_2b2d0(&a1->Edges, &a1->Edges, n);
+            GArrayDataBase_Reserve_2b2d0(&self->Edges, &self->Edges, n);
         }
-        a1->unk28 = n;
-        *(Rec20*)((char*)a1->Edges + 0x14 * n - 0x14) = v;
+        self->unk28 = n;
+        *(Rec20*)((char*)self->Edges + 0x14 * n - 0x14) = v;
     }
-    ++a1->EdgesIndex;
-    ++a1->LinesNum;
-    unsigned int cur44 = a1->EdgesNumBits;
-    if (a4 > cur44) {
-        a1->EdgesNumBits = a4;
-    } else if (a4 == 0) {
-        unsigned int bits = twiceAbs(a2) | twiceAbs(a3);
+    ++self->EdgesIndex;
+    ++self->LinesNum;
+    unsigned int cur44 = self->EdgesNumBits;
+    if (numBits > cur44) {
+        self->EdgesNumBits = numBits;
+    } else if (numBits == 0) {
+        unsigned int bits = twiceAbs(deltaX) | twiceAbs(deltaY);
         unsigned int n = bitLength(bits);
         unsigned int out = cur44;
         if ((unsigned char)cur44 < (unsigned char)n)
             out = (unsigned char)n;
-        a1->EdgesNumBits = out;
+        self->EdgesNumBits = out;
     }
-    a1->Ex += a2;
-    a1->Ey += a3;
+    self->Ex += deltaX;
+    self->Ey += deltaY;
 }

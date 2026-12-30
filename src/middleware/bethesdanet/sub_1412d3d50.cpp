@@ -46,9 +46,9 @@ extern "C" void bnet_Mods_StartUpload(void* a, void* b, long long c, long long d
 extern "C" char DAT_141ae19d0[];
 extern "C" char DAT_141ae1808[];
 
-extern "C" __int64 sub_1412d3d50(__int64 out /* src: GUESS (low) */, long long options /* src: GUESS (medium) */, long long contentId /* src: GUESS (medium) */, __int64 a4) {
+extern "C" __int64 sub_1412d3d50(__int64 out /* src: GUESS (low) */, long long options /* src: GUESS (medium) */, long long contentId /* src: GUESS (medium) */, __int64 callbackArg /* src: GUESS (low) */) {
     Frame f;
-    f.v12[1] = (void*)a4;
+    f.v12[1] = (void*)callbackArg;
     f.v12[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_50;
     f.impl = f.v12;
     f.mgr = (void (*)(void*))DestroyObject_d3a70;

@@ -24,8 +24,8 @@ __forceinline void releaseBuf(char* a1, int cntOff) {
 }
 }
 
-extern "C" void sub_140b32080(hkRelocationInfo* a1) {
-    char* rdi = (char*)a1->pool;
+extern "C" void sub_140b32080(hkRelocationInfo* self /* src: GUESS (high) */) {
+    char* rdi = (char*)self->pool;
     if (rdi) {
         hkStorageStringMap_int_hkContainerHeapAllocator_clear(rdi);
         hkCachedHashMap_dtor_b55b0(rdi);
@@ -33,8 +33,8 @@ extern "C" void sub_140b32080(hkRelocationInfo* a1) {
         hkMemoryAllocator* o = value->heap;
         o->blockFree(rdi, 0x18);
     }
-    releaseBuf<4>((char*)a1, 0x3c);
-    releaseBuf<4>((char*)a1, 0x2c);
-    releaseBuf<5>((char*)a1, 0x1c);
-    releaseBuf<3>((char*)a1, 0xc);
+    releaseBuf<4>((char*)self, 0x3c);
+    releaseBuf<4>((char*)self, 0x2c);
+    releaseBuf<5>((char*)self, 0x1c);
+    releaseBuf<3>((char*)self, 0xc);
 }

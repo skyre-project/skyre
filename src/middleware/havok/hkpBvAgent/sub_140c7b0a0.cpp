@@ -127,50 +127,51 @@ struct Out {
 typedef void(__fastcall* FnT)(void*, void*, void*, void*);
 }
 
-extern "C" void sub_140c7b0a0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpAllCdBodyPairTempCollector* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c7b0a0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, hkpAllCdBodyPairTempCollector* collector /* src: GUESS (medium) */) {
     Struct_140c7b0a0_tv* tv = (Struct_140c7b0a0_tv*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c7b0a0_v9* v9 = (Struct_140c7b0a0_v9*)tv->unk08;
-    if ((unsigned long long)v9 < tv->unk18) {
-        v9->unk00 = str_LthkpBvAgent;
-        v9->unk10 = str_StcheckBvShape;
-        v9->unk08 = __rdtsc();
-        tv->unk08 = (unsigned long long)&v9->unk18;
+    Struct_140c7b0a0_v9* monitorRec = (Struct_140c7b0a0_v9*)tv->unk08;
+    if ((unsigned long long)monitorRec < tv->unk18) {
+        monitorRec->unk00 = str_LthkpBvAgent;
+        monitorRec->unk10 = str_StcheckBvShape;
+        monitorRec->unk08 = __rdtsc();
+        tv->unk08 = (unsigned long long)&monitorRec->unk18;
     }
-    char* v11 = (char*)a3->dispatcher;
-    Struct_140c7b0a0_v12* v12 = (Struct_140c7b0a0_v12*)a1->shape;
+    char* v11 = (char*)input->dispatcher;
+    Struct_140c7b0a0_v12* bodyShape = (Struct_140c7b0a0_v12*)bodyA->shape;
     Ctx ctx;
-    ctx.f10 = a1->motion;
-    ctx.f18 = a1;
-    ctx.node = v12->unk20;
+    ctx.f10 = bodyA->motion;
+    ctx.f18 = bodyA;
+    ctx.node = bodyShape->unk20;
     ctx.flags = 0xFFFFFFFFu;
-    hkpShape* v13 = a2->shape;
-    long long v14 = *(int*)&v13->type;
+    hkpShape* otherShape = bodyB->shape;
+    long long otherType = *(int*)&otherShape->type;
     long long idx = ((Struct_140c7b0a0_node*)ctx.node)->unk18;
-    unsigned char k = *(unsigned char*)(v11 + idx * 0x20 + v14 + 0x2b0);
+    unsigned char k = *(unsigned char*)(v11 + idx * 0x20 + otherType + 0x2b0);
     Out out;
     out.vt = vtbl_141a19bb0;
     out.done = 0;
-    (*(FnT*)(v11 + k * 0x28 + 0xab8))(&ctx, a2, a3, &out);
+    (*(FnT*)(v11 + k * 0x28 + 0xab8))(&ctx, bodyB, input, &out);
     if (out.done) {
         Struct_140c7b0a0_tv2* tv2 = (Struct_140c7b0a0_tv2*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140c7b0a0_v17* v17 = (Struct_140c7b0a0_v17*)tv2->unk08;
-        if ((unsigned long long)v17 < tv2->unk18) {
-            v17->unk00 = str_Stchild;
-            v17->unk08 = __rdtsc();
-            tv2->unk08 = (unsigned long long)&v17->unk10;
+        Struct_140c7b0a0_v17* childRec = (Struct_140c7b0a0_v17*)tv2->unk08;
+        if ((unsigned long long)childRec < tv2->unk18) {
+            childRec->unk00 = str_Stchild;
+            childRec->unk08 = __rdtsc();
+            tv2->unk08 = (unsigned long long)&childRec->unk10;
         }
-        char* v19 = (char*)a3->dispatcher;
-        ctx.node = v12->unk30;
+        char* dispatcherB = (char*)input->dispatcher;
+        ctx.node = bodyShape->unk30;
         ctx.flags = 0;
         long long idx2 = ((Struct_140c7b0a0_node*)ctx.node)->unk18;
-        unsigned char k2 = *(unsigned char*)(v19 + idx2 * 0x20 + v14 + 0x2b0);
-        (*(FnT*)(v19 + k2 * 0x28 + 0xab8))(&ctx, a2, a3, a4);
+        unsigned char k2 = *(unsigned char*)(dispatcherB + idx2 * 0x20 + otherType + 0x2b0);
+        (*(FnT*)(dispatcherB + k2 * 0x28 + 0xab8))(&ctx, bodyB, input, collector);
     }
     Struct_140c7b0a0_tv3* tv3 = (Struct_140c7b0a0_tv3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c7b0a0_v22* v22 = (Struct_140c7b0a0_v22*)tv3->unk08;
-    if ((unsigned long long)v22 < tv3->unk18) {
-        v22->unk00 = str_lt;
-        v22->unk08 = __rdtsc();
-        tv3->unk08 = (unsigned long long)&v22->unk10;
+    Struct_140c7b0a0_v22* endRec = (Struct_140c7b0a0_v22*)tv3->unk08;
+    if ((unsigned long long)endRec < tv3->unk18) {
+        endRec->unk00 = str_lt;
+        endRec->unk08 = __rdtsc();
+        tv3->unk08 = (unsigned long long)&endRec->unk10;
     }
 }

@@ -37,9 +37,9 @@ struct CountReset {
 };
 }
 
-extern "C" void* sub_141274470(void* a1) {
-    CountReset g((char*)a1);
-    Struct_141274470_self* self = (Struct_141274470_self*)a1;
+extern "C" void* sub_141274470(void* holder /* src: GUESS (medium) */) {
+    CountReset g((char*)holder);
+    Struct_141274470_self* self = (Struct_141274470_self*)holder;
     void** unk08 = (void**)self->unk08;
     void** unk00 = (void**)self->unk00;
     void* result = 0;

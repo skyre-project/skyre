@@ -104,15 +104,15 @@ extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* walkContext /* 
                 P = (float*)dirVec + 2;
                 Qv = (float*)dirVec;
             }
-            float pointY = P[1], p0 = P[0];
+            float pointY = P[1], pivotX = P[0];
             float otherY = Qv[1], otherX = Qv[0];
-            float crossPQ = p0 * otherY - pointY * otherX;
-            float crossPDir = p0 * dy - pointY * dx;
+            float crossPQ = pivotX * otherY - pointY * otherX;
+            float crossPDir = pivotX * dy - pointY * dx;
             int quadrantP = 3;
             if (crossPDir >= 0.0f)
                 quadrantP = 0;
-            float dotPQ = p0 * otherX + pointY * otherY;
-            float dot = p0 * dx + pointY * dy;
+            float dotPQ = pivotX * otherX + pointY * otherY;
+            float dot = pivotX * dx + pointY * dy;
             int sideP = quadrantP ^ 1;
             if (dot >= 0.0f)
                 sideP = quadrantP;

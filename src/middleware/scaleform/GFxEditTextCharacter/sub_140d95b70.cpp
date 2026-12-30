@@ -85,11 +85,11 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
     alignas(8) unsigned char v8_ff[0x20];  // frame_fix: retail frame object v8 (v8), class 20
     typedef char v8_ff_t[16];
     v8_ff_t& state = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);  // src: GUESS (medium) (render state buffer passed to vfunc 0x100)
-    alignas(8) unsigned char v11_ff[0x58];  // frame_fix: retail frame object v11 (v11,v12,v13,matrix,v15), class 14
+    alignas(8) unsigned char v11_ff[0x58];  // frame_fix: retail frame object geometry (geometry,scalePercent,v13,matrix,v15), class 14
     typedef unsigned long long v11_ff_t;
-    v11_ff_t& v11 = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
+    v11_ff_t& geometry = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
     typedef char v12_ff_t[16];
-    v12_ff_t& v12 = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x8);
+    v12_ff_t& scalePercent = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x8);
     typedef unsigned long long v13_ff_t;
     v13_ff_t& v13 = *reinterpret_cast<v13_ff_t*>(v11_ff + 0x18);
     typedef char v14_ff_t[0x28];
@@ -137,12 +137,12 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
         ((Struct_140d95b70_v14*)matrix)->unk20 = 0x4059000000000000ULL;
         ((Struct_140d95b70_v14*)matrix)->unk18 = 0;
         v13 = 0;
-        ((Struct_140d95b70_v12*)v12)->unk00 = *(unsigned long long*)kDefaultScalePercentXY;
-        ((Struct_140d95b70_v12*)v12)->unk08 = ((Struct_140d95b70_DAT_14183f3d0*)kDefaultScalePercentXY)->unk08;
-        v11 = 0;
+        ((Struct_140d95b70_v12*)scalePercent)->unk00 = *(unsigned long long*)kDefaultScalePercentXY;
+        ((Struct_140d95b70_v12*)scalePercent)->unk08 = ((Struct_140d95b70_DAT_14183f3d0*)kDefaultScalePercentXY)->unk08;
+        geometry = 0;
         *(unsigned long long*)v15 = 0;
         ((Struct_140d95b70_DAT_14183f3d0*)v15)->unk08 = 0;
-        return Scaleform_GFx_TextField_UpdateAndGetGeomData(self, &v11, true);
+        return Scaleform_GFx_TextField_UpdateAndGetGeomData(self, &geometry, true);
     }
     return result;
 }

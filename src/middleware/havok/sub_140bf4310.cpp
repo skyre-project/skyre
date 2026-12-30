@@ -26,15 +26,15 @@ struct alignas(16) Xf {
 };
 }
 
-extern "C" void sub_140bf4310(hkaRagdollInstance* a1, clib::hkQsTransformf* a2, __m128* parent) {
-    int n = *(int*)&a1->skeleton->bones.size;
+extern "C" void sub_140bf4310(hkaRagdollInstance* ragdoll /* src: GUESS (medium) */, clib::hkQsTransformf* pose /* src: GUESS (medium) */, __m128* parent) {
+    int n = *(int*)&ragdoll->skeleton->bones.size;
     if (n <= 0) return;
-    __m128* c = (__m128*)&a2->rotation;
+    __m128* c = (__m128*)&pose->rotation;
     for (long long i = 0; i < n; ++i, c += 3) {
-        long long idx = ((int*)a1->boneToRigidBodyMap.data)[i];
+        long long idx = ((int*)ragdoll->boneToRigidBodyMap.data)[i];
         hkpEntity* node = 0;
         if ((int)idx >= 0)
-            node = (hkpEntity*)((char**)a1->rigidBodies.data)[idx];
+            node = (hkpEntity*)((char**)ragdoll->rigidBodies.data)[idx];
         if (!node) continue;
 
         __m128 q = parent[1];

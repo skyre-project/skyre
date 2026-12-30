@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1412543a0_a7) == 0x40, "Struct_1412543a0_a7 layout")
 }
 extern "C" __int64 BSPlatform_Mods_StartMultipartUpload(void*, long long, void*, void*, void*, void*, void*);  // 1412ceef0
 
-extern "C" __int64 sub_1412543a0(Struct_1412543a0_a1* self /* src: GUESS (medium) */, long long contentId /* src: GUESS (medium) */, long long a3, long long fileName /* src: GUESS (medium) */, void* a5, void* platforms /* src: GUESS (medium) */, Struct_1412543a0_a7* object /* src: GUESS (low) */) {
+extern "C" __int64 sub_1412543a0(Struct_1412543a0_a1* self /* src: GUESS (medium) */, long long contentId /* src: GUESS (medium) */, long long uploadOffset /* src: GUESS (low) */, long long fileName /* src: GUESS (medium) */, void* overridePath /* src: GUESS (medium) */, void* platforms /* src: GUESS (medium) */, Struct_1412543a0_a7* object /* src: GUESS (low) */) {
     __int64 r = -1;
     if (((char*)self)[9]) {
         if (((char*)self)[10]) {
@@ -41,7 +41,7 @@ extern "C" __int64 sub_1412543a0(Struct_1412543a0_a1* self /* src: GUESS (medium
                     copy = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, buf);
                     p = self->unkD8;
                 }
-                r = BSPlatform_Mods_StartMultipartUpload(p, contentId, (void*)a3, (void*)fileName, a5, platforms, buf);
+                r = BSPlatform_Mods_StartMultipartUpload(p, contentId, (void*)uploadOffset, (void*)fileName, overridePath, platforms, buf);
             }
         }
     }

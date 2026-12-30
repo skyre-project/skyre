@@ -22,13 +22,14 @@ extern "C" char DAT_141866678[];
 extern "C" char DAT_141820b98[];
 extern "C" void hkpWorld_removeWorldDeletionListener(void*, void*);  // 140b59560
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1410a5840(hkpSuspendInactiveAgentsUtil* p) {
     (*(void**)p) = hkpSuspendInactiveAgentsUtil_vftable;
     ((Struct_1410a5840_p*)p)->unk10 = hkpSuspendInactiveAgentsUtil_vftable_10;
     ((Struct_1410a5840_p*)p)->unk18 = hkpSuspendInactiveAgentsUtil_vftable_18;
-    hkpWorld* v2 = p->world;
-    if (v2) {
-        hkpWorld_removeWorldDeletionListener(v2, &((Struct_1410a5840_p*)p)->unk18);
+    hkpWorld* listenWorld = p->world;
+    if (listenWorld) {
+        hkpWorld_removeWorldDeletionListener(listenWorld, &((Struct_1410a5840_p*)p)->unk18);
         p->world = 0;
     }
     ((Struct_1410a5840_p*)p)->unk18 = hkpWorldDeletionListener_vftable;

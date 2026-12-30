@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_1410c6f00_a1) == 0x48, "Struct_1410c6f00_a1 layout")
 extern "C" unsigned int DAT_14325a844;
 extern "C" hkaRagdollInstance* hkaRagdollInstance_ctor_f35c0(hkaRagdollInstance* self, void* a, void* b, void* c, long long* src);  // 140bf35c0
 
-extern "C" hkaRagdollInstance* sub_1410c6f00(Struct_1410c6f00_a1* a1) {
+extern "C" hkaRagdollInstance* sub_1410c6f00(Struct_1410c6f00_a1* ragdollSetup /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     hkaRagdollInstance* obj = (hkaRagdollInstance*)mm->blockAlloc(0x48);
     obj->memSizeAndFlags = 0x48;
-    return hkaRagdollInstance_ctor_f35c0(obj, &a1->unk10, &a1->unk20, a1->unk40, (long long*)&a1->unk30);
+    return hkaRagdollInstance_ctor_f35c0(obj, &ragdollSetup->unk10, &ragdollSetup->unk20, ragdollSetup->unk40, (long long*)&ragdollSetup->unk30);
 }

@@ -274,7 +274,7 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
                 strength = 1.0f;
             }
             float dt = t1 - entryT;  // src: GUESS (medium)
-            float startPt[3], p1[3];  // src: GUESS (medium)
+            float startPt[3], clipEnd[3];  // src: GUESS (medium)
             if (entryT == 0.0f) {
                 startPt[0] = pa[0];
                 startPt[1] = pa[1];
@@ -285,15 +285,15 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
                 startPt[2] = seg.d[2] * entryT + seg.o[2];
             }
             if (t1 == 1.0f) {
-                p1[0] = segEnd->unk10;
-                p1[1] = segEnd->unk14;
-                p1[2] = segEnd->unk18;
+                clipEnd[0] = segEnd->unk10;
+                clipEnd[1] = segEnd->unk14;
+                clipEnd[2] = segEnd->unk18;
             } else {
-                p1[0] = seg.d[0] * t1 + seg.o[0];
-                p1[1] = seg.d[1] * t1 + seg.o[1];
-                p1[2] = seg.d[2] * t1 + seg.o[2];
+                clipEnd[0] = seg.d[0] * t1 + seg.o[0];
+                clipEnd[1] = seg.d[1] * t1 + seg.o[1];
+                clipEnd[2] = seg.d[2] * t1 + seg.o[2];
             }
-            float dd[3] = {p1[0] - startPt[0], p1[1] - startPt[1], p1[2] - startPt[2]};  // src: GUESS (medium)
+            float dd[3] = {clipEnd[0] - startPt[0], clipEnd[1] - startPt[1], clipEnd[2] - startPt[2]};  // src: GUESS (medium)
             Seg seg2;  // src: GUESS (medium)
             memset(&seg2, 0, sizeof(seg2));
             MakeSegment_PointAndDelta(&seg2, startPt, dd);

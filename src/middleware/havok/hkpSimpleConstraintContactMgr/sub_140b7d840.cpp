@@ -49,6 +49,7 @@ static_assert(sizeof(Struct_140b7d840_a3) == 0x21, "Struct_140b7d840_a3 layout")
 extern "C" void hkpWorldCallbackUtil_fireContactProcess(hkpWorld* a, void* b);  // 140b6cb10
 extern "C" void hkpEntityCallbackUtil_fireContactProcessInternal(hkpEntity* a, void* b);  // 140b68db0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __m128* sub_140b7d840(hkpSimpleConstraintContactMgr* self, Struct_140b7d840_a2* collidableA /* src: GUESS (medium) */, Struct_140b7d840_a3* collidableB /* src: GUESS (medium) */, hkpProcessCollisionInput* processCollisionInput /* src: LE_MAP */, __m128* processResult /* src: GUESS (medium) */) {
     unsigned short newDelay = (unsigned short)(self->contactPointCallbackDelay - 1);
     if (!self->contactPointCallbackDelay) {
@@ -98,9 +99,9 @@ extern "C" __m128* sub_140b7d840(hkpSimpleConstraintContactMgr* self, Struct_140
         hkpSimpleContactConstraintAtom* atom = self->contactConstraintData.atom;
         unsigned __int64 pointOffset = (unsigned __int64)*(unsigned char*)(*(char**)&self->contactConstraintData.idMgrA.values.data + ((Struct_140b7d840_v10*)result)->unk20) << 5;
         _mm_stream_ps((float*)&((Struct_140b7d840_atom*)((char*)atom + pointOffset))->unk30[0], *result);
-        __m128 v20 = result[1];
+        __m128 normalVec = result[1];
         result += 3;
-        _mm_stream_ps((float*)&((Struct_140b7d840_atom*)((char*)atom + pointOffset))->unk40[0], v20);
+        _mm_stream_ps((float*)&((Struct_140b7d840_atom*)((char*)atom + pointOffset))->unk40[0], normalVec);
     }
     return result;
 }

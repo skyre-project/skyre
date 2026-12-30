@@ -80,27 +80,27 @@ struct alignas(16) BodyEntry {
 struct Opaque_140b8ac70_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b8ac70(
-    void* a1,
-    __m128* a2,
-    Opaque_140b8ac70_a3* a3,
-    Struct_140b53110* a4,
-    Struct_140b8ac70* a5,
-    char* a6,
-    Struct_140b8ac70_a7* a7,
-    float* a8) {
-    PairVec v51[2];
-    Mat3 v54;
-    Mat3 v57;
-    Mat3 v58;
+    void* solver /* src: GUESS (low) */,
+    __m128* frame /* src: GUESS (low) */,
+    Opaque_140b8ac70_a3* solveIn /* src: GUESS (low) */,
+    Struct_140b53110* motionA /* src: GUESS (low) */,
+    Struct_140b8ac70* motionB /* src: GUESS (low) */,
+    char* bodyRef /* src: GUESS (low) */,
+    Struct_140b8ac70_a7* impulseOut /* src: GUESS (low) */,
+    float* resOut /* src: GUESS (low) */) {
+    PairVec pairVecs[2];
+    Mat3 matA;
+    Mat3 matB;
+    Mat3 basisMat;
     BodyEntry entries[2];
     alignas(16) char info[456];
 
-    Struct_140b8ac70_body* body = (Struct_140b8ac70_body*)a6;
-    PairVec* outPair = &v51[0];
+    Struct_140b8ac70_body* body = (Struct_140b8ac70_body*)bodyRef;
+    PairVec* outPair = &pairVecs[0];
     BodyEntry* entry = &entries[0];
     intptr_t count = 2;
-    __m128* pPivot = a2;
-    Struct_140b8ac70_obj* obj = (Struct_140b8ac70_obj*)a4;
+    __m128* pPivot = frame;
+    Struct_140b8ac70_obj* obj = (Struct_140b8ac70_obj*)motionA;
 
     do {
         __m128 angVel = *(__m128*)body->unk20;
@@ -113,10 +113,10 @@ extern "C" void sub_140b8ac70(
         entry->relPos = diff;
 
         __m128 u0 = _mm_unpacklo_ps(r0, r1);
-        v54.r[0] = r0;
+        matA.r[0] = r0;
         __m128 c0 = _mm_movelh_ps(u0, r2);
-        v54.r[1] = r1;
-        v54.r[2] = r2;
+        matA.r[1] = r1;
+        matA.r[2] = r2;
 
         __m128 c1 = _mm_shuffle_ps(_mm_movehl_ps(c0, u0), r2, 0xD4);
         __m128 c2 = _mm_shuffle_ps(_mm_unpackhi_ps(r0, r1), r2, 0xE4);
@@ -127,28 +127,28 @@ extern "C" void sub_140b8ac70(
                 _mm_mul_ps(_mm_shuffle_ps(angVel, angVel, 0x00), c0)),
             _mm_mul_ps(_mm_shuffle_ps(angVel, angVel, 0xAA), c2));
 
-        hkMatrix3_Transpose(&v54);
+        hkMatrix3_Transpose(&matA);
 
         __m128 invI = *(__m128*)body->unk30;
-        v57.r[0] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0x00), v54.r[0]);
-        v57.r[1] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0x55), v54.r[1]);
-        v57.r[2] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0xAA), v54.r[2]);
+        matB.r[0] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0x00), matA.r[0]);
+        matB.r[1] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0x55), matA.r[1]);
+        matB.r[2] = _mm_mul_ps(_mm_shuffle_ps(invI, invI, 0xAA), matA.r[2]);
 
-        hkMatrix3_setMul(&entry->pad[0], &v57, &body->unk40);
+        hkMatrix3_setMul(&entry->pad[0], &matB, &body->unk40);
 
         ++outPair;
         char* mPtr = (char*)&obj->unk170;
-        obj = (Struct_140b8ac70_obj*)a5;
+        obj = (Struct_140b8ac70_obj*)motionB;
         entry->motion = mPtr;
-        body = (Struct_140b8ac70_body*)a7;
-        pPivot = a2;
+        body = (Struct_140b8ac70_body*)impulseOut;
+        pPivot = frame;
         ++entry;
         --count;
     } while (count);
 
-    __m128 n = a2[1];
+    __m128 n = frame[1];
     __m128 n_c9 = _mm_shuffle_ps(n, n, 0xC9);
-    v58.r[0] = n;
+    basisMat.r[0] = n;
     __m128 n_d2 = _mm_shuffle_ps(n, n, 0xD2);
 
     __m128 axisA = kVec4_1_copy3;
@@ -187,39 +187,39 @@ extern "C" void sub_140b8ac70(
     __m128 invLen = _mm_andnot_ps(isZero, nr);
 
     __m128 t1 = _mm_mul_ps(chosen, _mm_shuffle_ps(invLen, invLen, 0x00));
-    v58.r[1] = t1;
-    v58.r[2] = _mm_sub_ps(
+    basisMat.r[1] = t1;
+    basisMat.r[2] = _mm_sub_ps(
         _mm_mul_ps(_mm_shuffle_ps(t1, t1, 0xD2), n_c9),
         _mm_mul_ps(_mm_shuffle_ps(t1, t1, 0xC9), n_d2));
 
     typedef void (*VFunc98)(void*, void*, void*, void*, void*, void*);
-    (*(VFunc98*)(*(char**)a1 + 0x98))(a1, a2, &entries[0], &v51[0], &entries[1], &v51[1]);
+    (*(VFunc98*)(*(char**)solver + 0x98))(solver, frame, &entries[0], &pairVecs[0], &entries[1], &pairVecs[1]);
 
-    hkSimpleConstraintUtilInitInfo(&entries[0], &entries[1], &v58, info);
-    float res = hkSimpleConstraintUtil_Collide(info, a3, &v51[0], &v51[1]);
-    *a8 = res;
+    hkSimpleConstraintUtilInitInfo(&entries[0], &entries[1], &basisMat, info);
+    float res = hkSimpleConstraintUtil_Collide(info, solveIn, &pairVecs[0], &pairVecs[1]);
+    *resOut = res;
 
     typedef void (*VFuncA0)(void*, void*, float, void*, void*, void*, void*);
-    (*(VFuncA0*)(*(char**)a1 + 0xA0))(a1, a2, res, &entries[0], &v51[0], &entries[1], &v51[1]);
+    (*(VFuncA0*)(*(char**)solver + 0xA0))(solver, frame, res, &entries[0], &pairVecs[0], &entries[1], &pairVecs[1]);
 
-    __m128* dstBody = (__m128*)a6;
+    __m128* dstBody = (__m128*)bodyRef;
     intptr_t postCount = 2;
 
-    __m128 p0 = v51[0].v[0];
-    dstBody[1] = p0;
-    if (a4->unk160 != 5) {
-        *(__m128*)((Struct_140b8ac70_a4*)a4)->unk230 = p0;
-        *(__m128*)((Struct_140b8ac70_a4*)a4)->unk240 = v51[0].v[1];
+    __m128 contactA = pairVecs[0].v[0];
+    dstBody[1] = contactA;
+    if (motionA->unk160 != 5) {
+        *(__m128*)((Struct_140b8ac70_a4*)motionA)->unk230 = contactA;
+        *(__m128*)((Struct_140b8ac70_a4*)motionA)->unk240 = pairVecs[0].v[1];
     }
 
-    __m128 p1 = v51[1].v[0];
-    *(__m128*)&a7->unk10 = p1;
-    if (a5->unk160 != 5) {
-        *(__m128*)((Struct_140b8ac70_a4*)a5)->unk230 = p1;
-        *(__m128*)((Struct_140b8ac70_a4*)a5)->unk240 = v51[1].v[1];
+    __m128 contactB = pairVecs[1].v[0];
+    *(__m128*)&impulseOut->unk10 = contactB;
+    if (motionB->unk160 != 5) {
+        *(__m128*)((Struct_140b8ac70_a4*)motionB)->unk230 = contactB;
+        *(__m128*)((Struct_140b8ac70_a4*)motionB)->unk240 = pairVecs[1].v[1];
     }
 
-    __m128* pVel = &v51[0].v[1];
+    __m128* pVel = &pairVecs[0].v[1];
     do {
         __m128 v = *pVel;
         pVel += 2;
@@ -228,7 +228,7 @@ extern "C" void sub_140b8ac70(
                 _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), dstBody[5]),
                 _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), dstBody[4])),
             _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), dstBody[6]));
-        dstBody = (__m128*)a7;
+        dstBody = (__m128*)impulseOut;
         --postCount;
     } while (postCount);
 }

@@ -7,7 +7,7 @@ extern "C" void hkStringBuf_clear(char* a);  // 140aadce0
 extern "C" void* hkStringBuf_appendJoin(char* self, const void* s0, long long s1, long long s2, long long s3, long long s4, long long s5);  // 140aae040
 
 struct Opaque_140aae170_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140aae170(hkStringBuf* a1, const Opaque_140aae170_a2* s0 /* name src: FO4_PDB */, long long s1 /* name src: FO4_PDB */, long long s2 /* name src: FO4_PDB */, long long s3 /* name src: FO4_PDB */, long long s4 /* name src: FO4_PDB */, long long s5 /* name src: FO4_PDB */) {
-    hkStringBuf_clear((char*)a1);
-    return hkStringBuf_appendJoin((char*)a1, s0, s1, s2, s3, s4, s5);
+extern "C" void* sub_140aae170(hkStringBuf* builder /* src: GUESS (high) */, const Opaque_140aae170_a2* s0 /* name src: FO4_PDB */, long long s1 /* name src: FO4_PDB */, long long s2 /* name src: FO4_PDB */, long long s3 /* name src: FO4_PDB */, long long s4 /* name src: FO4_PDB */, long long s5 /* name src: FO4_PDB */) {
+    hkStringBuf_clear((char*)builder);
+    return hkStringBuf_appendJoin((char*)builder, s0, s1, s2, s3, s4, s5);
 }

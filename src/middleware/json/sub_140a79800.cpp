@@ -15,7 +15,7 @@ struct Struct_140a79800_ins_ptr {
 static_assert(sizeof(Struct_140a79800_ins_ptr) == 0x28, "Struct_140a79800_ins_ptr layout");
 }
 
-extern "C" unsigned long long std_allocator_Json_PathArgument_allocate(void* a1, unsigned long long a2);  // 140a7ff80
+extern "C" unsigned long long std_allocator_Json_PathArgument_allocate(void* a1, unsigned long long count);  // 140a7ff80
 extern "C" void std_Uninitialized_move_7ada0(void* first, void* last, void* dest, void* alloc);  // 140a7ada0
 extern "C" void std_vector_Change_array_7e5d0(void* self, void* new_vec, unsigned long long new_size, unsigned long long new_cap);  // 140a7e5d0
 extern "C" void std_vector_Json_PathArgument_Destroy(void* self, void* first, void* last);  // 140a7e710
@@ -34,9 +34,9 @@ struct Vec40 {
 };
 }  // namespace
 
-extern "C" Elem40* sub_140a79800(Vec40* self /* src: GUESS (medium) */, Elem40* a2, Elem40* a3) {
+extern "C" Elem40* sub_140a79800(Vec40* self /* src: GUESS (medium) */, Elem40* insertPos /* src: GUESS (medium) */, Elem40* srcElem /* src: GUESS (medium) */) {
     Elem40* first = self->first;
-    int64_t off = a2 - first;
+    int64_t off = insertPos - first;
     int64_t old_size = self->last - first;
     if (old_size == 0x666666666666666LL)
         std_vector_Xlen_7fa20();
@@ -58,13 +58,13 @@ extern "C" Elem40* sub_140a79800(Vec40* self /* src: GUESS (medium) */, Elem40* 
 
     ((Struct_140a79800_ins_ptr*)ins_ptr)->unk10 = 0;
     ((Struct_140a79800_ins_ptr*)ins_ptr)->unk18 = 0;
-    _mm_storeu_si128((__m128i*)ins_ptr, _mm_loadu_si128((const __m128i*)a3));
-    _mm_storeu_si128((__m128i*)&((Struct_140a79800_ins_ptr*)ins_ptr)->unk10, _mm_loadu_si128((const __m128i*)(&((Struct_140a79800_ins_ptr*)a3)->unk10)));
-    ((Struct_140a79800_ins_ptr*)a3)->unk10 = 0;
-    ((Struct_140a79800_ins_ptr*)a3)->unk18 = 0xF;
-    *(char*)a3 = 0;
-    ((Struct_140a79800_ins_ptr*)ins_ptr)->unk20 = ((Struct_140a79800_ins_ptr*)a3)->unk20;
-    ((Struct_140a79800_ins_ptr*)ins_ptr)->unk24 = ((Struct_140a79800_ins_ptr*)a3)->unk24;
+    _mm_storeu_si128((__m128i*)ins_ptr, _mm_loadu_si128((const __m128i*)srcElem));
+    _mm_storeu_si128((__m128i*)&((Struct_140a79800_ins_ptr*)ins_ptr)->unk10, _mm_loadu_si128((const __m128i*)(&((Struct_140a79800_ins_ptr*)srcElem)->unk10)));
+    ((Struct_140a79800_ins_ptr*)srcElem)->unk10 = 0;
+    ((Struct_140a79800_ins_ptr*)srcElem)->unk18 = 0xF;
+    *(char*)srcElem = 0;
+    ((Struct_140a79800_ins_ptr*)ins_ptr)->unk20 = ((Struct_140a79800_ins_ptr*)srcElem)->unk20;
+    ((Struct_140a79800_ins_ptr*)ins_ptr)->unk24 = ((Struct_140a79800_ins_ptr*)srcElem)->unk24;
 
     try {
         ufirst = ins_ptr;
@@ -72,13 +72,13 @@ extern "C" Elem40* sub_140a79800(Vec40* self /* src: GUESS (medium) */, Elem40* 
         Vec40* alloc = self;
         Elem40* dest = new_vec;
         Elem40* src = self->first;
-        if (a2 != last) {
-            std_Uninitialized_move_7ada0(src, a2, dest, alloc);
+        if (insertPos != last) {
+            std_Uninitialized_move_7ada0(src, insertPos, dest, alloc);
             ufirst = new_vec;
             alloc = self;
             dest = ins_ptr + 1;
             last = self->last;
-            src = a2;
+            src = insertPos;
         }
         std_Uninitialized_move_7ada0(src, last, dest, alloc);
     } catch (...) {

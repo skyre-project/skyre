@@ -98,10 +98,11 @@ extern "C" void* DAT_14325bb90;
 extern "C" char str_1419e3638[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void* hkbClipGenerator_activateInternal(void* a1);  // 140aeb420
+extern "C" void* hkbClipGenerator_activateInternal(void* clip);  // 140aeb420
 
-extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140ae8210* a2, float a3) {
-    hkbClipGenerator* const self_ = a1;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140ae8210(hkbClipGenerator* self /* src: LE_MAP */, Struct_140ae8210* context /* src: GUESS (low) */, float deltaTime /* src: GUESS (low) */) {
+    hkbClipGenerator* const self_ = self;
     Struct_140ae8210_tls* tls = (Struct_140ae8210_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ae8210_cur* cur = (Struct_140ae8210_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -113,8 +114,8 @@ extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140
 
     if (self_->userData == 8) {
         void* g = IAnimationClipLoaderSingleton_pInstance;
-        if (!g || ((IAnimationClipLoaderSingleton*)g)->Load(a2, a1, 0)) {
-            self_->Activate(a2);
+        if (!g || ((IAnimationClipLoaderSingleton*)g)->Load(context, self, 0)) {
+            self_->Activate(context);
         }
     }
 
@@ -123,56 +124,56 @@ extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140
         self_->playbackSpeed = (speed > 0.0f) ? 0.001f : -0.001f;
     }
 
-    self_->animationControl->localTime = a1->localTime;
+    self_->animationControl->localTime = self->localTime;
 
     if (*(char*)&self_->atEnd != 0 && self_->mode != 0) {
-        hkbClipGenerator_activateInternal(a1);
+        hkbClipGenerator_activateInternal(self);
     }
 
     int i = 0;
     if ((char)self_->mode == 2) {
         float t = self_->userControlledTimeFraction;
         if (t < 0.0f) {
-            *(int*)&a1->userControlledTimeFraction = 0;
+            *(int*)&self->userControlledTimeFraction = 0;
         } else if (t > 1.0f) {
-            *(uint32_t*)&a1->userControlledTimeFraction = 0x3f800000;
+            *(uint32_t*)&self->userControlledTimeFraction = 0x3f800000;
         }
     }
 
     self_->checkAtEnd();
 
-    unsigned int v32;
-    float v33;
-    char v35;
-    float v36;
-    self_->computeBeginAndEndLocalTime(a3, &v33, &v36, &v32, (bool*)&v35);
+    unsigned int rangeFlags;
+    float beginTime;
+    char atEndFlag;
+    float endTime;
+    self_->computeBeginAndEndLocalTime(deltaTime, &beginTime, &endTime, &rangeFlags, (bool*)&atEndFlag);
 
     if (*(char*)&self_->atEnd == 0) {
-        float t = v36;
-        Struct_140ae8210_p88* p88 = (Struct_140ae8210_p88*)self_->animationControl;
+        float t = endTime;
+        Struct_140ae8210_p88* animControl = (Struct_140ae8210_p88*)self_->animationControl;
         self_->localTime = t;
-        p88->unk10 = t;
+        animControl->unk10 = t;
     }
 
-    float t0 = v33;
-    __m128 v34[3];
-    self_->computeExtractedMotion((char*)a2, t0, v36, v32, (char*)v34);
+    float t0 = beginTime;
+    __m128 motionPose[3];
+    self_->computeExtractedMotion((char*)context, t0, endTime, rangeFlags, (char*)motionPose);
 
-    __m128 m0 = v34[0];
-    __m128 m1 = v34[1];
-    *(__m128*)&a1->extractedMotion = m0;
-    __m128 m2 = v34[2];
-    *(__m128*)((Struct_140ae8210_a1*)a1)->unkD0 = m2;
-    *(__m128*)((Struct_140ae8210_a1*)a1)->unkC0 = m1;
+    __m128 m0 = motionPose[0];
+    __m128 m1 = motionPose[1];
+    *(__m128*)&self->extractedMotion = m0;
+    __m128 m2 = motionPose[2];
+    *(__m128*)((Struct_140ae8210_a1*)self)->unkD0 = m2;
+    *(__m128*)((Struct_140ae8210_a1*)self)->unkC0 = m1;
 
     if (*(char*)&self_->atEnd == 0) {
-        *(char*)&self_->atEnd = v35;
-        void* ctx = a2->unk18;
+        *(char*)&self_->atEnd = atEndFlag;
+        void* ctx = context->unk18;
         if (!ctx) {
-            ctx = ((Struct_140ae8210_unk00*)a2->unk00)->unk80;
+            ctx = ((Struct_140ae8210_unk00*)context->unk00)->unk80;
         }
-        self_->processCyclicTriggers(t0, v36, v32, (long long)ctx, (long long)a2);
-        if (v32 & 1) {
+        self_->processCyclicTriggers(t0, endTime, rangeFlags, (long long)ctx, (long long)context);
+        if (rangeFlags & 1) {
             if ((char)self_->mode == 2) {
                 goto done;
             }
@@ -181,21 +182,21 @@ extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140
     }
 
     if ((char)self_->mode != 2) {
-        Struct_140ae8210_p88* p88 = (Struct_140ae8210_p88*)self_->animationControl;
-        float delta = a3 * p88->unk5C;
-        void* ctx = a2->unk18;
+        Struct_140ae8210_p88* animControl = (Struct_140ae8210_p88*)self_->animationControl;
+        float delta = deltaTime * animControl->unk5C;
+        void* ctx = context->unk18;
         if (!ctx) {
-            ctx = ((Struct_140ae8210_unk00*)a2->unk00)->unk80;
+            ctx = ((Struct_140ae8210_unk00*)context->unk00)->unk80;
         }
         float curTime = self_->time;
-        self_->processAcyclicTriggers(curTime, curTime + delta, ctx, (char**)a2);
+        self_->processAcyclicTriggers(curTime, curTime + delta, ctx, (char**)context);
         self_->time = delta + self_->time;
 
         if (self_->echos.size > 0) {
             int64_t off = 0;
             do {
                 char* arr = (char*)self_->echos.data;
-                float val = (a3 * ((Struct_140ae8210_arr*)((char*)arr + off))->unk08) + ((Struct_140ae8210_arr*)((char*)arr + off))->unk04;
+                float val = (deltaTime * ((Struct_140ae8210_arr*)((char*)arr + off))->unk08) + ((Struct_140ae8210_arr*)((char*)arr + off))->unk04;
                 ((Struct_140ae8210_arr*)((char*)arr + off))->unk04 = val;
                 if (val <= 0.0f) {
                     --self_->echos.size;
@@ -219,7 +220,7 @@ extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140
     }
 
 done:
-    a1->previousUserControlledTimeFraction = a1->userControlledTimeFraction;
+    self->previousUserControlledTimeFraction = self->userControlledTimeFraction;
 
     Struct_140ae8210_tls2* tls2 = (Struct_140ae8210_tls2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ae8210_cur2* cur2 = (Struct_140ae8210_cur2*)tls2->unk08;

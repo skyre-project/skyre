@@ -12,9 +12,9 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void fillMissingTransforms(unsigned int a, char* b, char* c, char* d);  // 140aecd20
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140ad8720(const void* a1, int idx /* src: GUESS (low) */, hkaSkeleton* skeleton, char* filled /* src: GUESS (medium) */, char* transforms /* src: GUESS (medium) */) {
+extern "C" void sub_140ad8720(const void* source /* src: GUESS (high) */, int idx /* src: GUESS (low) */, hkaSkeleton* skeleton, char* filled /* src: GUESS (medium) */, char* transforms /* src: GUESS (medium) */) {
     long long count = idx;
-    hkString_memCpy(transforms, (char*)a1, (char*)(unsigned long long)(unsigned)(0x30 * idx));
+    hkString_memCpy(transforms, (char*)source, (char*)(unsigned long long)(unsigned)(0x30 * idx));
     if (filled)
         fillMissingTransforms(count, transforms, filled, (char*)skeleton->referencePose.data);
     int n = skeleton->bones.size - (int)count;

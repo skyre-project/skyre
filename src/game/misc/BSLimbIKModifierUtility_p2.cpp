@@ -28,7 +28,7 @@ struct Opaque_140552a10_toPoint__p;
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct bhkCollisionFilter;
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter* self, int layer, u64 mask);  // 14107cb70
 extern "C" void* vtbl_1417fde48[];
 extern "C" __m128 DAT_1418e9d60;

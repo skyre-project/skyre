@@ -351,7 +351,7 @@ extern "C" void hkString_memCpy(void* dst, const void* src, unsigned n);  // 140
 extern "C" float ScaleGainForTimestep(float a1, float a2);  // 140af0820
 extern "C" void hkaSampleAndCombineUtils_scaleTranslations(float scale, char* arr, int count);  // 140bf06e0
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
-extern "C" void hkbFootIkDriver_setup(Struct_140ad42b0* self, char** a2, void* skeleton);
+extern "C" void hkbFootIkDriver_setup(Struct_140ad42b0* self, char** context, void* skeleton);
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int n);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* lifo, char* ptr, int size);  // 140aa3430
 extern "C" char** hkaPose_accessUnsyncedPoseLocalSpace(void* pose);  // 140aa00d0
@@ -365,7 +365,7 @@ extern "C" char* hkaFootPlacementIkSolver_Input_ctor(void* in);  // 140a9dce0
 extern "C" void sub_140acb120(char** a2);
 extern "C" void hkaFootPlacementIkSolver_doFootPlacement(char* solver, void* in, void* out, void* pose);  // 140a9ddf0
 extern "C" void hkVector4_setTransformedPos_a7390(__m128* out, __m128* xf, __m128* in);  // 140aa7390
-extern "C" void hkQuaternion_setSlerp(__m128* out, __m128* from, __m128* a3, float fraction);  // 140aa4ee0
+extern "C" void hkQuaternion_setSlerp(__m128* out, __m128* from, __m128* toQuat, float fraction);  // 140aa4ee0
 extern "C" void hkQuaternion_setMul_a2410(__m128* out, __m128* a, __m128* b);  // 140aa2410
 extern "C" void hkQuaternion_setInverseMul(__m128* out, __m128* a, __m128* b);  // 140ad71f0
 extern "C" float Quaternion_GetRotationAngle(__m128* q);  // 140ad7100
@@ -598,8 +598,8 @@ __forceinline QsT* LocalBone(Pose* p, long long i) {
 
 }  // namespace
 
-extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHolder* a2, char** output /* src: GUESS (medium) */) {
-    Struct_140ad2300_setup* setup = (Struct_140ad2300_setup*)((Struct_140ad2300_unk00_b*)a2->character)->unk50;
+extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHolder* modifier /* src: GUESS (medium) */, char** output /* src: GUESS (medium) */) {
+    Struct_140ad2300_setup* setup = (Struct_140ad2300_setup*)((Struct_140ad2300_unk00_b*)modifier->character)->unk50;
     Struct_140ad2300* legs = (Struct_140ad2300*)(setup->unk40)->unk88;  // v7
     if (self->unk4A)
         return;
@@ -614,14 +614,14 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
 
     void* holder;  // v343
     hkStringPtr_ctor_a76c0(&holder);
-    if (hkbFootIkDriverInfo_isValid(legs, ((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)a2->character)->unk50))->unk20, &holder)) {
+    if (hkbFootIkDriverInfo_isValid(legs, ((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)modifier->character)->unk50))->unk20, &holder)) {
         if (((Struct_140ad2300_a3*)(*output))->unk04 > 0xb && !(0.0f >= ((Struct_140ad2300_a3*)(*output))->unkC8)) {
             void* ray = 0;
             char* rc = *(char**)BSIFootIkRaycastInterfaceDB_pInstanceS;
             if (rc)
-                ray = (*(void* (**)(char*, char*))(*(char**)rc + 8))(rc, (char*)a2->character);
+                ray = (*(void* (**)(char*, char*))(*(char**)rc + 8))(rc, (char*)modifier->character);
             if (!ray) {
-                ray = hkbCharacter_getRaycastInterface((char*)a2->character);
+                ray = hkbCharacter_getRaycastInterface((char*)modifier->character);
                 if (!ray) {
                     hkStringPtr_dtor(&holder, 0, 0);
                     return;
@@ -672,7 +672,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             }
 
             unsigned char keepLocal = self->unk48;  // v24 (bl)
-            Struct_140bb8930* skel = (Struct_140bb8930*)((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)a2->character)->unk50))->unk20;  // v335
+            Struct_140bb8930* skel = (Struct_140bb8930*)((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)modifier->character)->unk50))->unk20;  // v335
             if (!keepLocal) {
                 int cap = self->unk1C & 0x3fffffff;
                 if (cap < (int)nLegs) {
@@ -694,7 +694,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                     } while (--add);
                 }
                 self->unk18 = nLegs;
-                hkbFootIkDriver_setup(self, (char**)a2, skel);
+                hkbFootIkDriver_setup(self, (char**)modifier, skel);
             }
 
             // stack pose on the LIFO allocator
@@ -725,11 +725,11 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             __m128 upMem;  // v334 (address taken)
             __m128 hScale;
             if (legs->unk41) {
-                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)a2->character)->unk50))->unk40))->unk30[0];
+                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)modifier->character)->unk50))->unk40))->unk30[0];
                 __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->unk14))->unk10[0];
                 up = Rot(rq, axis);
             } else {
-                up = *hkbContext_getWorldUpWS((char**)a2);
+                up = *hkbContext_getWorldUpWS((char**)modifier);
             }
             upMem = up;
             {
@@ -748,7 +748,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             }
 
             if (g[6] > 0.0f &&
-                (!((Struct_140ad2300_unk00*)a2->character)->unk38 || ((Struct_140ad2300_a3*)(*output))->unk04 < 0xd || 0.0f >= ((Struct_140ad2300_a3*)(*output))->unkD8)) {
+                (!((Struct_140ad2300_unk00*)modifier->character)->unk38 || ((Struct_140ad2300_a3*)(*output))->unk04 < 0xd || 0.0f >= ((Struct_140ad2300_a3*)(*output))->unkD8)) {
                 __m128 off = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(self->unk40),
                                                        _mm_set_ss(self->unk40), 0),
                                         up);
@@ -757,9 +757,9 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                 *rt = _mm_add_ps(*rt, off);
             }
             if ((int)nLegs > 1 && self->unk49)
-                hkbFootIkDriver_alignWorldFromModelUpWithGroundNormal((char*)self, (char**)a2, &upMem, output, g);
+                hkbFootIkDriver_alignWorldFromModelUpWithGroundNormal((char*)self, (char**)modifier, &upMem, output, g);
             if (legs->unk41) {
-                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)a2->character)->unk50))->unk40))->unk30[0];
+                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)modifier->character)->unk50))->unk40))->unk30[0];
                 __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->unk14))->unk10[0];
                 up = Rot(rq, axis);
                 upMem = up;
@@ -779,7 +779,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                     dst += 3;
                 }
             }
-            hkbFootIkDriver_adjustHipOrientation((char*)self, (char**)a2, output, &pose, &upMem, g);
+            hkbFootIkDriver_adjustHipOrientation((char*)self, (char**)modifier, output, &pose, &upMem, g);
 
             alignas(16) FootIn in;
             hkaFootPlacementIkSolver_Input_ctor(&in);
@@ -813,10 +813,10 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                 in.ankle[2] = src[2];
                 Struct_140ad2300_solver* solver = (Struct_140ad2300_solver*)st->unk20;
                 *(__m128*)solver->unk40 = up;
-                sub_140acb120((char**)a2);
+                sub_140acb120((char**)modifier);
                 alignas(16) FootOut fo;
                 hkaFootPlacementIkSolver_doFootPlacement((char*)st->unk20, &in, &fo, &pose);
-                sub_140acb120((char**)a2);
+                sub_140acb120((char**)modifier);
                 *(__m128*)&st->unk10 = fo.normal;
                 st->unk28 = fo.err;
                 st->unk2C = fo.hit;

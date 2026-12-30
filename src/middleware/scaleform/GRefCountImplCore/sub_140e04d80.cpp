@@ -5,7 +5,7 @@
 extern "C" GFxResourceKey* GFxResourceKey_ctor_06930(unsigned long long* out, long long* obj, unsigned long long v);  // 140d06930
 extern "C" char DAT_1420ce058[];
 
-extern "C" long long sub_140e04d80(GFxGradientData* a1, long long a2) {
-    GFxResourceKey_ctor_06930((unsigned long long*)a2, (long long*)DAT_1420ce058, (unsigned long long)a1);
-    return a2;
+extern "C" long long sub_140e04d80(GFxGradientData* gradientData /* src: GUESS (medium) */, long long keyOut /* src: GUESS (medium) */) {
+    GFxResourceKey_ctor_06930((unsigned long long*)keyOut, (long long*)DAT_1420ce058, (unsigned long long)gradientData);
+    return keyOut;
 }

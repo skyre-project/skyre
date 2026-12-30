@@ -41,21 +41,21 @@ struct Args {
 };
 }
 
-extern "C" long long sub_14117b8c0(unsigned long long* a1) {
+extern "C" long long sub_14117b8c0(unsigned long long* mappingHost /* src: GUESS (low) */) {
     Out o;
     o.v5 = 0;
     o.v6 = 0;
-    (*(void (**)(void*, void*))(*(char**)a1 + 0x70))(a1, &o);
+    (*(void (**)(void*, void*))(*(char**)mappingHost + 0x70))(mappingHost, &o);
     bool ok = BSInputManager_QUsingGamepad((char*)g_Main_ctor_ptr);
     Guard g;
-    g.self = a1;
+    g.self = mappingHost;
     g.out = &o;
     if (ok) {
         g.state = 2;
     } else {
         g.state = 1;
         sub_14117ba40(ControlMap_pInstance, &g);
-        g.self = a1;
+        g.self = mappingHost;
         g.state = 0;
         g.out = &o;
     }
@@ -74,7 +74,7 @@ extern "C" long long sub_14117b8c0(unsigned long long* a1) {
         a.e1m0 = o.v5;
         GFxValue_ObjectInterface_ObjectAddRef((void*)o.v5, &a.e1m0, o.v7);
     }
-    FxValue_AssignAndInvokeCall(a1, "SetButtonMapping", &a);
+    FxValue_AssignAndInvokeCall(mappingHost, "SetButtonMapping", &a);
     CRT_EHVectorDestructorIterator(&a.e0m0, 0x18, 2, GFxValue_Release);
     a.vt = vtbl_14196f398;
     long long result = o.v6 >> 6;

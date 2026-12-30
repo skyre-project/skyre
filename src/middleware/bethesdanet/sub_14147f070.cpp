@@ -17,10 +17,10 @@ extern "C" char DAT_141b21280[];
 extern "C" char DAT_141b212a0[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_14147f070(void* a1) {
+extern "C" void* sub_14147f070(void* source /* src: GUESS (medium) */) {
     Struct_14147f070_r* r = (Struct_14147f070_r*)g_bnet_ModDetails_dtor_pItem(0x18);
     r->unk00 = DAT_141b21280;
-    __m128 v = _mm_loadu_ps((float*)a1);
+    __m128 v = _mm_loadu_ps((float*)source);
     r->unk00 = bnet_std_Functional_SecureSocket_OnConnected_vftable;
     _mm_storeu_ps(&r->unk08, v);
     return r;

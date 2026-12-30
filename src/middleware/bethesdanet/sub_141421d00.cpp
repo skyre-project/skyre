@@ -71,8 +71,8 @@ extern "C" void bnet_AsyncOperation_ctor(void* self);  // 1413744b0
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
 
-extern "C" void* sub_141421d00(void* a1, void** session /* src: GUESS (low) */, void** runner /* src: GUESS (low) */, void* callback /* src: GUESS (low) */) {
-    Struct_141421d00_self* self = (Struct_141421d00_self*)a1;
+extern "C" void* sub_141421d00(void* operation /* src: GUESS (medium) */, void** session /* src: GUESS (low) */, void** runner /* src: GUESS (low) */, void* callback /* src: GUESS (low) */) {
+    Struct_141421d00_self* self = (Struct_141421d00_self*)operation;
     self->unk00 = bnet_Job_vftable;
     self->unk08 = 0;
     self->unk10 = 0;
@@ -102,5 +102,5 @@ extern "C" void* sub_141421d00(void* a1, void** session /* src: GUESS (low) */, 
     self->unk2080 = *runner;
     bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)&self->unk2088);
     self->unk50->unk78 = self->unk20;
-    return a1;
+    return operation;
 }

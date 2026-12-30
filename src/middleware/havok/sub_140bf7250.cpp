@@ -19,20 +19,20 @@ struct Vec {
 };
 }
 
-extern "C" void sub_140bf7250(const Mat* a1, const Vec* a2, Vec* a3) {
-    if (a1->rows != a3->size) {
-        hkVectorN_setSizeAndZeroLast((char*)a3, a1->rows);
+extern "C" void sub_140bf7250(const Mat* matrix /* src: GUESS (medium) */, const Vec* vector /* src: GUESS (medium) */, Vec* result /* src: GUESS (medium) */) {
+    if (matrix->rows != result->size) {
+        hkVectorN_setSizeAndZeroLast((char*)result, matrix->rows);
     }
-    int rem = a1->cols & 3;
-    __m128* dst = a3->data;
-    int rowVecs = (a1->rows + 3) >> 2;
-    int colVecs = a1->cols >> 2;
+    int rem = matrix->cols & 3;
+    __m128* dst = result->data;
+    int rowVecs = (matrix->rows + 3) >> 2;
+    int colVecs = matrix->cols >> 2;
     if (rowVecs > 0) {
         intptr_t stride = rowVecs;
         for (int r = 0; r < rowVecs; ++r) {
             __m128 sum = _mm_setzero_ps();
-            const __m128* v = a2->data;
-            const __m128* m = a1->data + r;
+            const __m128* v = vector->data;
+            const __m128* m = matrix->data + r;
             for (int c = 0; c < colVecs; ++c) {
                 __m128 vc = *v++;
                 __m128 p0 = _mm_mul_ps(_mm_shuffle_ps(vc, vc, 0x00), *m);

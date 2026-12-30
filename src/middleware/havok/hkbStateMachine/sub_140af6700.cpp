@@ -238,14 +238,14 @@ __forceinline bool keepPrevOf(char* self, int p4, char* e) {
 }
 }  // namespace
 
-extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16* buf /* src: GUESS (low) */, int p4, char p5, char p6) {
-    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af6700_unk00*)p2->unk00)->unk58;
+extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* ctx /* src: GUESS (medium) */, Arr16* buf /* src: GUESS (low) */, int eventKey /* src: GUESS (medium) */, char recomputeKeep /* src: GUESS (medium) */, char keepPrevFlag /* src: GUESS (medium) */) {
+    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af6700_unk00*)ctx->unk00)->unk58;
     if (*(char*)&self->isActive == 0) {
-        if (p5 == 0) {
+        if (recomputeKeep == 0) {
             char* e = entryOf((char*)self, (char*)graph, (short*)buf->data);
-            p6 = keepPrevOf((char*)self, p4, e) ? 1 : 0;
+            keepPrevFlag = keepPrevOf((char*)self, eventKey, e) ? 1 : 0;
         }
-        hkbStateMachine_setStateInternal((char*)self, ((Struct_140af6700_data*)buf->data)->unk0C, (unsigned long long)(unsigned char)p6, (void**)p2, false);
+        hkbStateMachine_setStateInternal((char*)self, ((Struct_140af6700_data*)buf->data)->unk0C, (unsigned long long)(unsigned char)keepPrevFlag, (void**)ctx, false);
         return;
     }
 
@@ -363,8 +363,8 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
                     if (hkbStateMachine_isTransitionInAbutmentRange((char*)self, st, e2->unk20) != 0) fire = true;
                 }
                 if (fire) {
-                    unsigned char keep = keepPrevOf((char*)self, p4, (char*)e) ? 1 : 0;
-                    hkbStateMachine_beginTransition(self, p2, (char*)&((Struct_hkbStateMachine_delayedTransitions_data_el_2*)buf->data)[(long long)i], keep != 0);
+                    unsigned char keep = keepPrevOf((char*)self, eventKey, (char*)e) ? 1 : 0;
+                    hkbStateMachine_beginTransition(self, ctx, (char*)&((Struct_hkbStateMachine_delayedTransitions_data_el_2*)buf->data)[(long long)i], keep != 0);
                     return;
                 }
             }
@@ -410,11 +410,11 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
             d[1] = w1;
             d[2] = w2;
             d[3] = w3;
-            unsigned char flag = p6;
-            if (p5 == 0) {
+            unsigned char flag = keepPrevFlag;
+            if (recomputeKeep == 0) {
                 char* base = buf->data;
                 char* e = entryOf((char*)self, (char*)graph, (short*)(base + sofs));
-                flag = keepPrevOf((char*)self, p4, e) ? 1 : 0;
+                flag = keepPrevOf((char*)self, eventKey, e) ? 1 : 0;
             }
             k++;
             sofs += 0x10;
@@ -424,5 +424,5 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
             dofs += 0x18;
         } while (k < buf->size);
     }
-    p2->unk30 = p2->unk30 | 2;
+    ctx->unk30 = ctx->unk30 | 2;
 }

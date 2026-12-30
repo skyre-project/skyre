@@ -10,18 +10,19 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
 // hkBaseObject ctor/dtor-style thunk: set vtable, optional free or TLS-manager dispatch.
-extern "C" hkpMoppNodeMgr* sub_14112a970(hkpMoppNodeMgr* a1, char a2) {
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x10);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpMoppNodeMgr* sub_14112a970(hkpMoppNodeMgr* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    *(void**)self = hkBaseObject_vftable;
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(self, 0x10);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v4 = (w == 0xFFFF) ? 0x10u : (unsigned int)w;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x10u : (unsigned int)w;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(a1, v4);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

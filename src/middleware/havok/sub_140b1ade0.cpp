@@ -47,17 +47,17 @@ struct Rec {
 extern "C" void hkbEventQueue_Reserve(RingBuf* b, int want);  // 140acb130
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* p, long long n, long long m);  // 140aa6960
 
-extern "C" void sub_140b1ade0(hkbEventSequencedData* self, void* a2, long long unusedArg2 /* src: GUESS (low) */, float value /* src: GUESS (low) */, RingBuf* object /* src: GUESS (low) */, int unusedArg5 /* src: GUESS (low) */, int* a7) {
+extern "C" void sub_140b1ade0(hkbEventSequencedData* self, void* payload /* src: GUESS (medium) */, long long unusedArg2 /* src: GUESS (low) */, float value /* src: GUESS (low) */, RingBuf* object /* src: GUESS (low) */, int unusedArg5 /* src: GUESS (low) */, int* cursor /* src: GUESS (medium) */) {
     int size = self->events.size;
-    if (size && *a7 < size) {
+    if (size && *cursor < size) {
         do {
             char* arr = (char*)self->events.data;
-            long long off = (long long)*a7 << 5;
+            long long off = (long long)*cursor << 5;
             if (value < ((Struct_140b1ade0_arr*)((char*)arr + off))->unk18)
                 break;
             Rec rec;
             rec.z = 0;
-            rec.p = a2;
+            rec.p = payload;
             int innerIndex = *(int*)(arr + off);
             Struct_140b1ade0_src* src = (Struct_140b1ade0_src*)object->src;
             if (src) {
@@ -79,7 +79,7 @@ extern "C" void sub_140b1ade0(hkbEventSequencedData* self, void* a2, long long u
             *dst = rec;
             ++object->head;
             ++object->count;
-            ++*a7;
-        } while (*a7 < size);
+            ++*cursor;
+        } while (*cursor < size);
     }
 }

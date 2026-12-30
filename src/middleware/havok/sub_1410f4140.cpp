@@ -8,10 +8,10 @@ extern "C" float DAT_141a3ebd0;
 extern "C" float DAT_141a979b0;
 
 struct Opaque_1410f4140_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" float sub_1410f4140(Opaque_1410f4140_a1* a1) {
-    float r = hkgpConvexHull_getVolume(a1);
+extern "C" float sub_1410f4140(Opaque_1410f4140_a1* hull /* src: GUESS (high) */) {
+    float r = hkgpConvexHull_getVolume(hull);
     float p = crt_powf(r, DAT_141a3ebd0);
     float t = p * DAT_141a979b0;
-    float d = hkgpConvexHull_getSurfaceArea(a1);
+    float d = hkgpConvexHull_getSurfaceArea(hull);
     return t / d;
 }

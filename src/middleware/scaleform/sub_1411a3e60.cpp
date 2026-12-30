@@ -30,8 +30,8 @@ extern "C" char DAT_141ab94c8[];
 extern "C" char DAT_141ab9430[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_1411a3e60(Struct_1411a3e60_self* a1) {
-    Struct_1411a3e60_self* self = a1;
+extern "C" void* sub_1411a3e60(Struct_1411a3e60_self* target /* src: GUESS (low) */) {
+    Struct_1411a3e60_self* self = target;
     void** unk30 = (void**)self->unk30;
     self->unk00 = DAT_141ab94c8;
     if (unk30 && self->unk28) {

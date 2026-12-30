@@ -91,6 +91,7 @@ extern "C" char DAT_1419f64a8[];
 extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_141864da0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b87160(hkpDynamicsContactMgr* manager, long long body, hkpConstraintOwner* constraintOwner, __m128* velWorld) {
     void* result = manager->getConstraintInstance();
     hkpConstraintInstance* instance = (hkpConstraintInstance*)result;
@@ -104,12 +105,12 @@ extern "C" void* sub_140b87160(hkpDynamicsContactMgr* manager, long long body, h
             unk08->unk08 = timeStamp;
             Value->unk08 = (unsigned long long)&unk08->unk10;
         }
-        __m128 v12 = *velWorld;
+        __m128 velVec = *velWorld;
         if ((long long)instance->entities[0] == body)
-            v12 = _mm_xor_ps(v12, *(__m128*)kMask_AllS);
+            velVec = _mm_xor_ps(velVec, *(__m128*)kMask_AllS);
         Struct_140b87160_p* p = (Struct_140b87160_p*)hkpConstraintInstance_FindModifierAtom(instance, 0x1D);
         if (p) {
-            *(__m128*)&p->unk30 = v12;
+            *(__m128*)&p->unk30 = velVec;
         } else {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mm = tls->heap;
@@ -118,7 +119,7 @@ extern "C" void* sub_140b87160(hkpDynamicsContactMgr* manager, long long body, h
                 rec->unk00 = 0x1D;
                 rec->unk10 = 0x40;
             }
-            *(__m128*)((Struct_140b87160_rec_2*)rec)->unk30 = v12;
+            *(__m128*)((Struct_140b87160_rec_2*)rec)->unk30 = velVec;
             hkpWorldConstraintUtil_addModifier(instance, (long long*)constraintOwner, (short*)rec);
         }
         result = TlsGetValue(hkMonitorStream_m_instance);

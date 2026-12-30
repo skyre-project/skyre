@@ -36,22 +36,22 @@ extern "C" void*     EffectSetting_ctor(void*);  // 140149d30
 extern "C" void      EffectSetting_SetEffectName(void*, void*);  // 14014b150
 extern "C" TESDataHandler* DAT_14219ded8;
 
-extern "C" void* sub_14014d6e0(unsigned param_1, void* file /* src: GUESS (medium) */, void* param_3, unsigned param_4,
+extern "C" void* sub_14014d6e0(unsigned formId /* src: GUESS (low) */, void* file /* src: GUESS (medium) */, void* effectName /* src: GUESS (low) */, unsigned param_4,
                                unsigned param_5, unsigned param_6, int param_7, unsigned param_8,
                                unsigned param_9, unsigned param_10, unsigned param_11,
                                unsigned param_12, unsigned param_13) {
     void* obj = 0;
-    if (TESForm_GetFormByNumericID(param_1) == 0) {
+    if (TESForm_GetFormByNumericID(formId) == 0) {
         try {
             void* mem = MMAlloc(0x198);
             Struct_14014d6e0_p* p = (Struct_14014d6e0_p*)(mem ? (char*)EffectSetting_ctor(mem) : 0);
 
             void** vt = (void**)p->unk00;
-            ((void (*)(void*, unsigned, int))vt[0x1c0 / 8])(p, param_1, 1);
+            ((void (*)(void*, unsigned, int))vt[0x1c0 / 8])(p, formId, 1);
             ((void (*)(void*, void*))vt[0x198 / 8])(p, file);
 
             p->unk68 = param_9;
-            EffectSetting_SetEffectName(p, param_3);
+            EffectSetting_SetEffectName(p, effectName);
             p->unk6C = param_5;
             p->unkC4 = param_6;
             p->unkE0 = param_7;

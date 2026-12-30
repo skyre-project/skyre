@@ -11,13 +11,13 @@ extern "C" int* crt_errno(void);  // 1415a986a
 extern "C" int fflush_a99a8(void* f);  // 1415a99a8
 extern "C" size_t fread_a99c6(void* buf, size_t size, size_t count, void* f);  // 1415a99c6
 
-extern "C" unsigned int sub_140eaaa30(GFILEFile* self /* src: GUESS (medium) */, Opaque_140eaaa30_a2* a2, int numBytes /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140eaaa30(GFILEFile* self /* src: GUESS (medium) */, Opaque_140eaaa30_a2* readBuf /* src: GUESS (medium) */, int numBytes /* src: GUESS (medium) */) {
     s64 n = numBytes;
     if (self->unk30 > 1)
         fflush_a99a8(self->unk20);
     Opaque_140eaaa30_f* f = (Opaque_140eaaa30_f*)(self->unk20);
     self->unk30 = 1;
-    size_t r = fread_a99c6(a2, 1, n, f);
+    size_t r = fread_a99c6(readBuf, 1, n, f);
     unsigned int result = r;
     if ((int)r < (int)n) {
         int unk2C;

@@ -4,13 +4,13 @@
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1412d6d00(void* a1) {
-    if (a1) {
-        (*(void (**)(void*, int))(*(char**)a1 + 0))(a1, 0);
+extern "C" void sub_1412d6d00(void* self /* src: GUESS (high) */) {
+    if (self) {
+        (*(void (**)(void*, int))(*(char**)self + 0))(self, 0);
         if (g_bnet_ModDetails_dtor_pItem) {
             void* fn = g_bnet_ModDetails_dtor_ptr;
             if (fn)
-                ((void (*)(void*))fn)(a1);
+                ((void (*)(void*))fn)(self);
         }
     }
 }

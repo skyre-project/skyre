@@ -15,16 +15,17 @@ static_assert(sizeof(Struct_140e1a9a0_p) == 0x20, "Struct_140e1a9a0_p layout");
 extern "C" __int64 GFxGlyphPathIterator_GArrayUnsafeLH_POD_readPathHeader(void* self);  // 140e1f980
 extern "C" void GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(void* self, unsigned int value);  // 140e1d6e0
 
-extern "C" __int64 sub_140e1a9a0(Struct_140e1a9a0_p* a1, int a2, void* a3) {
-    Struct_140e1a9a0_p* p = a1;
-    unsigned int v3 = p->unk1C + 8 * a2 + 4;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140e1a9a0(Struct_140e1a9a0_p* pathData /* src: GUESS (medium) */, int glyphIndex /* src: GUESS (medium) */, void* reader /* src: GUESS (medium) */) {
+    Struct_140e1a9a0_p* p = pathData;
+    unsigned int entryOffset = p->unk1C + 8 * glyphIndex + 4;
     unsigned char* base = *(unsigned char**)(p->unk10);
-    unsigned int v = base[v3 + 3];
-    v = (v << 8) | base[v3 + 2];
-    v = (v << 8) | base[v3 + 1];
-    v = (v << 8) | base[v3];
-    GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(a3, v);
-    Struct_140e1a9a0* q = (Struct_140e1a9a0*)a3;
+    unsigned int v = base[entryOffset + 3];
+    v = (v << 8) | base[entryOffset + 2];
+    v = (v << 8) | base[entryOffset + 1];
+    v = (v << 8) | base[entryOffset];
+    GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(reader, v);
+    Struct_140e1a9a0* q = (Struct_140e1a9a0*)reader;
     unsigned char* buf = *(unsigned char**)(q->unk00);
     unsigned int off = q->unk08;
     unsigned int c = buf[off];
@@ -38,5 +39,5 @@ extern "C" __int64 sub_140e1a9a0(Struct_140e1a9a0_p* a1, int a2, void* a3) {
     }
     q->unk1C = dx;
     q->unk08 += r8;
-    return GFxGlyphPathIterator_GArrayUnsafeLH_POD_readPathHeader(a3);
+    return GFxGlyphPathIterator_GArrayUnsafeLH_POD_readPathHeader(reader);
 }

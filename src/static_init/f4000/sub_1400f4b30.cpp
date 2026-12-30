@@ -52,8 +52,8 @@ extern "C" int sub_1400f4b30(void) {
         crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
       }
     }
-    long long* v4 = (long long*)&DAT_1433510e8;
-    BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)directionPassThrough, (long long*)&v4);
+    long long* factorySlot = (long long*)&DAT_1433510e8;
+    BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)directionPassThrough, (long long*)&factorySlot);
     DAT_1433510e8 = AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectionPassThrough_vftable;
     MovementAgent_RegisterSaveType(5, directionPassThrough);
     return crt_atexit(dtor_1417b7590);

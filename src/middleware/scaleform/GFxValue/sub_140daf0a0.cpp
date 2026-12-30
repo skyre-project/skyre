@@ -11,9 +11,9 @@ struct Struct_140daf0a0_a3 {
 };
 static_assert(sizeof(Struct_140daf0a0_a3) == 0x28, "Struct_140daf0a0_a3 layout");
 }
-extern "C" long long sub_140daf0a0(GASEnvironment* environment /* src: GUESS (medium) */, GASObject* a2, Struct_140daf0a0_a3* a3) {
-    char* p = (char*)&a2->objectInterfaceVtable;
+extern "C" long long sub_140daf0a0(GASEnvironment* environment /* src: GUESS (medium) */, GASObject* targetObject /* src: GUESS (medium) */, Struct_140daf0a0_a3* outputPair /* src: GUESS (medium) */) {
+    char* p = (char*)&targetObject->objectInterfaceVtable;
     char** slot = (char**)&environment->StringContext_pContext;
-    (*(void (**)(void*, void*, void*, void*))(*(char**)p + 0x58))(p, slot, *slot + 0x418, a3);
-    return (*(long long (**)(void*, void*, void*, void*))(*(char**)p + 0x58))(p, slot, *slot + 0x420, &a3->unk20);
+    (*(void (**)(void*, void*, void*, void*))(*(char**)p + 0x58))(p, slot, *slot + 0x418, outputPair);
+    return (*(long long (**)(void*, void*, void*, void*))(*(char**)p + 0x58))(p, slot, *slot + 0x420, &outputPair->unk20);
 }

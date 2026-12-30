@@ -33,11 +33,11 @@ extern "C" char* GFxDrawTextManager_TextParams_ctor(char* self);  // 141180760
 extern "C" void* UI_Text_assign(char* self, char* other);  // 1415f44e0
 extern "C" char DAT_141b59f80[];
 
-// Copies/initialises a range of 0xE8-byte UI_Text records from a1..a2 into a3; returns the advanced dest.
-extern "C" char* sub_14013dc00(char* a1, char* a2, char* a3) {
-    char* i = a1;
-    Struct_14013dc00_rbx* rbx = (Struct_14013dc00_rbx*)a3;
-    for (; i != a2; i += 0xE8) {
+// Copies/initialises a range of 0xE8-byte UI_Text records from srcBegin..a2 into dstBegin; returns the advanced dest.
+extern "C" char* sub_14013dc00(char* srcBegin /* src: GUESS (medium) */, char* srcEnd /* src: GUESS (medium) */, char* dstBegin /* src: GUESS (medium) */) {
+    char* i = srcBegin;
+    Struct_14013dc00_rbx* rbx = (Struct_14013dc00_rbx*)dstBegin;
+    for (; i != srcEnd; i += 0xE8) {
         UI_element_ctor_2ddc0((char*)rbx, i);
         *(void**)rbx = UI_Text_vftable;
         rbx->unk68 = 0;

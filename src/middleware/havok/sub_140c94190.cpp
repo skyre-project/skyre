@@ -35,8 +35,9 @@ inline __m128 cross(__m128 a, __m128 b) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int64_t sub_140c94190(__m128* ptsA /* src: GUESS (low) */, float value0 /* src: GUESS (low) */, __m128* ptsB /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, __m128* outManifold /* src: GUESS (low) */) {
-    __m128 v7 = *ptsB;
+    __m128 startB = *ptsB;
     __m128 directionA = _mm_sub_ps(ptsA[1], *ptsA);
     __m128 directionB = _mm_sub_ps(ptsB[1], *ptsB);
     __m128 farA = *ptsA;
@@ -52,7 +53,7 @@ extern "C" int64_t sub_140c94190(__m128* ptsA /* src: GUESS (low) */, float valu
         directionA = _mm_xor_ps(directionA, signs);
     }
     int index = 0;
-    __m128 startDifference = _mm_sub_ps(v7, nearA);
+    __m128 startDifference = _mm_sub_ps(startB, nearA);
     float projectionB = dot3(_mm_mul_ps(startDifference, directionB));
     float projectionA = dot3(_mm_mul_ps(startDifference, directionA));
     float projectionValueA = projectionA;
@@ -171,12 +172,12 @@ L20:
                         clippedB = _mm_add_ps(clippedB, _mm_mul_ps(splat(fractionOnB * inverseLengthB), directionB));
                     __m128 manifoldDifference = _mm_sub_ps(nearA, clippedB);
                     __m128 manifoldSquares = _mm_mul_ps(manifoldDifference, manifoldDifference);
-                    float v72 = dot3(manifoldSquares);
+                    float dotSq = dot3(manifoldSquares);
                     float lm = radiusSum + cursor[1].m128_f32[3];
-                    if (v72 < (lm * lm)) {
+                    if (dotSq < (lm * lm)) {
                         cursor[1] = manifoldDifference;
-                        float manifoldLength = sqrtf(v72);
-                        if (v72 <= 0.00000011920929f)
+                        float manifoldLength = sqrtf(dotSq);
+                        if (dotSq <= 0.00000011920929f)
                             cursor[1] = outManifold[1];
                         else
                             cursor[1] = normalize(manifoldDifference);

@@ -13,8 +13,9 @@ static_assert(sizeof(Struct_140ab0490_a1) == 0x10, "Struct_140ab0490_a1 layout")
 extern "C" unsigned long long hkClassMember_getStructClass(char* a);  // 140ab1030
 extern "C" void hkClassMemberAccessor_ctor_b0190(void* a, void* b, void* c, void* d);  // 140ab0190
 
-extern "C" long long sub_140ab0490(hkClassMemberAccessor* self, long long a2, long long name) {
-    unsigned long long v6 = hkClassMember_getStructClass((char*)self->member);
-    hkClassMemberAccessor_ctor_b0190((void*)a2, self->address, (void*)v6, (void*)name);
-    return a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140ab0490(hkClassMemberAccessor* self, long long dest /* src: GUESS (medium) */, long long name) {
+    unsigned long long structClass = hkClassMember_getStructClass((char*)self->member);
+    hkClassMemberAccessor_ctor_b0190((void*)dest, self->address, (void*)structClass, (void*)name);
+    return dest;
 }

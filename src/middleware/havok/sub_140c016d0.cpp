@@ -21,6 +21,7 @@ extern "C" char DAT_1419e4460[];
 extern "C" char DAT_14325b2a0[];
 
 struct Opaque_140c016d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c016d0(char* key /* src: GUESS (medium) */, Opaque_140c016d0_a2* table /* src: GUESS (medium) */) {
     int r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, key, 0);
     long long result = r;
@@ -32,10 +33,10 @@ extern "C" long long sub_140c016d0(char* key /* src: GUESS (medium) */, Opaque_1
         int rr = hkString_strCmp(p, str_hkpConstraintInstance);
         result = rr;
         if (rr == 0) {
-            char* v6 = hkClass_getDeclaredMember(key, (char*)(long long)(rr + 2));
+            char* memberFlags = hkClass_getDeclaredMember(key, (char*)(long long)(rr + 2));
             Struct_140c016d0_r19* r19 = (Struct_140c016d0_r19*)hkClass_getMember_b19d0(hkClassMemberClass, 4);
             result = (long long)r19;
-            *(v6 + r19->unk1E) = 0x19;
+            *(memberFlags + r19->unk1E) = 0x19;
         }
     }
     return result;

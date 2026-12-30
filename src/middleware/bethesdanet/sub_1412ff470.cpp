@@ -26,31 +26,32 @@ extern "C" __int64 sub_1412ff470(__int64 a1, __int64* a2);
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1412ff470(__int64 a1, __int64* root /* src: GUESS (low) */) {
-    __int64* v2 = root;
+    __int64* parent = root;
     Struct_1412ff470_i* i = (Struct_1412ff470_i*)root;
     __int64 result = 0;
     while (!*(char*)&i->unk19) {
         result = sub_1412ff470(a1, (__int64*)((__int64*)i)[2]);
         i = (Struct_1412ff470_i*)*(__int64*)i;
-        volatile Struct_1412ff470_v6* v6 = (Struct_1412ff470_v6*)v2[6];
-        if (v6) {
-            volatile long* rc = (volatile long*)&v6->unk08;
+        volatile Struct_1412ff470_v6* control = (Struct_1412ff470_v6*)parent[6];
+        if (control) {
+            volatile long* rc = (volatile long*)&control->unk08;
             result = (unsigned int)_InterlockedExchangeAdd(rc, 0xFFFFFFFF);
             if ((int)result == 1) {
-                (*(void (**)(void*))(*(char**)v6))((void*)v6);
-                volatile long* wc = (volatile long*)&v6->unk0C;
+                (*(void (**)(void*))(*(char**)control))((void*)control);
+                volatile long* wc = (volatile long*)&control->unk0C;
                 result = (unsigned int)_InterlockedExchangeAdd(wc, 0xFFFFFFFF);
                 if ((int)result == 1)
-                    result = (*(__int64 (**)(void*))(*(char**)v6 + 8))((void*)v6);
+                    result = (*(__int64 (**)(void*))(*(char**)control + 8))((void*)control);
             }
         }
         if (g_bnet_ModDetails_dtor_pItem) {
             void* fn = g_bnet_ModDetails_dtor_ptr;
             if (fn)
-                result = ((__int64 (*)(void*))fn)(v2);
+                result = ((__int64 (*)(void*))fn)(parent);
         }
-        v2 = (__int64*)i;
+        parent = (__int64*)i;
     }
     return result;
 }

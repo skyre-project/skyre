@@ -32,7 +32,7 @@ struct TmpStr {
 };
 }
 
-extern "C" void* sub_141430dc0(void** a1, void* a2, int* formatPtr /* src: GUESS (medium) */, const wchar_t* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_141430dc0(void** out /* src: GUESS (medium) */, void* session /* src: GUESS (medium) */, int* formatPtr /* src: GUESS (medium) */, const wchar_t* callback /* src: GUESS (medium) */) {
     void* memory = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
     const char* formatName = bnet_Legal_GetFormatName(*formatPtr);
     void* listDocumentsRequest;
@@ -56,9 +56,9 @@ extern "C" void* sub_141430dc0(void** a1, void* a2, int* formatPtr /* src: GUESS
                                           "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                           "Appending FixedString with nullptr");
         }
-        listDocumentsRequest = bnet_Legal_ListDocumentsRequest_ctor_242a0(memory, a2, t.v, callback);
+        listDocumentsRequest = bnet_Legal_ListDocumentsRequest_ctor_242a0(memory, session, t.v, callback);
     }
-    *a1 = listDocumentsRequest;
-    a1[1] = (void*)bnet_DeleteObject_a41f0;
-    return a1;
+    *out = listDocumentsRequest;
+    out[1] = (void*)bnet_DeleteObject_a41f0;
+    return out;
 }

@@ -16,17 +16,18 @@ extern "C" void* hkbContext_getWorld(void* a);  // 140acae70
 extern "C" void hkpWorld_lock(void* a);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
-extern "C" void* sub_140b06080(hkbCharacterControllerModifier* a1, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b06080(hkbCharacterControllerModifier* self /* src: GUESS (high) */, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     void* result = hkbContext_getWorld(context);
     if (result) {
-        void* v5 = hkbContext_getWorld(context);
-        hkpWorld_lock(v5);
+        void* lockWorld = hkbContext_getWorld(context);
+        hkpWorld_lock(lockWorld);
         Struct_140b06080_p* p = (Struct_140b06080_p*)hkbContext_getWorld(context);
         __m128 v = *(__m128*)&p->unk20;
-        (*(__m128*)&a1->gravity.x) = v;
-        void* v8 = hkbContext_getWorld(context);
-        hkpWorld_unlock((char*)v8);
+        (*(__m128*)&self->gravity.x) = v;
+        void* unlockWorld = hkbContext_getWorld(context);
+        hkpWorld_unlock((char*)unlockWorld);
     }
-    a1->isInitialVelocityAdded = 0;
+    self->isInitialVelocityAdded = 0;
     return result;
 }

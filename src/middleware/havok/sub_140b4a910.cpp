@@ -11,16 +11,16 @@ struct Struct_140b4a910_a1 {
 };
 static_assert(sizeof(Struct_140b4a910_a1) == 0x68, "Struct_140b4a910_a1 layout");
 }
-extern "C" long long sub_140b4a910(hkpTriSampledHeightFieldCollection* a1, void* a2, int a3) {
-    int edi = a3 - 0x60;
-    hkpSampledHeightFieldShape* obj = a1->heightfield;
-    long long v = ((long long (*)(void*, void*, int))(*(hkpSampledHeightFieldShape_vtbl**)obj)->calcSizeForSpu)(obj, a2, edi);
+extern "C" long long sub_140b4a910(hkpTriSampledHeightFieldCollection* shape /* src: GUESS (medium) */, void* spuIn /* src: GUESS (medium) */, int spuBudget /* src: GUESS (medium) */) {
+    int edi = spuBudget - 0x60;
+    hkpSampledHeightFieldShape* obj = shape->heightfield;
+    long long v = ((long long (*)(void*, void*, int))(*(hkpSampledHeightFieldShape_vtbl**)obj)->calcSizeForSpu)(obj, spuIn, edi);
     if ((int)v < 0 || (int)v > edi)
         return -1;
-    if ((char*)a1->heightfield == (char*)((Struct_140b4a910_a1*)a1)->unk60) {
-        a1->childSize = 0;
+    if ((char*)shape->heightfield == (char*)((Struct_140b4a910_a1*)shape)->unk60) {
+        shape->childSize = 0;
         return v + 0x60;
     }
-    a1->childSize = v;
+    shape->childSize = v;
     return 0x60;
 }

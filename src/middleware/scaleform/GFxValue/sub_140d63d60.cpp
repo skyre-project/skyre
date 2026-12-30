@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_140d63d60_unk00) == 0xD0, "Struct_140d63d60_unk00 la
 extern "C" void GFxASCharacter_AddToPlayList(void* self, void* p);  // 140d31170
 extern "C" void GFxASCharacter_ModifyOptimizedPlayList_599d0(void* self, void* p);  // 140d599d0
 
-extern "C" int sub_140d63d60(GFxSprite* a1, int a2) {
-    GFxSprite* self = a1;
-    if (a2) {
-        if (a2 > 0) {
+extern "C" int sub_140d63d60(GFxSprite* sprite /* src: GUESS (low) */, int modeFlag /* src: GUESS (low) */) {
+    GFxSprite* self = sprite;
+    if (modeFlag) {
+        if (modeFlag > 0) {
             void* obj = (*(void* (**)(void*, int))((*(Struct_140d63d60_unk00**)self))->unkC8)(self, 0);
             if (obj) {
                 unsigned char r = (*(unsigned char (**)(void*))(*(char**)obj + 0x1B0))(obj);

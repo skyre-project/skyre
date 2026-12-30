@@ -222,7 +222,7 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
     Ref lastSpeakerRef;
     Struct_1405ef4c0_v9* speakerActor;
     bool started = false;
-    unsigned lastSpeakerHandle, v55, v56;
+    unsigned lastSpeakerHandle, oldSpeakerHandle, speakerHandle;
     char tmp[8];
     TESTopic* topicFamily;
     unsigned char flagCopy;
@@ -238,8 +238,8 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
         if (((char*)lastSpeakerActor) != (char*)speakerActor) {
             TESTopicInfo* b = (TESTopicInfo*)(*(char**)&MenuTopicManager_pInstance->lastTopicInfo);
             if (b) {
-                v55 = *((Actor*)lastSpeakerActor)->GetActorHandle((unsigned*)tmp);
-                b->NotifyTopicInfoChanged(1, (Opaque_1403f2bb0_topicKey*)&v55, true);
+                oldSpeakerHandle = *((Actor*)lastSpeakerActor)->GetActorHandle((unsigned*)tmp);
+                b->NotifyTopicInfoChanged(1, (Opaque_1403f2bb0_topicKey*)&oldSpeakerHandle, true);
                 MenuTopicManager_pInstance->lastTopicInfo = 0;
             }
         }
@@ -273,11 +273,11 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
     }
 
     if (!speakerRef || (speakerRef->_refCount & 0x3ff) != 0) {
-        CreateRefHandle(&v56, speakerRef);
+        CreateRefHandle(&speakerHandle, speakerRef);
     } else {
-        v56 = BSUntypedPointerHandle_16_10_hNull;
+        speakerHandle = BSUntypedPointerHandle_16_10_hNull;
     }
-    this->speaker = v56;
+    this->speaker = speakerHandle;
     BGSStoryTeller_BuildDialogueMenuTopicArrays(BGSStoryTeller_pInstance, 0, 0);
     BGSStoryTeller_BuildDialogueMenuTopicArrays(BGSStoryTeller_pInstance, 1, 0);
 

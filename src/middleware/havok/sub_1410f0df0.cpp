@@ -5,7 +5,7 @@ extern "C" long long hkGeometryProcessing_CalcPrincipalAxes(long long, void*, vo
 struct Opaque_1410f0df0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410f0df0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410f0df0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_1410f0df0(long long a1, Opaque_1410f0df0_a2* matrix /* src: GUESS (medium) */, Opaque_1410f0df0_a3* axes /* src: GUESS (medium) */, Opaque_1410f0df0_a4* diagonal /* src: GUESS (medium) */, long long a5) {
-    hkGeometryProcessing_CalcPrincipalAxes(a1, matrix, axes, diagonal, a5);
-    return a1;
+extern "C" long long sub_1410f0df0(long long diagOk /* src: GUESS (medium) */, Opaque_1410f0df0_a2* matrix /* src: GUESS (medium) */, Opaque_1410f0df0_a3* axes /* src: GUESS (medium) */, Opaque_1410f0df0_a4* diagonal /* src: GUESS (medium) */, long long axisZ /* src: GUESS (medium) */) {
+    hkGeometryProcessing_CalcPrincipalAxes(diagOk, matrix, axes, diagonal, axisZ);
+    return diagOk;
 }

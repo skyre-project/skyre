@@ -31,19 +31,19 @@ struct MeshData {
 };
 }  // namespace
 
-extern "C" void sub_141086bf0(__m128* a1, __m128* mat /* src: GUESS (medium) */) {
+extern "C" void sub_141086bf0(__m128* shapeState /* src: GUESS (low) */, __m128* mat /* src: GUESS (medium) */) {
     uint32_t i = 0;
-    a1[3] = mat[0];
-    a1[4] = mat[1];
-    a1[5] = mat[2];
-    a1[6] = mat[3];
-    MeshData* mesh = (MeshData*)((Struct_141086bf0_a1*)a1)->unk98;
-    ((Struct_141086bf0_a1*)a1)->unk90 = ((Struct_141086bf0_a1*)a1)->unkA0;
-    a1[7] = kVec4_3p40282e38_3p40282e38_3p40282e38_0;
-    a1[8] = kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0;
+    shapeState[3] = mat[0];
+    shapeState[4] = mat[1];
+    shapeState[5] = mat[2];
+    shapeState[6] = mat[3];
+    MeshData* mesh = (MeshData*)((Struct_141086bf0_a1*)shapeState)->unk98;
+    ((Struct_141086bf0_a1*)shapeState)->unk90 = ((Struct_141086bf0_a1*)shapeState)->unkA0;
+    shapeState[7] = kVec4_3p40282e38_3p40282e38_3p40282e38_0;
+    shapeState[8] = kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0;
     if (mesh->numVerts > 0) {
         do {
-            MeshData* m = (MeshData*)((Struct_141086bf0_a1*)a1)->unk98;
+            MeshData* m = (MeshData*)((Struct_141086bf0_a1*)shapeState)->unk98;
             float* v = m->verts + i * 3;
             __m128 pt;
             pt.m128_f32[0] = v[0];
@@ -52,12 +52,12 @@ extern "C" void sub_141086bf0(__m128* a1, __m128* mat /* src: GUESS (medium) */)
             pt.m128_i32[3] = 0;
             __m128 tmp = _mm_shuffle_ps(pt, pt, 0xD2);
             tmp = _mm_move_ss(tmp, _mm_set_ss(z));
-            pt = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), a1[10]);
+            pt = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), shapeState[10]);
             __m128 xformed;
             hkVector4_setTransformedPos_a71c0(&xformed, mat, &pt);
             ++i;
-            a1[7] = _mm_min_ps(a1[7], xformed);
-            a1[8] = _mm_max_ps(a1[8], xformed);
-        } while (i < ((MeshData*)((Struct_141086bf0_a1*)a1)->unk98)->numVerts);
+            shapeState[7] = _mm_min_ps(shapeState[7], xformed);
+            shapeState[8] = _mm_max_ps(shapeState[8], xformed);
+        } while (i < ((MeshData*)((Struct_141086bf0_a1*)shapeState)->unk98)->numVerts);
     }
 }

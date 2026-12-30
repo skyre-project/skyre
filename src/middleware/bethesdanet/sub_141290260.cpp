@@ -5,6 +5,7 @@
 extern "C" void bnet_UserRegistry_FindSession(void* out, void* a);  // 141306f00
 extern "C" const char* bnet_Session_GetTextOf30_Locked_089d0(long long p);  // 1413089d0
 extern "C" char DAT_141b58020[];
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" const char* sub_141290260(void* a) {
     struct Str {
         long long p;
@@ -16,23 +17,23 @@ extern "C" const char* sub_141290260(void* a) {
         volatile long rc2;
     };
     Str s;
-    const char* v0;
-    Obj* v1;
+    const char* sessionText;
+    Obj* refBlock;
     try {
         bnet_UserRegistry_FindSession(&s, a);
         if (s.p)
-            v0 = bnet_Session_GetTextOf30_Locked_089d0(s.p);
+            sessionText = bnet_Session_GetTextOf30_Locked_089d0(s.p);
         else
-            v0 = str_Empty_19;
-        v1 = (Obj*)s.rc;
-        if (v1) {
-            if (_InterlockedExchangeAdd(&v1->rc1, -1) == 1) {
-                (*(void (**)(void*))(*(char**)v1))(v1);
-                if (_InterlockedExchangeAdd(&v1->rc2, -1) == 1)
-                    (*(void (**)(void*))(*(char**)v1 + 8))(v1);
+            sessionText = str_Empty_19;
+        refBlock = (Obj*)s.rc;
+        if (refBlock) {
+            if (_InterlockedExchangeAdd(&refBlock->rc1, -1) == 1) {
+                (*(void (**)(void*))(*(char**)refBlock))(refBlock);
+                if (_InterlockedExchangeAdd(&refBlock->rc2, -1) == 1)
+                    (*(void (**)(void*))(*(char**)refBlock + 8))(refBlock);
             }
         }
-        return v0;
+        return sessionText;
     } catch (...) {
         throw;
     }

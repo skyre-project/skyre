@@ -25,7 +25,7 @@ inline void swap32(Rec32* a, Rec32* b) {
 }
 }  // namespace
 
-extern "C" void sub_140e8c4a0(char* a1, unsigned long long lo, unsigned long long hi, CmpFn cmp) {
+extern "C" void sub_140e8c4a0(char* elements /* src: GUESS (medium) */, unsigned long long lo, unsigned long long hi, CmpFn cmp) {
     if (hi - lo < 2) return;
 
     unsigned long long stack[80];
@@ -36,22 +36,22 @@ extern "C" void sub_140e8c4a0(char* a1, unsigned long long lo, unsigned long lon
             unsigned long long i = lo + 1;
             unsigned long long j = hi - 1;
             unsigned long long mid = (long long)(hi - lo) / 2 + lo;
-            swap32(elem(a1, lo), elem(a1, mid));
-            if (cmp(elem(a1, j), elem(a1, i))) swap32(elem(a1, j), elem(a1, i));
-            if (cmp(elem(a1, lo), elem(a1, i))) swap32(elem(a1, lo), elem(a1, i));
-            if (cmp(elem(a1, j), elem(a1, lo))) swap32(elem(a1, j), elem(a1, lo));
+            swap32(elem(elements, lo), elem(elements, mid));
+            if (cmp(elem(elements, j), elem(elements, i))) swap32(elem(elements, j), elem(elements, i));
+            if (cmp(elem(elements, lo), elem(elements, i))) swap32(elem(elements, lo), elem(elements, i));
+            if (cmp(elem(elements, j), elem(elements, lo))) swap32(elem(elements, j), elem(elements, lo));
 
             for (;;) {
                 do {
                     ++i;
-                } while (cmp(elem(a1, i), elem(a1, lo)));
+                } while (cmp(elem(elements, i), elem(elements, lo)));
                 do {
                     --j;
-                } while (cmp(elem(a1, lo), elem(a1, j)));
+                } while (cmp(elem(elements, lo), elem(elements, j)));
                 if ((long long)i > (long long)j) break;
-                swap32(elem(a1, i), elem(a1, j));
+                swap32(elem(elements, i), elem(elements, j));
             }
-            swap32(elem(a1, lo), elem(a1, j));
+            swap32(elem(elements, lo), elem(elements, j));
 
             bool left = (long long)(j - lo) <= (long long)(hi - i);
             unsigned long long nlo = i, pushLo = lo, pushHi = j, nhi = hi;
@@ -72,12 +72,12 @@ extern "C" void sub_140e8c4a0(char* a1, unsigned long long lo, unsigned long lon
         unsigned long long cur = lo;
         if ((long long)k < (long long)hi) {
             do {
-                if (cmp(elem(a1, cur + 1), elem(a1, cur))) {
+                if (cmp(elem(elements, cur + 1), elem(elements, cur))) {
                     for (;;) {
-                        swap32(elem(a1, cur), elem(a1, cur + 1));
+                        swap32(elem(elements, cur), elem(elements, cur + 1));
                         if (cur == lo) break;
                         --cur;
-                        if (!cmp(elem(a1, cur + 1), elem(a1, cur))) break;
+                        if (!cmp(elem(elements, cur + 1), elem(elements, cur))) break;
                     }
                 }
                 cur = k++;

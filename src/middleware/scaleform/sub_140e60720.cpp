@@ -75,33 +75,33 @@ struct Iter {
 };
 }  // namespace
 
-extern "C" void sub_140e60720(Struct_140e60720_a1* a1, Stream* a2) {
+extern "C" void sub_140e60720(Struct_140e60720_a1* fragReport /* src: GUESS (medium) */, Stream* stream /* src: GUESS (medium) */) {
     uint64_t tmp;
 
-    *(uint32_t*)&tmp = *(uint32_t*)&a1->unk18;
-    a2->Write(&tmp, 4);
+    *(uint32_t*)&tmp = *(uint32_t*)&fragReport->unk18;
+    stream->Write(&tmp, 4);
 
     uint64_t i = 0;
-    if (a1->unk18 > 0) {
+    if (fragReport->unk18 > 0) {
         do {
-            ArrEntry* e = (ArrEntry*)(a1->unk10 + i * sizeof(ArrEntry));
+            ArrEntry* e = (ArrEntry*)(fragReport->unk10 + i * sizeof(ArrEntry));
             tmp = e->f0;
-            a2->Write(&tmp, 8);
+            stream->Write(&tmp, 8);
             tmp = e->f8;
-            a2->Write(&tmp, 8);
+            stream->Write(&tmp, 8);
             *(uint8_t*)&tmp = e->f10;
-            a2->Write(&tmp, 1);
+            stream->Write(&tmp, 1);
             tmp = e->f18;
-            a2->Write(&tmp, 8);
+            stream->Write(&tmp, 8);
             ++i;
-        } while (i < a1->unk18);
+        } while (i < fragReport->unk18);
     }
 
-    Map* map = (Map*)&a1->HeapInformation;
+    Map* map = (Map*)&fragReport->HeapInformation;
     MapData* md = map->data;
     uint32_t mapCount = md ? (uint32_t)md->count : 0;
     *(uint32_t*)&tmp = mapCount;
-    a2->Write(&tmp, 4);
+    stream->Write(&tmp, 4);
 
     __m128i itVec;
     MapData* d0 = map->data;
@@ -130,24 +130,24 @@ extern "C" void sub_140e60720(Struct_140e60720_a1* a1, Stream* a2) {
 
     while (curMap && curMap->data && curIdx <= (int64_t)curMap->data->capMask) {
         tmp = curMap->data->nodes[curIdx].key;
-        a2->Write(&tmp, 8);
+        stream->Write(&tmp, 8);
 
         Struct_140e60720_val* val = (Struct_140e60720_val*)curMap->data->nodes[curIdx].val;
         tmp = val->unk10;
-        a2->Write(&tmp, 8);
+        stream->Write(&tmp, 8);
 
         *(uint32_t*)&tmp = val->unk18;
-        a2->Write(&tmp, 4);
+        stream->Write(&tmp, 4);
 
         unsigned long long* pSub = &val->unk20;
         *(uint32_t*)&tmp = GString_GetLength(pSub);
-        a2->Write(&tmp, 4);
+        stream->Write(&tmp, 4);
 
         uint64_t j = 0;
         if (GString_GetLength(pSub) != 0) {
             do {
                 *(uint8_t*)&tmp = *(uint8_t*)&((Struct_140e60720_j*)((char*)j + (*pSub & ~3ULL)))->unk0C;
-                a2->Write(&tmp, 1);
+                stream->Write(&tmp, 1);
                 ++j;
             } while (j < GString_GetLength(pSub));
         }

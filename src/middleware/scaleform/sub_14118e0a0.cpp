@@ -73,7 +73,7 @@ static_assert(sizeof(Struct_14118e0a0_v5) == 0x18, "Struct_14118e0a0_v5 layout")
 extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" char* sub_141187220(char* a, char* b);
-extern "C" void GArrayDataBase_GRendererD3D1x_RTState_Reserve(void** a1, void* a2, unsigned long long a3);  // 14118f550
+extern "C" void GArrayDataBase_GRendererD3D1x_RTState_Reserve(void** slotArray, void* heapOwner, unsigned long long newCount);  // 14118f550
 
 extern "C" int DAT_141aafc58[];
 extern "C" __m128i DAT_141ab7940;
@@ -106,191 +106,191 @@ struct SavedState {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14118e0a0(GVClass_141ab7768* a1, float* a2, void* a3) {
+extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */, float* viewRect /* src: GUESS (low) */, void* renderTarget /* src: GUESS (low) */) {
     SavedState saved;
-    float* v3 = &a1->unk4D0;
-    __m128 v4 = _mm_loadu_ps(v3);
-    Struct_14118e0a0_v5* v5 = (Struct_14118e0a0_v5*)&a1->unk748;
-    saved.f00 = (uint64_t)a1->unk740;
-    float v6 = a1->unk4E4;
-    saved.fA0 = (uint64_t)a1->unk618;
-    saved.fA8 = a1->unk4E8;
-    saved.fAC = a1->unk4EC;
-    saved.fB0 = a1->unk4F0;
-    saved.fB4 = a1->unk4F4;
-    saved.fB8 = a1->unk4F8;
-    saved.fBC = a1->unk4FC;
-    saved.fD8 = a1->unk518;
-    saved.fC0 = a1->unk500;
-    uint32_t v10 = a1->unk504;
-    _mm_storeu_ps(&saved.f08[0], v4);
-    saved.fC4 = v10;
-    uint32_t v11 = a1->unk508;
-    saved.f08[4] = v3[4];
-    __m128 v12 = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)a1)->unk558);
-    saved.fC8 = v11;
-    uint32_t v13 = a1->unk50C;
-    saved.f08[5] = v6;
-    __m128 v14 = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)a1)->unk568);
-    saved.fCC = v13;
-    uint32_t v15 = a1->unkC4;
-    _mm_storeu_ps(&saved.f20[0], v12);
-    __m128 v16 = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)a1)->unk578);
-    saved.fDC = v15;
-    uint64_t v17 = (uint64_t)a1->unk4A8;
-    _mm_storeu_ps(&saved.f20[4], v14);
-    __m128 v18 = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)a1)->unk588);
-    saved.fE0 = v17;
-    uint32_t v17_lo = a1->unk4A4;
-    _mm_storeu_ps(&saved.f20[8], v16);
-    __m128 v19 = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)a1)->unk598);
+    float* matrixBase = &renderer->unk4D0;
+    __m128 matrixRow = _mm_loadu_ps(matrixBase);
+    Struct_14118e0a0_v5* stackView = (Struct_14118e0a0_v5*)&renderer->unk748;
+    saved.f00 = (uint64_t)renderer->unk740;
+    float oldOffsetY = renderer->unk4E4;
+    saved.fA0 = (uint64_t)renderer->unk618;
+    saved.fA8 = renderer->unk4E8;
+    saved.fAC = renderer->unk4EC;
+    saved.fB0 = renderer->unk4F0;
+    saved.fB4 = renderer->unk4F4;
+    saved.fB8 = renderer->unk4F8;
+    saved.fBC = renderer->unk4FC;
+    saved.fD8 = renderer->unk518;
+    saved.fC0 = renderer->unk500;
+    uint32_t flagsA = renderer->unk504;
+    _mm_storeu_ps(&saved.f08[0], matrixRow);
+    saved.fC4 = flagsA;
+    uint32_t flagsB = renderer->unk508;
+    saved.f08[4] = matrixBase[4];
+    __m128 matrixA = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk558);
+    saved.fC8 = flagsB;
+    uint32_t flagsC = renderer->unk50C;
+    saved.f08[5] = oldOffsetY;
+    __m128 matrixB = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk568);
+    saved.fCC = flagsC;
+    uint32_t flagsD = renderer->unkC4;
+    _mm_storeu_ps(&saved.f20[0], matrixA);
+    __m128 matrixC = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk578);
+    saved.fDC = flagsD;
+    uint64_t savedDepth = (uint64_t)renderer->unk4A8;
+    _mm_storeu_ps(&saved.f20[4], matrixB);
+    __m128 matrixD = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk588);
+    saved.fE0 = savedDepth;
+    uint32_t v17_lo = renderer->unk4A4;
+    _mm_storeu_ps(&saved.f20[8], matrixC);
+    __m128 matrixE = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk598);
     saved.fE8 = v17_lo;
-    uint64_t v20 = (uint64_t)v5->unk08;
-    _mm_storeu_ps(&saved.f20[12], v18);
-    __m128 v21 = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)a1)->unk5A8);
-    _mm_storeu_ps(&saved.f20[16], v19);
-    uint64_t v22 = v20 + 1;
-    _mm_storeu_ps(&saved.f20[20], v21);
-    __m128 v22_xmm = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)a1)->unk5B8);
-    __m128 v23 = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)a1)->unk5C8);
+    uint64_t stateCount = (uint64_t)stackView->unk08;
+    _mm_storeu_ps(&saved.f20[12], matrixD);
+    __m128 matrixF = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk5A8);
+    _mm_storeu_ps(&saved.f20[16], matrixE);
+    uint64_t nextCount = stateCount + 1;
+    _mm_storeu_ps(&saved.f20[20], matrixF);
+    __m128 v22_xmm = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk5B8);
+    __m128 matrixG = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk5C8);
     _mm_storeu_ps(&saved.f20[24], v22_xmm);
-    float f510 = a1->unk510;
-    _mm_storeu_ps(&saved.f20[28], v23);
-    float f514 = a1->unk514;
-    uint64_t v24 = (uint64_t)v5->unk10;
+    float f510 = renderer->unk510;
+    _mm_storeu_ps(&saved.f20[28], matrixG);
+    float f514 = renderer->unk514;
+    uint64_t capacity = (uint64_t)stackView->unk10;
     saved.fD0 = f510;
     saved.fD4 = f514;
 
-    if (v22 < v20) {
-        if (v22 < (v24 >> 1)) {
-            GArrayDataBase_GRendererD3D1x_RTState_Reserve((void**)v5, v5, v22);
+    if (nextCount < stateCount) {
+        if (nextCount < (capacity >> 1)) {
+            GArrayDataBase_GRendererD3D1x_RTState_Reserve((void**)stackView, stackView, nextCount);
         }
     } else {
-        if (v22 >= v24) {
-            GArrayDataBase_GRendererD3D1x_RTState_Reserve((void**)v5, v5, v22 + (v22 >> 2));
+        if (nextCount >= capacity) {
+            GArrayDataBase_GRendererD3D1x_RTState_Reserve((void**)stackView, stackView, nextCount + (nextCount >> 2));
         }
     }
 
-    char* base = (char*)v5->unk00 - 0xF0;
-    v5->unk08 = (void*)v22;
-    sub_141187220((char*)&((Struct_14118e0a0_a0_el*)base)[v22], (char*)&saved);
+    char* base = (char*)stackView->unk00 - 0xF0;
+    stackView->unk08 = (void*)nextCount;
+    sub_141187220((char*)&((Struct_14118e0a0_a0_el*)base)[nextCount], (char*)&saved);
 
-    a1->unk740 = a3;
-    float dx = a2[2] - a2[0];
-    float v27 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(1.0f), _mm_set_ss(dx)));
-    float dy = a2[3] - a2[1];
-    float v28 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(1.0f), _mm_set_ss(dy)));
+    renderer->unk740 = renderTarget;
+    float dx = viewRect[2] - viewRect[0];
+    float scaleX = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(1.0f), _mm_set_ss(dx)));
+    float dy = viewRect[3] - viewRect[1];
+    float scaleY = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(1.0f), _mm_set_ss(dy)));
 
-    GFxMatrix2D_SetIdentity((unsigned long long*)v3);
+    GFxMatrix2D_SetIdentity((unsigned long long*)matrixBase);
 
-    float sx = 2.0f / v27;
-    float sy = -2.0f / v28;
-    v3[0] = sx;
-    a1->unk4E0 = sy;
-    a1->unk4D8 = -1.0f - (sx * a2[0]);
-    a1->unk4E4 = 1.0f - (sy * a2[1]);
+    float sx = 2.0f / scaleX;
+    float sy = -2.0f / scaleY;
+    matrixBase[0] = sx;
+    renderer->unk4E0 = sy;
+    renderer->unk4D8 = -1.0f - (sx * viewRect[0]);
+    renderer->unk4E4 = 1.0f - (sy * viewRect[1]);
 
-    char v74[64];
+    char transformMat[64];
     char matrix[64];
-    NiMatrix4_SetIdentity(v74);
+    NiMatrix4_SetIdentity(transformMat);
     NiMatrix4_SetIdentity(matrix);
 
-    ((void (*)(char*, float*, char*, char*, float, bool))a1->vtbl->vf18)(
-        (char*)a1, a2, v74, matrix, 55.0f, true);
-    ((void (*)(char*, char*))a1->vtbl->vf16)((char*)a1, v74);
-    ((void (*)(char*, char*))a1->vtbl->vf15)((char*)a1, matrix);
-    ((void (*)(char*, uint64_t))a1->vtbl->vf17)((char*)a1, 0);
+    ((void (*)(char*, float*, char*, char*, float, bool))renderer->vtbl->vf18)(
+        (char*)renderer, viewRect, transformMat, matrix, 55.0f, true);
+    ((void (*)(char*, char*))renderer->vtbl->vf16)((char*)renderer, transformMat);
+    ((void (*)(char*, char*))renderer->vtbl->vf15)((char*)renderer, matrix);
+    ((void (*)(char*, uint64_t))renderer->vtbl->vf17)((char*)renderer, 0);
 
-    Struct_14118daa0* v29 = (Struct_14118daa0*)a1->unk740;
-    int v30 = 0;
+    Struct_14118daa0* targetState = (Struct_14118daa0*)renderer->unk740;
+    int blendIndex = 0;
     struct {
         uint64_t lo;
         float f0;
         float f1;
-    } v44;
-    v44.f1 = 1.0f;
-    v44.f0 = 1.0f;
-    v44.lo = 0;
+    } scaleVector;
+    scaleVector.f1 = 1.0f;
+    scaleVector.f0 = 1.0f;
+    scaleVector.lo = 0;
 
-    Struct_14118e0a0_v31* v31 = (Struct_14118e0a0_v31*)v29->unk38;
-    if (v31) {
+    Struct_14118e0a0_v31* viewData = (Struct_14118e0a0_v31*)targetState->unk38;
+    if (viewData) {
         struct {
             uint32_t a;
             uint32_t b;
             uint64_t z;
         } t0, t1;
-        t0.a = v31->unk38;
-        t0.b = v31->unk3C;
-        t1.a = v29->unk60;
+        t0.a = viewData->unk38;
+        t0.b = viewData->unk3C;
+        t1.a = targetState->unk60;
         t0.z = 0;
-        t1.b = v29->unk64;
+        t1.b = targetState->unk64;
         t1.z = 0;
-        _mm_storeu_si128((__m128i*)&a1->unk4E8, _mm_loadu_si128((const __m128i*)&t0));
-        _mm_storeu_si128((__m128i*)&a1->unk4F8, _mm_loadu_si128((const __m128i*)&t1));
-        _mm_storeu_si128((__m128i*)&a1->unk508, _mm_loadu_si128((const __m128i*)&v44));
+        _mm_storeu_si128((__m128i*)&renderer->unk4E8, _mm_loadu_si128((const __m128i*)&t0));
+        _mm_storeu_si128((__m128i*)&renderer->unk4F8, _mm_loadu_si128((const __m128i*)&t1));
+        _mm_storeu_si128((__m128i*)&renderer->unk508, _mm_loadu_si128((const __m128i*)&scaleVector));
     } else {
 #pragma pack(push, 1)
         struct {
             uint32_t a;
             uint64_t b;
             uint32_t c;
-        } v43;
+        } packedRect;
 #pragma pack(pop)
         __m128i x0 = _mm_load_si128(&DAT_141ab7940);
-        __m128i x1 = _mm_loadu_si128((const __m128i*)&v44);
-        v43.a = 0x40;
-        _mm_storeu_si128((__m128i*)&a1->unk4E8, x0);
-        v43.b = 0x40;
-        v43.c = 0;
-        _mm_storeu_si128((__m128i*)&a1->unk4F8, _mm_loadu_si128((const __m128i*)&v43));
-        _mm_storeu_si128((__m128i*)&a1->unk508, x1);
+        __m128i x1 = _mm_loadu_si128((const __m128i*)&scaleVector);
+        packedRect.a = 0x40;
+        _mm_storeu_si128((__m128i*)&renderer->unk4E8, x0);
+        packedRect.b = 0x40;
+        packedRect.c = 0;
+        _mm_storeu_si128((__m128i*)&renderer->unk4F8, _mm_loadu_si128((const __m128i*)&packedRect));
+        _mm_storeu_si128((__m128i*)&renderer->unk508, x1);
     }
 
-    char* v32 = (char*)a1->unk498;
-    a1->unk518 = 3;
-    a1->unkC4 = 2;
-    __m128 v78[2];
-    v78[0] = _mm_setzero_ps();
-    v78[1] = _mm_setzero_ps();
-    ((void (*)(char*, uint32_t, uint32_t, __m128*))(*(ID3D11DeviceContext_vtbl**)v32)->PSSetShaderResources)(v32, 0, 4, v78);
+    char* deviceCtx = (char*)renderer->unk498;
+    renderer->unk518 = 3;
+    renderer->unkC4 = 2;
+    __m128 nullViews[2];
+    nullViews[0] = _mm_setzero_ps();
+    nullViews[1] = _mm_setzero_ps();
+    ((void (*)(char*, uint32_t, uint32_t, __m128*))(*(ID3D11DeviceContext_vtbl**)deviceCtx)->PSSetShaderResources)(deviceCtx, 0, 4, nullViews);
 
-    Struct_14118daa0* rt = (Struct_14118daa0*)a1->unk740;
-    char* ctx1 = (char*)a1->unk498;
+    Struct_14118daa0* rt = (Struct_14118daa0*)renderer->unk740;
+    char* ctx1 = (char*)renderer->unk498;
     ((void (*)(char*, uint32_t, char*, void*))(*(ID3D11DeviceContext_vtbl**)ctx1)->OMSetRenderTargets)(ctx1, 1, (char*)&rt->unk50, rt->unk58);
 
-    char* ctx2 = (char*)a1->unk498;
-    ((void (*)(char*, void*, void*))(*(ID3D11DeviceContext_vtbl**)ctx2)->OMSetDepthStencilState)(ctx2, a1->unk468, nullptr);
+    char* ctx2 = (char*)renderer->unk498;
+    ((void (*)(char*, void*, void*))(*(ID3D11DeviceContext_vtbl**)ctx2)->OMSetDepthStencilState)(ctx2, renderer->unk468, nullptr);
 
-    float v73[6];
-    char* ctx3 = (char*)a1->unk498;
-    v73[0] = a1->unk4F0;
-    v73[1] = a1->unk4F4;
-    v73[5] = 1.0f;
-    v73[2] = a1->unk4F8;
-    v73[3] = a1->unk4FC;
-    v73[4] = 0.0f;
-    ((void (*)(char*, uint32_t, float*))(*(ID3D11DeviceContext_vtbl**)ctx3)->RSSetViewports)(ctx3, 1, v73);
+    float viewportVals[6];
+    char* ctx3 = (char*)renderer->unk498;
+    viewportVals[0] = renderer->unk4F0;
+    viewportVals[1] = renderer->unk4F4;
+    viewportVals[5] = 1.0f;
+    viewportVals[2] = renderer->unk4F8;
+    viewportVals[3] = renderer->unk4FC;
+    viewportVals[4] = 0.0f;
+    ((void (*)(char*, uint32_t, float*))(*(ID3D11DeviceContext_vtbl**)ctx3)->RSSetViewports)(ctx3, 1, viewportVals);
 
-    char* ctx4 = (char*)a1->unk498;
-    Struct_14118daa0* rt2 = (Struct_14118daa0*)a1->unk740;
-    __m128 v76 = _mm_setzero_ps();
-    ((void (*)(char*, void*, __m128*))(*(ID3D11DeviceContext_vtbl**)ctx4)->ClearRenderTargetView)(ctx4, rt2->unk50, &v76);
+    char* ctx4 = (char*)renderer->unk498;
+    Struct_14118daa0* rt2 = (Struct_14118daa0*)renderer->unk740;
+    __m128 clearZero = _mm_setzero_ps();
+    ((void (*)(char*, void*, __m128*))(*(ID3D11DeviceContext_vtbl**)ctx4)->ClearRenderTargetView)(ctx4, rt2->unk50, &clearZero);
 
-    void* v39 = ((Struct_14118e0a0_unk740*)a1->unk740)->unk58;
-    if (v39) {
-        char* ctx5 = (char*)a1->unk498;
-        ((void (*)(char*, void*, uint32_t, float, uint8_t))(*(ID3D11DeviceContext_vtbl**)ctx5)->ClearDepthStencilView)(ctx5, v39, 3, 1.0f, 0);
+    void* depthView = ((Struct_14118e0a0_unk740*)renderer->unk740)->unk58;
+    if (depthView) {
+        char* ctx5 = (char*)renderer->unk498;
+        ((void (*)(char*, void*, uint32_t, float, uint8_t))(*(ID3D11DeviceContext_vtbl**)ctx5)->ClearDepthStencilView)(ctx5, depthView, 3, 1.0f, 0);
     }
 
-    uint32_t mode = a1->unk720;
-    if (a1->unk490 != nullptr && a1->unk4A0 == 0) {
-        char* ctx6 = (char*)a1->unk498;
-        __m128 v77 = kVec4_1;
+    uint32_t mode = renderer->unk720;
+    if (renderer->unk490 != nullptr && renderer->unk4A0 == 0) {
+        char* ctx6 = (char*)renderer->unk498;
+        __m128 blendFactor = kVec4_1;
         if (mode < 0xF) {
-            v30 = mode;
+            blendIndex = mode;
         }
-        int idx = kBlendModeToBlendStateIndex[v30];
-        void* blendState = ((void**)((Struct_14118e0a0_a1_h*)a1)->unk3D8)[idx];
-        ((void (*)(char*, void*, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctx6)->OMSetBlendState)(ctx6, blendState, &v77, 0xFFFFFFFF);
+        int idx = kBlendModeToBlendStateIndex[blendIndex];
+        void* blendState = ((void**)((Struct_14118e0a0_a1_h*)renderer)->unk3D8)[idx];
+        ((void (*)(char*, void*, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctx6)->OMSetBlendState)(ctx6, blendState, &blendFactor, 0xFFFFFFFF);
     }
 }

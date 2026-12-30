@@ -59,7 +59,7 @@ extern "C" char str_1419ba240[];
 
 // Trace-record append around sub_140c263a0 and tail-call to sub_140bf9980.
 struct Opaque_14110b740_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_14110b740(char* a1, Opaque_14110b740_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* a3) {
+extern "C" long long sub_14110b740(char* solverCtx /* src: GUESS (medium) */, Opaque_14110b740_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* jobIn /* src: GUESS (medium) */) {
     Struct_14110b740_v* v = (Struct_14110b740_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b740_cur* cur = (Struct_14110b740_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
@@ -68,9 +68,9 @@ extern "C" long long sub_14110b740(char* a1, Opaque_14110b740_a2* lpCriticalSect
         cur->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&cur->unk18;
     }
-    Struct_14110afd0* p = (Struct_14110afd0*)a3->unk30;
+    Struct_14110afd0* p = (Struct_14110afd0*)jobIn->unk30;
     ((void (*)(void*, void*, void*, void*))hkExportImpulsesAndRhs_Thunk)(
-        *(char**)a1 + 0x2c0, p->unk20, p->unk18, p->unk10);
+        *(char**)solverCtx + 0x2c0, p->unk20, p->unk18, p->unk10);
     Struct_14110b740_w* w = (Struct_14110b740_w*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b740_c2* c2 = (Struct_14110b740_c2*)w->unk08;
     if ((unsigned long long)c2 < w->unk18) {
@@ -78,5 +78,5 @@ extern "C" long long sub_14110b740(char* a1, Opaque_14110b740_a2* lpCriticalSect
         c2->unk08 = __rdtsc();
         w->unk08 = (unsigned long long)&c2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a3, a3, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, jobIn, jobIn, 0);
 }

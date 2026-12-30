@@ -16,17 +16,17 @@ struct Guard {
 };
 }
 
-extern "C" Proxy* sub_14131f630(Proxy* object /* src: GUESS (low) */, long long mask /* src: GUESS (low) */, long long* a3) {
+extern "C" Proxy* sub_14131f630(Proxy* object /* src: GUESS (low) */, long long mask /* src: GUESS (low) */, long long* callbackRef /* src: GUESS (medium) */) {
     Guard g;
     g.st = 0;
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(object, (void*)mask);
     g.st = 1;
-    *(long long*)((char*)*a3 + 0x90) = mask;
-    *(long long*)((char*)*a3 + 0x78) = *((long long*)object + 1);
-    g.v8 = *a3;
-    g.v9 = (void (*)(long long))a3[1];
-    *a3 = 0;
-    a3[1] = 0;
+    *(long long*)((char*)*callbackRef + 0x90) = mask;
+    *(long long*)((char*)*callbackRef + 0x78) = *((long long*)object + 1);
+    g.v8 = *callbackRef;
+    g.v9 = (void (*)(long long))callbackRef[1];
+    *callbackRef = 0;
+    callbackRef[1] = 0;
     long long queueStorage = 0;
     long long* callbackQueue = bnet_GetCallbackQueue(&queueStorage);
     bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, &g.v8);

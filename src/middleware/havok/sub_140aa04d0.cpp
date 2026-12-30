@@ -26,13 +26,13 @@ struct ArrData {
 extern "C" void* DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" long long hkaPose_setPoseLocalSpace(char* self, char** poseLocal);  // 140a9f120
-extern "C" long long hkaPose_setPoseModelSpace(char* self, void** a2);  // 140a9f180
+extern "C" long long hkaPose_setPoseModelSpace(char* self, void** source);  // 140a9f180
 
-extern "C" void sub_140aa04d0(Struct_140a9f000* a1, int space /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, void** pose /* name src: FO4_PDB */) {
+extern "C" void sub_140aa04d0(Struct_140a9f000* poseState /* src: GUESS (medium) */, int space /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, void** pose /* name src: FO4_PDB */) {
     (void)skeleton;
-    int count = ((Struct_140aa04d0_unk00*)a1->unk00)->unk30;
+    int count = ((Struct_140aa04d0_unk00*)poseState->unk00)->unk30;
 
-    ArrData* arr1 = (ArrData*)&a1->unk18;
+    ArrData* arr1 = (ArrData*)&poseState->unk18;
     int cap1 = arr1->capAndFlags & 0x3FFFFFFF;
     if (cap1 < count) {
         int doubleCap = cap1 * 2;
@@ -41,7 +41,7 @@ extern "C" void sub_140aa04d0(Struct_140a9f000* a1, int space /* name src: FO4_P
     }
     arr1->size = count;
 
-    ArrData* arr0 = (ArrData*)&a1->unk08;
+    ArrData* arr0 = (ArrData*)&poseState->unk08;
     int cap0 = arr0->capAndFlags & 0x3FFFFFFF;
     if (cap0 < count) {
         int doubleCap = cap0 * 2;
@@ -50,7 +50,7 @@ extern "C" void sub_140aa04d0(Struct_140a9f000* a1, int space /* name src: FO4_P
     }
     arr0->size = count;
 
-    ArrData* arr2 = (ArrData*)&a1->unk28;
+    ArrData* arr2 = (ArrData*)&poseState->unk28;
     int cap2 = arr2->capAndFlags & 0x3FFFFFFF;
     if (cap2 < count) {
         int doubleCap = cap2 * 2;
@@ -60,17 +60,17 @@ extern "C" void sub_140aa04d0(Struct_140a9f000* a1, int space /* name src: FO4_P
     arr2->size = count;
 
     if (space == 1)
-        hkaPose_setPoseLocalSpace((char*)a1, (char**)pose);
+        hkaPose_setPoseLocalSpace((char*)poseState, (char**)pose);
     else
-        hkaPose_setPoseModelSpace((char*)a1, pose);
+        hkaPose_setPoseModelSpace((char*)poseState, pose);
 
-    ArrData* arr3 = (ArrData*)&a1->unk40;
-    int count2_aligned = (((Struct_140aa04d0_unk00*)a1->unk00)->unk60 + 3) & ~3;
+    ArrData* arr3 = (ArrData*)&poseState->unk40;
+    int count2_aligned = (((Struct_140aa04d0_unk00*)poseState->unk00)->unk60 + 3) & ~3;
     if ((arr3->capAndFlags & 0x3FFFFFFF) < count2_aligned) {
         hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, arr3, count2_aligned, 4);
     }
 
-    int count2 = ((Struct_140aa04d0_unk00*)a1->unk00)->unk60;
+    int count2 = ((Struct_140aa04d0_unk00*)poseState->unk00)->unk60;
     int cap3 = arr3->capAndFlags & 0x3FFFFFFF;
     if (cap3 < count2) {
         int doubleCap = cap3 * 2;

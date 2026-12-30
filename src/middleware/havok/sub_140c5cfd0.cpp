@@ -81,7 +81,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkString_strFree_a5e50(char* a1);  // 140aa5e50
 extern "C" void hkMapBase_dtor(void* a1);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
@@ -99,20 +99,21 @@ extern "C" int sub_140c60af0(char* a, char* b);
 extern "C" long long hkSerializeMultiMap_removeKey_621a0(long long* self, unsigned long long key);  // 140c621a0
 extern "C" __int64 hkDataObjectDict_selfDestruct(char* self);  // 140c62ae0
 
-extern "C" void sub_140c5cfd0(Struct_140c5bc50* a1) {
-    Struct_140c5bc50* v3 = a1;
-    int v1 = a1->unk58;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) {
+    Struct_140c5bc50* v3 = self;
+    int capCount = self->unk58;
 
     ArrData arr1;
     arr1.data = nullptr;
     arr1.size = 0;
     arr1.capAndFlags = 0x80000000;
-    arr1.initCap = v1;
+    arr1.initCap = capCount;
 
     void** buf1;
-    if (v1) {
+    if (capCount) {
         Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int sz = (8 * v1 + 0x7F) & ~0x7F;
+        int sz = (8 * capCount + 0x7F) & ~0x7F;
         char* cur = tls->cur;
         char* next = cur + sz;
         if (sz > tls->maxChunk || (uintptr_t)next > (uintptr_t)tls->end) {
@@ -125,16 +126,16 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* a1) {
         buf1 = nullptr;
     }
 
-    int v8 = v3->unk10;
+    int pendingCap = v3->unk10;
     arr1.data = buf1;
-    int v9 = 0;
-    arr1.capAndFlags = v1 | 0x80000000;
+    int pendingCount = 0;
+    arr1.capAndFlags = capCount | 0x80000000;
     arr1.initData = buf1;
 
     void** buf2;
-    if (v8) {
+    if (pendingCap) {
         Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int sz = (8 * v8 + 0x7F) & ~0x7F;
+        int sz = (8 * pendingCap + 0x7F) & ~0x7F;
         char* cur = tls->cur;
         char* next = cur + sz;
         buf2 = (void**)cur;
@@ -146,10 +147,10 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* a1) {
     } else {
         buf2 = nullptr;
     }
-    int cap2 = v8 | 0x80000000;
+    int cap2 = pendingCap | 0x80000000;
 
     hkSerializeMultiMap_clear(&v3->unk20);
-    char* v14 = (char*)((Struct_140c5cfd0_v3*)v3)->unk08;
+    char* classTable = (char*)((Struct_140c5cfd0_v3*)v3)->unk08;
     v3->unk48 = 0;
 
     char valid = 0;
@@ -158,8 +159,8 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* a1) {
     if (valid) {
         char* map50 = (char*)&v3->unk50;
         do {
-            char* val = hkCachedHashMap_getValue(v14, it);
-            buf2[v9++] = val;
+            char* val = hkCachedHashMap_getValue(classTable, it);
+            buf2[pendingCount++] = val;
             int idx = sub_140c60af0(map50, val);
             if (idx != -1) {
                 do {
@@ -173,8 +174,8 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* a1) {
                 } while (idx != -1);
                 hkSerializeMultiMap_removeKey_621a0((long long*)map50, (unsigned long long)val);
             }
-            it = hkCachedHashMap_hkStringMapOperations_getNext(v14, it);
-            hkCachedHashMap_isValid(v14, &valid, it);
+            it = hkCachedHashMap_hkStringMapOperations_getNext(classTable, it);
+            hkCachedHashMap_isValid(classTable, &valid, it);
         } while (valid);
     }
 
@@ -208,7 +209,7 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* a1) {
         }
     }
 
-    for (int i = 0; i < v9; ++i) {
+    for (int i = 0; i < pendingCount; ++i) {
         Struct_140c5cfd0_obj* obj = (Struct_140c5cfd0_obj*)buf2[i];
         if (--(obj->unk0C) == 0) {
             (*(void (**)(char*, int))(*(char**)obj))((char*)obj, 1);
@@ -238,7 +239,7 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* a1) {
     }
 
     {
-        int sz = (8 * v8 + 0x7F) & ~0x7F;
+        int sz = (8 * pendingCap + 0x7F) & ~0x7F;
         Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int alignedSz = (sz + 0xF) & ~0xF;
         if (sz > tls->maxChunk || (char*)buf2 + alignedSz != tls->cur || tls->base == (char*)buf2) {
@@ -307,5 +308,5 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* a1) {
     v3->unk20 = nullptr;
     v3->unk2C = 0x80000000;
 
-    hkCachedHashMap_dtor_b55b0(v14);
+    hkCachedHashMap_dtor_b55b0(classTable);
 }

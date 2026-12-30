@@ -52,12 +52,13 @@ static_assert(sizeof(Struct_140c67280_p) == 0x10, "Struct_140c67280_p layout");
 
 extern "C" void hkMapBase_hkDataObject_Handle_int_resizeTable_67ce0(void* self, long long allocator, unsigned int capacity);  // 140c67ce0
 
-extern "C" unsigned int sub_140c67280(Struct_140c67280_p* a1, long long allocator /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, int a4) {
-    Struct_140c67280_p* p = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140c67280(Struct_140c67280_p* table /* src: GUESS (medium) */, long long allocator /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, int valueIdx /* src: GUESS (medium) */) {
+    Struct_140c67280_p* p = table;
     int cap = p->unk0C;
     if ((int)((p->unk08 & 0x7fffffffu) * 2u) > cap)
-        hkMapBase_hkDataObject_Handle_int_resizeTable_67ce0(a1, allocator, 2 * cap + 2);
-    unsigned int v8 = 1;
+        hkMapBase_hkDataObject_Handle_int_resizeTable_67ce0(table, allocator, 2 * cap + 2);
+    unsigned int isNewKey = 1;
     unsigned int mask = p->unk0C;
     char* data = (char*)p->unk00;
     Struct_140c67280_k* k = (Struct_140c67280_k*)key;
@@ -71,12 +72,12 @@ extern "C" unsigned int sub_140c67280(Struct_140c67280_p* a1, long long allocato
             if (e[0] == 0xFFFFFFFFFFFFFFFFull)
                 goto LABEL_9;
         }
-        v8 = 0;
+        isNewKey = 0;
     }
 LABEL_9:
-    p->unk08 += v8;
-    unsigned long long v13 = 3ull * idx;
-    *(__m128i*)&((Struct_140c67280_data*)(&((unsigned long long*)data)[v13]))->unk00[0] = *(const __m128i*)key;
-    ((Struct_140c67280_unk00_el*)((Struct_140c67280_unk00_h*)p->unk00)->unk10)[v13].unk00 = a4;
-    return v8;
+    p->unk08 += isNewKey;
+    unsigned long long slotBase = 3ull * idx;
+    *(__m128i*)&((Struct_140c67280_data*)(&((unsigned long long*)data)[slotBase]))->unk00[0] = *(const __m128i*)key;
+    ((Struct_140c67280_unk00_el*)((Struct_140c67280_unk00_h*)p->unk00)->unk10)[slotBase].unk00 = valueIdx;
+    return isNewKey;
 }

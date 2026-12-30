@@ -25,13 +25,13 @@ extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
 extern "C" long long bnet_Mods_ContentBase_dtor(char* self);  // 14126eab0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
-extern "C" long long sub_14126ea10(Struct_14126ea10_a1* a1) {
-    std_vector_dtor_73d50((char*)&a1->unkAB38);
-    CRT_EHVectorDestructorIterator(&a1->unkAA18, 0x18, 0xC, (void (*)(void*))std_vector_dtor_6e7a0);
-    bnet_FixedVector_clear_74840((char*)&a1->unkA0F8);
-    std_vector_dtor_73fb0((char*)&a1->unkA0F8);
-    bnet_FixedVector_clear_74700((char*)&a1->unk5CF8);
-    std_vector_dtor_73e60((char*)&a1->unk5CF8);
-    bnet_AccountRecord_dtor((char*)&a1->unk5750);
-    return bnet_Mods_ContentBase_dtor((char*)a1);
+extern "C" long long sub_14126ea10(Struct_14126ea10_a1* self /* src: GUESS (medium) */) {
+    std_vector_dtor_73d50((char*)&self->unkAB38);
+    CRT_EHVectorDestructorIterator(&self->unkAA18, 0x18, 0xC, (void (*)(void*))std_vector_dtor_6e7a0);
+    bnet_FixedVector_clear_74840((char*)&self->unkA0F8);
+    std_vector_dtor_73fb0((char*)&self->unkA0F8);
+    bnet_FixedVector_clear_74700((char*)&self->unk5CF8);
+    std_vector_dtor_73e60((char*)&self->unk5CF8);
+    bnet_AccountRecord_dtor((char*)&self->unk5750);
+    return bnet_Mods_ContentBase_dtor((char*)self);
 }

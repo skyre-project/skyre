@@ -27,12 +27,12 @@ __forceinline void PutByte(char* s, unsigned char v) {
 }
 }
 
-extern "C" long long sub_14112ebf0(hkpMoppCodeGenerator* self /* src: GUESS (medium) */, char a2, int operand /* src: GUESS (medium) */) {
+extern "C" long long sub_14112ebf0(hkpMoppCodeGenerator* self /* src: GUESS (medium) */, char opcode /* src: GUESS (medium) */, int operand /* src: GUESS (medium) */) {
     PutByte((char*)self, operand);
     PutByte((char*)self, (unsigned)operand >> 8);
     PutByte((char*)self, (unsigned)operand >> 16);
     PutByte((char*)self, (unsigned)operand >> 24);
-    PutByte((char*)self, a2);
+    PutByte((char*)self, opcode);
     unsigned int pos = self->unk14;
     if ((int)pos >= self->unk10)
         return hkpMoppCodeGenerator_resize((char*)self);

@@ -76,7 +76,8 @@ extern "C" void hkRigidMotionUtilApplyForcesAndBuildAccumulators(float* p, void*
 extern "C" long long hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, int d);  // 140bf9980
 
 struct Opaque_14110aee0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_14110aee0(Struct_14110aee0_a1* a1, Opaque_14110aee0_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14110aee0(Struct_14110aee0_a1* solver /* src: GUESS (medium) */, Opaque_14110aee0_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* jobIn /* src: GUESS (medium) */) {
     Struct_14110aee0_v* v = (Struct_14110aee0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110aee0_cur* cur = (Struct_14110aee0_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
@@ -86,18 +87,18 @@ extern "C" long long sub_14110aee0(Struct_14110aee0_a1* a1, Opaque_14110aee0_a2*
         cur->unk08 = t;
         v->unk08 = (unsigned long long)&cur->unk18;
     }
-    unsigned short idx = a3->unk38;
-    unsigned short cnt = a3->unk3A;
-    void** base = (void**)a3->unk30 + idx;
-    unsigned long long extra = ((Struct_14110aee0_unk20*)a3->unk20)->unk40 + ((unsigned long long)(idx + 1) << 7);
-    hkRigidMotionUtilApplyForcesAndBuildAccumulators(&a1->unk110, base, cnt, 0x150, (void*)extra);
-    Struct_14110aee0_v2* v2 = (Struct_14110aee0_v2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110aee0_cur2* cur2 = (Struct_14110aee0_cur2*)v2->unk08;
-    if ((unsigned long long)cur2 < v2->unk18) {
+    unsigned short idx = jobIn->unk38;
+    unsigned short cnt = jobIn->unk3A;
+    void** base = (void**)jobIn->unk30 + idx;
+    unsigned long long extra = ((Struct_14110aee0_unk20*)jobIn->unk20)->unk40 + ((unsigned long long)(idx + 1) << 7);
+    hkRigidMotionUtilApplyForcesAndBuildAccumulators(&solver->unk110, base, cnt, 0x150, (void*)extra);
+    Struct_14110aee0_v2* endMon = (Struct_14110aee0_v2*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_14110aee0_cur2* cur2 = (Struct_14110aee0_cur2*)endMon->unk08;
+    if ((unsigned long long)cur2 < endMon->unk18) {
         cur2->unk00 = str_lt;
         unsigned long long t2 = __rdtsc();
         cur2->unk08 = t2;
-        v2->unk08 = (unsigned long long)&cur2->unk10;
+        endMon->unk08 = (unsigned long long)&cur2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a3, a3, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, jobIn, jobIn, 0);
 }

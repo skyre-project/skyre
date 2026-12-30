@@ -82,7 +82,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 extern "C" void hkpWorld_addEntityBatch(hkpWorld* w, long long* ents, int n, int mode);  // 140b54e20
 extern "C" void hkpWorld_findInitialContactPoints(hkpWorld* self, void* p2, void* p3);  // 140b57f70
@@ -169,22 +169,23 @@ struct HkLocalArray : HkArrayBase {
 
 }  // namespace
 
-extern "C" void sub_14104fd20(bhkSerializable* a1, char** a2, int a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14104fd20(bhkSerializable* serialObj /* src: GUESS (medium) */, char** entries /* src: GUESS (medium) */, int entryCount /* src: GUESS (medium) */) {
     TagScope tag(0x33);
-    hkpWorld* world = a1->GetWorld1();
+    hkpWorld* world = serialObj->GetWorld1();
     if (!world) {
         return;
     }
 
-    int validCount = a3;
-    intptr_t endIdx = a3;
-    if (a3 > 0) {
+    int validCount = entryCount;
+    intptr_t endIdx = entryCount;
+    if (entryCount > 0) {
         intptr_t i = 0;
-        char** backPtr = &a2[endIdx - 1];
+        char** backPtr = &entries[endIdx - 1];
         while (endIdx > 0) {
-            Struct_14104fd20_ent* ent = (Struct_14104fd20_ent*)a2[i];
+            Struct_14104fd20_ent* ent = (Struct_14104fd20_ent*)entries[i];
             if (ent->unk10 == (char*)world) {
-                a2[i] = *backPtr;
+                entries[i] = *backPtr;
                 *backPtr = (char*)ent;
                 --validCount;
                 --endIdx;
@@ -199,14 +200,14 @@ extern "C" void sub_14104fd20(bhkSerializable* a1, char** a2, int a3) {
     }
 
     if (validCount > 0) {
-        hkpWorld_addEntityBatch(world, (long long*)a2, validCount, 0);
+        hkpWorld_addEntityBatch(world, (long long*)entries, validCount, 0);
     }
 
     {
-        HkLocalArray localArr(a3);
-        if (a3) {
-            char** cur = a2;
-            intptr_t rem = a3;
+        HkLocalArray localArr(entryCount);
+        if (entryCount) {
+            char** cur = entries;
+            intptr_t rem = entryCount;
             do {
                 char* ent = *cur;
                 Struct_14104fd20_coll* coll = (Struct_14104fd20_coll*)(ent + 0x20);
@@ -231,11 +232,11 @@ extern "C" void sub_14104fd20(bhkSerializable* a1, char** a2, int a3) {
                     }
                     motion->unk20 &= 0xffefu;
                     hkpEntity* body = (hkpEntity*)motion->unk10;
-                    const __m128* v1 = body ? (const __m128*)&body->motion.linearVelocity : &kVec4_Zero_copy2;
-                    __m128 diff1 = _mm_and_ps(_mm_sub_ps(_mm_loadu_ps((const float*)v1), kVec4_Zero_copy2), kMask_AllA_copy2);
+                    const __m128* linVelRef = body ? (const __m128*)&body->motion.linearVelocity : &kVec4_Zero_copy2;
+                    __m128 diff1 = _mm_and_ps(_mm_sub_ps(_mm_loadu_ps((const float*)linVelRef), kVec4_Zero_copy2), kMask_AllA_copy2);
                     if ((_mm_movemask_ps(_mm_cmple_ps(diff1, kVec4_0p001)) & 7) == 7) {
-                        const __m128* v2 = body ? (const __m128*)&body->motion.angularVelocity : &kVec4_Zero_copy2;
-                        __m128 diff2 = _mm_and_ps(_mm_sub_ps(_mm_loadu_ps((const float*)v2), kVec4_Zero_copy2), kMask_AllA_copy2);
+                        const __m128* angVelRef = body ? (const __m128*)&body->motion.angularVelocity : &kVec4_Zero_copy2;
+                        __m128 diff2 = _mm_and_ps(_mm_sub_ps(_mm_loadu_ps((const float*)angVelRef), kVec4_Zero_copy2), kMask_AllA_copy2);
                         if ((_mm_movemask_ps(_mm_cmple_ps(diff2, kVec4_0p001)) & 7) == 7) {
                             goto after_body;
                         }
@@ -258,6 +259,6 @@ extern "C" void sub_14104fd20(bhkSerializable* a1, char** a2, int a3) {
             hkpWorld_findInitialContactPoints(world, localArr.m_data, (void*)(uintptr_t)(unsigned int)localArr.m_size);
         }
 
-        memset(a2, 0, (size_t)a3 * 8);
+        memset(entries, 0, (size_t)entryCount * 8);
     }
 }

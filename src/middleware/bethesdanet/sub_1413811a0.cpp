@@ -73,42 +73,42 @@ extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned int bnet_LibrarySettings_GetPlatform(char* a);  // 1412fc9a0
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" long long JsonWriter_WriteRaw(void* self, void* p);  // 141300540
-extern "C" void JsonWriter_WriteKeyAndText(char* self, void* a2, void* text);  // 1413005f0
+extern "C" void JsonWriter_WriteKeyAndText(char* self, void* key, void* text);  // 1413005f0
 extern "C" char JsonWriter_BeginArray_Named(char* self, const char* text);  // 141300c80
 extern "C" long long JsonWriter_EndArray(long long* writer);  // 141300d40
 extern "C" char JsonWriter_BeginObject_Named(char* self, const char* text);  // 141300ff0
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" char JsonWriter_BeginObject_AsMember(char* self);  // 141301190
-extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* mid, int a3);  // 141327ae0
+extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* mid, int number);  // 141327ae0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" void bnet_Request_AddAgentHeader_81ab0(void* self);  // 141381ab0
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
-extern "C" void* bnet_Request_AddHeader_d4890(void* a1, void* token);  // 1413d4890
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
+extern "C" void* bnet_Request_AddHeader_d4890(void* self, void* token);  // 1413d4890
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413811a0(
     Struct_1413811a0_a1* req /* src: GUESS (medium) */,
     void* eventType /* src: GUESS (medium) */,
-    char* a3,
-    char* a4,
+    char* reasonText /* src: GUESS (low) */,
+    char* payloadJson /* src: GUESS (low) */,
     char* info /* src: GUESS (medium) */,
     void* ticks /* src: GUESS (medium) */,
-    int a7,
+    int platformCode /* src: GUESS (low) */,
     void* a8,
     void* a9,
     char* token /* src: GUESS (medium) */,
-    void** a11) {
+    void** source /* src: GUESS (low) */) {
     bnet_Request_ctor_d39a0(req, 6, g_pszTelemetryEventsPath, 1, 0, 1);
     req->unk00 = vtbl_141aed4d8;
 
     char* writer = (char*)&req->unk21FB8;
     JsonWriter_ctor_ffec0(writer);
 
-    void** src = a11;
+    void** src = source;
     req->unk23028 = src[0];
     req->unk23030 = src[1];
     src[0] = nullptr;
@@ -144,20 +144,20 @@ extern "C" void* sub_1413811a0(
         JsonWriter_BeginArray_Named(writer, str_events);
         JsonWriter_BeginObject_AsMember(writer);
 
-        int v18 = a7;
-        if (!v18) {
+        int resolvedPlatform = platformCode;
+        if (!resolvedPlatform) {
             void* librarySettings = bnet_GetLibrarySettings();
-            v18 = bnet_LibrarySettings_GetPlatform((char*)librarySettings);
+            resolvedPlatform = bnet_LibrarySettings_GetPlatform((char*)librarySettings);
         }
 
-        WriteMetadata_f5900((Q*)writer, eventType, info, ticks, a8, a9, v18);
+        WriteMetadata_f5900((Q*)writer, eventType, info, ticks, a8, a9, resolvedPlatform);
 
-        if (a3) {
+        if (reasonText) {
             JsonWriter_BeginObject_Named(writer, str_data_copy2);
-            if (*a3) {
-                JsonWriter_WriteTextMember(writer, str_eventReason, a3);
+            if (*reasonText) {
+                JsonWriter_WriteTextMember(writer, str_eventReason, reasonText);
             }
-            int platId = sub_1412f6190(v18);
+            int platId = sub_1412f6190(resolvedPlatform);
             bnet_Telemetry_WideToJsonText(writer, str_platformId, platId);
 
             Struct_1413811a0_ctx* ctx = (Struct_1413811a0_ctx*)*(char**)(bnet_GetGlobalContext() + 0x1a70);
@@ -167,12 +167,12 @@ extern "C" void* sub_1413811a0(
             }
             JsonWriter_WriteTextMember(writer, str_sessionId, sessId);
 
-            if (a4 && *a4) {
-                JsonWriter_WriteRaw(writer, a4);
+            if (payloadJson && *payloadJson) {
+                JsonWriter_WriteRaw(writer, payloadJson);
             }
             JsonWriter_EndObject((Q*)writer);
         } else {
-            JsonWriter_WriteKeyAndText(writer, str_data_copy2, a4 ? (void*)a4 : (void*)str_141afd210);
+            JsonWriter_WriteKeyAndText(writer, str_data_copy2, payloadJson ? (void*)payloadJson : (void*)str_141afd210);
         }
 
         JsonWriter_EndObject((Q*)writer);

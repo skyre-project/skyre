@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141425980_a1) == 0x21FC0, "Struct_141425980_a1 layou
 }
 
 extern "C" char* bnet_Url_ctor(char* self, void* text);  // 1413e5980
-extern "C" long long FixedString_FixedString_Format_7eb20(long long a1, const char* format, ...);  // 14137eb20
+extern "C" long long FixedString_FixedString_Format_7eb20(long long dest, const char* format, ...);  // 14137eb20
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
@@ -73,6 +73,7 @@ struct BigUrlBuf {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_141425980(Struct_141425980_a1* self, void* owner /* src: GUESS (medium) */, unsigned int document /* src: GUESS (low) */, uint64_t* callback /* src: GUESS (low) */) {
     {
         BigUrlBuf bigUrlBuf;
@@ -92,11 +93,11 @@ extern "C" uint64_t* sub_141425980(Struct_141425980_a1* self, void* owner /* src
             bnet_Url_AppendPath((char*)&bigUrlBuf, inline_buf);
         }
 
-        void* v10 = (void*)url[0];
+        void* urlText = (void*)url[0];
         if (url[2] == url[0]) {
-            v10 = url + 4;
+            urlText = url + 4;
         }
-        bnet_Request_ctor_d39a0(self, 1, v10, 1, 0, 0);
+        bnet_Request_ctor_d39a0(self, 1, urlText, 1, 0, 0);
         *(uint64_t*)self = (uint64_t)bnet_HttpRequest_bool_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
         ((uint64_t*)self)[0x4605] = callback[0];

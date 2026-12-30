@@ -113,7 +113,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRef* src);  // 140d0baa0
 
@@ -154,23 +154,24 @@ inline void ReleaseMasked(char* p) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASFunctionRef* sub_140db3970(GASFunctionRef* functionRef, Struct_140db3970_a2* object /* src: GUESS (low) */) {
     CtxVal stringContext;
     stringContext.env = (char*)object;
     stringContext.type = 8;
 
     char* heap = object->pHeap;
-    GVClass_141a335f0* v6 = (GVClass_141a335f0*)(*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x70, 0);
-    if (v6) {
-        GASCFunctionObject_ctor_16080((void**)v6, (void**)&stringContext, (void*)GASStringCtorFunction_GlobalCtor);
-        *(void**)v6 = DAT_141a335f0;
-        v6->unk20 = DAT_141a33678;
-        GASNameFunction_AddConstMembers(&v6->unk20, (long long*)&stringContext, (long long*)DAT_141a33170, 7);
+    GVClass_141a335f0* ctorFunctionObject = (GVClass_141a335f0*)(*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x70, 0);
+    if (ctorFunctionObject) {
+        GASCFunctionObject_ctor_16080((void**)ctorFunctionObject, (void**)&stringContext, (void*)GASStringCtorFunction_GlobalCtor);
+        *(void**)ctorFunctionObject = DAT_141a335f0;
+        ctorFunctionObject->unk20 = DAT_141a33678;
+        GASNameFunction_AddConstMembers(&ctorFunctionObject->unk20, (long long*)&stringContext, (long long*)DAT_141a33170, 7);
     } else {
-        v6 = 0;
+        ctorFunctionObject = 0;
     }
     functionRef->Flags = 0;
-    *(void**)&functionRef->Function = v6;
+    *(void**)&functionRef->Function = ctorFunctionObject;
     functionRef->LocalFrame = 0;
 
     unsigned int propertyFlags;

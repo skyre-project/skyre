@@ -48,24 +48,25 @@ struct TreeIter {
 };
 }  // namespace
 
-extern "C" void** sub_140a84130(long long* object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, char* a3, char* a4) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void** sub_140a84130(long long* object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, char* a3, char* last /* src: GUESS (high) */) {
     TreeIter j(a3);
     char* hdr = (char*)*object;
-    if (a3 == *(char**)hdr && a4 == hdr) {
+    if (a3 == *(char**)hdr && last == hdr) {
         std_Tree_Json_Value_CZString_Json_Value_clear(object);
         *out = *(void**)*object;
     } else {
-        if (a3 != a4) {
+        if (a3 != last) {
             do {
                 char* ptr = j.ptr;
                 j.inc();
-                Struct_140a84130_v16* v16 = (Struct_140a84130_v16*)std_Tree_Json_Value_CZString_Json_Value_Extract(object, ptr);
-                Json_Value_dtor((char*)&v16->unk30);
-                void* unk20 = v16->unk20;
-                if (unk20 && (v16->unk28 & 3) == 1)
+                Struct_140a84130_v16* node = (Struct_140a84130_v16*)std_Tree_Json_Value_CZString_Json_Value_Extract(object, ptr);
+                Json_Value_dtor((char*)&node->unk30);
+                void* unk20 = node->unk20;
+                if (unk20 && (node->unk28 & 3) == 1)
                     free(unk20);
-                operator_delete_sized(v16, 0x58);
-            } while (j.ptr != a4);
+                operator_delete_sized(node, 0x58);
+            } while (j.ptr != last);
         }
         *out = j.ptr;
     }

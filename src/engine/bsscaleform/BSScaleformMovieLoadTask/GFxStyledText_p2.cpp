@@ -165,7 +165,7 @@ extern "C" void** GString_ctor_fc6f0(void** out, void* src);  // 140cfc6f0
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(char* a);
 extern "C" void* GStringBuffer_AppendChar(unsigned long long* self, unsigned int ch);  // 140cfdcb0
-extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long p3);  // 140cfdf30
+extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long byteCount);  // 140cfdf30
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0

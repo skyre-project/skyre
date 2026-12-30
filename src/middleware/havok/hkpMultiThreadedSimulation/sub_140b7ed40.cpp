@@ -84,8 +84,8 @@ extern "C" long long hkAgentNnMachine_CreateAgent(void* self, void* a, void* b, 
 extern "C" hkpAgentNnEntry* sub_140b7ed40(hkpLinkedCollidable* collA, hkpLinkedCollidable* collB, hkpProcessCollisionInput* input) {
     hkpRigidBody* entityA = (hkpRigidBody*)((char*)collA + collA->ownerOffset);
     hkpRigidBody* entityB = (hkpRigidBody*)((char*)collB + collB->ownerOffset);
-    char* v6 = (char*)collB;
-    char* v7 = (char*)collA;
+    char* collBPtr = (char*)collB;
+    char* collAPtr = (char*)collA;
     if (entityA->motion.type != 5 && entityB->motion.type != 5 &&
         (char*)entityA->simulationIsland != (char*)entityB->simulationIsland) {
         hkpWorldOperationUtil_mergeIslands(entityA->world, (char*)entityA, (char*)entityB);
@@ -96,32 +96,32 @@ extern "C" hkpAgentNnEntry* sub_140b7ed40(hkpLinkedCollidable* collA, hkpLinkedC
         simulationIsland = entityB->simulationIsland;
     }
     Struct_140b7ed40_v9* unk00 = (Struct_140b7ed40_v9*)(char*)collA->shape;
-    char* v10 = (char*)collA;
+    char* procA = (char*)collA;
     unsigned char transformFlag = 0;
-    char* v11 = (char*)collB;
+    char* procB = (char*)collB;
     char transformA[0x80];
     char transformB[0x80];
     char shapeBufferA[0x2c0];
     char shapeBufferB[0x300];
-    int v22;
+    int swapFlag;
     int agentType;
     if (unk00->unk18 == 0xF) {
-        v10 = (char*)hkAgentMachine_processTransformedShapes(collA, transformA, shapeBufferA, 4, &transformFlag);
+        procA = (char*)hkAgentMachine_processTransformedShapes(collA, transformA, shapeBufferA, 4, &transformFlag);
     }
     if (((Struct_140b7ed40_collB*)(*(char**)collB))->unk18 == 0xF) {
-        v11 = (char*)hkAgentMachine_processTransformedShapes(collB, transformB, shapeBufferB, 4, &transformFlag);
+        procB = (char*)hkAgentMachine_processTransformedShapes(collB, transformB, shapeBufferB, 4, &transformFlag);
     }
-    sub_140c055d0(v10, v11, input, &agentType, &v22);
-    if (v22) {
-        char* t = v7;
-        v7 = v6;
-        v6 = t;
-        char* u = v10;
-        v10 = v11;
-        v11 = u;
+    sub_140c055d0(procA, procB, input, &agentType, &swapFlag);
+    if (swapFlag) {
+        char* t = collAPtr;
+        collAPtr = collBPtr;
+        collBPtr = t;
+        char* u = procA;
+        procA = procB;
+        procB = u;
     }
     long long idx = (signed char)entityB->material.responseType + 8LL * (signed char)entityA->material.responseType;
     hkpContactMgrFactory* contactMgrFactory = ((hkpContactMgrFactory**)((Struct_140b7ed40_unk00_h*)(void*)input->dispatcher)->unk18)[idx];
-    hkpContactMgr* contactMgr = contactMgrFactory->createContactMgr((hkpCollidable*)v7, (hkpCollidable*)v6, (hkpCollisionInput*)input);
-    return (hkpAgentNnEntry*)hkAgentNnMachine_CreateAgent(&(*(unsigned char(*)[8])(&simulationIsland->narrowphaseAgentTrack.unk00)), v7, v10, v6, v11, transformFlag, agentType, input, (long long)contactMgr);
+    hkpContactMgr* contactMgr = contactMgrFactory->createContactMgr((hkpCollidable*)collAPtr, (hkpCollidable*)collBPtr, (hkpCollisionInput*)input);
+    return (hkpAgentNnEntry*)hkAgentNnMachine_CreateAgent(&(*(unsigned char(*)[8])(&simulationIsland->narrowphaseAgentTrack.unk00)), collAPtr, procA, collBPtr, procB, transformFlag, agentType, input, (long long)contactMgr);
 }

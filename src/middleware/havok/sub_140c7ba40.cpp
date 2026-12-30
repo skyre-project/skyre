@@ -10,16 +10,16 @@ extern "C" char DAT_141867170[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkpCdPointCollector* sub_140c7ba40(hkpCdPointCollector* a1, unsigned char a2) {
-    *(char**)a1 = hkpCdPointCollector_vftable;
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+extern "C" hkpCdPointCollector* sub_140c7ba40(hkpCdPointCollector* collector /* src: GUESS (high) */, unsigned char flags /* src: GUESS (high) */) {
+    *(char**)collector = hkpCdPointCollector_vftable;
+    if (flags & 1) {
+        if (!(flags & 4)) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = tls->heap;
-            obj->blockFree(a1, 0x10);
-            return a1;
+            obj->blockFree(collector, 0x10);
+            return collector;
         }
-        reinterpret_cast<void (*)(void*, int)>(crt_global_delete)(a1, 0x18);
+        reinterpret_cast<void (*)(void*, int)>(crt_global_delete)(collector, 0x18);
     }
-    return a1;
+    return collector;
 }

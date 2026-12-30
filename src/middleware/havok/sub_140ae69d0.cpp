@@ -5,10 +5,11 @@ extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 extern "C" char DAT_1419dd3f8[];
 extern "C" char DAT_1419dd418[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140ae69d0() {
-    char v1[24];
+    char scratch[24];
     void* volatile tmp = hkbNamedEventPayload_vftable;
     (void)tmp;
-    hkStringPtr_ctor_a77c0(v1);
+    hkStringPtr_ctor_a77c0(scratch);
     return (void**)hkbNamedRealEventPayload_vftable;
 }

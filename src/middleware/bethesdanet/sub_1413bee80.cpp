@@ -23,6 +23,7 @@ struct Locals {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413bee80(char* object /* src: GUESS (low) */) {
     Locals L;
     WOut* agentText = bnet_Request_BuildAgentText((WOut*)L.v9);
@@ -31,8 +32,8 @@ extern "C" void sub_1413bee80(char* object /* src: GUESS (low) */) {
     L.v7 = 0;
     L.v8 = 0;
     L.v5[1] = 0;
-    unsigned long long v3 = wcslen16((const unsigned short*)wstr_XBNETAgent);
-    FixedStringW_48_Append((long long*)L.v5, (const unsigned short*)wstr_XBNETAgent, v3);
+    unsigned long long headerLen = wcslen16((const unsigned short*)wstr_XBNETAgent);
+    FixedStringW_48_Append((long long*)L.v5, (const unsigned short*)wstr_XBNETAgent, headerLen);
     bnet_Request_AddHeader_49860(object, L.v5, agentText);
     if (L.v5[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

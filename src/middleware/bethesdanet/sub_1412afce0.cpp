@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_1412afce0_a1) == 0x10, "Struct_1412afce0_a1 layout")
 
 extern "C" long long BSPlatform_CompleteRequest_WithResult(void* self, bool flag, long long a, long long b, void* c);  // 1412a6630
 
-extern "C" long long sub_1412afce0(Struct_1412afce0_a1* a1, long long* a2) {
-    long long r9 = a2[3];
-    long long* r8p = a2 + 4;
-    long long r8 = a2[0];
-    return BSPlatform_CompleteRequest_WithResult(a1->unk08, true, r8, r9, r8p);
+extern "C" long long sub_1412afce0(Struct_1412afce0_a1* owner /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
+    long long r9 = source[3];
+    long long* r8p = source + 4;
+    long long r8 = source[0];
+    return BSPlatform_CompleteRequest_WithResult(owner->unk08, true, r8, r9, r8p);
 }

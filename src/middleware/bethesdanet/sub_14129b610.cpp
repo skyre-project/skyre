@@ -68,6 +68,6 @@ struct Obj14129b610 {
 };
 }  // namespace
 
-extern "C" void sub_14129b610(Obj14129b610* a1) {
-    a1->Obj14129b610::~Obj14129b610();
+extern "C" void sub_14129b610(Obj14129b610* self /* src: GUESS (high) */) {
+    self->Obj14129b610::~Obj14129b610();
 }

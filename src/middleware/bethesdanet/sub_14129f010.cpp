@@ -32,6 +32,7 @@ struct TmpGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_14129f010(Struct_14127e770* self, void** out) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_SearchCuratedListsResponse_bnet_HttpResponseInfo_vftable;
@@ -41,11 +42,11 @@ extern "C" void** sub_14129f010(Struct_14127e770* self, void** out) {
     if ((char*)&newCallback->unk08 != (char*)&self->unk08) {
         void* sourceCallable = *unk08;
         if (sourceCallable && sourceCallable == (char*)&self->unk18) {
-            void* v7;
+            void* sourceCopy;
             {
                 TmpGuard g;
-                v7 = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &g, ((Struct_14129f010_v4*)newCallback)->unk18, 0x60);
-                bnet_OwnedPointer_assign_9e3b0(&newCallback->unk08, v7);
+                sourceCopy = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &g, ((Struct_14129f010_v4*)newCallback)->unk18, 0x60);
+                bnet_OwnedPointer_assign_9e3b0(&newCallback->unk08, sourceCopy);
             }
             void (*unk10)(void*) = (void (*)(void*))self->unk10;
             self->unk10 = 0;

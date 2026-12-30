@@ -69,17 +69,17 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
                 unsigned long long idx = Scaleform_Render_Text_DocView_GetCharIndexAtPoint(self->unk118, pt[0], pt[1]);
                 if (idx != ~0ULL) {
                     unsigned long long* pDoc = (unsigned long long*)((Struct_140d956a0_unk118*)self->unk118)->unk10;
-                    Struct_140d956a0_v20* v20;
-                    if (GFxStyledText_GetTextAndParagraphFormat(pDoc, (unsigned long long*)&v20, nullptr, idx)) {
-                        if (GFxTextFormat_IsUrlSet((char*)v20)) {
-                            unsigned long long urlText = v20->Url_pData & ~3ULL;
+                    Struct_140d956a0_v20* textFormat;
+                    if (GFxStyledText_GetTextAndParagraphFormat(pDoc, (unsigned long long*)&textFormat, nullptr, idx)) {
+                        if (GFxTextFormat_IsUrlSet((char*)textFormat)) {
+                            unsigned long long urlText = textFormat->Url_pData & ~3ULL;
                             char* root = ((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
                             if (root) {
                                 if (StrNICmp((const char*)(urlText + 0xC), "asfunction:", 0xB) == 0) {
                                     const char* str = (const char*)(urlText + 0x17);
                                     const char* comma = strchr(str, ',');
-                                    unsigned long long v18;
-                                    GString_ctor_fc9d0(&v18);
+                                    unsigned long long tempString;
+                                    GString_ctor_fc9d0(&tempString);
 
                                     GFxVal arg;
                                     arg.pObj = nullptr;
@@ -87,7 +87,7 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
                                     arg.type = 0;
 
                                     if (comma) {
-                                        GString_AppendString_fdd30(&v18, str, comma - str);
+                                        GString_AppendString_fdd30(&tempString, str, comma - str);
                                         functionName = 1;
                                         if (((arg.type >> 6) & 1) != 0) {
                                             GFxValue_ObjectInterface_ObjectRelease(arg.pObj, (char*)&arg, (int*)arg.val);
@@ -96,7 +96,7 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
                                         arg.type = 4;
                                         arg.val = comma + 1;
                                     } else {
-                                        BSFixedString_Set(&v18, str);
+                                        BSFixedString_Set(&tempString, str);
                                     }
 
                                     GFxSprite* parent = (GFxSprite*)self->pParent;
@@ -108,14 +108,14 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
                                         ++*(unsigned int*)&parent->RefCount;
                                         void** sprite = GASObjectInterface_ToSprite_14810(&parent->unk98);
                                         if (sprite) {
-                                            GFxMovieRoot_InvokeFunction(root, (char*)sprite, (void*)&((GString__DataDesc*)(v18 & ~3ULL))->Data[0], (char*)&res, (char*)&arg, functionName);
+                                            GFxMovieRoot_InvokeFunction(root, (char*)sprite, (void*)&((GString__DataDesc*)(tempString & ~3ULL))->Data[0], (char*)&res, (char*)&arg, functionName);
                                         } else {
                                             (*(void (**)(char*, void*, GFxVal*, GFxVal*, unsigned int))(*(char**)root + 0xB8))(
-                                                root, (void*)&((GString__DataDesc*)(v18 & ~3ULL))->Data[0], &res, &arg, functionName);
+                                                root, (void*)&((GString__DataDesc*)(tempString & ~3ULL))->Data[0], &res, &arg, functionName);
                                         }
                                     } else {
                                         (*(void (**)(char*, void*, GFxVal*, GFxVal*, unsigned int))(*(char**)root + 0xB8))(
-                                            root, (void*)&((GString__DataDesc*)(v18 & ~3ULL))->Data[0], &res, &arg, functionName);
+                                            root, (void*)&((GString__DataDesc*)(tempString & ~3ULL))->Data[0], &res, &arg, functionName);
                                     }
 
                                     if (parent)
@@ -130,7 +130,7 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
                                         arg.pObj = nullptr;
                                     }
 
-                                    GString__DataDesc* strNode = (GString__DataDesc*)(v18 & ~3ULL);
+                                    GString__DataDesc* strNode = (GString__DataDesc*)(tempString & ~3ULL);
                                     if (_InterlockedExchangeAdd((volatile long*)(int*)&strNode->RefCount, -1) == 1) {
                                         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, strNode);
                                     }

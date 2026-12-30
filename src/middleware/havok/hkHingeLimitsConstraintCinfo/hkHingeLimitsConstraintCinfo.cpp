@@ -55,13 +55,14 @@ struct HkObjB0 {
 }
 
 // sub_1410b79a0  name: hkHingeLimitsConstraintCinfo::CreateData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1410b79a0: allocates and constructs a 0xB0-byte Havok object at [this+8] under TLS tag 0x32
 __int64 hkHingeLimitsConstraintCinfo::CreateData_1410b79a0() {
     SKD_FN(1410b79a0);
-    Struct_1410b79a0_a1* a1 = (Struct_1410b79a0_a1*)this;
+    Struct_1410b79a0_a1* self = (Struct_1410b79a0_a1*)this;
     TagScope scope(0x32);
-    if (!a1->unk08) {
-        a1->unk08 = new HkObjB0();
+    if (!self->unk08) {
+        self->unk08 = new HkObjB0();
     }
     return 0xB0;
 }

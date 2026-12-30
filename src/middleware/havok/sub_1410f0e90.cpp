@@ -10,8 +10,8 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_141a97658[];
 extern "C" Struct_1410f34f0* hkgpConvexHullImpl_ctor(void* p);  // 1410f9ab0
 
-extern "C" void* sub_1410f0e90(hkgpConvexHull* a1) {
-    hkgpConvexHull* p = a1;
+extern "C" void* sub_1410f0e90(hkgpConvexHull* self /* src: GUESS (high) */) {
+    hkgpConvexHull* p = self;
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
     *(char**)p = hkgpConvexHull_vftable;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -22,5 +22,5 @@ extern "C" void* sub_1410f0e90(hkgpConvexHull* a1) {
     p->data = v;
     p->userData = 0;
     p->userObject = 0;
-    return a1;
+    return self;
 }

@@ -134,7 +134,7 @@ struct TargetObj {
 
 }  // namespace
 
-extern "C" void* sub_141285f10(void* a1, const uint64_t* a2) {
-    __assume(a1 != nullptr);
-    return new (a1) TargetObj(a2);
+extern "C" void* sub_141285f10(void* dest /* src: GUESS (medium) */, const uint64_t* source /* src: GUESS (medium) */) {
+    __assume(dest != nullptr);
+    return new (dest) TargetObj(source);
 }

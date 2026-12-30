@@ -9,19 +9,20 @@ extern "C" void std_Uninitialized_move_51fd0(char* a, char* b, char* c, char**);
 extern "C" char* ReturnArgument_55a50(char* a);  // 141455a50
 extern "C" void sub_1414567e0(char* a, char* b);
 
-extern "C" char* sub_141455ea0(char** allocator /* src: GUESS (medium) */, long long a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_141455ea0(char** allocator /* src: GUESS (medium) */, long long capacity /* src: GUESS (medium) */) {
     long long usedCount = (allocator[1] - allocator[0]) / 0x60;
-    long long wordCount = 0xC * a2;
-    char* v5 = (char*)g_bnet_ModDetails_dtor_pItem(0x60 * a2);
+    long long wordCount = 0xC * capacity;
+    char* newBuffer = (char*)g_bnet_ModDetails_dtor_pItem(0x60 * capacity);
     char* copy;
-    char* v11;
+    char* bufferEnd;
     try {
-        copy = v5;
-        v11 = v5;
-        std_Uninitialized_move_51fd0(allocator[0], allocator[1], v5, allocator);
+        copy = newBuffer;
+        bufferEnd = newBuffer;
+        std_Uninitialized_move_51fd0(allocator[0], allocator[1], newBuffer, allocator);
     } catch (...) {
         char* oldAllocator = ReturnArgument_55a50((char*)allocator);
-        sub_1414567e0(oldAllocator, v11);
+        sub_1414567e0(oldAllocator, bufferEnd);
         throw;
     }
     if (allocator[0]) {

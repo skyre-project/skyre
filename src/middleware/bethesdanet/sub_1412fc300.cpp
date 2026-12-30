@@ -25,7 +25,7 @@ struct SrwLockScope {
 };
 }
 
-extern "C" void sub_1412fc300(Struct_1412fc300_a1* a1) {
-    SrwLockScope g((char*)&a1->unkE0);
-    ((void (*)(void*))bnet_TaskList_TakeNewTasks_Thunk)(a1);
+extern "C" void sub_1412fc300(Struct_1412fc300_a1* self /* src: GUESS (medium) */) {
+    SrwLockScope g((char*)&self->unkE0);
+    ((void (*)(void*))bnet_TaskList_TakeNewTasks_Thunk)(self);
 }

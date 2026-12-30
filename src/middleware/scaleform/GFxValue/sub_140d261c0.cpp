@@ -19,10 +19,11 @@ extern "C" void* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" unsigned long long GASValue_ToUInt32(char* v, void* vm);  // 140d0eff0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d261c0(GASFnCall* fnCall) {
     if (fnCall->NArgs >= 1) {
-        char* v2 = (char*)GASFnCall_Arg((char*)fnCall, 0);
-        unsigned int buttonMask = GASValue_ToUInt32(v2, fnCall->Env);  // retail 0x140d261e0: rdx = a1+0x30
+        char* argSlot = (char*)GASFnCall_Arg((char*)fnCall, 0);
+        unsigned int buttonMask = GASValue_ToUInt32(argSlot, fnCall->Env);  // retail 0x140d261e0: rdx = a1+0x30
         GFxASCharacter* obj = (GFxASCharacter*)(((char*)fnCall->Env->Target));
         Struct_140d261c0_v4* movieRoot = (Struct_140d261c0_v4*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)obj)->vf15)(obj);
         GASValue* resultValue = fnCall->Result;

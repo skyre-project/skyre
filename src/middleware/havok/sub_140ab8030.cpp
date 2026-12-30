@@ -21,25 +21,25 @@ extern "C" char DAT_1419bfc50[];
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140ab8030(hkDefaultError* a1, int a2, unsigned int a3, const char* a4, const char* a5, int a6) {
-    unsigned int id = a3;
-    if (a3 == 0xFFFFFFFF) {
-        int count = a1->sectionIds.size;
+extern "C" unsigned int sub_140ab8030(hkDefaultError* self /* src: GUESS (high) */, int level /* src: GUESS (high) */, unsigned int sectionId /* src: GUESS (high) */, const char* a4, const char* funcName /* src: GUESS (high) */, int line /* src: GUESS (high) */) {
+    unsigned int id = sectionId;
+    if (sectionId == 0xFFFFFFFF) {
+        int count = self->sectionIds.size;
         if (count != 0) {
-            unsigned int* arr = (unsigned int*)a1->sectionIds.data;
+            unsigned int* arr = (unsigned int*)self->sectionIds.data;
             id = arr[count - 1];
         }
     }
 
     char enabled;
     typedef char*(__fastcall * CheckFn)(void*, char*, unsigned int);
-    CheckFn check = *(CheckFn*)&((Struct_140ab8030_a1*)(*(char**)a1))->unk28[0];
-    if (!*check(a1, &enabled, id))
+    CheckFn check = *(CheckFn*)&((Struct_140ab8030_a1*)(*(char**)self))->unk28[0];
+    if (!*check(self, &enabled, id))
         return (unsigned int)(bool)(false);
 
     bool isError = false;
     const char* msg = str_Empty_21;
-    switch (a2) {
+    switch (level) {
     case 0:
         msg = str_Report;
         break;
@@ -57,8 +57,8 @@ extern "C" unsigned int sub_140ab8030(hkDefaultError* a1, int a2, unsigned int a
     }
 
     typedef void(__fastcall * PrintFn)(void*, const char*, unsigned int, const char*, const char*, int, bool);
-    PrintFn print = *(PrintFn*)&((Struct_140ab8030_a1*)(*(char**)a1))->unk48[0];
-    print(a1, msg, id, a4, a5, a6, isError);
+    PrintFn print = *(PrintFn*)&((Struct_140ab8030_a1*)(*(char**)self))->unk48[0];
+    print(self, msg, id, a4, funcName, line, isError);
 
-    return (unsigned int)(bool)((unsigned int)(a2 - 2) <= 1);
+    return (unsigned int)(bool)((unsigned int)(level - 2) <= 1);
 }

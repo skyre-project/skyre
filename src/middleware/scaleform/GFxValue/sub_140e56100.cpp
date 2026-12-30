@@ -62,6 +62,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASAsBroadcaster_BroadcastMessage(void* a, void* b, void* c, int d, int e);  // 140db8f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140e56100(Struct_140e56100_a1* self, Struct_140e56100_a2* environment /* src: GUESS (medium) */, char success /* src: GUESS (medium) */) {
     *(long long*)&environment->unk10 += 0x20;
     char* unk10 = (char*)environment->unk10;
@@ -78,9 +79,9 @@ extern "C" char* sub_140e56100(Struct_140e56100_a1* self, Struct_140e56100_a2* e
     if (!self)
         pthis = 0;
     GASAsBroadcaster_BroadcastMessage(environment, pthis, &constStringNode, 1, firstArgBottomIndex);
-    Struct_140e56100_v9* v9 = (Struct_140e56100_v9*)constStringNode;
-    if (--v9->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v9);
+    Struct_140e56100_v9* constNodeRef = (Struct_140e56100_v9*)constStringNode;
+    if (--constNodeRef->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)constNodeRef);
     GASValue_dtor((char*)environment->unk10);
     *(long long*)&environment->unk10 -= 0x20;
     char* result = (char*)environment->unk10;

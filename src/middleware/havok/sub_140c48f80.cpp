@@ -10,15 +10,15 @@ extern "C" void hkBaseObject_dtor_480e0(hkxSparselyAnimatedInt* p);  // 140c480e
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkxSparselyAnimatedInt* sub_140c48f80(hkxSparselyAnimatedInt* a1, char a2) {
-    hkBaseObject_dtor_480e0(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        reinterpret_cast<void (*)(void*, unsigned)>(crt_global_delete)(a1, 0x30);
-        return a1;
+extern "C" hkxSparselyAnimatedInt* sub_140c48f80(hkxSparselyAnimatedInt* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkBaseObject_dtor_480e0(self);
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        reinterpret_cast<void (*)(void*, unsigned)>(crt_global_delete)(self, 0x30);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
+    unsigned short w = self->memSizeAndFlags;
     unsigned v;
     if (w == 0xFFFF)
         v = 0x30;
@@ -26,6 +26,6 @@ extern "C" hkxSparselyAnimatedInt* sub_140c48f80(hkxSparselyAnimatedInt* a1, cha
         v = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v);
-    return a1;
+    obj->blockFree(self, v);
+    return self;
 }

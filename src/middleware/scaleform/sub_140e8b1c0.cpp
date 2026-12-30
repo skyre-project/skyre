@@ -35,12 +35,12 @@ struct Struct_140e8b1c0_a1 {
 static_assert(sizeof(Struct_140e8b1c0_a1) == 0xA8, "Struct_140e8b1c0_a1 layout");
 }
 
-extern "C" void GStrokerAA_calcBevelJoin(char* self, float* a2, void* a3, void* a4, int a5);  // 140e87db0
+extern "C" void GStrokerAA_calcBevelJoin(char* self, float* linePoint, void* widths, void* joinParam, int joinMode);  // 140e87db0
 extern "C" void sub_140e887f0(char* self, float* firstVertex, float* secondVertex, float length, void* widths, char endFlag);
 extern "C" int GStrokerAA_calcButtJoin(char* self, float* firstVertex, float* secondVertex, float length, char* strokerAAWidthsType);  // 140e88c40
 extern "C" void GStrokerAA_calcJoinParam(char* a1, float* prev, float* corner, float* next, void* widths, void* join);  // 140e89060
 extern "C" void GStrokerAA_calcMiterJoin(char* self, float* vertex, void* strokerAAWidthsType, void* joinParamType, int lineJoin);  // 140e89ca0
-extern "C" void GStrokerAA_calcRoundCap(char* self, float* a2, float* a3, float a4, void* a5, char a6);  // 140e8a0f0
+extern "C" void GStrokerAA_calcRoundCap(char* self, float* current, float* previous, float segLength, void* styleInfo, char atEnd);  // 140e8a0f0
 extern "C" void GStrokerAA_calcRoundJoin(char* self, float* vertex, void* strokerAAWidthsType, void* joinParamType);  // 140e8a7f0
 
 namespace {
@@ -82,66 +82,66 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* self /* src: GUESS (medium) *
     self->SolidR = 0xFFFFFFFD;
     *(uint64_t*)&self->TotalL = 0xFFFFFFFFFFFFFFFEULL;
     float widthRight = self->WidthRight;
-    float v4 = widthLeft;
-    float v5 = widthRight;
+    float clampedLeft = widthLeft;
+    float clampedRight = widthRight;
 
     StrokeParams sp;
     sp.f00 = widthLeft;
     sp.f04 = widthRight;
     if (0.0f > widthLeft) {
-        v4 = 0.0f;
+        clampedLeft = 0.0f;
         sp.f00 = 0.0f;
     }
     if (0.0f > widthRight) {
-        v5 = 0.0f;
+        clampedRight = 0.0f;
         sp.f04 = 0.0f;
     }
 
     float aaWidthLeft = self->AaWidthLeft;
     float aaWidthRight = self->AaWidthRight;
-    float v8 = aaWidthLeft + v4;
-    float v9 = aaWidthRight + v5;
-    sp.f0C = v8;
-    sp.f10 = v9;
+    float leftTotalWidth = aaWidthLeft + clampedLeft;
+    float rightTotalWidth = aaWidthRight + clampedRight;
+    sp.f0C = leftTotalWidth;
+    sp.f10 = rightTotalWidth;
 
-    if (v8 == 0.0f)
+    if (leftTotalWidth == 0.0f)
         sp.f1C = 1.0f;
     else
-        sp.f1C = v4 / v8;
+        sp.f1C = clampedLeft / leftTotalWidth;
 
-    if (v9 == 0.0f)
+    if (rightTotalWidth == 0.0f)
         sp.f20 = 1.0f;
     else
-        sp.f20 = v5 / v9;
+        sp.f20 = clampedRight / rightTotalWidth;
 
     float miterLimit = self->MiterLimit;
-    bool b0 = v4 > 0.0f;
+    bool b0 = clampedLeft > 0.0f;
     sp.b34 = b0;
-    sp.f24 = miterLimit * v4;
-    sp.f2C = miterLimit * v8;
-    bool b1 = v5 > 0.0f;
-    sp.f28 = miterLimit * v5;
+    sp.f24 = miterLimit * clampedLeft;
+    sp.f2C = miterLimit * leftTotalWidth;
+    bool b1 = clampedRight > 0.0f;
+    sp.f28 = miterLimit * clampedRight;
     sp.b35 = b1;
-    sp.f30 = miterLimit * v9;
+    sp.f30 = miterLimit * rightTotalWidth;
     sp.b36 = aaWidthLeft > 0.0f;
-    sp.f14 = (v9 + v8) * 0.5f;
+    sp.f14 = (rightTotalWidth + leftTotalWidth) * 0.5f;
     sp.b37 = aaWidthRight > 0.0f;
-    sp.f08 = (v4 + v5) * 0.5f;
+    sp.f08 = (clampedLeft + clampedRight) * 0.5f;
 
     if (b0 || b1 || (sp.b38 = b1, self->StyleLeft != self->StyleRight))
         sp.b38 = true;
 
-    bool b5 = v9 > v8;
+    bool b5 = rightTotalWidth > leftTotalWidth;
     sp.b39 = b5;
-    float v13;
+    float widthRatio;
     if (b5)
-        v13 = v8 / v9;
+        widthRatio = leftTotalWidth / rightTotalWidth;
     else
-        v13 = v9 / v8;
+        widthRatio = rightTotalWidth / leftTotalWidth;
 
     bool isOpen = self->unk50 == 0;
     uint64_t count = self->unk30;
-    sp.f18 = v13;
+    sp.f18 = widthRatio;
 
     SegState st;
     memset(&st, 0, sizeof(st));
@@ -267,13 +267,13 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* self /* src: GUESS (medium) *
     } else if (count >= 2) {
         float halfW = (widthRight + widthLeft) * 0.5f;
         if (self->StartLineCap == 1) {
-            float* p0 = *(float**)self->unk48;
-            float len = p0[2];
-            p0[0] = p0[0] - ((p0[3] - p0[0]) * halfW) / len;
-            float y0 = p0[1];
-            float dy = ((p0[4] - y0) * halfW) / len;
-            p0[2] = len + halfW;
-            p0[1] = y0 - dy;
+            float* firstPoint = *(float**)self->unk48;
+            float len = firstPoint[2];
+            firstPoint[0] = firstPoint[0] - ((firstPoint[3] - firstPoint[0]) * halfW) / len;
+            float y0 = firstPoint[1];
+            float dy = ((firstPoint[4] - y0) * halfW) / len;
+            firstPoint[2] = len + halfW;
+            firstPoint[1] = y0 - dy;
             count = self->unk30;
         }
         if (self->EndLineCap == 1) {
@@ -289,41 +289,41 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* self /* src: GUESS (medium) *
             pPrev[2] = halfW + pPrev[2];
         }
         {
-            float* p0 = *(float**)self->unk48;
+            float* firstPoint = *(float**)self->unk48;
             int capStart = self->StartLineCap;
-            float len0 = p0[2];
-            float* p1 = p0 + 3;
+            float len0 = firstPoint[2];
+            float* secondPoint = firstPoint + 3;
             if (capStart >= 0) {
                 if (capStart <= 1) {
-                    sub_140e887f0((char*)self, p0, p1, len0, &sp, 0);
+                    sub_140e887f0((char*)self, firstPoint, secondPoint, len0, &sp, 0);
                 } else if (capStart == 2) {
-                    GStrokerAA_calcRoundCap((char*)self, p0, p1, len0, &sp, 0);
+                    GStrokerAA_calcRoundCap((char*)self, firstPoint, secondPoint, len0, &sp, 0);
                 }
             }
         }
         if (self->unk30 > 2) {
-            float* p0 = *(float**)self->unk48;
-            st.f[44] = v8;
-            st.f[45] = v9;
-            float* p1 = p0 + 3;
-            float* p2 = p0 + 6;
-            float y0 = p0[1];
-            float x0 = p0[0];
-            float dy = (p0[4] - y0) / p0[2];
-            float dx = (x0 - p1[0]) / p0[2];
-            st.f[8] = v4 * dy;
-            st.f[20] = v5 * dy;
-            st.f[10] = v8 * dy;
-            st.f[22] = v9 * dy;
-            st.f[23] = v9 * dx;
-            st.f[41] = y0 - (v8 * dx);
-            st.f[9] = v4 * dx;
-            st.f[21] = v5 * dx;
-            st.f[11] = v8 * dx;
-            st.f[40] = x0 - (v8 * dy);
-            st.f[42] = (v9 * dy) + x0;
-            st.f[43] = (v9 * dx) + y0;
-            GStrokerAA_calcJoinParam((char*)self, p0, p1, p2, &sp, &st);
+            float* firstPoint = *(float**)self->unk48;
+            st.f[44] = leftTotalWidth;
+            st.f[45] = rightTotalWidth;
+            float* secondPoint = firstPoint + 3;
+            float* thirdPoint = firstPoint + 6;
+            float y0 = firstPoint[1];
+            float x0 = firstPoint[0];
+            float dy = (firstPoint[4] - y0) / firstPoint[2];
+            float dx = (x0 - secondPoint[0]) / firstPoint[2];
+            st.f[8] = clampedLeft * dy;
+            st.f[20] = clampedRight * dy;
+            st.f[10] = leftTotalWidth * dy;
+            st.f[22] = rightTotalWidth * dy;
+            st.f[23] = rightTotalWidth * dx;
+            st.f[41] = y0 - (leftTotalWidth * dx);
+            st.f[9] = clampedLeft * dx;
+            st.f[21] = clampedRight * dx;
+            st.f[11] = leftTotalWidth * dx;
+            st.f[40] = x0 - (leftTotalWidth * dy);
+            st.f[42] = (rightTotalWidth * dy) + x0;
+            st.f[43] = (rightTotalWidth * dx) + y0;
+            GStrokerAA_calcJoinParam((char*)self, firstPoint, secondPoint, thirdPoint, &sp, &st);
 
             uint64_t nMinus2 = self->unk30 - 2;
             uint64_t i = 1;

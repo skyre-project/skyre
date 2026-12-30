@@ -18,16 +18,16 @@ static_assert(sizeof(Struct_140d504c0_a1) == 0x18, "Struct_140d504c0_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d504c0(Struct_140d504c0_a1* a1, void* heapOwner /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (low) */) {
-    void* old = a1->unk00;
+extern "C" void sub_140d504c0(Struct_140d504c0_a1* arrayStore /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (low) */) {
+    void* old = arrayStore->unk00;
     unsigned long long cap;
     if (capacity == 0) {
         cap = 0;
         if (old) {
             void* heap = GMemory_pGlobalHeap;
             ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, old);
-            a1->unk00 = 0;
-            a1->unk10 = 0;
+            arrayStore->unk00 = 0;
+            arrayStore->unk10 = 0;
             return;
         }
     } else {
@@ -35,12 +35,12 @@ extern "C" void sub_140d504c0(Struct_140d504c0_a1* a1, void* heapOwner /* src: G
         cap = (capacity + 3) & 0xFFFFFFFFFFFFFFFCULL;
         unsigned long long bytes = cap * 8;
         if (old) {
-            a1->unk00 = ((GMemoryHeap*)heap)->vtbl->Realloc((GMemoryHeap*)heap, old, bytes);
-            a1->unk10 = (void*)cap;
+            arrayStore->unk00 = ((GMemoryHeap*)heap)->vtbl->Realloc((GMemoryHeap*)heap, old, bytes);
+            arrayStore->unk10 = (void*)cap;
             return;
         }
         unsigned int tag = 0x146;
-        a1->unk00 = ((GMemoryHeap*)heap)->vtbl->AllocAutoHeap_E((GMemoryHeap*)heap, heapOwner, bytes, &tag);
+        arrayStore->unk00 = ((GMemoryHeap*)heap)->vtbl->AllocAutoHeap_E((GMemoryHeap*)heap, heapOwner, bytes, &tag);
     }
-    a1->unk10 = (void*)cap;
+    arrayStore->unk10 = (void*)cap;
 }

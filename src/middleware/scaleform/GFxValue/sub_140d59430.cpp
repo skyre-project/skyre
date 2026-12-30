@@ -40,31 +40,32 @@ extern "C" char* GFxDrawingContext_ctor(char* p);  // 140e06900
 extern "C" void GRefCountNTSImpl_Release(char* p);  // 140cf3270
 extern "C" void GFxDrawingContext_CurveTo(char* p, float a, float b, float c, float d);  // 140e06e80
 
-extern "C" long long sub_140d59430(Struct_140d59430_a1* a1) {
-    long long result = GFx_SpriteGetTarget((char*)a1);
-    Struct_140d59430_v3* v3 = (Struct_140d59430_v3*)result;
-    if (result && a1->NArgs >= 4) {
-        float r6 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 0), a1->Env);
-        float r7 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 1), a1->Env);
-        float r8 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 2), a1->Env);
-        double d9 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)a1, 3), a1->Env);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d59430(Struct_140d59430_a1* fnCall /* src: GUESS (medium) */) {
+    long long result = GFx_SpriteGetTarget((char*)fnCall);
+    Struct_140d59430_v3* ownSprite = (Struct_140d59430_v3*)result;
+    if (result && fnCall->NArgs >= 4) {
+        float r6 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)fnCall, 0), fnCall->Env);
+        float r7 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)fnCall, 1), fnCall->Env);
+        float r8 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)fnCall, 2), fnCall->Env);
+        double d9 = GASValue_ToNumber((Val*)GASFnCall_Arg((char*)fnCall, 3), fnCall->Env);
         float r9 = d9;
-        char* v12 = v3->unk320;
-        if (!v12) {
-            char* obj = v3->unk118->unk38;
-            char* v14 = (char*)(*(void* (**)(void*, unsigned int, int))(*(char**)obj + 0x50))(obj, 0xC0, 0);
-            if (v14)
-                v12 = GFxDrawingContext_ctor(v14);
+        char* drawingContext = ownSprite->unk320;
+        if (!drawingContext) {
+            char* obj = ownSprite->unk118->unk38;
+            char* contextMemory = (char*)(*(void* (**)(void*, unsigned int, int))(*(char**)obj + 0x50))(obj, 0xC0, 0);
+            if (contextMemory)
+                drawingContext = GFxDrawingContext_ctor(contextMemory);
             else
-                v12 = 0;
-            char* v15 = v3->unk320;
-            if (v15)
-                GRefCountNTSImpl_Release(v15);
-            v3->unk320 = v12;
+                drawingContext = 0;
+            char* previousContext = ownSprite->unk320;
+            if (previousContext)
+                GRefCountNTSImpl_Release(previousContext);
+            ownSprite->unk320 = drawingContext;
         }
         const float k = 20.0f;
-        GFxDrawingContext_CurveTo(v12, r6 * k, r7 * k, r8 * k, r9 * k);
-        return sub_140d35d50((char*)v3);
+        GFxDrawingContext_CurveTo(drawingContext, r6 * k, r7 * k, r8 * k, r9 * k);
+        return sub_140d35d50((char*)ownSprite);
     }
     return result;
 }

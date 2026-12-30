@@ -44,6 +44,7 @@ extern "C" unsigned int DAT_14369ae88;
 extern "C" unsigned char DAT_14369aca2;
 extern "C" void FunctorHolder_dtor(void* p);  // 14012a430
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* p);  // 140ce0ed0
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140129f50(void) {
     unsigned i = 0, cnt = g_TESFileContainer_KillAll_BSTArrayBase;
     if (cnt) {
@@ -51,8 +52,8 @@ extern "C" void sub_140129f50(void) {
             Struct_140129f50_o* o = (Struct_140129f50_o*)((char**)g_pEntry_3)[i];
             if (o) {
                 if (o->unk58) FunctorHolder_dtor(o->unk58);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11)
-                char* p2 = o->unk40;
-                if (p2) { vdel(p2, p2 != (char*)&o->unk08); o->unk40 = 0; }
+                char* pendingFn = o->unk40;
+                if (pendingFn) { vdel(pendingFn, pendingFn != (char*)&o->unk08); o->unk40 = 0; }
                 operator_delete_sized(o, 0x60);
                 cnt = g_TESFileContainer_KillAll_BSTArrayBase;
             }

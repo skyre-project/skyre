@@ -8,12 +8,13 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141150fa0(Struct_141150fa0* self /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */) {
     Struct_141150fa0* p = self;
-    int v2 = p->unk0C;
+    int capFlags = p->unk0C;
     p->unk08 = 0;
-    if (v2 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(p->unk00, (unsigned int)(((unsigned)v2 & 0x3fffffffu) << 3));
+    if (capFlags >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(p->unk00, (unsigned int)(((unsigned)capFlags & 0x3fffffffu) << 3));
     }
     p->unk00 = 0;
     p->unk0C = 0x80000000u;

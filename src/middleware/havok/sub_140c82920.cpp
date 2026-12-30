@@ -10,18 +10,19 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkpSphereCapsuleAgent* sub_140c82920(hkpSphereCapsuleAgent* a1, char a2) {
-    *(void**)a1 = hkBaseObject_vftable;
-    if (!(a2 & 1))
-        return a1;
-    if (a2 & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x20);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpSphereCapsuleAgent* sub_140c82920(hkpSphereCapsuleAgent* agent /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    *(void**)agent = hkBaseObject_vftable;
+    if (!(flags & 1))
+        return agent;
+    if (flags & 4) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(agent, 0x20);
+        return agent;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v4 = (w == 0xFFFF) ? 0x20u : (unsigned int)w;
+    unsigned short w = agent->memSizeAndFlags;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x20u : (unsigned int)w;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(a1, v4);
-    return a1;
+    obj->blockFree(agent, allocSize);
+    return agent;
 }

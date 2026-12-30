@@ -11,20 +11,20 @@ struct Struct_140aaeb10_a1 {
 };
 static_assert(sizeof(Struct_140aaeb10_a1) == 0x10, "Struct_140aaeb10_a1 layout");
 }
-extern "C" void sub_140aaeb10(hkStringBuf* a1) {
-    int n = a1->string.size - 1;
+extern "C" void sub_140aaeb10(hkStringBuf* builder /* src: GUESS (high) */) {
+    int n = builder->string.size - 1;
     int i = 0;
     long long j = 0;
     if (n > 0) {
         do {
-            char* p = (char*)a1->string.data;
+            char* p = (char*)builder->string.data;
             char c = p[j];
             if ((unsigned char)(c - 0x41) <= 0x19u)
                 c += 0x20;
             p[j] = c;
             ++i;
             ++j;
-            n = a1->string.size - 1;
+            n = builder->string.size - 1;
         } while (i < n);
     }
 }

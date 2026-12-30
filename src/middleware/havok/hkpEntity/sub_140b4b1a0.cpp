@@ -14,14 +14,14 @@ static_assert(sizeof(Struct_140b4b1a0_buf) == 0x10, "Struct_140b4b1a0_buf layout
 }
 extern "C" void hkpWorld_queueOperation(char* a);  // 140b5c280
 
-extern "C" void sub_140b4b1a0(hkpRigidBody* a1) {
-    hkpWorld* v2 = a1->world;
+extern "C" void sub_140b4b1a0(hkpRigidBody* body /* src: GUESS (high) */) {
+    hkpWorld* v2 = body->world;
     if (!v2 || v2->criticalOperationsLockCount == 0) {
-        a1->Activate();
+        body->Activate();
         return;
     }
     char buf[16];
     buf[0] = 0x22;
-    ((Struct_140b4b1a0_buf*)buf)->unk08 = (char*)a1;
+    ((Struct_140b4b1a0_buf*)buf)->unk08 = (char*)body;
     ((void (*)(char*, char*))hkpWorld_queueOperation)((char*)v2, buf);
 }

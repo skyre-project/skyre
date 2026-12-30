@@ -9,8 +9,8 @@ struct Struct_141336190_a1 {
 };
 static_assert(sizeof(Struct_141336190_a1) == 0x10, "Struct_141336190_a1 layout");
 }
-extern "C" __int64 sub_141336190(Struct_141336190_a1* a1) {
-    volatile long* p = (volatile long*)a1->unk08;
+extern "C" __int64 sub_141336190(Struct_141336190_a1* self /* src: GUESS (high) */) {
+    volatile long* p = (volatile long*)self->unk08;
     __int64 result = 0;
     if (p) {
         result = (unsigned int)_InterlockedExchangeAdd(p + 2, -1);

@@ -41,14 +41,15 @@ struct DragState {
 }  // namespace
 
 extern "C" Val* GASFnCall_Arg(char* self, unsigned int idx);  // 140d0c7f0
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void GFxMovieRoot_DragState_InitCenterDelta(char* self, bool flag);  // 140d4a890
 extern "C" void GFxASCharacter_ModifyOptimizedPlayList_599d0(long long self, char* stateOwner);  // 140d599d0
 extern "C" long long GFx_SpriteGetTarget(GASFnCall* self);  // 140d606c0
 
-extern "C" void sub_140d58210(GASFnCall* a1) {
-    long long obj = GFx_SpriteGetTarget(a1);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140d58210(GASFnCall* fnCall /* src: GUESS (high) */) {
+    long long obj = GFx_SpriteGetTarget(fnCall);
     if (!obj)
         return;
 
@@ -63,25 +64,25 @@ extern "C" void sub_140d58210(GASFnCall* a1) {
     st.ox = 0.0f;
     st.oy = 0.0f;
 
-    int argc = a1->NArgs;
+    int argc = fnCall->NArgs;
     if (argc > 0) {
-        Val* arg0 = GASFnCall_Arg((char*)a1, 0);
-        flag = GASValue_ToBool((char*)arg0, (long long)a1->Env);
-        if (a1->NArgs > 4) {
+        Val* lockArgument = GASFnCall_Arg((char*)fnCall, 0);
+        flag = GASValue_ToBool((char*)lockArgument, (long long)fnCall->Env);
+        if (fnCall->NArgs > 4) {
             st.hasBounds = true;
-            Val* arg1 = GASFnCall_Arg((char*)a1, 1);
-            float x1 = (float)GASValue_ToNumber(arg1, (char*)a1->Env) * 20.0f;
+            Val* leftArgument = GASFnCall_Arg((char*)fnCall, 1);
+            float x1 = (float)GASValue_ToNumber(leftArgument, (char*)fnCall->Env) * 20.0f;
             float minX = x1;
 
-            Val* arg2 = GASFnCall_Arg((char*)a1, 2);
-            float y1 = (float)GASValue_ToNumber(arg2, (char*)a1->Env) * 20.0f;
+            Val* topArgument = GASFnCall_Arg((char*)fnCall, 2);
+            float y1 = (float)GASValue_ToNumber(topArgument, (char*)fnCall->Env) * 20.0f;
             float minY = y1;
 
-            Val* arg3 = GASFnCall_Arg((char*)a1, 3);
-            float maxX = (float)GASValue_ToNumber(arg3, (char*)a1->Env) * 20.0f;
+            Val* rightArgument = GASFnCall_Arg((char*)fnCall, 3);
+            float maxX = (float)GASValue_ToNumber(rightArgument, (char*)fnCall->Env) * 20.0f;
 
-            Val* arg4 = GASFnCall_Arg((char*)a1, 4);
-            float maxY = (float)GASValue_ToNumber(arg4, (char*)a1->Env) * 20.0f;
+            Val* bottomArgument = GASFnCall_Arg((char*)fnCall, 4);
+            float maxY = (float)GASValue_ToNumber(bottomArgument, (char*)fnCall->Env) * 20.0f;
 
             if (x1 > maxX) {
                 minX = maxX;

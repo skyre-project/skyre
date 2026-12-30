@@ -89,20 +89,20 @@ struct PassedFuncGuard {
 
 }  // namespace
 
-extern "C" int64_t sub_1412b9cb0(Struct_1412b9cb0_a1* a1, void** src /* src: GUESS (medium) */) {
+extern "C" int64_t sub_1412b9cb0(Struct_1412b9cb0_a1* self /* src: GUESS (medium) */, void** src /* src: GUESS (medium) */) {
     PassedFuncGuard fnGuard{src};
     int64_t result = -1;
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
         RequestData req;
         req.f0 = 0;
-        req.f8 = a1->unk00;
+        req.f8 = self->unk00;
 
         ResultHolder res;
         CallbackStorage cb;
 
-        if (a1->unk18) {
-            req.f10 = a1->unk10;
+        if (self->unk18) {
+            req.f10 = self->unk10;
             cb.storage[0] = &vtbl_141addd18;
             cb.callablePtr = (void***)(&cb.storage[0]);
             cb.destroyFn = DestroyObject_bd560;
@@ -137,8 +137,8 @@ extern "C" int64_t sub_1412b9cb0(Struct_1412b9cb0_a1* a1, void** src /* src: GUE
             }
         } else {
             req.f10 = "STANDARD";
-            req.f18 = a1->unk08;
-            req.f20 = (uint64_t)a1->unk10;
+            req.f18 = self->unk08;
+            req.f20 = (uint64_t)self->unk10;
             cb.storage[0] = &vtbl_141addd68;
             cb.callablePtr = (void***)(&cb.storage[0]);
             cb.destroyFn = DestroyObject_bd580;

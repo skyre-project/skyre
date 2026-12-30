@@ -6,10 +6,10 @@
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
 extern "C" void FixedString_FixedString_Move_524f0(void* a, void* b);  // 1414524f0
 
-extern "C" long long* sub_141452070(long long* a1, long long* a2, long long* dest /* src: GUESS (medium) */) {
+extern "C" long long* sub_141452070(long long* a1, long long* last /* src: GUESS (medium) */, long long* dest /* src: GUESS (medium) */) {
     long long result = (long long)dest;
     long long position = (long long)a1;
-    if (a1 != a2) {
+    if (a1 != last) {
         long long sourceOffset = (long long)a1 - (long long)dest;
         long long destOffset = (long long)dest - (long long)a1 + 0x48;
         do {
@@ -17,7 +17,7 @@ extern "C" long long* sub_141452070(long long* a1, long long* a2, long long* des
             FixedString_FixedString_Move_524f0((void*)(destOffset + position), (void*)(destOffset + position + sourceOffset));
             result += 0x1F8;
             position += 0x1F8;
-        } while (position != (long long)a2);
+        } while (position != (long long)last);
     }
     return (long long*)result;
 }

@@ -43,6 +43,7 @@ struct OW {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e92870(Struct_140e92870_a1* self, Struct_140e92870_a2* object /* src: GUESS (low) */, int style /* src: GUESS (medium) */) {
     Struct_140e92870_result* result = (Struct_140e92870_result*)self->VisibleStyles;
     int unk14 = style;
@@ -51,10 +52,10 @@ extern "C" long long sub_140e92870(Struct_140e92870_a1* self, Struct_140e92870_a
         if (result) {
             if (result->unk14 != style) {
                 if (result->unk00) {
-                    OW* v6 = (OW*)GTessellator_startMonotone_92f80((char*)self, style);
+                    OW* newMonotone = (OW*)GTessellator_startMonotone_92f80((char*)self, style);
                     OW* unk08 = (OW*)object->unk08;
-                    *v6 = *unk08;
-                    v6[1] = unk08[1];
+                    *newMonotone = *unk08;
+                    newMonotone[1] = unk08[1];
                     result = (Struct_140e92870_result*)object->unk08;
                     result->unk00 = 0;
                     result->unk08 = -1;

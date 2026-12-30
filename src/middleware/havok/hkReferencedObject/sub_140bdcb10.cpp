@@ -46,12 +46,12 @@ struct Arr {
 };
 }
 
-extern "C" void sub_140bdcb10(Struct_140bdcb10_a1* a1) {
+extern "C" void sub_140bdcb10(Struct_140bdcb10_a1* buffer /* src: GUESS (medium) */) {
     try {
-        char* p = (char*)a1->unk10;
-        if (p == (char*)a1->unk00)
-            a1->unk08 = 0;
-        int n = a1->unk18;
+        char* p = (char*)buffer->unk10;
+        if (p == (char*)buffer->unk00)
+            buffer->unk08 = 0;
+        int n = buffer->unk18;
         hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int sz = (0x10 * n + 0x7F) & 0xFFFFFF80;
         int rs = (sz + 0xF) & 0xFFFFFFF0;
@@ -59,11 +59,11 @@ extern "C" void sub_140bdcb10(Struct_140bdcb10_a1* a1) {
             hkLifoAllocator_slowBlockFree(t, p, rs);
         else
             t->stack.cur = p;
-        a1->unk08 = 0;
-        int cap = a1->unk0C;
+        buffer->unk08 = 0;
+        int cap = buffer->unk0C;
         if (cap >= 0)
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk00, (unsigned)(cap & 0x3FFFFFFF) << 4);
-        a1->unk00 = 0;
-        a1->unk0C = 0x80000000;
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(buffer->unk00, (unsigned)(cap & 0x3FFFFFFF) << 4);
+        buffer->unk00 = 0;
+        buffer->unk0C = 0x80000000;
     } catch (...) { throw; }
 }

@@ -22,10 +22,10 @@ __forceinline void freeSlot(void** s) {
 }
 }
 
-extern "C" char* sub_1412651b0(char* a1, char* a2) {
-    if (a1 == a2) return a2;
+extern "C" char* sub_1412651b0(char* rangeStart /* src: GUESS (high) */, char* rangeEnd /* src: GUESS (high) */) {
+    if (rangeStart == rangeEnd) return rangeEnd;
     EhGuard g;
-    char* e = a1;
+    char* e = rangeStart;
     do {
         if (e) {
             freeSlot((void**)(e + 0x168));
@@ -33,6 +33,6 @@ extern "C" char* sub_1412651b0(char* a1, char* a2) {
             freeSlot((void**)e);
         }
         e += 0x1c8;
-    } while (e != a2);
+    } while (e != rangeEnd);
     return e;
 }

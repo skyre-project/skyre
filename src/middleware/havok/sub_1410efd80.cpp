@@ -55,42 +55,43 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" long long hkpConvexVerticesShape_getOriginalVertices(void* self, char* verticesOut);  // 140c3abd0
 
 struct Opaque_1410efd80_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_1410efd80(Opaque_1410efd80_a1* a1, Struct_1410efd80_a2* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_1410efd80(Opaque_1410efd80_a1* shape /* src: GUESS (low) */, Struct_1410efd80_a2* meshIn /* src: GUESS (low) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* allocObj = tls->heap;
-    Struct_1410efd80_v7* v7 = (Struct_1410efd80_v7*)(char*)allocObj->blockAlloc(0x20);
-    int v6 = 0;
-    if (v7) {
-        v7->unk00 = 0;
-        v7->unk08 = 0;
-        v7->unk0C = 0x80000000u;
-        v7->unk10 = 0;
-        v7->unk18 = 0;
-        v7->unk1C = 0x80000000u;
+    Struct_1410efd80_v7* vertRec = (Struct_1410efd80_v7*)(char*)allocObj->blockAlloc(0x20);
+    int triBase = 0;
+    if (vertRec) {
+        vertRec->unk00 = 0;
+        vertRec->unk08 = 0;
+        vertRec->unk0C = 0x80000000u;
+        vertRec->unk10 = 0;
+        vertRec->unk18 = 0;
+        vertRec->unk1C = 0x80000000u;
     } else {
-        v7 = nullptr;
+        vertRec = nullptr;
     }
-    hkpConvexVerticesShape_getOriginalVertices(a1, (char*)v7);
-    int64_t v8 = 0;
-    int64_t v15 = a2->unk28;
-    if (v15 > 0) {
+    hkpConvexVerticesShape_getOriginalVertices(shape, (char*)vertRec);
+    int64_t polyIdx = 0;
+    int64_t polyCount = meshIn->unk28;
+    if (polyCount > 0) {
         do {
-            uint8_t* counts = (uint8_t*)a2->unk20;
-            int64_t idxBase = v6;
-            int v9 = counts[v8];
-            uint16_t* indices = (uint16_t*)a2->unk10;
+            uint8_t* counts = (uint8_t*)meshIn->unk20;
+            int64_t idxBase = triBase;
+            int vertsInPoly = counts[polyIdx];
+            uint16_t* indices = (uint16_t*)meshIn->unk10;
             uint32_t firstIdx = indices[idxBase];
-            int64_t v10 = v9 - 2;
-            if (v9 - 2 > 0) {
+            int64_t triCount = vertsInPoly - 2;
+            if (vertsInPoly - 2 > 0) {
                 __declspec(align(16)) uint32_t tri[4];
                 tri[0] = firstIdx;
                 int64_t byteOff = idxBase * 2 + 4;
                 tri[3] = 0xFFFFFFFFu;
                 do {
-                    char* basePtr = (char*)a2->unk10;
+                    char* basePtr = (char*)meshIn->unk10;
                     tri[1] = *(uint16_t*)(basePtr + byteOff - 2);
                     tri[2] = *(uint16_t*)(basePtr + byteOff);
-                    ArrData* arr = (ArrData*)&v7->unk10;
+                    ArrData* arr = (ArrData*)&vertRec->unk10;
                     if (arr->size == (arr->capAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x10);
                     }
@@ -98,12 +99,12 @@ extern "C" void* sub_1410efd80(Opaque_1410efd80_a1* a1, Struct_1410efd80_a2* a2)
                     byteOff += 2;
                     _mm_storeu_ps((float*)&((Struct_1410efd80_data_el*)arr->data)[cur], _mm_loadu_ps((const float*)tri));
                     arr->size++;
-                    --v10;
-                } while (v10);
+                    --triCount;
+                } while (triCount);
             }
-            v6 += v9;
-            ++v8;
-        } while (v8 < v15);
+            triBase += vertsInPoly;
+            ++polyIdx;
+        } while (polyIdx < polyCount);
     }
-    return v7;
+    return vertRec;
 }

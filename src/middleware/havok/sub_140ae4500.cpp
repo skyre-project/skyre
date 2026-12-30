@@ -15,6 +15,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbModifierGenerator* sub_140ae4500(hkbModifierGenerator* self, unsigned int flags) {
     hkbGenerator* generator = self->generator;
     if (generator)
@@ -33,13 +34,13 @@ extern "C" hkbModifierGenerator* sub_140ae4500(hkbModifierGenerator* self, unsig
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v9;
+    unsigned int allocSize;
     if (memSizeAndFlags == 0xFFFF)
-        v9 = 0x58;
+        allocSize = 0x58;
     else
-        v9 = memSizeAndFlags;
+        allocSize = memSizeAndFlags;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v9);
+    obj->blockFree(self, allocSize);
     return self;
 }

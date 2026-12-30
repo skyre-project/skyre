@@ -30,6 +30,7 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" int sub_140dc0370(GASFnCall* fnCall) {
     unsigned char* resultValue = (unsigned char*)fnCall->Result;
     GASValue_DropRefs(resultValue);
@@ -37,8 +38,8 @@ extern "C" int sub_140dc0370(GASFnCall* fnCall) {
     unsigned mouseIndex = 0;
     char* movieRoot = GASEnvironment_GetMovieRoot((char*)fnCall->Env);
     if (fnCall->NArgs > 0) {
-        char* v5 = (char*)GASFnCall_Arg(fnCall, 0);
-        mouseIndex = (unsigned)(int)GASValue_ToNumber((Val*)v5, (char*)fnCall->Env);
+        char* argumentSlot = (char*)GASFnCall_Arg(fnCall, 0);
+        mouseIndex = (unsigned)(int)GASValue_ToNumber((Val*)argumentSlot, (char*)fnCall->Env);
     }
     char* result = (char*)((char*)((*(unsigned (**)(char*))(*(char**)movieRoot + 0x1C8))(movieRoot)));
     if (mouseIndex < (unsigned)result) {

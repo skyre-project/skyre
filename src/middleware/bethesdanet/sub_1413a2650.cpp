@@ -29,24 +29,25 @@ static_assert(sizeof(Struct_1413a2650_v0) == 0xD0, "Struct_1413a2650_v0 layout")
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" void* DAT_143356368;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413a2650(void) {
-    Struct_1413a2650_v0* v0 = (Struct_1413a2650_v0*)((void* (*)(unsigned long long))(g_bnet_ModDetails_dtor_pItem))(0xD0);
-    crt_memset(&v0->unk21, 0, 0xAF);
-    v0->unk00 = 0;
-    v0->unk08 = 0;
-    v0->unk10 = 0;
-    v0->unk18 = 0;
-    v0->unk20 = 0;
+    Struct_1413a2650_v0* stateBlock = (Struct_1413a2650_v0*)((void* (*)(unsigned long long))(g_bnet_ModDetails_dtor_pItem))(0xD0);
+    crt_memset(&stateBlock->unk21, 0, 0xAF);
+    stateBlock->unk00 = 0;
+    stateBlock->unk08 = 0;
+    stateBlock->unk10 = 0;
+    stateBlock->unk18 = 0;
+    stateBlock->unk20 = 0;
     _ReadWriteBarrier();
-    v0->unk08 = v0->unk00;
-    v0->unk50 = 0;
-    v0->unk58 = 0;
-    v0->unk60 = 0;
-    v0->unk68 = 0;
-    v0->unk70 = 0;
+    stateBlock->unk08 = stateBlock->unk00;
+    stateBlock->unk50 = 0;
+    stateBlock->unk58 = 0;
+    stateBlock->unk60 = 0;
+    stateBlock->unk68 = 0;
+    stateBlock->unk70 = 0;
     _ReadWriteBarrier();
-    v0->unk58 = v0->unk50;
-    v0->unkC0 = 0;
-    v0->unkC8 = 0;
-    return v0;
+    stateBlock->unk58 = stateBlock->unk50;
+    stateBlock->unkC0 = 0;
+    stateBlock->unkC8 = 0;
+    return stateBlock;
 }

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140a794c0_ins_ptr) == 0x28, "Struct_140a794c0_ins_pt
 
 typedef unsigned long long u64;
 
-extern "C" unsigned long long std_allocator_Json_PathArgument_allocate(void* a1, unsigned long long a2);  // 140a7ff80
+extern "C" unsigned long long std_allocator_Json_PathArgument_allocate(void* a1, unsigned long long count);  // 140a7ff80
 extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" void std_Uninitialized_move_7ada0(void* first, void* last, void* dest, void* alloc);  // 140a7ada0
 extern "C" void std_vector_Change_array_7e5d0(void* self, void* new_vec, unsigned long long new_size, unsigned long long new_cap);  // 140a7e5d0
@@ -34,9 +34,9 @@ struct Vec40 {
 };
 }  // namespace
 
-extern "C" Elem40* sub_140a794c0(Vec40* self /* src: GUESS (medium) */, Elem40* a2, Elem40* other /* src: GUESS (medium) */) {
+extern "C" Elem40* sub_140a794c0(Vec40* self /* src: GUESS (medium) */, Elem40* insertPos /* src: GUESS (medium) */, Elem40* other /* src: GUESS (medium) */) {
     Elem40* first = self->first;
-    int64_t off = a2 - first;
+    int64_t off = insertPos - first;
     int64_t old_size = self->last - first;
     if (old_size == 0x666666666666666LL)
         std_vector_Xlen_7fa20();
@@ -64,13 +64,13 @@ extern "C" Elem40* sub_140a794c0(Vec40* self /* src: GUESS (medium) */, Elem40* 
         Vec40* alloc = self;
         Elem40* dest = new_vec;
         Elem40* src = self->first;
-        if (a2 != last) {
-            std_Uninitialized_move_7ada0(src, a2, dest, alloc);
+        if (insertPos != last) {
+            std_Uninitialized_move_7ada0(src, insertPos, dest, alloc);
             ufirst = new_vec;
             alloc = self;
             dest = ins_ptr + 1;
             last = self->last;
-            src = a2;
+            src = insertPos;
         }
         std_Uninitialized_move_7ada0(src, last, dest, alloc);
     } catch (...) {

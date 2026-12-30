@@ -75,11 +75,11 @@ struct CallbackObj {
 };
 }
 
-extern "C" unsigned long long sub_1412a5470(void** a1, unsigned char flag /* src: GUESS (low) */, Struct_1412a5470_a3* object /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1412a5470(void** owner /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */, Struct_1412a5470_a3* object /* src: GUESS (low) */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
-    if (*a1 && *((unsigned char*)*a1 + 0xA)) {
+    if (*owner && *((unsigned char*)*owner + 0xA)) {
         CallbackObj cb;
-        cb.a1_copy = a1;
+        cb.a1_copy = owner;
         cb.callable_vtbl = vtbl_141ad8a90;
         cb.callable_ptr = &cb.callable_vtbl;
         cb.deleter = DestroyObject_b1110;

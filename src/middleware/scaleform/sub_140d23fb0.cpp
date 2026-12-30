@@ -3,14 +3,14 @@
 // retail runs it before the main menu. From the bytes.
 #include "skd_ints.h"
 extern "C" void GASLocalFrame_ForEachChild_GC_1aa60(long long self, long long collector);  // 140d1aa60
-extern "C" void GASLocalFrame_ForEachChild_GC_1a910(long long a1, long long a2);  // 140d1a910
+extern "C" void GASLocalFrame_ForEachChild_GC_1a910(long long owner, long long collector);  // 140d1a910
 extern "C" void GASLocalFrame_ForEachChild_GC_1abd0(long long self, long long collector);  // 140d1abd0
 
-extern "C" void sub_140d23fb0(s64 a1, s64 prcc /* src: GUESS (medium) */, int op) {
+extern "C" void sub_140d23fb0(s64 childObj /* src: GUESS (medium) */, s64 prcc /* src: GUESS (medium) */, int op) {
     switch (op) {
-    case 0: GASLocalFrame_ForEachChild_GC_1aa60(a1, prcc); return;
-    case 1: GASLocalFrame_ForEachChild_GC_1a910(a1, prcc); return;
-    case 2: GASLocalFrame_ForEachChild_GC_1abd0(a1, prcc); return;
+    case 0: GASLocalFrame_ForEachChild_GC_1aa60(childObj, prcc); return;
+    case 1: GASLocalFrame_ForEachChild_GC_1a910(childObj, prcc); return;
+    case 2: GASLocalFrame_ForEachChild_GC_1abd0(childObj, prcc); return;
     default: return;
     }
 }

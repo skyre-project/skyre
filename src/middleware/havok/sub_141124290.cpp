@@ -23,20 +23,21 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkObjectSerialize_readObject(char* a, int* b);  // 141159e80
 extern "C" void* DAT_143260f70;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141124290(Struct_141124290_a1* self, char command) {
     if (command != 0x40)
         return;
     int index = 0;
-    // splitlocal_fix: retail stack record rsp+0x20..0x38 {v11 +0x0, v12 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x20..0x38 {v11 +0x0, typeNameStr +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v11[0x0 + 0x20];
     using slf_v11_t0 = int;
     slf_v11_t0& errorDetails = *reinterpret_cast<slf_v11_t0*>(slf_v11 + 0x0 + 0x0);
     static_assert(sizeof(slf_v11_t0) <= 0x8, "splitlocal_fix: v11 overruns its retail slot");
     using slf_v11_t1 = unsigned long long[2];
-    slf_v11_t1& v12 = *reinterpret_cast<slf_v11_t1*>(slf_v11 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v11_t1) <= 0x10, "splitlocal_fix: v12 overruns its retail slot");
+    slf_v11_t1& typeNameStr = *reinterpret_cast<slf_v11_t1*>(slf_v11 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v11_t1) <= 0x10, "splitlocal_fix: typeNameStr overruns its retail slot");
     errorDetails = 0;
-    hkStringPtr_ctor_a76c0((char*)v12);
+    hkStringPtr_ctor_a76c0((char*)typeNameStr);
     char* receivedObject = hkObjectSerialize_readObject((char*)self->unk10, &errorDetails);
     char* classRegistry = (*(char* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
     char* objectClass = (*(char* (**)(char*, char*))(*(char**)classRegistry + 0x20))(classRegistry, receivedObject);
@@ -52,5 +53,5 @@ extern "C" void sub_141124290(Struct_141124290_a1* self, char command) {
         }
         hkReferencedObject_RemoveReference((RefObj*)receivedObject);
     }
-    hkStringPtr_dtor(v12);
+    hkStringPtr_dtor(typeNameStr);
 }

@@ -28,7 +28,7 @@ extern "C" void crt_Lock_shared_ptr_spin_lock(void);  // 1415a6ef6
 extern "C" void crt_Unlock_shared_ptr_spin_lock(void);  // 1415a6efc
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
-extern "C" void bnet_MakeSocketTerminatedError(void* self, void* out, void* a7, void* a8);  // 1413977f0
+extern "C" void bnet_MakeSocketTerminatedError(void* self, void* out, void* queueOwner, void* a8);  // 1413977f0
 extern "C" void bnet_Connection_SendTo(void* obj, void** result, long long name, unsigned short kind, void* target, void* p, void* unk1, void* callback);  // 14139a790
 
 namespace {
@@ -50,7 +50,8 @@ struct RelGuard {
 };
 }
 
-extern "C" void** sub_141399f50(Struct_141399f50_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, long long a3, unsigned short kind /* src: GUESS (medium) */, void* target /* src: GUESS (medium) */, V128* a6, void* a7, void* callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void** sub_141399f50(Struct_141399f50_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, long long targetName /* src: GUESS (low) */, unsigned short kind /* src: GUESS (medium) */, void* target /* src: GUESS (medium) */, V128* source /* src: GUESS (low) */, void* queueOwner /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     crt_Lock_shared_ptr_spin_lock();
     volatile Struct_141399f50_cb* cb = (Struct_141399f50_cb*)self->unk28;
     if (cb) {
@@ -61,12 +62,12 @@ extern "C" void** sub_141399f50(Struct_141399f50_a1* self /* src: GUESS (medium)
     RelGuard g = {&cb->unk00};
     crt_Unlock_shared_ptr_spin_lock();
     if (obj) {
-        V128 copy = *a6;
-        bnet_Connection_SendTo(obj, proxyOut, a3, kind, target, &copy, a7, callback);
+        V128 copy = *source;
+        bnet_Connection_SendTo(obj, proxyOut, targetName, kind, target, &copy, queueOwner, callback);
     } else {
-        void* v19;
+        void* errorResult;
         void* errorHolder[4];
-        bnet_MakeSocketTerminatedError(self, &v19, a7, callback);
+        bnet_MakeSocketTerminatedError(self, &errorResult, queueOwner, callback);
         std_shared_ptr_dtor_84e80(errorHolder);
         bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(proxyOut);
     }

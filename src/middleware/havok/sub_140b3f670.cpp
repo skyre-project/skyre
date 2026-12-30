@@ -14,24 +14,25 @@ extern "C" char DAT_1419e6b78[];
 extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_140b3f670(hkpTriSampledHeightFieldBvTreeShape* a1, char a2) {
-    hkpTriSampledHeightFieldBvTreeShape* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b3f670(hkpTriSampledHeightFieldBvTreeShape* shape /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    hkpTriSampledHeightFieldBvTreeShape* self = shape;
     *(void**)&self->childContainer = hkpSingleShapeContainer_vftable;
     RefObj* child = (RefObj*)self->childContainer.childShape;
     if (child)
         hkReferencedObject_RemoveReference(child);
     *(void**)&self->childContainer = hkpShapeContainer_vftable;
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 0x50);
-        return a1;
+    if ((flags & 1) == 0)
+        return shape;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, unsigned))crt_global_delete)(shape, 0x50);
+        return shape;
     }
-    unsigned short v5 = self->memSizeAndFlags;
-    unsigned int v6 = (v5 == 0xFFFF) ? 0x50u : (unsigned int)v5;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int allocSize = (memSize == 0xFFFF) ? 0x50u : (unsigned int)memSize;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = value->heap;
-    mm->blockFree(a1, v6);
-    return a1;
+    mm->blockFree(shape, allocSize);
+    return shape;
 }

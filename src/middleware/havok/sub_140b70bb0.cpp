@@ -11,18 +11,18 @@ struct Pair {
 };
 }
 
-// sub_140b70bb0: order (a2,a3) into a pair, register it via sub_140b712c0/sub_140b71400, return index+1.
-extern "C" int sub_140b70bb0(hkpPairCollisionFilter* a1, unsigned long long a2, unsigned long long a3) {
+// sub_140b70bb0: order (entA,entB) into a pair, register it via sub_140b712c0/sub_140b71400, return index+1.
+extern "C" int sub_140b70bb0(hkpPairCollisionFilter* filter /* src: GUESS (high) */, unsigned long long entA /* src: GUESS (high) */, unsigned long long entB /* src: GUESS (high) */) {
     Pair v;
-    if (a2 >= a3) {
-        v.lo = a3;
-        v.hi = a2;
+    if (entA >= entB) {
+        v.lo = entB;
+        v.hi = entA;
     } else {
-        v.lo = a2;
-        v.hi = a3;
+        v.lo = entA;
+        v.hi = entB;
     }
     Pair saved = v;
-    char* self = (char*)&a1->disabledPairs;
+    char* self = (char*)&filter->disabledPairs;
     long long r = hkMap_getWithDefault_pairKey(self, &v, 0u);
     v = saved;
     int idx = r;

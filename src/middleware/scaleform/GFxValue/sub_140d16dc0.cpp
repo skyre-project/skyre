@@ -23,32 +23,32 @@ extern "C" void sub_140d16dc0(GASFnCall* self) {
         unsigned char c = *(unsigned char*)GASFnCall_Arg((char*)self, 0);
         if (c == 8 || c == 0xb || *(unsigned char*)GASFnCall_Arg((char*)self, 0) == 0xb) {
             char* n = GASFnCall_Arg((char*)self, 0);
-            char* v5 = (char*)GASValue_ToObject(n, (long long*)self->Env);
-            GASValue_SetAsObject((char*)self->Result, v5);
+            char* objectRef = (char*)GASValue_ToObject(n, (long long*)self->Env);
+            GASValue_SetAsObject((char*)self->Result, objectRef);
         } else {
-            GASValue* v3 = self->Result;
-            GASValue_DropRefs((unsigned char*)v3);
-            v3->T = 1;
+            GASValue* resultSlot = self->Result;
+            GASValue_DropRefs((unsigned char*)resultSlot);
+            resultSlot->T = 1;
         }
     } else {
         GASEnvironment* o = self->Env;
         GASGlobalContext* p = o->StringContext_pContext;
         char* r = (char*)(void*)p->pHeap;
-        GASCFunctionObject* v8 = (GASCFunctionObject*)(*(char* (**)(void*, int, void*))(*(char**)r + 0x50))(r, 0x70, 0);
-        if (v8) {
-            GASObject_ctor_10f50(v8, (char*)self->Env);
-            v8->pFunction = 0;
-            *(void**)v8 = GASCFunctionObject_vftable;
-            v8->objectInterfaceVtable = GASCFunctionObject_vftable_GASObjectInterface;
+        GASCFunctionObject* ctorObject = (GASCFunctionObject*)(*(char* (**)(void*, int, void*))(*(char**)r + 0x50))(r, 0x70, 0);
+        if (ctorObject) {
+            GASObject_ctor_10f50(ctorObject, (char*)self->Env);
+            ctorObject->pFunction = 0;
+            *(void**)ctorObject = GASCFunctionObject_vftable;
+            ctorObject->objectInterfaceVtable = GASCFunctionObject_vftable_GASObjectInterface;
         } else {
-            v8 = 0;
+            ctorObject = 0;
         }
-        GASValue_SetAsObject((char*)self->Result, (char*)v8);
-        if (v8) {
-            int refCount = v8->RefCount;
+        GASValue_SetAsObject((char*)self->Result, (char*)ctorObject);
+        if (ctorObject) {
+            int refCount = ctorObject->RefCount;
             if ((refCount & 0x3ffffff) != 0) {
-                v8->RefCount = refCount - 1;
-                GRefCountBaseGC_323_ReleaseInternal((char*)v8);
+                ctorObject->RefCount = refCount - 1;
+                GRefCountBaseGC_323_ReleaseInternal((char*)ctorObject);
             }
         }
     }

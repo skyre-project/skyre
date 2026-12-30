@@ -22,12 +22,12 @@ extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
 extern "C" void GMatrix2D_Transform(float* a, float* b, float* c);  // 140d03e90
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" float* sub_140d53d10(GFxMovieRoot* self, float* a2, float* pointIn /* src: GUESS (medium) */, float* userMatrix) {
+extern "C" float* sub_140d53d10(GFxMovieRoot* self, float* pointOut /* src: GUESS (medium) */, float* pointIn /* src: GUESS (medium) */, float* userMatrix) {
     unsigned long long n = self->MovieLevels_Size;
     char* obj = 0;
     unsigned idx = 0;
     float matrix[6];
-    float v16[6];
+    float viewMatrix[6];
     float pointTwips[2];
     if (n) {
         char* arr = (char*)self->MovieLevels;
@@ -41,13 +41,13 @@ extern "C" float* sub_140d53d10(GFxMovieRoot* self, float* a2, float* pointIn /*
 L7:
     GFxMatrix2D_SetIdentity(matrix);
     GFxCharacter_GetWorldMatrix_35960(obj, (unsigned*)matrix);
-    _mm_storeu_ps(v16, _mm_loadu_ps((float*)&self->ViewportMatrix_M_));
-    v16[5] = self->unkFC;
-    v16[4] = self->unkF8;
-    GMatrix2D_Prepend(v16, userMatrix);
-    GMatrix2D_Prepend(v16, matrix);
+    _mm_storeu_ps(viewMatrix, _mm_loadu_ps((float*)&self->ViewportMatrix_M_));
+    viewMatrix[5] = self->unkFC;
+    viewMatrix[4] = self->unkF8;
+    GMatrix2D_Prepend(viewMatrix, userMatrix);
+    GMatrix2D_Prepend(viewMatrix, matrix);
     pointTwips[0] = pointIn[0] * 20.0f;
     pointTwips[1] = pointIn[1] * 20.0f;
-    GMatrix2D_Transform(v16, a2, pointTwips);
-    return a2;
+    GMatrix2D_Transform(viewMatrix, pointOut, pointTwips);
+    return pointOut;
 }

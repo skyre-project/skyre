@@ -8,8 +8,8 @@
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" __int64 sub_140aa3c80(hkContainerHeapAllocator__Allocator* a1, void* a2, unsigned int a3) {
+extern "C" __int64 sub_140aa3c80(hkContainerHeapAllocator__Allocator* a1, void* buffer /* src: GUESS (high) */, unsigned int bytes /* src: GUESS (high) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    return ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)(obj, a2, a3);
+    return ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)(obj, buffer, bytes);
 }

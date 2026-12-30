@@ -13,6 +13,7 @@ extern "C" char DAT_141af2148[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_1413530e0(char* object /* src: GUESS (low) */) {
     unsigned long long agentStorage[1016];
     // FixedString<wchar_t, 48> key (0x80 bytes, retail rsp+0x30): one object, header words + 0x30-wchar inline buffer.
@@ -23,27 +24,27 @@ extern "C" void* sub_1413530e0(char* object /* src: GUESS (low) */) {
         unsigned short v8;
         unsigned short inl[0x2f];
     } fs;
-    unsigned long long(&v5)[2] = fs.v5;
+    unsigned long long(&headerKey)[2] = fs.v5;
     unsigned long long& textBegin = fs.v6;
     unsigned long long& textLength = fs.v7;
     unsigned short& firstChar = fs.v8;
     WOut* rbx = bnet_Request_BuildAgentText((WOut*)agentStorage);
-    v5[0] = 0;
-    v5[1] = 0;
+    headerKey[0] = 0;
+    headerKey[1] = 0;
     textBegin = 0;
     textLength = 0;
     firstChar = 0;
     unsigned long long n = wcslen16((unsigned long long)wstr_XBNETAgent);
-    FixedStringW_48_Append((long long*)v5, (const unsigned short*)wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860(object, v5, rbx);
+    FixedStringW_48_Append((long long*)headerKey, (const unsigned short*)wstr_XBNETAgent, n);
+    bnet_Request_AddHeader_49860(object, headerKey, rbx);
     void* result = g_bnet_ModDetails_dtor_ptr;
-    if (v5[0]) {
+    if (headerKey[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
-            ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v5[0]);
+            ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)headerKey[0]);
             result = g_bnet_ModDetails_dtor_ptr;
         }
-        v5[0] = 0;
-        v5[1] = 0;
+        headerKey[0] = 0;
+        headerKey[1] = 0;
         textBegin = 0;
     }
     if (agentStorage[0] && g_bnet_ModDetails_dtor_pItem) {

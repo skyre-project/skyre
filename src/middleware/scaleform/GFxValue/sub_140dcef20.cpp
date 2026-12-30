@@ -73,7 +73,7 @@ extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw
 extern "C" Val* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
 extern "C" unsigned int GASValue_ToUInt32(Val* v, char* env);  // 140d0eff0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" void** GString_ctor_fc900(void** outStr, const void* src, size_t len);  // 140cfc900
 extern "C" __int64 GFxStaticTextSnapshotData_FindTextA(__int64 textHolder, int minOffset, char* pattern, char caseInsensitive);  // 140e08fa0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
@@ -82,48 +82,48 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140dcef20(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr((void**)a1, 0x2B)) {
-        GASFnCall_ThisPtrError((char*)a1, "TextSnapshot", 0, 0);
+extern "C" void sub_140dcef20(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x2B)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "TextSnapshot", 0, 0);
         return;
     }
-    char* p = (char*)(*(int64_t*)&a1->ThisPtr);
+    char* p = (char*)(*(int64_t*)&fnCall->ThisPtr);
     Struct_140dcef20_obj* obj = (Struct_140dcef20_obj*)(p ? (p - 0x20) : nullptr);
-    if (!obj || a1->NArgs < 3)
+    if (!obj || fnCall->NArgs < 3)
         return;
 
-    Val* arg0 = GASFnCall_Arg(a1, 0);
-    unsigned int minOffset = GASValue_ToUInt32(arg0, (char*)(*(void**)&a1->Env));
-    long long ctx = (long long)(*(void**)&a1->Env);
-    Val* arg1 = GASFnCall_Arg(a1, 1);
-    Struct_140dcef20_v16* v16;
-    GASValue_ToStringImpl((char*)arg1, (long long*)&v16, ctx, -1, 0);
-    Val* arg2 = GASFnCall_Arg(a1, 2);
-    bool b = GASValue_ToBool((char*)arg2, (long long)(*(void**)&a1->Env));
+    Val* offsetArgument = GASFnCall_Arg(fnCall, 0);
+    unsigned int minOffset = GASValue_ToUInt32(offsetArgument, (char*)(*(void**)&fnCall->Env));
+    long long ctx = (long long)(*(void**)&fnCall->Env);
+    Val* patternArgument = GASFnCall_Arg(fnCall, 1);
+    Struct_140dcef20_v16* patternNode;
+    GASValue_ToStringImpl((char*)patternArgument, (long long*)&patternNode, ctx, -1, 0);
+    Val* caseArgument = GASFnCall_Arg(fnCall, 2);
+    bool b = GASValue_ToBool((char*)caseArgument, (long long)(*(void**)&fnCall->Env));
 
-    void* v15;
-    GString_ctor_fc900(&v15, v16->unk00, v16->unk18);
+    void* patternString;
+    GString_ctor_fc900(&patternString, patternNode->unk00, patternNode->unk18);
 
     int res = GFxStaticTextSnapshotData_FindTextA(
         (__int64)&obj->unk68,
         minOffset,
-        ((GString__DataDesc*)((uintptr_t)v15 & ~3ULL))->Data,
+        ((GString__DataDesc*)((uintptr_t)patternString & ~3ULL))->Data,
         b);
 
-    Struct_140dcef20_retVal* retVal = (Struct_140dcef20_retVal*)(*(int64_t*)&a1->Result);
+    Struct_140dcef20_retVal* retVal = (Struct_140dcef20_retVal*)(*(int64_t*)&fnCall->Result);
     if (retVal->T >= 5) {
         GASValue_DropRefs((unsigned char*)retVal);
     }
     retVal->T = 4;
     retVal->unk08 = res;
 
-    GString__DataDesc* strNode = (GString__DataDesc*)((uintptr_t)v15 & ~3ULL);
+    GString__DataDesc* strNode = (GString__DataDesc*)((uintptr_t)patternString & ~3ULL);
     if (_InterlockedExchangeAdd((volatile long*)(int*)&strNode->RefCount, -1) == 1) {
         GMemoryHeap* alloc = GMemory_pGlobalHeap;
         alloc->vtbl->Free(alloc, strNode);
     }
 
-    Obj* sObj = (Obj*)v16;
+    Obj* sObj = (Obj*)patternNode;
     if (--((Struct_140dcef20_sObj*)sObj)->unk10 == 0) {
         GASStringNode_ReleaseNode(sObj);
     }

@@ -55,42 +55,43 @@ struct HandleGuard {
 };
 }
 
-extern "C" __int64 sub_1412be910(Struct_1412be910_self* self, unsigned int a2, Struct_1412be910_h* h) {
-    unsigned int v4 = a2;
-    __int64 v5 = -1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1412be910(Struct_1412be910_self* self, unsigned int index /* src: GUESS (medium) */, Struct_1412be910_h* h) {
+    unsigned int v4 = index;
+    __int64 result = -1;
     HandleGuard g(((char*)h));
-    alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,v12), class 25
+    alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object buffer (buffer,copy), class 25
     typedef char v11_ff_t[56];
-    v11_ff_t& v11 = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
+    v11_ff_t& buffer = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
     typedef __int64 v12_ff_t;
-    v12_ff_t& v12 = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
-    char* v6;
+    v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
+    char* target;
     Struct_1412be910_P* P = self->unk00;
     if (P && *(char*)&P->unk0A) {
         unsigned int n = self->unk18;
         if (n > 1) {
-            v6 = self->unk08->unk08;
-            if (v6) {
-                v12 = 0;
+            target = self->unk08->unk08;
+            if (target) {
+                copy = 0;
                 void* c = h->unk38;
                 if (c)
-                    v12 = (*(__int64 (**)(void*, char*))(*(char**)c))(c, v11);
-                v5 = (*(__int64 (**)(void*, unsigned int, char*))(*(char**)v6 + 0x40))(v6, v4, v11);
+                    copy = (*(__int64 (**)(void*, char*))(*(char**)c))(c, buffer);
+                result = (*(__int64 (**)(void*, unsigned int, char*))(*(char**)target + 0x40))(target, v4, buffer);
                 goto done;
             }
         }
         if (n) {
-            v6 = *(char**)(self->unk08);
-            if (v6) {
-                v12 = 0;
+            target = *(char**)(self->unk08);
+            if (target) {
+                copy = 0;
                 void* c = h->unk38;
                 if (c)
-                    v12 = (*(__int64 (**)(void*, char*))(*(char**)c))(c, v11);
-                v5 = (*(__int64 (**)(void*, unsigned int, char*))(*(char**)v6 + 0x40))(v6, v4, v11);
+                    copy = (*(__int64 (**)(void*, char*))(*(char**)c))(c, buffer);
+                result = (*(__int64 (**)(void*, unsigned int, char*))(*(char**)target + 0x40))(target, v4, buffer);
                 goto done;
             }
         }
     }
 done:
-    return v5;
+    return result;
 }

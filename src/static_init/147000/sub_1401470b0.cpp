@@ -31,13 +31,13 @@ inline void link_form(void* self, long long off, void* dst) {
 }
 }
 
-extern "C" void sub_1401470b0(BGSDualCastData* param_1) {
-    if ((param_1->formFlags >> 3 & 1) == 0) {
-        link_form((char*)param_1, 0x30, desc_1420dbda8);
-        link_form((char*)param_1, 0x38, desc_1420dbd80);
-        link_form((char*)param_1, 0x40, desc_1420dbd58);
-        link_form((char*)param_1, 0x48, desc_1420dbd30);
-        link_form((char*)param_1, 0x50, desc_1420dbd08);
-        TESForm_SetInitialized((char*)param_1, 1);
+extern "C" void sub_1401470b0(BGSDualCastData* form /* src: GUESS (medium) */) {
+    if ((form->formFlags >> 3 & 1) == 0) {
+        link_form((char*)form, 0x30, desc_1420dbda8);
+        link_form((char*)form, 0x38, desc_1420dbd80);
+        link_form((char*)form, 0x40, desc_1420dbd58);
+        link_form((char*)form, 0x48, desc_1420dbd30);
+        link_form((char*)form, 0x50, desc_1420dbd08);
+        TESForm_SetInitialized((char*)form, 1);
     }
 }

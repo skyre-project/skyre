@@ -22,8 +22,8 @@ extern "C" char DAT_141a3bc70[];
 extern "C" char DAT_141a9a998[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140df16d0(Struct_140df16d0_self* a1, char flags /* src: GUESS (medium) */) {
-    Struct_140df16d0_self* self = a1;
+extern "C" void* sub_140df16d0(Struct_140df16d0_self* manager /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+    Struct_140df16d0_self* self = manager;
     self->unk00 = GFxMeshCacheManager_vftable;
     void* p = self->unk30;
     if (p) {
@@ -39,13 +39,13 @@ extern "C" void* sub_140df16d0(Struct_140df16d0_self* a1, char flags /* src: GUE
         (*(void (**)(void*))(*(char**)m + 0x40))(m);
     }
     self->unk00 = GFxState_vftable;
-    GRefCountImplCore_dtor_f3100((void**)a1);
+    GRefCountImplCore_dtor_f3100((void**)manager);
     if (flags & 1) {
         if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, manager);
+            return manager;
         }
-        ((void (*)(void*, int))&crt_global_delete)(a1, 0x38);
+        ((void (*)(void*, int))&crt_global_delete)(manager, 0x38);
     }
-    return a1;
+    return manager;
 }

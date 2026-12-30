@@ -20,58 +20,58 @@ static_assert(sizeof(Struct_141375e80_a1) == 0x11F0, "Struct_141375e80_a1 layout
 extern "C" __declspec(dllimport) int WinHttpReceiveResponse(void*, void*);
 extern "C" __declspec(dllimport) int WinHttpReadData(void*, void*, unsigned int, unsigned int*);
 extern "C" __declspec(dllimport) unsigned int GetLastError(void);
-extern "C" void bnet_WinHttpFileTransport_CloseRequestHandle(char* a1);  // 141375120
-extern "C" void bnet_WinHttpFileTransport_OnHeaders(char* a1);  // 141375500
+extern "C" void bnet_WinHttpFileTransport_CloseRequestHandle(char* self);  // 141375120
+extern "C" void bnet_WinHttpFileTransport_OnHeaders(char* self);  // 141375500
 extern "C" void WinHttpFileRequest_OnRead(char* self, unsigned int bytes);  // 1413757f0
 
-extern "C" void sub_141375e80(Struct_141375e80_a1* a1, unsigned int a2, void* a3, unsigned int bytes /* src: GUESS (medium) */) {
+extern "C" void sub_141375e80(Struct_141375e80_a1* self /* src: GUESS (medium) */, unsigned int eventCode /* src: GUESS (medium) */, void* eventData /* src: GUESS (medium) */, unsigned int bytes /* src: GUESS (medium) */) {
     int Data;
     unsigned int le;
-    if (a2 > 0x80000) {
-        if (a2 == 0x400000) {
-            Data = WinHttpReceiveResponse(a1->unk218, nullptr);
+    if (eventCode > 0x80000) {
+        if (eventCode == 0x400000) {
+            Data = WinHttpReceiveResponse(self->unk218, nullptr);
             goto check;
         }
-        if (a2 != 0x200000)
+        if (eventCode != 0x200000)
             return;
-        if (a1->unk224 == 0) {
-            unsigned int v = *((unsigned int*)a3 + 2);
+        if (self->unk224 == 0) {
+            unsigned int v = *((unsigned int*)eventData + 2);
             if (v) {
-                a1->unk224 = v;
-                bnet_WinHttpFileTransport_CloseRequestHandle((char*)a1);
+                self->unk224 = v;
+                bnet_WinHttpFileTransport_CloseRequestHandle((char*)self);
             }
         }
         return;
     }
-    switch (a2) {
+    switch (eventCode) {
     case 0x80000u:
-        WinHttpFileRequest_OnRead((char*)a1, bytes);
+        WinHttpFileRequest_OnRead((char*)self, bytes);
         return;
     case 0x800u:
-        if (*(unsigned long long*)a3 == (unsigned long long)a1->unk218) {
-            _InterlockedExchange8((char*)&a1->unk11E9, 0);
-            a1->unk218 = 0;
+        if (*(unsigned long long*)eventData == (unsigned long long)self->unk218) {
+            _InterlockedExchange8((char*)&self->unk11E9, 0);
+            self->unk218 = 0;
         }
         return;
     case 0x20000u:
-        bnet_WinHttpFileTransport_OnHeaders((char*)a1);
+        bnet_WinHttpFileTransport_OnHeaders((char*)self);
         return;
     case 0x40000u: {
-        unsigned int cnt = *(unsigned int*)a3;
-        unsigned int off = a1->unk220;
-        unsigned int rem = a1->unk188 - off;
+        unsigned int cnt = *(unsigned int*)eventData;
+        unsigned int off = self->unk220;
+        unsigned int rem = self->unk188 - off;
         if (rem) {
             if (rem >= cnt)
                 rem = cnt;
-            Data = WinHttpReadData(a1->unk218,
-                                   (void*)(a1->unk180 + off), rem, nullptr);
+            Data = WinHttpReadData(self->unk218,
+                                   (void*)(self->unk180 + off), rem, nullptr);
         check:
             if (!Data) {
                 le = GetLastError();
-                if (a1->unk224 == 0) {
+                if (self->unk224 == 0) {
                     if (le) {
-                        a1->unk224 = le;
-                        bnet_WinHttpFileTransport_CloseRequestHandle((char*)a1);
+                        self->unk224 = le;
+                        bnet_WinHttpFileTransport_CloseRequestHandle((char*)self);
                     }
                 }
             }

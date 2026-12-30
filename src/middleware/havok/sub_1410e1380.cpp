@@ -21,6 +21,7 @@ struct Struct_1410e1380_i {
 };
 static_assert(sizeof(Struct_1410e1380_i) == 0x28, "Struct_1410e1380_i layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1410e1380(hkThreadMemory* self, int row) {
     int maxNumElemsOnFreeList = self->maxNumElemsOnFreeList;
     hkMemoryAllocator* memory = self->memory;
@@ -29,14 +30,14 @@ extern "C" void* sub_1410e1380(hkThreadMemory* self, int row) {
     int curMaxNumElemsOnFreeList = 4;
     if (maxNumElemsOnFreeList < 4)
         curMaxNumElemsOnFreeList = maxNumElemsOnFreeList;
-    void* v11[4];
-    memory->blockAllocBatch(v11, (unsigned int)curMaxNumElemsOnFreeList, ((unsigned int*)(&self->row_to_size_lut[0]))[(long long)row]);
+    void* batchPtrs[4];
+    memory->blockAllocBatch(batchPtrs, (unsigned int)curMaxNumElemsOnFreeList, ((unsigned int*)(&self->row_to_size_lut[0]))[(long long)row]);
     Struct_1410e1380_i* i = (Struct_1410e1380_i*)&((Struct_1410e1380_self_el*)self)[(long long)row];
     for (long long k = 1; k < curMaxNumElemsOnFreeList; k++) {
-        void* r = v11[k];
+        void* r = batchPtrs[k];
         ++i->unk20;
         *(void**)r = i->unk18;
         i->unk18 = r;
     }
-    return v11[0];
+    return batchPtrs[0];
 }

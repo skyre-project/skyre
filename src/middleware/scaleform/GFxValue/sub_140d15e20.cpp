@@ -43,13 +43,14 @@ extern "C" char DAT_141a289a0[];
 extern "C" char DAT_141a28a28[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASAsFunctionObject* sub_140d15e20(GASAsFunctionObject* self, GASEnvironment* environment, GASActionBuffer* actionBuffer, int start, int length, Struct_140d15e20_a6* pwithStack, int execType) {
     unsigned long long index;
     unsigned long long unk08;
     unsigned long long unk90;
-    unsigned long long v16;
+    unsigned long long reserveCount;
     Struct_140d15e20* unk10;
-    int v13;
+    int refCount;
     GFxASCharacter* asCharacter;
     int* characterHandle;
     int* targetHandle;
@@ -75,9 +76,9 @@ extern "C" GASAsFunctionObject* sub_140d15e20(GASAsFunctionObject* self, GASEnvi
     self->unkB0 = 0;
     self->unkB8 = 0;
     self->unkC0 = unk10;
-    v13 = unk10->unk10;
-    unk10->unk10 = v13;
-    if (!v13)
+    refCount = unk10->unk10;
+    unk10->unk10 = refCount;
+    if (!refCount)
         GASStringNode_ReleaseNode((Obj*)unk10);
     self->Function2Flags = 0;
     self->ExecType = execType;
@@ -88,13 +89,13 @@ extern "C" GASAsFunctionObject* sub_140d15e20(GASAsFunctionObject* self, GASEnvi
         if (unk08 >= (unsigned long long)self->WithStack_Size) {
             if (unk08 < unk90)
                 goto LABEL_12;
-            v16 = unk08 + (unk08 >> 2);
+            reserveCount = unk08 + (unk08 >> 2);
         } else {
             if (unk08 >= (unk90 >> 1))
                 goto LABEL_12;
-            v16 = unk08;
+            reserveCount = unk08;
         }
-        GArrayDataBase_Reserve_175c0(&self->WithStack, &self->WithStack, v16);
+        GArrayDataBase_Reserve_175c0(&self->WithStack, &self->WithStack, reserveCount);
     LABEL_12:
         *(unsigned long long*)&self->WithStack_Size = unk08;
         if (unk08) {

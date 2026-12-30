@@ -4,9 +4,9 @@
 #include "global_names.h"
 extern "C" char DAT_141804488[];
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void* sub_140226f70(GridArray* self, char a2) {
+extern "C" void* sub_140226f70(GridArray* self, char freeFlag /* src: GUESS (high) */) {
     *(void**)self = GridArray_vftable;
-    if ((a2 & 1) != 0)
+    if ((freeFlag & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x18);
     return self;
 }

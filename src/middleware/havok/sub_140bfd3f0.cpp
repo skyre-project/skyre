@@ -16,6 +16,7 @@ __forceinline void MemFree(void* p, unsigned sz) {
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140bfd3f0(hkaAnimationControl* self) {
     int i = 0;
     *(void**)self = hkaAnimationControl_vftable;
@@ -28,22 +29,22 @@ extern "C" void** sub_140bfd3f0(hkaAnimationControl* self) {
             off += 8;
         } while (i < self->listeners.size);
     }
-    int v4 = self->listeners.capacityAndFlags;
+    int listenerCap = self->listeners.capacityAndFlags;
     self->listeners.size = 0;
-    if (v4 >= 0)
-        MemFree(self->listeners.data, (v4 & 0x3fffffff) * 8);
+    if (listenerCap >= 0)
+        MemFree(self->listeners.data, (listenerCap & 0x3fffffff) * 8);
     self->listeners.data = 0;
     self->listeners.capacityAndFlags = 0x80000000u;
-    int v5 = self->floatTrackWeights.capacityAndFlags;
+    int floatWeightCap = self->floatTrackWeights.capacityAndFlags;
     self->floatTrackWeights.size = 0;
-    if (v5 >= 0)
-        MemFree(self->floatTrackWeights.data, v5 & 0x3fffffff);
+    if (floatWeightCap >= 0)
+        MemFree(self->floatTrackWeights.data, floatWeightCap & 0x3fffffff);
     self->floatTrackWeights.data = 0;
     self->floatTrackWeights.capacityAndFlags = 0x80000000u;
-    int v6 = self->transformTrackWeights.capacityAndFlags;
+    int transformWeightCap = self->transformTrackWeights.capacityAndFlags;
     self->transformTrackWeights.size = 0;
-    if (v6 >= 0)
-        MemFree(self->transformTrackWeights.data, v6 & 0x3fffffff);
+    if (transformWeightCap >= 0)
+        MemFree(self->transformTrackWeights.data, transformWeightCap & 0x3fffffff);
     self->transformTrackWeights.data = 0;
     self->transformTrackWeights.capacityAndFlags = 0x80000000u;
     *(void**)self = hkBaseObject_vftable;

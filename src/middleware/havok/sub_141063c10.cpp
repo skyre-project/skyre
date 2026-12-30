@@ -11,7 +11,7 @@
 struct RefObj;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void* hkpCharacterContext_dtor_97840(void** a1);  // 140b97840
+extern "C" void* hkpCharacterContext_dtor_97840(void** self);  // 140b97840
 extern "C" void NiExtraData_dtor_f9b00(void** self);  // 140ef9b00
 extern "C" __int64 SmartPointerRelease(char** objSlot);  // 141054e00
 extern "C" void ReleaseSlotArray_687e0(char* a1, void (*releaseFn)(void*, void*), bool freeBlock);  // 1410687e0
@@ -32,12 +32,13 @@ struct TagScope {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141063c10(bhkCharRigidBodyController* self) {
     *(void**)self = bhkCharacterController_vftable;
     char** tls = (char**)__readgsqword(0x58);
-    int* v2 = (int*)(tls[g_tls_index] + 0x768);
+    int* tagSlot = (int*)(tls[g_tls_index] + 0x768);
     {
-        TagScope tag(v2, 0x36);
+        TagScope tag(tagSlot, 0x36);
         self->ClearHurtfulHits();
         if (self->bumpedBody)
             hkReferencedObject_RemoveReference((RefObj*)self->bumpedBody);

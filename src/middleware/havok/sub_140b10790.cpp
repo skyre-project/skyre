@@ -17,10 +17,11 @@ static_assert(sizeof(Struct_140b10790_v3) == 0xA, "Struct_140b10790_v3 layout");
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkbGetWorldFromModelModifier_ctor(void* a, __int64 b);  // 140b10730
 
-extern "C" void* sub_140b10790(__int64 a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b10790(__int64 source /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    Struct_140b10790_v3* v3 = (Struct_140b10790_v3*)obj->blockAlloc(0x70);
-    v3->unk08 = 0x70;
-    return hkbGetWorldFromModelModifier_ctor(v3, a1);
+    Struct_140b10790_v3* clone = (Struct_140b10790_v3*)obj->blockAlloc(0x70);
+    clone->unk08 = 0x70;
+    return hkbGetWorldFromModelModifier_ctor(clone, source);
 }

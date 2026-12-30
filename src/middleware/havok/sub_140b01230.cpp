@@ -31,43 +31,44 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" hkbBoneWeightArray* hkbBoneWeightArray_ctor(hkbBoneWeightArray* a, char* b);  // 140b01390
 
-extern "C" hkbBlenderGeneratorChild* sub_140b01230(hkbBlenderGeneratorChild* a1, hkbBlenderGeneratorChild* child /* name src: FO4_PDB */) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = hkbBindable_vftable;
-    char* v3 = (char*)child->variableBindingSet;
-    if (v3)
-        hkReferencedObject_AddReference(v3);
-    a1->variableBindingSet = child->variableBindingSet;
-    a1->cachedBindables.data = 0;
-    a1->cachedBindables.size = 0;
-    a1->cachedBindables.capacityAndFlags = 0x80000000;
-    a1->areBindablesCached = 0;
-    *(void**)a1 = hkbBlenderGeneratorChild_vftable;
-    a1->generator = child->generator;
-    a1->boneWeights = 0;
-    char* v5 = (char*)a1->generator;
-    a1->weight = child->weight;
-    a1->worldFromModelWeight = child->worldFromModelWeight;
-    hkReferencedObject_AddReference(v5);
-    hkbBoneWeightArray* v6 = child->boneWeights;
-    if (!v6)
-        return a1;
-    if (v6->variableBindingSet) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkbBlenderGeneratorChild* sub_140b01230(hkbBlenderGeneratorChild* self /* src: GUESS (medium) */, hkbBlenderGeneratorChild* child /* name src: FO4_PDB */) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
+    *(void**)self = hkbBindable_vftable;
+    char* bindingRef = (char*)child->variableBindingSet;
+    if (bindingRef)
+        hkReferencedObject_AddReference(bindingRef);
+    self->variableBindingSet = child->variableBindingSet;
+    self->cachedBindables.data = 0;
+    self->cachedBindables.size = 0;
+    self->cachedBindables.capacityAndFlags = 0x80000000;
+    self->areBindablesCached = 0;
+    *(void**)self = hkbBlenderGeneratorChild_vftable;
+    self->generator = child->generator;
+    self->boneWeights = 0;
+    char* genRef = (char*)self->generator;
+    self->weight = child->weight;
+    self->worldFromModelWeight = child->worldFromModelWeight;
+    hkReferencedObject_AddReference(genRef);
+    hkbBoneWeightArray* srcWeights = child->boneWeights;
+    if (!srcWeights)
+        return self;
+    if (srcWeights->variableBindingSet) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* heap = tls->heap;
         hkbBoneWeightArray* obj = (hkbBoneWeightArray*)heap->blockAlloc(0x40);
         obj->memSizeAndFlags = 0x40;
-        char* v11 = (char*)hkbBoneWeightArray_ctor(obj, (char*)child->boneWeights);
-        char* old = (char*)a1->boneWeights;
-        if (old && old != v11)
+        char* newWeights = (char*)hkbBoneWeightArray_ctor(obj, (char*)child->boneWeights);
+        char* old = (char*)self->boneWeights;
+        if (old && old != newWeights)
             hkReferencedObject_RemoveReference((RefObj*)old);
-        *(char**)&a1->boneWeights = v11;
-        return a1;
+        *(char**)&self->boneWeights = newWeights;
+        return self;
     }
-    v6->AddReference();
-    char* old = (char*)a1->boneWeights;
+    srcWeights->AddReference();
+    char* old = (char*)self->boneWeights;
     if (old)
         hkReferencedObject_RemoveReference((RefObj*)old);
-    a1->boneWeights = child->boneWeights;
-    return a1;
+    self->boneWeights = child->boneWeights;
+    return self;
 }

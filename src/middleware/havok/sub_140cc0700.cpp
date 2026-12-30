@@ -9,8 +9,8 @@ struct Struct_140cc0700_a1 {
 };
 static_assert(sizeof(Struct_140cc0700_a1) == 0x18, "Struct_140cc0700_a1 layout");
 }
-extern "C" long long sub_140cc0700(Struct_140cc0700_a1* a1, long long a2) {
-    void* inner = a1->unk10;
+extern "C" long long sub_140cc0700(Struct_140cc0700_a1* wrapper /* src: GUESS (low) */, long long passValue /* src: GUESS (low) */) {
+    void* inner = wrapper->unk10;
     (*(void (**)(void*))(*(char**)inner + 0x18))(inner);
-    return a2;
+    return passValue;
 }

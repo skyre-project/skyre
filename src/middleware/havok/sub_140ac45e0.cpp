@@ -18,26 +18,27 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
 }  // namespace
-extern "C" char* sub_140ac45e0(ArrData* object /* src: GUESS (low) */, ArrData* a2, ArrData* indices /* src: GUESS (medium) */) {
-    int size = a2->size;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char* sub_140ac45e0(ArrData* object /* src: GUESS (low) */, ArrData* dest /* src: GUESS (high) */, ArrData* indices /* src: GUESS (medium) */) {
+    int size = dest->size;
     if (indices->size == (int)(indices->cap & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, indices, 4);
     ((int*)indices->data)[indices->size] = size;
     indices->size++;
 
     int reloadedSize = object->size;
-    long long oldSize = a2->size;
-    int capacity = a2->cap & 0x3fffffffu;
-    int v10 = (int)oldSize + reloadedSize;
-    if (capacity < v10) {
+    long long oldSize = dest->size;
+    int capacity = dest->cap & 0x3fffffffu;
+    int newCap = (int)oldSize + reloadedSize;
+    if (capacity < newCap) {
         int doubledCapacity = 2 * capacity;
-        if (v10 < doubledCapacity)
-            v10 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, a2, v10, 1);
+        if (newCap < doubledCapacity)
+            newCap = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, dest, newCap, 1);
     }
-    a2->size += reloadedSize;
-    hkString_memCpy(a2->data + oldSize, object->data, (char*)(uintptr_t)(unsigned)(object->size - 1));
-    char* result = a2->data;
-    a2->data[(long long)(a2->size - 1)] = 0;
+    dest->size += reloadedSize;
+    hkString_memCpy(dest->data + oldSize, object->data, (char*)(uintptr_t)(unsigned)(object->size - 1));
+    char* result = dest->data;
+    dest->data[(long long)(dest->size - 1)] = 0;
     return result;
 }

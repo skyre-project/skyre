@@ -10,6 +10,7 @@ extern "C" void hkArray_dtor_a35e0(hkxMaterialShaderSet* p);  // 140ca35e0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkxMaterialShaderSet* sub_140ca3680(hkxMaterialShaderSet* self, char flags) {
     hkArray_dtor_a35e0(self);
     if (!(flags & 1))
@@ -19,13 +20,13 @@ extern "C" hkxMaterialShaderSet* sub_140ca3680(hkxMaterialShaderSet* self, char 
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v5;
+    unsigned int allocSize;
     if (memSizeAndFlags == 0xFFFF)
-        v5 = 0x20;
+        allocSize = 0x20;
     else
-        v5 = memSizeAndFlags;
+        allocSize = memSizeAndFlags;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

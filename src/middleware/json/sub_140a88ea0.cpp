@@ -94,7 +94,7 @@ struct OSS {
 };
 }
 
-extern "C" unsigned char sub_140a88ea0(char* a1, char* a2, void* a3, void* a4) {
+extern "C" unsigned char sub_140a88ea0(char* builder /* src: GUESS (medium) */, char* stream /* src: GUESS (medium) */, void* root /* src: GUESS (medium) */, void* errors /* src: GUESS (medium) */) {
     OSS oss;
     Struct_140a88ea0_obj* obj = (Struct_140a88ea0_obj*)oss.obj();
     obj->unk00 = std_basic_ostringstream_char_vbtable;
@@ -112,7 +112,7 @@ extern "C" unsigned char sub_140a88ea0(char* a1, char* a2, void* a3, void* a4) {
 
     {
         // ostream << istream.rdbuf()
-        Struct_140a88ea0_vbase* vbase = (Struct_140a88ea0_vbase*)(a2 + *(int*)(*(char**)a2 + 4));
+        Struct_140a88ea0_vbase* vbase = (Struct_140a88ea0_vbase*)(stream + *(int*)(*(char**)stream + 4));
         ((void (*)(void*, void*))(*(void**)DAT_1417c87d0))(obj, vbase->unk48);
     }
 
@@ -136,9 +136,9 @@ extern "C" unsigned char sub_140a88ea0(char* a1, char* a2, void* a3, void* a4) {
         }
         const char* begin = str.cap >= 0x10 ? str.u.p : str.u.b;
         const char* end = begin + str.size;
-        char* reader = (*(char* (**)(char*))(*(char**)a1 + 8))(a1);
+        char* reader = (*(char* (**)(char*))(*(char**)builder + 8))(builder);
         ret = ((unsigned char (*)(char*, const char*, const char*, void*, void*))(*(void***)reader)[1])(
-            reader, begin, end, a3, a4);
+            reader, begin, end, root, errors);
         (*(void (**)(char*, int))(*(char**)reader))(reader, 1);
     }
     return ret;

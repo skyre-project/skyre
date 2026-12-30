@@ -36,7 +36,7 @@ static inline void msvc_free_block(char* p, size_t n) {
 }
 
 extern "C" void UI_Text_ctor_f4b00(void* e, void*);  // 1415f4b00
-extern "C" void sub_1401398c0(Struct_1401398c0_self* self, void* a2) {
-    UI_Text_ctor_f4b00(self->unk08, a2);
+extern "C" void sub_1401398c0(Struct_1401398c0_self* self, void* source /* src: GUESS (medium) */) {
+    UI_Text_ctor_f4b00(self->unk08, source);
     *(char**)&self->unk08 += 0xe8;
 }

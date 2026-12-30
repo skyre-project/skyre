@@ -9,9 +9,9 @@ struct Obj_sub_1411515f0 {
     void* __vftable;
 };
 }
-extern "C" void* sub_1411515f0(Obj_sub_1411515f0* a1, char a2) {
-    a1->__vftable = hkgpJobQueue_IJob_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void* sub_1411515f0(Obj_sub_1411515f0* job /* src: GUESS (medium) */, char dtorFlags /* src: GUESS (medium) */) {
+    job->__vftable = hkgpJobQueue_IJob_vftable;
+    if ((dtorFlags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(job, 8);
+    return job;
 }

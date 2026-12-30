@@ -17,8 +17,8 @@ struct CleanupGuard {
 };
 }
 
-extern "C" long long* sub_141428d80(long long* object /* src: GUESS (low) */, long long** a2) {
-    long long* sourceImpl = *a2;
+extern "C" long long* sub_141428d80(long long* object /* src: GUESS (low) */, long long** source /* src: GUESS (medium) */) {
+    long long* sourceImpl = *source;
     long long* newImpl = (long long*)g_bnet_ModDetails_dtor_pItem(0x10);
     newImpl[0] = sourceImpl[0];
     newImpl[1] = sourceImpl[1];

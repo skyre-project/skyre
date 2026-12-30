@@ -8,7 +8,7 @@ struct VObj;
 }
 
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** rootHandle, void* arrayObj, int index, void* tag);  // 140cf5820
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -82,14 +82,14 @@ struct GFxValue {
 
 }  // namespace
 
-extern "C" void sub_1405741b0(const char* a1, bool a2, const char* a3, GFxValue* a4) {
+extern "C" void sub_1405741b0(const char* owner /* src: GUESS (medium) */, bool loaded /* src: GUESS (medium) */, const char* textureName /* src: GUESS (medium) */, GFxValue* dataObject /* src: GUESS (medium) */) {
     GFxValue images;
     GFxValue elem;
     bool allLoaded = true;
 
-    a4->GetMember("detailedImages", &images);
+    dataObject->GetMember("detailedImages", &images);
     if (!images.IsObject()) {
-        a4->GetMember("gallery", &images);
+        dataObject->GetMember("gallery", &images);
     }
 
     unsigned int size = images.GetArraySize();
@@ -97,8 +97,8 @@ extern "C" void sub_1405741b0(const char* a1, bool a2, const char* a3, GFxValue*
         GFxValue val;
         images.GetElement(i, &elem);
         elem.GetMember("imageTextureName", &val);
-        if (!_stricmp(val.GetString(), a3)) {
-            GFxValue stateVal((double)(unsigned int)(a2 * 2));
+        if (!_stricmp(val.GetString(), textureName)) {
+            GFxValue stateVal((double)(unsigned int)(loaded * 2));
             elem.SetMember("imageLoadState", stateVal);
         }
         if (elem.GetMember("imageLoadState", &val) && val.GetNumber() != 2.0) {
@@ -107,7 +107,7 @@ extern "C" void sub_1405741b0(const char* a1, bool a2, const char* a3, GFxValue*
     }
 
     if (allLoaded) {
-        GFxValue* root = (GFxValue*)(a1 + 0x50);
-        root->Invoke("onDataObjectChange", nullptr, a4, 1);
+        GFxValue* root = (GFxValue*)(owner + 0x50);
+        root->Invoke("onDataObjectChange", nullptr, dataObject, 1);
     }
 }

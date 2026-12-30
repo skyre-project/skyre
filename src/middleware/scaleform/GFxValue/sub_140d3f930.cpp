@@ -180,7 +180,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GArrayDataBase_GPtr_GFxSprite_Reserve(void* arr, void* a2, unsigned long long n);  // 140d504c0
 extern "C" void GASStringManager_SetLeakReportLog(char* self, void* p, const char* s);  // 140d0ab00
 extern "C" long long GFxMovieRoot_ShutdownTimers(GFxMovieRoot* self);  // 140d537c0
-extern "C" GFxMovieRoot* GFxSprite_ClearDisplayList(char* a1);  // 140d5d6a0
+extern "C" GFxMovieRoot* GFxSprite_ClearDisplayList(char* sprite);  // 140d5d6a0
 extern "C" void sub_140d5f4b0(char* a);
 extern "C" void GArrayDataBase_GFxMovieRoot_LevelInfo_Resize(char* self, unsigned long long n);  // 140d50df0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -190,7 +190,7 @@ extern "C" long long GArrayDataCC_dtor(void** self);  // 140d1c780
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
 extern "C" long long GHashSetBase_dtor_3f290(long long* self);  // 140d3f290
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" long long GASGlobalContext_PreClean(char* a1, char a2);  // 140d2c950
+extern "C" long long GASGlobalContext_PreClean(char* globalCtx, char rebuild);  // 140d2c950
 extern "C" void GFxMovieRoot_ActionQueueType_AddToFreeList(char* self, char* a2);  // 140d42df0
 extern "C" char GASRefCountCollector_ForceCollect(void* self);  // 140d256a0
 extern "C" long long GFxMovieRoot_dtor_3f540(char* self);  // 140d3f540

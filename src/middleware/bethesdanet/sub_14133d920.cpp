@@ -52,8 +52,8 @@ extern "C" long long sub_14133d920(Struct_14133d920_a1* self /* src: GUESS (medi
             ((char*)self)[0x150] = 1;
         }
     }
-    unsigned long long v9 = sub_1412e28b0();
-    bnet_FixedVector_push_back_74a60(&self->unk2B0, &v9);
+    unsigned long long platformId = sub_1412e28b0();
+    bnet_FixedVector_push_back_74a60(&self->unk2B0, &platformId);
     if (((char*)self)[0x28]) {
         *(unsigned long long*)bnet_Optional_Get_Checked(&self->unk20) = 1;
     } else {

@@ -82,7 +82,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
 extern "C" __m128* hkbContext_getWorldUpWS(void* self);  // 140acaea0
 extern "C" void sub_140acb120();
-extern "C" uint8_t hkbFootIkDriver_fitPlaneToPoints(int64_t character, __m128* a2, int sampleCount, __m128* a4, __m128* a5, __m128* a6);  // 140ad68f0
+extern "C" uint8_t hkbFootIkDriver_fitPlaneToPoints(int64_t character, __m128* samples, int sampleCount, __m128* axisU, __m128* axisV, __m128* normalOut);  // 140ad68f0
 extern "C" void hkbFootIkDriver_computeAxis(float a1, __m128* a2, __m128* a3);  // 140ad6d00
 extern "C" void* hkbCharacter_getRaycastInterface(int64_t self);  // 140ad7f70
 
@@ -153,11 +153,12 @@ __forceinline __m128 vec3_cross(__m128 a, __m128 b) {
 }
 }
 
-extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) */, __m128* a2, int numLegs /* src: GUESS (medium) */, void** a4, __m128* hipPosition /* src: GUESS (medium) */, __m128* pelvisTransform /* src: GUESS (medium) */, __m128* groundNormalOut /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) */, __m128* legPoints /* src: GUESS (medium) */, int numLegs /* src: GUESS (medium) */, void** owner /* src: GUESS (medium) */, __m128* hipPosition /* src: GUESS (medium) */, __m128* pelvisTransform /* src: GUESS (medium) */, __m128* groundNormalOut /* src: GUESS (medium) */) {
     __m128* pelvisRotation = hipPosition + 1;
     __m128 rotationValue = *pelvisRotation;
     __m128 zero = _mm_setzero_ps();
-    Struct_140ad5030* character = (Struct_140ad5030*)(*a4);
+    Struct_140ad5030* character = (Struct_140ad5030*)(*owner);
     int64_t legCounter = numLegs;
     __m128* footIkInfo = *(__m128**)&((Struct_140ad5030_unk50*)character->unk50)->unk40;
     __m128 forwardAxis = footIkInfo[5];
@@ -171,7 +172,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
     __m128 forwardWorld = vec3_norm(rotatedForward, zeroVector, three, half);
 
     if (numLegs > 0) {
-        __m128* cursor = a2;
+        __m128* cursor = legPoints;
         int64_t remaining = legCounter;
         do {
             __m128 cur = *cursor;
@@ -195,20 +196,20 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
     __m128 planeNormal;
     __m128 normalValue;
 
-    if (hkbFootIkDriver_fitPlaneToPoints((int64_t)self, a2, numLegs, &sideAxis, pelvisTransform, &planeNormal)) {
+    if (hkbFootIkDriver_fitPlaneToPoints((int64_t)self, legPoints, numLegs, &sideAxis, pelvisTransform, &planeNormal)) {
         normalValue = planeNormal;
     } else {
         __m128 q = *pelvisRotation;
-        __m128 upLocal = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*a4) + 0x50)))->unk40))->unk40[0];
+        __m128 upLocal = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->unk40))->unk40[0];
         normalValue = quat_rotate(upLocal, q);
         planeNormal = normalValue;
     }
 
-    __m128 alignedUp = *hkbContext_getWorldUpWS(a4);
+    __m128 alignedUp = *hkbContext_getWorldUpWS(owner);
     float slopeCosine = vec3_dot(forwardWorld, alignedUp);
     if (slopeCosine < kFootIkMinSlopeCosine || slopeCosine > kFootIkMaxSlopeCosine) {
         __m128 reloadedRotation = *pelvisRotation;
-        __m128 reloadedUp = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*a4) + 0x50)))->unk40))->unk30[0];
+        __m128 reloadedUp = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->unk40))->unk30[0];
         __m128 product = _mm_mul_ps(reloadedRotation, reloadedUp);
         __m128 sum = _mm_add_ss(_mm_shuffle_ps(product, product, 0x55), product);
         __m128 dot = _mm_add_ss(_mm_shuffle_ps(product, product, 0xAA), sum);
@@ -226,22 +227,22 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
     __m128 sideFromUp = _mm_sub_ps(
         _mm_mul_ps(_mm_shuffle_ps(alignedUp, alignedUp, 0xC9), forwardZxy),
         _mm_mul_ps(_mm_shuffle_ps(alignedUp, alignedUp, 0xD2), forwardYzx));
-    __m128 v159 = vec3_norm(sideFromUp, zeroVector, three, half);
-    __m128* alignedOwnerBlock = hkbContext_getWorldUpWS(a4);
+    __m128 sideDir = vec3_norm(sideFromUp, zeroVector, three, half);
+    __m128* alignedOwnerBlock = hkbContext_getWorldUpWS(owner);
     float f3c = raycastInfo->unk3C;
-    __m128 v158 = vec3_cross(v159, *alignedOwnerBlock);
+    __m128 lateral = vec3_cross(sideDir, *alignedOwnerBlock);
 
     if (f3c != 0.0f) {
-        __m128* r1 = hkbContext_getWorldUpWS(a4);
+        __m128* r1 = hkbContext_getWorldUpWS(owner);
         __m128 s20 = _mm_load_ss((float*)&raycastInfo->unk20[0]);
         __m128 product = _mm_mul_ps(_mm_shuffle_ps(s20, s20, 0), *r1);
 
-        __m128* r2 = hkbContext_getWorldUpWS(a4);
+        __m128* r2 = hkbContext_getWorldUpWS(owner);
         __m128 s24 = _mm_xor_ps(_mm_load_ss((float*)&raycastInfo->unk24[0]), kMask_AllS_copy3);
         __m128 downOffset = _mm_mul_ps(_mm_shuffle_ps(s24, s24, 0), *r2);
 
         __m128 s3c = _mm_load_ss(&raycastInfo->unk3C);
-        __m128 forwardOffset = _mm_mul_ps(_mm_shuffle_ps(s3c, s3c, 0), v158);
+        __m128 forwardOffset = _mm_mul_ps(_mm_shuffle_ps(s3c, s3c, 0), lateral);
 
         hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         Struct_140ad5030_v106* current = (Struct_140ad5030_v106*)lifo1->stack.cur;
@@ -264,10 +265,10 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
         int64_t index = 0;
         void* raycastInterface = nullptr;
         if (BSIFootIkRaycastInterfaceDB_pInstanceS) {
-            raycastInterface = (*(void*(__fastcall**)(void*, int64_t))(*(uint64_t*)BSIFootIkRaycastInterfaceDB_pInstanceS + 8))(BSIFootIkRaycastInterfaceDB_pInstanceS, (int64_t)(*a4));
+            raycastInterface = (*(void*(__fastcall**)(void*, int64_t))(*(uint64_t*)BSIFootIkRaycastInterfaceDB_pInstanceS + 8))(BSIFootIkRaycastInterfaceDB_pInstanceS, (int64_t)(*owner));
         }
         if (!raycastInterface) {
-            raycastInterface = hkbCharacter_getRaycastInterface((int64_t)(*a4));
+            raycastInterface = hkbCharacter_getRaycastInterface((int64_t)(*owner));
         }
 
         __m128 neg_one = kVec4_Neg1;
@@ -319,7 +320,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
             }
             __m128 toeToHeel = _mm_sub_ps(heelPoint, toePoint);
             __m128 tmp = vec3_norm(toeToHeel, zeroVector, three, half);
-            hkbFootIkDriver_computeAxis(raycastInfo->unk38, &v158, &tmp);
+            hkbFootIkDriver_computeAxis(raycastInfo->unk38, &lateral, &tmp);
             forwardWorld = tmp;
         }
 
@@ -352,7 +353,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
         slopeCosine = vec3_dot(slopeDirection, normalValue);
         if (slopeCosine < kFootIkMinSlopeCosine || slopeCosine > kFootIkMaxSlopeCosine) {
             __m128 reloadedRotation = *pelvisRotation;
-            __m128 reloadedUp = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*a4) + 0x50)))->unk40))->unk30[0];
+            __m128 reloadedUp = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->unk40))->unk30[0];
             *groundNormalOut = quat_inv_rotate(reloadedUp, reloadedRotation);
             return groundNormalOut;
         }
@@ -360,15 +361,15 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
             _mm_mul_ps(_mm_shuffle_ps(slopeDirection, slopeDirection, 0xD2), _mm_shuffle_ps(normalValue, normalValue, 0xC9)),
             _mm_mul_ps(_mm_shuffle_ps(slopeDirection, slopeDirection, 0xC9), _mm_shuffle_ps(normalValue, normalValue, 0xD2)));
         __m128 tmp = vec3_norm(slopeCross, zeroVector, three, half);
-        hkbFootIkDriver_computeAxis(raycastInfo->unk38, &v158, &tmp);
+        hkbFootIkDriver_computeAxis(raycastInfo->unk38, &lateral, &tmp);
         forwardWorld = tmp;
     }
 
-    hkbFootIkDriver_computeAxis(raycastInfo->unk34, &v159, &planeNormal);
+    hkbFootIkDriver_computeAxis(raycastInfo->unk34, &sideDir, &planeNormal);
     slopeCosine = vec3_dot(forwardWorld, planeNormal);
     if (slopeCosine < kFootIkMinSlopeCosine || slopeCosine > kFootIkMaxSlopeCosine) {
         __m128 reloadedRotation = *pelvisRotation;
-        __m128 upLocalRow = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*a4) + 0x50)))->unk40))->unk30[0];
+        __m128 upLocalRow = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*owner) + 0x50)))->unk40))->unk30[0];
         *groundNormalOut = quat_inv_rotate(upLocalRow, reloadedRotation);
     } else {
         *groundNormalOut = vec3_cross(forwardWorld, planeNormal);

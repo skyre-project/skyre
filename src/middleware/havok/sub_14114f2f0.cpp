@@ -121,25 +121,25 @@ __forceinline Edge* advance_edge(Edge* p) {
 extern "C" void* DAT_1420bce08;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkMapBase_dtor(Map* m);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" unsigned int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(Map* m, void* alloc, int cap);  // 140aa6d10
 extern "C" void hkgpMesh_collapseEdge(void* self, Edge* e, int updatesPlanes);  // 1411415d0
-extern "C" void hkgpMesh_buildPlaneIndices(hkgpMesh* a1, float a2, float a3, bool a4);  // 1411477a0
+extern "C" void hkgpMesh_buildPlaneIndices(hkgpMesh* mesh, float minDot, float maxPlaneDiff, bool sameGroup);  // 1411477a0
 extern "C" int hkgpMesh_countFanPlanes(void* a1, Edge* e);  // 14114e5e0
 extern "C" bool* hkgpMesh_checkEdgeCollapseConvex_4e8a0(void* a1, bool* out, ArrData* arr, Edge* e);  // 14114e8a0
 
-extern "C" unsigned int sub_14114f2f0(hkgpMesh* a1, float a2) {
+extern "C" unsigned int sub_14114f2f0(hkgpMesh* mesh /* src: GUESS (medium) */, float planeTol /* src: GUESS (medium) */) {
     unsigned int maxFloatBits = 0x7F7FFFEE;
-    hkgpMesh_buildPlaneIndices(a1, a2, *(float*)&maxFloatBits, true);
+    hkgpMesh_buildPlaneIndices(mesh, planeTol, *(float*)&maxFloatBits, true);
 
     unsigned int count = 0;
     while (true) {
         bool changed = false;
-        void* firstFace = a1->unk30;
+        void* firstFace = mesh->unk30;
         Edge cur = make_edge(firstFace, 0);
         Edge curCopy = cur;
         Edge* it = firstFace ? &cur : nullptr;
@@ -252,10 +252,10 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* a1, float a2) {
                     }
                     if (k >= arr.size) {
                         cur = make_edge(curFace, (9 >> (2 * curIdx)) & 3);
-                        if (hkgpMesh_countFanPlanes(a1, &cur) > 2) {
+                        if (hkgpMesh_countFanPlanes(mesh, &cur) > 2) {
                             cur = curCopy;
                             bool ok;
-                            if (*hkgpMesh_checkEdgeCollapseConvex_4e8a0(a1, &ok, &arr, &cur)) {
+                            if (*hkgpMesh_checkEdgeCollapseConvex_4e8a0(mesh, &ok, &arr, &cur)) {
                                 Edge* pNext = nextEdge.face ? &nextCopy : nullptr;
                                 while (pNext) {
                                     void* nf = pNext->face;
@@ -267,7 +267,7 @@ extern "C" unsigned int sub_14114f2f0(hkgpMesh* a1, float a2) {
                                     nextEdge = nextCopy;
                                 }
                                 cur = curCopy;
-                                hkgpMesh_collapseEdge(a1, &cur, 0);
+                                hkgpMesh_collapseEdge(mesh, &cur, 0);
                                 changed = true;
                                 ++count;
                             }

@@ -12,8 +12,8 @@ static_assert(sizeof(Struct_1414859d0_v1) == 0x126A, "Struct_1414859d0_v1 layout
 }
 extern "C" char sub_14147b3e0(void* p);
 
-extern "C" char sub_1414859d0(char*** a1) {
-    Struct_1414859d0_v1* channel = (Struct_1414859d0_v1*)**a1;
+extern "C" char sub_1414859d0(char*** self /* src: GUESS (high) */) {
+    Struct_1414859d0_v1* channel = (Struct_1414859d0_v1*)**self;
     if (!channel)
         return 1;
     if (channel->unk1269)

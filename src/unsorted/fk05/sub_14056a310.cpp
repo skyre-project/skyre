@@ -40,14 +40,14 @@ extern "C" float* sub_14056a310(float* output /* src: GUESS (medium) */, const f
     Vec3 forwardNormal = Normalize(dir);
 
     float firstRadius = firstShape[5];
-    float p1x = forwardNormal.x * firstRadius + firstShape[2];
-    float p1y = forwardNormal.y * firstRadius + firstShape[3];
-    float p1z = forwardNormal.z * firstRadius + firstShape[4];
+    float firstPointX = forwardNormal.x * firstRadius + firstShape[2];
+    float firstPointY = forwardNormal.y * firstRadius + firstShape[3];
+    float firstPointZ = forwardNormal.z * firstRadius + firstShape[4];
 
     if (firstShape[6] * dir.x + firstShape[7] * dir.y + firstShape[8] * dir.z > 0.0f) {
-        p1x += firstShape[6];
-        p1y += firstShape[7];
-        p1z += firstShape[8];
+        firstPointX += firstShape[6];
+        firstPointY += firstShape[7];
+        firstPointZ += firstShape[8];
     }
 
     Vec3 negDir;
@@ -58,12 +58,12 @@ extern "C" float* sub_14056a310(float* output /* src: GUESS (medium) */, const f
     Vec3 reverseNormal = Normalize(negDir);
 
     float secondRadius = secondShape[4];
-    float p2x = reverseNormal.x * secondRadius + secondShape[1];
-    float p2y = reverseNormal.y * secondRadius + secondShape[2];
-    float p2z = reverseNormal.z * secondRadius + secondShape[3];
+    float secondPointX = reverseNormal.x * secondRadius + secondShape[1];
+    float secondPointY = reverseNormal.y * secondRadius + secondShape[2];
+    float secondPointZ = reverseNormal.z * secondRadius + secondShape[3];
 
-    output[0] = p1x - p2x;
-    output[1] = p1y - p2y;
-    output[2] = p1z - p2z;
+    output[0] = firstPointX - secondPointX;
+    output[1] = firstPointY - secondPointY;
+    output[2] = firstPointZ - secondPointZ;
     return output;
 }

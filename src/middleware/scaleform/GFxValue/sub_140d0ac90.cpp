@@ -12,24 +12,25 @@ extern "C" void BSScaleform_ReadFormattedString(void** p, void** out);  // 140cf
 extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long* sub_140d0ac90(char*** self, long long* out /* src: GUESS (medium) */) {
     void* sourceText;
-    void* v7;
-    void** v4 = GString_ctor_fc860(&sourceText, **self);
-    BSScaleform_ReadFormattedString(v4, &v7);
+    void* formattedText;
+    void** textRef = GString_ctor_fc860(&sourceText, **self);
+    BSScaleform_ReadFormattedString(textRef, &formattedText);
     if (_InterlockedExchangeAdd((volatile long*)((char*)((unsigned long long)sourceText & ~3ULL) + 8), -1) == 1) {
         void* g = GMemory_pGlobalHeap;
         ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)((unsigned long long)sourceText & ~3ULL));
     }
     GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
         *(long long*)((unsigned long long)*self & 0xFFFFFFFFFFFFF800ULL),
-        (char*)((unsigned long long)v7 & ~3ULL) + 0xC,
-        *(unsigned long long*)((unsigned long long)v7 & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL);
+        (char*)((unsigned long long)formattedText & ~3ULL) + 0xC,
+        *(unsigned long long*)((unsigned long long)formattedText & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL);
     *out = (long long)stringNode;
     ++stringNode->RefCount;
-    if (_InterlockedExchangeAdd((volatile long*)((char*)((unsigned long long)v7 & ~3ULL) + 8), -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)((char*)((unsigned long long)formattedText & ~3ULL) + 8), -1) == 1) {
         void* g = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)((unsigned long long)v7 & ~3ULL));
+        ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)((unsigned long long)formattedText & ~3ULL));
     }
     return out;
 }

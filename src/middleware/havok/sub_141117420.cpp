@@ -15,10 +15,10 @@ extern "C" void sub_141117470(char* a, void* b);
 extern "C" char DAT_141a983f0[];
 
 struct Opaque_141117420_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" hkpMoppCostFunction* sub_141117420(hkpMoppCostFunction* a1, Opaque_141117420_a2* a2) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = hkpMoppCostFunction_vftable;
-    sub_1411173e0((char*)((Struct_141117420_a1*)a1)->unk10);
-    sub_141117470((char*)a1, a2);
-    return a1;
+extern "C" hkpMoppCostFunction* sub_141117420(hkpMoppCostFunction* self /* src: GUESS (medium) */, Opaque_141117420_a2* costSetup /* src: GUESS (medium) */) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
+    *(void**)self = hkpMoppCostFunction_vftable;
+    sub_1411173e0((char*)((Struct_141117420_a1*)self)->unk10);
+    sub_141117470((char*)self, costSetup);
+    return self;
 }

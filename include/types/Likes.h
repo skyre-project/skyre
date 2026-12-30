@@ -49,7 +49,7 @@ struct Likes : public UI_element {
     UI_Text3* unk60;                          // 60  (retail code: UI_Text3)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Construct(void* param_2);           // sub_140119320
+    SKD_METHOD void* Construct(void* parentWidget /* src: GUESS (medium) */);           // sub_140119320
     SKD_METHOD long long DeletingDtor(unsigned int flag);       // sub_140119470
     SKD_METHOD float sub_1415c32a0();                   // sub_1415c32a0
 };

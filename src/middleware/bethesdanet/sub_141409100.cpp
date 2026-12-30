@@ -15,10 +15,11 @@ extern "C" char* sub_141458770(char* a, char* b);
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141b105e8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_141409100() {
-    Struct_141409100_v0* v0 = (Struct_141409100_v0*)g_bnet_ModDetails_dtor_pItem(0x18);
-    sub_141458770((char*)v0, (char*)3);
-    v0->unk10 = 0;
-    v0->unk00 = bnet_CustomData_Int32Value_vftable;
-    return (char*)v0;
+    Struct_141409100_v0* intValue = (Struct_141409100_v0*)g_bnet_ModDetails_dtor_pItem(0x18);
+    sub_141458770((char*)intValue, (char*)3);
+    intValue->unk10 = 0;
+    intValue->unk00 = bnet_CustomData_Int32Value_vftable;
+    return (char*)intValue;
 }

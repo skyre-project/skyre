@@ -35,8 +35,8 @@ extern "C" void GASObject_ctor_10ed0(void* self, void* parent);  // 140d10ed0
 extern "C" char DAT_141a290c0[];
 extern "C" char DAT_141a29108[];
 
-extern "C" GVClass_141a290c0* sub_140d1c3d0(GVClass_141a290c0* self, Struct_140d1c3d0_a2* a2) {
-    Struct_140d1c3d0_v2* unk518 = a2->unk518;
+extern "C" GVClass_141a290c0* sub_140d1c3d0(GVClass_141a290c0* self, Struct_140d1c3d0_a2* environment /* src: GUESS (high) */) {
+    Struct_140d1c3d0_v2* unk518 = environment->unk518;
     void* unk18;
     if (unk518) {
         unk18 = unk518->unk28->unk18;
@@ -44,7 +44,7 @@ extern "C" GVClass_141a290c0* sub_140d1c3d0(GVClass_141a290c0* self, Struct_140d
         unk18 = 0;
     }
     GASObject_ctor_10ed0(self, unk18);
-    self->unk68 = a2;
+    self->unk68 = environment;
     *(void**)self = DAT_141a290c0;
     self->unk20 = DAT_141a29108;
     return self;

@@ -22,58 +22,58 @@ static_assert(sizeof(Struct_1411a24b0_p2) == 0x23, "Struct_1411a24b0_p2 layout")
 extern "C" void png_error(unsigned long long log, const char* msg);  // 1411a14b0
 extern "C" void png_warning_a16f0(unsigned long long log, const char* msg);  // 1411a16f0
 
-extern "C" void sub_1411a24b0(Struct_1411a24b0* p1, Struct_1411a24b0_p2* p2, unsigned int p3, unsigned int p4, unsigned int p5,
-                              unsigned int p6, int p7, int p8, int p9) {
-    if (p1 == 0) return;
-    if (p2 == 0) return;
-    if (p3 == 0 || p4 == 0) png_error((long long)p1, "Image width or height is zero in IHDR");
-    if (p1->unk45C < p3 || p1->unk460 < p4) png_error((long long)p1, "image size exceeds user limits in IHDR");
-    if (0x7fffffffu < p3 || 0x7fffffffu < p4) png_error((long long)p1, "Invalid image size in IHDR");
-    if (0x1fffff7eu < p3) png_warning_a16f0((long long)p1, "Width is too large for libpng to process pixels");
-    if (p5 > 0x10 || ((0x10116u >> (p5 & 0x1f)) & 1) == 0) png_error((long long)p1, "Invalid bit depth in IHDR");
-    if (p6 > 6 || ((0x5du >> (p6 & 0x1f)) & 1) == 0) png_error((long long)p1, "Invalid color type in IHDR");
+extern "C" void sub_1411a24b0(Struct_1411a24b0* pngStruct /* src: GUESS (medium) */, Struct_1411a24b0_p2* infoStruct /* src: GUESS (medium) */, unsigned int width /* src: GUESS (medium) */, unsigned int height /* src: GUESS (medium) */, unsigned int bitDepth /* src: GUESS (medium) */,
+                              unsigned int colorType /* src: GUESS (medium) */, int interlace /* src: GUESS (medium) */, int compression /* src: GUESS (medium) */, int filter /* src: GUESS (medium) */) {
+    if (pngStruct == 0) return;
+    if (infoStruct == 0) return;
+    if (width == 0 || height == 0) png_error((long long)pngStruct, "Image width or height is zero in IHDR");
+    if (pngStruct->unk45C < width || pngStruct->unk460 < height) png_error((long long)pngStruct, "image size exceeds user limits in IHDR");
+    if (0x7fffffffu < width || 0x7fffffffu < height) png_error((long long)pngStruct, "Invalid image size in IHDR");
+    if (0x1fffff7eu < width) png_warning_a16f0((long long)pngStruct, "Width is too large for libpng to process pixels");
+    if (bitDepth > 0x10 || ((0x10116u >> (bitDepth & 0x1f)) & 1) == 0) png_error((long long)pngStruct, "Invalid bit depth in IHDR");
+    if (colorType > 6 || ((0x5du >> (colorType & 0x1f)) & 1) == 0) png_error((long long)pngStruct, "Invalid color type in IHDR");
     bool combo_bad;
-    if (p6 == 3) {
-        combo_bad = !((int)p5 < 9);
+    if (colorType == 3) {
+        combo_bad = !((int)bitDepth < 9);
     } else {
-        combo_bad = !((((p6 - 2) & 0xfffffff9u) != 0) || (p6 == 8) || (7 < (int)p5));
+        combo_bad = !((((colorType - 2) & 0xfffffff9u) != 0) || (colorType == 8) || (7 < (int)bitDepth));
     }
-    if (combo_bad) png_error((long long)p1, "Invalid color type/bit depth combination in IHDR");
-    if (1 < p7) png_error((long long)p1, "Unknown interlace method in IHDR");
-    if (p8 != 0) png_error((long long)p1, "Unknown compression method in IHDR");
-    if ((p1->unk14C & 0x1000) != 0 && p1->unk410 != 0)
-        png_warning_a16f0((long long)p1, "MNG features are not allowed in a PNG datastream");
-    if (p9 != 0) {
-        if (((*(unsigned char*)&p1->unk410 & 4) == 0) || (p9 != 0x40) ||
-            ((p1->unk14C & 0x1000) != 0 || ((p6 - 2) & 0xfffffffbu) != 0))
-            png_error((long long)p1, "Unknown filter method in IHDR");
-        if ((p1->unk14C & 0x1000) != 0) png_warning_a16f0((long long)p1, "Invalid filter method in IHDR");
+    if (combo_bad) png_error((long long)pngStruct, "Invalid color type/bit depth combination in IHDR");
+    if (1 < interlace) png_error((long long)pngStruct, "Unknown interlace method in IHDR");
+    if (compression != 0) png_error((long long)pngStruct, "Unknown compression method in IHDR");
+    if ((pngStruct->unk14C & 0x1000) != 0 && pngStruct->unk410 != 0)
+        png_warning_a16f0((long long)pngStruct, "MNG features are not allowed in a PNG datastream");
+    if (filter != 0) {
+        if (((*(unsigned char*)&pngStruct->unk410 & 4) == 0) || (filter != 0x40) ||
+            ((pngStruct->unk14C & 0x1000) != 0 || ((colorType - 2) & 0xfffffffbu) != 0))
+            png_error((long long)pngStruct, "Unknown filter method in IHDR");
+        if ((pngStruct->unk14C & 0x1000) != 0) png_warning_a16f0((long long)pngStruct, "Invalid filter method in IHDR");
     }
-    p2->unk1E = p8;
-    p2->unk1F = p9;
-    p2->unk20 = p7;
+    infoStruct->unk1E = compression;
+    infoStruct->unk1F = filter;
+    infoStruct->unk20 = interlace;
     // png_info: width u32 +0, height u32 +4, rowbytes u32 +0xc (retail mov dword [rdi] / [rdi+4] / [rdi+0xc]). The 8-byte stores
     // used to put the height at +8 and the rowbytes over +0x18..+0x1f, zeroing bit depth / color type: every PNG failed with
     // "Invalid bit depth" in png_get_IHDR (book illuminated letters showed as a broken box).
-    ((unsigned int*)p2)[0] = p3;
-    ((unsigned int*)p2)[1] = p4;
-    p2->unk1C = p5;
-    p2->unk1D = p6;
+    ((unsigned int*)infoStruct)[0] = width;
+    ((unsigned int*)infoStruct)[1] = height;
+    infoStruct->unk1C = bitDepth;
+    infoStruct->unk1D = colorType;
     unsigned char chans;
-    if ((unsigned char)p6 == 3 || (p6 & 2) == 0)
+    if ((unsigned char)colorType == 3 || (colorType & 2) == 0)
         chans = 1;
     else
         chans = 3;
-    if ((p6 & 4) != 0) chans = chans + 1;
-    p2->unk21 = chans;
-    unsigned char bpp = chans * (unsigned char)p5;
-    p2->unk22 = bpp;
-    if (p3 < 0x1fffff7fu) {
+    if ((colorType & 4) != 0) chans = chans + 1;
+    infoStruct->unk21 = chans;
+    unsigned char bpp = chans * (unsigned char)bitDepth;
+    infoStruct->unk22 = bpp;
+    if (width < 0x1fffff7fu) {
         if (bpp < 8)
-            ((unsigned int*)p2)[3] = (bpp * p3 + 7) >> 3;
+            ((unsigned int*)infoStruct)[3] = (bpp * width + 7) >> 3;
         else
-            ((unsigned int*)p2)[3] = (unsigned int)(bpp >> 3) * p3;
+            ((unsigned int*)infoStruct)[3] = (unsigned int)(bpp >> 3) * width;
         return;
     }
-    ((unsigned int*)p2)[3] = 0;
+    ((unsigned int*)infoStruct)[3] = 0;
 }

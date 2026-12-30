@@ -30,17 +30,17 @@ extern "C" void** GASObject_ctor_10f50(GASObject* self, GASEnvironment* ctx);  /
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 extern "C" void GASAsBroadcaster_InitializeInstance_b95c0(char* a, char* b);  // 140db95c0
 
-extern "C" GVClass_141a2e370* sub_140d85800(char* a1, GASEnvironment* a2) {
-    char* obj = ((Struct_140d85800_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk520;
+extern "C" GVClass_141a2e370* sub_140d85800(char* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
+    char* obj = ((Struct_140d85800_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk520;
     GVClass_141a2e370* v = (GVClass_141a2e370*)(*(char* (**)(char*, int, int))(*(char**)obj + 0x50))(obj, 0x70, 0);
     if (v) {
-        GASObject_ctor_10f50(v, a2);
+        GASObject_ctor_10f50(v, environment);
         *(char**)v = GASMovieClipLoader_vftable;
         v->objectInterfaceVtable = GASMovieClipLoader_vftable_GASObjectInterface;
         v->unk68 = 0;
-        unsigned long long r = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 0x1d);
-        (*(void (**)(char*, char*, unsigned long long))((Struct_140d85800_unk20*)v->objectInterfaceVtable)->unk68)((char*)&v->objectInterfaceVtable, (char*)&a2->StringContext_pContext, r);
-        GASAsBroadcaster_InitializeInstance_b95c0((char*)&a2->StringContext_pContext, (char*)&v->objectInterfaceVtable);
+        unsigned long long r = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x1d);
+        (*(void (**)(char*, char*, unsigned long long))((Struct_140d85800_unk20*)v->objectInterfaceVtable)->unk68)((char*)&v->objectInterfaceVtable, (char*)&environment->StringContext_pContext, r);
+        GASAsBroadcaster_InitializeInstance_b95c0((char*)&environment->StringContext_pContext, (char*)&v->objectInterfaceVtable);
         return v;
     }
     return v;

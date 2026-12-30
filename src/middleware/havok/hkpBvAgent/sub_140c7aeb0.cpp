@@ -120,7 +120,8 @@ struct Coll {
 };
 }
 
-extern "C" void* sub_140c7aeb0(hkpBvAgent* a1, hkpCdBody* a2, hkpCdBody* a3, hkpCollisionInput* a4, __int64 a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c7aeb0(hkpBvAgent* bvAgent /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, __int64 output /* src: GUESS (medium) */) {
     Struct_140c7aeb0_tls* tls = (Struct_140c7aeb0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7aeb0_p* p = (Struct_140c7aeb0_p*)tls->unk08;
     if ((char*)p < (char*)tls->unk18) {
@@ -129,24 +130,24 @@ extern "C" void* sub_140c7aeb0(hkpBvAgent* a1, hkpCdBody* a2, hkpCdBody* a3, hkp
         p->unk08 = __rdtsc();
         tls->unk08 = &p->unk18;
     }
-    Struct_140c7aeb0_v12* v12 = (Struct_140c7aeb0_v12*)a2->shape;
-    hkpCollisionAgent* o = a1->boundingVolumeAgent;
-    // splitlocal_fix: retail stack record rsp+0x40..0x4c {v26 +0x0, v27 +0x8} as ONE object (were separate locals)
+    Struct_140c7aeb0_v12* bodyShape = (Struct_140c7aeb0_v12*)bodyA->shape;
+    hkpCollisionAgent* o = bvAgent->boundingVolumeAgent;
+    // splitlocal_fix: retail stack record rsp+0x40..0x4c {childShapeKey +0x0, pairKey +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v26[0x20];  // a whole hkpCdBody: shape, key, motion, parent
     using slf_v26_t0 = __int64;
-    slf_v26_t0& v26 = *reinterpret_cast<slf_v26_t0*>(slf_v26 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v26_t0) <= 0x8, "splitlocal_fix: v26 overruns its retail slot");
+    slf_v26_t0& childShapeKey = *reinterpret_cast<slf_v26_t0*>(slf_v26 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v26_t0) <= 0x8, "splitlocal_fix: childShapeKey overruns its retail slot");
     using slf_v26_t1 = unsigned;
-    slf_v26_t1& v27 = *reinterpret_cast<slf_v26_t1*>(slf_v26 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v26_t1) <= 0x4, "splitlocal_fix: v27 overruns its retail slot");
-    *reinterpret_cast<long long*>(slf_v26 + 0x10) = (long long)a2->motion;
-    *reinterpret_cast<const void**>(slf_v26 + 0x18) = a2;
-    v26 = v12->unk20;
-    v27 = 0xFFFFFFFFu;
+    slf_v26_t1& pairKey = *reinterpret_cast<slf_v26_t1*>(slf_v26 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v26_t1) <= 0x4, "splitlocal_fix: pairKey overruns its retail slot");
+    *reinterpret_cast<long long*>(slf_v26 + 0x10) = (long long)bodyA->motion;
+    *reinterpret_cast<const void**>(slf_v26 + 0x18) = bodyA;
+    childShapeKey = bodyShape->unk20;
+    pairKey = 0xFFFFFFFFu;
     Coll c;
     c.vt = (void**)hkpFlagCdBodyPairCollector_vftable;
     c.done = 0;
-    o->getPenetrations((hkpCdBody*)&v26, (hkpCdBody*)((__int64)a3), (hkpCollisionInput*)a4, (hkpCdBodyPairCollector*)&c);
+    o->getPenetrations((hkpCdBody*)&childShapeKey, (hkpCdBody*)((__int64)bodyB), (hkpCollisionInput*)input, (hkpCdBodyPairCollector*)&c);
     if (c.done) {
         Struct_140c7aeb0_t2* t2 = (Struct_140c7aeb0_t2*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c7aeb0_q* q = (Struct_140c7aeb0_q*)t2->unk08;
@@ -155,22 +156,22 @@ extern "C" void* sub_140c7aeb0(hkpBvAgent* a1, hkpCdBody* a2, hkpCdBody* a3, hkp
             q->unk08 = __rdtsc();
             t2->unk08 = &q->unk10;
         }
-        if (a1->childAgent == nullptr) {
-            Struct_140c7aeb0_v18* v18 = v12->unk30;
-            v26 = (__int64)v18;
-            v27 = 0;
-            hkpCollisionDispatcher* v19 = a4->dispatcher;
-            char* v20 = (char*)&v19->agent2TypesPred[0];
-            if (a4->createPredictiveAgents == 0)
-                v20 = (char*)&v19->agent2Types[0];
-            int idx1 = a3->shape->type;
-            int idx2 = v18->unk18;
-            unsigned char b = *(unsigned char*)(v20 + 0x20 * idx2 + idx1);
+        if (bvAgent->childAgent == nullptr) {
+            Struct_140c7aeb0_v18* childShape = bodyShape->unk30;
+            childShapeKey = (__int64)childShape;
+            pairKey = 0;
+            hkpCollisionDispatcher* v19 = input->dispatcher;
+            char* typeTable = (char*)&v19->agent2TypesPred[0];
+            if (input->createPredictiveAgents == 0)
+                typeTable = (char*)&v19->agent2Types[0];
+            int idx1 = bodyB->shape->type;
+            int idx2 = childShape->unk18;
+            unsigned char b = *(unsigned char*)(typeTable + 0x20 * idx2 + idx1);
             void* fp = ((Struct_140c7aeb0_v19_el*)&v19->agent2Func)[(__int64)b].unk00;
-            *(long long*)&a1->childAgent = ((__int64 (*)(void*, __int64, void*, __int64))fp)(&v26, (__int64)a3, a4, (long long)a1->contactMgr);
+            *(long long*)&bvAgent->childAgent = ((__int64 (*)(void*, __int64, void*, __int64))fp)(&childShapeKey, (__int64)bodyB, input, (long long)bvAgent->contactMgr);
         }
-        hkpCollisionAgent* o2 = a1->childAgent;
-        o2->getPenetrations((hkpCdBody*)&v26, (hkpCdBody*)((__int64)a3), (hkpCollisionInput*)((__int64*)a4), (hkpCdBodyPairCollector*)a5);
+        hkpCollisionAgent* o2 = bvAgent->childAgent;
+        o2->getPenetrations((hkpCdBody*)&childShapeKey, (hkpCdBody*)((__int64)bodyB), (hkpCollisionInput*)((__int64*)input), (hkpCdBodyPairCollector*)output);
     }
     void* result = TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7aeb0_t3* t3 = (Struct_140c7aeb0_t3*)result;

@@ -41,33 +41,34 @@ struct Struct_140db5b00_v4 {
 };
 static_assert(sizeof(Struct_140db5b00_v4) == 0x10, "Struct_140db5b00_v4 layout");
 }
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, long long p2);  // 140d10210
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
 
-// Walks a node array at this+0xA8, bumps refcounts, and relinks flagged nodes into the list at p2+0x58.
-extern "C" void sub_140db5b00(long long p1, long long p2) {
-    Struct_140db5b00_self* self = (Struct_140db5b00_self*)p1;
-    GRefCountCollector_323* a = (GRefCountCollector_323*)p2;
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(p1, p2);
-    GASFunctionRefBase_ForEachChild_GC_15c20(p1 + 0x78, p2);
-    GASFunctionRefBase_ForEachChild_GC_15c20(p1 + 0x90, p2);
-    Struct_140db5b00_v4* v4 = self->unkA8;
-    if (v4) {
-        unsigned long long n = v4->unk08;
+// Walks a node array at this+0xA8, bumps refcounts, and relinks flagged nodes into the list at collectorRef+0x58.
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140db5b00(long long objectBase /* src: GUESS (medium) */, long long collectorRef /* src: GUESS (medium) */) {
+    Struct_140db5b00_self* self = (Struct_140db5b00_self*)objectBase;
+    GRefCountCollector_323* a = (GRefCountCollector_323*)collectorRef;
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(objectBase, collectorRef);
+    GASFunctionRefBase_ForEachChild_GC_15c20(objectBase + 0x78, collectorRef);
+    GASFunctionRefBase_ForEachChild_GC_15c20(objectBase + 0x90, collectorRef);
+    Struct_140db5b00_v4* nodeArray = self->unkA8;
+    if (nodeArray) {
+        unsigned long long n = nodeArray->unk08;
         for (unsigned long long i = 0; i < n; ++i) {
-            Struct_140db5930* v7 = (Struct_140db5930*)((char**)(*(char**)(self->unkA8)))[i];
-            if (v7) {
-                unsigned v8 = ++v7->unk10;
-                if (v8 & 0x70000000) {
-                    unsigned v9 = v8 & 0x8fffffff;
-                    v7->unk10 = v9;
-                    if (v9 & 0x8000000) {
-                        ((Struct_140db5b00_unk18*)v7->unk18)->unk08 = v7->unk08;
-                        ((Struct_140db5b00_unk08*)v7->unk08)->unk18 = v7->unk18;
-                        v7->unk18 = (void*)((GRefCountBaseGC_323*)((char*)a->pLastPtr->pNext))->pPrev;
-                        v7->unk08 = (char*)a->pLastPtr->pNext;
-                        *(void**)&((GRefCountBaseGC_323*)((char*)a->pLastPtr->pNext))->pPrev = v7;
-                        *(void**)(char**)&a->pLastPtr->pNext = v7;
+            Struct_140db5930* nodeEntry = (Struct_140db5930*)((char**)(*(char**)(self->unkA8)))[i];
+            if (nodeEntry) {
+                unsigned bumpedCount = ++nodeEntry->unk10;
+                if (bumpedCount & 0x70000000) {
+                    unsigned maskedCount = bumpedCount & 0x8fffffff;
+                    nodeEntry->unk10 = maskedCount;
+                    if (maskedCount & 0x8000000) {
+                        ((Struct_140db5b00_unk18*)nodeEntry->unk18)->unk08 = nodeEntry->unk08;
+                        ((Struct_140db5b00_unk08*)nodeEntry->unk08)->unk18 = nodeEntry->unk18;
+                        nodeEntry->unk18 = (void*)((GRefCountBaseGC_323*)((char*)a->pLastPtr->pNext))->pPrev;
+                        nodeEntry->unk08 = (char*)a->pLastPtr->pNext;
+                        *(void**)&((GRefCountBaseGC_323*)((char*)a->pLastPtr->pNext))->pPrev = nodeEntry;
+                        *(void**)(char**)&a->pLastPtr->pNext = nodeEntry;
                     }
                 }
             }

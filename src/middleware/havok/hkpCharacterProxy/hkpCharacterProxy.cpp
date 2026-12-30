@@ -230,13 +230,13 @@ static __forceinline __m128 SurfaceVelocity(const hkpMaxSizeMotion& motion, cons
 }
 
 // sub_140b9ffa0  name: hkpCharacterProxy::resolveContacts  // src: GUESS (confidence: medium) (pushes the bodies the proxy touches, by the solver output, and tells the listeners about objects and other characters)
-// sub_140b9ffa0: per-manifold-contact pass of the character proxy: for each record in a5 (stride 0x40) with a
+// sub_140b9ffa0: per-manifold-contact pass of the character proxy: for each record in manifold (stride 0x40) with a
 // locals: src: GUESS (confidence: medium) (named from their use)
 // rigid body at +0x30, compute the depenetration impulse and either hand it to sub_140ba0a70 (tag 0x1300 case),
 // append it to the a4 output list (stride 0x30), or apply it directly through the entity's virtual hooks.
-void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, void* a3__p, char* triggerInfo /* src: GUESS (medium) */, char* a5) {
+void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, void* a3__p, char* triggerInfo /* src: GUESS (medium) */, char* manifold /* src: GUESS (medium) */) {
     SKD_FN(140b9ffa0);
-    const __m128* a3 = (const __m128*)a3__p;
+    const __m128* stepVelocity = (const __m128*)a3__p;
     bool hasTrigger = triggerInfo != 0;
     Struct_140b9ffa0_v8* unk18;
     if (triggerInfo) {
@@ -251,12 +251,12 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
     }
     int index = 0;
     float dt = ((Struct_140b9ffa0_a2*)object)->unk08;
-    if (((Struct_140b9ffa0_a5*)a5)->unk08 <= 0)
+    if (((Struct_140b9ffa0_a5*)manifold)->unk08 <= 0)
         return;
     char* out = (char*)&unk18->unk20;
     long long off = 0;
     do {
-        Struct_140b9ffa0_rec* rec = (Struct_140b9ffa0_rec*)(*(char**)a5 + off);
+        Struct_140b9ffa0_rec* rec = (Struct_140b9ffa0_rec*)(*(char**)manifold + off);
         Struct_140b9ffa0_v15* unk30 = (Struct_140b9ffa0_v15*)rec->unk30;
         Struct_140b9ffa0_tab* tab = (Struct_140b9ffa0_tab*)((char*)unk30 + unk30->unk20);
         long long n = tab->unkC0;
@@ -310,12 +310,12 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                         __m128 columns[3];
                         ((hkpMotion*)unk150)->getInertiaInvWorld((void*)columns);
                         __m128 armFromCenter = _mm_sub_ps(c.p, *(const __m128*)&body->unk1C0);
-                        __m128 v46 = _mm_sub_ps(
+                        __m128 armCross = _mm_sub_ps(
                             _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xD2), _mm_shuffle_ps(armFromCenter, armFromCenter, 0xC9)),
                             _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xC9), _mm_shuffle_ps(armFromCenter, armFromCenter, 0xD2)));
                         __m128 inertiaProduct;
-                        hkMatrix3_TransformVector(&inertiaProduct, columns, &v46);
-                        float d = dot3(_mm_mul_ps(inertiaProduct, v46));
+                        hkMatrix3_TransformVector(&inertiaProduct, columns, &armCross);
+                        float d = dot3(_mm_mul_ps(inertiaProduct, armCross));
                         c.v44 = d;
                         float unk22C = body->unk22C;
                         impulse = impulse / (unk22C + d);
@@ -331,7 +331,7 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                     }
                     c.v42 = dt;
                     {
-                        __m128 forceProduct = _mm_mul_ps(_mm_mul_ps(_mm_set1_ps(((Struct_140b9ffa0_a2*)object)->unk08), *a3), contactNormal);
+                        __m128 forceProduct = _mm_mul_ps(_mm_mul_ps(_mm_set1_ps(((Struct_140b9ffa0_a2*)object)->unk08), *stepVelocity), contactNormal);
                         float f = dot3(forceProduct);
                         if (approachVelocity < 0.0f)
                             f = f - approachVelocity;
@@ -361,7 +361,7 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
     next:
         ++index;
         off += 0x40;
-    } while (index < ((Struct_140b9ffa0_a5*)a5)->unk08);
+    } while (index < ((Struct_140b9ffa0_a5*)manifold)->unk08);
 }
 
 // sub_140ba04d0  name: hkpCharacterProxy::ExtractSurfaceConstraintInfo  // src: COMMONLIB (vtable slot 0x4: virtual void ExtractSurfaceConstraintInfo(const hkpRootCdPoint& a_hit, hkpSurfaceConstraintInfo& a_surfaceOut, float a_timeTravelled) const)
@@ -404,16 +404,17 @@ long long hkpCharacterProxy::ExtractSurfaceConstraintInfo(void* hitPointer, void
 }
 
 // sub_140ba0bb0  name: hkpCharacterProxy::entityRemovedCallback  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x2 of hkpEntityListener; Havok's name for it; CommonLib: EntityRemovedCallback)
-long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* a2, void* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* entity /* src: GUESS (medium) */, void* listener /* src: GUESS (medium) */) {
     SKD_FN(140ba0bb0);
-    hkpCharacterProxy* a1 = (hkpCharacterProxy*)((char*)this - 0x10);  // `this` is the hkpEntityListener part
+    hkpCharacterProxy* proxy = (hkpCharacterProxy*)((char*)this - 0x10);  // `this` is the hkpEntityListener part
     int idx = 0;
     char* key = ((char*)((hkpCharacterProxy*)this) != (char*)0x10) ? (char*)((hkpCharacterProxy*)this) : (char*)0;
-    hkpEntity_removeEntityListener((char*)a2, key, a3);
-    long long cnt = a2->properties.size;
+    hkpEntity_removeEntityListener((char*)entity, key, listener);
+    long long cnt = entity->properties.size;
     long long* result;
     if (cnt > 0) {
-        char* ent = *(char**)&a2->properties.data;
+        char* ent = *(char**)&entity->properties.data;
         long long i = 0;
         char* q = ent;
         bool have = false;
@@ -428,11 +429,11 @@ long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* a2, void* a3
         if (have) {
             int j = 0;
             long long k = 0;
-            long long v18 = 0;
-            char* r = *(char**)&a2->properties.data;
+            long long triggerRef = 0;
+            char* r = *(char**)&entity->properties.data;
             for (;;) {
                 if (*(int*)r == 0x1310) {
-                    v18 = ((Struct_hkpWorldObject_properties_data_el*)(*(char**)&a2->properties.data))[j].unk08;
+                    triggerRef = ((Struct_hkpWorldObject_properties_data_el*)(*(char**)&entity->properties.data))[j].unk08;
                     break;
                 }
                 ++j;
@@ -440,25 +441,25 @@ long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* a2, void* a3
                 r += 0x10;
                 if (k >= cnt) break;
             }
-            if (a1->overlappingTriggerVolumes.size <= 0) {
+            if (proxy->overlappingTriggerVolumes.size <= 0) {
                 idx = -1;
             } else {
                 long long m = 0;
-                long long* p = (long long*)a1->overlappingTriggerVolumes.data;
-                while (*p != v18) {
+                long long* p = (long long*)proxy->overlappingTriggerVolumes.data;
+                while (*p != triggerRef) {
                     ++idx;
                     ++m;
                     ++p;
-                    if (m >= a1->overlappingTriggerVolumes.size) {
+                    if (m >= proxy->overlappingTriggerVolumes.size) {
                         idx = -1;
                         break;
                     }
                 }
             }
-            long long nc = --a1->overlappingTriggerVolumes.size;
+            long long nc = --proxy->overlappingTriggerVolumes.size;
             result = (long long*)nc;
             if ((int)nc != idx) {
-                long long* arr = (long long*)a1->overlappingTriggerVolumes.data;
+                long long* arr = (long long*)proxy->overlappingTriggerVolumes.data;
                 result = (long long*)arr[nc];
                 arr[(long long)idx] = (long long)result;
             }
@@ -466,16 +467,16 @@ long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* a2, void* a3
         }
     }
     {
-        int v10 = (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->unk18) - 1;
-        long long v11 = v10;
-        if (v10 >= 0) {
-            long long off = (long long)v10 << 6;
+        int lastSlot = (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->unk18) - 1;
+        long long lastSlotWide = lastSlot;
+        if (lastSlot >= 0) {
+            long long off = (long long)lastSlot << 6;
             do {
                 Struct_140ba0bb0_ent* ent = (Struct_140ba0bb0_ent*)((Struct_140ba0bb0_off*)((char*)off + (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->unk10)))->unk30;
                 char* obj = (ent->unk28 == 1) ? (char*)ent + ent->unk20 : (char*)0;
-                if (obj == (char*)a2) {
+                if (obj == (char*)entity) {
                     long long nc = --(((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->unk18);
-                    if ((int)nc != v10) {
+                    if ((int)nc != lastSlot) {
                         long long base = (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->unk10);
                         long long* d = (long long*)(off + base);
                         long long delta = (base + (nc << 6)) - (long long)d;
@@ -487,29 +488,29 @@ long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* a2, void* a3
                         } while (c8);
                     }
                 }
-                --v10;
+                --lastSlot;
                 off -= 0x40;
-                --v11;
-            } while (v11 >= 0);
+                --lastSlotWide;
+            } while (lastSlotWide >= 0);
         }
     }
     {
-        long long n = a1->bodies.size;
+        long long n = proxy->bodies.size;
         result = (long long*)n;
         if ((int)n > 0) {
             long long m = 0;
-            result = (long long*)a1->bodies.data;
-            while (*result != (long long)((char*)a2)) {
+            result = (long long*)proxy->bodies.data;
+            while (*result != (long long)((char*)entity)) {
                 ++idx;
                 ++m;
                 ++result;
-                if (m >= a1->bodies.size) return result;
+                if (m >= proxy->bodies.size) return result;
             }
             if (idx != -1) {
-                long long nc = --a1->bodies.size;
+                long long nc = --proxy->bodies.size;
                 result = (long long*)nc;
                 if ((int)nc != idx) {
-                    long long* arr = (long long*)a1->bodies.data;
+                    long long* arr = (long long*)proxy->bodies.data;
                     result = (long long*)arr[nc];
                     arr[(long long)idx] = (long long)result;
                 }
@@ -520,15 +521,16 @@ long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* a2, void* a3
 }
 
 // sub_140ba0ff0  name: hkpCharacterProxy::processTriggerVolumes  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.728))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ba0ff0: drain tagged-pointer list against a1's child array, dispatching per-entry vtable hooks, then free the scratch buffer.
-void hkpCharacterProxy::processTriggerVolumes(uintptr_t* a2, int a3) {
+void hkpCharacterProxy::processTriggerVolumes(uintptr_t* volumes /* src: GUESS (medium) */, int volumeCount /* src: GUESS (medium) */) {
     SKD_FN(140ba0ff0);
     ArrData arr;
-    int v4 = 0;
-    unsigned v5 = 0x80000000u;
-    int v6 = a3;
-    uintptr_t v8;
-    Struct_140ba0ff0_v9* v9;
+    int processed = 0;
+    unsigned arrCap = 0x80000000u;
+    int totalVolumes = volumeCount;
+    uintptr_t taggedPtr;
+    Struct_140ba0ff0_v9* volume;
     int idx;
     long long k;
     void** p;
@@ -541,16 +543,16 @@ void hkpCharacterProxy::processTriggerVolumes(uintptr_t* a2, int a3) {
     arr.data = 0;
     arr.count = 0;
     arr.cap = 0x80000000u;
-    if (a3 > 0) {
+    if (volumeCount > 0) {
         for (;;) {
-            v8 = *a2;
-            if (!v8) goto L29;
-            v9 = (Struct_140ba0ff0_v9*)(v8 & ~(uintptr_t)1);
+            taggedPtr = *volumes;
+            if (!taggedPtr) goto L29;
+            volume = (Struct_140ba0ff0_v9*)(taggedPtr & ~(uintptr_t)1);
             idx = 0;
             k = 0;
             if (this->overlappingTriggerVolumes.size <= 0) goto L7;
             p = (void**)this->overlappingTriggerVolumes.data;
-            while (*p != (void*)v9) {
+            while (*p != (void*)volume) {
                 idx++;
                 k++;
                 p++;
@@ -560,42 +562,42 @@ void hkpCharacterProxy::processTriggerVolumes(uintptr_t* a2, int a3) {
             last = --this->overlappingTriggerVolumes.size;
             if (last != idx) {
                 ((void**)this->overlappingTriggerVolumes.data)[k] = ((void**)this->overlappingTriggerVolumes.data)[last];
-                v5 = arr.cap;
+                arrCap = arr.cap;
             }
-            if ((*(unsigned char*)a2 & 1) == 0) {
+            if ((*(unsigned char*)volumes & 1) == 0) {
                 if (this)
-                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(v9->unk48, (char*)((Struct_140ba0ff0_this*)this)->unk10);
+                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->unk48, (char*)((Struct_140ba0ff0_this*)this)->unk10);
                 else
-                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(v9->unk48, 0);
+                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->unk48, 0);
                 rr = 2;
                 goto L26;
             }
-            if (arr.count == (int)(v5 & 0x3fffffffu))
+            if (arr.count == (int)(arrCap & 0x3fffffffu))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &arr, 8);
-            arr.data[arr.count] = (void*)v9;
+            arr.data[arr.count] = (void*)volume;
             arr.count++;
             goto L27;
         L7:
-            if (v8 & 1) {
-                if (arr.count == (int)(v5 & 0x3fffffffu))
+            if (taggedPtr & 1) {
+                if (arr.count == (int)(arrCap & 0x3fffffffu))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &arr, 8);
-                arr.data[arr.count] = (void*)v9;
+                arr.data[arr.count] = (void*)volume;
                 arr.count++;
                 if (this)
-                    hkpEntity_addEntityListener(v9->unk48, (char*)((Struct_140ba0ff0_this*)this)->unk10);
+                    hkpEntity_addEntityListener(volume->unk48, (char*)((Struct_140ba0ff0_this*)this)->unk10);
                 else
-                    hkpEntity_addEntityListener(v9->unk48, 0);
+                    hkpEntity_addEntityListener(volume->unk48, 0);
                 rr = 1;
             } else {
                 rr = 3;
             }
         L26:
-            (*(void (**)(void*, char*, int))(*(char**)v9 + 0x18))(v9, (char*)this, rr);
+            (*(void (**)(void*, char*, int))(*(char**)volume + 0x18))(volume, (char*)this, rr);
         L27:
-            v4++;
-            a2++;
-            if (v4 >= v6) goto L29;
-            v5 = arr.cap;
+            processed++;
+            volumes++;
+            if (processed >= totalVolumes) goto L29;
+            arrCap = arr.cap;
         }
     }
 L29:

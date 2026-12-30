@@ -853,8 +853,8 @@ struct bhkRefObject;
 extern "C" float TESBoundObject_GetBoundSize(const int16_t* self);  // 140277a80
 struct BGSListForm;
 extern "C" unsigned int Actor_GetCharController(char* a);  // 140675310
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkpWorld_getPenetrations(hkpWorld* world, void* phantom, hkpCollisionInput* broadPhase, void* collector);  // 140b5a960
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0

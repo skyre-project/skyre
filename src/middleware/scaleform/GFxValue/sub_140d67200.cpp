@@ -14,26 +14,27 @@ static_assert(sizeof(Struct_140d67200_unk00) == 0x258, "Struct_140d67200_unk00 l
 
 extern "C" void GFxASCharacter_ModifyOptimizedPlayList_599d0(void* self, void* obj);  // 140d599d0
 
-extern "C" long long sub_140d67200(GFxSprite* a1, char a2) {
-    GFxSprite* p = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d67200(GFxSprite* sprite /* src: GUESS (medium) */, char enabled /* src: GUESS (medium) */) {
+    GFxSprite* p = sprite;
     unsigned int v = p->unkE8;
     unsigned int r8 = v | 1;
     unsigned int eax = v & 0xfffffffeu;
-    if (!a2)
+    if (!enabled)
         r8 = eax;
     p->unkE8 = r8;
-    bool v6 = !a2 && ((((GFxMovieRoot*)((void*)p->pRoot))->Flags & 0x800u) != 0);
-    if (v6 != ((r8 & 8u) != 0)) {
+    bool rootFlagSet = !enabled && ((((GFxMovieRoot*)((void*)p->pRoot))->Flags & 0x800u) != 0);
+    if (rootFlagSet != ((r8 & 8u) != 0)) {
         void* rdx = (void*)p->pRoot;
-        unsigned int v8 = r8 & 0xfffffff7u;
-        unsigned int v9 = r8 | 8u;
-        if (!v6)
-            v9 = v8;
-        p->unkE8 = v9;
-        GFxASCharacter_ModifyOptimizedPlayList_599d0(a1, rdx);
+        unsigned int clearedBits = r8 & 0xfffffff7u;
+        unsigned int updatedBits = r8 | 8u;
+        if (!rootFlagSet)
+            updatedBits = clearedBits;
+        p->unkE8 = updatedBits;
+        GFxASCharacter_ModifyOptimizedPlayList_599d0(sprite, rdx);
         GFxSprite* o = p->pParent;
         if (o && !((o->unkE8 >> 3) & 1))
-            (*(void (**)(void*))((*(Struct_140d67200_unk00**)p))->unk250)(a1);
+            (*(void (**)(void*))((*(Struct_140d67200_unk00**)p))->unk250)(sprite);
     }
     GFxMovieRoot* res = (GFxMovieRoot*)(void*)p->pRoot;
     res->Flags |= 0x400u;

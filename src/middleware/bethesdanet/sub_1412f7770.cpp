@@ -2,8 +2,8 @@
 // sub_1412f7770: return caption string ("Information", "Warning", "Error") for severity code
 #include <stdint.h>
 
-extern "C" const char* sub_1412f7770(int64_t a1) {
-    switch (a1) {
+extern "C" const char* sub_1412f7770(int64_t severity /* src: GUESS (high) */) {
+    switch (severity) {
     case 1:
         return "Information";
     case 2:

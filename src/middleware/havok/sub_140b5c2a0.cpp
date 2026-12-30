@@ -15,15 +15,15 @@ struct Tmp {
 };
 }
 
-extern "C" void* sub_140b5c2a0(hkpWorld* self, hkWorldOperation__UserCallback* a2, void* a3) {
+extern "C" void* sub_140b5c2a0(hkpWorld* self, hkWorldOperation__UserCallback* userCb /* src: GUESS (high) */, void* userData /* src: GUESS (high) */) {
     if (self->criticalOperationsLockCount) {
         Tmp t;
         t.tag = 0x25;
-        t.p1 = a2;
-        t.p2 = a3;
+        t.p1 = userCb;
+        t.p2 = userData;
         ((void (*)(char*, Tmp*))hkpWorld_queueOperation)((char*)self, &t);
     } else {
-        (*(void (**)(void*, void*))(*(char**)a2 + 0x18))(a2, a3);
+        (*(void (**)(void*, void*))(*(char**)userCb + 0x18))(userCb, userData);
     }
-    return a2;
+    return userCb;
 }

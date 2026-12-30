@@ -61,19 +61,20 @@ extern "C" char str_141b0d650[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* rec /* src: GUESS (low) */, Struct_14136f390_a3* a3, unsigned long long* a4) {
-    unsigned long long v20[506];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* rec /* src: GUESS (low) */, Struct_14136f390_a3* preferenceQuery /* src: GUESS (medium) */, unsigned long long* callbackRef /* src: GUESS (medium) */) {
+    unsigned long long urlBuffer[506];
     unsigned long long tokenSession[2];
     unsigned long long userSession[2];
-    void* v15;
+    void* acceptType;
     Struct_14136f390_v8* url;
     void* arg;
     volatile long* controlBlock;
     Struct_14136f390_v10p* sessionBlock;
 
-    url = (Struct_14136f390_v8*)bnet_Url_ctor(v20, str_ugcmodsV2Content_8);
-    bnet_Url_AppendPath(v20, a3->unk20);
-    bnet_Url_AppendPath(v20, str_preference_3);
+    url = (Struct_14136f390_v8*)bnet_Url_ctor(urlBuffer, str_ugcmodsV2Content_8);
+    bnet_Url_AppendPath(urlBuffer, preferenceQuery->unk20);
+    bnet_Url_AppendPath(urlBuffer, str_preference_3);
     if (url->unk10 == url->unk00)
         arg = &url->unk20;
     else
@@ -81,20 +82,20 @@ extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* rec /
     bnet_Request_ctor_d39a0(self, 0xA, arg, 2, 0, 0);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a4[0];
-    self->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    self->unk23028 = callbackRef[0];
+    self->unk23030 = callbackRef[1];
+    callbackRef[0] = 0;
+    callbackRef[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
-    v15 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v15);
-    if (v20[0]) {
+    acceptType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
+    if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v20[0]);
-        v20[0] = 0;
-        v20[1] = 0;
-        v20[2] = 0;
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)urlBuffer[0]);
+        urlBuffer[0] = 0;
+        urlBuffer[1] = 0;
+        urlBuffer[2] = 0;
     }
     self->unk00 = DAT_141af99a8;
     bnet_Request_AddStandardHeaders(self);
@@ -119,7 +120,7 @@ extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* rec /
     userSession[1] = rec[1];
     bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    WritePreferenceRequest(a3, &self->unk21FB8);
+    WritePreferenceRequest(preferenceQuery, &self->unk21FB8);
     controlBlock = (volatile long*)rec[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {

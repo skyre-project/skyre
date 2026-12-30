@@ -18,11 +18,11 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" char str_141b03b68[];
 extern "C" char DAT_141afaa60[];
 
-extern "C" void sub_1413ad6b0(Struct_1413ad6b0_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void sub_1413ad6b0(Struct_1413ad6b0_a1* self /* src: GUESS (medium) */, void* tokenText /* src: GUESS (medium) */) {
     char* unk21FB8 = (char*)&self->unk21FB8;
     JsonWriter_BeginObject(unk21FB8);
     JsonWriter_BeginObject_Named(unk21FB8, str_payload);
-    JsonWriter_WriteTextMember(unk21FB8, str_token, a2);
+    JsonWriter_WriteTextMember(unk21FB8, str_token, tokenText);
     JsonWriter_EndObject((Q*)unk21FB8);
     JsonWriter_EndObject((Q*)unk21FB8);
 }

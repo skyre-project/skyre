@@ -42,7 +42,7 @@ extern "C" unsigned long long hkFreeList_addSpace(void* p);  // 140abbf50
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
-extern "C" hkTrackerScanSnapshot__Block* sub_140ab87a0(hkTrackerScanSnapshot* self, long long a2, unsigned long long key /* src: GUESS (medium) */, long long a4, long long a5) {
+extern "C" hkTrackerScanSnapshot__Block* sub_140ab87a0(hkTrackerScanSnapshot* self, long long next /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, long long parent /* src: GUESS (medium) */, long long info /* src: GUESS (medium) */) {
     Struct_140ab87a0_v5* free;
     free = (Struct_140ab87a0_v5*)self->blockFreeList.free;
     if (free) {
@@ -58,10 +58,10 @@ extern "C" hkTrackerScanSnapshot__Block* sub_140ab87a0(hkTrackerScanSnapshot* se
         }
     }
     if (free) {
-        free->unk28 = a5;
-        free->unk00 = a2;
+        free->unk28 = info;
+        free->unk00 = next;
         free->unk08 = key;
-        free->unk10 = a4;
+        free->unk10 = parent;
         free->unk18 = -1;
         *(unsigned long long*)&free->unk1C[0] = 0;
     }

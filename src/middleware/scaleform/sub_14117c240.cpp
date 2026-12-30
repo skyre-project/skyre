@@ -2,8 +2,8 @@
 // sub_14117c240: Scaleform memory heap -- account a size into the footprint counter (+0x160), then tail-call the
 // heap engine (+0x148) vfunc 0x20 with the same arguments (rdx/r8/r9 pass through unchanged).
 #include "types/GSysAllocWrapper.h"
-extern "C" long long sub_14117c240(GSysAllocWrapper* self, unsigned long long size, void* a3, void* a4) {
+extern "C" long long sub_14117c240(GSysAllocWrapper* self, unsigned long long size, void* allocFlags /* src: GUESS (low) */, void* allocOwner /* src: GUESS (low) */) {
     self->UsedSpace += size;
     char* eng = (char*)self->pSysAlloc;
-    return (*(long long (**)(char*, unsigned long long, void*, void*))(*(char**)eng + 0x20))(eng, size, a3, a4);
+    return (*(long long (**)(char*, unsigned long long, void*, void*))(*(char**)eng + 0x20))(eng, size, allocFlags, allocOwner);
 }

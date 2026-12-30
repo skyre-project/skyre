@@ -1,16 +1,16 @@
 // name: bnet::OwnedPointer::~OwnedPointer_1412dca00  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
-// sub_1412dca00: if a1[1] is set, call it with a1[0] and clear a1[0]; otherwise just clear a1[0]. Returns the call's result.
+// sub_1412dca00: if self[1] is set, call it with self[0] and clear self[0]; otherwise just clear self[0]. Returns the call's result.
 #include <stddef.h>
 
-extern "C" void* sub_1412dca00(void** a1) {
+extern "C" void* sub_1412dca00(void** self /* src: GUESS (medium) */) {
     try {
-        void* (*fn)(void*) = (void* (*)(void*))a1[1];
+        void* (*fn)(void*) = (void* (*)(void*))self[1];
         if (fn) {
-            void* r = fn(a1[0]);
-            a1[0] = NULL;
+            void* r = fn(self[0]);
+            self[0] = NULL;
             return r;
         }
-        a1[0] = NULL;
+        self[0] = NULL;
         return (void*)fn;
     } catch (...) {
         throw;

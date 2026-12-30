@@ -89,7 +89,7 @@ struct Holder {
 }  // namespace
 
 extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
-extern "C" void* bnet_MoveListNode_Locked(void* a1, void* a2);  // 14129a080
+extern "C" void* bnet_MoveListNode_Locked(void* dest, void* a2);  // 14129a080
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void* self, void* op);  // 1412ed4b0
 extern "C" void FixedString_512_Append(void* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" void bnet_TaskList_AddTask(void* thisAdj, void* h);  // 141382d60

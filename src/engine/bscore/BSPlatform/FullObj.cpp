@@ -8,7 +8,7 @@
 struct Opaque_141263680_a2;
 extern "C" void* std_vector_ctor_6c850(void* self, const void* other);
 extern "C" void* bnet_FixedVector_Item0x380_1_ctor(void* self, const void* other);
-extern "C" void FixedString_Append_70a00(void* a1, const char* from, unsigned long long size);
+extern "C" void FixedString_Append_70a00(void* target, const char* from, unsigned long long size);
 extern "C" void dtor_14126c850(void*);
 extern "C" void dtor_14126f3f0(void*);
 extern "C" void dtor_141270a00(void*);

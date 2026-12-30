@@ -48,21 +48,21 @@ extern "C" void sub_140d86d30(GASFnCall* fnCall) {
     }
     long long thisPtr = (long long)fnCall->ThisPtr;
     long long environment = (long long)fnCall->Env;
-    Struct_140d86d30_v6* v6 = (Struct_140d86d30_v6*)(thisPtr - 0x20);
+    Struct_140d86d30_v6* loadVarsBase = (Struct_140d86d30_v6*)(thisPtr - 0x20);
     if (!thisPtr)
-        v6 = 0;
+        loadVarsBase = 0;
     long long resultValueAgain = GASFnCall_Arg((char*)fnCall, 0);
     long long urlText;
     GASValue_ToStringImpl((char*)resultValueAgain, &urlText, environment, -1, 0);
-    v6->unk68 = 0;
+    loadVarsBase->unk68 = 0;
     char* varName = *(char**)urlText;
     void* movieRoot = GASEnvironment_GetMovieRoot((char*)fnCall->Env);
-    GFxMovieRoot_AddVarLoadQueueEntry_43350(movieRoot, (char*)v6, varName, 0);
-    GASValue* v10 = fnCall->Result;
-    GASValue_DropRefs((unsigned char*)v10);
-    v10->T = 2;
-    *(uint8_t*)&v10->unk08 = 1;
-    Struct_140d86d30_v11* v11 = (Struct_140d86d30_v11*)urlText;
-    if (--v11->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v11);
+    GFxMovieRoot_AddVarLoadQueueEntry_43350(movieRoot, (char*)loadVarsBase, varName, 0);
+    GASValue* resultSlot = fnCall->Result;
+    GASValue_DropRefs((unsigned char*)resultSlot);
+    resultSlot->T = 2;
+    *(uint8_t*)&resultSlot->unk08 = 1;
+    Struct_140d86d30_v11* urlNode = (Struct_140d86d30_v11*)urlText;
+    if (--urlNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)urlNode);
 }

@@ -16,21 +16,21 @@ struct Frame {
 };
 }
 
-extern "C" bool sub_141250bf0(void* a1, Vec4* a2) {
+extern "C" bool sub_141250bf0(void* cursor /* src: GUESS (medium) */, Vec4* bestVector /* src: GUESS (medium) */) {
     Frame s;
     s.v7.f[0] = NiPoint3_ZERO;
     s.v7.f[1] = g_HighProcessData_ctor_float;
     s.v7.f[2] = g_HighProcessData_ctor_float_2;
     s.v6 = 0.0f;
     s.v7.f[3] = 0.0f;
-    if (!(*(bool (**)(void*, float*))(*(char**)a1 + 0x8))(a1, &s.v6))
+    if (!(*(bool (**)(void*, float*))(*(char**)cursor + 0x8))(cursor, &s.v6))
         return false;
     float bestValue = s.v6;
-    *a2 = s.v7;
-    while ((*(bool (**)(void*, float*))(*(char**)a1 + 0x10))(a1, &s.v6)) {
+    *bestVector = s.v7;
+    while ((*(bool (**)(void*, float*))(*(char**)cursor + 0x10))(cursor, &s.v6)) {
         if (s.v6 > bestValue) {
             bestValue = s.v6;
-            *a2 = s.v7;
+            *bestVector = s.v7;
         }
     }
     return bestValue > 0.0f;

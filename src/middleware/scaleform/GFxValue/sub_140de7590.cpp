@@ -58,6 +58,7 @@ extern "C" void GHashSetBase_Clear_e73c0(void* a);  // 140de73c0
 extern "C" void RefCountImpl_Release(void* a);  // 140cf3250
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140de7590(void** self) {
     Struct_140de7590_a* a = (Struct_140de7590_a*)self;
     a->unk00 = DAT_141a3b368;
@@ -118,13 +119,13 @@ extern "C" void sub_140de7590(void** self) {
     {
         long long* unk10 = (long long*)a->unk10;
         if (unk10) {
-            long long v13 = 0;
+            long long entryOffset = 0;
             long long remaining = unk10[1] + 1;
             do {
                 long long* functionEntries = (long long*)a->unk10;
-                if (((Struct_140de7590_functionEntries*)((char*)functionEntries + v13))->unk10 != -2)
-                    *(long long*)((char*)functionEntries + v13 + 0x10) = -2;
-                v13 += 0x30;
+                if (((Struct_140de7590_functionEntries*)((char*)functionEntries + entryOffset))->unk10 != -2)
+                    *(long long*)((char*)functionEntries + entryOffset + 0x10) = -2;
+                entryOffset += 0x30;
                 --remaining;
             } while (remaining);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a->unk10);

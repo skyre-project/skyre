@@ -66,7 +66,7 @@ extern "C" float DAT_141b5be28;
 extern "C" __m128 DAT_141b5c730;
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void sub_140c813f0(hkpSphereSphereAgent* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProcessCollisionInput* a4, void** a5) {
+extern "C" void sub_140c813f0(hkpSphereSphereAgent* agent /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, void** outStream /* src: GUESS (medium) */) {
     Struct_140c813f0_tls* tls = (Struct_140c813f0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c813f0_cur* cur = (Struct_140c813f0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -75,10 +75,10 @@ extern "C" void sub_140c813f0(hkpSphereSphereAgent* a1, hkpCdBody* a2, hkpCdBody
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    Struct_140c813f0_shapeA* shapeA = (Struct_140c813f0_shapeA*)a2->shape;
-    Struct_140c813f0_shapeB* shapeB = (Struct_140c813f0_shapeB*)a3->shape;
-    __m128* xfA = (__m128*)a2->motion;
-    __m128* xfB = (__m128*)a3->motion;
+    Struct_140c813f0_shapeA* shapeA = (Struct_140c813f0_shapeA*)bodyA->shape;
+    Struct_140c813f0_shapeB* shapeB = (Struct_140c813f0_shapeB*)bodyB->shape;
+    __m128* xfA = (__m128*)bodyA->motion;
+    __m128* xfB = (__m128*)bodyB->motion;
 
     __m128 diff = _mm_sub_ps(xfA[3], xfB[3]);
     __m128 sq = _mm_mul_ps(diff, diff);
@@ -86,9 +86,9 @@ extern "C" void sub_140c813f0(hkpSphereSphereAgent* a1, hkpCdBody* a2, hkpCdBody
         _mm_shuffle_ps(sq, sq, 0xAA),
         _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq)));
 
-    float sumR = shapeA->unk20 + shapeB->unk20 + a4->tolerance;
+    float sumR = shapeA->unk20 + shapeB->unk20 + input->tolerance;
     if (distSq < sumR * sumR) {
-        __m128* out = (__m128*)a5[0];
+        __m128* out = (__m128*)outStream[0];
         float pen;
         __m128 radB;
         if (distSq > 0.0f) {
@@ -108,22 +108,22 @@ extern "C" void sub_140c813f0(hkpSphereSphereAgent* a1, hkpCdBody* a2, hkpCdBody
         out[0] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(radB, radB, 0), out[1]), xfB[3]);
         ((float*)&out[1])[3] = pen;
 
-        if (a1->unk18 == 0xFFFF) {
-            void* mgr = (void*)a1->contactMgr;
-            uint16_t id = ((hkpContactMgr*)mgr)->addContactPointImpl((void**)a2, (void**)a3, (char*)a4, a5, nullptr, out);
-            a1->unk18 = id;
+        if (agent->unk18 == 0xFFFF) {
+            void* mgr = (void*)agent->contactMgr;
+            uint16_t id = ((hkpContactMgr*)mgr)->addContactPointImpl((void**)bodyA, (void**)bodyB, (char*)input, outStream, nullptr, out);
+            agent->unk18 = id;
         }
-        uint16_t id = a1->unk18;
+        uint16_t id = agent->unk18;
         if (id != 0xFFFF) {
             *(uint32_t*)(&out[2]) = id;
-            *(char**)a5 += 0x30;
+            *(char**)outStream += 0x30;
         }
     } else {
-        uint16_t id = a1->unk18;
+        uint16_t id = agent->unk18;
         if (id != 0xFFFF) {
-            void* mgr = (void*)a1->contactMgr;
-            ((void (*)(hkpContactMgr*, uint64_t, void*))(*(const hkpContactMgr_vtbl**)mgr)->removeContactPointImpl)((hkpContactMgr*)mgr, id, a5[1]);
-            a1->unk18 = 0xFFFF;
+            void* mgr = (void*)agent->contactMgr;
+            ((void (*)(hkpContactMgr*, uint64_t, void*))(*(const hkpContactMgr_vtbl**)mgr)->removeContactPointImpl)((hkpContactMgr*)mgr, id, outStream[1]);
+            agent->unk18 = 0xFFFF;
         }
     }
 

@@ -61,8 +61,9 @@ extern "C" char DAT_141af7748[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_141364350(Struct_141364350_a1* self, void** pair /* src: GUESS (low) */, void** pathParts /* src: GUESS (medium) */, const wchar_t* contentType /* src: GUESS (medium) */) {
-    void* v18[506];
+    void* urlBuffer[506];
     void* copy[2];
     Struct_141364350_v8* url;
     void* unk00;
@@ -70,20 +71,20 @@ extern "C" void* sub_141364350(Struct_141364350_a1* self, void** pair /* src: GU
     volatile long* controlBlock;
     void (*f)(void*);
 
-    url = (Struct_141364350_v8*)bnet_Url_ctor((char*)v18, str_ugcmodsV2Collection_6);
-    bnet_Url_AppendPath((char*)v18, (const char*)pathParts[0]);
-    bnet_Url_AppendPath((char*)v18, str_mediaUpload);
+    url = (Struct_141364350_v8*)bnet_Url_ctor((char*)urlBuffer, str_ugcmodsV2Collection_6);
+    bnet_Url_AppendPath((char*)urlBuffer, (const char*)pathParts[0]);
+    bnet_Url_AppendPath((char*)urlBuffer, str_mediaUpload);
     unk00 = url->unk00;
     if (url->unk10 == unk00)
         unk00 = &url->unk20;
     bnet_Mods_MediaUploadRequest_Base_ctor(self, 0xA, unk00, 1, contentType, false, false);
-    if (v18[0]) {
+    if (urlBuffer[0]) {
         f = (void (*)(void*))g_bnet_ModDetails_dtor_ptr;
         if (g_bnet_ModDetails_dtor_pItem && f)
-            f(v18[0]);
-        v18[0] = 0;
-        v18[1] = 0;
-        v18[2] = 0;
+            f(urlBuffer[0]);
+        urlBuffer[0] = 0;
+        urlBuffer[1] = 0;
+        urlBuffer[2] = 0;
     }
     self->unk00 = DAT_141af76b0;
     bnet_Request_AddStandardHeaders(self);

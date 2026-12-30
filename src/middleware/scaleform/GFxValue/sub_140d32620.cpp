@@ -68,6 +68,7 @@ struct CbFrame {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Struct_140d32620_a3* params) {
     if (!function)
         return 0;
@@ -83,13 +84,13 @@ extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Str
         do {
             long long unk00 = params->unk00;
             gasValue->pCurrent += 0x20;
-            long long v14 = position + unk00;
-            long long v15 = gasValue->pCurrent;
+            long long srcValue = position + unk00;
+            long long dstSlot = gasValue->pCurrent;
             if ((unsigned long long)gasValue->pCurrent >= (unsigned long long)gasValue->pPageEnd) {
                 GASPagedStack_GASValue_32_PushPage(gasValue);
-                v15 = gasValue->pCurrent;
+                dstSlot = gasValue->pCurrent;
             }
-            GASValue_ctor_0b700((char*)v15, (char*)v14);
+            GASValue_ctor_0b700((char*)dstSlot, (char*)srcValue);
             position -= 0x20;
             --remaining;
         } while (remaining >= 0);
@@ -112,9 +113,9 @@ extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Str
     if ((flags & 2) == 0) {
         Struct_140d32620_v19* lo = (Struct_140d32620_v19*)f.lo;
         if (lo) {
-            int v20 = lo->unk10;
-            if ((v20 & 0x3FFFFFF) != 0) {
-                lo->unk10 = v20 - 1;
+            int loCount = lo->unk10;
+            if ((loCount & 0x3FFFFFF) != 0) {
+                lo->unk10 = loCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)lo);
                 flags = f.flags;
             }
@@ -124,9 +125,9 @@ extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Str
     if ((flags & 1) == 0) {
         Struct_140d32620_v21* hi = (Struct_140d32620_v21*)f.hi;
         if (hi) {
-            int v22 = hi->unk10;
-            if ((v22 & 0x3FFFFFF) != 0) {
-                hi->unk10 = v22 - 1;
+            int hiCount = hi->unk10;
+            if ((hiCount & 0x3FFFFFF) != 0) {
+                hi->unk10 = hiCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)hi);
             }
         }

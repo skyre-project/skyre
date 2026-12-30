@@ -85,6 +85,7 @@ __forceinline void CopyZeroPoint(float* dst) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_141219ef0(const Struct_141219ef0_src* src /* src: GUESS (medium) */, MovementTweenerArbiter* host /* src: GUESS (low) */, Struct_141219ef0_dst* dst /* src: GUESS (medium) */) {
     Transform hostTransform;  // src: GUESS (low)
     hostTransform.pos.x = 0.0f;
@@ -142,28 +143,28 @@ extern "C" char sub_141219ef0(const Struct_141219ef0_src* src /* src: GUESS (med
     *(Transform*)dst = hostTransform;
 
     // first axis vector from src+0x1C..0x24
-    float v1y = src->unk20;  // src: GUESS (low)
-    float v1x = src->unk1C;  // src: GUESS (low)
-    float v1z = src->unk24;  // src: GUESS (low)
-    float len1 = FastSqrt((v1x * v1x) + (v1y * v1y) + (v1z * v1z));  // src: GUESS (low)
+    float firstAxisY = src->unk20;  // src: GUESS (low)
+    float firstAxisX = src->unk1C;  // src: GUESS (low)
+    float firstAxisZ = src->unk24;  // src: GUESS (low)
+    float len1 = FastSqrt((firstAxisX * firstAxisX) + (firstAxisY * firstAxisY) + (firstAxisZ * firstAxisZ));  // src: GUESS (low)
     if (len1 > 5.0f) {
         float inv1 = 1.0f / len1;  // src: GUESS (low)
         Point3 dir1;  // src: GUESS (low)
-        dir1.x = inv1 * v1x;
-        dir1.z = inv1 * v1z;
-        dir1.y = inv1 * v1y;
+        dir1.x = inv1 * firstAxisX;
+        dir1.z = inv1 * firstAxisZ;
+        dir1.y = inv1 * firstAxisY;
 
         // second axis vector from src+0x04..0x0C
-        float v2x = src->unk04;  // src: GUESS (low)
-        float v2z = src->unk0C;  // src: GUESS (low)
-        float v2y = src->unk08;  // src: GUESS (low)
-        float len2 = FastSqrt((v2x * v2x) + (v2y * v2y) + (v2z * v2z));  // src: GUESS (low)
+        float secondAxisX = src->unk04;  // src: GUESS (low)
+        float secondAxisZ = src->unk0C;  // src: GUESS (low)
+        float secondAxisY = src->unk08;  // src: GUESS (low)
+        float len2 = FastSqrt((secondAxisX * secondAxisX) + (secondAxisY * secondAxisY) + (secondAxisZ * secondAxisZ));  // src: GUESS (low)
         if (len2 > 5.0f) {
             float inv2 = 1.0f / len2;  // src: GUESS (low)
             Point3 dir2;  // src: GUESS (low)
-            dir2.x = inv2 * v2x;
-            dir2.y = inv2 * v2y;
-            dir2.z = inv2 * v2z;
+            dir2.x = inv2 * secondAxisX;
+            dir2.y = inv2 * secondAxisY;
+            dir2.z = inv2 * secondAxisZ;
 
             Matrix3 rotMat = *(const Matrix3*)NiMatrix3_IDENTITY;  // src: GUESS (low)
             MovementUtils_ComputeRotationBetweenDirectionVectors(&dir1.x, &dir2.x, rotMat.m);

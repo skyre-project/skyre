@@ -23,14 +23,15 @@ struct Table {
 };
 }
 
-extern "C" uint64_t sub_140d30130(Table** a1, const Key* event /* src: GUESS (medium) */) {
-    Table* t = *a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" uint64_t sub_140d30130(Table** tablePtr /* src: GUESS (high) */, const Key* event /* src: GUESS (medium) */) {
+    Table* t = *tablePtr;
     if (!t)
         return ~0ULL;
 
-    uint32_t v5 = event->k0;
-    uint64_t h = v5;
-    if (v5 & 0x20000)
+    uint32_t keyLow = event->k0;
+    uint64_t h = keyLow;
+    if (keyLow & 0x20000)
         h ^= (int64_t)event->k1;
 
     uint64_t bucket = t->mask & h;
@@ -41,7 +42,7 @@ extern "C" uint64_t sub_140d30130(Table** a1, const Key* event /* src: GUESS (me
         while (true) {
             if (e->hash == bucket) {
                 uint32_t ek0 = e->key.k0;
-                if (ek0 == v5 && (!(ek0 & 0x20000) || e->key.k1 == event->k1))
+                if (ek0 == keyLow && (!(ek0 & 0x20000) || e->key.k1 == event->k1))
                     return idx;
             }
             idx = e->next;

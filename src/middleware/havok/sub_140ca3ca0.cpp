@@ -81,49 +81,50 @@ __forceinline uint32_t GetElemByteSize(uint16_t type, const ElemDesc* desc) {
 }
 }  // namespace
 
-extern "C" void sub_140ca3ca0(hkxVertexBuffer* a1, Struct_140ca3b70* a2, int a3, int a4) {
-    ElemArray* v5 = (ElemArray*)&a1->desc.decls.data;
-    ElemArray* v31 = (ElemArray*)((Struct_140ca3ca0_a2*)a2)->unk78;
-    bool same = hkxVertexDescription_equals(v5, v31);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140ca3ca0(hkxVertexBuffer* dstBuf /* src: GUESS (low) */, Struct_140ca3b70* srcBuf /* src: GUESS (low) */, int srcStart /* src: GUESS (low) */, int dstStart /* src: GUESS (low) */) {
+    ElemArray* dstDecls = (ElemArray*)&dstBuf->desc.decls.data;
+    ElemArray* srcDecls = (ElemArray*)((Struct_140ca3ca0_a2*)srcBuf)->unk78;
+    bool same = hkxVertexDescription_equals(dstDecls, srcDecls);
 
     int32_t counts[257];
     hkString_memSet((char*)counts, nullptr, (char*)(uintptr_t)0x404);
 
-    if (a4 >= (int32_t)a1->data.numVerts || a3 >= (int32_t)a2->unk60)
+    if (dstStart >= (int32_t)dstBuf->data.numVerts || srcStart >= (int32_t)srcBuf->unk60)
         return;
 
     if (same) {
-        uint32_t s4 = (int32_t)a1->data.uint8Stride;
+        uint32_t s4 = (int32_t)dstBuf->data.uint8Stride;
         if (s4)
-            hkString_memCpy((char*)a1->data.uint8Data.data + (uint32_t)(a4 * s4), (char*)a2->unk50 + (uint32_t)(a3 * s4), (char*)(uintptr_t)s4);
-        uint32_t s3 = (int32_t)a1->data.uint16Stride;
+            hkString_memCpy((char*)dstBuf->data.uint8Data.data + (uint32_t)(dstStart * s4), (char*)srcBuf->unk50 + (uint32_t)(srcStart * s4), (char*)(uintptr_t)s4);
+        uint32_t s3 = (int32_t)dstBuf->data.uint16Stride;
         if (s3)
-            hkString_memCpy((char*)a1->data.uint16Data.data + (uint32_t)(a4 * s3), (char*)a2->unk40 + (uint32_t)(a3 * s3), (char*)(uintptr_t)s3);
-        uint32_t s2 = (int32_t)a1->data.uint32Stride;
+            hkString_memCpy((char*)dstBuf->data.uint16Data.data + (uint32_t)(dstStart * s3), (char*)srcBuf->unk40 + (uint32_t)(srcStart * s3), (char*)(uintptr_t)s3);
+        uint32_t s2 = (int32_t)dstBuf->data.uint32Stride;
         if (s2)
-            hkString_memCpy((char*)a1->data.uint32Data.data + (uint32_t)(a4 * s2), (char*)a2->unk30 + (uint32_t)(a3 * s2), (char*)(uintptr_t)s2);
-        uint32_t s1 = (int32_t)a1->data.floatStride;
+            hkString_memCpy((char*)dstBuf->data.uint32Data.data + (uint32_t)(dstStart * s2), (char*)srcBuf->unk30 + (uint32_t)(srcStart * s2), (char*)(uintptr_t)s2);
+        uint32_t s1 = (int32_t)dstBuf->data.floatStride;
         if (s1)
-            hkString_memCpy((char*)a1->data.floatData.data + (uint32_t)(a4 * s1), (char*)a2->unk20 + (uint32_t)(a3 * s1), (char*)(uintptr_t)s1);
-        uint32_t s0 = (int32_t)a1->data.vectorStride;
+            hkString_memCpy((char*)dstBuf->data.floatData.data + (uint32_t)(dstStart * s1), (char*)srcBuf->unk20 + (uint32_t)(srcStart * s1), (char*)(uintptr_t)s1);
+        uint32_t s0 = (int32_t)dstBuf->data.vectorStride;
         if (s0)
-            hkString_memCpy((char*)a1->data.vectorData.data + (uint32_t)(a4 * s0), (char*)a2->unk10 + (uint32_t)(a3 * s0), (char*)(uintptr_t)s0);
+            hkString_memCpy((char*)dstBuf->data.vectorData.data + (uint32_t)(dstStart * s0), (char*)srcBuf->unk10 + (uint32_t)(srcStart * s0), (char*)(uintptr_t)s0);
         return;
     }
 
-    for (int i = 0; i < v5->size; ++i) {
-        ElemDesc* dstDesc = &v5->data[i];
+    for (int i = 0; i < dstDecls->size; ++i) {
+        ElemDesc* dstDesc = &dstDecls->data[i];
         uint16_t usage = dstDesc->usage;
         int curCount = counts[usage];
-        const ElemDesc* srcDesc = FindNthUsage(v31, usage, curCount);
+        const ElemDesc* srcDesc = FindNthUsage(srcDecls, usage, curCount);
         if (srcDesc && dstDesc->type == srcDesc->type) {
             counts[usage] = curCount + 1;
-            char* dstPtr = hkxVertexBuffer_getVertexDataPtr_a3af0(a1, dstDesc);
-            char* srcPtr = ((char* (*)(void*, const void*))hkxVertexBuffer_getVertexDataPtr_a3ae0)(a2, srcDesc);
+            char* dstPtr = hkxVertexBuffer_getVertexDataPtr_a3af0(dstBuf, dstDesc);
+            char* srcPtr = ((char* (*)(void*, const void*))hkxVertexBuffer_getVertexDataPtr_a3ae0)(srcBuf, srcDesc);
             uint32_t copySize = GetElemByteSize(dstDesc->type, srcDesc);
             hkString_memCpy(
-                dstPtr + (uint32_t)(a4 * dstDesc->stride),
-                srcPtr + (uint32_t)(a3 * srcDesc->stride),
+                dstPtr + (uint32_t)(dstStart * dstDesc->stride),
+                srcPtr + (uint32_t)(srcStart * srcDesc->stride),
                 (char*)(uintptr_t)copySize);
         }
     }

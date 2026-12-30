@@ -4,17 +4,17 @@
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" long long sub_1413637f0(long long* a1) {
+extern "C" long long sub_1413637f0(long long* ownedSlot /* src: GUESS (low) */) {
     try {
-        long long v = *a1;
+        long long v = *ownedSlot;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
                     ((void (*)(long long))g_bnet_ModDetails_dtor_ptr)(v);
             }
-            a1[0] = 0;
-            a1[1] = 0;
-            a1[2] = 0;
+            ownedSlot[0] = 0;
+            ownedSlot[1] = 0;
+            ownedSlot[2] = 0;
             return 0;
         }
     } catch (...) {

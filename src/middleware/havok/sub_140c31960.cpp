@@ -16,15 +16,15 @@ static_assert(sizeof(Struct_140c31960_a2) == 0x18, "Struct_140c31960_a2 layout")
 }
 extern "C" void sub_140c9cbb0(char* a, char* b);
 // sub_140c31960: conditional vtable-dispatch + record-pack call (size 123)
-extern "C" void sub_140c31960(char* unusedArg /* src: GUESS (low) */, Struct_140c31960_a2* object /* src: GUESS (low) */, void* a3, void** a4, hkpCdBody* cdBody, hkpCollisionInput* collisionInput, hkpContactMgr* contactMgr) {
+extern "C" void sub_140c31960(char* unusedArg /* src: GUESS (low) */, Struct_140c31960_a2* object /* src: GUESS (low) */, void* a3, void** ownerRef /* src: GUESS (low) */, hkpCdBody* cdBody, hkpCollisionInput* collisionInput, hkpContactMgr* contactMgr) {
     void* v[7];
     if ((object->unk0B & 0x20) == 0) {
-        void* r = (*(void* (**)(void*))(*(char**)(*a4) + 0x20))(*a4);
+        void* r = (*(void* (**)(void*))(*(char**)(*ownerRef) + 0x20))(*ownerRef);
         v[4] = cdBody;
         v[5] = collisionInput;
         v[6] = contactMgr;
         v[0] = a3;
-        v[1] = a4;
+        v[1] = ownerRef;
         v[3] = r;
         sub_140c9cbb0((char*)&object->unk14, (char*)v);
     }

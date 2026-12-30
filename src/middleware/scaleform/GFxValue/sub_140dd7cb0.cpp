@@ -15,19 +15,19 @@ struct RectF {
 };
 }  // namespace
 
-extern "C" RectF* sub_140dd7cb0(GFxButtonCharacter* a1, RectF* a2, const Matrix2D* a3, unsigned int a4) {
-    *(uint64_t*)&a2->x1 = 0;
-    *(uint64_t*)&a2->x2 = 0;
+extern "C" RectF* sub_140dd7cb0(GFxButtonCharacter* buttonCharacter /* src: GUESS (medium) */, RectF* boundsOut /* src: GUESS (medium) */, const Matrix2D* parentMatrix /* src: GUESS (medium) */, unsigned int childIndex /* src: GUESS (medium) */) {
+    *(uint64_t*)&boundsOut->x1 = 0;
+    *(uint64_t*)&boundsOut->x2 = 0;
 
     Matrix2D mat;
     GFxMatrix2D_SetIdentity((unsigned long long*)&mat);
 
-    char** arr = (char**)a1->unk120;
-    if (arr[a4]) {
-        mat = *a3;
-        GMatrix2D_Prepend(mat.m, (const float*)(arr[a4] + 0x58));
+    char** arr = (char**)buttonCharacter->unk120;
+    if (arr[childIndex]) {
+        mat = *parentMatrix;
+        GMatrix2D_Prepend(mat.m, (const float*)(arr[childIndex] + 0x58));
 
-        char* child = (((char**)a1->unk120))[a4];
+        char* child = (((char**)buttonCharacter->unk120))[childIndex];
         RectF tmp;
         RectF* res = (*(RectF * (__fastcall**)(char*, RectF*, Matrix2D*))(*(char**)child + 0x68))(
             child, &tmp, &mat);
@@ -35,10 +35,10 @@ extern "C" RectF* sub_140dd7cb0(GFxButtonCharacter* a1, RectF* a2, const Matrix2
         float x2 = res->x2;
         float y1 = res->y1;
         uint32_t x1 = *(uint32_t*)&res->x1;
-        a2->y1 = y1;
-        a2->x2 = x2;
-        a2->y2 = y2;
-        *(uint32_t*)&a2->x1 = x1;
+        boundsOut->y1 = y1;
+        boundsOut->x2 = x2;
+        boundsOut->y2 = y2;
+        *(uint32_t*)&boundsOut->x1 = x1;
     }
-    return a2;
+    return boundsOut;
 }

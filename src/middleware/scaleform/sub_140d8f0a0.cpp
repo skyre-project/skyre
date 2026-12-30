@@ -53,9 +53,9 @@ extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" char GFxMovieRoot_IsFocused(GFxMovieRoot* self, char* ch);  // 140d4b5c0
 extern "C" char GFxASCharacter_ModifyOptimizedPlayListLocal(char* self, char* movieRoot);  // 140d8be70
 extern "C" char GFxEditTextCharacter_UpdateTextFromVariable(GFxEditTextCharacter* self);  // 140d9e210
-extern "C" void GFxTextEditorKit_Advance(GFxTextEditorKit* self, double a2);  // 140e50d20
+extern "C" void GFxTextEditorKit_Advance(GFxTextEditorKit* self, double now);  // 140e50d20
 
-extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool a2) {
+extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool forceUpdate /* src: GUESS (high) */) {
     if ((((unsigned char (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetStateChangeFlags)(self) & 3) != 0) {
         Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->unk118;
         if (unk118) {
@@ -83,7 +83,7 @@ extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool a2) {
         char* proot = (char*)(*(void* (**)(void*))(characterVtable + 0xa8))(self);
         GFxASCharacter_ModifyOptimizedPlayListLocal((char*)self, proot);
     }
-    if (a2) {
+    if (forceUpdate) {
         GFxEditTextCharacter_UpdateTextFromVariable(self);
         self->unk160 |= 0x40;
     } else {

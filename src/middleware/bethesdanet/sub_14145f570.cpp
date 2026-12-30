@@ -86,9 +86,9 @@ struct TmpRef {
 
 }
 
-extern "C" void* sub_14145f570(void** a1) {
+extern "C" void* sub_14145f570(void** source /* src: GUESS (medium) */) {
     Struct_14145f570_v2* result = (Struct_14145f570_v2*)g_bnet_ModDetails_dtor_pItem(0x1A8);
-    TmpRef tmp(a1);
+    TmpRef tmp(source);
     bnet_Composite_bnet_ta_ThreadSafe_ctor(result);
     result->unk00 = DAT_141b0d378;
     result->unk18 = bnet_Sequence_ThreadSafe_vftable_for_IJobCollection;

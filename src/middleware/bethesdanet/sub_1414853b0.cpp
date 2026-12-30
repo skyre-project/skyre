@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1414853b0_a1) == 0x10, "Struct_1414853b0_a1 layout")
 }
 
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
-extern "C" long long bnet_SecureSocket_ReportError_Receive(void** a1, long long a2, long long text);  // 141486810
+extern "C" long long bnet_SecureSocket_ReportError_Receive(void** self, long long a2, long long text);  // 141486810
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(long long);
@@ -42,8 +42,8 @@ struct StackRecord {
 };
 }  // namespace
 
-extern "C" void sub_1414853b0(Struct_1414853b0_a1* a1, long long* a2) {
-    StackRecord rec(a2);
+extern "C" void sub_1414853b0(Struct_1414853b0_a1* self /* src: GUESS (medium) */, long long* record /* src: GUESS (medium) */) {
+    StackRecord rec(record);
     StackRecord* volatile pRec = &rec;
     (void)pRec;
     if (rec.f10) {
@@ -51,6 +51,6 @@ extern "C" void sub_1414853b0(Struct_1414853b0_a1* a1, long long* a2) {
         if (rec.str[2] != rec.str[0]) {
             s = (char*)rec.str[0];
         }
-        bnet_SecureSocket_ReportError_Receive((void**)a1->unk08, rec.f10, (long long)s);
+        bnet_SecureSocket_ReportError_Receive((void**)self->unk08, rec.f10, (long long)s);
     }
 }

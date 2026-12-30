@@ -123,13 +123,14 @@ struct Obj2 {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GFxDrawTextImpl* sub_14117f660(GFxDrawTextImpl* self, BSTask* task) {
     Obj16 o;
     Obj2 o2;
     long long heldLog;
     char* plog;
     char* textDocView;
-    char* v4;
+    char* allocHeap;
     void* viewMemory;
     char cleanupFlags;
 
@@ -147,9 +148,9 @@ extern "C" GFxDrawTextImpl* sub_14117f660(GFxDrawTextImpl* self, BSTask* task) {
     GRenderer_Cxform_ctor((char*)((Struct_14117f660_a1*)self)->unk40);
     self->unk68 = 0;
     self->unk70 = 1;
-    v4 = (char*)GMemory_pGlobalHeap->vtbl->GetAllocHeap(GMemory_pGlobalHeap, self);
-    self->unk60 = v4;
-    viewMemory = (*(void* (**)(void*, int, int))(*(char**)v4 + 0x50))(v4, 0x1D0, 0);
+    allocHeap = (char*)GMemory_pGlobalHeap->vtbl->GetAllocHeap(GMemory_pGlobalHeap, self);
+    self->unk60 = allocHeap;
+    viewMemory = (*(void* (**)(void*, int, int))(*(char**)allocHeap + 0x50))(allocHeap, 0x1D0, 0);
     if (viewMemory) {
         char* th = (char*)((Struct_14117f660_unk10*)self->unk10)->unk10;
         plog = (char*)(*(void* (**)(void*, int))(*(char**)th + 0x18))(th, 4);

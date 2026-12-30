@@ -40,8 +40,9 @@ struct Handle {
 };
 }
 
-extern "C" void sub_1406111b0(__int64 unusedArg /* src: GUESS (low) */, int* a2, __int64 a3, Struct_1406111b0_a4* ownedContent /* src: GUESS (medium) */) {
-    if (!*a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1406111b0(__int64 unusedArg /* src: GUESS (low) */, int* flagArg /* src: GUESS (low) */, __int64 a3, Struct_1406111b0_a4* ownedContent /* src: GUESS (medium) */) {
+    if (!*flagArg) {
         unsigned index = 0;
         unsigned unk10 = ownedContent->unk10;
         if (unk10) {
@@ -51,9 +52,9 @@ extern "C" void sub_1406111b0(__int64 unusedArg /* src: GUESS (low) */, int* a2,
                 do {
                     __int64 contentId = *cursor;
                     if (*(__int64*)(0x38LL * index + ownedContent->unk00) == contentId) {
-                        char* v9 = ((char* (*)(__int64, __int64))sub_140611ef0)(contentId, slotIndex);
+                        char* contentRef = ((char* (*)(__int64, __int64))sub_140611ef0)(contentId, slotIndex);
                         {
-                            Handle h(v9);
+                            Handle h(contentRef);
                             unsigned creationCount = ((Struct_1406111b0_DAT_143220e70*)g_InitGlobalManager_ptr)->unk18;
                             if (creationCount) {
                                 __int64* srcCursor = (long long*)((Struct_1406111b0_DAT_143220e70*)g_InitGlobalManager_ptr)->unk08;
@@ -64,7 +65,7 @@ extern "C" void sub_1406111b0(__int64 unusedArg /* src: GUESS (low) */, int* a2,
                                 }
                             }
                         }
-                        RegisterOwnedContent(g_InitGlobalManager_ptr, v9);
+                        RegisterOwnedContent(g_InitGlobalManager_ptr, contentRef);
                         return;
                     }
                     slotIndex = slotIndex + 1;

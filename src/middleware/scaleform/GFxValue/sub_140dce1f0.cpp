@@ -17,6 +17,7 @@ static_assert(sizeof(Struct_140dce1f0_a1) == 0x18, "Struct_140dce1f0_a1 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Resize/free an 8-byte-element slot array at a1[0] (count at a1[2]) via the MM singleton vtable.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dce1f0(Struct_140dce1f0_a1* self, void* pheapAddr, unsigned long long newCapacity) {
     (void)pheapAddr;
     void* unk00 = self->unk00;
@@ -36,8 +37,8 @@ extern "C" void sub_140dce1f0(Struct_140dce1f0_a1* self, void* pheapAddr, unsign
             self->unk10 = (void*)unk10;
             return;
         }
-        int v6 = 2;
-        self->unk00 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 8 * unk10, &v6);
+        int statId = 2;
+        self->unk00 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 8 * unk10, &statId);
     }
     self->unk10 = (void*)unk10;
 }

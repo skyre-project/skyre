@@ -49,9 +49,10 @@ extern "C" GFxResourceKey* GFxResourceKey_ctor_06930(unsigned long long* out, lo
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
-extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: GUESS (low) */, const char* str /* src: GUESS (medium) */, unsigned int fontFlags /* src: GUESS (medium) */, void* a4) {
-    unsigned long long v12;
-    unsigned long long v13;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: GUESS (low) */, const char* str /* src: GUESS (medium) */, unsigned int fontFlags /* src: GUESS (medium) */, void* provider /* src: GUESS (medium) */) {
+    unsigned long long nameString;
+    unsigned long long lowerString;
     Struct_140e19c80_v8* keyData = (Struct_140e19c80_v8*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x28, 0);
     if (keyData) {
         keyData->unk00 = GRefCountImplCore_vftable;
@@ -60,20 +61,20 @@ extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: 
         keyData->unk00 = DAT_141a3e5c0;
         keyData->unk10 = 0;
         GString_ctor_fc9d0(&keyData->unk18);
-        void** r = GString_ctor_fc860((void**)&v12, str);
-        GString_ToLower((unsigned long long*)r, &v13);
-        GString_assign_fd1f0((unsigned long long*)&keyData->unk18, &v13);
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull*)(v13 & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v13 & 0xFFFFFFFFFFFFFFFCull));
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull_b*)(v12 & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v12 & 0xFFFFFFFFFFFFFFFCull));
+        void** r = GString_ctor_fc860((void**)&nameString, str);
+        GString_ToLower((unsigned long long*)r, &lowerString);
+        GString_assign_fd1f0((unsigned long long*)&keyData->unk18, &lowerString);
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull*)(lowerString & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(lowerString & 0xFFFFFFFFFFFFFFFCull));
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull_b*)(nameString & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(nameString & 0xFFFFFFFFFFFFFFFCull));
         keyData->unk20 = fontFlags & 3;
-        if (a4)
-            RefCountImpl_AddRef(a4);
+        if (provider)
+            RefCountImpl_AddRef(provider);
         void* old = keyData->unk10;
         if (old)
             RefCountImpl_Release(old);
-        keyData->unk10 = a4;
+        keyData->unk10 = provider;
     } else {
         keyData = 0;
     }

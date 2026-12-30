@@ -66,7 +66,7 @@ struct Stream_140edcbf0 {
 };
 struct hkReferencedObject;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void* bhkConstraintManager_GetInfo(int a1);  // 1410cf960
+extern "C" void* bhkConstraintManager_GetInfo(int cinfoType);  // 1410cf960
 // 1410cf960
 namespace {
 struct TagScope {

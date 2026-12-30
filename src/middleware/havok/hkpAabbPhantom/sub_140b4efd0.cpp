@@ -7,14 +7,15 @@
 extern "C" long long hkpPhantom_deallocateInternalArrays(hkpPhantom* p);  // 140b6ff90
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140b4efd0(hkpAabbPhantom* a1) {
-    if ((unsigned int)a1->overlappingCollidables.size == 0) {
-        int v2 = a1->overlappingCollidables.capacityAndFlags;
-        a1->overlappingCollidables.size = 0;
-        if (v2 >= 0)
-            ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->overlappingCollidables.data, (unsigned int)(8 * (v2 & 0x3fffffff)));
-        a1->overlappingCollidables.data = 0;
-        a1->overlappingCollidables.capacityAndFlags = 0x80000000u;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140b4efd0(hkpAabbPhantom* phantom /* src: GUESS (high) */) {
+    if ((unsigned int)phantom->overlappingCollidables.size == 0) {
+        int capFlags = phantom->overlappingCollidables.capacityAndFlags;
+        phantom->overlappingCollidables.size = 0;
+        if (capFlags >= 0)
+            ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, phantom->overlappingCollidables.data, (unsigned int)(8 * (capFlags & 0x3fffffff)));
+        phantom->overlappingCollidables.data = 0;
+        phantom->overlappingCollidables.capacityAndFlags = 0x80000000u;
     }
-    return hkpPhantom_deallocateInternalArrays((hkpPhantom*)a1);
+    return hkpPhantom_deallocateInternalArrays((hkpPhantom*)phantom);
 }

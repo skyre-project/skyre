@@ -137,8 +137,8 @@ extern "C" void hkpWorld_executePendingBodyOperations(char* a);
 extern "C" void hkpWorldOperationUtil_markIslandInactive(hkpWorld* self, hkpSimulationIsland* rec);
 extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(char* info, char** ents, int count);
 extern "C" void hkpWorldCallbackUtil_firePostIntegrateCallback(hkpWorld* self, void* arg);
-extern "C" void hkpWorldCallbackUtil_fireIslandPostIntegrateCallback(hkpWorld* a1, void* a2, void* a3);
-extern "C" void hkpSimulation_applyActions(hkpSimulation* a1);
+extern "C" void hkpWorldCallbackUtil_fireIslandPostIntegrateCallback(hkpWorld* world, void* island, void* stepInfo);
+extern "C" void hkpSimulation_applyActions(hkpSimulation* simulation);
 extern "C" void hkpWorldMemoryUtil_checkMemoryForIntegration(char* world);
 extern "C" void EmptyFunction_1ab50();
 extern "C" int hkRigidMotionUtilStep_838a0(void* a1, void* a2, void* a3, void* a4, int a5, int a6);
@@ -192,8 +192,8 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
     solverInfo->deltaTime = f1;
     solverInfo->invDeltaTime = f0 * stepInfoIn->unk0C;
 
-    __m128 v9 = _mm_set_ss(f1);
-    (*(__m128*)&(*(unsigned char(*)[16])(&solverInfo->globalAccelerationPerSubStep))) = _mm_mul_ps(_mm_shuffle_ps(v9, v9, 0), *(__m128*)&this->world->gravity);
+    __m128 deltaVec = _mm_set_ss(f1);
+    (*(__m128*)&(*(unsigned char(*)[16])(&solverInfo->globalAccelerationPerSubStep))) = _mm_mul_ps(_mm_shuffle_ps(deltaVec, deltaVec, 0), *(__m128*)&this->world->gravity);
 
     __m128 timestep = _mm_set_ss(stepInfoIn->unk08);
     *(__m128*)&(*(unsigned char(*)[236])(&solverInfo->globalAccelerationPerStep)) = _mm_mul_ps(_mm_shuffle_ps(timestep, timestep, 0), *(__m128*)&this->world->gravity);
@@ -248,53 +248,53 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
     }
 
     SolverInfoLocal constraintQueryIn;
-    hkpWorld* v20 = this->world;
-    uint64_t violatedConstraintArray = (unsigned long long)v20->violatedConstraintArray;
-    constraintQueryIn.f00 = v20->dynamicsStepInfo.solverInfo.deltaTime;
-    constraintQueryIn.f04 = v20->dynamicsStepInfo.solverInfo.deltaTime * v20->dynamicsStepInfo.solverInfo.invNumMicroSteps;
-    constraintQueryIn.f08 = v20->dynamicsStepInfo.solverInfo.invDeltaTime;
-    constraintQueryIn.f14 = v20->dynamicsStepInfo.solverInfo.invNumSteps;
-    constraintQueryIn.f18 = v20->dynamicsStepInfo.solverInfo.invNumSteps * v20->dynamicsStepInfo.solverInfo.invNumMicroSteps;
-    constraintQueryIn.f50 = v20->dynamicsStepInfo.solverInfo.tau;
-    constraintQueryIn.f54 = v20->dynamicsStepInfo.solverInfo.damping;
+    hkpWorld* simWorld = this->world;
+    uint64_t violatedConstraintArray = (unsigned long long)simWorld->violatedConstraintArray;
+    constraintQueryIn.f00 = simWorld->dynamicsStepInfo.solverInfo.deltaTime;
+    constraintQueryIn.f04 = simWorld->dynamicsStepInfo.solverInfo.deltaTime * simWorld->dynamicsStepInfo.solverInfo.invNumMicroSteps;
+    constraintQueryIn.f08 = simWorld->dynamicsStepInfo.solverInfo.invDeltaTime;
+    constraintQueryIn.f14 = simWorld->dynamicsStepInfo.solverInfo.invNumSteps;
+    constraintQueryIn.f18 = simWorld->dynamicsStepInfo.solverInfo.invNumSteps * simWorld->dynamicsStepInfo.solverInfo.invNumMicroSteps;
+    constraintQueryIn.f50 = simWorld->dynamicsStepInfo.solverInfo.tau;
+    constraintQueryIn.f54 = simWorld->dynamicsStepInfo.solverInfo.damping;
     constraintQueryIn.p80 = violatedConstraintArray;
-    constraintQueryIn.f20 = v20->dynamicsStepInfo.solverInfo.tauDivDamp * v20->dynamicsStepInfo.solverInfo.invDeltaTime;
-    constraintQueryIn.f24 = v20->dynamicsStepInfo.solverInfo.damping;
-    float v22 = v20->dynamicsStepInfo.solverInfo.frictionTauDivDamp * v20->dynamicsStepInfo.solverInfo.invDeltaTime;
+    constraintQueryIn.f20 = simWorld->dynamicsStepInfo.solverInfo.tauDivDamp * simWorld->dynamicsStepInfo.solverInfo.invDeltaTime;
+    constraintQueryIn.f24 = simWorld->dynamicsStepInfo.solverInfo.damping;
+    float frictionRate = simWorld->dynamicsStepInfo.solverInfo.frictionTauDivDamp * simWorld->dynamicsStepInfo.solverInfo.invDeltaTime;
     constraintQueryIn.f0c = stepInfoIn->unk08;
-    constraintQueryIn.f28 = v22;
+    constraintQueryIn.f28 = frictionRate;
     constraintQueryIn.f10 = stepInfoIn->unk0C;
-    __m128 v3e8 = _mm_set_ss(v20->dynamicsStepInfo.solverInfo.maxConstraintViolationSqrd);
+    __m128 v3e8 = _mm_set_ss(simWorld->dynamicsStepInfo.solverInfo.maxConstraintViolationSqrd);
     constraintQueryIn.v60 = _mm_shuffle_ps(v3e8, v3e8, 0);
 
     Struct_140b6e1b0_tls* v23 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b6e1b0_v24* v24 = (Struct_140b6e1b0_v24*)v23->unk08;
-    if ((uint64_t)v24 < v23->unk18) {
-        *(char**)v24 = str_StIntegrate;
-        uint64_t v25 = __rdtsc();
-        v24->unk08 = v25;
-        v23->unk08 = (uint64_t)v24 + 0x10;
+    Struct_140b6e1b0_v24* integrateTrace = (Struct_140b6e1b0_v24*)v23->unk08;
+    if ((uint64_t)integrateTrace < v23->unk18) {
+        *(char**)integrateTrace = str_StIntegrate;
+        uint64_t integrateCycles = __rdtsc();
+        integrateTrace->unk08 = integrateCycles;
+        v23->unk08 = (uint64_t)integrateTrace + 0x10;
     }
 
-    hkpWorld* v26 = this->world;
-    int64_t i = v26->activeSimulationIslands.size - 1;
+    hkpWorld* islandWorld = this->world;
+    int64_t i = islandWorld->activeSimulationIslands.size - 1;
     for (; i >= 0; --i) {
-        hkpWorld* v29 = this->world;
-        hkpSimulationIsland* island = (hkpSimulationIsland*)((char**)v26->activeSimulationIslands.data)[i];
-        int v34;
+        hkpWorld* stepWorld = this->world;
+        hkpSimulationIsland* island = (hkpSimulationIsland*)((char**)islandWorld->activeSimulationIslands.data)[i];
+        int solveResult;
         if ((unsigned int)island->constraintInfo.sizeOfSchemas == 0) {
             Struct_140b6e1b0_tls* v31 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6e1b0_v32* v32 = (Struct_140b6e1b0_v32*)v31->unk08;
-            if ((uint64_t)v32 < v31->unk18) {
-                *(char**)v32 = str_TtSingleObj;
-                uint64_t v33 = __rdtsc();
-                v32->unk08 = v33;
-                v31->unk08 = (uint64_t)v32 + 0x10;
+            Struct_140b6e1b0_v32* singleTrace = (Struct_140b6e1b0_v32*)v31->unk08;
+            if ((uint64_t)singleTrace < v31->unk18) {
+                *(char**)singleTrace = str_TtSingleObj;
+                uint64_t singleCycles = __rdtsc();
+                singleTrace->unk08 = singleCycles;
+                v31->unk08 = (uint64_t)singleTrace + 0x10;
             }
-            v34 = hkRigidMotionUtilStep_838a0(
-                &v29->dynamicsStepInfo.solverInfo,
-                &v29->dynamicsStepInfo,
-                &v29->dynamicsStepInfo.solverInfo.globalAccelerationPerStep,
+            solveResult = hkRigidMotionUtilStep_838a0(
+                &stepWorld->dynamicsStepInfo.solverInfo,
+                &stepWorld->dynamicsStepInfo,
+                &stepWorld->dynamicsStepInfo.solverInfo.globalAccelerationPerStep,
                 island->entities.unk00,
                 island->entities.unk08,
                 0x150);
@@ -303,17 +303,17 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
                 (char**)island->entities.unk00,
                 island->entities.unk08);
             Struct_140b6e1b0_tls* v35 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6e1b0_v36* v36 = (Struct_140b6e1b0_v36*)v35->unk08;
-            if ((uint64_t)v36 < v35->unk18) {
-                *(char**)v36 = str_Et;
-                uint64_t v37 = __rdtsc();
-                v36->unk08 = v37;
-                v35->unk08 = (uint64_t)v36 + 0x10;
+            Struct_140b6e1b0_v36* singleEndTrace = (Struct_140b6e1b0_v36*)v35->unk08;
+            if ((uint64_t)singleEndTrace < v35->unk18) {
+                *(char**)singleEndTrace = str_Et;
+                uint64_t singleEndCycles = __rdtsc();
+                singleEndTrace->unk08 = singleEndCycles;
+                v35->unk08 = (uint64_t)singleEndTrace + 0x10;
             }
         } else {
-            v34 = hkpConstraintSolverSetup_solve(
-                &v29->dynamicsStepInfo,
-                &v29->dynamicsStepInfo.solverInfo,
+            solveResult = hkpConstraintSolverSetup_solve(
+                &stepWorld->dynamicsStepInfo,
+                &stepWorld->dynamicsStepInfo.solverInfo,
                 &constraintQueryIn,
                 island,
                 0,
@@ -322,60 +322,60 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
                 island->entities.unk08);
         }
 
-        if (v34 > 5 && ((unsigned char)island->activeMark & 0xC) != 0) {
-            hkpWorld* v39 = island->world;
-            if (v39->wantDeactivation)
-                hkpWorldOperationUtil_markIslandInactive(v39, island);
+        if (solveResult > 5 && ((unsigned char)island->activeMark & 0xC) != 0) {
+            hkpWorld* deactWorld = island->world;
+            if (deactWorld->wantDeactivation)
+                hkpWorldOperationUtil_markIslandInactive(deactWorld, island);
         }
 
         if ((this->world->islandPostIntegrateListeners.size)) {
             Struct_140b6e1b0_tls* v40 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6e1b0_v41* v41 = (Struct_140b6e1b0_v41*)v40->unk08;
-            if ((uint64_t)v41 < v40->unk18) {
-                *(char**)v41 = str_StIslandPostIntegrateCb;
-                uint64_t v42 = __rdtsc();
-                v41->unk08 = v42;
-                v40->unk08 = (uint64_t)v41 + 0x10;
+            Struct_140b6e1b0_v41* islandPostTrace = (Struct_140b6e1b0_v41*)v40->unk08;
+            if ((uint64_t)islandPostTrace < v40->unk18) {
+                *(char**)islandPostTrace = str_StIslandPostIntegrateCb;
+                uint64_t islandPostCycles = __rdtsc();
+                islandPostTrace->unk08 = islandPostCycles;
+                v40->unk08 = (uint64_t)islandPostTrace + 0x10;
             }
             hkpWorldCallbackUtil_fireIslandPostIntegrateCallback(this->world, island, stepInfoIn);
         }
     }
 
-    hkpWorld* v43 = this->world;
-    if (--*(unsigned int*)&v43->criticalOperationsLockCount == 0 && !v43->blockExecutingPendingOperations) {
-        if (v43->pendingOperationsCount)
-            hkpWorld_executePendingOperations((char*)v43);
-        if ((unsigned int)v43->pendingOperationQueueCount == 1 && v43->pendingBodyOperationsCount)
-            hkpWorld_executePendingBodyOperations((char*)v43);
+    hkpWorld* lockWorld = this->world;
+    if (--*(unsigned int*)&lockWorld->criticalOperationsLockCount == 0 && !lockWorld->blockExecutingPendingOperations) {
+        if (lockWorld->pendingOperationsCount)
+            hkpWorld_executePendingOperations((char*)lockWorld);
+        if ((unsigned int)lockWorld->pendingOperationQueueCount == 1 && lockWorld->pendingBodyOperationsCount)
+            hkpWorld_executePendingBodyOperations((char*)lockWorld);
     }
 
     if ((this->world->worldPostIntegrateListeners.size)) {
         Struct_140b6e1b0_tls* v44 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b6e1b0_v45* v45 = (Struct_140b6e1b0_v45*)v44->unk08;
-        if ((uint64_t)v45 < v44->unk18) {
-            *(char**)v45 = str_TtWorldPostIntegrateCb;
-            uint64_t v46 = __rdtsc();
-            v45->unk08 = v46;
-            v44->unk08 = (uint64_t)v45 + 0x10;
+        Struct_140b6e1b0_v45* worldPostTrace = (Struct_140b6e1b0_v45*)v44->unk08;
+        if ((uint64_t)worldPostTrace < v44->unk18) {
+            *(char**)worldPostTrace = str_TtWorldPostIntegrateCb;
+            uint64_t worldPostCycles = __rdtsc();
+            worldPostTrace->unk08 = worldPostCycles;
+            v44->unk08 = (uint64_t)worldPostTrace + 0x10;
         }
         hkpWorldCallbackUtil_firePostIntegrateCallback(this->world, stepInfoIn);
         Struct_140b6e1b0_tls* v47 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b6e1b0_v48* v48 = (Struct_140b6e1b0_v48*)v47->unk08;
-        if ((uint64_t)v48 < v47->unk18) {
-            *(char**)v48 = str_Et;
-            uint64_t v49 = __rdtsc();
-            v48->unk08 = v49;
-            v47->unk08 = (uint64_t)v48 + 0x10;
+        Struct_140b6e1b0_v48* worldPostEndTrace = (Struct_140b6e1b0_v48*)v47->unk08;
+        if ((uint64_t)worldPostEndTrace < v47->unk18) {
+            *(char**)worldPostEndTrace = str_Et;
+            uint64_t worldPostEndCycles = __rdtsc();
+            worldPostEndTrace->unk08 = worldPostEndCycles;
+            v47->unk08 = (uint64_t)worldPostEndTrace + 0x10;
         }
     }
 
     Struct_140b6e1b0_tls* v50 = (Struct_140b6e1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b6e1b0_v51* v51 = (Struct_140b6e1b0_v51*)v50->unk08;
-    if ((uint64_t)v51 < v50->unk18) {
-        *(char**)v51 = str_lt;
-        uint64_t v52 = __rdtsc();
-        v51->unk08 = v52;
-        v50->unk08 = (uint64_t)v51 + 0x10;
+    Struct_140b6e1b0_v51* ltTrace = (Struct_140b6e1b0_v51*)v50->unk08;
+    if ((uint64_t)ltTrace < v50->unk18) {
+        *(char**)ltTrace = str_lt;
+        uint64_t ltCycles = __rdtsc();
+        ltTrace->unk08 = ltCycles;
+        v50->unk08 = (uint64_t)ltTrace + 0x10;
     }
 
     return 0;

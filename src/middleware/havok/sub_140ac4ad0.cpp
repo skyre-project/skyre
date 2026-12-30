@@ -6,10 +6,10 @@
 
 extern "C" DWORD DAT_14325a844;
 
-extern "C" void sub_140ac4ad0(void* a1) {
-    if (a1) {
+extern "C" void sub_140ac4ad0(void* block /* src: GUESS (high) */) {
+    if (block) {
         hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = v->heap;
-        obj->blockFree(a1, 0x10);
+        obj->blockFree(block, 0x10);
     }
 }

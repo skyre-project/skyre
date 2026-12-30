@@ -68,25 +68,25 @@ struct TempArray {
 };
 }  // namespace
 
-extern "C" void sub_140b56b50(hkpWorld* a1, hkAabb* a2) {
-    if (a1->criticalOperationsLockCount != 0) {
+extern "C" void sub_140b56b50(hkpWorld* world /* src: GUESS (medium) */, hkAabb* aabb /* src: GUESS (medium) */) {
+    if (world->criticalOperationsLockCount != 0) {
         Command cmd;
         cmd.type = 0x21;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* alloc = tls->heap;
         char* mem = (*reinterpret_cast<char* (**)(void*, int)>(*reinterpret_cast<char**>(alloc) + 0x8))(alloc, 0x20);
         cmd.payload = mem;
-        hkString_memCpy(mem, (char*)a2, reinterpret_cast<char*>(0x20));
-        hkpWorld_queueOperation((char*)a1, reinterpret_cast<__int64>(&cmd));
+        hkString_memCpy(mem, (char*)aabb, reinterpret_cast<char*>(0x20));
+        hkpWorld_queueOperation((char*)world, reinterpret_cast<__int64>(&cmd));
     } else {
-        char* broadphase = (char*)a1->broadPhase;
+        char* broadphase = (char*)world->broadPhase;
         TempArray arr;
         arr.data = nullptr;
         arr.size = 0;
         arr.capacityAndFlags = 0x80000000u;
 
         (*reinterpret_cast<void (**)(char*, char*, TempArray*)>(*reinterpret_cast<char**>(broadphase) + 0x90))(
-            broadphase, (char*)a2, &arr);
+            broadphase, (char*)aabb, &arr);
 
         int count = arr.size;
         int i = 0;

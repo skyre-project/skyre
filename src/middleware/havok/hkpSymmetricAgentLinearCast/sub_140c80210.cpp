@@ -41,18 +41,19 @@ static_assert(sizeof(Struct_140c80210_obj) == 0x3050, "Struct_140c80210_obj layo
 extern "C" char hkpShapeCollectionAgent_processCollision(long long, long long, long long, long long, void*);  // 140c8d5f0
 extern "C" char DAT_1418ea790[];
 
-extern "C" char sub_140c80210(long long a1, long long a2, long long a3, long long a4, hkpProcessCollisionOutput* a5) {
-    Struct_140c80210_obj_2* obj = (Struct_140c80210_obj_2*)a5;
-    __m128* v5 = *(__m128**)obj;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140c80210(long long a1, long long bodyB /* src: GUESS (medium) */, long long bodyA /* src: GUESS (medium) */, long long collisionInput /* src: GUESS (medium) */, hkpProcessCollisionOutput* collisionOutput /* src: GUESS (medium) */) {
+    Struct_140c80210_obj_2* obj = (Struct_140c80210_obj_2*)collisionOutput;
+    __m128* oldEnd = *(__m128**)obj;
     float v6 = obj->unk3030;
-    unsigned char al = hkpShapeCollectionAgent_processCollision(a1, a3, a2, a4, a5);
-    if ((char*)v5 < *(char**)obj) {
-        __m128* v8 = v5 + 1;
+    unsigned char al = hkpShapeCollectionAgent_processCollision(a1, bodyA, bodyB, collisionInput, collisionOutput);
+    if ((char*)oldEnd < *(char**)obj) {
+        __m128* cursor = oldEnd + 1;
         do {
-            v8[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*v8, *v8, 0xFF), *v8), v8[-1]);
-            *v8 = _mm_xor_ps(*v8, *(__m128*)kMask_SSS0);
-            v8 += 3;
-        } while ((char*)v8 - 0x10 < *(char**)obj);
+            cursor[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*cursor, *cursor, 0xFF), *cursor), cursor[-1]);
+            *cursor = _mm_xor_ps(*cursor, *(__m128*)kMask_SSS0);
+            cursor += 3;
+        } while ((char*)cursor - 0x10 < *(char**)obj);
     }
     if (v6 != obj->unk3030) {
         *(__m128*)obj->unk3020 = _mm_xor_ps(*(__m128*)obj->unk3020, *(__m128*)kMask_SSS0);

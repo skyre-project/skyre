@@ -21,20 +21,21 @@ struct BnetStr {
 };
 }
 
-extern "C" char sub_141400380(const char* a1, unsigned int* out /* src: GUESS (medium) */, char* a3, char* a4) {
-    const char* v8[4];
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char sub_141400380(const char* json /* src: GUESS (high) */, unsigned int* out /* src: GUESS (medium) */, char* error /* src: GUESS (high) */, char* request /* src: GUESS (high) */) {
+    const char* languageContext[4];
     BnetStr s;
-    v8[0] = "ConvertLanguage";
-    v8[1] = a1;
-    v8[2] = a3;
-    v8[3] = a4;
-    *(unsigned long long*)a3 = 0;
+    languageContext[0] = "ConvertLanguage";
+    languageContext[1] = json;
+    languageContext[2] = error;
+    languageContext[3] = request;
+    *(unsigned long long*)error = 0;
     s.data = nullptr;
     s.end = nullptr;
     s.cap = 0;
     s.local_buf[0] = 0;
     s.len = 0;
-    char ret = ReadJsonString_eda80(v8, str_Empty_19, (long long)&s, 0, 0);
+    char ret = ReadJsonString_eda80(languageContext, str_Empty_19, (long long)&s, 0, 0);
     if (ret) {
         const char* c = s.local_buf;
         if (s.end != s.data)

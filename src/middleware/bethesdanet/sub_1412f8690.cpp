@@ -5,10 +5,10 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141ae6c30[];
 
-extern "C" void* sub_1412f8690(long long* a1, long long* a2) {
+extern "C" void* sub_1412f8690(long long* leftRef /* src: GUESS (medium) */, long long* rightRef /* src: GUESS (medium) */) {
     void** result = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
-    long long second = *a2;
-    long long first = *a1;
+    long long second = *rightRef;
+    long long first = *leftRef;
     result[0] = DAT_141ae6c30;
     result[1] = (void*)first;
     result[2] = (void*)second;

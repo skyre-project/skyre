@@ -21,8 +21,8 @@ struct CmdBuf {
 };
 }
 
-extern "C" uint32_t sub_140ea30f0(void* a1, uint8_t* a2) {
-    Struct_140ea30f0_dev* dev = (Struct_140ea30f0_dev*)FindEntryById(a1, true);
+extern "C" uint32_t sub_140ea30f0(void* deviceId /* src: GUESS (medium) */, uint8_t* outBytes /* src: GUESS (medium) */) {
+    Struct_140ea30f0_dev* dev = (Struct_140ea30f0_dev*)FindEntryById(deviceId, true);
     if (!dev)
         return 0x80920007u;
 
@@ -32,12 +32,12 @@ extern "C" uint32_t sub_140ea30f0(void* a1, uint8_t* a2) {
     if ((uint32_t)libScePad_GetFeatureReport(dev->unk08, &buf, 0x10))
         return 0x809200FFu;
 
-    *(uint64_t*)a2 = 0;
-    a2[0] = buf.bytes[0x0F];
-    a2[1] = buf.bytes[0x0E];
-    a2[2] = buf.bytes[0x0D];
-    a2[3] = buf.bytes[0x0C];
-    a2[4] = buf.bytes[0x0B];
-    a2[5] = buf.bytes[0x0A];
+    *(uint64_t*)outBytes = 0;
+    outBytes[0] = buf.bytes[0x0F];
+    outBytes[1] = buf.bytes[0x0E];
+    outBytes[2] = buf.bytes[0x0D];
+    outBytes[3] = buf.bytes[0x0C];
+    outBytes[4] = buf.bytes[0x0B];
+    outBytes[5] = buf.bytes[0x0A];
     return 0;
 }

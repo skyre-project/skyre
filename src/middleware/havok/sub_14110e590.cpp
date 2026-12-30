@@ -19,13 +19,13 @@ struct VecArray {
 };
 }
 
-extern "C" void sub_14110e590(VecArray* a1, int a2) {
-    intptr_t count = a1->size;
+extern "C" void sub_14110e590(VecArray* vecArr /* src: GUESS (medium) */, int stepCount /* src: GUESS (medium) */) {
+    intptr_t count = vecArr->size;
     __m128 minVal = kVec4_3p40282e38;
     intptr_t n = count;
     __m128 maxVal = kVec4_Neg3p40282e38;
     if ((int)count > 0) {
-        __m128* p = a1->data;
+        __m128* p = vecArr->data;
         do {
             minVal = _mm_min_ps(minVal, *p);
             maxVal = _mm_max_ps(maxVal, *p);
@@ -38,7 +38,7 @@ extern "C" void sub_14110e590(VecArray* a1, int a2) {
     minVal = _mm_sub_ps(minVal, pad);
     maxVal = _mm_add_ps(maxVal, pad);
 
-    __m128 vSteps = _mm_cvtepi32_ps(_mm_cvtsi32_si128(a2));
+    __m128 vSteps = _mm_cvtepi32_ps(_mm_cvtsi32_si128(stepCount));
     int i = 0;
     __m128 range = _mm_sub_ps(maxVal, minVal);
     vSteps = _mm_sub_ss(vSteps, _mm_load_ss(&kFloat_1_copy10));
@@ -50,7 +50,7 @@ extern "C" void sub_14110e590(VecArray* a1, int a2) {
         intptr_t offset = 0;
         __m128 mulHi = DAT_141a1b6f0;
         do {
-            __m128* base = a1->data;
+            __m128* base = vecArr->data;
             ++i;
             __m128 val = *(__m128*)((char*)base + offset);
             val = _mm_mul_ps(_mm_sub_ps(val, minVal), scale);
@@ -63,6 +63,6 @@ extern "C" void sub_14110e590(VecArray* a1, int a2) {
             __m128 clamped = _mm_min_ps(stepsVec, _mm_max_ps(kVec4_Zero_copy2, reconstructed));
             *(__m128*)((char*)base + offset) = _mm_add_ps(_mm_mul_ps(clamped, invScale), minVal);
             offset += 16;
-        } while (i < a1->size);
+        } while (i < vecArr->size);
     }
 }

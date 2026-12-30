@@ -9,14 +9,15 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void BSScript_Object_Dtor(Rec* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(char* self);  // 14148ef60
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1417c0450() {
   try {
-    void* v0 = g_BSScript_Variable_AsObjectReference_data;
-    if (v0 && !BSScript_Object_DecRef((char*)v0)) {
-      BSScript_Object_Dtor((Rec*)v0);
+    void* scriptRef = g_BSScript_Variable_AsObjectReference_data;
+    if (scriptRef && !BSScript_Object_DecRef((char*)scriptRef)) {
+      BSScript_Object_Dtor((Rec*)scriptRef);
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+      MemoryManager_Instance_cbuffer.Deallocate(scriptRef, false);
     }
   } catch (...) {
     throw;

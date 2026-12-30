@@ -32,24 +32,24 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 // hkbBehaviorClient-style dtor: reset vptrs, release two pointer arrays via allocator vtable
-extern "C" void** sub_141104690(Struct_141104690_a1* a1) {
-    a1->unk00 = hkbBehaviorClient_vftable;
-    a1->unk10 = hkbBehaviorClient_vftable_10;
-    hkCachedHashMap_dtor_b55b0((char*)&a1->unk60);
-    hkCachedHashMap_dtor_b55b0((char*)&a1->unk48);
-    RefObj* p = (RefObj*)a1->unk40;
+extern "C" void** sub_141104690(Struct_141104690_a1* self /* src: GUESS (high) */) {
+    self->unk00 = hkbBehaviorClient_vftable;
+    self->unk10 = hkbBehaviorClient_vftable_10;
+    hkCachedHashMap_dtor_b55b0((char*)&self->unk60);
+    hkCachedHashMap_dtor_b55b0((char*)&self->unk48);
+    RefObj* p = (RefObj*)self->unk40;
     if (p)
         hkReferencedObject_RemoveReference(p);
-    a1->unk40 = 0;
-    int cap = a1->unk3C;
-    a1->unk38 = 0;
+    self->unk40 = 0;
+    int cap = self->unk3C;
+    self->unk38 = 0;
     if (cap >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk30, 8 * (cap & 0x3fffffff));
-    a1->unk30 = 0;
-    a1->unk3C = 0x80000000;
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk30, 8 * (cap & 0x3fffffff));
+    self->unk30 = 0;
+    self->unk3C = 0x80000000;
 
-    char* arr = (char*)a1->unk20;
-    long long i = a1->unk28 - 1;
+    char* arr = (char*)self->unk20;
+    long long i = self->unk28 - 1;
     for (; i >= 0;) {
         RefObj* v = ((RefObj**)arr)[i];
         if (v)
@@ -57,13 +57,13 @@ extern "C" void** sub_141104690(Struct_141104690_a1* a1) {
         ((uint64_t*)arr)[i] = 0;
         i--;
     }
-    int cap2 = a1->unk2C;
-    a1->unk28 = 0;
+    int cap2 = self->unk2C;
+    self->unk28 = 0;
     if (cap2 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk20, 8 * (cap2 & 0x3fffffff));
-    a1->unk20 = 0;
-    a1->unk2C = 0x80000000;
-    a1->unk10 = hkRemoteObjectClientSideListener_vftable;
-    a1->unk00 = hkBaseObject_vftable;
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk20, 8 * (cap2 & 0x3fffffff));
+    self->unk20 = 0;
+    self->unk2C = 0x80000000;
+    self->unk10 = hkRemoteObjectClientSideListener_vftable;
+    self->unk00 = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

@@ -9,7 +9,7 @@ struct Opaque_140db8f50_a1;
 extern "C" char DAT_141a34ad0[];
 extern "C" void GASAsBroadcaster_BroadcastMessageWithCallback(void* environment, void* pthis, void* eventName, void* rec);  // 140db8f90
 
-extern "C" char sub_140db8f50(Opaque_140db8f50_a1* environment, Opaque_140db8f50_a2* pthis, Opaque_140db8f50_a3* eventName, int a4, int firstArgBottomIndex) {
+extern "C" char sub_140db8f50(Opaque_140db8f50_a1* environment, Opaque_140db8f50_a2* pthis, Opaque_140db8f50_a3* eventName, int argCount /* src: GUESS (high) */, int firstArgBottomIndex) {
     struct Rec {
         void* vt;
         int a;
@@ -18,7 +18,7 @@ extern "C" char sub_140db8f50(Opaque_140db8f50_a1* environment, Opaque_140db8f50
     Rec r;
     if (!pthis)
         return 0;
-    r.a = a4;
+    r.a = argCount;
     r.vt = DAT_141a34ad0;
     r.b = firstArgBottomIndex;
     GASAsBroadcaster_BroadcastMessageWithCallback(environment, pthis, eventName, &r);

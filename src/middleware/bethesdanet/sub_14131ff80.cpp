@@ -10,10 +10,10 @@ struct Clear {
 };
 }
 
-extern "C" void* sub_14131ff80(void** a1) {
-    Clear g = {a1};
-    void* (*fn)(void*) = (void* (*)(void*))a1[1];
+extern "C" void* sub_14131ff80(void** self /* src: GUESS (high) */) {
+    Clear g = {self};
+    void* (*fn)(void*) = (void* (*)(void*))self[1];
     if (fn)
-        return fn(*a1);
+        return fn(*self);
     return 0;
 }

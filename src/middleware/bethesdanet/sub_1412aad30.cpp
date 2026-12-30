@@ -50,13 +50,13 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_1412aad30(long long* a1) {
+extern "C" void* sub_1412aad30(long long* source /* src: GUESS (medium) */) {
     Struct_1412aad30_self* self = (Struct_1412aad30_self*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     self->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
     {
         Guard g;
         Slot* slot;
-        long long callable = a1[1];
+        long long callable = source[1];
         if (callable) {
             slot = (Slot*)(*(void* (**)(void*, Slot*, void*, int))(*(char**)callable + 0x10))((void*)callable, &g.s1, &self->unk18, 0x60);
             g.v5 = 1;
@@ -81,8 +81,8 @@ extern "C" void* sub_1412aad30(long long* a1) {
     ((unsigned char*)self)[0x2C0] = 0;
     self->unk4C0 = 0;
     ((unsigned char*)self)[0x4C8] = 0;
-    self->unk78 = a1[0xF];
-    self->unk4C0 = a1[0x98];
+    self->unk78 = source[0xF];
+    self->unk4C0 = source[0x98];
     self->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
     return self;
 }

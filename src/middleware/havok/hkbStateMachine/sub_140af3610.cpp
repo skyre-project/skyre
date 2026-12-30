@@ -17,20 +17,20 @@ extern "C" void hkbStateMachine_insertActiveEvents(hkbStateMachine__TransitionIn
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140af3610(hkbStateMachine* a1, Map* activeEvents /* name src: FO4_PDB */) {
+extern "C" long long sub_140af3610(hkbStateMachine* machine /* src: GUESS (high) */, Map* activeEvents /* name src: FO4_PDB */) {
     long long result;
-    char* arr = (char*)a1->states.data;
-    unsigned long long idx = a1->sCurrentStateIndexAndEntered >> 1;
+    char* arr = (char*)machine->states.data;
+    unsigned long long idx = machine->sCurrentStateIndexAndEntered >> 1;
     Struct_140af3610_e* e = (Struct_140af3610_e*)((char**)arr)[idx];
     hkbStateMachine_insertActiveEvents((hkbStateMachine__TransitionInfoArray*)(e->unk50), activeEvents);
-    hkbStateMachine_insertActiveEvents(a1->wildcardTransitions, activeEvents);
-    if (a1->returnToPreviousStateEventID >= 0)
-        hkMapBase_insert_a6a60(activeEvents, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)a1->returnToPreviousStateEventID, 1);
-    if (a1->randomTransitionEventID >= 0)
-        hkMapBase_insert_a6a60(activeEvents, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)a1->randomTransitionEventID, 1);
-    if (a1->transitionToNextHigherStateEventID >= 0)
-        hkMapBase_insert_a6a60(activeEvents, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)a1->transitionToNextHigherStateEventID, 1);
-    result = a1->transitionToNextLowerStateEventID;
+    hkbStateMachine_insertActiveEvents(machine->wildcardTransitions, activeEvents);
+    if (machine->returnToPreviousStateEventID >= 0)
+        hkMapBase_insert_a6a60(activeEvents, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)machine->returnToPreviousStateEventID, 1);
+    if (machine->randomTransitionEventID >= 0)
+        hkMapBase_insert_a6a60(activeEvents, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)machine->randomTransitionEventID, 1);
+    if (machine->transitionToNextHigherStateEventID >= 0)
+        hkMapBase_insert_a6a60(activeEvents, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)machine->transitionToNextHigherStateEventID, 1);
+    result = machine->transitionToNextLowerStateEventID;
     if (result >= 0)
         return hkMapBase_insert_a6a60(activeEvents, hkContainerHeapAllocator_s_alloc, result, 1);
     return result;

@@ -14,11 +14,11 @@ struct Struct_14115a830_unk18_el {
 static_assert(sizeof(Struct_14115a830_unk18_el) == 0x18, "Struct_14115a830_unk18_el layout");
 }
 
-extern "C" hkProcess* sub_14115a830(hkProcessFactory* a1, int a2, __int64 contexts /* src: GUESS (low) */) {
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)(void*)a1->criticalSection;
-    __int64 idx = a2;
+extern "C" hkProcess* sub_14115a830(hkProcessFactory* factory /* src: GUESS (medium) */, int slotIdx /* src: GUESS (medium) */, __int64 contexts /* src: GUESS (low) */) {
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)(void*)factory->criticalSection;
+    __int64 idx = slotIdx;
     EnterCriticalSection(cs);
-    __int64 r = (*(__int64 (**)(__int64))((Struct_14115a830_unk18_el*)a1->name2creationFunction.data)[idx].unk08)(contexts);
+    __int64 r = (*(__int64 (**)(__int64))((Struct_14115a830_unk18_el*)factory->name2creationFunction.data)[idx].unk08)(contexts);
     LeaveCriticalSection(cs);
     return (hkProcess*)r;
 }

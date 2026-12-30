@@ -67,7 +67,7 @@ extern "C" void hkSolveApplyGravityByTheSteps(void*, void*, unsigned long long);
 extern "C" __int64 hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, int);  // 140bf9980
 
 struct Opaque_14110b450_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_14110b450(char** a1, Opaque_14110b450_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_14110b450_a3* a3) {
+extern "C" __int64 sub_14110b450(char** solverCtx /* src: GUESS (medium) */, Opaque_14110b450_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_14110b450_a3* jobIn /* src: GUESS (medium) */) {
     Struct_14110b450_v* v = (Struct_14110b450_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b450_cur* cur = (Struct_14110b450_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
@@ -77,7 +77,7 @@ extern "C" __int64 sub_14110b450(char** a1, Opaque_14110b450_a2* lpCriticalSecti
         cur->unk08 = t;
         v->unk08 = (unsigned long long)&cur->unk18;
     }
-    hkSolveApplyGravityByTheSteps(*a1 + 0x2C0, a3->unk30, a3->unk38);
+    hkSolveApplyGravityByTheSteps(*solverCtx + 0x2C0, jobIn->unk30, jobIn->unk38);
     Struct_14110b450_w* w = (Struct_14110b450_w*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b450_c2* c2 = (Struct_14110b450_c2*)w->unk08;
     if ((unsigned long long)c2 < w->unk18) {
@@ -86,5 +86,5 @@ extern "C" __int64 sub_14110b450(char** a1, Opaque_14110b450_a2* lpCriticalSecti
         c2->unk08 = t2;
         w->unk08 = (unsigned long long)&c2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a3, a3, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, jobIn, jobIn, 0);
 }

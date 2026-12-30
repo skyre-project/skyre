@@ -105,7 +105,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void BaseExtraList_GetDroppedItemRef(char* xlist, RefrPtr* out);  // 1401665f0
 extern "C" void BaseExtraList_GetFirstValidDroppedItem(char* xlist, RefrPtr* out);  // 1401667d0
 extern "C" char ContainerMenu_AddDroppedItem(char* self, void** refs);  // 140913480: src: GUESS (low)
-extern "C" bool BSTArray_BinarySearch_U64(char* a1, unsigned long long* a2);  // 140914640
+extern "C" bool BSTArray_BinarySearch_U64(char* table, unsigned long long* key);  // 140914640
 
 }
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80

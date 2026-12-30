@@ -2,13 +2,13 @@
 // Null-guarded indirect call via obj->fn(obj->arg), then zero obj->arg; EH-framed.
 #include <windows.h>
 
-extern "C" void sub_1412f87f0(void** a1) {
-    if (a1) {
+extern "C" void sub_1412f87f0(void** self /* src: GUESS (high) */) {
+    if (self) {
         try {
-            void (*f)(void*) = (void (*)(void*))a1[1];
+            void (*f)(void*) = (void (*)(void*))self[1];
             if (f)
-                f(*a1);
-            *a1 = 0;
+                f(*self);
+            *self = 0;
         } catch (...) {
             throw;
         }

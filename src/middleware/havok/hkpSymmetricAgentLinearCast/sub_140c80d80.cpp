@@ -26,18 +26,19 @@ static_assert(sizeof(Struct_140c80d80_o) == 0x3048, "Struct_140c80d80_o layout")
 extern "C" __declspec(align(16)) char DAT_1418ea790[];
 extern "C" void hkpBvTreeAgent_processCollision(void*, void*, void*, void*, void*);  // 140c7c7f0: hkpBvTreeAgent::processCollision
 
-extern "C" void sub_140c80d80(__m128* a1, hkpCdBody* bodyB /* src: GUESS (medium) */, __m128** bodyA /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, __m128* output /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c80d80(__m128* self /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, __m128** bodyA /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, __m128* output /* src: GUESS (medium) */) {
     Struct_140c80d80_o* o = (Struct_140c80d80_o*)output;
-    __m128* v5 = (__m128*)*(unsigned long long*)o;
+    __m128* oldEnd = (__m128*)*(unsigned long long*)o;
     float v6 = o->unk3030;
-    hkpBvTreeAgent_processCollision(a1, bodyA, bodyB, input, output);
-    if ((unsigned long long)v5 < *(unsigned long long*)o) {
-        __m128* v8 = v5 + 1;
+    hkpBvTreeAgent_processCollision(self, bodyA, bodyB, input, output);
+    if ((unsigned long long)oldEnd < *(unsigned long long*)o) {
+        __m128* cursor = oldEnd + 1;
         do {
-            v8[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*v8, *v8, 0xFF), *v8), v8[-1]);
-            *v8 = _mm_xor_ps(*v8, *(const __m128*)kMask_SSS0);
-            v8 += 3;
-        } while ((unsigned long long)((char*)v8 - 0x10) < *(unsigned long long*)o);
+            cursor[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*cursor, *cursor, 0xFF), *cursor), cursor[-1]);
+            *cursor = _mm_xor_ps(*cursor, *(const __m128*)kMask_SSS0);
+            cursor += 3;
+        } while ((unsigned long long)((char*)cursor - 0x10) < *(unsigned long long*)o);
     }
     if (v6 != o->unk3030) {
         *(__m128*)o->unk3020 = _mm_xor_ps(*(__m128*)o->unk3020, *(const __m128*)kMask_SSS0);

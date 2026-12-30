@@ -131,7 +131,7 @@ extern "C" void GFxResourceLib_ResourceSlot_Resolve(char* self, char* res);  // 
 extern "C" GFxResource* GFxResourceLib_BindHandle_WaitForResolve(int* rec);  // 140d084d0
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
 extern "C" void GFxURLBuilder_DefaultBuildURL(unsigned long long* self, unsigned long long* a2);  // 140df2c40
-extern "C" void* sub_140e73cd0(void* a1, void* fileOpener, void* a3, void* imageCreator, void* a5);
+extern "C" void* sub_140e73cd0(void* a1, void* fileOpener, void* resource, void* imageCreator, void* heapOverride);
 
 namespace {
 __forceinline void FreeStr(unsigned long long s) {
@@ -145,46 +145,47 @@ __forceinline void FreeStr(unsigned long long s) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_140d06840* src /* src: GUESS (medium) */, void*** a3, GFxLoadStates* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_140d06840* src /* src: GUESS (medium) */, void*** resultSlot /* src: GUESS (low) */, GFxLoadStates* loadStates /* src: GUESS (low) */) {
     (void)(void*)a1;
     GMemoryHeap* globalHeap = GMemory_pGlobalHeap;
-    Struct_140df8e00_v9* v9 = (Struct_140df8e00_v9*)(char*)globalHeap->vtbl->Alloc_A(globalHeap, 0x40, 0);
-    char* v8 = nullptr;
-    if (v9) {
-        GFxResourceFileInfo_ctor_06840(v9, src);
-        v9->__vftable = vtbl_141a3c280;
-        GString_ctor_fc9d0(&v9->unk38);
-        v9->unk28 = src->unk28;
-        v9->unk2A = src->unk2A;
-        v9->unk2C = src->unk2C;
+    Struct_140df8e00_v9* exportInfo = (Struct_140df8e00_v9*)(char*)globalHeap->vtbl->Alloc_A(globalHeap, 0x40, 0);
+    char* resolvedResource = nullptr;
+    if (exportInfo) {
+        GFxResourceFileInfo_ctor_06840(exportInfo, src);
+        exportInfo->__vftable = vtbl_141a3c280;
+        GString_ctor_fc9d0(&exportInfo->unk38);
+        exportInfo->unk28 = src->unk28;
+        exportInfo->unk2A = src->unk2A;
+        exportInfo->unk2C = src->unk2C;
     } else {
-        v9 = nullptr;
+        exportInfo = nullptr;
     }
 
-    if (v9->Format == 1) {
-        uint32_t* p = (uint32_t*)v9->pExporterInfo;
+    if (exportInfo->Format == 1) {
+        uint32_t* p = (uint32_t*)exportInfo->pExporterInfo;
         if (p)
-            v9->Format = *p;
+            exportInfo->Format = *p;
     }
 
     UrlBuilderInfo urlInfo;
     urlInfo.type = 2;
     GString_ctor_fc640(&urlInfo.fileName, (unsigned long long*)((Struct_140df8e00_a2*)src)->unk20);
-    GString_ctor_fc640(&urlInfo.path, (unsigned long long*)&a4->RelativePath);
+    GString_ctor_fc640(&urlInfo.path, (unsigned long long*)&loadStates->RelativePath);
 
-    GFxMovieDefBindStates* state10 = a4->pBindStates;
+    GFxMovieDefBindStates* state10 = loadStates->pBindStates;
     void* urlBuilder = (void*)state10->pURLBulider;
     if (urlBuilder) {
-        (*(void (**)(void*, void*, void*))(*(char**)urlBuilder + 0x8))(urlBuilder, &v9->FileName, &urlInfo);
+        (*(void (**)(void*, void*, void*))(*(char**)urlBuilder + 0x8))(urlBuilder, &exportInfo->FileName, &urlInfo);
     } else {
-        GFxURLBuilder_DefaultBuildURL((unsigned long long*)&v9->FileName, (unsigned long long*)&urlInfo);
+        GFxURLBuilder_DefaultBuildURL((unsigned long long*)&exportInfo->FileName, (unsigned long long*)&urlInfo);
     }
 
-    state10 = a4->pBindStates;
-    GFxResourceWeakLib* state60 = a4->pWeakResourceLib;
+    state10 = loadStates->pBindStates;
+    GFxResourceWeakLib* state60 = loadStates->pWeakResourceLib;
     void* heap = state60->pImageHeap;
     long long key[2];
-    sub_140e73cd0(key, v9, (void*)state10->pFileOpener, (void*)state10->pImageCreator, heap);
+    sub_140e73cd0(key, exportInfo, (void*)state10->pFileOpener, (void*)state10->pImageCreator, heap);
 
     unsigned long long errStr;
     GString_ctor_fc9d0(&errStr);
@@ -193,22 +194,22 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
     bindData.state = 0;
     bindData.res = nullptr;
 
-    if (GFxResourceWeakLib_BindResourceKey((char*)a4->pWeakResourceLib, &bindData.state, key) == 3) {
+    if (GFxResourceWeakLib_BindResourceKey((char*)loadStates->pWeakResourceLib, &bindData.state, key) == 3) {
         ImageCreateInfo icInfo;
         uint32_t useVal = src->unk2C;
-        GFxMovieDefBindStates* s10 = a4->pBindStates;
+        GFxMovieDefBindStates* s10 = loadStates->pBindStates;
         icInfo.use = useVal;
         int syncVal = src->unk30 & 1;
         icInfo.type = 2;
         icInfo.sync = syncVal;
         icInfo.heap = heap;
-        icInfo.exportData = v9;
+        icInfo.exportData = exportInfo;
         icInfo.fileOpener = (void*)s10->pFileOpener;
-        icInfo.renderConfig = a4->pRenderConfig;
-        icInfo.log = a4->pLog;
-        icInfo.parseControl = a4->pJpegSupport;
-        icInfo.threadCommandQueue = a4->pPNGSupport;
-        if (a4->ThreadedLoading != 0 || (icInfo.threadedLoading = 0, a4->pTaskManager != nullptr)) {
+        icInfo.renderConfig = loadStates->pRenderConfig;
+        icInfo.log = loadStates->pLog;
+        icInfo.parseControl = loadStates->pJpegSupport;
+        icInfo.threadCommandQueue = loadStates->pPNGSupport;
+        if (loadStates->ThreadedLoading != 0 || (icInfo.threadedLoading = 0, loadStates->pTaskManager != nullptr)) {
             icInfo.threadedLoading = 1;
         }
         unsigned long long protoStr = src->unk38;
@@ -234,17 +235,17 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
                         GRefCountNTSImpl_Release(oldImg);
                     resObj->unk18 = img;
                     GFxResourceKey_assign((void**)&resObj->unk20, (void**)key);
-                    v8 = (char*)resObj;
+                    resolvedResource = (char*)resObj;
                     resObj->unk30 = savedUse;
                 }
-                if (v8) {
-                    GFxResourceLib_ResourceSlot_Resolve(bindData.res, v8);
+                if (resolvedResource) {
+                    GFxResourceLib_ResourceSlot_Resolve(bindData.res, resolvedResource);
                     goto after_create;
                 }
             }
         }
         BSFixedString_Set(&errStr, "Failed to load image '");
-        GString_add(&errStr, (u64*)&v9->FileName);
+        GString_add(&errStr, (u64*)&exportInfo->FileName);
         GString_AppendString_fdd30(&errStr, "'", -1);
         GFxResourceLib_ResourceSlot_CancelResolve(bindData.res, (void*)&((GString__DataDesc*)(errStr & ~3ULL))->Data[0]);
 
@@ -252,8 +253,8 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
         if (img)
             GRefCountNTSImpl_Release(img);
     } else {
-        v8 = (char*)GFxResourceLib_BindHandle_WaitForResolve(&bindData.state);
-        if (v8)
+        resolvedResource = (char*)GFxResourceLib_BindHandle_WaitForResolve(&bindData.state);
+        if (resolvedResource)
             goto success_path;
         if (bindData.state < 2) {
             BSFixedString_Set(&errStr, str_Empty_19);
@@ -264,18 +265,18 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
     }
 
     unsigned char result;
-    if (!v8) {
-        GFxLogBase_LogError_FromSubobject((char*)((Struct_140df8e00_unk18*)a4->pLog)->unk18, "Error: %s\n", ((GString__DataDesc*)(errStr & ~3ULL))->Data);
+    if (!resolvedResource) {
+        GFxLogBase_LogError_FromSubobject((char*)((Struct_140df8e00_unk18*)loadStates->pLog)->unk18, "Error: %s\n", ((GString__DataDesc*)(errStr & ~3ULL))->Data);
         result = 0;
     } else {
     success_path:
-        GFxResource_AddRef_077d0(v8);
-        if (*a3)
-            GFxResource_Release_07fb0(*a3);
-        *a3 = (void**)v8;
+        GFxResource_AddRef_077d0(resolvedResource);
+        if (*resultSlot)
+            GFxResource_Release_07fb0(*resultSlot);
+        *resultSlot = (void**)resolvedResource;
         result = 1;
-        if (v8)
-            GFxResource_Release_07fb0((void**)v8);
+        if (resolvedResource)
+            GFxResource_Release_07fb0((void**)resolvedResource);
     }
 
     if (bindData.state == 1) {
@@ -293,6 +294,6 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
     FreeStr(urlInfo.path);
     FreeStr(urlInfo.fileName);
 
-    GRefCountNTSImpl_Release(v9);
+    GRefCountNTSImpl_Release(exportInfo);
     return (unsigned int)(unsigned char)(result);
 }

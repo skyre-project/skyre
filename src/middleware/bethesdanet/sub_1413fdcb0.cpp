@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1413fdcb0_a2) == 0x70, "Struct_1413fdcb0_a2 layout")
 }
 
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" char bnet_Json_ReadStringMember(void** a1, char* a2, char* a3, char a4, char a5);  // 1413eeea0
+extern "C" char bnet_Json_ReadStringMember(void** context, char* memberName, char* out, char a4, char a5);  // 1413eeea0
 extern "C" char ReadJsonUInt64(void** context, char* name, unsigned long long* out, char optional, char nullable);  // 141448b90
 
 extern "C" char DAT_141974148[];

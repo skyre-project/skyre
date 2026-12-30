@@ -49,9 +49,9 @@ static_assert(sizeof(Struct_140e137d0_src) == 0x28, "Struct_140e137d0_src layout
 extern "C" void** GWaitable_ctor(void** self, char flag);  // 140d74900
 extern "C" char DAT_141a3dc80[];
 extern "C" char DAT_141a3dcb8[];
-extern "C" void* sub_140e137d0(GThread* thread, Struct_140e137d0_src* a2) {
+extern "C" void* sub_140e137d0(GThread* thread, Struct_140e137d0_src* source /* src: GUESS (medium) */) {
     Struct_140e137d0_self* self = (Struct_140e137d0_self*)thread;
-    Struct_140e137d0_src* src = a2;
+    Struct_140e137d0_src* src = source;
     GWaitable_ctor((void**)thread, 1);
     self->unk00 = GThread_vftable;
     self->unk18 = GThread_vftable_GAcquireInterface;

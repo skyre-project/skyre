@@ -32,16 +32,16 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 extern "C" char DAT_141a33c40[];
 extern "C" char DAT_141a33c88[];
 
-extern "C" GASBooleanObject* sub_140db6110(void* a1, GASEnvironment* a2) {
-    void* obj = ((Struct_140db6110_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk520;
+extern "C" GASBooleanObject* sub_140db6110(void* a1, GASEnvironment* environment /* src: GUESS (high) */) {
+    void* obj = ((Struct_140db6110_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk520;
     GASBooleanObject* v = (GASBooleanObject*)(*(void* (**)(void*, int, int))(*(char**)obj + 0x50))(obj, 0x70, 0);
     if (v) {
-        GASObject_ctor_10f50((void**)v, a2);
+        GASObject_ctor_10f50((void**)v, environment);
         v->Value = 0;
         *(void**)v = GASBooleanObject_vftable;
         v->unk20 = GASBooleanObject_vftable_GASObjectInterface;
-        unsigned long long r = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 5);
-        (*(void (**)(void*, void*, unsigned long long))((Struct_140db6110_unk20*)v->unk20)->unk68)(&v->unk20, &a2->StringContext_pContext, r);
+        unsigned long long r = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 5);
+        (*(void (**)(void*, void*, unsigned long long))((Struct_140db6110_unk20*)v->unk20)->unk68)(&v->unk20, &environment->StringContext_pContext, r);
         return v;
     }
     return v;

@@ -34,8 +34,8 @@ extern "C" char DAT_141a3a248[];
 extern "C" char DAT_141a3a290[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140de0620(Struct_140de0620_self* a1, char flags) {
-    Struct_140de0620_self* self = a1;
+extern "C" void* sub_140de0620(Struct_140de0620_self* objectBase /* src: GUESS (medium) */, char flags) {
+    Struct_140de0620_self* self = objectBase;
     self->unk00 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_20;
     Struct_140de0620_sub* sub = (Struct_140de0620_sub*)&self->unk108;
@@ -46,10 +46,10 @@ extern "C" void* sub_140de0620(Struct_140de0620_self* a1, char flags) {
     GASBitmapFilterObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, objectBase);
+            return objectBase;
         }
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 0x148);
+        ((void (*)(void*, unsigned))crt_global_delete)(objectBase, 0x148);
     }
-    return a1;
+    return objectBase;
 }

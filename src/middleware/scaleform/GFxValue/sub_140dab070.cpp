@@ -25,10 +25,11 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" char* GASTransformObject_ctor(char* a, char* b, void* c);  // 140daa200
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dab070(GASFnCall* fnCall) {
     if (fnCall->NArgs >= 1) {
-        char* v2 = GASFnCall_Arg((char*)fnCall, 0);
-        char* target = GASEnvironment_FindTargetByValue((char*)fnCall->Env, v2);
+        char* argValue = GASFnCall_Arg((char*)fnCall, 0);
+        char* target = GASEnvironment_FindTargetByValue((char*)fnCall->Env, argValue);
         if (target) {
             GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
             Struct_140dab070_v7* transformObject;

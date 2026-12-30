@@ -20,16 +20,17 @@ static_assert(sizeof(Struct_1413608b0_v2) == 0x88, "Struct_1413608b0_v2 layout")
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void FixedString_ctor_60a70(void* self, void* arg);  // 141360a70
 
-extern "C" void* sub_1413608b0(void** a1) {
-    Struct_1413608b0_v2* v2 = (Struct_1413608b0_v2*)g_bnet_ModDetails_dtor_pItem(0x88);
-    FixedString_ctor_60a70(v2, *a1);
-    v2->unk48 = 0;
-    v2->unk50 = 0;
-    v2->unk58 = 0;
-    v2->unk60 = 0;
-    v2->unk68 = 0;
-    v2->unk70 = 0;
-    v2->unk78 = 0;
-    v2->unk80 = 0;
-    return v2;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_1413608b0(void** sourceRef /* src: GUESS (low) */) {
+    Struct_1413608b0_v2* newString = (Struct_1413608b0_v2*)g_bnet_ModDetails_dtor_pItem(0x88);
+    FixedString_ctor_60a70(newString, *sourceRef);
+    newString->unk48 = 0;
+    newString->unk50 = 0;
+    newString->unk58 = 0;
+    newString->unk60 = 0;
+    newString->unk68 = 0;
+    newString->unk70 = 0;
+    newString->unk78 = 0;
+    newString->unk80 = 0;
+    return newString;
 }

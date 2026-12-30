@@ -517,11 +517,11 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
             long long& pathArray = arrObj.h0;
             long long& lStack_118 = arrObj.h1;
             unsigned& arrCapacity = arrObj.cap;
-            unsigned(&local_108)[2] = arrObj.n;
-            BSTArrayBase_ctor(local_108);
+            unsigned(&pathArraySize)[2] = arrObj.n;
+            BSTArrayBase_ctor(pathArraySize);
             allocFunctor[0] = vtbl_1417efb40;
             allocFunctor[1] = &pathArray;
-            BSTArrayBase_InitialReserve(local_108, allocFunctor, 0x20, 0x30);
+            BSTArrayBase_InitialReserve(pathArraySize, allocFunctor, 0x20, 0x30);
             allocFunctor[0] = vtbl_1417e1408;
             furnitureBase = lStack_f0;
             long long* lockAlias = rwLock;
@@ -536,7 +536,7 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
                                                                                 ((Struct_140725400_lVar4_el*)furnitureBase)[groupIndex].unk10 + pointIndex * 0x18, furnitureRef);
                             elemFunctor[0] = vtbl_1417efb40;
                             elemFunctor[1] = &pathArray;
-                            markerIndex = BSTArrayBase_AddUninitialized(local_108, elemFunctor, arrCapacity, 0x30);
+                            markerIndex = BSTArrayBase_AddUninitialized(pathArraySize, elemFunctor, arrCapacity, 0x30);
                             elemFunctor[0] = vtbl_1417e1408;
                             BSPathingLocation_ctor_b6600((unsigned long long)markerIndex * 0x30 + lStack_118, marker);
                             BSPathingLocation_dtor_b6ab0((long long)locationBuf);
@@ -555,7 +555,7 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
 
             unsigned sel = Actor_FindClosestReachableLocation(targetRef, &pathArray);
             local_res18 = 0;
-            if (sel < local_108[0]) {
+            if (sel < pathArraySize[0]) {
                 unsigned long long groupIndex = 0;
                 unsigned long long pointIndex = 0;
                 while (true) {
@@ -607,8 +607,8 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
             }
 
             if (lStack_118 != 0) {
-                if (local_108[0] != 0) {
-                    unsigned long long n = local_108[0];
+                if (pathArraySize[0] != 0) {
+                    unsigned long long n = pathArraySize[0];
                     long long p = lStack_118;
                     do {
                         BSPathingLocation_dtor_b6ab0(p);
@@ -617,9 +617,9 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
                     } while (n != 0);
                 }
                 BSScrapArrayAllocator_Deallocate(&pathArray);
-                local_108[0] = 0;
+                pathArraySize[0] = 0;
             }
-            BSTArrayBase_dtor_e0ca0(local_108);
+            BSTArrayBase_dtor_e0ca0(pathArraySize);
             rwLock = lockAlias;
         }
 

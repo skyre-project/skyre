@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14130fba0_v9) == 0xC, "Struct_14130fba0_v9 layout");
 }
 
 extern "C" void* DAT_143356368;
-extern "C" __int64 bnet_Wallet_ListWalletsRequest_ctor_9f2e0(void* alloc, void* pair, void* val, void* flag, __int64 a4);  // 14139f2e0
+extern "C" __int64 bnet_Wallet_ListWalletsRequest_ctor_9f2e0(void* alloc, void* pair, void* val, void* flag, __int64 contentType);  // 14139f2e0
 
 namespace {
 struct Pair16 {
@@ -25,7 +25,7 @@ struct Pair16 {
 };
 }
 
-extern "C" __int64 sub_14130fba0(Pair16* self, Pair16* src, unsigned char* flag, __int64 a4) {
+extern "C" __int64 sub_14130fba0(Pair16* self, Pair16* src, unsigned char* flag, __int64 contentType /* src: GUESS (medium) */) {
     void* alloc = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
     unsigned char loc[2];
     loc[1] = flag[1];
@@ -45,5 +45,5 @@ extern "C" __int64 sub_14130fba0(Pair16* self, Pair16* src, unsigned char* flag,
     void* sessionObject = self->a;
     copy.b = controlBlock;
     copy.a = sessionObject;
-    return bnet_Wallet_ListWalletsRequest_ctor_9f2e0(alloc, &copy, &pair, loc, a4);
+    return bnet_Wallet_ListWalletsRequest_ctor_9f2e0(alloc, &copy, &pair, loc, contentType);
 }

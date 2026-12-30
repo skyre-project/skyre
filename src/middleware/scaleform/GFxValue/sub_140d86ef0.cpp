@@ -31,9 +31,10 @@ extern "C" char DAT_141a2edd0[];
 extern "C" char DAT_141a23598[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d86ef0(GASFnCall* fnCall) {
     GASFnCall* self = fnCall;
-    unsigned long long v10;
+    unsigned long long textBuffer;
     void* visitorStorage[5];
     GASStringNode* stringNode;
     GASValue* resultValue;
@@ -44,24 +45,24 @@ extern "C" long long sub_140d86ef0(GASFnCall* fnCall) {
         return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)fnCall, "LoadVars");
 
     thisObject = (char*)self->ThisPtr;
-    GString_ctor_fc9d0(&v10);
+    GString_ctor_fc9d0(&textBuffer);
     visitorStorage[0] = DAT_141a2edd0;
     visitorStorage[1] = self->Env;
-    visitorStorage[2] = &v10;
+    visitorStorage[2] = &textBuffer;
     if (!thisObject)
         thisObject = (char*)0x20;
     (*(void (**)(void*, void*, void*, long long, long long))(*(char**)thisObject + 0x40))(
         thisObject, (char*)visitorStorage[1] + 0xF0, visitorStorage, 0, 0);
 
     {
-        unsigned long long length = GString_GetLength(&v10);
-        GString_Remove((long long*)&v10, length - 1, 1ull);
+        unsigned long long length = GString_GetLength(&textBuffer);
+        GString_Remove((long long*)&textBuffer, length - 1, 1ull);
     }
 
     stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
         *(long long*)&self->Env->StringContext_pContext->StringManager,
-        (char*)(v10 & 0xFFFFFFFFFFFFFFFCull) + 0xC,
-        *(unsigned long long*)(v10 & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull);
+        (char*)(textBuffer & 0xFFFFFFFFFFFFFFFCull) + 0xC,
+        *(unsigned long long*)(textBuffer & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull);
     ++stringNode->RefCount;
 
     resultValue = self->Result;
@@ -79,10 +80,10 @@ extern "C" long long sub_140d86ef0(GASFnCall* fnCall) {
 
     visitorStorage[0] = GASObjectInterface_MemberVisitor_vftable;
     result = (unsigned int)_InterlockedExchangeAdd(
-        (volatile long*)&((Struct_140d86ef0_xFFFFFFFFFFFFFFFCull*)(v10 & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1);
+        (volatile long*)&((Struct_140d86ef0_xFFFFFFFFFFFFFFFCull*)(textBuffer & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1);
     if ((int)result == 1) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(v10 & 0xFFFFFFFFFFFFFFFCull));
+        return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(textBuffer & 0xFFFFFFFFFFFFFFFCull));
     }
     return result;
 }

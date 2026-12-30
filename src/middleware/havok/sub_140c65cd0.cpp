@@ -31,7 +31,8 @@ extern "C" long long Copier_dtor(void* self);  // 140c662c0
 #define FR_U(off) (*(unsigned int*)(F + (off)))
 
 struct Opaque_140c65cd0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c65cd0(Opaque_140c65cd0_a1* implPtr /* src: GUESS (medium) */, long long a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140c65cd0(Opaque_140c65cd0_a1* implPtr /* src: GUESS (medium) */, long long rootObj /* src: GUESS (medium) */) {
     long long result = 0;
     unsigned char F[0x90];
     FR_Q(0x00) = 0;
@@ -52,28 +53,28 @@ extern "C" long long sub_140c65cd0(Opaque_140c65cd0_a1* implPtr /* src: GUESS (m
     FR_Q(0x58) = 0;
     FR_D(0x60) = 0;
     FR_U(0x64) = 0x80000000;
-    if (a2)
-        hkReferencedObject_AddReference((char*)a2);
-    FR_Q(0x68) = a2;
+    if (rootObj)
+        hkReferencedObject_AddReference((char*)rootObj);
+    FR_Q(0x68) = rootObj;
     FR_Q(0x70) = 0;
     FR_D(0x78) = 0;
     if (!hkDataObject_isNull(implPtr)) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o = Value->heap;
         unsigned int sz = 0x98;
-        Struct_140c65cd0_v6* v6 = (Struct_140c65cd0_v6*)o->blockAlloc(sz);
-        v6->unk08 = 0x98;
-        long long packfileData = (long long)hkPackfileData_ctor((char*)v6);
+        Struct_140c65cd0_v6* packfileObj = (Struct_140c65cd0_v6*)o->blockAlloc(sz);
+        packfileObj->unk08 = 0x98;
+        long long packfileData = (long long)hkPackfileData_ctor((char*)packfileObj);
         long long savedPackfileData = packfileData;
         if (FR_Q(0x70) && FR_Q(0x70) != packfileData)
             hkReferencedObject_RemoveReference((RefObj*)FR_Q(0x70));
         FR_Q(0x70) = savedPackfileData;
         Copier_deepCopyToNative(F, F + 0x80, implPtr);
         if (FR_Q(0x80) && FR_Q(0x88) != 0) {
-            long long v9 = FR_Q(0x88);
+            long long rootClass = FR_Q(0x88);
             sub_140c66db0(F, FR_Q(0x70));
             long long resource = FR_Q(0x70);
-            unsigned long long className = hkClass_getName((char*)v9);
+            unsigned long long className = hkClass_getName((char*)rootClass);
             ((void (*)(char*, unsigned long long, unsigned long long))&hkPackfileData_setContentsWithName)((char*)resource, FR_Q(0x80), className);
             long long resourceOut = FR_Q(0x70);
             hkReferencedObject_AddReference((char*)resourceOut);

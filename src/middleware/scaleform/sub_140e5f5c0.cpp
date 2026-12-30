@@ -4,27 +4,28 @@
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140e5f5c0(void** array /* src: GUESS (medium) */, void* a2, unsigned long long newCapacity /* src: GUESS (medium) */) {
-    void* v4 = *array;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e5f5c0(void** array /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
+    void* buffer = *array;
     unsigned long long alignedCapacity;
     if (!newCapacity) {
         alignedCapacity = 0;
-        if (v4) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v4);
+        if (buffer) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, buffer);
             *array = 0;
             array[2] = 0;
             return;
         }
     } else {
         alignedCapacity = (newCapacity + 3) & ~3ULL;
-        unsigned long long v7 = 8 * alignedCapacity;
-        if (!v4) {
-            int v8 = 2;
-            *array = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a2, v7, &v8);
+        unsigned long long byteCount = 8 * alignedCapacity;
+        if (!buffer) {
+            int statId = 2;
+            *array = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapOwner, byteCount, &statId);
             array[2] = (void*)alignedCapacity;
             return;
         }
-        *array = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, v4, v7);
+        *array = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, buffer, byteCount);
         array[2] = (void*)alignedCapacity;
         return;
     }

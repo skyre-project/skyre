@@ -20,7 +20,7 @@ extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" long long ContentMenu_ShowSpinner(Struct_14056ffd0* self, const char* s);  // 140570330
 extern "C" void* DAT_1432049c0;
 
-extern "C" long long sub_14056fe00(Struct_14056ffd0* object /* src: GUESS (low) */, long long* moviePtr /* src: GUESS (medium) */, long long* a3, long long* a4, long long* a5) {
+extern "C" long long sub_14056fe00(Struct_14056ffd0* object /* src: GUESS (low) */, long long* moviePtr /* src: GUESS (medium) */, long long* titleArg /* src: GUESS (low) */, long long* bodyArg /* src: GUESS (low) */, long long* footerArg /* src: GUESS (low) */) {
     reinterpret_cast<void (*)(void*)>(sub_1405f3ce0)(g_pRequester);
     if (*moviePtr)
         RefCountImpl_AddRef((void*)*moviePtr);
@@ -28,9 +28,9 @@ extern "C" long long sub_14056fe00(Struct_14056ffd0* object /* src: GUESS (low) 
     if (unk48)
         (*(void (**)(void*))(*(char**)unk48 + 0x228))(unk48);
     object->unk48 = (void*)*moviePtr;
-    GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->unk50, a3);
-    GFxValue_assign((long long*)&object->unk68, a4);
-    GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->unk80, a5);
+    GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->unk50, titleArg);
+    GFxValue_assign((long long*)&object->unk68, bodyArg);
+    GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->unk80, footerArg);
     (((Struct_14056fe00_a1*)object)->unkFE) = 0;
     object->unk158 = 0;
     long long result = ContentMenu_ShowSpinner(object, "$Initializing...");

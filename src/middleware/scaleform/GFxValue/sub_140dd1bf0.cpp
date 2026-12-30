@@ -106,20 +106,21 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* p, void* pp, int zero, int idx);  // 140db8f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd1bf0(GASEnvironment* environment) {
     void** stringContext_pContext = (void**)&environment->StringContext_pContext;
     char buffer[32];
-    char v12[32];
+    char valueSlot[32];
     Struct_140dd1bf0_v14* constStringNode;
     Struct_140dd1bf0_v15* systemNode;
     buffer[0] = 0;
     Struct_140dd1bf0_v2* globalContext = (Struct_140dd1bf0_v2*)*stringContext_pContext;
-    v12[0] = 0;
+    valueSlot[0] = 0;
     systemNode = (Struct_140dd1bf0_v15*)GASStringManager_CreateConstStringNode(globalContext->unk4F8, "System", 6, 0);
     ++systemNode->unk10;
     Struct_140dd1bf0_c* c = (Struct_140dd1bf0_c*)((Struct_140dd1bf0_stringContext_pContext*)(*stringContext_pContext))->unk550;
-    if ((*(unsigned char (**)(char*, char*, char**, char*))(c->unk20 + 0x58))((char*)&c->unk20, (char*)stringContext_pContext, (char**)&systemNode, v12)) {
-        Struct_140dd1bf0_v4* systemObject = (Struct_140dd1bf0_v4*)GASValue_ToObject(v12, (long long*)environment);
+    if ((*(unsigned char (**)(char*, char*, char**, char*))(c->unk20 + 0x58))((char*)&c->unk20, (char*)stringContext_pContext, (char**)&systemNode, valueSlot)) {
+        Struct_140dd1bf0_v4* systemObject = (Struct_140dd1bf0_v4*)GASValue_ToObject(valueSlot, (long long*)environment);
         if ((*(unsigned char (**)(char*, char*, char*, char*))(systemObject->unk20 + 0x58))((char*)&systemObject->unk20, (char*)stringContext_pContext, (char*)*stringContext_pContext + 0xC0, buffer)) {
             Struct_140dd1bf0_v5* imeObject = (Struct_140dd1bf0_v5*)GASValue_ToObject(buffer, (long long*)environment);
             if (imeObject) {
@@ -139,6 +140,6 @@ extern "C" void sub_140dd1bf0(GASEnvironment* environment) {
     Struct_140dd1bf0_v10* releasedNode = (Struct_140dd1bf0_v10*)systemNode;
     if (--releasedNode->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)releasedNode);
-    GASValue_dtor(v12);
+    GASValue_dtor(valueSlot);
     GASValue_dtor(buffer);
 }

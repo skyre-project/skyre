@@ -14,7 +14,7 @@ struct hkRefArray {
 };
 }
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);
-extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
+extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);
 extern "C" void hkStringPtr_dtor(void* self, unsigned int a2, long long a3);
 extern "C" char vtbl_141a15ca8[];
 extern "C" char vtbl_141820b98[];
@@ -39,6 +39,7 @@ __forceinline void DestroyRefArray(hkRefArray* arr) {
 }
 
 // sub_140ca48d0  name: hkxScene::~hkxScene  // src: LE_MAP (??1hkxScene@@UAE@XZ, matched by the vtables it references: hkBaseObject,hkxScene)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140ca48d0: hkxScene::~hkxScene
 void hkxScene::Destruct_140ca48d0() {
     SKD_FN(140ca48d0);
@@ -53,9 +54,9 @@ void hkxScene::Destruct_140ca48d0() {
     DestroyRefArray((hkRefArray*)&this->cameras);
     DestroyRefArray((hkRefArray*)&this->selectionSets);
 
-    RefObj* p28 = (RefObj*)this->rootNode;
-    if (p28)
-        hkReferencedObject_RemoveReference((hkReferencedObject*)p28);
+    RefObj* root = (RefObj*)this->rootNode;
+    if (root)
+        hkReferencedObject_RemoveReference((hkReferencedObject*)root);
     this->rootNode = 0;
 
     hkStringPtr_dtor(&this->asset, 0, 0);

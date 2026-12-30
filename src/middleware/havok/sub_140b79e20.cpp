@@ -10,22 +10,23 @@ extern "C" char DAT_1419f3e28[];
 extern "C" char DAT_1419f3e50[];
 extern "C" char DAT_1419f3e78[];
 
-extern "C" hkpCallbackConstraintMotor* sub_140b79e20(hkpCallbackConstraintMotor* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkpCallbackConstraintMotor* sub_140b79e20(hkpCallbackConstraintMotor* src /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = tls->heap;
     hkpCallbackConstraintMotor* r = (hkpCallbackConstraintMotor*)o->blockAlloc(0x48);
     *(unsigned int*)&r->memSizeAndFlags = 0x1ffff;
     *(void* volatile*)r = hkpConstraintMotor_vftable;
     *(void* volatile*)r = hkpLimitedForceConstraintMotor_vftable;
-    r->type = (char)a1->type;
-    r->minForce = a1->minForce;
-    unsigned int v5 = *(unsigned int*)&a1->maxForce;
+    r->type = (char)src->type;
+    r->minForce = src->minForce;
+    unsigned int forceBits = *(unsigned int*)&src->maxForce;
     *(void* volatile*)r = hkpCallbackConstraintMotor_vftable;
-    *(unsigned int*)&r->maxForce = v5;
-    r->callbackFunc = a1->callbackFunc;
-    r->callbackType = a1->callbackType;
-    *(void**)&r->userData0 = (void*)a1->userData0;
-    *(void**)&r->userData1 = (void*)a1->userData1;
-    *(void**)&r->userData2 = (void*)a1->userData2;
+    *(unsigned int*)&r->maxForce = forceBits;
+    r->callbackFunc = src->callbackFunc;
+    r->callbackType = src->callbackType;
+    *(void**)&r->userData0 = (void*)src->userData0;
+    *(void**)&r->userData1 = (void*)src->userData1;
+    *(void**)&r->userData2 = (void*)src->userData2;
     return r;
 }

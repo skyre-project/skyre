@@ -9,15 +9,16 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkpPhantom_firePhantomDeleted(void*);  // 140b6f9a0
 extern "C" void* hkpWorldObject_dtor_4c240(void*);  // 140b4c240
 
-extern "C" void** sub_140b6f4f0(hkpPhantom* a1) {
-    hkpPhantom* const self_ = a1;
-    hkpPhantom* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void** sub_140b6f4f0(hkpPhantom* phantom /* src: GUESS (high) */) {
+    hkpPhantom* const self_ = phantom;
+    hkpPhantom* self = phantom;
     *(void**)self = hkpPhantom_vftable;
     hkpPhantom_firePhantomDeleted(self);
-    int v4 = self_->phantomListeners.capacityAndFlags;
+    int phCap = self_->phantomListeners.capacityAndFlags;
     self_->phantomListeners.size = 0;
-    if (v4 >= 0) {
-        unsigned n = (unsigned)v4 & 0x3fffffff;
+    if (phCap >= 0) {
+        unsigned n = (unsigned)phCap & 0x3fffffff;
         n <<= 3;
         char* mgr = hkContainerHeapAllocator_s_alloc;
         void** vt = *(void***)mgr;
@@ -25,10 +26,10 @@ extern "C" void** sub_140b6f4f0(hkpPhantom* a1) {
     }
     self_->phantomListeners.data = 0;
     self_->phantomListeners.capacityAndFlags = 0x80000000;
-    int v5 = self_->overlapListeners.capacityAndFlags;
+    int ovCap = self_->overlapListeners.capacityAndFlags;
     self_->overlapListeners.size = 0;
-    if (v5 >= 0) {
-        unsigned n = (unsigned)v5 & 0x3fffffff;
+    if (ovCap >= 0) {
+        unsigned n = (unsigned)ovCap & 0x3fffffff;
         n <<= 3;
         char* mgr = hkContainerHeapAllocator_s_alloc;
         void** vt = *(void***)mgr;

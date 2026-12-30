@@ -3,13 +3,13 @@
 #include "types/Struct_1412bdab0.h"
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
 
-extern "C" unsigned sub_1412c1340(Struct_1412bdab0* a1) {
+extern "C" unsigned sub_1412c1340(Struct_1412bdab0* queryResult /* src: GUESS (medium) */) {
     unsigned i = 0;
-    if (!a1->unk70)
-        return a1->unk50;
+    if (!queryResult->unk70)
+        return queryResult->unk50;
     do {
-        BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(a1->unk60 + 8 * (unsigned long long)i));
+        BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(queryResult->unk60 + 8 * (unsigned long long)i));
         i = i + 1;
-    } while (i < a1->unk70);
-    return a1->unk50;
+    } while (i < queryResult->unk70);
+    return queryResult->unk50;
 }

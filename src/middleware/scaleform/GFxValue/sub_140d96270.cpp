@@ -35,7 +35,8 @@ extern "C" int GFxTextDocView_GetMaxVScroll(char* s);  // 140e4db20
 extern "C" int GFxTextDocView_GetVScrollOffset(char* s);  // 140e4dee0
 extern "C" void GFxTextDocView_SetVScrollOffset(char* s, unsigned int v);  // 140e50060
 
-extern "C" char sub_140d96270(GFxEditTextCharacter* self, int a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140d96270(GFxEditTextCharacter* self, int scrollDelta /* src: GUESS (medium) */) {
     if (!(((unsigned char)*(char*)&self->unk160 >> 7) & 1))
         return 0;
     Struct_140d96270* unk118 = (Struct_140d96270*)self->unk118;
@@ -46,15 +47,15 @@ extern "C" char sub_140d96270(GFxEditTextCharacter* self, int a2) {
         unk180 = (Struct_140d96270_v4*)(((Struct_140d96270_unk110*)self->unk110)->unk70 >> 5);
     if (!((unsigned long long)unk180 & 1))
         return 0;
-    int newOffset = GFxTextDocView_GetVScrollOffset((char*)unk118) - a2;
+    int newOffset = GFxTextDocView_GetVScrollOffset((char*)unk118) - scrollDelta;
     int maxVScroll = 0;
     if (newOffset >= 0)
         maxVScroll = newOffset;
     if (maxVScroll > GFxTextDocView_GetMaxVScroll((char*)self->unk118))
         maxVScroll = GFxTextDocView_GetMaxVScroll((char*)self->unk118);
     GFxTextDocView_SetVScrollOffset((char*)self->unk118, maxVScroll);
-    Struct_140d96270_v7* v7 = (Struct_140d96270_v7*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
-    if (v7)
-        v7->unk25E0 |= 0x400u;
+    Struct_140d96270_v7* movieRoot = (Struct_140d96270_v7*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
+    if (movieRoot)
+        movieRoot->unk25E0 |= 0x400u;
     return 1;
 }

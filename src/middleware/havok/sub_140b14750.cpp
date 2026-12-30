@@ -19,12 +19,12 @@ extern "C" char DAT_1419de6c8[];
 extern "C" char DAT_1419e1158[];
 
 // hkbMoveCharacterModifier copy constructor: base copy, copy flag byte and 16-byte block, reset +0x60.
-extern "C" void* sub_140b14750(hkbMoveCharacterModifier* a1, Struct_140b14750_that* that /* name src: FO4_PDB */) {
-    hkbNode_ctor((void**)a1, (char*)that);
-    (*(void**)a1) = hkbModifier_vftable;
-    *(char*)&a1->enable = that->unk48;
-    (*(void**)a1) = hkbMoveCharacterModifier_vftable;
-    (*(__m128*)(unsigned char*)&a1->offsetPerSecondMS) = *(__m128*)&that->unk50;
-    *(int*)&a1->timeSinceLastModify = 0;
-    return a1;
+extern "C" void* sub_140b14750(hkbMoveCharacterModifier* self /* src: GUESS (high) */, Struct_140b14750_that* that /* name src: FO4_PDB */) {
+    hkbNode_ctor((void**)self, (char*)that);
+    (*(void**)self) = hkbModifier_vftable;
+    *(char*)&self->enable = that->unk48;
+    (*(void**)self) = hkbMoveCharacterModifier_vftable;
+    (*(__m128*)(unsigned char*)&self->offsetPerSecondMS) = *(__m128*)&that->unk50;
+    *(int*)&self->timeSinceLastModify = 0;
+    return self;
 }

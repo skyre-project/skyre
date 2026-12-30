@@ -42,6 +42,7 @@ struct FunctorPair {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14141cac0(Struct_14141cac0_a1* self /* src: GUESS (medium) */) {
     Struct_14141cac0_v2* result = (Struct_14141cac0_v2*)g_bnet_ModDetails_dtor_pItem(0x340);
     result->unk00 = off_141B12E48;
@@ -57,8 +58,8 @@ extern "C" void* sub_14141cac0(Struct_14141cac0_a1* self /* src: GUESS (medium) 
             FunctorPair functorPair;
             typedef long long* (*MoveFn)(void*, FunctorPair*, char*, uint32_t);
             MoveFn fn = *(MoveFn*)(*(char**)sourceCallable + 0x18);
-            long long* v5 = fn(sourceCallable, &functorPair, (char*)&result->unk18, 0x60);
-            bnet_std_Functional_assign_1d8f0(dst_func, v5);
+            long long* movedCallable = fn(sourceCallable, &functorPair, (char*)&result->unk18, 0x60);
+            bnet_std_Functional_assign_1d8f0(dst_func, movedCallable);
             if (functorPair.dtor) {
                 functorPair.dtor(functorPair.obj);
             }

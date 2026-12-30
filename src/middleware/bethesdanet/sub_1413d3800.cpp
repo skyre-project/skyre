@@ -79,7 +79,7 @@ struct Struct_1413d3800_v11 {
 static_assert(sizeof(Struct_1413d3800_v11) == 0xA8, "Struct_1413d3800_v11 layout");
 }
 extern "C" char DAT_141aed450[];
-extern "C" void FixedString_Assign_OrWarn_d4f30(void* self, void* a2);  // 1413d4f30
+extern "C" void FixedString_Assign_OrWarn_d4f30(void* self, void* text);  // 1413d4f30
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void bnet_RequestBuffers_ctor(void* self);  // 1413d2cc0
 extern "C" unsigned long long bnet_StringLength(void* a);  // 14128eb90

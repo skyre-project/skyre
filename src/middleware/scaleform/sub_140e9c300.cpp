@@ -33,11 +33,11 @@ struct ByteArray {
 };
 }  // namespace
 
-extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float a2, FloatArray* a3, ByteArray* a4) {
+extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float blurRadius /* src: GUESS (medium) */, FloatArray* floatBuf /* src: GUESS (medium) */, ByteArray* byteBuf /* src: GUESS (medium) */) {
     int height = pack->height;
     int width = pack->width;
 
-    float s = (0.62f > a2) ? 0.62f : a2;
+    float s = (0.62f > blurRadius) ? 0.62f : blurRadius;
     int pad = (int)ceilf(s) + 3;
     float half_s = s * 0.5f;
 
@@ -65,8 +65,8 @@ extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float a2,
     float b2 = c2 * inv_b0;
     float b3 = c3 * inv_b0;
 
-    GArrayUnsafeBase_float_Reserve(a3, total_len, 0);
-    GArrayUnsafeBase_unsigned_char_Reserve((unsigned long long*)a4, total_len, 0);
+    GArrayUnsafeBase_float_Reserve(floatBuf, total_len, 0);
+    GArrayUnsafeBase_unsigned_char_Reserve((unsigned long long*)byteBuf, total_len, 0);
 
     for (int y = 0; y < height; ++y) {
         float w1 = 0.0f;
@@ -74,7 +74,7 @@ extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float a2,
         float w3 = 0.0f;
 
         for (long long i = 0; i < pad; ++i) {
-            a3->data[i] = 0.0f;
+            floatBuf->data[i] = 0.0f;
         }
 
         for (int x = 0; x < width; ++x) {
@@ -82,7 +82,7 @@ extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float a2,
             float val = (float)px * B + w1 * b1 + w2 * b2 + w3 * b3;
             w3 = w2;
             w2 = w1;
-            a3->data[pad + x] = val;
+            floatBuf->data[pad + x] = val;
             w1 = val;
         }
 
@@ -90,7 +90,7 @@ extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float a2,
             float val = w2 * b2 + w1 * b1 + w3 * b3;
             w3 = w2;
             w2 = w1;
-            a3->data[width + pad + i] = val;
+            floatBuf->data[width + pad + i] = val;
             w1 = val;
         }
 
@@ -99,16 +99,16 @@ extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float a2,
         w1 = 0.0f;
 
         for (long long i = width - 1 + 2LL * pad; i >= pad; --i) {
-            float val = B * a3->data[i] + w1 * b1 + w2 * b2 + w3 * b3;
+            float val = B * floatBuf->data[i] + w1 * b1 + w2 * b2 + w3 * b3;
             w3 = w2;
             w2 = w1;
             w1 = val;
-            a4->data[i] = (unsigned char)(int)(val + 0.5f);
+            byteBuf->data[i] = (unsigned char)(int)(val + 0.5f);
         }
 
         memcpy(
             &pack->img->pixels[(unsigned int)pack->x + (unsigned long long)(unsigned int)(pack->img->stride * (y + pack->y))],
-            &a4->data[pad],
+            &byteBuf->data[pad],
             (unsigned int)width);
     }
 }

@@ -9,6 +9,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void crt_global_delete();  // 141177a80
 
 // hkBaseObject ctor: set vtable, optional alloc-size dispatch via TLS memory manager
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkBinaryTagfileReader* sub_140c68cd0(hkBinaryTagfileReader* self, char flags) {
     *(char**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -17,14 +18,14 @@ extern "C" hkBinaryTagfileReader* sub_140c68cd0(hkBinaryTagfileReader* self, cha
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x10);
         return self;
     }
-    unsigned short v3 = self->memSizeAndFlags;
-    unsigned int v4;
-    if (v3 == 0xFFFF)
-        v4 = 0x10;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int blockBytes;
+    if (memSize == 0xFFFF)
+        blockBytes = 0x10;
     else
-        v4 = v3;
+        blockBytes = memSize;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = Value->heap;
-    mm->blockFree(self, v4);
+    mm->blockFree(self, blockBytes);
     return self;
 }

@@ -29,12 +29,13 @@ static_assert(sizeof(Struct_140c83db0_p) == 0x38, "Struct_140c83db0_p layout");
 extern "C" unsigned char hkpSphereTriangleAgent_processCollision(long long, void*, void*, long long, void*);  // 140c83ee0
 extern "C" __declspec(align(16)) unsigned char DAT_1418ea790[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140c83db0(long long a1, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, long long input /* src: GUESS (medium) */, Struct_140c83db0* output /* src: GUESS (medium) */) {
-    Struct_140c83db0_v5* v5 = (Struct_140c83db0_v5*)output->unk00;
+    Struct_140c83db0_v5* oldEnd = (Struct_140c83db0_v5*)output->unk00;
     float v6 = output->unk3030;
     unsigned char r = hkpSphereTriangleAgent_processCollision(a1, bodyA, bodyB, input, output);
-    if ((uintptr_t)v5 < (uintptr_t)output->unk00) {
-        __m128* p = (__m128*)&v5->unk10;
+    if ((uintptr_t)oldEnd < (uintptr_t)output->unk00) {
+        __m128* p = (__m128*)&oldEnd->unk10;
         do {
             __m128 x = *p;
             p[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x, x, 0xFF), x), p[-1]);

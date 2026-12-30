@@ -47,18 +47,18 @@ extern "C" void sub_140d89f20(GASFnCall* self /* src: GUESS (medium) */) {
         return;
     Struct_140d89f20_v3* characterObject = (Struct_140d89f20_v3*)self->ThisPtr;
     if (self->NArgs >= 1) {
-        char* v4 = (char*)GASFnCall_Arg((char*)self, 0);
-        unsigned int charIndex = (unsigned int)(long long)GASValue_ToNumber((Val*)v4, (char*)self->Env);
+        char* indexArgument = (char*)GASFnCall_Arg((char*)self, 0);
+        unsigned int charIndex = (unsigned int)(long long)GASValue_ToNumber((Val*)indexArgument, (char*)self->Env);
         char* p = characterObject ? (char*)&characterObject->unk80 : (char*)0x118;
-        char* v7 = *(char**)p;
+        char* docView = *(char**)p;
         float bounds[4];
         _mm_storeu_ps(bounds, _mm_setzero_ps());
-        if (Scaleform_Render_Text_DocView_GetCharBoundaries(v7, bounds, charIndex)) {
+        if (Scaleform_Render_Text_DocView_GetCharBoundaries(docView, bounds, charIndex)) {
             char* contextHeap = *(char**)&self->Env->StringContext_pContext->pHeap;
-            char* v9 = (*(char* (**)(void*, int))(*(char**)contextHeap + 0x50))(contextHeap, 0x68);
+            char* rectMemory = (*(char* (**)(void*, int))(*(char**)contextHeap + 0x50))(contextHeap, 0x68);
             Struct_140d89f20_v10* rectangleObject;
-            if (v9)
-                rectangleObject = (Struct_140d89f20_v10*)GASRectangleObject_ctor(v9, (char*)self->Env);
+            if (rectMemory)
+                rectangleObject = (Struct_140d89f20_v10*)GASRectangleObject_ctor(rectMemory, (char*)self->Env);
             else
                 rectangleObject = 0;
             char* environment = (char*)self->Env;

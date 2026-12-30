@@ -156,8 +156,9 @@ struct OutEntry {
 
 }  // namespace
 
-extern "C" void sub_140ad42b0(Struct_140ad42b0* a1, void** a2, void* skeleton /* src: GUESS (low) */) {
-    Struct_140ad5030* root = (Struct_140ad5030*)*a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ad42b0(Struct_140ad42b0* self /* src: GUESS (medium) */, void** context /* src: GUESS (medium) */, void* skeleton /* src: GUESS (low) */) {
+    Struct_140ad5030* root = (Struct_140ad5030*)*context;
     float scale = ((Struct_140ad42b0_unk88*)root->unk88)->unk20;
     float mul = 1.0f;
     if (BSIFootIkRaycastInterfaceDB_pInstanceS) {
@@ -165,7 +166,7 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* a1, void** a2, void* skeleton /*
     }
     scale *= mul;
 
-    Struct_140ad42b0_sub50* sub50 = (Struct_140ad42b0_sub50*)*(char**)&((Struct_140ad5030*)(*a2))->unk50;
+    Struct_140ad42b0_sub50* sub50 = (Struct_140ad42b0_sub50*)*(char**)&((Struct_140ad5030*)(*context))->unk50;
     Struct_140ad42b0_sub40* sub40 = sub50->unk40;
     DataDesc* desc = (DataDesc*)sub40->unk88;
     int64_t count = desc->count;
@@ -189,10 +190,10 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* a1, void** a2, void* skeleton /*
             if (i0 >= 0 && i1 >= 0 && i2 >= 0) {
                 cinfo.field_00 = skeleton;
                 cinfo.vec_10 = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk10[0];
-                __m128 v20 = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk20[0];
-                cinfo.vec_20 = v20;
-                cinfo.vec_30 = *hkbContext_getWorldUpWS(a2);
-                Struct_140ad5030* r = (Struct_140ad5030*)*a2;
+                __m128 offsetVec = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk20[0];
+                cinfo.vec_20 = offsetVec;
+                cinfo.vec_30 = *hkbContext_getWorldUpWS(context);
+                Struct_140ad5030* r = (Struct_140ad5030*)*context;
                 Struct_140ad42b0_s50* s50 = (Struct_140ad42b0_s50*)r->unk50;
                 Struct_140ad42b0_s40* s40 = s50->unk40;
                 cinfo.vec_40 = *(__m128*)&s40->unk30;
@@ -217,8 +218,8 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* a1, void** a2, void* skeleton /*
                 mem->memSizeAndFlags = 0xF0;
                 void* created = hkaFootPlacementIkSolver_ctor(mem, &cinfo);
 
-                ((Struct_140ad42b0_unk10*)((char*)a1->unk10 + outOff))->unk20 = created;
-                *(__m128*)((char*)a1->unk10 + outOff) = _mm_setzero_ps();
+                ((Struct_140ad42b0_unk10*)((char*)self->unk10 + outOff))->unk20 = created;
+                *(__m128*)((char*)self->unk10 + outOff) = _mm_setzero_ps();
             }
 
             inOff += 0x60;
@@ -227,5 +228,5 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* a1, void** a2, void* skeleton /*
         } while (rem != 0);
     }
 
-    a1->unk48 = 1;
+    self->unk48 = 1;
 }

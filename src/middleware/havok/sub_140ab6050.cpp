@@ -6,13 +6,14 @@ extern "C" long long hkMemoryTrack_clear(void* self);  // 140ab60b0
 extern "C" char DAT_1420bce08[];
 
 // Clears a buffer object: frees its storage via vtable slot 4 when count >= 0, then resets fields.
-extern "C" long long sub_140ab6050(hkMemoryTrack* a1) {
-    hkMemoryTrack* self = a1;
-    long long result = hkMemoryTrack_clear(a1);
-    int v3 = self->sectors.capacityAndFlags;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140ab6050(hkMemoryTrack* track /* src: GUESS (high) */) {
+    hkMemoryTrack* self = track;
+    long long result = hkMemoryTrack_clear(track);
+    int capacity = self->sectors.capacityAndFlags;
     self->sectors.size = 0;
-    if (v3 >= 0) {
-        unsigned n = ((unsigned)v3 & 0x3fffffffu) << 3;
+    if (capacity >= 0) {
+        unsigned n = ((unsigned)capacity & 0x3fffffffu) << 3;
         result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->sectors.data, n);
     }

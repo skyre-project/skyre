@@ -35,7 +35,7 @@ struct Struct_140b3c8d0_tbl {
 };
 static_assert(sizeof(Struct_140b3c8d0_tbl) == 0x30, "Struct_140b3c8d0_tbl layout");
 }
-extern "C" void* sub_140b3c8d0(Struct_140b3c8d0_a1* input /* src: GUESS (medium) */, unsigned char* statusFlags /* src: GUESS (medium) */, long long* a3) {
+extern "C" void* sub_140b3c8d0(Struct_140b3c8d0_a1* input /* src: GUESS (medium) */, unsigned char* statusFlags /* src: GUESS (medium) */, long long* resultSlot /* src: GUESS (low) */) {
     *statusFlags &= 8u;
     *statusFlags |= 6u;
     Struct_140b3c8d0_tbl* tbl = (Struct_140b3c8d0_tbl*)input->unk18;
@@ -50,7 +50,7 @@ extern "C" void* sub_140b3c8d0(Struct_140b3c8d0_a1* input /* src: GUESS (medium)
     unsigned char kind = *(unsigned char*)(unk6B0 + 0x20 * typeA + (long long)*(int*)(*(char**)unk08 + 0x18));
     typedef long long (*Handler)(void*, void*, void*, void*);
     Handler fn = *(Handler*)((char*)dispatcher + 0x28 * (unsigned long long)kind + 0xAB0);
-    *a3 = fn(unk00, unk08, tbl, unk20);
+    *resultSlot = fn(unk00, unk08, tbl, unk20);
     statusFlags[2] = 0xFF;
-    return a3 + 2;
+    return resultSlot + 2;
 }

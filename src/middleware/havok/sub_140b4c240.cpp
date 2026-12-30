@@ -12,24 +12,25 @@ extern "C" char DAT_1420bce08[];
 
 struct Opaque_140b4c240_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b4c240_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void** sub_140b4c240(hkpWorldObject* a1, Opaque_140b4c240_a2* a2, void* a3, Opaque_140b4c240_a4* a4) {
-    hkpWorldObject* const self_ = a1;
-    hkpWorldObject* self = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_140b4c240(hkpWorldObject* worldRef /* src: GUESS (medium) */, Opaque_140b4c240_a2* a2, void* a3, Opaque_140b4c240_a4* a4) {
+    hkpWorldObject* const self_ = worldRef;
+    hkpWorldObject* self = worldRef;
     *(void**)self = hkpWorldObject_vftable;
     hkpShape* c = self->collidable.shape;
     if (c)
         hkReferencedObject_RemoveReference((RefObj*)c);
-    int v6 = self_->properties.capacityAndFlags;
+    int propCap = self_->properties.capacityAndFlags;
     self_->properties.size = 0;
-    if (v6 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self_->properties.data, (((unsigned int)v6) & 0x3fffffffu) << 4);
+    if (propCap >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self_->properties.data, (((unsigned int)propCap) & 0x3fffffffu) << 4);
     self_->properties.data = 0;
     self_->properties.capacityAndFlags = 0x80000000;
-    hkStringPtr_dtor(&self->name, a2, v6, a4);
-    int v7 = self->collidable.collisionEntries.capacityAndFlags;
+    hkStringPtr_dtor(&self->name, a2, propCap, a4);
+    int collCap = self->collidable.collisionEntries.capacityAndFlags;
     self->collidable.collisionEntries.size = 0;
-    if (v7 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->collidable.collisionEntries.data, (((unsigned int)v7) & 0x3fffffffu) << 4);
+    if (collCap >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->collidable.collisionEntries.data, (((unsigned int)collCap) & 0x3fffffffu) << 4);
     self->collidable.collisionEntries.data = 0;
     self->collidable.collisionEntries.capacityAndFlags = 0x80000000;
     *(void**)self = hkBaseObject_vftable;

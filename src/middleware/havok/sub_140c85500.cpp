@@ -67,7 +67,8 @@ extern "C" char DAT_1419c09c0[];
 // positions 2 and 4 are floats (xmm1/xmm3): the two capsule radii (*(float*)(shape+0x20))
 extern "C" void hkCollideCapsuleUtilCapsVsTri(void*, float, void*, float, void*, float, unsigned int, void*, unsigned long long);  // 140c94b90
 
-extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* a1, hkpCdBody* a2, __m128** a3, hkpCollisionInput* a4, long long a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* agent /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, __m128** bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, long long output /* src: GUESS (medium) */) {
     Struct_140c85500_value* value = (Struct_140c85500_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c85500_cur* cur = (Struct_140c85500_cur*)value->unk08;
     if ((unsigned long long)cur < value->unk18) {
@@ -76,8 +77,8 @@ extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* a1, hkpCdBody* a2, __m12
         value->unk08 = (unsigned long long)&cur->unk10;
     }
 
-    __m128* src = (__m128*)a2->motion;
-    __m128* base = (__m128*)a2->shape;
+    __m128* src = (__m128*)bodyA->motion;
+    __m128* base = (__m128*)bodyA->shape;
     __m128 m0 = src[0];
     __m128 m1 = src[1];
     __m128 m2 = src[2];
@@ -92,8 +93,8 @@ extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* a1, hkpCdBody* a2, __m12
             _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), m2), m3));
     }
 
-    __m128* mat = *a3;
-    __m128* s2 = a3[2];
+    __m128* mat = *bodyB;
+    __m128* s2 = bodyB[2];
     __m128 n0 = s2[0];
     __m128 n1 = s2[1];
     __m128 n2 = s2[2];
@@ -111,21 +112,21 @@ extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* a1, hkpCdBody* a2, __m12
     // 3 contacts x 0x20 (pos, normal|dist): sub_140c94b90 writes out+0x5c unconditionally (retail rsp+0xa0..0x100,
     // 16-aligned; it stores __m128s there). Was float[16] = 0x40 -> the callee wrote 0x20 bytes past it.
     alignas(16) float buf[24];
-    hkCollideCapsuleUtilCapsVsTri(&o1[0], ((Struct_140c85500_base*)base)->unk20, &o2[0], ((Struct_140c85500_base*)mat)->unk20, &a1->triangleCache,
-                                  a4->tolerance, 0u, buf, 0ull);
+    hkCollideCapsuleUtilCapsVsTri(&o1[0], ((Struct_140c85500_base*)base)->unk20, &o2[0], ((Struct_140c85500_base*)mat)->unk20, &agent->triangleCache,
+                                  input->tolerance, 0u, buf, 0ull);
 
     if (buf[7] < 0.0f || buf[15] < 0.0f) {
-        (*(void (**)(long long, long long*, __m128**))(*(long long*)a5 + 8))(a5, (long long*)a2, a3);
+        (*(void (**)(long long, long long*, __m128**))(*(long long*)output + 8))(output, (long long*)bodyA, bodyB);
     }
 
-    Struct_140c85500_v2* v2 = (Struct_140c85500_v2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c85500_cur2* cur2 = (Struct_140c85500_cur2*)v2->unk08;
-    void* result = v2;
-    if ((unsigned long long)cur2 < v2->unk18) {
+    Struct_140c85500_v2* endTls = (Struct_140c85500_v2*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c85500_cur2* cur2 = (Struct_140c85500_cur2*)endTls->unk08;
+    void* result = endTls;
+    if ((unsigned long long)cur2 < endTls->unk18) {
         cur2->unk00 = (unsigned long long)str_Et;
         result = (void*)__rdtsc();
         cur2->unk08 = (unsigned int)(unsigned long long)result;
-        v2->unk08 = (unsigned long long)&cur2->unk10;
+        endTls->unk08 = (unsigned long long)&cur2->unk10;
     }
     return result;
 }

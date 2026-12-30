@@ -2,15 +2,15 @@
 // sub_141461dd0: if a1[1] is set, call it with a1[0], then clear a1[0]; returns the callee result (or the null fn ptr).
 typedef void* (*FnPtr)(void*);
 
-extern "C" void* sub_141461dd0(void** a1) {
+extern "C" void* sub_141461dd0(void** self /* src: GUESS (high) */) {
     try {
-        FnPtr f = (FnPtr)a1[1];
+        FnPtr f = (FnPtr)self[1];
         if (f) {
-            void* r = f(a1[0]);
-            a1[0] = 0;
+            void* r = f(self[0]);
+            self[0] = 0;
             return r;
         } else {
-            a1[0] = 0;
+            self[0] = 0;
             return (void*)f;
         }
     } catch (...) {

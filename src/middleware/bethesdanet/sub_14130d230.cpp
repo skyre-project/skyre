@@ -40,10 +40,10 @@ extern "C" void bnet_AsyncOperation_SetResponse(char* self, char* other);  // 14
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
 extern "C" char bnet_User_ClearSession_IfSame(char* self, void** a2);  // 141306ae0
-extern "C" unsigned char bnet_Session_TestAndSetDestroyed_Locked(char* a1);  // 1413084b0
+extern "C" unsigned char bnet_Session_TestAndSetDestroyed_Locked(char* self);  // 1413084b0
 extern "C" void bnet_Session_SetAuthInfo_Locked(char* self, void** a2);  // 1413090b0
 extern "C" void DestroyObject_0f100(void*** a);  // 14130f100
-extern "C" void* bnet_StartSessionResumeTokenRequest(void* a1, char* a2, char* callback);  // 141389400
+extern "C" void* bnet_StartSessionResumeTokenRequest(void* out, char* a2, char* callback);  // 141389400
 
 extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  // 141305a30
 extern "C" void* std_shared_ptr_shared_ptr_FromAt8(void* self, void* out);  // 1413056d0
@@ -126,43 +126,44 @@ __forceinline void ReleaseRep(RefCountBase* rep) {
 
 }  // namespace
 
-extern "C" void sub_14130d230(char** a1, Struct_14130d230_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14130d230(char** self /* src: GUESS (medium) */, Struct_14130d230_a2* info /* src: GUESS (medium) */) {
     Struct_14130d230_ctx* ctx = (Struct_14130d230_ctx*)*(char**)(bnet_GetGlobalContext() + 0x1A70);
     if (ctx->unkB571) {
         return;
     }
 
-    if (a2->unk18 != 0) {
-        char* obj = *(char**)(*a1 + 0x148);
+    if (info->unk18 != 0) {
+        char* obj = *(char**)(*self + 0x148);
         if (!(*(uint64_t (**)(char*))(*(uint64_t*)obj + 0x10))(obj)) {
-            *(uint64_t*)(*(char**)(*a1 + 0x148) + 0x88) = a2->unk18;
-            bnet_AsyncOperation_SetResponse(*(char**)(*a1 + 0x148), (char*)&a2->unk20);
+            *(uint64_t*)(*(char**)(*self + 0x148) + 0x88) = info->unk18;
+            bnet_AsyncOperation_SetResponse(*(char**)(*self + 0x148), (char*)&info->unk20);
         }
 
         SharedPtr sp1;
-        SharedPtr* p1 = (SharedPtr*)std_shared_ptr_shared_ptr_FromAt18(a1 + 1, &sp1);
-        bnet_Session_TestAndSetDestroyed_Locked(p1->ptr);
+        SharedPtr* sessionHandle = (SharedPtr*)std_shared_ptr_shared_ptr_FromAt18(self + 1, &sp1);
+        bnet_Session_TestAndSetDestroyed_Locked(sessionHandle->ptr);
         ReleaseRep(sp1.rep);
 
         SharedPtr sp2;
         SharedPtr sp3;
-        void** p2 = (void**)std_shared_ptr_shared_ptr_FromAt18(a1 + 1, &sp2);
-        SharedPtr* p3 = (SharedPtr*)std_shared_ptr_shared_ptr_FromAt8(a1 + 1, &sp3);
-        bnet_User_ClearSession_IfSame(p3->ptr, p2);
+        void** sessionCopy = (void**)std_shared_ptr_shared_ptr_FromAt18(self + 1, &sp2);
+        SharedPtr* userHandle = (SharedPtr*)std_shared_ptr_shared_ptr_FromAt8(self + 1, &sp3);
+        bnet_User_ClearSession_IfSame(userHandle->ptr, sessionCopy);
         ReleaseRep(sp3.rep);
 
-        _InterlockedExchangeAdd((volatile long*)(*a1 + 0x168), -1);
-        Struct_14130d230_base* base = (Struct_14130d230_base*)*a1;
+        _InterlockedExchangeAdd((volatile long*)(*self + 0x168), -1);
+        Struct_14130d230_base* base = (Struct_14130d230_base*)*self;
         base->unk160 = base->unk164 + base->unk160;
     } else {
         SharedPtr sp4;
-        SharedPtr* p4 = (SharedPtr*)std_shared_ptr_shared_ptr_FromAt18(a1 + 1, &sp4);
-        bnet_Session_SetAuthInfo_Locked(p4->ptr, (void**)&a2->unk08);
+        SharedPtr* authHandle = (SharedPtr*)std_shared_ptr_shared_ptr_FromAt18(self + 1, &sp4);
+        bnet_Session_SetAuthInfo_Locked(authHandle->ptr, (void**)&info->unk08);
         ReleaseRep(sp4.rep);
 
         ClosureObj c1;
-        c1.f00 = *a1;
-        bnet_Operation_Operation_Copy(&c1.inner, a1 + 1);
+        c1.f00 = *self;
+        bnet_Operation_Operation_Copy(&c1.inner, self + 1);
 
         BigVisitor vis;
         vis.vftable = vtbl_141ae9218;
@@ -217,9 +218,9 @@ extern "C" void sub_14130d230(char** a1, Struct_14130d230_a2* a2) {
         vis.vftable = vtbl_141ae9230;
 
         SharedPtr sp5;
-        char* p5 = (char*)std_shared_ptr_shared_ptr_FromAt18(a1 + 1, &sp5);
+        char* resumeSession = (char*)std_shared_ptr_shared_ptr_FromAt18(self + 1, &sp5);
         char tmp27[48];
-        bnet_StartSessionResumeTokenRequest(tmp27, p5, (char*)&vis);
+        bnet_StartSessionResumeTokenRequest(tmp27, resumeSession, (char*)&vis);
         std_shared_ptr_dtor_81f80(tmp27);
 
         if (vis.f80) {

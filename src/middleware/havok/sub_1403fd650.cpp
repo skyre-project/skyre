@@ -61,6 +61,7 @@ struct TagScope {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_1403fd650() {
     TagScope tag(0x2f);
     HavokSystem_Init(g_tls_index);
@@ -73,8 +74,8 @@ extern "C" void sub_1403fd650() {
         RefCountedObject_Release(hkSingleton_hkError_s_instance);
     hkSingleton_hkError_s_instance = s;
 
-    hkMemoryRouter* v2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Struct_1403fd650_q* q = (Struct_1403fd650_q*)v2->heap->blockAlloc(0x10);
+    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Struct_1403fd650_q* q = (Struct_1403fd650_q*)router->heap->blockAlloc(0x10);
     q->unk08 = 0x1ffff;
     q->unk00 = HavokStreambufFactory_vftable;
     if (hkSingleton_hkFileSystem_s_instance)

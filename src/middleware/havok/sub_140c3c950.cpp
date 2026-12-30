@@ -65,19 +65,19 @@ extern "C" long long hkNativePackfileUtils_ApplyGlobalFixups(int* a1, char* a2, 
 extern "C" void sub_140c3d680(char* a1, char* a2, int a3, char* a4, char* a5, int a6, int a7);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, int a2, Struct_140c3c950_a3* a3, int a4, void* a5) {
+extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, int a2, Struct_140c3c950_a3* outBuf /* src: GUESS (low) */, int totalSize /* src: GUESS (low) */, void* a5) {
     char* unk40 = (char*)((Struct_140c3c950_a1*)object)->unk40;
     if (object->unk14 <= 0)
         unk40 = nullptr;
 
-    Struct_140c3c950_v8* unk18 = (Struct_140c3c950_v8*)&a3->unk18;
-    a3->unk00 = 0xD5109142u;
+    Struct_140c3c950_v8* unk18 = (Struct_140c3c950_v8*)&outBuf->unk18;
+    outBuf->unk00 = 0xD5109142u;
 
     if (unk18 != nullptr) {
         int count = object->unk14;
         unk18->unk08 = count;
         unk18->unk0C = count | 0x80000000;
-        unk18->unk00 = &a3->unk30;
+        unk18->unk00 = &outBuf->unk30;
     }
 
     int count = object->unk14;
@@ -88,16 +88,16 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
         do {
             Struct_140c3c950_v15* dstHdr = (Struct_140c3c950_v15*)((char*)unk18->unk00 + off);
             char* item = (char*)&((hkPackfileSectionHeader*)unk40)[index];
-            sub_140c3d680(item, (char*)dstHdr, sum, (char*)object, (char*)a3, a2, a4);
+            sub_140c3d680(item, (char*)dstHdr, sum, (char*)object, (char*)outBuf, a2, totalSize);
             if (index == object->unk18)
-                a3->unk04 = sum + object->unk1C;
-            hkNativePackfileUtils_ApplyLocalFixups(item, (char*)dstHdr, sum, (char*)object, (char*)a3);
+                outBuf->unk04 = sum + object->unk1C;
+            hkNativePackfileUtils_ApplyLocalFixups(item, (char*)dstHdr, sum, (char*)object, (char*)outBuf);
             sum += dstHdr->unk2C;
             ++index;
-            unk18 = (Struct_140c3c950_v8*)&a3->unk18;
+            unk18 = (Struct_140c3c950_v8*)&outBuf->unk18;
             off += 0x30;
         } while (index < object->unk14);
-        unk18 = (Struct_140c3c950_v8*)&a3->unk18;
+        unk18 = (Struct_140c3c950_v8*)&outBuf->unk18;
     }
 
     int innerIndex = 0;
@@ -107,27 +107,27 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
             int* item = (int*)(unk40 + off);
             if (item[8] != item[7]) {
                 char* base = (char*)unk18->unk00;
-                FixupGlobalReferences(item, (char*)&((hkPackfileSectionHeader*)base)[innerIndex], (char*)object, (long long)a3, base);
+                FixupGlobalReferences(item, (char*)&((hkPackfileSectionHeader*)base)[innerIndex], (char*)object, (long long)outBuf, base);
             }
             ++innerIndex;
             off += 0x30;
         } while (innerIndex < object->unk14);
     }
 
-    Struct_140c3c950_v_arr* v_arr = (Struct_140c3c950_v_arr*)&a3->unk08;
+    Struct_140c3c950_v_arr* v_arr = (Struct_140c3c950_v_arr*)&outBuf->unk08;
     if (v_arr != nullptr) {
         v_arr->unk08 = 0;
-        v_arr->unk00 = (char*)a3 + sum;
-        v_arr->unk0C = (a4 - sum) | 0x80000000;
+        v_arr->unk00 = (char*)outBuf + sum;
+        v_arr->unk0C = (totalSize - sum) | 0x80000000;
     }
 
-    void* v18 = a5;
+    void* typeRegistry = a5;
     if (!a5) {
         void* singleton = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-        v18 = (*(void* (**)(void*))(*(char**)singleton + 0x18))(singleton);
+        typeRegistry = (*(void* (**)(void*))(*(char**)singleton + 0x18))(singleton);
     }
 
-    a3->unk28 = nullptr;
+    outBuf->unk28 = nullptr;
     int idx = 0;
     if (object->unk14 > 0) {
         intptr_t off = 0;
@@ -135,12 +135,12 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
             int* item = (int*)(unk40 + off);
             if (item[9] != item[8]) {
                 char* base = (char*)unk18->unk00;
-                hkNativePackfileUtils_ApplyGlobalFixups(item, (char*)&((hkPackfileSectionHeader*)base)[idx], (char*)object, (char*)a3, base, (char*)v_arr, v18);
+                hkNativePackfileUtils_ApplyGlobalFixups(item, (char*)&((hkPackfileSectionHeader*)base)[idx], (char*)object, (char*)outBuf, base, (char*)v_arr, typeRegistry);
             }
             ++idx;
             off += 0x30;
         } while (idx < object->unk14);
     }
 
-    return (char*)a3 + a3->unk04;
+    return (char*)outBuf + outBuf->unk04;
 }

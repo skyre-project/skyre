@@ -100,7 +100,7 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, void* c, void* d);  // 140d0dd80
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* env);  // 140d0df40
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
 extern "C" void GASEnvironment_LogScriptError(char* self, const char* pfmt, ...);  // 140d2b910
 extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
@@ -184,13 +184,14 @@ __forceinline void DestroyFuncRef(FuncRef& fr) {
 
 }  // namespace
 
-extern "C" void sub_140d68190(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 7)) {
-        GASFnCall_ThisPtrError((char*)a1, "Array", nullptr, nullptr);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 7)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Array", nullptr, nullptr);
         return;
     }
 
-    char* obj = (char*)(*(int64_t*)&a1->ThisPtr);
+    char* obj = (char*)(*(int64_t*)&fnCall->ThisPtr);
     int i = 1;
     Struct_140d68190_self* self = (Struct_140d68190_self*)(obj ? (obj - 0x20) : nullptr);
     int flags = 0;
@@ -201,30 +202,30 @@ extern "C" void sub_140d68190(GASFnCall* a1) {
     fnRef.local = nullptr;
     fnRef.flags = 0;
 
-    if (a1->NArgs >= 1) {
-        unsigned char argType = *(unsigned char*)GASFnCall_Arg(a1, 0);
+    if (fnCall->NArgs >= 1) {
+        unsigned char argType = *(unsigned char*)GASFnCall_Arg(fnCall, 0);
         if (argType == 8 || argType == 11) {
-            char* arg0 = GASFnCall_Arg(a1, 0);
+            char* sortArgument = GASFnCall_Arg(fnCall, 0);
             FuncRef tmpRef;
-            long long* res = GASValue_ToFunction(arg0, (long long*)&tmpRef, a1->Env);
+            long long* res = GASValue_ToFunction(sortArgument, (long long*)&tmpRef, fnCall->Env);
             GASFunctionRefBase_Assign((long long*)&fnRef, res);
             DestroyFuncRef(tmpRef);
         } else {
-            Val* arg0 = (Val*)GASFnCall_Arg(a1, 0);
-            flags = GASValue_ToNumber(arg0, (char*)(*(void**)&a1->Env));
+            Val* sortArgument = (Val*)GASFnCall_Arg(fnCall, 0);
+            flags = GASValue_ToNumber(sortArgument, (char*)(*(void**)&fnCall->Env));
         }
-        if (fnRef.fn && a1->NArgs >= 2) {
-            Val* arg1 = (Val*)GASFnCall_Arg(a1, 1);
-            flags = GASValue_ToNumber(arg1, (char*)(*(void**)&a1->Env));
+        if (fnRef.fn && fnCall->NArgs >= 2) {
+            Val* optionsArgument = (Val*)GASFnCall_Arg(fnCall, 1);
+            flags = GASValue_ToNumber(optionsArgument, (char*)(*(void**)&fnCall->Env));
         }
     }
 
-    GASEnvironment* env = (GASEnvironment*)(*(void**)&a1->Env);
+    GASEnvironment* env = (GASEnvironment*)(*(void**)&fnCall->Env);
     GASGlobalContext* ctx = env->StringContext_pContext;
     Struct_140cf42d0* newArr = (Struct_140cf42d0*)GASEnvironment_OperatorNew_2c5e0(env, (char*)(void*)ctx->pGlobal, ((Struct_140d68190_ctx*)ctx)->unk20, 0, 0xFFFFFFFF);
     if (newArr) {
         Struct_140d68190_fn* fn = (Struct_140d68190_fn*)fnRef.fn;
-        char* envPtr = (char*)(*(void**)&a1->Env);
+        char* envPtr = (char*)(*(void**)&fnCall->Env);
         char* logPtr = (char*)self->unk68;
 
         SortFunctor sf;
@@ -261,7 +262,7 @@ extern "C" void sub_140d68190(GASFnCall* a1) {
                 } while (idx < self->unk78);
             }
             if (!G_QuickSortSlicedSafe_GArray_IndexedValue_GASArraySortOnFunctor(&pairs, 0, count, &sf)) {
-                GASEnvironment_LogScriptError((char*)(*(void**)&a1->Env), "Error at Array.sort: sorting failed, check your sort functor\n");
+                GASEnvironment_LogScriptError((char*)(*(void**)&fnCall->Env), "Error at Array.sort: sorting failed, check your sort functor\n");
             }
             ArrayPair* pData = (ArrayPair*)pairs.data;
             if (flags & 4) {
@@ -274,7 +275,7 @@ extern "C" void sub_140d68190(GASFnCall* a1) {
                         if (k >= sz)
                             goto INDEXED_POPULATE;
                     }
-                    Struct_140d68190_retVal* retVal = (Struct_140d68190_retVal*)(*(int64_t*)&a1->Result);
+                    Struct_140d68190_retVal* retVal = (Struct_140d68190_retVal*)(*(int64_t*)&fnCall->Result);
                     if (*(unsigned char*)retVal >= 5u)
                         GASValue_DropRefs((unsigned char*)retVal);
                     *(unsigned char*)retVal = 4;
@@ -293,8 +294,8 @@ extern "C" void sub_140d68190(GASFnCall* a1) {
                     GasVal v;
                     v.type = 4;
                     v.val = curIdx;
-                    int allocTag = 0x143;
-                    char* mem = (char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, newArr, 0x20, &allocTag);
+                    int statId = 0x143;
+                    char* mem = (char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, newArr, 0x20, &statId);
                     void* newVal = mem ? GASValue_ctor_0b700(mem, (char*)&v) : nullptr;
                     uint64_t oldSz = newArr->unk78;
                     uint64_t oldCap = newArr->unk80;
@@ -319,7 +320,7 @@ extern "C" void sub_140d68190(GASFnCall* a1) {
                     ++cur;
                 } while (j < self->unk78);
             }
-            GASValue_SetAsObject((char*)(*(int64_t*)&a1->Result), (char*)newArr);
+            GASValue_SetAsObject((char*)(*(int64_t*)&fnCall->Result), (char*)newArr);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, pairs.data);
         } else {
             GASArrayObject_ShallowCopyFrom((char*)newArr, (char*)self);
@@ -350,7 +351,7 @@ extern "C" void sub_140d68190(GASFnCall* a1) {
                 bool ok = QuickSortPointerArray_6a410(&slice, 0, sz, cmp);
                 GASArraySortFunctor_dtor((char*)&sfCopy);
                 if (!ok) {
-                    GASEnvironment_LogScriptError((char*)(*(void**)&a1->Env), "Error at Array.sort: sorting failed, check your sort functor\n");
+                    GASEnvironment_LogScriptError((char*)(*(void**)&fnCall->Env), "Error at Array.sort: sorting failed, check your sort functor\n");
                 }
             }
             bool dupFound = false;
@@ -366,7 +367,7 @@ extern "C" void sub_140d68190(GASFnCall* a1) {
             }
         CHECK_DUP:
             if (dupFound) {
-                Struct_140d68190_retVal* retVal = (Struct_140d68190_retVal*)(*(int64_t*)&a1->Result);
+                Struct_140d68190_retVal* retVal = (Struct_140d68190_retVal*)(*(int64_t*)&fnCall->Result);
                 if (*(unsigned char*)retVal >= 5u)
                     GASValue_DropRefs((unsigned char*)retVal);
                 *(unsigned char*)retVal = 4;
@@ -375,7 +376,7 @@ extern "C" void sub_140d68190(GASFnCall* a1) {
             } else {
                 GASArrayObject_ShallowCopyFrom((char*)self, (char*)newArr);
                 GArrayData_Resize_6d620((long long*)&newArr->unk70, 0);
-                GASValue_SetAsObject((char*)(*(int64_t*)&a1->Result), (char*)self);
+                GASValue_SetAsObject((char*)(*(int64_t*)&fnCall->Result), (char*)self);
             }
         }
     CLEANUP_SF:

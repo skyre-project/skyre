@@ -51,7 +51,7 @@ struct Struct_140dbf730_a1 {
 };
 static_assert(sizeof(Struct_140dbf730_a1) == 0xA8, "Struct_140dbf730_a1 layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* collector);  // 140d0fbb0
+extern "C" void GASObject_ForEachChild_GC(long long owner, GRefCountCollector_323* collector);  // 140d0fbb0
 extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, long long ctx);  // 140d15850
 
 extern "C" long long sub_140dbf730(Struct_140dbf730_a1* self, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {

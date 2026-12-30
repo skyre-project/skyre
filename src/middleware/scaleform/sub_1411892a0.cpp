@@ -57,10 +57,10 @@ __forceinline long long Call50(char* self, int slot, void* p) {
 }
 }
 
-extern "C" long long sub_1411892a0(Struct_1411892a0_self_2* self, void* unusedArg /* src: GUESS (low) */, int a3, int a4) {
+extern "C" long long sub_1411892a0(Struct_1411892a0_self_2* self, void* unusedArg /* src: GUESS (low) */, int samplerRow /* src: GUESS (low) */, int samplerCol /* src: GUESS (low) */) {
     long long result;
     Call40((char*)self, 0, ((Struct_1411892a0_self_3*)self)->unk78);
-    long long off = 0x3b8 + (long long)(int)(a4 + 2 * a3) * 8;
+    long long off = 0x3b8 + (long long)(int)(samplerCol + 2 * samplerRow) * 8;
     Call50((char*)self, 0, self->unk68 + off);
     Call40((char*)self, 1, ((Struct_1411892a0_self_3*)self)->unkC8);
     Call50((char*)self, 1, self->unk68 + off);

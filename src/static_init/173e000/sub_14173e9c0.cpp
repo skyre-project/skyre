@@ -6,11 +6,12 @@ extern "C" void BSFile_Release(FileObj** pp);  // 140ebae20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* DAT_14219e7e0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14173e9c0() {
-  void* v0 = g_TES_SystemInit_ptr_2;
-  if (v0) {
-    BSFile_Release((FileObj**)v0);
-    return ((long long (*)(void*, int))operator_delete_sized)(v0, 8);
+  void* fileObj = g_TES_SystemInit_ptr_2;
+  if (fileObj) {
+    BSFile_Release((FileObj**)fileObj);
+    return ((long long (*)(void*, int))operator_delete_sized)(fileObj, 8);
   }
   long long result;
   return result;

@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140112f30_self) == 0x40, "Struct_140112f30_self layo
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" __int64 sub_140112f30(__int64 a1, void* a2) {
-    Struct_140112f30_self* self = (Struct_140112f30_self*)a2;
+extern "C" __int64 sub_140112f30(__int64 a1, void* stringNode /* src: GUESS (medium) */) {
+    Struct_140112f30_self* self = (Struct_140112f30_self*)stringNode;
     unsigned long long cap = self->unk38;
     if (cap >= 0x10) {
         char* p = self->unk20;

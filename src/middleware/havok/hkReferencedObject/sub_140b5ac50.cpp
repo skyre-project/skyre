@@ -117,7 +117,7 @@ __forceinline void tt_mark(const char* name) {
 }
 }  // namespace
 
-extern "C" void sub_140b5ac50(ahkpWorld* self, clib::hkVector4f* p2, float* p3, int p4) {
+extern "C" void sub_140b5ac50(ahkpWorld* self, clib::hkVector4f* shiftVec /* src: GUESS (medium) */, float* extentDelta /* src: GUESS (medium) */, int recalcIslands /* src: GUESS (medium) */) {
     tt_mark("TtBroadphase Shift");
 
     HkArr pairs;
@@ -125,14 +125,14 @@ extern "C" void sub_140b5ac50(ahkpWorld* self, clib::hkVector4f* p2, float* p3, 
     pairs.data = 0;
     pairs.size = 0;
     void* bp = self->broadPhase;
-    (*(VShift*)(*(char**)bp + 0xB8))(bp, (unsigned long long)p2, p3, &pairs);
+    (*(VShift*)(*(char**)bp + 0xB8))(bp, (unsigned long long)shiftVec, extentDelta, &pairs);
     Struct_140b5ac50_c8* c8 = (Struct_140b5ac50_c8*)*(char**)&self->collisionInput;
     bp = self->broadPhase;
     (*(VOffs*)(*(char**)bp + 0xC0))(bp, (char*)&c8->unk30, (char*)&c8->unk40);
 
-    __m128 s = _mm_load_ps(p3);
+    __m128 s = _mm_load_ps(extentDelta);
     _mm_store_ps((float*)&self->broadPhaseExtents[0], _mm_add_ps(s, _mm_load_ps((float*)&self->broadPhaseExtents[0])));
-    _mm_store_ps(&self->broadPhaseExtents[1].x, _mm_add_ps(_mm_load_ps(&self->broadPhaseExtents[1].x), _mm_load_ps(p3)));
+    _mm_store_ps(&self->broadPhaseExtents[1].x, _mm_add_ps(_mm_load_ps(&self->broadPhaseExtents[1].x), _mm_load_ps(extentDelta)));
     ++self->criticalOperationsLockCount;
 
     Struct_140b5ac50_d0* d0 = (Struct_140b5ac50_d0*)*(char**)&self->collisionFilter;
@@ -150,15 +150,15 @@ extern "C" void sub_140b5ac50(ahkpWorld* self, clib::hkVector4f* p2, float* p3, 
             int t = (*(VType*)(*(char**)c + 0x30))(c);
             if (t != 0) {
                 if ((unsigned)(t - 1) <= 1)
-                    _mm_store_ps(&c->unk120, _mm_add_ps(_mm_load_ps(p3), _mm_load_ps(&c->unk120)));
+                    _mm_store_ps(&c->unk120, _mm_add_ps(_mm_load_ps(extentDelta), _mm_load_ps(&c->unk120)));
             } else {
-                _mm_store_ps(&c->unkF0, _mm_add_ps(_mm_load_ps(&c->unkF0), _mm_load_ps(p3)));
-                _mm_store_ps(&c->unk100, _mm_add_ps(_mm_load_ps(&c->unk100), _mm_load_ps(p3)));
+                _mm_store_ps(&c->unkF0, _mm_add_ps(_mm_load_ps(&c->unkF0), _mm_load_ps(extentDelta)));
+                _mm_store_ps(&c->unk100, _mm_add_ps(_mm_load_ps(&c->unk100), _mm_load_ps(extentDelta)));
             }
         }
     }
 
-    if (p4 == 0) {
+    if (recalcIslands == 0) {
         char* fixedIsland = (char*)self->fixedIsland;
         int n = self->activeSimulationIslands.size + 1 + self->inactiveSimulationIslands.size;
         HkArr ents;

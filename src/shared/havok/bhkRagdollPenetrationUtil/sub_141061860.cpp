@@ -75,7 +75,7 @@ struct Struct_141061860_group {
 static_assert(sizeof(Struct_141061860_group) == 0x120, "Struct_141061860_group layout");
 }
 struct IAllocatorFunctor;
-extern "C" void* hkpConstraintInstance_isEnabled(void* p1, unsigned char* p2);  // 140b642c0
+extern "C" void* hkpConstraintInstance_isEnabled(void* constr, unsigned char* outFlag);  // 140b642c0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0

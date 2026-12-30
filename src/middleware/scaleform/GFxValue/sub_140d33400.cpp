@@ -66,6 +66,7 @@ struct Frame {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d33400(GFxSprite* self, GString* ppath) {
     GFxSprite* parent = self->pParent;
     if (parent) {
@@ -91,14 +92,14 @@ extern "C" long long sub_140d33400(GFxSprite* self, GString* ppath) {
             unsigned long long& unk1E0 = ((Struct_140d33400_v15*)f.v15)->unk1E0;
             unsigned long long& unk3E8 = ((Struct_140d33400_v15*)f.v15)->unk3E8;
             unsigned long long& unk3F0 = ((Struct_140d33400_v15*)f.v15)->unk3F0;
-            long long v9;
+            long long fmtStorage;
             if (unk3F0 < 0x60) {
                 long long heap = unk1E0;
                 if (!unk1E0)
                     heap = GMemory_pGlobalHeap;
-                v9 = (*(long long (**)(long long, long long, long long))(*(long long*)heap + 0x48))(heap, 0x60, 8);
+                fmtStorage = (*(long long (**)(long long, long long, long long))(*(long long*)heap + 0x48))(heap, 0x60, 8);
             } else {
-                v9 = unk3E8;
+                fmtStorage = unk3E8;
                 unk3E8 = ((unk3E8 + 0x5F) & 0xFFFFFFFFFFFFFFF8ULL) + 8;
                 unsigned long long usedBytes = unk3E8 - (unsigned long long)&unk1E0 - 8;
                 if (usedBytes >= 0x200)
@@ -107,8 +108,8 @@ extern "C" long long sub_140d33400(GFxSprite* self, GString* ppath) {
                     unk3F0 = 0x200 - usedBytes;
             }
             long long formatter;
-            if (v9)
-                formatter = GLongFormatter_GLongFormatter_Int((char*)v9, f.v15, level);
+            if (fmtStorage)
+                formatter = GLongFormatter_GLongFormatter_Int((char*)fmtStorage, f.v15, level);
             else
                 formatter = 0;
             GMsgFormat_AddFormatter(f.v15, (char*)formatter, 1);

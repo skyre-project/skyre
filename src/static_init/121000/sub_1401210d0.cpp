@@ -19,13 +19,13 @@ static_assert(sizeof(Struct_1401210d0_p) == 0xC, "Struct_1401210d0_p layout");
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 
-extern "C" void sub_1401210d0(void** a1) {
+extern "C" void sub_1401210d0(void** refCore /* src: GUESS (medium) */) {
   try {
-    Struct_1401210d0_p* p = (Struct_1401210d0_p*)((uintptr_t)a1[2] & ~(uintptr_t)3);
+    Struct_1401210d0_p* p = (Struct_1401210d0_p*)((uintptr_t)refCore[2] & ~(uintptr_t)3);
     if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1) {
-      GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)a1[2] & ~(uintptr_t)3));
+      GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)refCore[2] & ~(uintptr_t)3));
     }
-    GRefCountImplCore_dtor_f3100(a1);
+    GRefCountImplCore_dtor_f3100(refCore);
   } catch (...) {
     throw;
   }

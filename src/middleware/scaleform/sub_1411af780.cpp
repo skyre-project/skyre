@@ -50,12 +50,12 @@ extern "C" unsigned int DAT_141ab8180;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1411af780(Struct_1411af780_self* self) {
     int v = (int)(unsigned char)self->unk25B * (int)(unsigned char)self->unk258;
-    unsigned v3;
+    unsigned rowBytes;
     if (v < 8)
-        v3 = (self->unk1D4 * (unsigned)v + 7) >> 3;
+        rowBytes = (self->unk1D4 * (unsigned)v + 7) >> 3;
     else
-        v3 = ((unsigned)v >> 3) * self->unk1D4;
-    unsigned size = v3 + 1;
+        rowBytes = ((unsigned)v >> 3) * self->unk1D4;
+    unsigned size = rowBytes + 1;
     char* p = (char*)png_malloc((char*)self, size);
     self->unk200 = p;
     *p = 0;

@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_141458c70_a2) == 0x18, "Struct_141458c70_a2 layout")
 }
 extern "C" void bnet_FixedVector_bnet_CustomData_Entry_assign(void*, void*);  // 141458b60
 
-extern "C" void* sub_141458c70(Struct_141458c70_a1* a1, Struct_141458c70_a2* a2) {
-    a1->unk08 = a2->unk08;
-    bnet_FixedVector_bnet_CustomData_Entry_assign(&a1->unk10, &a2->unk10);
-    return a1;
+extern "C" void* sub_141458c70(Struct_141458c70_a1* dest /* src: GUESS (high) */, Struct_141458c70_a2* source /* src: GUESS (high) */) {
+    dest->unk08 = source->unk08;
+    bnet_FixedVector_bnet_CustomData_Entry_assign(&dest->unk10, &source->unk10);
+    return dest;
 }

@@ -31,14 +31,15 @@ struct Pool {
 };
 }
 
-extern "C" int* sub_140abe2d0(hkTrackerTypeTreeCache* a1, int type /* name src: FO4_PDB */, char* name /* name src: FO4_PDB */, bool allocName /* name src: FO4_PDB */) {
-    char* v5 = name;
-    int* result = (int*)hkTrackerTypeTreeCache_getNamedNode((char*)a1, name);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" int* sub_140abe2d0(hkTrackerTypeTreeCache* cache /* src: GUESS (high) */, int type /* name src: FO4_PDB */, char* name /* name src: FO4_PDB */, bool allocName /* name src: FO4_PDB */) {
+    char* text = name;
+    int* result = (int*)hkTrackerTypeTreeCache_getNamedNode((char*)cache, name);
     if (result) {
         if (*result != type && type != 0x10)
             *result = type;
     } else {
-        Pool* pool = (Pool*)&a1->nodeFreeList.free;
+        Pool* pool = (Pool*)&cache->nodeFreeList.free;
         char* v8 = pool->freeList;
         if (v8) {
             --pool->count;
@@ -52,16 +53,16 @@ extern "C" int* sub_140abe2d0(hkTrackerTypeTreeCache* a1, int type /* name src: 
                 v8 = hkFreeList_addSpace((char*)pool);
             }
         }
-        Struct_140abe2d0_v9* v9;
+        Struct_140abe2d0_v9* newNode;
         if (v8)
-            v9 = (Struct_140abe2d0_v9*)hkTrackerTypeTreeNode_ctor(v8, type);
+            newNode = (Struct_140abe2d0_v9*)hkTrackerTypeTreeNode_ctor(v8, type);
         else
-            v9 = 0;
+            newNode = 0;
         if (allocName)
-            v5 = hkTrackerTypeTreeCache_newText((char*)a1, v5);
-        hkSubString_assign((char*)&v9->unk08, v5);
-        hkCachedHashMap_insert_b5b10((char*)&a1->namedTypeMap, v5, v9);
-        return (int*)v9;
+            text = hkTrackerTypeTreeCache_newText((char*)cache, text);
+        hkSubString_assign((char*)&newNode->unk08, text);
+        hkCachedHashMap_insert_b5b10((char*)&cache->namedTypeMap, text, newNode);
+        return (int*)newNode;
     }
     return result;
 }

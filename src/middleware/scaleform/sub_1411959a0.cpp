@@ -63,6 +63,7 @@ extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" int zlib_inflateInit(ZStream* strm, const char* version, int stream_size);  // 140a971a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1411959a0(Struct_1411959a0_self* a1, void* psourceFile) {
     Struct_1411959a0_self* self = a1;
     self->unk00 = GRefCountImplCore_vftable;
@@ -70,9 +71,9 @@ extern "C" void* sub_1411959a0(Struct_1411959a0_self* a1, void* psourceFile) {
     self->unk08 = 1;
     self->pImpl = 0;
     if (psourceFile && (*(unsigned char (**)(void*))(*(char**)psourceFile + 0x10))(psourceFile)) {
-        int v8 = 2;
+        int statId = 2;
         GMemoryHeap* mm = GMemory_pGlobalHeap;
-        Struct_1411959a0_v5* object = (Struct_1411959a0_v5*)mm->vtbl->AllocAutoHeap_E(mm, self, 0x1880, &v8);
+        Struct_1411959a0_v5* object = (Struct_1411959a0_v5*)mm->vtbl->AllocAutoHeap_E(mm, self, 0x1880, &statId);
         if (object) {
             object->unk00 = 0;
             RefCountImpl_AddRef(psourceFile);

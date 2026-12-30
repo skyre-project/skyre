@@ -48,12 +48,12 @@ inline void LogErr(WBuf& b, const char* fmt, bool first) {
 }
 }
 
-extern "C" void sub_1413e4c10(long long* a1, const wchar_t* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
+extern "C" void sub_1413e4c10(long long* dest /* src: GUESS (high) */, const wchar_t* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
     try {
-        a1[3] = 0;
-        char* inl = (char*)(a1 + 4);
+        dest[3] = 0;
+        char* inl = (char*)(dest + 4);
         *inl = 0;
-        a1[1] = a1[0];
+        dest[1] = dest[0];
         if (!length)
             return;
         WBuf w;
@@ -69,24 +69,24 @@ extern "C" void sub_1413e4c10(long long* a1, const wchar_t* text /* src: GUESS (
             FreeW(w);
             return;
         }
-        if (a1[2] == a1[0]) {
+        if (dest[2] == dest[0]) {
             if (n <= 0xff) {
-                unsigned long long len = a1[3];
+                unsigned long long len = dest[3];
                 if (n <= len)
                     inl[n] = 0;
                 else
                     memset(inl + len, 0, n - len + 1);
             } else {
-                FixedString_resize_68070(a1, n + 1, a1);
-                crt_memcpy_s_e53c0((char*)a1[0], a1[2] - a1[0], inl, a1[3] + 1);
+                FixedString_resize_68070(dest, n + 1, dest);
+                crt_memcpy_s_e53c0((char*)dest[0], dest[2] - dest[0], inl, dest[3] + 1);
             }
         } else {
-            FixedString_resize_68070(a1, n + 1, a1);
+            FixedString_resize_68070(dest, n + 1, dest);
         }
-        a1[3] = n;
+        dest[3] = n;
         char* dst = inl;
-        if (a1[2] != a1[0])
-            dst = (char*)a1[0];
+        if (dest[2] != dest[0])
+            dst = (char*)dest[0];
         unsigned long long r = bnet_WideToUtf8(dst, n + 1, WPtr(w), length);
         if (r == 0xFFFFFFFFFFFFFFFFull)
             LogErr(w, str_FixedStringErrorStringUtilWCharToChar_2, false);

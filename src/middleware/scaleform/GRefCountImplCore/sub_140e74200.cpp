@@ -20,8 +20,8 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3fe80[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e74200(GFxFontMap* a1) {
-    GFxFontMap* p = a1;
+extern "C" void* sub_140e74200(GFxFontMap* fontMap /* src: GUESS (high) */) {
+    GFxFontMap* p = fontMap;
     p->SType = 0x15;
     (*(void**)p) = GRefCountImplCore_vftable;
     p->RefCount = 1;
@@ -34,5 +34,5 @@ extern "C" void* sub_140e74200(GFxFontMap* a1) {
     } else {
         p->pImpl = 0;
     }
-    return a1;
+    return fontMap;
 }

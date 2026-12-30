@@ -25,8 +25,8 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long env);  // 140d0df40
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
-extern "C" void* GASEnvironment_GetCollector(void* a1);  // 140d277d0
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
+extern "C" void* GASEnvironment_GetCollector(void* environment);  // 140d277d0
 extern "C" void* GASValue_ctor_0b9a0(char* self, long long* getter, long long* setter, char* pheap, long long pCC);  // 140d0b9a0
 
 namespace {
@@ -62,46 +62,47 @@ inline void SetBool(char* a1, unsigned char v) {
 }
 }  // namespace
 
-extern "C" void sub_140d0f2c0(GASFnCall* a1) {
-    if (a1->NArgs < 2) {
-        SetBool((char*)a1, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d0f2c0(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (fnCall->NArgs < 2) {
+        SetBool((char*)fnCall, 0);
         return;
     }
-    long long env = (long long)a1->Env;
-    long long v43;  // name (interned string)
-    GASValue_ToStringImpl(GASFnCall_Arg((char*)a1, 0), &v43, env, -1, 0);
-    RefPair v35;
-    GASValue_ToFunction(GASFnCall_Arg((char*)a1, 1), &v35.first, (long long)a1->Env);
-    if (v35.first) {
-        bool few = a1->NArgs < 3;
-        RefPair v33;
-        v33.first = 0;
-        v33.second = 0;
-        v33.flags = 0;
+    long long env = (long long)fnCall->Env;
+    long long nameKey;  // name (interned string)
+    GASValue_ToStringImpl(GASFnCall_Arg((char*)fnCall, 0), &nameKey, env, -1, 0);
+    RefPair handler;
+    GASValue_ToFunction(GASFnCall_Arg((char*)fnCall, 1), &handler.first, (long long)fnCall->Env);
+    if (handler.first) {
+        bool few = fnCall->NArgs < 3;
+        RefPair scopeHandler;
+        scopeHandler.first = 0;
+        scopeHandler.second = 0;
+        scopeHandler.flags = 0;
         if (!few) {
-            unsigned char t = *(unsigned char*)GASFnCall_Arg((char*)a1, 2);
+            unsigned char t = *(unsigned char*)GASFnCall_Arg((char*)fnCall, 2);
             if (t == 8 || t == 0xb) {
-                RefPair v38;
-                long long* r = GASValue_ToFunction(GASFnCall_Arg((char*)a1, 2), &v38.first, (long long)a1->Env);
-                GASFunctionRefBase_Assign(&v33.first, r);
-                ReleasePair(v38, false);
+                RefPair scopeRef;
+                long long* r = GASValue_ToFunction(GASFnCall_Arg((char*)fnCall, 2), &scopeRef.first, (long long)fnCall->Env);
+                GASFunctionRefBase_Assign(&scopeHandler.first, r);
+                ReleasePair(scopeRef, false);
             }
         }
-        char* heap = *(char**)&a1->Env->StringContext_pContext->pHeap;
-        void* cb = GASEnvironment_GetCollector(a1->Env);
-        unsigned char v41[0x48];
-        GASValue_ctor_0b9a0((char*)v41, &v35.first, &v33.first, heap, (long long)cb);
-        char* target = (char*)a1->ThisPtr;
-        char v42 = 0;
+        char* heap = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
+        void* cb = GASEnvironment_GetCollector(fnCall->Env);
+        unsigned char propDesc[0x48];
+        GASValue_ctor_0b9a0((char*)propDesc, &handler.first, &scopeHandler.first, heap, (long long)cb);
+        char* target = (char*)fnCall->ThisPtr;
+        char handled = 0;
         (*(void (**)(char*, char*, long long*, unsigned char*, char*))(*(char**)target + 0x50))(
-            target, (char*)&a1->Env->StringContext_pContext, &v43, v41, &v42);
-        SetBool((char*)a1, 1);
-        GASValue_dtor((char*)v41);
-        ReleasePair(v33, false);
+            target, (char*)&fnCall->Env->StringContext_pContext, &nameKey, propDesc, &handled);
+        SetBool((char*)fnCall, 1);
+        GASValue_dtor((char*)propDesc);
+        ReleasePair(scopeHandler, false);
     } else {
-        SetBool((char*)a1, 0);
+        SetBool((char*)fnCall, 0);
     }
-    ReleasePair(v35, true);
-    Struct_140d0f2c0_nm* nm = (Struct_140d0f2c0_nm*)v43;
+    ReleasePair(handler, true);
+    Struct_140d0f2c0_nm* nm = (Struct_140d0f2c0_nm*)nameKey;
     if ((nm->unk10)-- == 1) GASStringNode_ReleaseNode(nm);
 }

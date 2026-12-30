@@ -10,7 +10,7 @@ extern "C" void std_string_Reallocate_grow_by_append(void* self, unsigned long l
 extern "C" void* crt_memmove(void* d, const void* s, unsigned long long n);  // 1415a97f2
 extern "C" char DAT_141b58020[];
 
-extern "C" u64* sub_140a91570(Json__FastWriter* writerPtr /* src: GUESS (medium) */, u64* a2, void* valuePtr /* src: GUESS (medium) */) {
+extern "C" u64* sub_140a91570(Json__FastWriter* writerPtr /* src: GUESS (medium) */, u64* textOut /* src: GUESS (medium) */, void* valuePtr /* src: GUESS (medium) */) {
     Json__FastWriter* const self_ = writerPtr;
     std_string_assign_0d1b0((long long*)&writerPtr->unk08, str_Empty_19, 0);
     Json_FastWriter_writeValue(writerPtr, valuePtr);
@@ -29,6 +29,6 @@ extern "C" u64* sub_140a91570(Json__FastWriter* writerPtr /* src: GUESS (medium)
             d[1] = 0;
         }
     }
-    std_string_ctor_0cbc0(a2, (u64*)&writerPtr->unk08);
-    return a2;
+    std_string_ctor_0cbc0(textOut, (u64*)&writerPtr->unk08);
+    return textOut;
 }

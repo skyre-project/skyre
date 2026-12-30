@@ -18,29 +18,29 @@ __forceinline void put4(unsigned int* o, char* a1, unsigned short v) {
     o[3] = (unsigned int)v | 0x3F000000u;
 }
 }
-// sub_140c3b1b0: expands a3 packed u16 values via table at this+0x50 into 4-dword records.
-extern "C" void sub_140c3b1b0(char* a1, unsigned short* a2, int a3, unsigned int* a4) {
-    int r = a3 - 1;
-    unsigned int* o = a4;
+// sub_140c3b1b0: expands count packed u16 values via table at this+0x50 into 4-dword records.
+extern "C" void sub_140c3b1b0(char* table /* src: GUESS (medium) */, unsigned short* packed /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, unsigned int* dwordOut /* src: GUESS (medium) */) {
+    int r = count - 1;
+    unsigned int* o = dwordOut;
     if (r >= 0) {
-        if (a3 >= 4) {
-            unsigned long long cnt = (unsigned)a3 >> 2;
+        if (count >= 4) {
+            unsigned long long cnt = (unsigned)count >> 2;
             r -= 4 * (int)cnt;
             do {
-                put4(o, a1, a2[0]);
-                put4(o + 4, a1, a2[1]);
-                put4(o + 8, a1, a2[2]);
-                put4(o + 12, a1, a2[3]);
+                put4(o, table, packed[0]);
+                put4(o + 4, table, packed[1]);
+                put4(o + 8, table, packed[2]);
+                put4(o + 12, table, packed[3]);
                 o += 0x10;
-                a2 += 4;
+                packed += 4;
                 --cnt;
             } while (cnt);
         }
         if (r >= 0) {
             do {
-                put4(o, a1, *a2);
+                put4(o, table, *packed);
                 o += 4;
-                a2 += 1;
+                packed += 1;
                 --r;
             } while (r >= 0);
         }

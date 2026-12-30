@@ -1,10 +1,10 @@
 // name: GASMovieClipObject::GetButtonEventNameMask  // src: GUESS (confidence: high) (maps a member name like onPress to its bit; callers change ButtonEventMask with it)
 #include <stdint.h>
 
-// Maps a 64-bit key at *a2 against twelve slots on *strings to a bitmask flag.
-extern "C" unsigned int sub_140d60db0(uint64_t** strings /* src: GUESS (low) */, uint64_t* a2) {
+// Maps a 64-bit key at *nameKey against twelve slots on *strings to a bitmask flag.
+extern "C" unsigned int sub_140d60db0(uint64_t** strings /* src: GUESS (low) */, uint64_t* nameKey /* src: GUESS (medium) */) {
     uint64_t* p = *strings;
-    uint64_t v = *a2;
+    uint64_t v = *nameKey;
     if (p[0x5D] == v)
         return 1;
     if (p[0x5E] == v)

@@ -68,34 +68,35 @@ extern "C" char DAT_141af8500[];
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141368f70(void** self, SP* object /* src: GUESS (low) */, Struct_141368f70_a3* filter /* src: GUESS (medium) */, const wchar_t* contentType /* src: GUESS (medium) */) {
-    void* v20[506];
+    void* urlBuffer[506];
     SP copy;
-    SP v16;
-    Struct_141368f70_v8* contentSearchAddress = (Struct_141368f70_v8*)bnet_BuildContentSearchAddress(v20, filter);
+    SP sessionToken;
+    Struct_141368f70_v8* contentSearchAddress = (Struct_141368f70_v8*)bnet_BuildContentSearchAddress(urlBuffer, filter);
     void* p = (void*)contentSearchAddress->unk00;
     if (((long long*)contentSearchAddress)[2] == contentSearchAddress->unk00)
         p = &contentSearchAddress->unk20;
     bnet_Mods_ListContentRequest_Base_ctor(self, 10, p, 0, contentType, false, false);
-    if (v20[0]) {
+    if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            g_bnet_ModDetails_dtor_ptr(v20[0]);
-        v20[0] = 0;
-        v20[1] = 0;
-        v20[2] = 0;
+            g_bnet_ModDetails_dtor_ptr(urlBuffer[0]);
+        urlBuffer[0] = 0;
+        urlBuffer[1] = 0;
+        urlBuffer[2] = 0;
     }
     *self = DAT_141af8500;
     bnet_Request_AddStandardHeaders(self);
-    v16.p = 0;
-    v16.cb = 0;
+    sessionToken.p = 0;
+    sessionToken.cb = 0;
     Struct_141368f70_cb* cb = (Struct_141368f70_cb*)object->cb;
     if (cb) {
         _InterlockedIncrement((volatile long*)&cb->unk08);
         cb = (Struct_141368f70_cb*)object->cb;
     }
-    v16.p = object->p;
-    v16.cb = (char*)cb;
-    bnet_Request_AddSessionToken((Client*)self, v16, true);
+    sessionToken.p = object->p;
+    sessionToken.cb = (char*)cb;
+    bnet_Request_AddSessionToken((Client*)self, sessionToken, true);
     if (*(char*)&filter->unk158) {
         copy.p = 0;
         copy.cb = 0;

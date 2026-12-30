@@ -26,42 +26,43 @@ extern "C" int FindJsonMember_e6be0(char* root, char* path, void** result, int w
 
 extern "C" unsigned int DAT_1420d5024;
 
-extern "C" int sub_141408db0(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, long long* a3) {
-    void* v17;
-    unsigned long long v18;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_141408db0(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, long long* members /* src: GUESS (medium) */) {
+    void* lookup;
+    unsigned long long item;
 
-    if (a3[0] != a3[1])
-        a3[1] = a3[0];
-    a3[3] = 0;
+    if (members[0] != members[1])
+        members[1] = members[0];
+    members[3] = 0;
 
-    int res = FindJsonMember_e6be0(root, path, &v17, 2);
+    int res = FindJsonMember_e6be0(root, path, &lookup, 2);
     if (!res) {
-        Struct_141408db0_p* p = (Struct_141408db0_p*)v17;
-        long long begin = a3[0];
+        Struct_141408db0_p* p = (Struct_141408db0_p*)lookup;
+        long long begin = members[0];
         unsigned long long cur = p->unk38;
         unsigned long long count = p->unk30;
         unsigned long long cap;
-        if (begin == a3[1])
+        if (begin == members[1])
             cap = 0x100;
         else
-            cap = (a3[2] - begin) >> 3;
+            cap = (members[2] - begin) >> 3;
 
-        if (count > cap && count > (unsigned long long)((a3[2] - begin) >> 3)) {
+        if (count > cap && count > (unsigned long long)((members[2] - begin) >> 3)) {
             if (count > 0x1FFFFFFFFFFFFFFFULL)
                 std_vector_Xlen_a0400();
-            std_vector_Reallocate_a0260(a3, count);
-            p = (Struct_141408db0_p*)v17;
+            std_vector_Reallocate_a0260(members, count);
+            p = (Struct_141408db0_p*)lookup;
         }
 
         if (cur != p->unk38 + 0x48ULL * p->unk30) {
             do {
-                unsigned long long* end = (unsigned long long*)a3[1];
-                v18 = cur;
-                if ((unsigned long long*)a3[0] == end) {
-                    unsigned long long new_size = (unsigned long long)a3[3] + 1;
+                unsigned long long* end = (unsigned long long*)members[1];
+                item = cur;
+                if ((unsigned long long*)members[0] == end) {
+                    unsigned long long new_size = (unsigned long long)members[3] + 1;
                     if (new_size <= 0x100) {
-                        a3[new_size + 3] = cur;
-                        ++a3[3];
+                        members[new_size + 3] = cur;
+                        ++members[3];
                         goto next_iter;
                     }
                     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
@@ -78,50 +79,50 @@ extern "C" int sub_141408db0(char* root /* src: GUESS (medium) */, char* path /*
                                 "FixedVector size exceeded original capacity, memory will be allocated");
                         }
                     }
-                    unsigned long long* eos = (unsigned long long*)a3[2];
-                    if (new_size > (unsigned long long)(((long long)eos - a3[0]) >> 3)) {
+                    unsigned long long* eos = (unsigned long long*)members[2];
+                    if (new_size > (unsigned long long)(((long long)eos - members[0]) >> 3)) {
                         if (new_size > 0x1FFFFFFFFFFFFFFFULL)
                             std_vector_Xlen_a0400();
-                        std_vector_Reallocate_a0260(a3, new_size);
-                        eos = (unsigned long long*)a3[2];
+                        std_vector_Reallocate_a0260(members, new_size);
+                        eos = (unsigned long long*)members[2];
                     }
                     unsigned long long i = 0;
-                    if ((unsigned long long)a3[3] > 0) {
-                        unsigned long long* src = (unsigned long long*)(a3 + 4);
+                    if ((unsigned long long)members[3] > 0) {
+                        unsigned long long* src = (unsigned long long*)(members + 4);
                         do {
-                            unsigned long long* dst = (unsigned long long*)a3[1];
-                            if ((unsigned long long*)a3[2] == dst) {
-                                std_vector_Emplace_reallocate_9ece0((unsigned long long*)a3, (unsigned long long)dst, src);
+                            unsigned long long* dst = (unsigned long long*)members[1];
+                            if ((unsigned long long*)members[2] == dst) {
+                                std_vector_Emplace_reallocate_9ece0((unsigned long long*)members, (unsigned long long)dst, src);
                             } else {
                                 *dst = *src;
-                                a3[1] += 8;
+                                members[1] += 8;
                             }
-                            end = (unsigned long long*)a3[1];
+                            end = (unsigned long long*)members[1];
                             ++i;
                             ++src;
-                        } while (i < (unsigned long long)a3[3]);
-                        eos = (unsigned long long*)a3[2];
+                        } while (i < (unsigned long long)members[3]);
+                        eos = (unsigned long long*)members[2];
                     } else {
-                        end = (unsigned long long*)a3[1];
+                        end = (unsigned long long*)members[1];
                     }
                     if (eos == end) {
                     push_slow:
-                        std_vector_Emplace_reallocate_9ece0((unsigned long long*)a3, (unsigned long long)end, &v18);
-                        a3[3] = (a3[1] - a3[0]) >> 3;
+                        std_vector_Emplace_reallocate_9ece0((unsigned long long*)members, (unsigned long long)end, &item);
+                        members[3] = (members[1] - members[0]) >> 3;
                         goto next_iter;
                     }
                     *end = cur;
-                    a3[1] += 8;
-                    a3[3] = (a3[1] - a3[0]) >> 3;
+                    members[1] += 8;
+                    members[3] = (members[1] - members[0]) >> 3;
                 } else {
-                    if ((unsigned long long*)a3[2] == end)
+                    if ((unsigned long long*)members[2] == end)
                         goto push_slow;
                     *end = cur;
-                    a3[1] += 8;
-                    a3[3] = (a3[1] - a3[0]) >> 3;
+                    members[1] += 8;
+                    members[3] = (members[1] - members[0]) >> 3;
                 }
             next_iter:
-                p = (Struct_141408db0_p*)v17;
+                p = (Struct_141408db0_p*)lookup;
                 cur += 0x48;
             } while (cur != p->unk38 + 0x48ULL * p->unk30);
         }

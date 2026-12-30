@@ -12,17 +12,17 @@ extern "C" void hkStringPtr_dtor(void* self, unsigned int a2, void* a3, void* a4
 extern "C" char DAT_141820b98[];
 extern "C" DWORD DAT_14325a844;
 
-extern "C" hkbTestStateChooser* sub_1410d2320(hkbTestStateChooser* a1, unsigned int a2, hkReferencedObject* a3, hkpSimulationIsland* a4) {
-    hkStringPtr_dtor(&a1->string, a2, a3, a4);
-    *(void**)a1 = hkBaseObject_vftable;
-    unsigned char f = a2;
+extern "C" hkbTestStateChooser* sub_1410d2320(hkbTestStateChooser* self /* src: GUESS (high) */, unsigned int freeFlags /* src: GUESS (high) */, hkReferencedObject* a3, hkpSimulationIsland* a4) {
+    hkStringPtr_dtor(&self->string, freeFlags, a3, a4);
+    *(void**)self = hkBaseObject_vftable;
+    unsigned char f = freeFlags;
     if ((f & 1) == 0)
-        return a1;
+        return self;
     if ((f & 4) != 0) {
-        ((void (*)(char*, unsigned int))crt_global_delete)((char*)a1, 0x20);
-        return a1;
+        ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0x20);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
+    unsigned short w = self->memSizeAndFlags;
     unsigned int n;
     if (w == 0xFFFF)
         n = 0x20;
@@ -30,6 +30,6 @@ extern "C" hkbTestStateChooser* sub_1410d2320(hkbTestStateChooser* a1, unsigned 
         n = w;
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = tv->heap;
-    o->blockFree(a1, n);
-    return a1;
+    o->blockFree(self, n);
+    return self;
 }

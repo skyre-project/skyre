@@ -43,7 +43,7 @@ extern "C" char str_1419ba240[];  // "lt"
 extern "C" char* hkLifoAllocator_allocateFromNewSlab(void* stack, unsigned size);  // 140aa31a0
 extern "C" void hkArrayUtil_reserve(void* router, void* arr, int newCap, int elemSize);  // 140aa36f0
 extern "C" void hkString_memSet(void* dst, int val, int n);  // 140aa5f90
-extern "C" void hkbBehaviorGraph_preGenerate(hkbBehaviorGraph* self, void* ctx, unsigned char a6, unsigned char flag);  // 140acd8f0
+extern "C" void hkbBehaviorGraph_preGenerate(hkbBehaviorGraph* self, void* ctx, unsigned char atRoot, unsigned char flag);  // 140acd8f0
 extern "C" void hkbBehaviorGraph_generateInternal(hkbBehaviorGraph* self, void* ctx, void* timers);  // 140acf480
 extern "C" void sub_140acdd80(char* self, void* ctx, void* timers);
 extern "C" long long hkLocalArray_void_dtor_d1920(void* ctx, unsigned long long hi, void* timers);  // 140ad1920
@@ -87,7 +87,7 @@ static_assert(offsetof(Frame, b) == 0x20 && offsetof(Frame, a1) == 0x40 && offse
               "generate context matches retail [rsp+0x20..]");
 }
 
-extern "C" long long sub_140acd1d0(hkbBehaviorGraph* a1, long long a2, long long a3, char a4, int a5, unsigned char a6) {
+extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) */, long long a2, long long a3, char genFlag /* src: GUESS (low) */, int a5, unsigned char preFlag /* src: GUESS (low) */) {
     Timers* t = (Timers*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140acd1d0_e* e = (Struct_140acd1d0_e*)t->cur;
     if ((char*)e < t->end) {
@@ -107,7 +107,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* a1, long long a2, long long
         blk = (Struct_140acd1d0_blk*)hkLifoAllocator_allocateFromNewSlab(sa, 0x80);
     else
         sa->stack.cur = &blk->unk80;
-    int cnt = *(int*)&a1->activeNodes->unk08;
+    int cnt = *(int*)&graph->activeNodes->unk08;
     f.a.ptr = (char*)blk;
     f.a.cap = 0x8000000Au;
     f.a.ptr2 = (char*)blk;
@@ -137,7 +137,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* a1, long long a2, long long
     f.a5 = a5;
     f.b.ptr = arr;
     f.b.ptr2 = arr;
-    f.a1 = (long long)a1;
+    f.a1 = (long long)graph;
     f.a2 = a2;
     f.a3 = a3;
     f.z = 0;
@@ -153,9 +153,9 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* a1, long long a2, long long
         arr = f.b.ptr2;
     }
     f.b.size = n;
-    hkString_memSet(arr, 0, 8 * *(int*)&a1->activeNodes->unk08);
-    *(char*)&f.flags = a4;
-    hkbBehaviorGraph_preGenerate(a1, &f, a6, 1);
+    hkString_memSet(arr, 0, 8 * *(int*)&graph->activeNodes->unk08);
+    *(char*)&f.flags = genFlag;
+    hkbBehaviorGraph_preGenerate(graph, &f, preFlag, 1);
 
     t = (Timers*)TlsGetValue(hkMonitorStream_m_instance);
     e = (Struct_140acd1d0_e*)t->cur;
@@ -164,7 +164,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* a1, long long a2, long long
         e->unk08 = __rdtsc();
         t->cur = (char*)&e->unk10;
     }
-    hkbBehaviorGraph_generateInternal(a1, &f, t);
+    hkbBehaviorGraph_generateInternal(graph, &f, t);
 
     t = (Timers*)TlsGetValue(hkMonitorStream_m_instance);
     e = (Struct_140acd1d0_e*)t->cur;
@@ -173,7 +173,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* a1, long long a2, long long
         e->unk08 = __rdtsc();
         t->cur = (char*)&e->unk10;
     }
-    sub_140acdd80((char*)a1, &f, t);
+    sub_140acdd80((char*)graph, &f, t);
 
     t = (Timers*)TlsGetValue(hkMonitorStream_m_instance);
     e = (Struct_140acd1d0_e*)t->cur;

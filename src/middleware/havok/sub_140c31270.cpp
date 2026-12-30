@@ -268,10 +268,10 @@ extern "C" const __m128 DAT_141b5c730;
 extern "C" const __m128i DAT_141820e50;
 
 extern "C" void hkpProcessCollisionOutputBackup_ctor(void* self, void* output);  // 140c31ac0
-extern "C" unsigned char* hkPredGskAgent3_process(Agent3BodyInput* a1, char* entry, unsigned char* cache, __m128* separatingNormal, Struct_140c2f410* output);
+extern "C" unsigned char* hkPredGskAgent3_process(Agent3BodyInput* agentInput, char* entry, unsigned char* cache, __m128* separatingNormal, Struct_140c2f410* output);
 extern "C" void hkpProcessCollisionOutputBackup_rollbackOutput(void* self, uint64_t bodyA, uint64_t bodyB, void* output, void* contactMgr);  // 140c31fb0
 extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* simpleConstraintContactMgr, void* simulationIsland);  // 140c2f990
-extern "C" long long hkAgent1nMachine_Create(long long* a1);  // 140c9caf0
+extern "C" long long hkAgent1nMachine_Create(long long* listObj);  // 140c9caf0
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
 extern "C" __int64 hkpGsk_getClosestPoint(__int64 input, unsigned char* cache, __m128* normalOut, __m128* pointOnB);  // 140c977d0
 extern "C" long long hkAgent1nMachine_Destroy(unsigned long long* track, char* dispatcher, long long contactMgr, long long owner);  // 140c9cbf0
@@ -279,7 +279,8 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
 extern "C" void hkAgent1nMachine_Process(void* a1, void* a2, uint64_t a3, void* a4, void* a5);  // 140c9df80
 
-extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput* entry /* src: GUESS (medium) */, Struct_140c31270_a3* cache /* src: GUESS (medium) */, __m128* a4, Struct_140c2f410* output /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* pairInput /* src: GUESS (medium) */, hkpAgent3ProcessInput* entry /* src: GUESS (medium) */, Struct_140c31270_a3* cache /* src: GUESS (medium) */, __m128* normalOut /* src: GUESS (medium) */, Struct_140c2f410* output /* src: GUESS (medium) */) {
     Struct_140c31270_timerTls* timerTls = (Struct_140c31270_timerTls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c31270_curTimer* curTimer = (Struct_140c31270_curTimer*)timerTls->unk08;
     if ((uint64_t)curTimer < timerTls->unk18) {
@@ -289,11 +290,11 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
         timerTls->unk08 = (uint64_t)&curTimer->unk18;
     }
 
-    Struct_140c31270_shapeB* shapeB = (Struct_140c31270_shapeB*)*(uint64_t*)a1->unk08;
+    Struct_140c31270_shapeB* shapeB = (Struct_140c31270_shapeB*)*(uint64_t*)pairInput->unk08;
     alignas(16) unsigned char streamWorkspace[0x20F0];
     hkpProcessCollisionOutputBackup_ctor(streamWorkspace, output);
 
-    int v12 = 0;
+    int shapeIdx = 0;
     MapPointsContactMgr mgrLocal;
     Agent3BodyInput localInput;
     RaycastInputBlock rayInput;
@@ -305,66 +306,66 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
         goto LABEL_15;
 
     for (;;) {
-        __m128 v13 = ((const __m128*)a1)[6];
-        __m128 v14 = ((const __m128*)a1)[3];
-        __m128 v15 = ((const __m128*)a1)[4];
-        __m128 v16 = ((const __m128*)a1)[5];
-        mgrLocal.childMgr = (void*)a1->unk20;
-        localInput.bodyA = a1->unk00;
-        localInput.bodyB = a1->unk08;
-        localInput.overrideBodyA = a1->unk10;
-        uint64_t v17 = a1->unk18;
+        __m128 v13 = ((const __m128*)pairInput)[6];
+        __m128 aabbFirst = ((const __m128*)pairInput)[3];
+        __m128 aabbMid = ((const __m128*)pairInput)[4];
+        __m128 aabbLast = ((const __m128*)pairInput)[5];
+        mgrLocal.childMgr = (void*)pairInput->unk20;
+        localInput.bodyA = pairInput->unk00;
+        localInput.bodyB = pairInput->unk08;
+        localInput.overrideBodyA = pairInput->unk10;
+        uint64_t inputRef = pairInput->unk18;
         localInput.bTransform = v13;
-        float v70 = *(const float*)&a1->unk70;
-        localInput.input = v17;
-        localInput.linearTimInfo = v70;
-        __m128 v18 = ((const __m128*)a1)[8];
+        float linTime = *(const float*)&pairInput->unk70;
+        localInput.input = inputRef;
+        localInput.linearTimInfo = linTime;
+        __m128 extraCfg = ((const __m128*)pairInput)[8];
         mgrLocal.vftable = vtbl_141a11c10;
         localInput.contactMgr = &mgrLocal;
         mgrLocal.memSizeAndFlags = 0x1FFFF;
         mgrLocal.type = 2;
         mgrLocal.invalid = 0;
-        localInput.aabb0 = v14;
-        localInput.aabb1 = v15;
-        localInput.aabb2 = v16;
-        localInput.extra80 = v18;
+        localInput.aabb0 = aabbFirst;
+        localInput.aabb1 = aabbMid;
+        localInput.aabb2 = aabbLast;
+        localInput.extra80 = extraCfg;
 
-        nextEntry = (Struct_140c31270_nextEntry*)hkPredGskAgent3_process(&localInput, (char*)entry, (unsigned char*)cache, a4, output);
+        nextEntry = (Struct_140c31270_nextEntry*)hkPredGskAgent3_process(&localInput, (char*)entry, (unsigned char*)cache, normalOut, output);
         localInput.contactMgr = mgrLocal.childMgr;
 
         if (!mgrLocal.invalid) {
             if (!((unsigned char*)cache)[0xE] || (((unsigned char*)cache)[0xB] & 0x40) != 0)
                 break;
 
-            Struct_140c31270_rootB* rootB = (Struct_140c31270_rootB*)a1->unk08;
+            Struct_140c31270_rootB* rootB = (Struct_140c31270_rootB*)pairInput->unk08;
             for (Struct_140c31270_i* i = rootB->unk18; i; i = (Struct_140c31270_i*)i->unk18)
                 rootB = (Struct_140c31270_rootB*)i;
 
-            Struct_140c31270_rootA* rootA = (Struct_140c31270_rootA*)a1->unk00;
+            Struct_140c31270_rootA* rootA = (Struct_140c31270_rootA*)pairInput->unk00;
             for (Struct_140c31270_i* j = rootA->unk18; j; j = (Struct_140c31270_i*)j->unk18)
                 rootA = (Struct_140c31270_rootA*)j;
 
             __m128 minR = _mm_min_ss(_mm_set_ss(rootA->unk68), _mm_set_ss(rootB->unk68));
             minR = _mm_mul_ss(minR, _mm_set_ss(kFloat_2_copy2));
             minR = _mm_xor_ps(minR, kMask_AllS_copy3);
-            if (_mm_comile_ss(minR, _mm_set_ss(((Struct_140c31270_a4*)a4)->unk0C)))
+            if (_mm_comile_ss(minR, _mm_set_ss(((Struct_140c31270_a4*)normalOut)->unk0C)))
                 break;
         }
 
-        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, a1->unk00, a1->unk08, output, (void*)a1->unk20);
-        hkPredGskAgent3_cleanup((char*)entry, (unsigned char*)cache, (void*)a1->unk20, output->unk08);
+        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, pairInput->unk00, pairInput->unk08, output, (void*)pairInput->unk20);
+        hkPredGskAgent3_cleanup((char*)entry, (unsigned char*)cache, (void*)pairInput->unk20, output->unk08);
         ((unsigned char*)cache)[0xB] &= ~0x20u;
 
-        Struct_140c31270_v24* v24 = (Struct_140c31270_v24*)&cache->unk0C;
-        if (v24 != nullptr) {
-            v24->unk00 = 0;
-            v24->unk10 = 0;
-            v24->unk08 = 0;
-            *(uint32_t*)&v24->unk10 = 0;
-            ((Struct_140c31270_v24_2*)v24)->unk14 = 0x80000000u;
+        Struct_140c31270_v24* cacheSlot = (Struct_140c31270_v24*)&cache->unk0C;
+        if (cacheSlot != nullptr) {
+            cacheSlot->unk00 = 0;
+            cacheSlot->unk10 = 0;
+            cacheSlot->unk08 = 0;
+            *(uint32_t*)&cacheSlot->unk10 = 0;
+            ((Struct_140c31270_v24_2*)cacheSlot)->unk14 = 0x80000000u;
         }
         hkAgent1nMachine_Create((long long*)&cache->unk14);
-        *(uint16_t*)v24 = 0x19;
+        *(uint16_t*)cacheSlot = 0x19;
         mgrLocal.vftable = vtbl_141820b98;
 
     LABEL_15:
@@ -382,19 +383,19 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
             goto LABEL_20;
 
         cache->unk0C = 0x19;
-        hkTransform_setMulInverseMul_a4460(transformBuf, (const __m128*)((Struct_140c31270_unk00*)a1->unk00)->unk10, (const __m128*)((Struct_140c31270_unk00*)a1->unk08)->unk10);
+        hkTransform_setMulInverseMul_a4460(transformBuf, (const __m128*)((Struct_140c31270_unk00*)pairInput->unk00)->unk10, (const __m128*)((Struct_140c31270_unk00*)pairInput->unk08)->unk10);
 
-        Struct_140c31270_bodyA* bodyA = (Struct_140c31270_bodyA*)a1->unk00;
+        Struct_140c31270_bodyA* bodyA = (Struct_140c31270_bodyA*)pairInput->unk00;
         rayInput.shapeA = bodyA->unk00;
-        uint64_t curShapeB = *(uint64_t*)a1->unk08;
+        uint64_t curShapeB = *(uint64_t*)pairInput->unk08;
         rayInput.transform = transformBuf;
         rayInput.shapeB = curShapeB;
         rayInput.motionA = bodyA->unk10;
-        rayInput.tolerance = ((Struct_140c31270_unk18*)a1->unk18)->unk10;
+        rayInput.tolerance = ((Struct_140c31270_unk18*)pairInput->unk18)->unk10;
 
-        if (!(uint32_t)hkpGsk_getClosestPoint((__int64)&rayInput, (unsigned char*)cache, a4, &hitOut)) {
+        if (!(uint32_t)hkpGsk_getClosestPoint((__int64)&rayInput, (unsigned char*)cache, normalOut, &hitOut)) {
         LABEL_20:
-            *(uint32_t*)&((Struct_140c31270_a4*)a4)->unk0C = 0xFEFFFFEEu;
+            *(uint32_t*)&((Struct_140c31270_a4*)normalOut)->unk0C = 0xFEFFFFEEu;
             int64_t numShapes = shapeB->unk70;
             hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int32_t allocSize = (4 * numShapes + 0x83) & ~0x7F;
@@ -410,20 +411,20 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
                 __m128i stepVec = _mm_load_si128(&DAT_141820e50);
                 int32_t vecLimit = (int32_t)numShapes - ((int32_t)numShapes % 8);
                 do {
-                    __m128i v0 = _mm_add_epi32(_mm_shuffle_epi32(_mm_cvtsi32_si128(v12), 0), stepVec);
-                    _mm_storeu_si128((__m128i*)(idxBuf + v12), v0);
-                    int32_t v37 = v12 + 4;
-                    v12 += 8;
-                    __m128i v1 = _mm_add_epi32(_mm_shuffle_epi32(_mm_cvtsi32_si128(v37), 0), stepVec);
-                    _mm_storeu_si128((__m128i*)(idxBuf + v37), v1);
-                } while (v12 < vecLimit);
+                    __m128i indexLo = _mm_add_epi32(_mm_shuffle_epi32(_mm_cvtsi32_si128(shapeIdx), 0), stepVec);
+                    _mm_storeu_si128((__m128i*)(idxBuf + shapeIdx), indexLo);
+                    int32_t laneBase = shapeIdx + 4;
+                    shapeIdx += 8;
+                    __m128i indexHi = _mm_add_epi32(_mm_shuffle_epi32(_mm_cvtsi32_si128(laneBase), 0), stepVec);
+                    _mm_storeu_si128((__m128i*)(idxBuf + laneBase), indexHi);
+                } while (shapeIdx < vecLimit);
             }
-            for (int64_t k = v12; k < numShapes; ++k) {
-                idxBuf[k] = v12++;
+            for (int64_t k = shapeIdx; k < numShapes; ++k) {
+                idxBuf[k] = shapeIdx++;
             }
             idxBuf[numShapes] = -1;
 
-            hkAgent1nMachine_Process(&cache->unk14, a1, (uint64_t)&shapeB->unk28, idxBuf, output);
+            hkAgent1nMachine_Process(&cache->unk14, pairInput, (uint64_t)&shapeB->unk28, idxBuf, output);
 
             hkMemoryRouter* lifoFree = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int32_t alignedSize = (allocSize + 0xF) & ~0xF;
@@ -436,10 +437,10 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
             break;
         }
 
-        hkAgent1nMachine_Destroy((unsigned long long*)&cache->unk14, *(char**)a1->unk18, a1->unk20, (long long)output->unk08);
+        hkAgent1nMachine_Destroy((unsigned long long*)&cache->unk14, *(char**)pairInput->unk18, pairInput->unk20, (long long)output->unk08);
         ((unsigned char*)cache)[0xB] |= 0x20u;
         *(uint32_t*)&cache->unk0C = 0;
-        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, a1->unk00, a1->unk08, output, (void*)a1->unk20);
+        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, pairInput->unk00, pairInput->unk08, output, (void*)pairInput->unk20);
     }
 
     ((unsigned char*)cache)[0xB] |= 0x40u;

@@ -56,19 +56,19 @@ struct LockGuard {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_141387340(Struct_141387340_a1* a1, bool a2) {
+extern "C" unsigned int sub_141387340(Struct_141387340_a1* self /* src: GUESS (medium) */, bool claimFlag /* src: GUESS (medium) */) {
     SharedPtr sp;
-    WeakPtr_Lock_132d0(&a1->unk28, &sp);
+    WeakPtr_Lock_132d0(&self->unk28, &sp);
     bool result;
     if (!sp.ptr) {
         result = false;
     } else {
-        LockGuard guard((char*)&a1->unk90);
-        if (a2 && a1->unk38 != 0) {
+        LockGuard guard((char*)&self->unk90);
+        if (claimFlag && self->unk38 != 0) {
             result = false;
         } else {
-            _InterlockedExchange8((volatile char*)&a1->unk39, a2);
-            result = *(volatile uint8_t*)&a1->unk39 != 0;
+            _InterlockedExchange8((volatile char*)&self->unk39, claimFlag);
+            result = *(volatile uint8_t*)&self->unk39 != 0;
         }
     }
     return (unsigned int)(bool)(result);

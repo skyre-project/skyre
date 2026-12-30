@@ -24,25 +24,26 @@ extern "C" void hkCachedHashMap_clear(char* a);  // 140ab5710
 extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_clear(char* p);  // 140aa6680
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140ac2b20(hkTrackerLayoutCalculator* self) {
     long long iterator;
-    long long v4;
-    bool v15;
+    long long keyIter;
+    bool valid;
     iterator = hkCachedHashMap_getIterator_b59a0((char*)&self->handlers);
-    hkCachedHashMap_isValid((char*)&self->handlers, (char*)&v15, (char*)iterator);
-    while (v15) {
+    hkCachedHashMap_isValid((char*)&self->handlers, (char*)&valid, (char*)iterator);
+    while (valid) {
         RefObj* r = (RefObj*)hkCachedHashMap_getValue((char*)&self->handlers, (char*)iterator);
         hkReferencedObject_RemoveReference(r);
         iterator = hkCachedHashMap_hkStringMapOperations_getNext((char*)&self->handlers, iterator);
-        hkCachedHashMap_isValid((char*)&self->handlers, (char*)&v15, (char*)iterator);
+        hkCachedHashMap_isValid((char*)&self->handlers, (char*)&valid, (char*)iterator);
     }
-    v4 = hkCachedHashMap_getIterator_b59a0((char*)&self->handlers);
-    hkCachedHashMap_isValid((char*)&self->handlers, (char*)&v15, (char*)v4);
-    while (v15) {
-        char* r = hkCachedHashMap_getKey((char*)&self->handlers, (char*)v4);
+    keyIter = hkCachedHashMap_getIterator_b59a0((char*)&self->handlers);
+    hkCachedHashMap_isValid((char*)&self->handlers, (char*)&valid, (char*)keyIter);
+    while (valid) {
+        char* r = hkCachedHashMap_getKey((char*)&self->handlers, (char*)keyIter);
         hkString_strFree_a5e30(r, hkContainerHeapAllocator_s_alloc);
-        v4 = hkCachedHashMap_hkStringMapOperations_getNext((char*)&self->handlers, v4);
-        hkCachedHashMap_isValid((char*)&self->handlers, (char*)&v15, (char*)v4);
+        keyIter = hkCachedHashMap_hkStringMapOperations_getNext((char*)&self->handlers, keyIter);
+        hkCachedHashMap_isValid((char*)&self->handlers, (char*)&valid, (char*)keyIter);
     }
     hkCachedHashMap_clear((char*)&self->handlers);
     {

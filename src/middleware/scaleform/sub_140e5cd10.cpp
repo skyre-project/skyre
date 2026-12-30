@@ -79,7 +79,7 @@ extern "C" void GStringLH_ctor_fd1b0(void* self);  // 140cfd1b0
 extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
 extern "C" long long GHashSet_Add_e6a70(long long* table, long long a2, unsigned long long** entry, unsigned long long hash);  // 140de6a70
 extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* self, void* pheapAddr, unsigned long long newSize);  // 140deb630
-extern "C" void GFxAmpFuncTreeItem_Read(void* a1, void* a2, unsigned int a3);  // 140e5c8f0
+extern "C" void GFxAmpFuncTreeItem_Read(void* item, void* stream, unsigned int version);  // 140e5c8f0
 extern "C" long long readString_621d0(void* file, void* text);  // 140e621d0
 
 extern "C" char vtbl_1418ef390[];
@@ -87,14 +87,14 @@ extern "C" char vtbl_141a3b328[];
 extern "C" char vtbl_141a3b338[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */, void** a2, unsigned int version /* src: GUESS (low) */) {
+extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */, void** stream /* src: GUESS (medium) */, unsigned int version /* src: GUESS (low) */) {
     typedef void (*ReadFn)(void*, void*, uint64_t);
     typedef void* (*AllocFn)(void*, void*, uint64_t, int*);
 
-    readString_621d0(a2, (uint64_t*)stats + 2);
+    readString_621d0(stream, (uint64_t*)stats + 2);
 
     unsigned int count1 = 0;
-    (*(ReadFn*)((char*)*a2 + 0x50))(a2, &count1, 4);
+    (*(ReadFn*)((char*)*stream + 0x50))(stream, &count1, 4);
 
     uint64_t newSize = count1;
     uint64_t oldSize = stats->unk20;
@@ -136,18 +136,18 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
                 RefCountImpl_Release(*slot);
             }
             *slot = (RefObj*)obj;
-            GFxAmpFuncTreeItem_Read(((Struct_140e5cd10_unk18_el*)stats->unk18)[idx].unk00, a2, version);
+            GFxAmpFuncTreeItem_Read(((Struct_140e5cd10_unk18_el*)stats->unk18)[idx].unk00, stream, version);
             idx = ++i;
         } while (i < stats->unk20);
     }
 
     unsigned int count2 = 0;
-    (*(ReadFn*)((char*)*a2 + 0x50))(a2, &count2, 4);
+    (*(ReadFn*)((char*)*stream + 0x50))(stream, &count2, 4);
     if (count2) {
         uint64_t rem = count2;
         do {
             uint64_t keyTmp = 0;
-            (*(ReadFn*)((char*)*a2 + 0x50))(a2, &keyTmp, 8);
+            (*(ReadFn*)((char*)*stream + 0x50))(stream, &keyTmp, 8);
             unsigned long long key = keyTmp;
 
             int stat = 2;
@@ -167,31 +167,31 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
             }
 
             unsigned int strLen = 0;
-            (*(ReadFn*)((char*)*a2 + 0x50))(a2, &strLen, 4);
+            (*(ReadFn*)((char*)*stream + 0x50))(stream, &strLen, 4);
             if (strLen) {
                 uint64_t n = strLen;
                 do {
                     char ch = 0;
-                    (*(ReadFn*)((char*)*a2 + 0x50))(a2, &ch, 1);
+                    (*(ReadFn*)((char*)*stream + 0x50))(stream, &ch, 1);
                     GString_AppendChar(&item->unk10, (unsigned int)(int)ch);
                     --n;
                 } while (n);
             }
 
             int f18 = 0;
-            (*(ReadFn*)((char*)*a2 + 0x50))(a2, &f18, 4);
+            (*(ReadFn*)((char*)*stream + 0x50))(stream, &f18, 4);
             item->unk18 = f18;
 
             uint64_t f20 = 0;
-            (*(ReadFn*)((char*)*a2 + 0x50))(a2, &f20, 8);
+            (*(ReadFn*)((char*)*stream + 0x50))(stream, &f20, 8);
             item->unk20 = f20;
 
             int f28 = 0;
-            (*(ReadFn*)((char*)*a2 + 0x50))(a2, &f28, 4);
+            (*(ReadFn*)((char*)*stream + 0x50))(stream, &f28, 4);
             item->unk28 = f28;
 
             int f2c = 0;
-            (*(ReadFn*)((char*)*a2 + 0x50))(a2, &f2c, 4);
+            (*(ReadFn*)((char*)*stream + 0x50))(stream, &f2c, 4);
             item->unk2C = f2c;
 
             Struct_140e5cd10_table* table = (Struct_140e5cd10_table*)stats->unk30;

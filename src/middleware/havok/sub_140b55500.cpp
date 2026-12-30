@@ -113,6 +113,7 @@ extern "C" unsigned DAT_14325a8e0;
         } \
     } while (0)
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b55500(hkpWorld* self, void** ents, int n) {
     if (n > 0) {
         if (self->criticalOperationsLockCount != 0) {
@@ -141,31 +142,31 @@ extern "C" void sub_140b55500(hkpWorld* self, void** ents, int n) {
         void** listener = (void**)self->simulation;
         ((void (*)(void*, void*, int, void*, int))(*(void***)listener)[0x60 / 8])(listener, ents, n, self, 1);
         unsigned long long zero = 0;
-        ArrData a0;
-        a0.data = (void*)zero;
-        a0.size = zero;
-        a0.cap = 0x80000000u;
+        ArrData bodyList;
+        bodyList.data = (void*)zero;
+        bodyList.size = zero;
+        bodyList.cap = 0x80000000u;
         int sz = zero;
         if (n > 0) {
-            hkArrayUtil_reserve(&hkContainerTempAllocator_s_alloc, &a0, n, 8);
-            sz = a0.size;
+            hkArrayUtil_reserve(&hkContainerTempAllocator_s_alloc, &bodyList, n, 8);
+            sz = bodyList.size;
         }
         void** end = (void**)ents + n;
         for (void** p = ents; p != end; p = p + 1) {
             Struct_140b55500_e* e = (Struct_140b55500_e*)*p;
             if (e->unk20 != (void*)zero) {
-                ((void**)a0.data)[sz] = &e->unk44;
-                sz = a0.size + 1;
-                a0.size = sz;
+                ((void**)bodyList.data)[sz] = &e->unk44;
+                sz = bodyList.size + 1;
+                bodyList.size = sz;
             }
         }
         if (sz != 0) {
             TIMER_STAMP("StBroadPhase");
             unsigned u = self->broadPhaseQuerySize;
-            ArrData a1;
-            a1.data = (void*)zero;
-            a1.size = zero;
-            a1.cap = 0x80000000u;
+            ArrData pairList;
+            pairList.data = (void*)zero;
+            pairList.size = zero;
+            pairList.cap = 0x80000000u;
             void* start = (void*)zero;
             if (u != 0) {
                 hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -178,14 +179,14 @@ extern "C" void sub_140b55500(hkpWorld* self, void** ents, int n) {
                     tls->stack.cur = newTop;
                 }
             }
-            a1.cap = u | 0x80000000u;
-            a1.data = start;
+            pairList.cap = u | 0x80000000u;
+            pairList.data = start;
             void** bp = (void**)self->broadPhase;
-            ((void (*)(void*, void*, void*))(*(void***)bp)[0x48 / 8])(bp, &a0, &a1);
+            ((void (*)(void*, void*, void*))(*(void***)bp)[0x48 / 8])(bp, &bodyList, &pairList);
             TIMER_STAMP("StDelAgents");
-            hkpTypedBroadPhaseDispatcher_removePairs((char*)self->broadPhaseDispatcher, (char**)a1.data, a1.size);
+            hkpTypedBroadPhaseDispatcher_removePairs((char*)self->broadPhaseDispatcher, (char**)pairList.data, pairList.size);
             void* orig = start;
-            if (start == a1.data) a1.size = 0;
+            if (start == pairList.data) pairList.size = 0;
             unsigned bytes2 = (u * 0x10 + 0x7F) & 0xFFFFFF80u;
             hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int aligned2 = (bytes2 + 0xF) & 0xFFFFFFF0u;
@@ -196,16 +197,16 @@ extern "C" void sub_140b55500(hkpWorld* self, void** ents, int n) {
             } else {
                 tls2->stack.cur = orig;
             }
-            a1.size = 0;
-            if ((int)a1.cap >= 0) {
-                ((void (*)(void*, void*, unsigned))hkContainerHeapAllocator_s_alloc[0x20 / 8])(&hkContainerHeapAllocator_s_alloc, a1.data, (a1.cap & 0x3FFFFFFFu) << 4);
+            pairList.size = 0;
+            if ((int)pairList.cap >= 0) {
+                ((void (*)(void*, void*, unsigned))hkContainerHeapAllocator_s_alloc[0x20 / 8])(&hkContainerHeapAllocator_s_alloc, pairList.data, (pairList.cap & 0x3FFFFFFFu) << 4);
             }
         }
-        int sz0 = a0.size;
+        int sz0 = bodyList.size;
         (void)sz0;
-        a0.size = 0;
-        if ((int)a0.cap >= 0) {
-            ((void (*)(void*, void*, unsigned))hkContainerTempAllocator_s_alloc[0x20 / 8])(&hkContainerTempAllocator_s_alloc, a0.data, (a0.cap & 0x3FFFFFFFu) << 3);
+        bodyList.size = 0;
+        if ((int)bodyList.cap >= 0) {
+            ((void (*)(void*, void*, unsigned))hkContainerTempAllocator_s_alloc[0x20 / 8])(&hkContainerTempAllocator_s_alloc, bodyList.data, (bodyList.cap & 0x3FFFFFFFu) << 3);
         }
         TIMER_STAMP("StRemoveCb");
         unsigned long long cnt = ((unsigned long long)((char*)end - (char*)ents) + 7) >> 3;

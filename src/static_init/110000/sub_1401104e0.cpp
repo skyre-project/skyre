@@ -4,9 +4,9 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void MarketplaceContentCollection_dtor_bfad0(Struct_1415bf9b0* self) noexcept;  // 1415bfad0
 
-extern "C" char* sub_1401104e0(Struct_1415bf9b0* self, char a2) {
+extern "C" char* sub_1401104e0(Struct_1415bf9b0* self, char deleteFlags /* src: GUESS (medium) */) {
     MarketplaceContentCollection_dtor_bfad0(self);
-    if ((a2 & 1) != 0)
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized((char*)self, 0xf8u);
     return (char*)self;
 }

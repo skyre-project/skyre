@@ -42,8 +42,8 @@ static_assert(sizeof(Struct_1412f42f0_s) == 0x50, "Struct_1412f42f0_s layout");
 extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 
-extern "C" void* sub_1412f42f0(void* a1, Struct_1412f42f0_s* s) {
-    Struct_1412f42f0_d* d = (Struct_1412f42f0_d*)a1;
+extern "C" void* sub_1412f42f0(void* dest /* src: GUESS (high) */, Struct_1412f42f0_s* s) {
+    Struct_1412f42f0_d* d = (Struct_1412f42f0_d*)dest;
     const char* unk48 = str_Empty_19;
     d->unk00 = s->unk00;
     d->unk08 = s->unk08;
@@ -60,5 +60,5 @@ extern "C" void* sub_1412f42f0(void* a1, Struct_1412f42f0_s* s) {
     if (s->unk48)
         unk48 = s->unk48;
     BSString_Set_0d710(&d->unk48, unk48, 0);
-    return a1;
+    return dest;
 }

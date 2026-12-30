@@ -55,11 +55,11 @@ __forceinline void logConvertFailure(NarrowStr& s) {
 }
 }
 
-extern "C" void sub_141384e20(Struct_141384e20_a1* a1, long long text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
-    ((unsigned long long*)a1)[3] = 0;
-    wchar_t* inlineBuf = (wchar_t*)&a1->unk20;
-    a1->unk20 = 0;
-    ((unsigned long long*)a1)[1] = ((unsigned long long*)a1)[0];
+extern "C" void sub_141384e20(Struct_141384e20_a1* dest /* src: GUESS (medium) */, long long text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
+    ((unsigned long long*)dest)[3] = 0;
+    wchar_t* inlineBuf = (wchar_t*)&dest->unk20;
+    dest->unk20 = 0;
+    ((unsigned long long*)dest)[1] = ((unsigned long long*)dest)[0];
     if (!length)
         return;
     NarrowStr s;
@@ -69,22 +69,22 @@ extern "C" void sub_141384e20(Struct_141384e20_a1* a1, long long text /* src: GU
         logConvertFailure(s);
         return;
     }
-    if ((long long)(((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0]) >> 1) {
-        std_vector_wchar_t_resize(a1, n + 1, a1);
+    if ((long long)(((unsigned long long*)dest)[2] - ((unsigned long long*)dest)[0]) >> 1) {
+        std_vector_wchar_t_resize(dest, n + 1, dest);
     } else if (n <= 0xFF) {
-        unsigned long long cnt = ((unsigned long long*)a1)[3];
+        unsigned long long cnt = ((unsigned long long*)dest)[3];
         if (n <= cnt)
-            *((unsigned short*)&a1->unk20 + n) = 0;
+            *((unsigned short*)&dest->unk20 + n) = 0;
         else
-            memset((char*)a1 + 2 * cnt + 0x20, 0, 2 * (n - cnt) + 2);
+            memset((char*)dest + 2 * cnt + 0x20, 0, 2 * (n - cnt) + 2);
     } else {
-        std_vector_wchar_t_resize(a1, n + 1, a1);
-        crt_memcpy_s_85490((void*)((unsigned long long*)a1)[0], 2 * ((long long)(((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0]) >> 1), inlineBuf, 2 * ((unsigned long long*)a1)[3] + 2);
+        std_vector_wchar_t_resize(dest, n + 1, dest);
+        crt_memcpy_s_85490((void*)((unsigned long long*)dest)[0], 2 * ((long long)(((unsigned long long*)dest)[2] - ((unsigned long long*)dest)[0]) >> 1), inlineBuf, 2 * ((unsigned long long*)dest)[3] + 2);
     }
-    ((unsigned long long*)a1)[3] = n;
+    ((unsigned long long*)dest)[3] = n;
     const char* src = s.str();
-    wchar_t* dst = (wchar_t*)((unsigned long long*)a1)[0];
-    if (!((long long)(((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0]) >> 1))
+    wchar_t* dst = (wchar_t*)((unsigned long long*)dest)[0];
+    if (!((long long)(((unsigned long long*)dest)[2] - ((unsigned long long*)dest)[0]) >> 1))
         dst = inlineBuf;
     if (bnet_Utf8ToWide(dst, n + 1, src, length) == 0xFFFFFFFFFFFFFFFFull)
         logConvertFailure(s);

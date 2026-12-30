@@ -8,10 +8,10 @@ extern "C" char DAT_141b5a000[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // UI_image scalar deleting destructor: reset vptr, base dtor, optional free (size 0xB8).
-extern "C" void* sub_140133030(UI_image* self, char a2) {
+extern "C" void* sub_140133030(UI_image* self, char freeFlag /* src: GUESS (medium) */) {
     *((void**)self) = UI_image_vftable;
     self->UI_element::Destruct();
-    if ((a2 & 1) != 0)
+    if ((freeFlag & 1) != 0)
         operator_delete_sized((void*)((void**)self), 0xb8u);
     return ((void**)self);
 }

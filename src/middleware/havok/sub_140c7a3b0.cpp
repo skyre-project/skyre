@@ -10,6 +10,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
 // hkBaseObject deleting-style dtor: set vptr, optional free, or virtual release via TLS manager
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpIterativeLinearCastAgent* sub_140c7a3b0(hkpIterativeLinearCastAgent* p, char flags) {
     *(void**)p = hkBaseObject_vftable;
     if (!(flags & 1))
@@ -18,10 +19,10 @@ extern "C" hkpIterativeLinearCastAgent* sub_140c7a3b0(hkpIterativeLinearCastAgen
         ((void (*)(void*, int))crt_global_delete)(p, 0x18);
         return p;
     }
-    unsigned short v3 = p->memSizeAndFlags;
-    unsigned int v4 = (v3 == 0xFFFF) ? 0x18u : (unsigned int)v3;
+    unsigned short memSize = p->memSizeAndFlags;
+    unsigned int blockBytes = (memSize == 0xFFFF) ? 0x18u : (unsigned int)memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(p, v4);
+    obj->blockFree(p, blockBytes);
     return p;
 }

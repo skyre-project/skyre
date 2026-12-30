@@ -9,10 +9,10 @@ struct Struct_141259420_a1 {
 };
 static_assert(sizeof(Struct_141259420_a1) == 0x40, "Struct_141259420_a1 layout");
 }
-extern "C" void sub_141259420(Struct_141259420_a1* a1) {
-    char* v = a1->unk38;
+extern "C" void sub_141259420(Struct_141259420_a1* callbackHolder /* src: GUESS (high) */) {
+    char* v = callbackHolder->unk38;
     if (v) {
-        (*(void (**)(void*, bool))(*(char**)v + 0x20))(v, v != (char*)a1);
-        a1->unk38 = 0;
+        (*(void (**)(void*, bool))(*(char**)v + 0x20))(v, v != (char*)callbackHolder);
+        callbackHolder->unk38 = 0;
     }
 }

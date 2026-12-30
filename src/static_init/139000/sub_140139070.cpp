@@ -9,10 +9,10 @@ extern "C" char DAT_141b5acd8[];
 extern "C" void UI_element2_dtor(UI_element2* self);  // 14160a9a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140139070(UI_image2* a1, char a2) {
+extern "C" void* sub_140139070(UI_image2* a1, char freeFlag /* src: GUESS (medium) */) {
     *(char**)a1 = UI_image2_vftable;
     UI_element2_dtor((UI_element2*)a1);
-    if ((a2 & 1) != 0)
+    if ((freeFlag & 1) != 0)
         operator_delete_sized((void*)a1, 0xb8u);
     return ((void*)a1);
 }

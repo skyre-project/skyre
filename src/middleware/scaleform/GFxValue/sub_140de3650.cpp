@@ -42,87 +42,87 @@ extern "C" void GASValue_SetInt(unsigned char* self, int v);  // 140d2e0d0
 extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
 extern "C" void GASValue_SetUInt(unsigned char* self, int v);  // 140de4c70
 
-extern "C" char sub_140de3650(GVClass_141a3aaf0* a1, GASEnvironment* a2, const char*** a3, GASValue* a4) {
-    const char* name = **a3;
+extern "C" char sub_140de3650(GVClass_141a3aaf0* filterBase /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, const char*** propName /* src: GUESS (medium) */, GASValue* valueSlot /* src: GUESS (medium) */) {
+    const char* name = **propName;
     if (strcmp(name, "angle") == 0) {
-        int v = (short)a1->unk4A / 10;
-        if (*(unsigned char*)a4 >= 5u)
-            GASValue_DropRefs((unsigned char*)a4);
-        *(unsigned char*)a4 = 4;
-        *(int*)(double*)&a4->unk08 = v;
+        int v = (short)filterBase->unk4A / 10;
+        if (*(unsigned char*)valueSlot >= 5u)
+            GASValue_DropRefs((unsigned char*)valueSlot);
+        *(unsigned char*)valueSlot = 4;
+        *(int*)(double*)&valueSlot->unk08 = v;
         return 1;
     }
     if (strcmp(name, "blurX") == 0) {
-        float v = a1->unk54;
-        if (*(unsigned char*)a4 >= 5u)
-            GASValue_DropRefs((unsigned char*)a4);
-        *(unsigned char*)a4 = 3;
-        *(double*)&a4->unk08 = v;
+        float v = filterBase->unk54;
+        if (*(unsigned char*)valueSlot >= 5u)
+            GASValue_DropRefs((unsigned char*)valueSlot);
+        *(unsigned char*)valueSlot = 3;
+        *(double*)&valueSlot->unk08 = v;
         return 1;
     }
     if (strcmp(name, "blurY") == 0) {
-        GASValue_SetNumber((unsigned char*)a4, a1->unk58);
+        GASValue_SetNumber((unsigned char*)valueSlot, filterBase->unk58);
         return 1;
     }
-    if (strcmp(*a3[0], "distance") == 0) {
-        GASValue_SetInt((unsigned char*)a4, (short)a1->unk4C / 20);
+    if (strcmp(*propName[0], "distance") == 0) {
+        GASValue_SetInt((unsigned char*)valueSlot, (short)filterBase->unk4C / 20);
         return 1;
     }
     if (strcmp(name, "highlightAlpha") == 0) {
-        unsigned char alpha = ((Struct_140de3650_a1*)a1)->unk6B;
+        unsigned char alpha = ((Struct_140de3650_a1*)filterBase)->unk6B;
         double d;
         if (alpha == 0)
             d = 0.0f;
         else
             d = (float)alpha / 255.0f;
-        GASValue_SetNumber((unsigned char*)a4, d);
+        GASValue_SetNumber((unsigned char*)valueSlot, d);
         return 1;
     }
     if (strcmp(name, "highlightColor") == 0) {
-        GASValue_SetUInt((unsigned char*)a4, a1->unk68 & 0xFFFFFF);
+        GASValue_SetUInt((unsigned char*)valueSlot, filterBase->unk68 & 0xFFFFFF);
         return 1;
     }
     if (strcmp(name, "shadowAlpha") == 0) {
-        unsigned char alpha = ((Struct_140de3650_a1*)a1)->unk6F;
+        unsigned char alpha = ((Struct_140de3650_a1*)filterBase)->unk6F;
         double d;
         if (alpha == 0)
             d = 0.0f;
         else
             d = (float)alpha / 255.0f;
-        GASValue_SetNumber((unsigned char*)a4, d);
+        GASValue_SetNumber((unsigned char*)valueSlot, d);
         return 1;
     }
     if (strcmp(name, "shadowColor") == 0) {
-        GASValue_SetUInt((unsigned char*)a4, a1->unk6C & 0xFFFFFF);
+        GASValue_SetUInt((unsigned char*)valueSlot, filterBase->unk6C & 0xFFFFFF);
         return 1;
     }
     if (strcmp(name, "knockout") == 0) {
-        bool v = (a1->unk48 >> 5) & 1;
-        GASValue_DropRefs((unsigned char*)a4);
-        *(unsigned char*)a4 = 2;
-        *(bool*)(double*)&a4->unk08 = v;
+        bool v = (filterBase->unk48 >> 5) & 1;
+        GASValue_DropRefs((unsigned char*)valueSlot);
+        *(unsigned char*)valueSlot = 2;
+        *(bool*)(double*)&valueSlot->unk08 = v;
         return 1;
     }
     if (strcmp(name, "quality") == 0) {
-        GASValue_SetInt((unsigned char*)a4, a1->unk5C);
+        GASValue_SetInt((unsigned char*)valueSlot, filterBase->unk5C);
         return 1;
     }
     if (strcmp(name, "type") == 0) {
-        void* mgr = ((Struct_140de3650_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk4F8;
-        const char* typeStr = ((a1->unk50 >> 9) & 1) ? "inner" : "outer";
+        void* mgr = ((Struct_140de3650_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F8;
+        const char* typeStr = ((filterBase->unk50 >> 9) & 1) ? "inner" : "outer";
         Obj* s = GASStringManager_CreateStringNode_09c80(mgr, typeStr);
         s->refCount++;
-        if (*(unsigned char*)a4 >= 5u)
-            GASValue_DropRefs((unsigned char*)a4);
-        *(unsigned char*)a4 = 5;
-        *(Obj**)(double*)&a4->unk08 = s;
+        if (*(unsigned char*)valueSlot >= 5u)
+            GASValue_DropRefs((unsigned char*)valueSlot);
+        *(unsigned char*)valueSlot = 5;
+        *(Obj**)(double*)&valueSlot->unk08 = s;
         if (--s->refCount == 0)
             GASStringNode_ReleaseNode(s);
         return 1;
     }
     if (strcmp(name, "strength") == 0) {
-        GASValue_SetNumber((unsigned char*)a4, a1->unk70);
+        GASValue_SetNumber((unsigned char*)valueSlot, filterBase->unk70);
         return 1;
     }
-    return GASObjectInterface_GetMember((char*)a1, (char*)a2, a3, (unsigned char*)a4);
+    return GASObjectInterface_GetMember((char*)filterBase, (char*)environment, propName, (unsigned char*)valueSlot);
 }

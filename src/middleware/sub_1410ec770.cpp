@@ -74,6 +74,7 @@ struct LocalC0 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1410ec770(void* mediator, void* shapeContainer, Struct_1410ec6c0* moppInput, void* reindexInfo) {
     LocalC0 localC;
     alignas(16) Local30 local;
@@ -122,7 +123,7 @@ extern "C" void* sub_1410ec770(void* mediator, void* shapeContainer, Struct_1410
     unsigned int bufferSize = hkpMoppCompiler_calculateRequiredBufferSize(&localC, mediator);
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* tls_obj = tls->temp;
-    void* v14 = (*(void*(__fastcall**)(void*, unsigned int))(*(char**)tls_obj + 0x8))(tls_obj, bufferSize);
+    void* mopBuffer = (*(void*(__fastcall**)(void*, unsigned int))(*(char**)tls_obj + 0x8))(tls_obj, bufferSize);
 
     assemblerState.i0 = 0x200;
     if (moppInput->unk1E != 0) {
@@ -143,7 +144,7 @@ extern "C" void* sub_1410ec770(void* mediator, void* shapeContainer, Struct_1410
     g898 = hkSingleton_hkError_s_instance;
     (*(void(__fastcall**)(void*, unsigned int, unsigned int))(*(char**)g898 + 0x20))(g898, 0x7dd65995, 0);
 
-    void* result = hkpMoppCompiler_compile(&localC, mediator, v14, bufferSize);
+    void* result = hkpMoppCompiler_compile(&localC, mediator, mopBuffer, bufferSize);
 
     g898 = hkSingleton_hkError_s_instance;
     (*(void(__fastcall**)(void*, unsigned int, unsigned int))(*(char**)g898 + 0x20))(g898, 0x7dd65995, isChunked);
@@ -154,7 +155,7 @@ extern "C" void* sub_1410ec770(void* mediator, void* shapeContainer, Struct_1410
 
     tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     tls_obj = tls->temp;
-    (*(void(__fastcall**)(void*, void*, unsigned int))(*(char**)tls_obj + 0x10))(tls_obj, v14, bufferSize);
+    (*(void(__fastcall**)(void*, void*, unsigned int))(*(char**)tls_obj + 0x10))(tls_obj, mopBuffer, bufferSize);
 
     assemblerState.i20 = 0;
     if (assemblerState.i24 >= 0) {

@@ -31,40 +31,41 @@ extern "C" char DAT_141ad7f90[];
 extern "C" char DAT_141ad7fb0[];
 extern "C" void bnet_DeleteObject_a9060(void* p);  // 1412a9060
 
-extern "C" long long* sub_1412a8920(long long* a1, long long* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_1412a8920(long long* out /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
     struct Slot {
         long long a;
         void (*fn)(long long);
     };
     Slot t10;
     Slot t12;
-    int v7;
-    long long* v6;
-    long long v8;
+    int cleanupFlags;
+    long long* movedPair;
+    long long savedValue;
     Struct_1412a8920_rbx* rbx = (Struct_1412a8920_rbx*)g_bnet_ModDetails_dtor_pItem(0x4C8);
     rbx->unk00 = bnet_detail_CallbackImpl_1_bool_bnet_HttpResponseInfo_vftable;
-    if (a2[1]) {
-        void* r = (*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)a2[1] + 0x10))(
-            (void*)a2[1], &t12, &rbx->unk18, 0x60, 0);
-        v6 = (long long*)r;
-        v7 = 2;
-        v8 = *v6;
+    if (source[1]) {
+        void* r = (*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)source[1] + 0x10))(
+            (void*)source[1], &t12, &rbx->unk18, 0x60, 0);
+        movedPair = (long long*)r;
+        cleanupFlags = 2;
+        savedValue = *movedPair;
     } else {
         t10.fn = 0;
-        v6 = &t10.a;
-        v7 = 4;
-        v8 = 0;
+        movedPair = &t10.a;
+        cleanupFlags = 4;
+        savedValue = 0;
     }
-    rbx->unk08 = v8;
-    rbx->unk10 = v6[1];
-    v6[0] = 0;
-    v6[1] = 0;
-    if (v7 & 4) {
-        v7 &= ~4;
+    rbx->unk08 = savedValue;
+    rbx->unk10 = movedPair[1];
+    movedPair[0] = 0;
+    movedPair[1] = 0;
+    if (cleanupFlags & 4) {
+        cleanupFlags &= ~4;
         if (t10.fn)
             t10.fn(t10.a);
     }
-    if ((v7 & 2) && t12.fn)
+    if ((cleanupFlags & 2) && t12.fn)
         t12.fn(t12.a);
     rbx->unk78 = -1;
     rbx->unk88 = 0;
@@ -75,10 +76,10 @@ extern "C" long long* sub_1412a8920(long long* a1, long long* a2) {
     rbx->unk2B8 = 0;
     rbx->unk4B8 = 0;
     rbx->unk4C0 = 0;
-    rbx->unk78 = a2[0xF];
-    rbx->unk4B8 = a2[0x97];
+    rbx->unk78 = source[0xF];
+    rbx->unk4B8 = source[0x97];
     rbx->unk00 = bnet_Callback_bool_bnet_HttpResponseInfo_vftable;
-    a1[0] = (long long)rbx;
-    a1[1] = (long long)bnet_DeleteObject_a9060;
-    return a1;
+    out[0] = (long long)rbx;
+    out[1] = (long long)bnet_DeleteObject_a9060;
+    return out;
 }

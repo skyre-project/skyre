@@ -165,81 +165,81 @@ struct TempArray {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_140b10090(__m128* a1, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, long long* inOut /* name src: FO4_PDB */) {
+extern "C" __int64 sub_140b10090(__m128* state /* src: GUESS (low) */, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, long long* inOut /* name src: FO4_PDB */) {
     __int64 result = (long long)context->character;
-    void** v5 = (void**)inOut;
-    void** v6 = (void**)context;
-    char* v7 = ((Struct_140b10090_result*)result)->unk30;
-    if (!v7)
+    void** outRef = (void**)inOut;
+    void** ctxRef = (void**)context;
+    char* ragdollRef = ((Struct_140b10090_result*)result)->unk30;
+    if (!ragdollRef)
         return result;
 
-    hkaRagdollInstance* v49_ptr = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(v7);
+    hkaRagdollInstance* v49_ptr = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(ragdollRef);
     result = (__int64)v49_ptr;
     if (!v49_ptr)
         return result;
 
     float unit = kFloat_1_copy10;
-    if (((Struct_140b10090_a0*)a1)->unk78 != 0) {
+    if (((Struct_140b10090_a0*)state)->unk78 != 0) {
         hkaSkeleton* v8 = v49_ptr->skeleton;
-        Struct_140b10090_v9* v9 = (Struct_140b10090_v9*)*(uint64_t*)&((hkbCharacter*)(*v6))->setup;
-        int16_t v10 = ((Struct_140b10090_a1*)a1)->unk68;
-        int16_t v11 = *(int16_t*)&v8->bones.size;
+        Struct_140b10090_v9* charSetup = (Struct_140b10090_v9*)*(uint64_t*)&((hkbCharacter*)(*ctxRef))->setup;
+        int16_t boneA = ((Struct_140b10090_a1*)state)->unk68;
+        int16_t boneLimit = *(int16_t*)&v8->bones.size;
 
-        if (v10 >= 0 && v10 < v11) {
-            int16_t idx1 = ((Struct_140b10090_a1*)a1)->unk6A;
+        if (boneA >= 0 && boneA < boneLimit) {
+            int16_t idx1 = ((Struct_140b10090_a1*)state)->unk6A;
             result = (uint16_t)idx1;
-            if (idx1 >= 0 && idx1 < v11) {
-                int16_t v12 = ((Struct_140b10090_a1*)a1)->unk6C;
-                if (v12 >= 0 && v12 < v11 && v10 != idx1 && idx1 != v12 && v12 != v10) {
-                    Struct_140b10090_v13* v13 = (Struct_140b10090_v13*)v9->unk20;
-                    int32_t v14 = v13->unk30;
+            if (idx1 >= 0 && idx1 < boneLimit) {
+                int16_t boneThird = ((Struct_140b10090_a1*)state)->unk6C;
+                if (boneThird >= 0 && boneThird < boneLimit && boneA != idx1 && idx1 != boneThird && boneThird != boneA) {
+                    Struct_140b10090_v13* partialPose = (Struct_140b10090_v13*)charSetup->unk20;
+                    int32_t trackCount = partialPose->unk30;
                     hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    int32_t v17 = (v14 * 0x30 + 0x7F) & ~0x7F;
-                    char* v16 = (char*)lifo1->stack.cur;
-                    char* next1 = v16 + v17;
-                    if (v17 > lifo1->stack.slabSize || next1 > (char*)lifo1->stack.end)
-                        v16 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, v17);
+                    int32_t partialBytes = (trackCount * 0x30 + 0x7F) & ~0x7F;
+                    char* partialBuf = (char*)lifo1->stack.cur;
+                    char* next1 = partialBuf + partialBytes;
+                    if (partialBytes > lifo1->stack.slabSize || next1 > (char*)lifo1->stack.end)
+                        partialBuf = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, partialBytes);
                     else
                         lifo1->stack.cur = next1;
 
-                    hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670(v5, v13, v16);
+                    hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670(outRef, partialPose, partialBuf);
 
-                    int32_t v19 = v8->bones.size;
+                    int32_t boneTotal = v8->bones.size;
                     hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    int32_t v22 = (v19 * 0x30 + 0x7F) & ~0x7F;
-                    char* v21 = (char*)lifo2->stack.cur;
-                    char* next2 = v21 + v22;
-                    if (v22 > lifo2->stack.slabSize || next2 > (char*)lifo2->stack.end)
-                        v21 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo2, v22);
+                    int32_t modelBytes = (boneTotal * 0x30 + 0x7F) & ~0x7F;
+                    char* modelBuf = (char*)lifo2->stack.cur;
+                    char* next2 = modelBuf + modelBytes;
+                    if (modelBytes > lifo2->stack.slabSize || next2 > (char*)lifo2->stack.end)
+                        modelBuf = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo2, modelBytes);
                     else
                         lifo2->stack.cur = next2;
 
-                    hkaSkeletonUtils_transformLocalPoseToModelPose(v8->bones.size, (long long)v8->parentIndices.data, (long long)v8->referencePose.data, (__int64)v21);
-                    hkaSkeletonMapper_mapPose_ecaa0(v9->unk30, v16, v8->referencePose.data, v21, 2);
+                    hkaSkeletonUtils_transformLocalPoseToModelPose(v8->bones.size, (long long)v8->parentIndices.data, (long long)v8->referencePose.data, (__int64)modelBuf);
+                    hkaSkeletonMapper_mapPose_ecaa0(charSetup->unk30, partialBuf, v8->referencePose.data, modelBuf, 2);
 
-                    int32_t v24 = v8->bones.size;
+                    int32_t boneSpan = v8->bones.size;
                     hkMemoryRouter* lifo3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    int32_t v26 = (v24 * 0x30 + 0x7F) & ~0x7F;
-                    char* v27 = (char*)lifo3->stack.cur;
-                    char* next3 = v27 + v26;
-                    if (v26 > lifo3->stack.slabSize || next3 > (char*)lifo3->stack.end)
-                        v27 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo3, v26);
+                    int32_t poseBytes = (boneSpan * 0x30 + 0x7F) & ~0x7F;
+                    char* poseBuf = (char*)lifo3->stack.cur;
+                    char* next3 = poseBuf + poseBytes;
+                    if (poseBytes > lifo3->stack.slabSize || next3 > (char*)lifo3->stack.end)
+                        poseBuf = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo3, poseBytes);
                     else
                         lifo3->stack.cur = next3;
 
-                    hkaRagdollInstance_getPoseModelSpace((long long)v49_ptr, (long long)v27, &hkQsTransformIdentity);
+                    hkaRagdollInstance_getPoseModelSpace((long long)v49_ptr, (long long)poseBuf, &hkQsTransformIdentity);
 
-                    int32_t v29 = v8->bones.size;
+                    int32_t boneRange = v8->bones.size;
                     hkMemoryRouter* lifo4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    int32_t v32 = (v29 * 0x30 + 0x7F) & ~0x7F;
-                    char* v31 = (char*)lifo4->stack.cur;
-                    char* next4 = v31 + v32;
-                    if (v32 > lifo4->stack.slabSize || next4 > (char*)lifo4->stack.end)
-                        v31 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo4, v32);
+                    int32_t scaledBytes = (boneRange * 0x30 + 0x7F) & ~0x7F;
+                    char* scaledBuf = (char*)lifo4->stack.cur;
+                    char* next4 = scaledBuf + scaledBytes;
+                    if (scaledBytes > lifo4->stack.slabSize || next4 > (char*)lifo4->stack.end)
+                        scaledBuf = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo4, scaledBytes);
                     else
                         lifo4->stack.cur = next4;
 
-                    hkbRagdollDriver_scalePose(0, v8->bones.size, v27, v31, unit);
+                    hkbRagdollDriver_scalePose(0, v8->bones.size, poseBuf, scaledBuf, unit);
 
                     alignas(16) TempArray arr;
                     __m128 scratch[3];
@@ -247,12 +247,12 @@ extern "C" __int64 sub_140b10090(__m128* a1, hkbContext* context /* src: FO4_PDB
 
                     hkaPoseMatchingUtility_ctor(
                         &arr,
-                        ((Struct_140b10090_a1*)a1)->unk68,
-                        ((Struct_140b10090_a1*)a1)->unk6A,
-                        ((Struct_140b10090_a1*)a1)->unk6C,
-                        (char*)(v9->unk40) + 0x30);
+                        ((Struct_140b10090_a1*)state)->unk68,
+                        ((Struct_140b10090_a1*)state)->unk6A,
+                        ((Struct_140b10090_a1*)state)->unk6C,
+                        (char*)(charSetup->unk40) + 0x30);
 
-                    sub_140bf55d0(&arr, v21, v31, v56, scratch);
+                    sub_140bf55d0(&arr, modelBuf, scaledBuf, v56, scratch);
 
                     Struct_140b10090_dst* dst = (Struct_140b10090_dst*)((char*)(*inOut) + *(int16_t*)&((Struct_140b10090_inOut*)(*inOut))->unk14);
                     (*(__m128*)&dst->unk00) = scratch[0];
@@ -269,74 +269,74 @@ extern "C" __int64 sub_140b10090(__m128* a1, hkbContext* context /* src: FO4_PDB
                     arr.capAndFlags = 0x80000000;
 
                     hkMemoryRouter* free4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    int32_t r37 = (v32 + 0xF) & ~0xF;
-                    if (v32 > free4->stack.slabSize || v31 + r37 != (char*)free4->stack.cur || (char*)free4->stack.firstNonLifoEnd == v31)
-                        hkLifoAllocator_slowBlockFree((Lifo*)free4, v31, r37);
+                    int32_t r37 = (scaledBytes + 0xF) & ~0xF;
+                    if (scaledBytes > free4->stack.slabSize || scaledBuf + r37 != (char*)free4->stack.cur || (char*)free4->stack.firstNonLifoEnd == scaledBuf)
+                        hkLifoAllocator_slowBlockFree((Lifo*)free4, scaledBuf, r37);
                     else
-                        free4->stack.cur = v31;
+                        free4->stack.cur = scaledBuf;
 
                     hkMemoryRouter* free3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    int32_t r39 = (v26 + 0xF) & ~0xF;
-                    if (v26 > free3->stack.slabSize || v27 + r39 != (char*)free3->stack.cur || (char*)free3->stack.firstNonLifoEnd == v27)
-                        hkLifoAllocator_slowBlockFree((Lifo*)free3, v27, r39);
+                    int32_t r39 = (poseBytes + 0xF) & ~0xF;
+                    if (poseBytes > free3->stack.slabSize || poseBuf + r39 != (char*)free3->stack.cur || (char*)free3->stack.firstNonLifoEnd == poseBuf)
+                        hkLifoAllocator_slowBlockFree((Lifo*)free3, poseBuf, r39);
                     else
-                        free3->stack.cur = v27;
+                        free3->stack.cur = poseBuf;
 
                     hkMemoryRouter* free2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    int32_t r41 = (v22 + 0xF) & ~0xF;
-                    if (v22 > free2->stack.slabSize || v21 + r41 != (char*)free2->stack.cur || (char*)free2->stack.firstNonLifoEnd == v21)
-                        hkLifoAllocator_slowBlockFree((Lifo*)free2, v21, r41);
+                    int32_t r41 = (modelBytes + 0xF) & ~0xF;
+                    if (modelBytes > free2->stack.slabSize || modelBuf + r41 != (char*)free2->stack.cur || (char*)free2->stack.firstNonLifoEnd == modelBuf)
+                        hkLifoAllocator_slowBlockFree((Lifo*)free2, modelBuf, r41);
                     else
-                        free2->stack.cur = v21;
+                        free2->stack.cur = modelBuf;
 
                     hkMemoryRouter* free1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    int32_t r42 = (v17 + 0xF) & ~0xF;
-                    if (v17 > free1->stack.slabSize || v16 + r42 != (char*)free1->stack.cur || (char*)free1->stack.firstNonLifoEnd == v16) {
-                        result = hkLifoAllocator_slowBlockFree((Lifo*)free1, v16, r42);
+                    int32_t r42 = (partialBytes + 0xF) & ~0xF;
+                    if (partialBytes > free1->stack.slabSize || partialBuf + r42 != (char*)free1->stack.cur || (char*)free1->stack.firstNonLifoEnd == partialBuf) {
+                        result = hkLifoAllocator_slowBlockFree((Lifo*)free1, partialBuf, r42);
                     } else {
-                        free1->stack.cur = v16;
+                        free1->stack.cur = partialBuf;
                         result = (__int64)free1;
                     }
                 }
             }
         }
-        ((Struct_140b10090_a0*)a1)->unk78 = 0;
+        ((Struct_140b10090_a0*)state)->unk78 = 0;
         _ReadWriteBarrier();
-        if (*((volatile uint8_t*)a1 + 0x78) != 0)
+        if (*((volatile uint8_t*)state + 0x78) != 0)
             return result;
     }
 
-    __m128 v48;
-    float v43;
-    __m128 v50_vec = a1[5];
+    __m128 targetUp;
+    float heightMax;
+    __m128 v50_vec = state[5];
     __m128 diff = _mm_and_ps(_mm_sub_ps(v50_vec, kVec4_Zero_copy2), kMask_AllA_copy2);
     if ((_mm_movemask_ps(_mm_cmple_ps(diff, kVec4_0p001)) & 0xF) == 0xF ||
-        (v43 = ((Struct_140b10090_a1*)a1)->unk64, v43 < ((Struct_140b10090_a1*)a1)->unk70)) {
-        v43 = ((Struct_140b10090_a1*)a1)->unk60;
-        v48 = *hkbContext_getWorldUpWS(v6);
+        (heightMax = ((Struct_140b10090_a1*)state)->unk64, heightMax < ((Struct_140b10090_a1*)state)->unk70)) {
+        heightMax = ((Struct_140b10090_a1*)state)->unk60;
+        targetUp = *hkbContext_getWorldUpWS(ctxRef);
     } else {
-        v48 = v50_vec;
+        targetUp = v50_vec;
     }
 
-    float v44 = ((Struct_140b10090_a1*)a1)->unk70;
-    float v45 = unit;
-    if (v43 > v44)
-        v45 = ((Struct_140b10090_a1*)a1)->unk74 / (v43 - v44);
+    float heightMin = ((Struct_140b10090_a1*)state)->unk70;
+    float stepScale = unit;
+    if (heightMax > heightMin)
+        stepScale = ((Struct_140b10090_a1*)state)->unk74 / (heightMax - heightMin);
 
-    __m128 step_vec = _mm_min_ss(_mm_set_ss(v45), _mm_set_ss(unit));
+    __m128 step_vec = _mm_min_ss(_mm_set_ss(stepScale), _mm_set_ss(unit));
     float step = _mm_cvtss_f32(step_vec);
 
-    Struct_140b10090_v46* v46 = (Struct_140b10090_v46*)*v5;
-    __m128 v49 = kVec4_0_0_0_1_copy2;
-    __m128 v50 = *(__m128*)&((Struct_140b10090_v46_b*)((char*)v46 + (int16_t)v46->unk14))->unk10[0];
-    __m128 v54;
-    void* dstDir = (char*)(*(uint64_t*)&(unsigned long long)((hkbCharacterSetup*)(*(uint64_t*)(unsigned long long*)&((hkbCharacter*)(*v6))->setup))->data) + 0x30;
+    Struct_140b10090_v46* ctrlData = (Struct_140b10090_v46*)*outRef;
+    __m128 alignAxis = kVec4_0_0_0_1_copy2;
+    __m128 targetAxis = *(__m128*)&((Struct_140b10090_v46_b*)((char*)ctrlData + (int16_t)ctrlData->unk14))->unk10[0];
+    __m128 alignedOut;
+    void* dstDir = (char*)(*(uint64_t*)&(unsigned long long)((hkbCharacterSetup*)(*(uint64_t*)(unsigned long long*)&((hkbCharacter*)(*ctxRef))->setup))->data) + 0x30;
 
-    hkbUtils_alignLocalAxis(&v49, &v50, &v48, dstDir, &v54, step, DAT_1419e4878);
+    hkbUtils_alignLocalAxis(&alignAxis, &targetAxis, &targetUp, dstDir, &alignedOut, step, DAT_1419e4878);
 
-    Struct_140b10090_dstBase* dstBase = (Struct_140b10090_dstBase*)*v5;
+    Struct_140b10090_dstBase* dstBase = (Struct_140b10090_dstBase*)*outRef;
     result = (int16_t)dstBase->unk14;
-    *(__m128*)&((Struct_140b10090_dstBase_b*)((char*)dstBase + result))->unk10[0] = v54;
-    *(int32_t*)&((Struct_140b10090_a1*)a1)->unk74 = 0;
+    *(__m128*)&((Struct_140b10090_dstBase_b*)((char*)dstBase + result))->unk10[0] = alignedOut;
+    *(int32_t*)&((Struct_140b10090_a1*)state)->unk74 = 0;
     return result;
 }

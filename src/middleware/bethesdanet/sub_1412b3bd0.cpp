@@ -11,16 +11,17 @@ struct Struct_1412b3bd0_i {
 static_assert(sizeof(Struct_1412b3bd0_i) == 0x18, "Struct_1412b3bd0_i layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" long long sub_1412b3bd0(void* a1, char* a2);
+extern "C" long long sub_1412b3bd0(void* a1, char* node);
 
-extern "C" long long sub_1412b3bd0(void* object /* src: GUESS (low) */, char* a2) {
-    char* v2 = a2;
-    Struct_1412b3bd0_i* i = (Struct_1412b3bd0_i*)a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412b3bd0(void* object /* src: GUESS (low) */, char* node /* src: GUESS (medium) */) {
+    char* prevNode = node;
+    Struct_1412b3bd0_i* i = (Struct_1412b3bd0_i*)node;
     long long result;
-    for (; !((char*)i)[0x19]; v2 = (char*)i) {
+    for (; !((char*)i)[0x19]; prevNode = (char*)i) {
         sub_1412b3bd0(object, i->unk10);
         i = (Struct_1412b3bd0_i*)i->unk00;
-        result = ((long long (*)(void*, int))operator_delete_sized)(v2, 0x30);
+        result = ((long long (*)(void*, int))operator_delete_sized)(prevNode, 0x30);
     }
     return result;
 }

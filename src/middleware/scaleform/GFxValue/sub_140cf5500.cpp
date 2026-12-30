@@ -55,9 +55,10 @@ extern "C" GMatrix3D* GFxCharacter_GetPerspective3D(char* self, char checkAncest
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" char DAT_14183f3d0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140cf5500(unsigned long long* self, void* pdata, Struct_140cf5500_a3* pinfo) {
     void* character = GFxCharacterHandle_ResolveCharacter(pdata, (void*)*self);
-    float* v5 = (float*)character;
+    float* charBase = (float*)character;
     if (character) {
         // retail: ONE 0x58-byte display-info record at rsp+0x20 filled by sub_140d33ab0 (writes +0x00..+0x50):
         // {+0 int x,y; +8 xmm scale; +0x18 rot; +0x20 matrix (sub_140d03aa0); +0x38; +0x40 = 100.0; +0x48 xmm 0}.
@@ -71,22 +72,22 @@ extern "C" char sub_140cf5500(unsigned long long* self, void* pdata, Struct_140c
         R->unk00 = 0;
         _mm_storeu_si128((__m128i*)&R->unk08, *(const __m128i*)kDefaultScalePercentXY);
         _mm_storeu_si128((__m128i*)&R->unk48, _mm_setzero_si128());
-        GFxASCharacter_GetGeomData(v5, R);
+        GFxASCharacter_GetGeomData(charBase, R);
         long long unk00 = R->unk00;
         long long unk18 = R->unk18;
         long long unk38 = R->unk38;
         long long unk40 = R->unk40;
-        __m128i v22 = _mm_loadu_si128((const __m128i*)&R->unk08);
+        __m128i scalePair = _mm_loadu_si128((const __m128i*)&R->unk08);
         __m128i scaleValues = _mm_loadu_si128((const __m128i*)&R->unk48);
-        if ((*(unsigned int (**)(float*))(*(char**)v5 + 0x160))(v5) == 4) {
-            (*(void (**)(float*, char*))(*(char**)v5 + 0x2d0))(v5, (char*)pinfo);
+        if ((*(unsigned int (**)(float*))(*(char**)charBase + 0x160))(charBase) == 4) {
+            (*(void (**)(float*, char*))(*(char**)charBase + 0x2d0))(charBase, (char*)pinfo);
         } else {
             long long unk10 = unk18;
-            __m128i scaleCopy = v22;
+            __m128i scaleCopy = scalePair;
             double positionX = (double)(int)unk00 / 20.0;
             double unk08 = (double)(int)(unk00 >> 32) / 20.0;
-            double unk28 = (double)(float)(v5[0x14] * 100.0f);
-            char unk30 = (*(char (**)(float*))(*(char**)v5 + 0x20))(v5);
+            double unk28 = (double)(float)(charBase[0x14] * 100.0f);
+            char unk30 = (*(char (**)(float*))(*(char**)charBase + 0x20))(charBase);
             __m128i rotationValues = scaleValues;
             pinfo->unk30 = unk30;
             long long matrixPointer = unk38;
@@ -99,10 +100,10 @@ extern "C" char sub_140cf5500(unsigned long long* self, void* pdata, Struct_140c
             pinfo->unk28 = unk28;
             pinfo->unk38 = matrixPointer;
             (*(__m128i*)&pinfo->unk18) = scaleCopy;
-            float f = GFxCharacter_GetPerspectiveFOV(v5, 0);
+            float f = GFxCharacter_GetPerspectiveFOV(charBase, 0);
             pinfo->unkE0 |= 0x800;
             pinfo->unk58 = f;
-            __m128i* perspective3D = (__m128i*)GFxCharacter_GetPerspective3D((char*)v5, 0);
+            __m128i* perspective3D = (__m128i*)GFxCharacter_GetPerspective3D((char*)charBase, 0);
             unsigned short unkE0 = pinfo->unkE0;
             if (perspective3D) {
                 pinfo->unkE0 = unkE0 | 0x1000;
@@ -113,7 +114,7 @@ extern "C" char sub_140cf5500(unsigned long long* self, void* pdata, Struct_140c
             } else {
                 pinfo->unkE0 = unkE0 & 0xEFFF;
             }
-            __m128i* view3D = (__m128i*)GFxCharacter_GetView3D(v5, 0);
+            __m128i* view3D = (__m128i*)GFxCharacter_GetView3D(charBase, 0);
             unsigned short oldFlags = pinfo->unkE0;
             if (view3D) {
                 pinfo->unkE0 = oldFlags | 0x2000;

@@ -67,7 +67,7 @@ struct Struct_140d9d530_self {
 };
 static_assert(sizeof(Struct_140d9d530_self) == 0x40, "Struct_140d9d530_self layout");
 }
-extern "C" void GFxWStringBuffer_SetString_2e800(void* self, void* a2, void* length);
+extern "C" void GFxWStringBuffer_SetString_2e800(void* self, void* srcChars, void* length);
 
 // sub_140d9d270  name: GFxTextClipboard::SetStyledText  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.830, 2 matched callees agree; declared void GFxTextClipboard::SetStyledText(GFxStyledText *))
 // sub_140d9d270: swap-in new 0x48-based object at this+0x38, wrap 0x88 alloc, call sub_140e3dc20, release wrapper.

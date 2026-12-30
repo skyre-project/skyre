@@ -8,15 +8,15 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_1411725d0(GFxZlibSupportBase* a1 /* src: SCALEFORM_SDK (the destructor's class: Include layout, sizeof = the freed size) */, char a2) {
-    a1->__vftable = GFxState_vftable;
-    GRefCountImplCore_dtor_f3100((void**)a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" void* sub_1411725d0(GFxZlibSupportBase* zlibSupport /* src: SCALEFORM_SDK (the destructor's class: Include layout, sizeof = the freed size) */, char deleteFlags /* src: GUESS (medium) */) {
+    zlibSupport->__vftable = GFxState_vftable;
+    GRefCountImplCore_dtor_f3100((void**)zlibSupport);
+    if (deleteFlags & 1) {
+        if (!(deleteFlags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, zlibSupport);
+            return zlibSupport;
         }
-        ((void (*)(void**, int))crt_global_delete)((void**)a1, 0x18);
+        ((void (*)(void**, int))crt_global_delete)((void**)zlibSupport, 0x18);
     }
-    return a1;
+    return zlibSupport;
 }

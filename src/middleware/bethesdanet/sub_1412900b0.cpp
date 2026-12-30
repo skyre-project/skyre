@@ -23,9 +23,10 @@ struct Ref {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1412900b0(unsigned long long a) {
     Ref r;
     bnet_UserRegistry_FindSession(&r, a);
-    unsigned int v0 = r.obj ? bnet_Session_GetNumber7F0_Locked((char*)r.obj) : 0;
-    return v0;
+    unsigned int sessionNumber = r.obj ? bnet_Session_GetNumber7F0_Locked((char*)r.obj) : 0;
+    return sessionNumber;
 }

@@ -65,11 +65,12 @@ static_assert(sizeof(Struct_140d46c50_v9) == 0x70, "Struct_140d46c50_v9 layout")
 }
 extern "C" long long GFxMovieRoot_ActionQueueType_AddToFreeList(char* p, char* n);  // 140d42df0
 
-extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medium) */, int a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medium) */, int targetId /* src: GUESS (low) */) {
     GFxMovieRoot__ActionQueueType* unk2510;
     int index;
     int searchPriority;
-    char* v6;
+    char* pendingFree;
     char* result;
     int unk90;
     Struct_140d46c50_v9* unk00;
@@ -80,7 +81,7 @@ extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medi
     unk2510 = (GFxMovieRoot__ActionQueueType*)&self->unk2510;
     index = 0;
     searchPriority = 0;
-    v6 = 0;
+    pendingFree = 0;
     for (;;) {
         result = nullptr;
         unk90 = unk2510->ModId;
@@ -95,7 +96,7 @@ extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medi
                 previousEntry = 0;
                 unk00 = (Struct_140d46c50_v9*)((Struct_140d46c50_v2_el*)unk2510)[(long long)index].unk00;
                 if (unk00) {
-                    while (unk00->unk68 != a2) {
+                    while (unk00->unk68 != targetId) {
                         previousEntry = (char*)unk00;
                         unk00 = (Struct_140d46c50_v9*)unk00->unk00;
                         if (!unk00)
@@ -124,9 +125,9 @@ extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medi
             unk00->unk00 = 0;
         }
     LABEL_22:
-        if (v6)
-            result = (char*)(GFxMovieRoot_ActionQueueType_AddToFreeList((char*)unk2510, v6));
-        v6 = (char*)unk00;
+        if (pendingFree)
+            result = (char*)(GFxMovieRoot_ActionQueueType_AddToFreeList((char*)unk2510, pendingFree));
+        pendingFree = (char*)unk00;
         if (!unk00)
             return (long long)result;
         unk10 = (Struct_140d46c50_v12*)unk00->unk10;

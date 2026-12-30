@@ -4,23 +4,23 @@
 extern "C" int fclose_a98b2(void* f);  // 1415a98b2
 extern "C" int* crt_errno(void);  // 1415a986a
 
-extern "C" char sub_140eaa5a0(GFILEFile* a1) {
-    if (fclose_a98b2(a1->unk20)) {
+extern "C" char sub_140eaa5a0(GFILEFile* gfile /* src: GUESS (medium) */) {
+    if (fclose_a98b2(gfile->unk20)) {
         if (*crt_errno() == 2) {
-            a1->unk2C = 0x1001;
+            gfile->unk2C = 0x1001;
             return 0;
         } else if (*crt_errno() == 0xD || *crt_errno() == 1) {
-            a1->unk2C = 0x1002;
+            gfile->unk2C = 0x1002;
             return 0;
         } else {
             int v = (*crt_errno() == 0x1C);
-            a1->unk2C = v + 0x1003;
+            gfile->unk2C = v + 0x1003;
             return 0;
         }
     } else {
-        a1->unk18 = 0;
-        a1->unk20 = 0;
-        a1->unk2C = 0;
+        gfile->unk18 = 0;
+        gfile->unk20 = 0;
+        gfile->unk2C = 0;
         return 1;
     }
 }

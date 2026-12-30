@@ -17,26 +17,26 @@ struct SP {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_14131e440(void** a1, void** a2, void** a3, void** a4, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_14131e440(void** source /* src: GUESS (medium) */, void** gameSessionRef /* src: GUESS (medium) */, void** accountRef /* src: GUESS (medium) */, void** parentRef /* src: GUESS (medium) */, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x1b8);
-    void* service = *a4 ? (char*)*a4 + 8 : 0;
+    void* service = *parentRef ? (char*)*parentRef + 8 : 0;
     SP accountCopy;
     accountCopy.p = 0;
     accountCopy.c = 0;
-    if (a3[1]) { _InterlockedIncrement((volatile long*)((char*)a3[1] + 8)); }
-    accountCopy.c = a3[1];
-    accountCopy.p = a3[0];
+    if (accountRef[1]) { _InterlockedIncrement((volatile long*)((char*)accountRef[1] + 8)); }
+    accountCopy.c = accountRef[1];
+    accountCopy.p = accountRef[0];
     SP gameSession;
     gameSession.p = 0;
     gameSession.c = 0;
-    if (a2[1]) { _InterlockedIncrement((volatile long*)((char*)a2[1] + 8)); }
-    gameSession.c = a2[1];
-    gameSession.p = a2[0];
+    if (gameSessionRef[1]) { _InterlockedIncrement((volatile long*)((char*)gameSessionRef[1] + 8)); }
+    gameSession.c = gameSessionRef[1];
+    gameSession.p = gameSessionRef[0];
     SP copy;
     copy.p = 0;
     copy.c = 0;
-    if (a1[1]) { _InterlockedIncrement((volatile long*)((char*)a1[1] + 8)); }
-    copy.c = a1[1];
-    copy.p = a1[0];
+    if (source[1]) { _InterlockedIncrement((volatile long*)((char*)source[1] + 8)); }
+    copy.c = source[1];
+    copy.p = source[0];
     return bnet_GameAccountLinkResolveOperation_ctor(obj, &copy, &gameSession, &accountCopy, service, list, callback);
 }

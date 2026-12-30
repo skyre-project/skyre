@@ -7,8 +7,8 @@
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
-extern "C" void sub_14010c540(void** a1) {
-  void* v = *a1;
+extern "C" void sub_14010c540(void** pointerSlot /* src: GUESS (medium) */) {
+  void* v = *pointerSlot;
   if (v) {
     try {
       if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -16,6 +16,6 @@ extern "C" void sub_14010c540(void** a1) {
     } catch (...) {
       throw;
     }
-    *a1 = 0;
+    *pointerSlot = 0;
   }
 }

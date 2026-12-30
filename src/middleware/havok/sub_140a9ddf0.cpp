@@ -167,6 +167,7 @@ static_assert(sizeof(IkSetup) == 0x90, "IkSetup size");
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a9ddf0(char* S, char* IN, Struct_140a9ddf0_OUT* OUT, Struct_140aa0a10* P) {
     const __m128 h = KV(kVec4_Neg0p5);
     __m128 q0 = LD(IN + 0x40);
@@ -272,12 +273,12 @@ extern "C" void sub_140a9ddf0(char* S, char* IN, Struct_140a9ddf0_OUT* OUT, Stru
         const float gain = (one - cf) * F(IN + 0x80) + cf * F(IN + 0x7C);
         disp = dotHit;
         {
-            const float a90 = F((char*)&((Struct_140a9ddf0_S*)S)->unk90);
-            if (a90 < 0.0f || a90 > 0.0f) {
-                const float p94 = F(S + 0x94);
-                float g = (dotHit >= p94) ? F(IN + 0x74) : F(IN + 0x78);
+            const float lockWeight = F((char*)&((Struct_140a9ddf0_S*)S)->unk90);
+            if (lockWeight < 0.0f || lockWeight > 0.0f) {
+                const float prevDisp = F(S + 0x94);
+                float g = (dotHit >= prevDisp) ? F(IN + 0x74) : F(IN + 0x78);
                 g = g * gain;
-                disp = g * (dotHit - p94) + p94;
+                disp = g * (dotHit - prevDisp) + prevDisp;
             }
         }
 
@@ -336,9 +337,9 @@ noHit: {
 }
 
 tail: {
-    const float a0 = F((char*)&((Struct_140a9ddf0_S*)S)->unk90);
+    const float oldWeight = F((char*)&((Struct_140a9ddf0_S*)S)->unk90);
     const float na = _mm_cvtss_f32(
-        _mm_add_ss(_mm_mul_ss(_mm_sub_ss(_mm_set_ss(wTarget), _mm_set_ss(a0)), _mm_set_ss(F(IN + 0x70))), _mm_set_ss(a0)));
+        _mm_add_ss(_mm_mul_ss(_mm_sub_ss(_mm_set_ss(wTarget), _mm_set_ss(oldWeight)), _mm_set_ss(F(IN + 0x70))), _mm_set_ss(oldWeight)));
     F((char*)&((Struct_140a9ddf0_S*)S)->unk90) = na;
     if (!(na >= KF(kFloat_0p01_copy3))) ((Struct_140a9ddf0_S*)S)->unk90 = 0;
     const float a = F((char*)&((Struct_140a9ddf0_S*)S)->unk90);

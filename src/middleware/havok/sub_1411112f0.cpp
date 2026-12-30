@@ -11,10 +11,10 @@ struct SortElem {
 };
 }
 
-extern "C" void sub_1411112f0(SortElem* a1, int a2, int a3, uint8_t a4) {
-    intptr_t lo = a2;
+extern "C" void sub_1411112f0(SortElem* elems /* src: GUESS (medium) */, int lowIdx /* src: GUESS (medium) */, int highIdx /* src: GUESS (medium) */, uint8_t a4) {
+    intptr_t lo = lowIdx;
     intptr_t i64 = lo;
-    intptr_t hi64 = a3;
+    intptr_t hi64 = highIdx;
 
     for (;;) {
         int j32 = hi64;
@@ -22,28 +22,28 @@ extern "C" void sub_1411112f0(SortElem* a1, int a2, int a3, uint8_t a4) {
         int i32 = lo;
         intptr_t mid = ((intptr_t)((int)hi64 + (int)lo)) >> 1;
 
-        __m128i pivVec = _mm_loadu_si128((const __m128i*)&a1[mid]);
+        __m128i pivVec = _mm_loadu_si128((const __m128i*)&elems[mid]);
         alignas(16) SortElem pivot;
         _mm_store_si128((__m128i*)&pivot, pivVec);
         int32_t piv1 = pivot.key1;
         uint64_t piv0 = pivot.key0;
 
         do {
-            for (SortElem* p = &a1[i64]; p->key0 < piv0 || (p->key0 == piv0 && p->key1 < piv1); ++p) {
+            for (SortElem* p = &elems[i64]; p->key0 < piv0 || (p->key0 == piv0 && p->key1 < piv1); ++p) {
                 ++i32;
                 ++i64;
             }
-            for (SortElem* q = &a1[j64]; piv0 < q->key0 || (piv0 == q->key0 && piv1 < q->key1); --q) {
+            for (SortElem* q = &elems[j64]; piv0 < q->key0 || (piv0 == q->key0 && piv1 < q->key1); --q) {
                 --j32;
                 --j64;
             }
             if (j64 < i64)
                 break;
             if (j64 != i64) {
-                __m128i vj = _mm_loadu_si128((const __m128i*)&a1[j64]);
-                __m128i vi = _mm_loadu_si128((const __m128i*)&a1[i64]);
-                _mm_storeu_si128((__m128i*)&a1[j64], vi);
-                _mm_storeu_si128((__m128i*)&a1[i64], vj);
+                __m128i vj = _mm_loadu_si128((const __m128i*)&elems[j64]);
+                __m128i vi = _mm_loadu_si128((const __m128i*)&elems[i64]);
+                _mm_storeu_si128((__m128i*)&elems[j64], vi);
+                _mm_storeu_si128((__m128i*)&elems[i64], vj);
             }
             --j32;
             --j64;
@@ -52,9 +52,9 @@ extern "C" void sub_1411112f0(SortElem* a1, int a2, int a3, uint8_t a4) {
         } while (i64 <= j64);
 
         if ((int)lo < j32)
-            sub_1411112f0(a1, lo, j32, a4);
+            sub_1411112f0(elems, lo, j32, a4);
 
-        hi64 = a3;
+        hi64 = highIdx;
         if (i32 >= (int)hi64)
             break;
         lo = i32;

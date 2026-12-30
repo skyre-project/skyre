@@ -35,13 +35,14 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpWheelConstraintData_ctor(void* a);  // 140b75170
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-// Fetches TLS allocator, allocates 0x170 object via vtable slot 1, tags it, wraps it, copies 0x124 bytes from a1+0x20.
-extern "C" void* sub_140b87f40(Struct_140b87f40_a1* a1) {
+// Fetches TLS allocator, allocates 0x170 object via vtable slot 1, tags it, wraps it, copies 0x124 bytes from src+0x20.
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b87f40(Struct_140b87f40_a1* src /* src: GUESS (high) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    Struct_140b87f40_v3* v3 = (Struct_140b87f40_v3*)obj->blockAlloc(0x170);
-    v3->unk08 = 0x170;
-    Struct_140b87f40_v4* v4 = (Struct_140b87f40_v4*)hkpWheelConstraintData_ctor(v3);
-    hkString_memCpy((char*)&v4->unk20, (char*)&a1->unk20, (char*)0x124);
-    return v4;
+    Struct_140b87f40_v3* wheelMem = (Struct_140b87f40_v3*)obj->blockAlloc(0x170);
+    wheelMem->unk08 = 0x170;
+    Struct_140b87f40_v4* wheelRec = (Struct_140b87f40_v4*)hkpWheelConstraintData_ctor(wheelMem);
+    hkString_memCpy((char*)&wheelRec->unk20, (char*)&src->unk20, (char*)0x124);
+    return wheelRec;
 }

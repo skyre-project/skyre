@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140b7b000_self) == 0x50, "Struct_140b7b000_self layo
 }
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 
-extern "C" __int64 sub_140b7b000(Struct_140b7b000_self* a1, int a2) {
-    Struct_140b7b000_self* self = a1;
+extern "C" __int64 sub_140b7b000(Struct_140b7b000_self* host /* src: GUESS (high) */, int a2) {
+    Struct_140b7b000_self* self = host;
     __int64 idx = a2;
     __int64 off = idx * 8;
     hkReferencedObject_RemoveReference(*(void**)((char*)self->phantoms + off));

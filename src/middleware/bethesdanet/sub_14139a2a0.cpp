@@ -34,7 +34,7 @@ struct CtrlRef {
 };
 }
 
-extern "C" void** sub_14139a2a0(Struct_14139a2a0_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, unsigned short a3, unsigned short a4, void* a5, void* a6, void* a7) {
+extern "C" void** sub_14139a2a0(Struct_14139a2a0_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, unsigned short systemId /* src: GUESS (low) */, unsigned short messageId /* src: GUESS (low) */, void* payload /* src: GUESS (low) */, void* callback /* src: GUESS (low) */, void* a7) {
     CtrlRef g;
     crt_Lock_shared_ptr_spin_lock(self);
     g.p = self->queue_tail;
@@ -45,11 +45,11 @@ extern "C" void** sub_14139a2a0(Struct_14139a2a0_a1* self /* src: GUESS (medium)
     void* obj = self->queue_first;
     crt_Unlock_shared_ptr_spin_lock();
     if (obj) {
-        sub_14139ac00(obj, proxyOut, a3, a4, a5, a6, a7);
+        sub_14139ac00(obj, proxyOut, systemId, messageId, payload, callback, a7);
     } else {
         void* errorResult;
         void* errorHolder[3];
-        bnet_MakeSocketTerminatedError(self, &errorResult, a6, a7);
+        bnet_MakeSocketTerminatedError(self, &errorResult, callback, a7);
         std_shared_ptr_dtor_84e80(errorHolder);
         bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(proxyOut);
     }

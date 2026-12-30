@@ -5,11 +5,11 @@
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 extern "C" char DAT_1419f5a20[];
 
-extern "C" char* sub_140b76750(hkpBreakableConstraintData* a1, int flag /* src: GUESS (low) */) {
-    *(char**)a1 = hkpBreakableConstraintData_vftable;
+extern "C" char* sub_140b76750(hkpBreakableConstraintData* self /* src: GUESS (high) */, int flag /* src: GUESS (low) */) {
+    *(char**)self = hkpBreakableConstraintData_vftable;
     if (flag) {
-        hkpBridgeConstraintAtom_init((char*)&a1->atoms, (char*)a1->atoms.bridgeAtom.constraintData);
-        hkpBridgeConstraintAtom_init((char*)&a1->atoms, (char*)a1);
+        hkpBridgeConstraintAtom_init((char*)&self->atoms, (char*)self->atoms.bridgeAtom.constraintData);
+        hkpBridgeConstraintAtom_init((char*)&self->atoms, (char*)self);
     }
-    return (char*)a1;
+    return (char*)self;
 }

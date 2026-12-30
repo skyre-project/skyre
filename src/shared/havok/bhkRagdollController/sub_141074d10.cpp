@@ -53,14 +53,14 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_1420bce08[];
 
-extern "C" void* hkaPose_getSyncedPoseModelSpace(void* a1);  // 140a9f100
+extern "C" void* hkaPose_getSyncedPoseModelSpace(void* pose);  // 140a9f100
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufAlloc(void* a1, void* reqNumBytesInOut);  // 140aa3c50
-extern "C" void hkaSkeletonMapper_mapPose_ecaa0(long long a1, long long poseA, long long poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
+extern "C" void hkaSkeletonMapper_mapPose_ecaa0(long long mapper, long long poseA, long long poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
 extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int numTransforms, long long parentIndices, __int64 poseLocal, __int64 poseWorldOut);  // 140bf1250
 extern "C" long long hkaSkeletonUtils_transformModelPoseToLocalPose(int numTransforms, long long parentIndices, long long poseWorld, long long poseLocalOut);  // 140bf1410
-extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long a2, long long a3, float t, __m128* out);  // 140bf1d70
+extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long poseA, long long poseB, float t, __m128* out);  // 140bf1d70
 extern "C" __m128* hkaRagdollInstance_getPoseModelSpace(long long self, long long poseModelSpace, __m128* worldFromModel);  // 140bf4090
 extern "C" void bhkRagdollController_Update(Struct_141075be0* self, void* poseOverride, float deltaTime);
 

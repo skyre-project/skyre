@@ -59,17 +59,18 @@ static_assert(sizeof(Struct_140c60a60_v4) == 0x28, "Struct_140c60a60_v4 layout")
 }
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c60a60(hkDataClassDict* self /* src: GUESS (medium) */, int memberIndex /* src: GUESS (medium) */, Struct_140c60a60_a3* out /* src: GUESS (medium) */) {
     Struct_140c60a60_v4* memberInfo = &((Struct_140c60a60_v4*)(Struct_140c60a60_a1_unk40*)self->memberInfo)[memberIndex];
     out->unk00 = memberInfo->unk00;
     out->unk08 = self;
     long long unk10 = memberInfo->unk08->unk10;
-    void* v6;
+    void* memberClass;
     if (unk10)
-        v6 = hkCachedHashMap_getWithDefault(((Struct_140c60a60_a1_unk10*)self->world)->unk10 + 8, (void*)unk10, 0);
+        memberClass = hkCachedHashMap_getWithDefault(((Struct_140c60a60_a1_unk10*)self->world)->unk10 + 8, (void*)unk10, 0);
     else
-        v6 = 0;
-    out->unk18 = v6;
+        memberClass = 0;
+    out->unk18 = memberClass;
     out->unk10 = memberInfo->unk18;
     out->unk20 = memberInfo->unk1C;
     long long result = memberInfo->unk20;

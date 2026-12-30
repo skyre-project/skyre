@@ -10,14 +10,15 @@ extern "C" char DAT_141a03168[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140bb2a90(Obj* self) {
     BSIStateManagerModifier* p = (BSIStateManagerModifier*)self;
     *(void**)p = BSIStateManagerModifier_vftable;
     *(void**)&p->stateManagerStateListener = hkBaseObject_vftable;
-    int v5 = p->stateDataCapacityAndFlags;
+    int capacityAndFlags = p->stateDataCapacityAndFlags;
     p->stateDataSize = 0;
-    if (v5 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree((void*)p->stateDataData, ((unsigned)v5 & 0x3fffffffu) << 4);
+    if (capacityAndFlags >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree((void*)p->stateDataData, ((unsigned)capacityAndFlags & 0x3fffffffu) << 4);
     }
     *(void**)&p->stateDataData = 0;
     p->stateDataCapacityAndFlags = 0x80000000u;

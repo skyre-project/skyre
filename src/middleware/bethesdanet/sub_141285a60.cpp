@@ -50,6 +50,7 @@ struct TokArr {
 };
 static_assert(sizeof(TokArr) == 0x18, "BSTArray");
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141285a60(char* Source, Struct_141285a60_a2* object /* src: GUESS (low) */) {
     TokArr tarr;
     Toks& toks = tarr.t;
@@ -68,11 +69,11 @@ extern "C" void sub_141285a60(char* Source, Struct_141285a60_a2* object /* src: 
         if (*(void**)(base + 0x10 * index))
             numberText = *(char**)(base + 0x10 * index);
         int number = atoi(numberText);
-        void* v11[2];
-        v11[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        v11[1] = object;
-        unsigned slotIndex = BSTArrayBase_AddUninitialized(&object->unk10, (IAllocatorFunctor*)v11, object->unk08, 4);
-        v11[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+        void* allocatorPair[2];
+        allocatorPair[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        allocatorPair[1] = object;
+        unsigned slotIndex = BSTArrayBase_AddUninitialized(&object->unk10, (IAllocatorFunctor*)allocatorPair, object->unk08, 4);
+        allocatorPair[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         *(int*)((char*)object->unk00 + 4 * slotIndex) = number;
         ++index;
     }

@@ -154,8 +154,8 @@ extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* ob
     __int64* unk50 = (long long*)object->unk50;
     Struct_140acdd80_v4* trackHeader = (Struct_140acdd80_v4*)*unk50;
     __int64 unk14 = trackHeader->unk14;
-    __m128 v6 = *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->unk10[0];
-    *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->unk10[0] = NormVec(v6);
+    __m128 rootVec = *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->unk10[0];
+    *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->unk10[0] = NormVec(rootVec);
 
     long long* output = (long long*)object->unk50;
     int numBones;
@@ -182,9 +182,9 @@ extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* ob
         Struct_140acdd80_v28* reloadedHeader = (Struct_140acdd80_v28*)*outputPtr;
         int unk30 = skeleton->unk30;
         int numPoses = (reloadedHeader->unk04 <= 2) ? 0 : reloadedHeader->unk32;
-        char* v31 = (char*)((__int64)reloadedHeader + reloadedHeader->unk34);
-        char* v32 = (char*)hkbCharacter_accessPoseLocal((char*)*(long long*)object->unk48);
-        hkString_memCpy(v32, v31, (char*)(__int64)(0x30 * numPoses));
+        char* srcPose = (char*)((__int64)reloadedHeader + reloadedHeader->unk34);
+        char* dstPose = (char*)hkbCharacter_accessPoseLocal((char*)*(long long*)object->unk48);
+        hkString_memCpy(dstPose, srcPose, (char*)(__int64)(0x30 * numPoses));
         if (unk30 != numPoses) {
             char* unk38 = (char*)skeleton->unk38;
             char* localPose = (char*)hkbCharacter_accessPoseLocal((char*)*(long long*)object->unk48);

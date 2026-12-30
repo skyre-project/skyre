@@ -11,10 +11,11 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkbModifierGenerator_ctor_03b30(void* a, void* b);  // 140b03b30
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b03cf0(hkbModifierGenerator* source /* src: GUESS (medium) */) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* rcx = Value->heap;
-    hkbModifierGenerator* v3 = (hkbModifierGenerator*)rcx->blockAlloc(0x58);
-    v3->memSizeAndFlags = 0x58;
-    return hkbModifierGenerator_ctor_03b30(v3, source);
+    hkbModifierGenerator* clone = (hkbModifierGenerator*)rcx->blockAlloc(0x58);
+    clone->memSizeAndFlags = 0x58;
+    return hkbModifierGenerator_ctor_03b30(clone, source);
 }

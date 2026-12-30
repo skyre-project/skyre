@@ -17,16 +17,17 @@ struct VecHdr {
     char* cap;
 };
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_1414034f0(VecHdr* self, long long n) {
     long long usedCount = (self->end - self->begin) / 0x60;
     long long byteCount = n * 0x60;
-    char* v5 = (char*)g_bnet_ModDetails_dtor_pItem(byteCount);
-    char* begin = v5;
+    char* newBuffer = (char*)g_bnet_ModDetails_dtor_pItem(byteCount);
+    char* begin = newBuffer;
     try {
-        UninitializedMove(self->begin, self->end, v5, self);  // retail r9 = self
+        UninitializedMove(self->begin, self->end, newBuffer, self);  // retail r9 = self
     } catch (...) {
         char* oldAllocator = ReturnArgument_02c50((char*)self);
-        sub_1414046b0(oldAllocator, v5);
+        sub_1414046b0(oldAllocator, newBuffer);
         throw;
     }
     if (self->begin) {

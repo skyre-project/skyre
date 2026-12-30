@@ -6,6 +6,7 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140deb3a0(Struct_140deb3a0* self /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (low) */) {
     if (capacity >= (unsigned long long)self->unk10) {
         void* unk00 = self->unk00;
@@ -19,14 +20,14 @@ extern "C" void sub_140deb3a0(Struct_140deb3a0* self /* src: GUESS (medium) */, 
             self->unk10 = 0;
         } else {
             unsigned long long unk10 = (capacity + 3) & ~3ULL;
-            unsigned long long v7 = 8 * unk10;
+            unsigned long long byteCount = 8 * unk10;
             if (unk00) {
-                self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, v7);
+                self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, byteCount);
                 self->unk10 = (void*)unk10;
                 return;
             }
             int flag = 2;
-            self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapOwner, v7, &flag);
+            self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapOwner, byteCount, &flag);
             self->unk10 = (void*)unk10;
         }
     }

@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_140d81f90_a1) == 0x18, "Struct_140d81f90_a1 layout")
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d81f90(Struct_140d81f90_a1* arr /* src: GUESS (medium) */, int64_t owner /* src: GUESS (medium) */, uint64_t a3) {
+extern "C" void sub_140d81f90(Struct_140d81f90_a1* arr /* src: GUESS (medium) */, int64_t owner /* src: GUESS (medium) */, uint64_t newCount /* src: GUESS (medium) */) {
     (void)owner;
     void* cur = arr->unk00;
-    if (a3 == 0) {
+    if (newCount == 0) {
         if (cur != nullptr) {
             void* alloc = GMemory_pGlobalHeap;
             ((GMemoryHeap*)alloc)->vtbl->Free((GMemoryHeap*)alloc, cur);
@@ -30,7 +30,7 @@ extern "C" void sub_140d81f90(Struct_140d81f90_a1* arr /* src: GUESS (medium) */
     }
 
     void* alloc = GMemory_pGlobalHeap;
-    uint64_t cap = (a3 + 3) & ~uint64_t(3);
+    uint64_t cap = (newCount + 3) & ~uint64_t(3);
     uint64_t bytes = cap * 8;
     if (cur != nullptr) {
         arr->unk00 = ((GMemoryHeap*)alloc)->vtbl->Realloc((GMemoryHeap*)alloc, cur, bytes);

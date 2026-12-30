@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1413d22f0_a3) == 0x340, "Struct_1413d22f0_a3 layout"
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" void FixedString_WarnUnless_5a520(void* a1, bool a2, const char* a3);  // 14125a520
+extern "C" void FixedString_WarnUnless_5a520(void* a1, bool condition, const char* a3);  // 14125a520
 extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
@@ -47,7 +47,7 @@ extern "C" int crt_memcpy_s_d2bd0(void* to, size_t room, const void* from, size_
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
 extern "C" void bnet_Url_AppendQuery(void* a1, char* text, long long* list);  // 1413e6020
 extern "C" long long ListWriter_EndList(char* self);  // 1414061c0
-extern "C" void bnet_QueryArray_Open(void* a1);  // 141406210
+extern "C" void bnet_QueryArray_Open(void* self);  // 141406210
 extern "C" void bnet_Url_AppendListItem(void* target, void* text);  // 141406350
 
 extern "C" unsigned int DAT_1420d5024;
@@ -114,9 +114,9 @@ struct FixedStr200 {
 
 }  // namespace
 
-extern "C" char* sub_1413d22f0(char* a1, void* path /* src: GUESS (medium) */, Struct_1413d22f0_a3* query /* src: GUESS (medium) */) {
-    RetGuard rg(a1);
-    ContentListUrl(a1, path, (unsigned int*)query);
+extern "C" char* sub_1413d22f0(char* urlBuilder /* src: GUESS (medium) */, void* path /* src: GUESS (medium) */, Struct_1413d22f0_a3* query /* src: GUESS (medium) */) {
+    RetGuard rg(urlBuilder);
+    ContentListUrl(urlBuilder, path, (unsigned int*)query);
     rg.flag = 1;
 
     if (query->unk1C0) {
@@ -124,7 +124,7 @@ extern "C" char* sub_1413d22f0(char* a1, void* path /* src: GUESS (medium) */, S
         char* val = ts.inline_buf;
         if (ts.q[2] != ts.q[0])
             val = (char*)ts.q[0];
-        bnet_Url_AppendParameter(a1, "content_type", val);
+        bnet_Url_AppendParameter(urlBuilder, "content_type", val);
     }
 
     if (query->unk2A0) {
@@ -159,14 +159,14 @@ extern "C" char* sub_1413d22f0(char* a1, void* path /* src: GUESS (medium) */, S
                 }
             }
         }
-        bnet_Url_AppendParameter(a1, "text", fs.buf);
+        bnet_Url_AppendParameter(urlBuilder, "text", fs.buf);
     }
 
     if (query->unk2A9) {
         const char* mp = "false";
         if (query->unk2A8)
             mp = "true";
-        bnet_Url_AppendParameter(a1, "marketplace", (void*)mp);
+        bnet_Url_AppendParameter(urlBuilder, "marketplace", (void*)mp);
     }
 
     if (query->unk2C8) {
@@ -193,7 +193,7 @@ extern "C" char* sub_1413d22f0(char* a1, void* path /* src: GUESS (medium) */, S
             } while (idx != count);
         }
         ListWriter_EndList((char*)&jb.ptr);
-        bnet_Url_AppendQuery(a1, "hardware_platforms", &jb.ptr);
+        bnet_Url_AppendQuery(urlBuilder, "hardware_platforms", &jb.ptr);
     }
 
     if (query->unk330) {
@@ -232,8 +232,8 @@ extern "C" char* sub_1413d22f0(char* a1, void* path /* src: GUESS (medium) */, S
             bnet_Url_AppendListItem(&jb.ptr, (void*)s);
         }
         ListWriter_EndList((char*)&jb.ptr);
-        bnet_Url_AppendQuery(a1, "moderation_states", &jb.ptr);
+        bnet_Url_AppendQuery(urlBuilder, "moderation_states", &jb.ptr);
     }
 
-    return a1;
+    return urlBuilder;
 }

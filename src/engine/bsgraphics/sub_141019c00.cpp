@@ -334,14 +334,14 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
                     const __m128 wv = _mm_set_ps1(v);
 
                     const uint32_t packedFirst = ((Struct_141019c00_norms*)(&((unsigned short*)norms)[off0]))->unk00;
-                    const float firstNormalX = UnpackByte(packedFirst, 0), a1 = UnpackByte(packedFirst, 8), a2 = UnpackByte(packedFirst, 16);
+                    const float firstNormalX = UnpackByte(packedFirst, 0), firstNormalY = UnpackByte(packedFirst, 8), firstNormalZ = UnpackByte(packedFirst, 16);
                     const uint32_t packedSecond = ((Struct_141019c00_norms_b*)(&((unsigned short*)norms)[off1]))->unk00;
                     const float secondNormalX = UnpackByte(packedSecond, 0), b1 = UnpackByte(packedSecond, 8), b2 = UnpackByte(packedSecond, 16);
                     const uint32_t packedThird = ((Struct_141019c00_norms_c*)(&((unsigned short*)norms)[off2]))->unk00;
                     const float thirdNormalX = UnpackByte(packedThird, 0), c1 = UnpackByte(packedThird, 8), c2 = UnpackByte(packedThird, 16);
 
                     NiPoint3 firstNormal, n1, n2;
-                    Normalize(firstNormalX, a1, a2, firstNormal);
+                    Normalize(firstNormalX, firstNormalY, firstNormalZ, firstNormal);
                     Normalize(secondNormalX, b1, b2, n1);
                     Normalize(thirdNormalX, c1, c2, n2);
 

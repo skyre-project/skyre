@@ -150,9 +150,9 @@ extern "C" char vtbl_141a3fa38[];
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GStringLH_ctor_fd1b0(void* p);  // 140cfd1b0
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" void GFxAmpFunctionTreeStats_Write(void* a1, void* text, unsigned version);  // 140e60440
+extern "C" void GFxAmpFunctionTreeStats_Write(void* stats, void* text, unsigned version);  // 140e60440
 extern "C" void GFxAmpMemFragReport_Write(void* a1, void* a2, unsigned a3);  // 140e60720
-extern "C" void GFxAmpMemItem_Write(void* a1, void* a2, unsigned a3);  // 140e609b0
+extern "C" void GFxAmpMemItem_Write(void* item, void* stream, unsigned version);  // 140e609b0
 extern "C" void GFxAmpMovieFunctionStats_Write(void* self, void* stream, unsigned version);  // 140e60d00
 extern "C" unsigned long long GFxMovieStats_Write(char* self, char* text, unsigned version);  // 140e61a80
 
@@ -203,6 +203,7 @@ struct TempObj : TempBase {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e61150(GFxAmpProfileFrame* self, Stream* text, unsigned int version) {
     uint64_t timeStamp = self->TimeStamp;
     text->Write(&timeStamp, 8);
@@ -368,9 +369,9 @@ extern "C" void sub_140e61150(GFxAmpProfileFrame* self, Stream* text, unsigned i
     GFxAmpMemItem_Write((((Struct_140e61150_a1_2*)self)->unk108), text, version);
 
     if (version <= 0x12) {
-        int v63 = 2;
+        int statId = 2;
         GMemoryHeap* heap = GMemory_pGlobalHeap;
-        void* raw = heap->vtbl->AllocAutoHeap_E(heap, (char*)self, sizeof(TempObj), &v63);
+        void* raw = heap->vtbl->AllocAutoHeap_E(heap, (char*)self, sizeof(TempObj), &statId);
         RefObj* refObj = raw ? (RefObj*)new (raw) TempObj() : nullptr;
         GFxAmpMemItem_Write(refObj, text, version);
         if (refObj) {

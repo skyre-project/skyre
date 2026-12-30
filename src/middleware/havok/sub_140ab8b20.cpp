@@ -21,6 +21,7 @@ extern "C" char* hkTrackerTypeTreeNode_isNamedType_bb5c0(char* a, char* b);  // 
 extern "C" char* hkSubString_equals_bb490(char* a, char* b, void* c);  // 140abb490
 
 struct Opaque_140ab8b20_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ab8b20(hkTrackerScanSnapshot* self, Opaque_140ab8b20_a2* name /* name src: FO4_PDB */, ArrData* blocksOut /* name src: FO4_PDB */) {
     int index = 0;
     ((Struct_140ab8b20_blocksOut*)blocksOut)->unk08 = 0;
@@ -28,9 +29,9 @@ extern "C" void sub_140ab8b20(hkTrackerScanSnapshot* self, Opaque_140ab8b20_a2* 
         long long offset = 0;
         do {
             char** blockType = *(char***)(offset + (long long)self->blocks.data);
-            char v9;
+            char isNamed;
             char isEqual;
-            if (*blockType && *hkTrackerTypeTreeNode_isNamedType_bb5c0(*blockType, &v9) && *hkSubString_equals_bb490(*blockType + 8, &isEqual, name)) {
+            if (*blockType && *hkTrackerTypeTreeNode_isNamedType_bb5c0(*blockType, &isNamed) && *hkSubString_equals_bb490(*blockType + 8, &isEqual, name)) {
                 if (((Struct_140ab8b20_blocksOut*)blocksOut)->unk08 == (((Struct_140ab8b20_blocksOut*)blocksOut)->unk0C & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, blocksOut, 8);
                 ((char**)*(void**)blocksOut)[(((Struct_140ab8b20_blocksOut*)blocksOut)->unk08)++] = (char*)blockType;

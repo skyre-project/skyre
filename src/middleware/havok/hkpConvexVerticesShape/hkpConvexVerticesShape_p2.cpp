@@ -64,6 +64,7 @@ extern "C" void* DAT_1420bce08;
 extern "C" unsigned int DAT_14325a844;
 
 // sub_140c3bd50  name: hkpConvexVerticesShape::sortPlanes  // src: LE_MAP (?sortPlanes@hkpConvexVerticesShape@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 17.7, gap 6.4)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c3bd50: reorders hkpConvexVerticesShape plane equations to match connectivity face normals
 void hkpConvexVerticesShape::sortPlanes() {
     SKD_FN(140c3bd50);
@@ -144,9 +145,9 @@ void hkpConvexVerticesShape::sortPlanes() {
                 unsigned int i2 = vIds[idx2];
 
                 __m128* vtxData = verts.data;
-                __m128 p0 = vtxData[i0];
-                __m128 d1 = _mm_sub_ps(vtxData[i1], p0);
-                __m128 d2 = _mm_sub_ps(vtxData[i2], p0);
+                __m128 faceOrigin = vtxData[i0];
+                __m128 d1 = _mm_sub_ps(vtxData[i1], faceOrigin);
+                __m128 d2 = _mm_sub_ps(vtxData[i2], faceOrigin);
 
                 __m128 cross = _mm_sub_ps(
                     _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xD2), _mm_shuffle_ps(d1, d1, 0xC9)),

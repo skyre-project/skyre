@@ -17,11 +17,11 @@ extern "C" char* GFxFillStyle_ctor_03710(char* self, char* a2);  // 140e03710
 extern "C" void GFxFillStyle_dtor(void* self);  // 140e03a50
 extern "C" void GArrayDataBase_GFxFillStyle_Reserve_2b370(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140e2b370
 
-extern "C" char* sub_140e678f0(Struct_140e678f0_a1* a1, char* a2) {
-    uint64_t oldSize = (uint64_t)a1->unk08;
+extern "C" char* sub_140e678f0(Struct_140e678f0_a1* fillStyles /* src: GUESS (medium) */, char* fillTemplate /* src: GUESS (medium) */) {
+    uint64_t oldSize = (uint64_t)fillStyles->unk08;
     uint64_t newSize = oldSize + 1;
     if (newSize < oldSize) {
-        char* p = (char*)a1->unk00 + 0x38ULL * oldSize - 0x38;
+        char* p = (char*)fillStyles->unk00 + 0x38ULL * oldSize - 0x38;
         uint64_t diff = oldSize - newSize;
         if (diff) {
             do {
@@ -30,13 +30,13 @@ extern "C" char* sub_140e678f0(Struct_140e678f0_a1* a1, char* a2) {
                 --diff;
             } while (diff);
         }
-        if (newSize < ((uint64_t)a1->unk10 >> 1))
-            GArrayDataBase_GFxFillStyle_Reserve_2b370((void**)a1, a1, newSize);
-    } else if (newSize >= (uint64_t)a1->unk10) {
-        GArrayDataBase_GFxFillStyle_Reserve_2b370((void**)a1, a1, newSize + (newSize >> 2));
+        if (newSize < ((uint64_t)fillStyles->unk10 >> 1))
+            GArrayDataBase_GFxFillStyle_Reserve_2b370((void**)fillStyles, fillStyles, newSize);
+    } else if (newSize >= (uint64_t)fillStyles->unk10) {
+        GArrayDataBase_GFxFillStyle_Reserve_2b370((void**)fillStyles, fillStyles, newSize + (newSize >> 2));
     }
 
-    char* base = (char*)a1->unk00 - 0x38;
-    a1->unk08 = (void*)newSize;
-    return GFxFillStyle_ctor_03710((char*)&((Struct_140e03710*)base)[newSize], a2);
+    char* base = (char*)fillStyles->unk00 - 0x38;
+    fillStyles->unk08 = (void*)newSize;
+    return GFxFillStyle_ctor_03710((char*)&((Struct_140e03710*)base)[newSize], fillTemplate);
 }

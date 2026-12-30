@@ -52,8 +52,8 @@ static inline void freeStr(char* obj, unsigned bufOff, unsigned capOff) {
     }
 }
 
-extern "C" void* sub_14013faa0(void* param_1, unsigned param_2) {
-    Struct_14013faa0_p* p = (Struct_14013faa0_p*)param_1;
+extern "C" void* sub_14013faa0(void* self /* src: GUESS (medium) */, unsigned freeFlag /* src: GUESS (medium) */) {
+    Struct_14013faa0_p* p = (Struct_14013faa0_p*)self;
     p->unk00 = &SearchPage_vftable;
     try {
         Sizing_mpSizer_DeleteAllChildren(p->unk58);
@@ -76,12 +76,12 @@ extern "C" void* sub_14013faa0(void* param_1, unsigned param_2) {
         p->unk80 = 0xf;
         p->unk68 = 0;
 
-        UI_element_dtor(param_1);
+        UI_element_dtor(self);
 
-        if ((param_2 & 1) != 0)
-            operator_delete_sized(param_1, 0xe8);
+        if ((freeFlag & 1) != 0)
+            operator_delete_sized(self, 0xe8);
     } catch (...) {
         throw;
     }
-    return param_1;
+    return self;
 }

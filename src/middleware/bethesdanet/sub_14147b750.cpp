@@ -73,12 +73,12 @@ struct Frame {
 };
 }
 
-extern "C" void** sub_14147b750(void*** a1, void** proxyOut /* src: GUESS (medium) */, void* a3, void** a4, void* a5) {
-    Struct_14147b750_v8* unk40 = (Struct_14147b750_v8*)**a1;
+extern "C" void** sub_14147b750(void*** state /* src: GUESS (low) */, void** proxyOut /* src: GUESS (medium) */, void* argument /* src: GUESS (low) */, void** callbackRef /* src: GUESS (low) */, void* factory /* src: GUESS (low) */) {
+    Struct_14147b750_v8* unk40 = (Struct_14147b750_v8*)**state;
     if (unk40) {
         volatile unsigned char t0 = (unsigned char)((char*)unk40)[0x1d0];
         (void)t0;
-        unk40 = (Struct_14147b750_v8*)**a1;
+        unk40 = (Struct_14147b750_v8*)**state;
     }
     {
         volatile unsigned char t1 = (unsigned char)((char*)unk40)[0x1d1];
@@ -98,11 +98,11 @@ extern "C" void** sub_14147b750(void*** a1, void** proxyOut /* src: GUESS (mediu
     rsi->unk40 = (char*)unk40;
     rsi->unk48 = rbx;
 
-    (*(void (**)(void*, void*))(*(char**)a5 + 0x20))(a5, &rsi->unk50);
+    (*(void (**)(void*, void*))(*(char**)factory + 0x20))(factory, &rsi->unk50);
 
-    rsi->unk60 = *a4;
+    rsi->unk60 = *callbackRef;
     rsi->unk68 = 0;
-    _mm_storeu_si128((__m128i*)&rsi->unk70, _mm_loadu_si128((const __m128i*)a3));
+    _mm_storeu_si128((__m128i*)&rsi->unk70, _mm_loadu_si128((const __m128i*)argument));
     rsi->unk80 = 0;
     rsi->unk88 = 0;
     rsi->unk90 = 0;

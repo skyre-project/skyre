@@ -19,7 +19,8 @@ extern "C" unsigned int hkbCpuBehaviorJob_processUpdateCharacterJob(void* jobQue
 extern "C" long long hkJobQueue_registerJobHandler(long long, int, void*);  // 140bf9680
 extern "C" char DAT_143339a88[];
 
-extern "C" long long sub_1410e4b50(long long a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1410e4b50(long long jobQueue /* src: GUESS (medium) */) {
     struct A {
         void* p;
         unsigned n;
@@ -32,17 +33,17 @@ extern "C" long long sub_1410e4b50(long long a1) {
         A a;
         B b;
     };
-    A v2;
-    B v3;
-    V4 v4;
-    v2.n = 3;
-    v3.f = (void*)sub_1410e4be0;
-    v3.g = (void*)Return1_e4c50;
-    v2.p = hkbBehaviorJobQueueUtils_processFuncs;
+    A handlerArr;
+    B handlerFns;
+    V4 handlerDesc;
+    handlerArr.n = 3;
+    handlerFns.f = (void*)sub_1410e4be0;
+    handlerFns.g = (void*)Return1_e4c50;
+    handlerArr.p = hkbBehaviorJobQueueUtils_processFuncs;
     *(void**)hkbBehaviorJobQueueUtils_processFuncs = (void*)hkbCpuBehaviorJob_processGenerateBehaviorGraphJob;
     ((Struct_1410e4b50_DAT_143339a88*)hkbBehaviorJobQueueUtils_processFuncs)->unk08 = (void*)Return1_417f0;
     ((Struct_1410e4b50_DAT_143339a88*)hkbBehaviorJobQueueUtils_processFuncs)->unk10 = (void*)hkbCpuBehaviorJob_processUpdateCharacterJob;
-    v4.a = v2;
-    v4.b = v3;
-    return hkJobQueue_registerJobHandler(a1, 7, &v4);
+    handlerDesc.a = handlerArr;
+    handlerDesc.b = handlerFns;
+    return hkJobQueue_registerJobHandler(jobQueue, 7, &handlerDesc);
 }

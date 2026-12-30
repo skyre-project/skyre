@@ -29,7 +29,7 @@ struct RefObj;
 struct ArrData;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
 extern "C" void* GetHkbClipGeneratorClass();  // 140add7d0
 extern "C" float DAT_141829400;

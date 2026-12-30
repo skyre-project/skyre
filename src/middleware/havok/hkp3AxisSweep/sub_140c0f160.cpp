@@ -18,6 +18,7 @@ static_assert(sizeof(Struct_140c0f160_v15) == 0x18, "Struct_140c0f160_v15 layout
 extern "C" unsigned hkStatisticsCollector_getAllocatedSize(void* p, unsigned v);  // 140ab0710
 extern "C" __int64 hkStatisticsCollector_addNormalChunk(void* a, const char* name, void* p, int size, int flag);  // 140ab05c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140c0f160(hkp3AxisSweep* self, hkStatisticsCollector* statisticsCollector) {
     int capacityAndFlags = self->nodes.capacityAndFlags;
     if (capacityAndFlags >= 0 || (char)statisticsCollector->includeUnmanagedArrayMemory) {
@@ -26,18 +27,18 @@ extern "C" __int64 sub_140c0f160(hkp3AxisSweep* self, hkStatisticsCollector* sta
     }
     int storageFlags = self->axis[0].endPoints.capacityAndFlags;
     if (storageFlags >= 0 || (char)statisticsCollector->includeUnmanagedArrayMemory) {
-        int v7 = hkStatisticsCollector_getAllocatedSize(self->axis[0].endPoints.data, 4 * ((unsigned)storageFlags & 0x3fffffff));
-        statisticsCollector->addChunk(3, "Axis", self->axis[0].endPoints.data, 4 * self->axis[0].endPoints.size, v7);
+        int axisXAlloc = hkStatisticsCollector_getAllocatedSize(self->axis[0].endPoints.data, 4 * ((unsigned)storageFlags & 0x3fffffff));
+        statisticsCollector->addChunk(3, "Axis", self->axis[0].endPoints.data, 4 * self->axis[0].endPoints.size, axisXAlloc);
     }
     int reloadedCapacityAndFlags = self->axis[1].endPoints.capacityAndFlags;
     if (reloadedCapacityAndFlags >= 0 || (char)statisticsCollector->includeUnmanagedArrayMemory) {
-        int v9 = hkStatisticsCollector_getAllocatedSize(self->axis[1].endPoints.data, 4 * ((unsigned)reloadedCapacityAndFlags & 0x3fffffff));
-        statisticsCollector->addChunk(3, "Axis", self->axis[1].endPoints.data, 4 * self->axis[1].endPoints.size, v9);
+        int axisYAlloc = hkStatisticsCollector_getAllocatedSize(self->axis[1].endPoints.data, 4 * ((unsigned)reloadedCapacityAndFlags & 0x3fffffff));
+        statisticsCollector->addChunk(3, "Axis", self->axis[1].endPoints.data, 4 * self->axis[1].endPoints.size, axisYAlloc);
     }
-    int v10 = self->axis[2].endPoints.capacityAndFlags;
-    if (v10 >= 0 || (char)statisticsCollector->includeUnmanagedArrayMemory) {
-        int v11 = hkStatisticsCollector_getAllocatedSize(self->axis[2].endPoints.data, 4 * ((unsigned)v10 & 0x3fffffff));
-        statisticsCollector->addChunk(3, "Axis", self->axis[2].endPoints.data, 4 * self->axis[2].endPoints.size, v11);
+    int axisZFlags = self->axis[2].endPoints.capacityAndFlags;
+    if (axisZFlags >= 0 || (char)statisticsCollector->includeUnmanagedArrayMemory) {
+        int axisZAlloc = hkStatisticsCollector_getAllocatedSize(self->axis[2].endPoints.data, 4 * ((unsigned)axisZFlags & 0x3fffffff));
+        statisticsCollector->addChunk(3, "Axis", self->axis[2].endPoints.data, 4 * self->axis[2].endPoints.size, axisZAlloc);
     }
     __int64 result = (unsigned int)self->numMarkers;
     int index = 0;
@@ -47,11 +48,11 @@ extern "C" __int64 sub_140c0f160(hkp3AxisSweep* self, hkStatisticsCollector* sta
         __int64 offset = 0;
         do {
             hkp3AxisSweep__hkpBpMarker* marker = (hkp3AxisSweep__hkpBpMarker*)((char*)self->markers + offset);
-            int v16 = marker->overlappingObjects.capacityAndFlags;
-            if (v16 >= 0 || (char)statisticsCollector->includeUnmanagedArrayMemory) {
-                int v17 = hkStatisticsCollector_getAllocatedSize(marker->overlappingObjects.data, 2 * ((unsigned)v16 & 0x3fffffff));
+            int markerFlags = marker->overlappingObjects.capacityAndFlags;
+            if (markerFlags >= 0 || (char)statisticsCollector->includeUnmanagedArrayMemory) {
+                int markerAlloc = hkStatisticsCollector_getAllocatedSize(marker->overlappingObjects.data, 2 * ((unsigned)markerFlags & 0x3fffffff));
                 result = ((__int64 (*)(void*, int, const char*, void*, int, int))(*(hkStatisticsCollector_vtbl**)statisticsCollector)->addChunk)(
-                    statisticsCollector, 3, "Markers", marker->overlappingObjects.data, 2 * marker->overlappingObjects.size, v17);
+                    statisticsCollector, 3, "Markers", marker->overlappingObjects.data, 2 * marker->overlappingObjects.size, markerAlloc);
             }
             ++index;
             offset += 0x18;

@@ -62,6 +62,7 @@ static_assert(sizeof(Struct_141124a70_v10) == 0x78, "Struct_141124a70_v10 layout
 }
 extern "C" void hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(Struct_141124a70* obj, void* rc);  // 141124cc0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, Struct_141124a70* data /* src: GUESS (medium) */, Struct_141124a70_a4* jobIn /* src: GUESS (medium) */) {
     int* unk18 = (int*)data->unk18;
     switch ((unsigned char)data->unk00) {
@@ -88,7 +89,7 @@ extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, 
         if (*unk18)
             return 1;
         if ((&jobIn->unk10)) {
-            long long v9 = (long long)data->unk18;
+            long long rcHandle = (long long)data->unk18;
             jobIn->unk10 = 0x303;
             jobIn->unk12 = 2;
             jobIn->unk14 = 0x70;
@@ -97,7 +98,7 @@ extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, 
             jobIn->unk30 = 0;
             jobIn->unk12 = 1;
             jobIn->unk60 = 0;
-            jobIn->unk28 = v9;
+            jobIn->unk28 = rcHandle;
         }
         jobIn->unk00 = 0;
         jobIn->unk28 = (long long)data->unk18;

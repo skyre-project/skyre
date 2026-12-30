@@ -4,16 +4,17 @@
 
 extern "C" void WaitForHandleInfinite(void* p);  // 140c03c10
 
-extern "C" void sub_1411627f0(hkgpJobQueue* a1) {
-    bool v2;
-    if (a1->unk08 > 1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1411627f0(hkgpJobQueue* jobQueue /* src: GUESS (medium) */) {
+    bool hasWork;
+    if (jobQueue->unk08 > 1) {
         for (;;) {
-            EnterCriticalSection(*(LPCRITICAL_SECTION*)&a1->unk50);
-            v2 = a1->unk80 != 0 || a1->unk78 != 0;
-            LeaveCriticalSection(*(LPCRITICAL_SECTION*)&a1->unk50);
-            if (!v2)
+            EnterCriticalSection(*(LPCRITICAL_SECTION*)&jobQueue->unk50);
+            hasWork = jobQueue->unk80 != 0 || jobQueue->unk78 != 0;
+            LeaveCriticalSection(*(LPCRITICAL_SECTION*)&jobQueue->unk50);
+            if (!hasWork)
                 break;
-            WaitForHandleInfinite(a1->unk60);
+            WaitForHandleInfinite(jobQueue->unk60);
         }
     }
 }

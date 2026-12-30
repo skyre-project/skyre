@@ -18,7 +18,8 @@ struct ReqRec {
 };
 }
 
-extern "C" __int64 sub_140b4d3f0(char* entity /* src: GUESS (medium) */, int newMotionType /* src: GUESS (medium) */, int a3, int flagB /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140b4d3f0(char* entity /* src: GUESS (medium) */, int newMotionType /* src: GUESS (medium) */, int extraFlag /* src: GUESS (medium) */, int flagB /* src: GUESS (low) */) {
     hkpWorldObject* const self_ = (hkpWorldObject*)entity;
     hkpWorld* v5 = self_->world;
     if (v5 && v5->criticalOperationsLockCount) {
@@ -26,14 +27,14 @@ extern "C" __int64 sub_140b4d3f0(char* entity /* src: GUESS (medium) */, int new
         st.a2 = newMotionType;
         st.tag = 4;
         st.self = entity;
-        st.a3 = a3;
+        st.a3 = extraFlag;
         st.a4 = flagB;
         typedef __int64 (*Fn2)(char*, void*);
         return ((Fn2) reinterpret_cast<void*>(hkpWorld_queueOperation))((char*)v5, &st);
     }
-    hkpWorldOperationUtil_setRigidBodyMotionType(entity, newMotionType, a3, flagB);
-    char* v7 = (char*)self_->world;
-    if (v7)
-        hkpWorldCallbackUtil_fireEntitySetMotionType(v7, entity);
+    hkpWorldOperationUtil_setRigidBodyMotionType(entity, newMotionType, extraFlag, flagB);
+    char* worldCopy = (char*)self_->world;
+    if (worldCopy)
+        hkpWorldCallbackUtil_fireEntitySetMotionType(worldCopy, entity);
     return hkpEntityCallbackUtil_fireEntitySetMotionType(entity);
 }

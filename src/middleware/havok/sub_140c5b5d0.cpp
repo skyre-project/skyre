@@ -45,6 +45,7 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c5b5d0(void** self, Struct_140c5b5d0_a2* cinfo /* name src: FO4_PDB */) {
     void** obj = (void**)*self;
     cinfo->unk00 = (*(unsigned long long (**)(void*))((char*)*obj + 0x10))(obj);
@@ -62,9 +63,9 @@ extern "C" long long sub_140c5b5d0(void** self, Struct_140c5b5d0_a2* cinfo /* na
     int n = result;
     if (cur < n) {
         int doubledCapacity = 2 * cur;
-        int v10 = n;
-        if (n < doubledCapacity) v10 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&cinfo->unk18, v10, 0x20);
+        int capNeeded = n;
+        if (n < doubledCapacity) capNeeded = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&cinfo->unk18, capNeeded, 0x20);
     }
     cinfo->unk20 = n;
     unsigned int memberIndex = 0;

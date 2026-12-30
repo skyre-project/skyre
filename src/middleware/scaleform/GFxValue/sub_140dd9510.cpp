@@ -35,20 +35,21 @@ struct Struct_140dd9510_v5 {
 };
 static_assert(sizeof(Struct_140dd9510_v5) == 0x25E4, "Struct_140dd9510_v5 layout");
 }
-extern "C" char sub_140dd9510(GFxButtonCharacter* self, GFxASCharacter* a2, unsigned int a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_140dd9510(GFxButtonCharacter* self, GFxASCharacter* a2, unsigned int childOffset /* src: GUESS (low) */) {
     struct Rec {
         long long a;
         unsigned int b;
         short c;
     };
     (void)(void*)a2;
-    Struct_140dd9510_v5* v5 = (Struct_140dd9510_v5*)((void* (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
-    unsigned char idx = ((Struct_140dd9510_v5_b*)((char*)v5 + (unsigned long long)a3))->unk2B4C;
-    if (*(char*)&((Struct_140dd9510_v5_el*)((Struct_140dd9510_v5_h*)v5)->unk2694)[(unsigned long long)idx].unk00) {
-        int v6 = (v5->unk25E0 >> 0x1c) & 3;
-        if (v6 == 3)
-            v6 = -1;
-        if (v6 != 1) {
+    Struct_140dd9510_v5* movieRoot = (Struct_140dd9510_v5*)((void* (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
+    unsigned char idx = ((Struct_140dd9510_v5_b*)((char*)movieRoot + (unsigned long long)childOffset))->unk2B4C;
+    if (*(char*)&((Struct_140dd9510_v5_el*)((Struct_140dd9510_v5_h*)movieRoot)->unk2694)[(unsigned long long)idx].unk00) {
+        int focusMode = (movieRoot->unk25E0 >> 0x1c) & 3;
+        if (focusMode == 3)
+            focusMode = -1;
+        if (focusMode != 1) {
             Rec r;
             r.a = 0x4000;
             r.b = 0xff000000;

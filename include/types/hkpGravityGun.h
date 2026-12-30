@@ -51,11 +51,11 @@ struct hkpGravityGun : public hkpFirstPersonGun {
     clib::hkVector4f capturedObjectsOffset;   // 70
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* pickBody(void* a2__p, void* a3, char* a4); // sub_140ba79e0
-    SKD_METHOD void takeObject(char* a2);            // sub_140ba7ca0
-    SKD_METHOD void* dropObject(int a2);             // sub_140ba7d20
+    SKD_METHOD void* pickBody(void* a2__p, void* skipBody /* src: GUESS (medium) */, char* world /* src: GUESS (medium) */); // sub_140ba79e0
+    SKD_METHOD void takeObject(char* body /* src: GUESS (high) */);            // sub_140ba7ca0
+    SKD_METHOD void* dropObject(int index /* src: GUESS (medium) */);             // sub_140ba7d20
     SKD_METHOD void* gravityGunPull(void* a2__p, void* characterBody, void* world); // sub_140ba7db0
-    SKD_METHOD long long gravityGunPush(void* a2__p, void* a3__p, void* a4); // sub_140ba7e70
+    SKD_METHOD long long gravityGunPush(void* a2__p, void* a3__p, void* characterBody /* src: GUESS (medium) */); // sub_140ba7e70
 };
 
 static_assert(sizeof(hkpGravityGun) == 0x80, "hkpGravityGun layout");

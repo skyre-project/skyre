@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_140b8d230_v) == 0x28, "Struct_140b8d230_v layout");
 extern "C" char DAT_1419f6090[];
 extern "C" Struct_140b7d010* hkpSimpleContactConstraintAtomUtil_Allocate(int, unsigned int, unsigned int, unsigned short);  // 140b8ca60
 
-extern "C" void* sub_140b8d230(hkBaseObject* a1, hkBaseObject* a2, hkpRigidBody* a3, hkpRigidBody* a4) {
-    hkpSimpleContactConstraintData* self = (hkpSimpleContactConstraintData*)a1;
+extern "C" void* sub_140b8d230(hkBaseObject* constrMem /* src: GUESS (medium) */, hkBaseObject* constr /* src: GUESS (medium) */, hkpRigidBody* bodyA /* src: GUESS (medium) */, hkpRigidBody* bodyB /* src: GUESS (medium) */) {
+    hkpSimpleContactConstraintData* self = (hkpSimpleContactConstraintData*)constrMem;
     self->memSizeAndFlags = 0xFFFF;
     *(void**)self = hkpSimpleContactConstraintData_vftable;
     self->referenceCount = 1;
@@ -37,9 +37,9 @@ extern "C" void* sub_140b8d230(hkBaseObject* a1, hkBaseObject* a2, hkpRigidBody*
     *(void**)&self->idMgrA = ((Struct_140b8d230_self*)self)->unk28;
     self->idMgrA.values.size = 0;
     self->idMgrA.values.capacityAndFlags = 0x80000008;
-    *(void**)&self->constraint = a2;
-    unsigned int b3 = a3->numShapeKeysInContactPointProperties;
-    unsigned int b4 = a4->numShapeKeysInContactPointProperties;
+    *(void**)&self->constraint = constr;
+    unsigned int b3 = bodyA->numShapeKeysInContactPointProperties;
+    unsigned int b4 = bodyB->numShapeKeysInContactPointProperties;
     int q = 0x4000 / (4 * (int)(b4 + b3) + 0x40);
     Struct_140b7d010* v = hkpSimpleContactConstraintAtomUtil_Allocate(1, b3, b4, q);
     *(void**)&self->atom = v;
@@ -52,5 +52,5 @@ extern "C" void* sub_140b8d230(hkBaseObject* a1, hkBaseObject* a2, hkpRigidBody*
     *(void**)((Struct_140b8d230_v*)v)->unk24 = 0;
     v->unk2C = 0;
     self->atomSize = self->atom->sizeOfAllAtoms;
-    return a1;
+    return constrMem;
 }

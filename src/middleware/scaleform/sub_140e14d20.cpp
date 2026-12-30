@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140e14d20_v1) == 0x10, "Struct_140e14d20_v1 layout")
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140e14d20(GMutex* a1) {
-    Struct_140e14d20_v1* refCount = (Struct_140e14d20_v1*)a1->RefCount;
+extern "C" char sub_140e14d20(GMutex* self /* src: GUESS (medium) */) {
+    Struct_140e14d20_v1* refCount = (Struct_140e14d20_v1*)self->RefCount;
     if (WaitForSingleObject((HANDLE)refCount->unk00, 0))
         return 0;
     ++refCount->unk0C;

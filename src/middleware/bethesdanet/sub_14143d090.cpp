@@ -23,8 +23,8 @@ extern "C" char DAT_141b178a0[];
 extern "C" char str_141b0d650[];
 extern "C" char str_141af2028[];
 
-extern "C" void* sub_14143d090(Struct_14143d090_self* self, unsigned int service /* src: GUESS (low) */, void* path /* src: GUESS (low) */, int hasBody /* src: GUESS (low) */, unsigned long long* v /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
-    bnet_Request_ctor_d39a0(self, service, path, hasBody, a6, a7);
+extern "C" void* sub_14143d090(Struct_14143d090_self* self, unsigned int service /* src: GUESS (low) */, void* path /* src: GUESS (low) */, int hasBody /* src: GUESS (low) */, unsigned long long* v /* src: GUESS (medium) */, unsigned char cacheable /* src: GUESS (low) */, unsigned char a7) {
+    bnet_Request_ctor_d39a0(self, service, path, hasBody, cacheable, a7);
     self->unk00 = bnet_Catalog_ListCategoryPathRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = v[0];

@@ -69,23 +69,24 @@ static_assert(sizeof(Struct_141125f90_a1) == 0x48, "Struct_141125f90_a1 layout")
 typedef char* (*PredFn)(void*, char*, void*, void*);
 typedef void (*DispFn)(void*, void*, void*, void*, void*);
 
-extern "C" float sub_141125f90(Struct_141125f90_a1* a1, void** a2) {
-    Struct_141125f90_v2* v2 = (Struct_141125f90_v2*)*a2;
-    if (v2) {
-        void* r8 = a1->unk30;
-        if (r8 != (void*)a2) {
-            char* obj = (char*)&a1->unk20->unk10;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float sub_141125f90(Struct_141125f90_a1* walker /* src: GUESS (medium) */, void** keyPtr /* src: GUESS (medium) */) {
+    Struct_141125f90_v2* nodeRec = (Struct_141125f90_v2*)*keyPtr;
+    if (nodeRec) {
+        void* r8 = walker->unk30;
+        if (r8 != (void*)keyPtr) {
+            char* obj = (char*)&walker->unk20->unk10;
             char out;
-            char* res = (*(PredFn*)(*(char**)obj + 8))(obj, &out, r8, a2);
+            char* res = (*(PredFn*)(*(char**)obj + 8))(obj, &out, r8, keyPtr);
             if (*res) {
-                char** tblp = (char**)&a1->unk40;
+                char** tblp = (char**)&walker->unk40;
                 char* base = *tblp;
-                char* row = (char*)&((Struct_141125f90_base_el*)base)[(long long)a1->unk38];
-                unsigned long long b = ((Struct_141125f90_row*)((char*)row + v2->unk18))->unk2B0;
+                char* row = (char*)&((Struct_141125f90_base_el*)base)[(long long)walker->unk38];
+                unsigned long long b = ((Struct_141125f90_row*)((char*)row + nodeRec->unk18))->unk2B0;
                 DispFn f = *(DispFn*)&((Struct_141125f90_base_el_2*)base)[(b + 0x45)].unk00[0];
-                f(a1->unk30, a2, tblp, a1->unk28, 0);
+                f(walker->unk30, keyPtr, tblp, walker->unk28, 0);
             }
         }
     }
-    return a1->unk28->unk08;
+    return walker->unk28->unk08;
 }

@@ -27,23 +27,24 @@ extern "C" char DAT_1417dfd20[];
 extern "C" void* TESBoundObject_ctor(char* self);  // 140276920
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140146a80() {
   try {
     if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
     char* r = (char*)MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, 0x60, 0, false);
-    Struct_140146a80_v1* v1 = (Struct_140146a80_v1*)r;
+    Struct_140146a80_v1* dualCast = (Struct_140146a80_v1*)r;
     if (r) {
       TESBoundObject_ctor(r);
-      v1->unk00 = (void*)BGSDualCastData_vftable;
-      v1->unk30 = 0;
-      v1->unk38 = 0;
-      v1->unk40 = 0;
-      v1->unk48 = 0;
-      v1->unk50 = 0;
-      v1->unk58 = 0;
-      v1->unk1A = 0x81;
-      return v1;
+      dualCast->unk00 = (void*)BGSDualCastData_vftable;
+      dualCast->unk30 = 0;
+      dualCast->unk38 = 0;
+      dualCast->unk40 = 0;
+      dualCast->unk48 = 0;
+      dualCast->unk50 = 0;
+      dualCast->unk58 = 0;
+      dualCast->unk1A = 0x81;
+      return dualCast;
     }
     return r;
   } catch (...) {

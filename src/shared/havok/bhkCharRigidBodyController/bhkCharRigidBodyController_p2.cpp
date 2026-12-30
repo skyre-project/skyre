@@ -179,7 +179,7 @@ struct VirtualLockGuard {
 
 }
 extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
-extern "C" long long hkpCharacterRigidBody_setAngularVelocity(ahkpCharacterRigidBody* self_, __m128* a2);  // 140b997c0
+extern "C" long long hkpCharacterRigidBody_setAngularVelocity(ahkpCharacterRigidBody* self_, __m128* targetPos);  // 140b997c0
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" __m128 DAT_141864da0;
 extern "C" __m128 DAT_1418ea790;

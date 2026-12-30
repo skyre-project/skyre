@@ -19,15 +19,15 @@ static_assert(sizeof(Struct_140e69b40_a1) == 0x38, "Struct_140e69b40_a1 layout")
 extern "C" void GArrayData_Resize_6baa0(char* self, unsigned long long n);  // 140e6baa0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140e69b40(Struct_140e69b40_a1* a1) {
-    if (a1->unk20) {
+extern "C" void sub_140e69b40(Struct_140e69b40_a1* arrayState /* src: GUESS (low) */) {
+    if (arrayState->unk20) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        obj->vtbl->Free(obj, (void*)(a1->unk20));
+        obj->vtbl->Free(obj, (void*)(arrayState->unk20));
     }
-    a1->unk2C = 1;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    GArrayData_Resize_6baa0((char*)&a1->unk30, 0);
+    arrayState->unk2C = 1;
+    arrayState->unk10 = 0;
+    arrayState->unk18 = 0;
+    arrayState->unk20 = 0;
+    arrayState->unk28 = 0;
+    GArrayData_Resize_6baa0((char*)&arrayState->unk30, 0);
 }

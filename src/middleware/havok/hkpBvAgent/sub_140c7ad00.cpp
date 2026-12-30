@@ -169,7 +169,8 @@ struct Out {
 };
 }
 
-extern "C" void* sub_140c7ad00(hkpCdBody* a1, void** a2, void** a3, hkpCdPointCollector* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_140c7ad00(hkpCdBody* body /* src: GUESS (low) */, void** pairFirst /* src: GUESS (low) */, void** pairSecond /* src: GUESS (low) */, hkpCdPointCollector* collector /* src: GUESS (low) */) {
     Struct_140c7ad00_v* v = (Struct_140c7ad00_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7ad00_cur* cur = (Struct_140c7ad00_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
@@ -178,22 +179,22 @@ extern "C" void* sub_140c7ad00(hkpCdBody* a1, void** a2, void** a3, hkpCdPointCo
         cur->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&cur->unk18;
     }
-    char* v11 = (char*)*a3;
-    Struct_140c7ad00_v12* v12 = (Struct_140c7ad00_v12*)a1->shape;
+    char* dispatchTable = (char*)*pairSecond;
+    Struct_140c7ad00_v12* bodyShape = (Struct_140c7ad00_v12*)body->shape;
     Ctx ctx;
-    ctx.q = a1->motion;
-    Struct_140c7ad00_v13* v13 = (Struct_140c7ad00_v13*)*a2;
-    ctx.p = v12->unk20;
-    ctx.r = a1;
+    ctx.q = body->motion;
+    Struct_140c7ad00_v13* rootRef = (Struct_140c7ad00_v13*)*pairFirst;
+    ctx.p = bodyShape->unk20;
+    ctx.r = body;
     ctx.idx = 0xFFFFFFFFu;
-    long long v14 = v13->unk18;
-    unsigned char b = *(unsigned char*)(v11 + v14 + 0x20LL * (((Struct_140c7ad00_p*)ctx.p)->unk18) + 0x2b0);
+    long long keyBase = rootRef->unk18;
+    unsigned char b = *(unsigned char*)(dispatchTable + keyBase + 0x20LL * (((Struct_140c7ad00_p*)ctx.p)->unk18) + 0x2b0);
     void (*fn)(void*, void*, void*, void*) =
-        *(void (**)(void*, void*, void*, void*))((char*)&((Struct_140c7ad00_v11_el*)((Struct_140c7ad00_v11_h*)v11)->unkAB8)[b]);
+        *(void (**)(void*, void*, void*, void*))((char*)&((Struct_140c7ad00_v11_el*)((Struct_140c7ad00_v11_h*)dispatchTable)->unkAB8)[b]);
     Out out;
     out.vt = (void**)hkpFlagCdBodyPairCollector_vftable;
     out.flag = 0;
-    fn(&ctx, a2, a3, &out);
+    fn(&ctx, pairFirst, pairSecond, &out);
     void* result = TlsGetValue(hkMonitorStream_m_instance);
     if (out.flag) {
         Struct_140c7ad00_t2* t2 = (Struct_140c7ad00_t2*)TlsGetValue(hkMonitorStream_m_instance);
@@ -203,13 +204,13 @@ extern "C" void* sub_140c7ad00(hkpCdBody* a1, void** a2, void** a3, hkpCdPointCo
             c2->unk08 = __rdtsc();
             t2->unk08 = (unsigned long long)&c2->unk10;
         }
-        char* v19 = (char*)*a3;
-        ctx.p = ((Struct_140c7ad00_shape*)a1->shape)->unk30;
+        char* subTable = (char*)*pairSecond;
+        ctx.p = ((Struct_140c7ad00_shape*)body->shape)->unk30;
         ctx.idx = 0;
-        unsigned char b2 = *(unsigned char*)(v19 + v14 + 0x20LL * (((Struct_140c7ad00_p*)ctx.p)->unk18) + 0x2b0);
+        unsigned char b2 = *(unsigned char*)(subTable + keyBase + 0x20LL * (((Struct_140c7ad00_p*)ctx.p)->unk18) + 0x2b0);
         void (*fn2)(void*, void*, void*, void*) =
-            *(void (**)(void*, void*, void*, void*))((char*)&((Struct_140c7ad00_v19_el*)((Struct_140c7ad00_v19_h*)v19)->unkAC0)[b2]);
-        fn2(&ctx, a2, a3, a4);
+            *(void (**)(void*, void*, void*, void*))((char*)&((Struct_140c7ad00_v19_el*)((Struct_140c7ad00_v19_h*)subTable)->unkAC0)[b2]);
+        fn2(&ctx, pairFirst, pairSecond, collector);
     }
     Struct_140c7ad00_t3* t3 = (Struct_140c7ad00_t3*)TlsGetValue(hkMonitorStream_m_instance);
     result = t3;

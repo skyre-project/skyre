@@ -19,13 +19,14 @@ extern "C" char DAT_141a2d3a8[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Refcounted-member teardown: set vtable, release +0x10 block (delete CS + two vcalls), tail-call base dtor.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d74ab0(GWaitable* a) {
-    Struct_140d74900* v1 = (Struct_140d74900*)(*(void**)&a->pHandlers);
+    Struct_140d74900* handlerBlock = (Struct_140d74900*)(*(void**)&a->pHandlers);
     *(void**)a = GWaitable_vftable;
-    if (v1 && _InterlockedExchangeAdd((volatile long*)v1, -1) == 1) {
-        GLock_dtor(((Struct_140d74ab0_v1*)v1)->unk20);  // retail: lea rcx,[rbx+0x20] (ours passed `a` itself)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v1->unk08);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v1);
+    if (handlerBlock && _InterlockedExchangeAdd((volatile long*)handlerBlock, -1) == 1) {
+        GLock_dtor(((Struct_140d74ab0_v1*)handlerBlock)->unk20);  // retail: lea rcx,[rbx+0x20] (ours passed `a` itself)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, handlerBlock->unk08);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, handlerBlock);
     }
     GRefCountImplCore_dtor_f3100((void**)a);
 }

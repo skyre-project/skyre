@@ -10,14 +10,15 @@ extern "C" char DAT_143486940[];
 extern "C" char DAT_143486950[];
 extern "C" char DAT_1417e16e8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140108a20() {
     try {
         BSTArrayHeapAllocator_ctor(g_ReleaseStaticHolders_data);
         BSTArrayBase_ctor(g_ImageSpaceEffectWaterDisplacement_Render_BSTArrayBase_2);
-        void* v1[2];
-        v1[0] = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        v1[1] = (void*)g_ReleaseStaticHolders_data;
-        BSTArrayBase_InitialReserve((void*)g_ImageSpaceEffectWaterDisplacement_Render_BSTArrayBase_2, (void***)&v1[0], 0x20, 8);
+        void* allocFunctor[2];
+        allocFunctor[0] = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        allocFunctor[1] = (void*)g_ReleaseStaticHolders_data;
+        BSTArrayBase_InitialReserve((void*)g_ImageSpaceEffectWaterDisplacement_Render_BSTArrayBase_2, (void***)&allocFunctor[0], 0x20, 8);
         return crt_atexit(sub_1417c6480);
     } catch (...) {
         throw;

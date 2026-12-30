@@ -21,35 +21,35 @@ extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf
 extern "C" void* DAT_14325a898;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_141105fe0(Struct_141105fe0_a1* a1, Struct_141105570* a2) {
+extern "C" void** sub_141105fe0(Struct_141105fe0_a1* client /* src: GUESS (medium) */, Struct_141105570* request /* src: GUESS (medium) */) {
     typedef void** (*VFn)(void*, char*, void*, unsigned long long, bool, int);
-    void** result = hkbBehaviorClient_getCharacterStateById((char*)a1, a2->unk10);
+    void** result = hkbBehaviorClient_getCharacterStateById((char*)client, request->unk10);
     if (result) {
         int i = 0;
-        if (a1->unk38 > 0) {
+        if (client->unk38 > 0) {
             long long off = 0;
             do {
-                bool f = a2->unk20 != 0;
-                void* obj = *(void**)(a1->unk30 + off);
+                bool f = request->unk20 != 0;
+                void* obj = *(void**)(client->unk30 + off);
                 result = (*(VFn*)(*(char**)obj + 0x50))(
                     obj,
-                    (char*)a1,
-                    a2->unk10,
-                    (unsigned long long)a2->unk18 & 0xFFFFFFFFFFFFFFFEULL,
+                    (char*)client,
+                    request->unk10,
+                    (unsigned long long)request->unk18 & 0xFFFFFFFFFFFFFFFEULL,
                     f,
-                    a2->unk24);
+                    request->unk24);
                 ++i;
                 off += 8;
-            } while (i < a1->unk38);
+            } while (i < client->unk38);
         }
     } else {
-        char v8[32];
+        char errStream[32];
         char buf[520];
-        hkErrStream_ctor((void**)v8, buf, 0x200);
-        hkOstream_write_char_const(v8, "Character does not exist in client.");
+        hkErrStream_ctor((void**)errStream, buf, 0x200);
+        hkOstream_write_char_const(errStream, "Character does not exist in client.");
         void* logger = hkSingleton_hkError_s_instance;
         ((hkError*)logger)->message(1, 0x4FDA0115u, buf, "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 0x288);
-        hkOstream_dtor_aeed0((void**)v8);
+        hkOstream_dtor_aeed0((void**)errStream);
     }
     return result;
 }

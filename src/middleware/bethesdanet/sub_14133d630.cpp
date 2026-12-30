@@ -71,9 +71,9 @@ struct Range {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14133d630(char a1, char a2, long long a3, long long a4, long long key /* src: GUESS (medium) */, long long a6) {
-    BSPlatform_LogOperationResult_Stripped(a3, key, a6);
-    long long result = BSPlatform_BSAsyncRequestMap_Find(a3);
+extern "C" long long sub_14133d630(char filterPlatform /* src: GUESS (low) */, char filterOnly /* src: GUESS (low) */, long long requestKey /* src: GUESS (low) */, long long catalog /* src: GUESS (low) */, long long key /* src: GUESS (medium) */, long long logArg /* src: GUESS (low) */) {
+    BSPlatform_LogOperationResult_Stripped(requestKey, key, logArg);
+    long long result = BSPlatform_BSAsyncRequestMap_Find(requestKey);
     if (result) {
         long long* req = (long long*)RTDynamicCast_a97da((void*)result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_BSUserContentArray_TypeDescriptor, 0);
         if (req) {
@@ -85,50 +85,50 @@ extern "C" long long sub_14133d630(char a1, char a2, long long a3, long long a4,
             } arrObj;
             ArrGuard& arr = arrObj.a;
             CntGuard& cnt = arrObj.c;
-            if (!bNetResultFromError && a4) {
-                char* v11 = ((Struct_14133d630_a4*)a4)->unk28;
-                if (v11 != v11 + 0x5768 * ((((Struct_14133d630_a4*)a4)->unk30 - (long long)v11) / 0x5768)) {
-                    long long* v12 = (long long*)(v11 + 0xD60);
+            if (!bNetResultFromError && catalog) {
+                char* cursor = ((Struct_14133d630_a4*)catalog)->unk28;
+                if (cursor != cursor + 0x5768 * ((((Struct_14133d630_a4*)catalog)->unk30 - (long long)cursor) / 0x5768)) {
+                    long long* nameSlot = (long long*)(cursor + 0xD60);
                     for (;;) {
                         bool skip = false;
-                        if (!a1) {
-                            long long v13 = v12[2];
-                            long long* v14 = (long long*)v12[-1];
-                            if (v14 == (long long*)v12[0])
-                                v14 = v12 + 3;
+                        if (!filterPlatform) {
+                            long long rangeLen = nameSlot[2];
+                            long long* rangeStart = (long long*)nameSlot[-1];
+                            if (rangeStart == (long long*)nameSlot[0])
+                                rangeStart = nameSlot + 3;
                             Range r;
-                            r.a = v14;
-                            r.b = v13;
+                            r.a = rangeStart;
+                            r.b = rangeLen;
                             if (!bnet_IsForThisPlatform(&r))
                                 skip = true;
                         }
                         if (!skip) {
-                            if (!a2) {
-                                RecTmp t(v11);
+                            if (!filterOnly) {
+                                RecTmp t(cursor);
                                 Functor f;
                                 f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                                 f.arr = &arr;
                                 unsigned idx = BSTArrayBase_AddUninitialized(&cnt, &f, arr.cap, 0x2A8);
                                 f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                                 BSPlatform_BSUserContent_ctor_84ba0((char*)(arr.data)[idx].unk00, t.b);
-                            } else if (sub_141292cb0(v11)) {
-                                RecTmp t(v11);
+                            } else if (sub_141292cb0(cursor)) {
+                                RecTmp t(cursor);
                                 BSTArray_BSPlatform_BSUserContent_push_back(&arr, t.b);
                             }
                         }
-                        v11 += 0x5768;
-                        v12 += 0xAED;
-                        char* b = ((Struct_14133d630_a4*)a4)->unk28;
-                        if (v11 == b + 0x5768 * ((((Struct_14133d630_a4*)a4)->unk30 - (long long)b) / 0x5768))
+                        cursor += 0x5768;
+                        nameSlot += 0xAED;
+                        char* b = ((Struct_14133d630_a4*)catalog)->unk28;
+                        if (cursor == b + 0x5768 * ((((Struct_14133d630_a4*)catalog)->unk30 - (long long)b) / 0x5768))
                             break;
                     }
                 }
             }
-            long long v18 = req[0x10];
-            if (v18) {
-                long long rq = a3;
+            long long handler = req[0x10];
+            if (handler) {
+                long long rq = requestKey;
                 int code = bNetResultFromError;
-                ((void (*)(long long, int*, long long*, void*))(*(void**)(*(char**)v18 + 0x10)))(v18, &code, &rq, &arr);
+                ((void (*)(long long, int*, long long*, void*))(*(void**)(*(char**)handler + 0x10)))(handler, &code, &rq, &arr);
             }
             char* e = (char*)arr.data;
             if (e) {
@@ -144,7 +144,7 @@ extern "C" long long sub_14133d630(char a1, char a2, long long a3, long long a4,
                 cnt.n = 0;
             }
         }
-        return BSPlatform_BSAsyncRequestMap_Remove(a3);
+        return BSPlatform_BSAsyncRequestMap_Remove(requestKey);
     }
     return result;
 }

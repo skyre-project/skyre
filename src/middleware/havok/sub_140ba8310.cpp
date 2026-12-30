@@ -10,8 +10,8 @@ extern "C" char DAT_1419fb358[];
 extern "C" char DAT_1419fb3a0[];
 extern "C" char DAT_1419fb3b0[];
 
-extern "C" hkpMountedBallGun* sub_140ba8310(hkpMountedBallGun* self, unsigned int a2) {
-    hkpBallGun_ctor_a6f80(self, a2);
+extern "C" hkpMountedBallGun* sub_140ba8310(hkpMountedBallGun* self, unsigned int ctorFlags /* src: GUESS (medium) */) {
+    hkpBallGun_ctor_a6f80(self, ctorFlags);
     self->type = 4;
     *(void**)self = hkpMountedBallGun_vftable;
     hkStringPtr_ctor_a77f0(&self->name, str_MountedBallGun);

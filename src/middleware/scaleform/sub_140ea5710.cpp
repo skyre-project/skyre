@@ -21,55 +21,56 @@ extern "C" void* DAT_143280d90;
 extern "C" __declspec(dllimport) void* malloc(unsigned long long);
 extern "C" __declspec(dllimport) void free(void*);
 
-extern "C" char* sub_140ea5710(Struct_140ea5710_a1* a1, unsigned short* Src) {
-    a1->unk18 = 7;
-    a1->unk10 = 0;
-    *(unsigned short*)a1 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_140ea5710(Struct_140ea5710_a1* target /* src: GUESS (medium) */, unsigned short* Src) {
+    target->unk18 = 7;
+    target->unk10 = 0;
+    *(unsigned short*)target = 0;
     unsigned long long n = 0xFFFFFFFFFFFFFFFFULL;
     do
         ++n;
     while (Src[n]);
     _ReadWriteBarrier();
-    unsigned long long cap = a1->unk18;
+    unsigned long long cap = target->unk18;
     if (n <= cap) {
-        char* v6 = (char*)a1;
+        char* bufferStart = (char*)target;
         if (cap >= 8)
-            v6 = (char*)a1->unk00;
-        a1->unk10 = n;
+            bufferStart = (char*)target->unk00;
+        target->unk10 = n;
         unsigned long long bytes = 2 * n;
-        crt_memmove(v6, Src, bytes);
-        *(unsigned short*)(v6 + bytes) = 0;
-        return (char*)a1;
+        crt_memmove(bufferStart, Src, bytes);
+        *(unsigned short*)(bufferStart + bytes) = 0;
+        return (char*)target;
     }
-    unsigned long long v8 = 0x7FFFFFFFFFFFFFFEULL;
+    unsigned long long newCapacity = 0x7FFFFFFFFFFFFFFEULL;
     if (n > 0x7FFFFFFFFFFFFFFEULL)
         std_Xlength_error_a5b80();
     if ((n | 7) <= 0x7FFFFFFFFFFFFFFEULL) {
         unsigned long long h = cap >> 1;
         if (cap <= 0x7FFFFFFFFFFFFFFEULL - h) {
-            v8 = n | 7;
+            newCapacity = n | 7;
             if ((n | 7) < h + cap)
-                v8 = h + cap;
+                newCapacity = h + cap;
         }
     }
-    unsigned long long sz = 2 * v8 + 2;
+    unsigned long long sz = 2 * newCapacity + 2;
     char* buf;
     if (g_scePad_Shutdown_ptr)
         buf = (char*)((void* (*)(unsigned long long))g_scePad_Shutdown_ptr)(sz);
     else
         buf = (char*)malloc(sz);
-    a1->unk10 = n;
-    a1->unk18 = v8;
+    target->unk10 = n;
+    target->unk18 = newCapacity;
     unsigned long long bytes = 2 * n;
     char* nb = buf;
     crt_memcpy(nb, Src, bytes);
     *(unsigned short*)(nb + bytes) = 0;
-    if (cap >= 8 && a1->unk00) {
+    if (cap >= 8 && target->unk00) {
         if (g_scePad_Shutdown_data)
-            ((void (*)(void*))g_scePad_Shutdown_data)(a1->unk00);
+            ((void (*)(void*))g_scePad_Shutdown_data)(target->unk00);
         else
-            free(a1->unk00);
+            free(target->unk00);
     }
-    a1->unk00 = nb;
-    return (char*)a1;
+    target->unk00 = nb;
+    return (char*)target;
 }

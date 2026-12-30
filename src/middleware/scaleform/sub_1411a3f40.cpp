@@ -32,15 +32,16 @@ extern "C" char DAT_141ab9490[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1411a3f40(Struct_1411a3f40_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     Struct_1411a3f40_a1* a1 = self;
-    char* v2 = (char*)a1->unk30;
+    char* ownedRows = (char*)a1->unk30;
     a1->unk00 = DAT_141ab9528;
-    if (v2 && a1->unk28) {
+    if (ownedRows && a1->unk28) {
         void* mgr = GMemory_pGlobalHeap;
-        (*(MgrFn*)(*(char**)mgr + 0x60))(mgr, *(void**)v2);
+        (*(MgrFn*)(*(char**)mgr + 0x60))(mgr, *(void**)ownedRows);
         mgr = GMemory_pGlobalHeap;
-        (*(MgrFn*)(*(char**)mgr + 0x60))(mgr, v2);
+        (*(MgrFn*)(*(char**)mgr + 0x60))(mgr, ownedRows);
     }
     if (a1->unk18) {
         Struct_1411a3f40_c* c = (Struct_1411a3f40_c*)a1->unk10;

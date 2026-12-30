@@ -10,11 +10,11 @@ extern "C" void* hkpSimulationIsland_dtor_7bb50(char* self);  // 140b7bb50
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" DWORD DAT_14325a844;
 
-extern "C" __int64 sub_140b7c190(hkpSimulationIsland* self, char a2) {
+extern "C" __int64 sub_140b7c190(hkpSimulationIsland* self, char flags /* src: GUESS (high) */) {
     ((void (*)(__int64))hkpSimulationIsland_dtor_7bb50)((__int64)self);
-    if ((a2 & 1) == 0)
+    if ((flags & 1) == 0)
         return ((__int64)self);
-    if ((a2 & 4) != 0) {
+    if ((flags & 4) != 0) {
         ((void (*)(__int64, unsigned int))crt_global_delete)((__int64)self, 0xB8);
         return ((__int64)self);
     }

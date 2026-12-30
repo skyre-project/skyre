@@ -82,8 +82,8 @@ extern "C" void** DAT_1420bce00;
 extern "C" void** DAT_1420bce08;
 extern "C" const char* DAT_1420c8b60[];
 
-extern "C" void sub_140c71e60(Struct_140c71e60* a1, char** k /* name src: FO4_PDB */, hkOstream* os /* src: FO4_PDB */ /* name src: FO4_PDB */) {
-    const char* indent = (const char*)a1->unk00;
+extern "C" void sub_140c71e60(Struct_140c71e60* printer /* src: GUESS (medium) */, char** k /* name src: FO4_PDB */, hkOstream* os /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+    const char* indent = (const char*)printer->unk00;
     int ver = sub_140c5b410((char*)k);
     const char* name = hkDataClass_getName((char*)k);
     hkOstream_printf(os, str_classNameVersion, indent, name, ver);
@@ -99,7 +99,7 @@ extern "C" void sub_140c71e60(Struct_140c71e60* a1, char** k /* name src: FO4_PD
     }
 
     hkOstream_printf(os, str_141a19018);
-    PadText(a1);
+    PadText(printer);
 
     ArrData arr;
     arr.data = nullptr;
@@ -145,7 +145,7 @@ extern "C" void sub_140c71e60(Struct_140c71e60* a1, char** k /* name src: FO4_PD
         do {
             MemberInfo* m = (MemberInfo*)((char*)arr.data + offset);
             const char* typeStr = typeTable[m->flags & 0xF];
-            hkOstream_printf(os, str_memberNameType, (const char*)a1->unk00, m->name, typeStr);
+            hkOstream_printf(os, str_memberNameType, (const char*)printer->unk00, m->name, typeStr);
             if ((m->flags & 0x10) != 0) {
                 hkOstream_printf(os, str_arrayTrue);
             }
@@ -165,21 +165,21 @@ extern "C" void sub_140c71e60(Struct_140c71e60* a1, char** k /* name src: FO4_PD
         } while (i < arr.size);
     }
 
-    int newLen = a1->unk08 - a1->unk10;
-    ((char*)a1->unk00)[newLen] = 0;
+    int newLen = printer->unk08 - printer->unk10;
+    ((char*)printer->unk00)[newLen] = 0;
 
-    int newSize = a1->unk08 - a1->unk10;
-    int strCap = a1->unk0C & 0x3FFFFFFF;
+    int newSize = printer->unk08 - printer->unk10;
+    int strCap = printer->unk0C & 0x3FFFFFFF;
     if (strCap < newSize) {
         int doubleCap = strCap * 2;
         int req = newSize;
         if (newSize < doubleCap)
             req = doubleCap;
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)a1, req, 1);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)printer, req, 1);
     }
-    a1->unk08 = newSize;
+    printer->unk08 = newSize;
 
-    hkOstream_printf(os, str_class_3, (const char*)a1->unk00);
+    hkOstream_printf(os, str_class_3, (const char*)printer->unk00);
 
     int finalCap = arr.capAndFlags;
     arr.size = 0;

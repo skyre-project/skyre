@@ -10,9 +10,9 @@ static_assert(sizeof(Struct_1411016f0_a1) == 0x10, "Struct_1411016f0_a1 layout")
 }
 extern "C" unsigned int sub_1411018d0(char* a);
 
-extern "C" unsigned long long* sub_1411016f0(Struct_1411016f0_a1* a1) {
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    sub_1411018d0((char*)a1);
-    return (unsigned long long*)a1;
+extern "C" unsigned long long* sub_1411016f0(Struct_1411016f0_a1* self /* src: GUESS (high) */) {
+    self->unk00 = 0;
+    self->unk08 = 0;
+    sub_1411018d0((char*)self);
+    return (unsigned long long*)self;
 }

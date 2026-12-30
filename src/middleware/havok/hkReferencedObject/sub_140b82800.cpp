@@ -204,28 +204,29 @@ struct EntryStruct {
 
 }  // namespace
 
-extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* constraintInst /* src: GUESS (medium) */) {
     (void)a1;
-    a2->AddReference();
+    constraintInst->AddReference();
 
     InfoStruct info;
-    hkpConstraintData* data = a2->data;
+    hkpConstraintData* data = constraintInst->data;
     data->getConstraintInfo(&info);
 
-    uint16_t* mod = (uint16_t*)a2->constraintModifiers;
+    uint16_t* mod = (uint16_t*)constraintInst->constraintModifiers;
     uint16_t* atoms = info.atoms;
-    Struct_140b82800_entA* entA = (Struct_140b82800_entA*)*(char**)&a2->entities[0];
-    hkpEntity* entB = (hkpEntity*)*(char**)&a2->entities[1];
+    Struct_140b82800_entA* entA = (Struct_140b82800_entA*)*(char**)&constraintInst->entities[0];
+    hkpEntity* entB = (hkpEntity*)*(char**)&constraintInst->entities[1];
     if (mod)
         atoms = mod;
 
     EntryStruct entry;
     entry.atoms = atoms;
-    entry.constraint = (char*)a2;
+    entry.constraint = (char*)constraintInst;
     entry.entityA = (char*)entA;
     entry.entityB = (char*)entB;
     entry.atomsSize = mod ? mod[8] : info.atomsSize;
-    entry.priority = a2->priority;
+    entry.priority = constraintInst->priority;
 
     bool isFixedA = (entA->unk160 == 5);
     if (!isFixedA) {
@@ -239,7 +240,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* a2) {
 
     Struct_140b82800_chosenEnt* chosenEnt = (Struct_140b82800_chosenEnt*)(&entry.entityA)[entry.idxFlag];
     Struct_140b82800_island* island = chosenEnt->unk130;
-    *(char**)&a2->owner = (char*)island;
+    *(char**)&constraintInst->owner = (char*)island;
     ++island->unk28;
 
     Struct_140b82800_curAtoms* curAtoms = (Struct_140b82800_curAtoms*)entry.atoms;
@@ -247,12 +248,12 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* a2) {
     entry.flag2B = 1;
     void* tmp50;
     if (atomType == 1) {
-        char* d = (char*)a2->data;
+        char* d = (char*)constraintInst->data;
         entry.flags = 2;
         uint8_t* res = (*(uint8_t* (**)(char*, void**))(*(uintptr_t*)d + 0x80))(d, &tmp50);
         if (*res != 0)
             entry.flags |= 4;
-        int r30 = a2->getType();
+        int r30 = constraintInst->getType();
         curAtoms = (Struct_140b82800_curAtoms*)entry.atoms;
         entry.flag2B = (r30 == 0);
     } else {
@@ -262,7 +263,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* a2) {
         entry.flags = f;
     }
 
-    uint16_t* mod2 = (uint16_t*)a2->constraintModifiers;
+    uint16_t* mod2 = (uint16_t*)constraintInst->constraintModifiers;
     uint8_t b48 = 0;
     uint32_t var48 = 0;
     if (mod2) {
@@ -277,38 +278,38 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* a2) {
         curAtoms = (Struct_140b82800_curAtoms*)curAtoms->unk18;
     }
     if (curAtoms->unk00 == 0x19) {
-        uint8_t mask = ((hkpEntity*)a2->entities[1])->responseModifierFlags | ((hkpEntity*)a2->entities[0])->responseModifierFlags;
+        uint8_t mask = ((hkpEntity*)constraintInst->entities[1])->responseModifierFlags | ((hkpEntity*)constraintInst->entities[0])->responseModifierFlags;
         uint32_t idx = (uint8_t)(mask - (mask & b48)) & 7;
         info.v4 += hkpResponseModifier_tableOfAdditionalSchemaSizes[idx];
     }
 
-    int32_t* isl = (int32_t*)a2->owner;
-    int32_t v0 = info.v0;
+    int32_t* isl = (int32_t*)constraintInst->owner;
+    int32_t firstMax = info.v0;
     Struct_140b82800_arr* arr = (Struct_140b82800_arr*)&chosenEnt->unk100;
-    *(EntryStruct**)&a2->internal = &entry;
+    *(EntryStruct**)&constraintInst->internal = &entry;
     *(uint32_t*)&entry.pad26 = 0;
     int32_t insertIdx = 0;
     entry.pad24 = 0;
 
-    if (isl[4] > v0)
-        v0 = isl[4];
-    isl[4] = v0;
-    int32_t v4 = info.v4;
-    if (v0 > v4)
-        v4 = v0;
-    isl[4] = v4;
+    if (isl[4] > firstMax)
+        firstMax = isl[4];
+    isl[4] = firstMax;
+    int32_t secondMax = info.v4;
+    if (firstMax > secondMax)
+        secondMax = firstMax;
+    isl[4] = secondMax;
     isl[5] += info.v4;
     isl[6] += info.v8;
     isl[7] += info.vC;
 
-    uint16_t* p60 = (uint16_t*)a2->internal;
-    uint16_t new28 = p60[0x14] + info.vC;
-    uint16_t new24 = p60[0x12] + info.v4;
-    p60[0x13] += (uint16_t)info.v8;
-    p60[0x12] = new24;
-    p60[0x14] = new28;
+    uint16_t* internalPtr = (uint16_t*)constraintInst->internal;
+    uint16_t new28 = internalPtr[0x14] + info.vC;
+    uint16_t new24 = internalPtr[0x12] + info.v4;
+    internalPtr[0x13] += (uint16_t)info.v8;
+    internalPtr[0x12] = new24;
+    internalPtr[0x14] = new28;
 
-    int32_t w24 = *(uint16_t*)a2->internal ? a2->internal->sizeOfSchemas : a2->internal->sizeOfSchemas;
+    int32_t w24 = *(uint16_t*)constraintInst->internal ? constraintInst->internal->sizeOfSchemas : constraintInst->internal->sizeOfSchemas;
     if (isl[4] > w24)
         w24 = isl[4];
     isl[4] = w24;
@@ -361,9 +362,9 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* a2) {
         } while (updateStart < arr->unk08);
     }
 
-    EntryStruct* ePtr = (EntryStruct*)a2->internal;
+    EntryStruct* ePtr = (EntryStruct*)constraintInst->internal;
     char* d2 = ((Struct_140b82800_constraint*)ePtr->constraint)->unk18;
-    (*(void (**)(char*, uint32_t, uint32_t*))(*(uintptr_t*)d2 + 0x60))(d2, *(uint8_t*)&a2->wantRuntime, &var48);
+    (*(void (**)(char*, uint32_t, uint32_t*))(*(uintptr_t*)d2 + 0x60))(d2, *(uint8_t*)&constraintInst->wantRuntime, &var48);
 
     uint32_t reqSize = (var48 + 0xF) & 0xFFFFFFF0;
     var48 = reqSize;
@@ -426,7 +427,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* a2) {
     }
 
     hkpConstraintData* d3 = (hkpConstraintData*)((Struct_140b82800_constraint*)ePtr->constraint)->unk18;
-    d3->addInstance(a2, ePtr->runtime, ePtr->runtimeSize);
+    d3->addInstance(constraintInst, ePtr->runtime, ePtr->runtimeSize);
 
     Struct_140b82800_otherEnt* otherEnt = (Struct_140b82800_otherEnt*)(&ePtr->entityA)[1 - ePtr->idxFlag];
     Struct_140b82800_slaveArr* slaveArr = (Struct_140b82800_slaveArr*)&otherEnt->unk110;
@@ -434,5 +435,5 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* a2) {
     if (slaveArr->unk08 == (slaveArr->unk0C & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)slaveArr, 8);
     }
-    ((char**)slaveArr->unk00)[(slaveArr->unk08)++] = (char*)a2;
+    ((char**)slaveArr->unk00)[(slaveArr->unk08)++] = (char*)constraintInst;
 }

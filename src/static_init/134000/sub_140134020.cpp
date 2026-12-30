@@ -15,8 +15,8 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void UI_element_dtor(long long* self);  // 1415e7980
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" void sub_140134020(long long* a1) {
-    Struct_140134020_s* s = (Struct_140134020_s*)a1;
+extern "C" void sub_140134020(long long* self /* src: GUESS (medium) */) {
+    Struct_140134020_s* s = (Struct_140134020_s*)self;
     char* p = s->unk58;
     if (p) {
         unsigned long long n = (s->unk68 - (unsigned long long)p) & ~7ULL;
@@ -31,5 +31,5 @@ extern "C" void sub_140134020(long long* a1) {
         s->unk60 = 0;
         *(void**)&s->unk68 = 0;
     }
-    return UI_element_dtor(a1);
+    return UI_element_dtor(self);
 }

@@ -27,20 +27,20 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14126ffd0(Struct_14126ffd0_a1* a1, __int64* a2) {
+extern "C" unsigned sub_14126ffd0(Struct_14126ffd0_a1* self /* src: GUESS (medium) */, __int64* entry /* src: GUESS (medium) */) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.owner = (__int64)a1;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, &f, a1->unk08, 0x10u);
+    f.owner = (__int64)self;
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&self->unk10, &f, self->unk08, 0x10u);
     if (idx != 0xFFFFFFFFu) {
-        __int64* slot = (__int64*)(*(char**)a1 + (__int64)(idx << 4));
+        __int64* slot = (__int64*)(*(char**)self + (__int64)(idx << 4));
         slot[0] = 0;
         slot[1] = 0;
-        __int64 rc = a2[1];
+        __int64 rc = entry[1];
         if (rc)
             _InterlockedIncrement((volatile long*)(rc + 8));
-        slot[0] = a2[0];
-        slot[1] = a2[1];
+        slot[0] = entry[0];
+        slot[1] = entry[1];
     }
     return idx;
 }

@@ -14,9 +14,9 @@ struct Struct_14092e670_a1 {
 
 extern "C" unsigned char Actor_HasSpell(void* self, TESForm* spell, long long a3);  // 1406d7710
 extern "C" unsigned char Actor_HasShout(void* a1, void* a2);  // 1406d7750
-extern "C" unsigned FavoritesMenu_AddItem(void* a1, void* a2, void* a3);  // 14092e280
+extern "C" unsigned FavoritesMenu_AddItem(void* entries, void* form, void* extraList);  // 14092e280
 extern "C" unsigned int Actor_GetEquipState(char* actor, TESForm* form, long long rightHand, long long leftHand);  // 140940fc0
-extern "C" char MagicFavorites_GetHotkeyIndex(void* self, void* a2);  // 140951260
+extern "C" char MagicFavorites_GetHotkeyIndex(void* self, void* form);  // 140951260
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* pObj, void* val, void* data);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -72,20 +72,20 @@ struct GFxValue {
 
 }  // namespace
 
-extern "C" int sub_14092e670(void*** a1, TESForm* form /* src: GUESS (low) */, long long a3) {
-    if ((form->formType == 0x16 && Actor_HasSpell(g_pPlayer, form, a3)) ||
+extern "C" int sub_14092e670(void*** menuData /* src: GUESS (medium) */, TESForm* form /* src: GUESS (low) */, long long spellFlags /* src: GUESS (medium) */) {
+    if ((form->formType == 0x16 && Actor_HasSpell(g_pPlayer, form, spellFlags)) ||
         (form->formType == 0x77 && Actor_HasShout(g_pPlayer, form))) {
         GFxValue obj;
         GFxValue val;
 
-        void* view = **a1;
+        void* view = **menuData;
         (*(void(__fastcall**)(void*, GFxValue*, void*, void*, int))(*(char**)view + 0x68))(
             view, &obj, nullptr, nullptr, 0);
 
         val.SetString(form->GetFullName());
         obj.SetMember("text", &val);
 
-        int idx = ((Struct_14092e670_a1*)a1[1])->unk10;
+        int idx = ((Struct_14092e670_a1*)menuData[1])->unk10;
         val.SetNumber(idx);
         obj.SetMember("index", &val);
 
@@ -97,8 +97,8 @@ extern "C" int sub_14092e670(void*** a1, TESForm* form /* src: GUESS (low) */, l
         val.SetNumber(hotkey);
         obj.SetMember("hotkey", &val);
 
-        FavoritesMenu_AddItem(a1[1], form, nullptr);
-        GFxValue_ObjectInterface_PushBack((void**)a1[2][0], (char*)a1[2][2], &obj);
+        FavoritesMenu_AddItem(menuData[1], form, nullptr);
+        GFxValue_ObjectInterface_PushBack((void**)menuData[2][0], (char*)menuData[2][2], &obj);
     }
     return 1;
 }

@@ -51,8 +51,8 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_1410508e0(Struct_1410508e0_self* a1) {
-    Struct_1410508e0_self* self = a1;
+extern "C" void sub_1410508e0(Struct_1410508e0_self* memMgr /* src: GUESS (low) */) {
+    Struct_1410508e0_self* self = memMgr;
     EnterCriticalSection((LPCRITICAL_SECTION)self);
     if (self->unk128 < 0x10) {
         char** tls = (char**)__readgsqword(0x58);

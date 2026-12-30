@@ -6,16 +6,16 @@
 
 extern "C" long long hkpMoppCodeGenerator_resize(void* self);  // 14112b220
 
-extern "C" long long sub_14112ea80(hkpMoppCodeGenerator* object /* src: GUESS (low) */, char a2, short a3) {
+extern "C" long long sub_14112ea80(hkpMoppCodeGenerator* object /* src: GUESS (low) */, char opByte /* src: GUESS (medium) */, short operandWord /* src: GUESS (medium) */) {
     hkpMoppCodeGenerator* p = object;
-    unsigned char highByte = (unsigned int)(unsigned short)a3 >> 8;
-    *(char*)(p->unk10 - (long long)(p->unk14)++ + (long long)(p->unk18) - 1) = a3;
+    unsigned char highByte = (unsigned int)(unsigned short)operandWord >> 8;
+    *(char*)(p->unk10 - (long long)(p->unk14)++ + (long long)(p->unk18) - 1) = operandWord;
     if (p->unk14 >= p->unk10)
         hkpMoppCodeGenerator_resize(object);
     *(char*)(p->unk10 - (long long)(p->unk14)++ + (long long)(p->unk18) - 1) = highByte;
     if (p->unk14 >= p->unk10)
         hkpMoppCodeGenerator_resize(object);
-    *(char*)(p->unk10 - (long long)(p->unk14)++ + (long long)(p->unk18) - 1) = a2;
+    *(char*)(p->unk10 - (long long)(p->unk14)++ + (long long)(p->unk18) - 1) = opByte;
     int idx = p->unk14;
     if (idx >= p->unk10)
         return hkpMoppCodeGenerator_resize(object);

@@ -36,12 +36,13 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkpHingeLimitsData_ctor(void* p);  // 140b76f00
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-extern "C" __int64 sub_140b87be0(Struct_140b87be0_a1* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140b87be0(Struct_140b87be0_a1* src /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140b87be0_p* p = (Struct_140b87be0_p*)obj->blockAlloc(0xB0);
     p->unk08 = 0xB0;
-    Struct_140b87be0_v4* v4 = (Struct_140b87be0_v4*)hkpHingeLimitsData_ctor(p);
-    hkString_memCpy((char*)&v4->unk20, (char*)&a1->unk20, (char*)0x84);
-    return (__int64)v4;
+    Struct_140b87be0_v4* limitsRec = (Struct_140b87be0_v4*)hkpHingeLimitsData_ctor(p);
+    hkString_memCpy((char*)&limitsRec->unk20, (char*)&src->unk20, (char*)0x84);
+    return (__int64)limitsRec;
 }

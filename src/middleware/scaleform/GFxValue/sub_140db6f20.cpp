@@ -12,11 +12,11 @@ extern "C" double crt_pow(double x, double y);  // 1415a9afe
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db6f20(GASFnCall* self /* src: GUESS (medium) */) {
-    char* v2 = GASFnCall_Arg(self, 0);
-    double v3 = GASValue_ToNumber((Val*)v2, (char*)self->Env);
+    char* baseArgument = GASFnCall_Arg(self, 0);
+    double baseNumber = GASValue_ToNumber((Val*)baseArgument, (char*)self->Env);
     char* exponentArg = GASFnCall_Arg(self, 1);
     double exponent = GASValue_ToNumber((Val*)exponentArg, (char*)self->Env);
-    double power = crt_pow(v3, exponent);
+    double power = crt_pow(baseNumber, exponent);
     GASValue* resultValue = self->Result;
     if ((unsigned char)(char)resultValue->T >= 5)
         GASValue_DropRefs((unsigned char*)resultValue);

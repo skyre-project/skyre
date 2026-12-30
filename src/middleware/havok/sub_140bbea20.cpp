@@ -5,18 +5,18 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420bce08[];
-extern "C" __int64 sub_140bbea20(clib::hkArray* a1) {
+extern "C" __int64 sub_140bbea20(clib::hkArray* self /* src: GUESS (high) */) {
     __int64 result;
-    int v1 = a1->capacityAndFlags;
-    a1->size = 0;
+    int v1 = self->capacityAndFlags;
+    self->size = 0;
     if (v1 < 0) {
-        a1->data = 0;
-        a1->capacityAndFlags = 0x80000000u;
+        self->data = 0;
+        self->capacityAndFlags = 0x80000000u;
     } else {
-        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->data,
+        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->data,
                                                                                                                                                   (unsigned)(v1 & 0x3fffffff) * 4u);
-        a1->data = 0;
-        a1->capacityAndFlags = 0x80000000u;
+        self->data = 0;
+        self->capacityAndFlags = 0x80000000u;
     }
     return result;
 }

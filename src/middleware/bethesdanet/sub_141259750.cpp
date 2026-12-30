@@ -11,13 +11,13 @@ struct Struct_141259750_a1 {
 };
 static_assert(sizeof(Struct_141259750_a1) == 0x48, "Struct_141259750_a1 layout");
 }
-extern "C" void sub_141259750(Struct_141259750_a1* a1) {
+extern "C" void sub_141259750(Struct_141259750_a1* self /* src: GUESS (medium) */) {
     try {
-        a1->unk40 = 0;
-        if (*(char*)&a1->unk28)
-            *(char*)&a1->unk28 = 0;
-        if (*(char*)&a1->unk18)
-            *(char*)&a1->unk18 = 0;
+        self->unk40 = 0;
+        if (*(char*)&self->unk28)
+            *(char*)&self->unk28 = 0;
+        if (*(char*)&self->unk18)
+            *(char*)&self->unk18 = 0;
     } catch (...) {
         throw;
     }

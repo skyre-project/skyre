@@ -42,24 +42,25 @@ struct ArrData;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkMemUtil_MemMove(char* dst, char* src, int bytes);  // 140aaaa10: memmove(dst, src, bytes): retail hands r8 on to the copy
 
-extern "C" __int64 sub_140b39cd0(ArrData* a1, void*** alloc /* src: GUESS (medium) */, int a3, int ndel /* src: GUESS (medium) */, __int64 newElements /* src: GUESS (medium) */, int numElems /* src: GUESS (medium) */) {
-    Struct_140b39cd0_self* self = (Struct_140b39cd0_self*)a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140b39cd0(ArrData* arr /* src: GUESS (medium) */, void*** alloc /* src: GUESS (medium) */, int pos /* src: GUESS (medium) */, int ndel /* src: GUESS (medium) */, __int64 newElements /* src: GUESS (medium) */, int numElems /* src: GUESS (medium) */) {
+    Struct_140b39cd0_self* self = (Struct_140b39cd0_self*)arr;
     int remaining = numElems;
     int capacity = self->unk0C & 0x3FFFFFFF;
     int unk08 = numElems + self->unk08 - ndel;
-    int tailCount = self->unk08 - a3 - ndel;
+    int tailCount = self->unk08 - pos - ndel;
     if (unk08 > capacity) {
         int doubledCapacity = 2 * capacity;
-        int v14 = unk08;
+        int newCap = unk08;
         if (unk08 < doubledCapacity)
-            v14 = doubledCapacity;
-        hkArrayUtil_reserve(alloc, a1, v14, 0xC);
+            newCap = doubledCapacity;
+        hkArrayUtil_reserve(alloc, arr, newCap, 0xC);
     }
     hkMemUtil_MemMove(
-        (char*)&((Struct_140b39cd0_self_el*)(*(char**)self))[(__int64)(numElems + a3)],
-        (char*)&((Struct_140b39cd0_self_el*)(*(char**)self))[(__int64)(a3 + ndel)],
+        (char*)&((Struct_140b39cd0_self_el*)(*(char**)self))[(__int64)(numElems + pos)],
+        (char*)&((Struct_140b39cd0_self_el*)(*(char**)self))[(__int64)(pos + ndel)],
         0xC * tailCount);
-    Struct_140b39cd0_result* result = (Struct_140b39cd0_result*)&((Struct_140b39cd0_self_el*)(*(char**)self))[(__int64)a3];
+    Struct_140b39cd0_result* result = (Struct_140b39cd0_result*)&((Struct_140b39cd0_self_el*)(*(char**)self))[(__int64)pos];
     if (numElems > 0) {
         __int64 sourceOffset = newElements - (__int64)result;
         do {

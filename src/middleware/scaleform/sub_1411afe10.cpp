@@ -20,28 +20,28 @@ typedef void (*buf_fn_t)(char*, char*, int);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411afe10(char* self, char* kw, char* text, __int64 unusedArg /* src: GUESS (low) */, int code /* src: GUESS (low) */) {
     void* keyword = 0;
-    // splitlocal_fix: retail stack record rsp+0x38..0x4c {v12 +0x0, v13 +0x8, v14 +0xc} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x38..0x4c {compressed +0x0, v13 +0x8, v14 +0xc} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x8 + 0x20];
     using slf_v12_t0 = long long;
-    slf_v12_t0& v12 = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
+    slf_v12_t0& compressed = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v12_t0) <= 0x8, "splitlocal_fix: compressed overruns its retail slot");
     using slf_v12_t1 = int;
     slf_v12_t1& compressedLength = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
     static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: v13 overruns its retail slot");
     using slf_v12_t2 = long long;
     slf_v12_t2& maxOutput = *reinterpret_cast<slf_v12_t2*>(slf_v12 + 0x8 + 0xc);
     static_assert(sizeof(slf_v12_t2) <= 0x8, "splitlocal_fix: v14 overruns its retail slot");
-    v12 = 0;
+    compressed = 0;
     compressedLength = 0;
     maxOutput = 0;
-    // recneighbour: v15 [rsp+0x50] = record +0x18 (retail; sub_1411ad400 reads 0x20 bytes through &v12)
+    // recneighbour: v15 [rsp+0x50] = record +0x18 (retail; sub_1411ad400 reads 0x20 bytes through &compressed)
     long long& outputBuffers = *reinterpret_cast<long long*>(slf_v12 + 0x8 + 0x18);
     outputBuffers = 0;
-    char v16 = 0;
+    char typeByte = 0;
     (void)unusedArg;
     maxOutput = 0;
     outputBuffers = 0;
-    v12 = 0;
+    compressed = 0;
     compressedLength = 0;
     __int64 keyLength;
     if (kw && (keyLength = png_check_keyword(self, kw, &keyword)) != 0) {
@@ -50,15 +50,15 @@ extern "C" void sub_1411afe10(char* self, char* kw, char* text, __int64 unusedAr
             unsigned long long index = 0xFFFFFFFFFFFFFFFFull;
             do { ++index; } while (text[index]);
             png_free(self, keyword);
-            int clen = CompressDataToChunks(self, text, index, type, &v12);
+            int clen = CompressDataToChunks(self, text, index, type, &compressed);
             png_write_chunk_start(self, "zTXt", keyLength + 2 + clen);
             png_write_chunk_data_ad2e0(self, kw, keyLength + 1);
-            v16 = type;
+            typeByte = type;
             if (self) {
-                ((buf_fn_t)(void*)png_calculate_crc)(self, &v16, 1);
-                png_write_data_a1850(self, &v16, 1);
+                ((buf_fn_t)(void*)png_calculate_crc)(self, &typeByte, 1);
+                png_write_data_a1850(self, &typeByte, 1);
             }
-            sub_1411ad400(self, &v12);
+            sub_1411ad400(self, &compressed);
             png_write_chunk_end_ad330(self);
         } else {
             png_write_tEXt(self, keyword, text, 0);

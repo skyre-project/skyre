@@ -20,12 +20,13 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" unsigned int hkClass_getObjectSize(char* a);  // 140ab1cb0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140cc01b0(void** self) {
-    unsigned long long v1 = (unsigned long long)self[3];
+    unsigned long long objClass = (unsigned long long)self[3];
     self[0] = hkObjectResource_vftable;
-    if (v1) {
+    if (objClass) {
         char isSubclass;
-        if (*hkClass_isSuperClass(hkReferencedObjectClass, &isSubclass, v1)) {
+        if (*hkClass_isSuperClass(hkReferencedObjectClass, &isSubclass, objClass)) {
             hkReferencedObject_RemoveReference((RefObj*)self[2]);
         } else {
             hkTypeInfoRegistry* typeInfoRegistry = (hkTypeInfoRegistry*)self[5];

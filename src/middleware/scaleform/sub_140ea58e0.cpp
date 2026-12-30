@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140ea58e0_a1) == 0x20, "Struct_140ea58e0_a1 layout")
 extern "C" __declspec(dllimport) void free(void*);
 extern "C" void* DAT_143280d90;
 
-extern "C" __int64 sub_140ea58e0(Struct_140ea58e0_a1* a1) {
+extern "C" __int64 sub_140ea58e0(Struct_140ea58e0_a1* text /* src: GUESS (medium) */) {
     try {
-        if (a1->unk18 >= 8) {
-            void* p = a1->unk00;
+        if (text->unk18 >= 8) {
+            void* p = text->unk00;
             if (p) {
                 if (g_scePad_Shutdown_data)
                     ((void (*)(void*))g_scePad_Shutdown_data)(p);
@@ -26,9 +26,9 @@ extern "C" __int64 sub_140ea58e0(Struct_140ea58e0_a1* a1) {
                     free(p);
             }
         }
-        a1->unk10 = 0;
-        a1->unk18 = 7;
-        *(unsigned short*)a1 = 0;
+        text->unk10 = 0;
+        text->unk18 = 7;
+        *(unsigned short*)text = 0;
     } catch (...) {
         throw;
     }

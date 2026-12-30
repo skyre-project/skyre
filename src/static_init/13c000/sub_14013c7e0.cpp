@@ -14,18 +14,19 @@ static_assert(sizeof(Struct_14013c7e0_a1) == 0x40, "Struct_14013c7e0_a1 layout")
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14013c7e0(Struct_14013c7e0_a1* a1) {
-    unsigned long long v2 = a1->unk28;
-    if (v2) {
-        if (((a1->unk38 - v2) & ~7ULL) >= 0x1000) {
-            if (v2 - *(unsigned long long*)(v2 - 8) - 8 > 0x1F)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14013c7e0(Struct_14013c7e0_a1* vecFields /* src: GUESS (medium) */) {
+    unsigned long long buffer = vecFields->unk28;
+    if (buffer) {
+        if (((vecFields->unk38 - buffer) & ~7ULL) >= 0x1000) {
+            if (buffer - *(unsigned long long*)(buffer - 8) - 8 > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
-            v2 = *(unsigned long long*)(v2 - 8);
+            buffer = *(unsigned long long*)(buffer - 8);
         }
-        ((void (*)(void*))operator_delete_sized)((void*)v2);
-        a1->unk28 = 0;
-        a1->unk30 = 0;
-        a1->unk38 = 0;
+        ((void (*)(void*))operator_delete_sized)((void*)buffer);
+        vecFields->unk28 = 0;
+        vecFields->unk30 = 0;
+        vecFields->unk38 = 0;
     }
-    return a1;
+    return vecFields;
 }

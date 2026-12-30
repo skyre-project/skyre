@@ -2,6 +2,6 @@
 // Swaps the first two arguments and tail-calls virtual slot 0 on the second argument.
 #include <stdint.h>
 
-extern "C" uint64_t sub_140adba10(void* a1, void* a2) {
-    return (*(uint64_t (**)(void*, void*))(*(char**)a2))(a2, a1);
+extern "C" uint64_t sub_140adba10(void* a1, void* second /* src: GUESS (high) */) {
+    return (*(uint64_t (**)(void*, void*))(*(char**)second))(second, a1);
 }

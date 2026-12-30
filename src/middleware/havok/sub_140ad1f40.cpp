@@ -9,22 +9,23 @@ extern "C" void hkbVariableValueSet_dtor_d1ae0(hkbVariableValueSet*);  // 140ad1
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkbVariableValueSet* sub_140ad1f40(hkbVariableValueSet* a1, char a2) {
-    hkbVariableValueSet_dtor_d1ae0(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x40);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbVariableValueSet* sub_140ad1f40(hkbVariableValueSet* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkbVariableValueSet_dtor_d1ae0(self);
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x40);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v5;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v5 = 0x40;
+        allocSize = 0x40;
     else
-        v5 = w;
+        allocSize = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v5);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

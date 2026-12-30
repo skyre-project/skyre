@@ -9,9 +9,9 @@ extern "C" void GASTextFormatCtorFunction_GlobalCtor();  // 140dc8c40
 extern "C" char DAT_141a37478[];
 extern "C" char DAT_141a37500[];
 
-extern "C" GASTextFormatCtorFunction* sub_140dc7d70(GASTextFormatCtorFunction* a1, Opaque_140dc7d70_a2** str /* src: GUESS (medium) */) {
-    GASCFunctionObject_ctor_16080((void**)a1, (void**)str, (void*)GASTextFormatCtorFunction_GlobalCtor);
-    *(void**)a1 = DAT_141a37478;
-    a1->unk20 = DAT_141a37500;
-    return a1;
+extern "C" GASTextFormatCtorFunction* sub_140dc7d70(GASTextFormatCtorFunction* ctorFunc /* src: GUESS (medium) */, Opaque_140dc7d70_a2** str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)ctorFunc, (void**)str, (void*)GASTextFormatCtorFunction_GlobalCtor);
+    *(void**)ctorFunc = DAT_141a37478;
+    ctorFunc->unk20 = DAT_141a37500;
+    return ctorFunc;
 }

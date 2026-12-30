@@ -44,12 +44,12 @@ struct Slot {
 typedef void* (*VCall5)(void*, void*, void*, int, int);
 }
 
-extern "C" void** sub_1412aec00(void** a1, void** out /* src: GUESS (medium) */) {
+extern "C" void** sub_1412aec00(void** source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Slot s1;
     Slot s2;
     Struct_1412aec00_v4* newCallback = (Struct_1412aec00_v4*)(*g_bnet_ModDetails_dtor_pItem)(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
-    void* callable = a1[1];
+    void* callable = source[1];
     Slot* slot;
     unsigned char cleanupFlags;
     void* unk08;
@@ -85,8 +85,8 @@ extern "C" void** sub_1412aec00(void** a1, void** out /* src: GUESS (medium) */)
     newCallback->unk2C0 = 0;
     newCallback->unk4C0 = 0;
     newCallback->unk4C8 = 0;
-    newCallback->unk78 = a1[0xf];
-    newCallback->unk4C0 = a1[0x98];
+    newCallback->unk78 = source[0xf];
+    newCallback->unk4C0 = source[0x98];
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
     *out = newCallback;
     out[1] = (void*)bnet_DeleteObject_a8fe0;

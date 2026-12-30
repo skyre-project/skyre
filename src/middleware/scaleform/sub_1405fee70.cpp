@@ -9,18 +9,19 @@ extern "C" void* DAT_143211b00;
 extern "C" void BSFileStreamRequest_delete(void* self, int flag);  // 1405ff3d0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
-extern "C" void sub_1405fee70(void* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1405fee70(void* requestHandle /* src: GUESS (medium) */) {
     unsigned int requestCount = g_FileStreamRequests_DestroyAll_BSTArrayBase;
-    unsigned int v2 = 0;
+    unsigned int scanIndex = 0;
     if (requestCount) {
         void** arr = (void**)g_FileStreamRequests_DestroyAll_BSTArrayHeapAllocator;
         void** entry;
         for (;;) {
-            entry = (void**)arr[v2];
-            if (*entry == a1)
+            entry = (void**)arr[scanIndex];
+            if (*entry == requestHandle)
                 break;
-            v2 = v2 + 1;
-            if (v2 >= requestCount)
+            scanIndex = scanIndex + 1;
+            if (scanIndex >= requestCount)
                 return;
         }
         if (entry) {
@@ -32,7 +33,7 @@ extern "C" void sub_1405fee70(void* a1) {
             if (arr)
                 g_FileStreamRequests_DestroyAll_BSTArrayBase = 0;
         } else {
-            BSTArrayBase_MoveItems(&g_FileStreamRequests_DestroyAll_BSTArrayBase, (char*)arr, v2, v2 + 1, requestCount - v2 - 1, 8);
+            BSTArrayBase_MoveItems(&g_FileStreamRequests_DestroyAll_BSTArrayBase, (char*)arr, scanIndex, scanIndex + 1, requestCount - scanIndex - 1, 8);
             --g_FileStreamRequests_DestroyAll_BSTArrayBase;
         }
     }

@@ -54,31 +54,32 @@ struct Struct_140dcfae0_v7 {
 };
 static_assert(sizeof(Struct_140dcfae0_v7) == 0x20, "Struct_140dcfae0_v7 layout");
 }
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, GRefCountCollector_323* p2);  // 140d10210
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
 
-extern "C" void sub_140dcfae0(long long a1, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
-    Struct_140dcfae0_p* p = (Struct_140dcfae0_p*)a1;
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(a1, prcc);
-    GASFunctionRefBase_ForEachChild_GC_15c20(a1 + 0x98, (long long)prcc);
-    GASFunctionRefBase_ForEachChild_GC_15c20(a1 + 0xb0, (long long)prcc);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140dcfae0(long long objectBase /* src: GUESS (medium) */, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
+    Struct_140dcfae0_p* p = (Struct_140dcfae0_p*)objectBase;
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(objectBase, prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20(objectBase + 0x98, (long long)prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20(objectBase + 0xb0, (long long)prcc);
     Struct_140dcfae0_v4* unkC8 = p->unkC8;
     if (unkC8) {
         unsigned long long n = unkC8->unk08;
         for (unsigned long long i = 0; i < n; ++i) {
-            Struct_140dcfae0_v7* v7 = (Struct_140dcfae0_v7*)((char**)(*(char**)(p->unkC8)))[i];
-            if (v7) {
-                unsigned int newRefCount = ++v7->unk10;
+            Struct_140dcfae0_v7* childNode = (Struct_140dcfae0_v7*)((char**)(*(char**)(p->unkC8)))[i];
+            if (childNode) {
+                unsigned int newRefCount = ++childNode->unk10;
                 if (newRefCount & 0x70000000) {
                     unsigned int unk10 = newRefCount & 0x8fffffff;
-                    v7->unk10 = unk10;
+                    childNode->unk10 = unk10;
                     if (unk10 & 0x8000000) {
-                        v7->unk18->unk08 = (long long)v7->unk08;
-                        v7->unk08->unk18 = (long long)v7->unk18;
-                        *(long long*)&v7->unk18 = (long long)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                        *(long long*)&v7->unk08 = (long long)(char*)prcc->pLastPtr->pNext;
-                        *(char**)(long long*)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)v7;
-                        *(char**)&prcc->pLastPtr->pNext = (char*)v7;
+                        childNode->unk18->unk08 = (long long)childNode->unk08;
+                        childNode->unk08->unk18 = (long long)childNode->unk18;
+                        *(long long*)&childNode->unk18 = (long long)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                        *(long long*)&childNode->unk08 = (long long)(char*)prcc->pLastPtr->pNext;
+                        *(char**)(long long*)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)childNode;
+                        *(char**)&prcc->pLastPtr->pNext = (char*)childNode;
                     }
                 }
             }

@@ -1365,10 +1365,10 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             }
             BSScaleformManager* scaleform = BSScaleformManager_pInstance;
             float adjustedTop = GetAspectRatioAdjustedValue_70400(scaleform);
-            float v13b = GetAspectRatioAdjustedValue_703b0(scaleform);
+            float adjustedLeft = GetAspectRatioAdjustedValue_703b0(scaleform);
             float heightLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34 - adjustedTop;
-            float widthLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33 - v13b;
-            MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, v13b, adjustedTop, widthLeft, heightLeft);
+            float widthLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33 - adjustedLeft;
+            MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, adjustedLeft, adjustedTop, widthLeft, heightLeft);
             g_tes->ShowCellNode(0, 0, 0);
             ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->unk08))->unkF4 |= 1u;
             NiNode* grassRoot = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->unk68;

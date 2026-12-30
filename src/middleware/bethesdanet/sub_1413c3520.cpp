@@ -13,7 +13,7 @@ extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c3
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void std_vector_Record_Emplace_reallocate(void* vec, void* pos, void* val);  // 1413c0540
 extern "C" void bnet_Vector_Item_Resize(void* vec, size_t count, void* self);  // 1413c19d0
-extern "C" void* bnet_Account_ExternalAccount_ExternalAccount_Move(char* self, char* a2);  // 1413c1f20
+extern "C" void* bnet_Account_ExternalAccount_ExternalAccount_Move(char* self, char* source);  // 1413c1f20
 extern "C" void std_vector_dtor_c23e0(char* p);  // 1413c23e0
 extern "C" void std_vector_0xA8_Reallocate(void* vec, size_t cap);  // 1413c3420
 extern "C" __declspec(noreturn) void std_vector_Xlen_c34e0();

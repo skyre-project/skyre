@@ -59,7 +59,7 @@ extern "C" void bnet_CriticalSection_Lock(void* cs);  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" long long sub_1412f69f0(long long a1, long long a2, void* a3);
+extern "C" long long sub_1412f69f0(long long self, long long a2, void* a3);
 
 namespace {
 struct alignas(16) CbObj {

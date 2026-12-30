@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140928b60_unk100_el) == 0x30, "Struct_140928b60_unk1
 }
 
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" __int64 CraftingSubMenu_SetItemInfo_Entry(char* a1, __int64 a2);  // 1409174d0
-extern "C" int BGSConstructibleObject_GetRequiredItems(char* a1, char* a2);  // 140917a90
-extern "C" void CraftingSubMenus_CraftingSubMenu_AddRequirement(char* self, void* value, __int64 a3, unsigned int a4, unsigned int a5);  // 14091e7c0
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(char* self, long long a2, long long* a3, char showAll);  // 140927d50
+extern "C" __int64 CraftingSubMenu_SetItemInfo_Entry(char* subMenu, __int64 item);  // 1409174d0
+extern "C" int BGSConstructibleObject_GetRequiredItems(char* recipe, char* results);  // 140917a90
+extern "C" void CraftingSubMenus_CraftingSubMenu_AddRequirement(char* self, void* value, __int64 a3, unsigned int requiredCount, unsigned int a5);  // 14091e7c0
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(char* self, long long a2, long long* ingredientList, char showAll);  // 140927d50
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -93,26 +93,27 @@ struct Entry48 {
 
 }  // namespace
 
-extern "C" void sub_140928b60(Struct_140925440* a1) {
-    __int64 v2 = a1->unk160;
-    if (v2) {
-        CraftingSubMenu_SetItemInfo_Entry((char*)a1, v2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140928b60(Struct_140925440* subMenu /* src: GUESS (medium) */) {
+    __int64 pendingEntry = subMenu->unk160;
+    if (pendingEntry) {
+        CraftingSubMenu_SetItemInfo_Entry((char*)subMenu, pendingEntry);
     } else {
-        unsigned int idx = a1->unk150;
-        Entry48* v4;
-        if (idx < a1->unk110) {
-            v4 = (Entry48*)((Struct_140928b60_unk100_el*)a1->unk100)[idx].unk00;
+        unsigned int idx = subMenu->unk150;
+        Entry48* entryRecord;
+        if (idx < subMenu->unk110) {
+            entryRecord = (Entry48*)((Struct_140928b60_unk100_el*)subMenu->unk100)[idx].unk00;
         } else {
-            v4 = nullptr;
+            entryRecord = nullptr;
         }
         {
             GFxVal val;
-            if (v4 && v4->f10) {
-                CraftingSubMenu_SetItemInfo_Entry((char*)a1, v4->f0);
+            if (entryRecord && entryRecord->f10) {
+                CraftingSubMenu_SetItemInfo_Entry((char*)subMenu, entryRecord->f0);
                 ScrapArr arr;
-                BGSConstructibleObject_GetRequiredItems(v4->f10, (char*)&arr);
+                BGSConstructibleObject_GetRequiredItems(entryRecord->f10, (char*)&arr);
                 if (arr.size > 0) {
-                    void* view = a1->unk18;
+                    void* view = subMenu->unk18;
                     (*(void (**)(void*, void*))(*(char**)view + 0x70))(view, &val);
                     ItemEntry* base = arr.data;
                     unsigned int sz = arr.size;
@@ -121,21 +122,21 @@ extern "C" void sub_140928b60(Struct_140925440* a1) {
                         ItemEntry* end = sz ? (base + sz) : nullptr;
                         if (it == end)
                             break;
-                        CraftingSubMenus_CraftingSubMenu_AddRequirement((char*)a1, &val, it->form, it->unk0C, it->count);
+                        CraftingSubMenus_CraftingSubMenu_AddRequirement((char*)subMenu, &val, it->form, it->unk0C, it->count);
                         ++it;
                         sz = arr.size;
                         base = arr.data;
                     }
                 }
             }
-            CraftingSubMenus_CraftingSubMenu_UpdateIngredients((char*)a1, sRequirementsText, (long long*)&val, 1);
+            CraftingSubMenus_CraftingSubMenu_UpdateIngredients((char*)subMenu, sRequirementsText, (long long*)&val, 1);
         }
     }
-    GFxVal canCraft(a1->unk154 != 0xFFFFFFFF);
+    GFxVal canCraft(subMenu->unk154 != 0xFFFFFFFF);
     GFxValue_ObjectInterface_SetMember(
-        (void**)a1->unk38,
-        (char*)a1->unk48,
+        (void**)subMenu->unk38,
+        (char*)subMenu->unk48,
         "bCanCraft",
         &canCraft,
-        (a1->unk40 & 0x8F) == 8);
+        (subMenu->unk40 & 0x8F) == 8);
 }

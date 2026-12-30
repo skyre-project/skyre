@@ -33,7 +33,7 @@ struct Struct_140c2b020_stream {
 static_assert(sizeof(Struct_140c2b020_stream) == 0x8, "Struct_140c2b020_stream layout");
 }
 
-extern "C" int hkString_strCmp(const char* a1, const char* a2);  // 140aa58f0
+extern "C" int hkString_strCmp(const char* a1, const char* second);  // 140aa58f0
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void hkStringPtr_dtor(unsigned long long* self, unsigned long long a2, int a3);  // 140aa77d0
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);  // 140aa77f0
@@ -44,8 +44,8 @@ extern "C" int loadXmlTagfileIntoWorld(void* stream, void* world, int* error, vo
 extern "C" void hkRefPtr_Release(void* self);  // 140c5aa10
 extern "C" void* hkDataWorldDict_ctor_5b870(void* self);  // 140c5b870
 extern "C" void** hkDataWorldDict_dtor_5b960(void** a1);  // 140c5b960
-extern "C" char* hkDataWorldDict_getContents(char* a1, char* a2);  // 140c5b9e0
-extern "C" long long hkDataObjectUtil_toObjectWithRegistry(char* a1, char* a2, char* typeReg);  // 140c65ec0
+extern "C" char* hkDataWorldDict_getContents(char* self, char* refOut);  // 140c5b9e0
+extern "C" long long hkDataObjectUtil_toObjectWithRegistry(char* srcObj, char* a2, char* typeReg);  // 140c65ec0
 
 extern "C" unsigned char DAT_1420c2888[4];
 extern "C" void* DAT_143260f70;

@@ -62,7 +62,7 @@ extern "C" void BSTArray_BSFixedString_dtor(clib::BSTArray<void>* self);  // 140
 extern "C" void BSTArray_dtor_40f60(char* p);  // 140540f60
 extern "C" void BSTArrayBase_Destroy_eb420(char* p);  // 1403eb420
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, char* outPath);  // 140ec0e50
 extern "C" unsigned long long AnimationSystemUtils_BuildFileArrayFromDirectoryFile(const char* a1, char* a2);  // 140549460
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0
 extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);  // 140ec0f70

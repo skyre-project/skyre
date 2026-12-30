@@ -13,21 +13,22 @@ extern "C" char DAT_141a0c0f0[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140c52950(hkaFootstepAnalysisInfoContainer* self) {
     *(void***)self = (void**)hkaFootstepAnalysisInfoContainer_vftable;
     void** arr = (void**)self->previewInfo.data;
     long long i = self->previewInfo.size - 1;
     for (; i >= 0; arr[i--] = 0) {
-        void* v5 = arr[i];
-        if (v5)
-            hkReferencedObject_RemoveReference((RefObj*)v5);
+        void* infoEntry = arr[i];
+        if (infoEntry)
+            hkReferencedObject_RemoveReference((RefObj*)infoEntry);
     }
-    int v6 = self->previewInfo.capacityAndFlags;
+    int capFlags = self->previewInfo.capacityAndFlags;
     self->previewInfo.size = 0;
-    if (v6 >= 0) {
+    if (capFlags >= 0) {
         void* obj = hkContainerHeapAllocator_s_alloc;
         (*(void (**)(void*, void*, unsigned int)) & ((*(void***)hkContainerHeapAllocator_s_alloc)[4]))(
-            obj, self->previewInfo.data, (v6 & 0x3fffffff) << 3);
+            obj, self->previewInfo.data, (capFlags & 0x3fffffff) << 3);
     }
     self->previewInfo.data = 0;
     self->previewInfo.capacityAndFlags = 0x80000000u;

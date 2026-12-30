@@ -38,11 +38,11 @@ static_assert(sizeof(Struct_140d00200_v16) == 0x18, "Struct_140d00200_v16 layout
 struct Arr;
 struct Obj;
 
-extern "C" void GArrayDataBase_GASString_Resize(Arr* self, unsigned long long a2);  // 140d007c0
+extern "C" void GArrayDataBase_GASString_Resize(Arr* self, unsigned long long newSize);  // 140d007c0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" char GFxMovieRoot_InvokeAliasArgs(GFxMovieRoot* self, long long pmethodName, long long* alias, unsigned char* presult, char* methodArgFmt, long long a6);  // 140d4b2e0
+extern "C" char GFxMovieRoot_InvokeAliasArgs(GFxMovieRoot* self, long long pmethodName, long long* alias, unsigned char* presult, char* methodArgFmt, long long invokeFlags);  // 140d4b2e0
 extern "C" long long GFxMovieRoot_ResolveInvokeAlias(GFxMovieRoot* self, void* pstr);  // 140d50f80
 extern "C" unsigned char GFxSprite_InvokeArgs(GFxSprite* self, void* methodName, void* result, void* format, long long arguments);  // 140d62fb0
 

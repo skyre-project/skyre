@@ -16,27 +16,27 @@ struct Mat64 {
 };
 }
 
-extern "C" void* sub_140d535f0(GFxMovieRoot* a1, GFxDisplayContext* a2) {
-    Mat64** pMatB = (Mat64**)&a1->pPerspectiveMatrix3D;
-    void** ctx = (void**)a2->pRenderConfig->pRenderer;
-    if (!a1->pViewMatrix3D || !*pMatB) {
+extern "C" void* sub_140d535f0(GFxMovieRoot* movieRoot /* src: GUESS (high) */, GFxDisplayContext* displayCtx /* src: GUESS (high) */) {
+    Mat64** pMatB = (Mat64**)&movieRoot->pPerspectiveMatrix3D;
+    void** ctx = (void**)displayCtx->pRenderConfig->pRenderer;
+    if (!movieRoot->pViewMatrix3D || !*pMatB) {
         Mat64 m1;
         Mat64 m2;
         NiMatrix4_SetIdentity((char*)&m1);
         NiMatrix4_SetIdentity((char*)&m2);
-        ((GRenderer*)ctx)->vtbl->MakeViewAndPersp3D((GRenderer*)ctx, (char*)&a1->VisibleFrameRect, &m1, &m2, a1->PerspFOV, 0);
-        if (!a1->pViewMatrix3D) {
-            void* heap = a1->pHeap;
+        ((GRenderer*)ctx)->vtbl->MakeViewAndPersp3D((GRenderer*)ctx, (char*)&movieRoot->VisibleFrameRect, &m1, &m2, movieRoot->PerspFOV, 0);
+        if (!movieRoot->pViewMatrix3D) {
+            void* heap = movieRoot->pHeap;
             Mat64* p = (Mat64*)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 0x40, 0);
             if (p)
                 NiMatrix4_SetIdentity((char*)p);
             else
                 p = nullptr;
-            *(void**)&a1->pViewMatrix3D = p;
+            *(void**)&movieRoot->pViewMatrix3D = p;
             *p = m1;
         }
         if (!*pMatB) {
-            void* heap = a1->pHeap;
+            void* heap = movieRoot->pHeap;
             Mat64* p = (Mat64*)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 0x40, 0);
             if (p)
                 NiMatrix4_SetIdentity((char*)p);
@@ -46,12 +46,12 @@ extern "C" void* sub_140d535f0(GFxMovieRoot* a1, GFxDisplayContext* a2) {
             *p = m2;
         }
     }
-    *(void**)&a2->pViewMatrix3D = a1->pViewMatrix3D;
-    ((GRenderer*)ctx)->vtbl->SetView3D((GRenderer*)ctx, a1->pViewMatrix3D);
-    *(void**)&a1->ScreenToWorld_MatView = a1->pViewMatrix3D;
-    *(void**)&a2->pPerspectiveMatrix3D = *pMatB;
+    *(void**)&displayCtx->pViewMatrix3D = movieRoot->pViewMatrix3D;
+    ((GRenderer*)ctx)->vtbl->SetView3D((GRenderer*)ctx, movieRoot->pViewMatrix3D);
+    *(void**)&movieRoot->ScreenToWorld_MatView = movieRoot->pViewMatrix3D;
+    *(void**)&displayCtx->pPerspectiveMatrix3D = *pMatB;
     ((GRenderer*)ctx)->vtbl->SetPerspective3D((GRenderer*)ctx, *pMatB);
     void* res = *pMatB;
-    *(void**)&a1->ScreenToWorld_MatProj = res;
+    *(void**)&movieRoot->ScreenToWorld_MatProj = res;
     return res;
 }

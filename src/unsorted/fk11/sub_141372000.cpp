@@ -34,7 +34,7 @@ struct Q;
 
 extern "C" void FixedString_resize_68070(unsigned long long* p, unsigned long long n);  // 141268070
 extern "C" long long std_vector_dtor_6e430(long long* self);  // 14126e430
-extern "C" void FixedString_2047_Append(unsigned long long* a1, const char* from, size_t size);  // 1412716a0
+extern "C" void FixedString_2047_Append(unsigned long long* target, const char* from, size_t size);  // 1412716a0
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
 extern "C" uint64_t bnet_StringLength(const char* str);  // 14128eb90

@@ -8,6 +8,7 @@ extern "C" void GString_AssignString_fe010(void* s, void* ctx, __int64);  // 140
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d79810(Struct_140d271d0* self, GString* string) {
     unsigned int idx = self->unk4C;
     int avail = self->unk50 - (int)idx;
@@ -19,10 +20,10 @@ extern "C" char sub_140d79810(Struct_140d271d0* self, GString* string) {
     unsigned char ch = *(unsigned char*)((char*)self->unk60 + idx);
     self->unk4C = idx + 1;
     if (ch) {
-        void* v8[2];
-        v8[0] = DAT_141a2dac0;
-        v8[1] = self;
-        GString_AssignString_fe010(string, v8, ch);
+        void* stringPair[2];
+        stringPair[0] = DAT_141a2dac0;
+        stringPair[1] = self;
+        GString_AssignString_fe010(string, stringPair, ch);
         return 1;
     }
     GString_Clear((unsigned long long*)string);

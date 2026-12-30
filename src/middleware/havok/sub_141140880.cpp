@@ -61,14 +61,14 @@ __forceinline void PushBack(ArrData& arr, const Item& item) {
 }
 }  // namespace
 
-extern "C" uint32_t sub_141140880(Struct_141140880_a1* a1) {
-    Node* head = (Node*)a1->unk30;
+extern "C" uint32_t sub_141140880(Struct_141140880_a1* mesh /* src: GUESS (medium) */) {
+    Node* head = (Node*)mesh->unk30;
     uint32_t count = 0;
     for (Node* p = head; p; p = p->next) {
         p->comp = 0xFFFFFFFF;
     }
 
-    Node* cur = (Node*)a1->unk30;
+    Node* cur = (Node*)mesh->unk30;
     ArrData stack;
     stack.data = nullptr;
     stack.size = 0;

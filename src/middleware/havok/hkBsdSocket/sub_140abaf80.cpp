@@ -18,7 +18,7 @@ struct Struct_140abaf80_DAT_1420bce00 {
 static_assert(sizeof(Struct_140abaf80_DAT_1420bce00) == 0x28, "Struct_140abaf80_DAT_1420bce00 layout");
 }
 
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0

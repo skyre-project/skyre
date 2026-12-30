@@ -7,13 +7,13 @@ extern "C" void sub_140b5c310(char* a);
 extern "C" void sub_140b5c330(char* a);
 extern "C" void* DAT_143265218;
 
-extern "C" int sub_140b5b320(hkpWorld* self, char* stepInfo /* src: GUESS (medium) */, char* a3) {
-    int result = self->simulation->finishMtStep((hkJobQueue*)stepInfo, (hkJobThreadPool*)a3);
+extern "C" int sub_140b5b320(hkpWorld* self, char* stepInfo /* src: GUESS (medium) */, char* threadPool /* src: GUESS (high) */) {
+    int result = self->simulation->finishMtStep((hkJobQueue*)stepInfo, (hkJobThreadPool*)threadPool);
     if (result)
         return result;
     if (self->kdTreeManager) {
         if (self->autoUpdateTree)
-            ((void (*)(char*, char*, char*))sub_140b5c330)((char*)self, stepInfo, a3);
+            ((void (*)(char*, char*, char*))sub_140b5c330)((char*)self, stepInfo, threadPool);
         else
             sub_140b5c310((char*)self);
     }

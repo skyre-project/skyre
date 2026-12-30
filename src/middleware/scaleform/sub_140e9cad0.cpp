@@ -31,11 +31,11 @@ struct ByteBuf {
 };
 }  // namespace
 
-extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float a2, FloatBuf* a3, ByteBuf* a4) {
+extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float blurRadius /* src: GUESS (medium) */, FloatBuf* floatBuf /* src: GUESS (medium) */, ByteBuf* byteBuf /* src: GUESS (medium) */) {
     int32_t width = pack->width;
     int32_t height = pack->height;
 
-    float s = (0.62f > a2) ? 0.62f : a2;
+    float s = (0.62f > blurRadius) ? 0.62f : blurRadius;
     int32_t pad = (int32_t)ceilf(s) + 3;
 
     float half_s = s * 0.5f;
@@ -57,8 +57,8 @@ extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float a2, 
     float c3 = (q3 * 0.422205f) * b0_inv;
     float B = 1.0f - (c2 + c1 + c3);
 
-    GArrayUnsafeBase_float_Reserve(a3, total_len, 0);
-    GArrayUnsafeBase_unsigned_char_Reserve((unsigned long long*)a4, total_len, 0);
+    GArrayUnsafeBase_float_Reserve(floatBuf, total_len, 0);
+    GArrayUnsafeBase_unsigned_char_Reserve((unsigned long long*)byteBuf, total_len, 0);
 
     int64_t pad64 = pad;
     int64_t height64 = height;
@@ -69,7 +69,7 @@ extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float a2, 
         float w3 = 0.0f;
 
         for (int64_t i = 0; i < pad64; ++i) {
-            a3->data[i] = 0.0f;
+            floatBuf->data[i] = 0.0f;
         }
 
         for (int32_t y = 0; y < height; ++y) {
@@ -77,7 +77,7 @@ extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float a2, 
             float val = (float)px * B + w1 * c1 + w2 * c2 + w3 * c3;
             w3 = w2;
             w2 = w1;
-            a3->data[pad64 + y] = val;
+            floatBuf->data[pad64 + y] = val;
             w1 = val;
         }
 
@@ -85,7 +85,7 @@ extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float a2, 
             float val = w2 * c2 + w1 * c1 + w3 * c3;
             w3 = w2;
             w2 = w1;
-            a3->data[height64 + pad64 + i] = val;
+            floatBuf->data[height64 + pad64 + i] = val;
             w1 = val;
         }
 
@@ -94,14 +94,14 @@ extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float a2, 
         w1 = 0.0f;
 
         for (int64_t i = height64 - 1 + 2 * pad64; i >= pad64; --i) {
-            float val = B * a3->data[i] + w1 * c1 + w2 * c2 + w3 * c3;
+            float val = B * floatBuf->data[i] + w1 * c1 + w2 * c2 + w3 * c3;
             w3 = w2;
             w2 = w1;
             w1 = val;
-            a4->data[i] = (uint8_t)(int32_t)(val + 0.5f);
+            byteBuf->data[i] = (uint8_t)(int32_t)(val + 0.5f);
         }
 
-        uint8_t* src = a4->data + pad64;
+        uint8_t* src = byteBuf->data + pad64;
         uint8_t* dst = pack->img->pixels + (uint32_t)(pack->y0 * pack->img->pitch) + (uint32_t)pack->x0 + (uint32_t)x;
         for (int32_t y = height; y != 0; --y) {
             uint8_t v = *src++;

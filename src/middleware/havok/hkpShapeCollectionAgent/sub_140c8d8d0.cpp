@@ -105,6 +105,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a1af50[];
 extern "C" char DAT_1419c09c0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c8d8d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCastCollisionInput* input, hkpSymmetricAgentFlipCastCollector* collector, hkpCdPointCollector* startCollector) {
     unsigned long long timeStamp = 0;
     Struct_140c8d8d0_Value* Value = (Struct_140c8d8d0_Value*)TlsGetValue(hkMonitorStream_m_instance);
@@ -117,10 +118,10 @@ extern "C" void* sub_140c8d8d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCast
         Value->unk08 = &unk08->unk10;
     }
     hkpShape* obj = bodyA->shape;
-    void** v13 = (void**)((void* (*)(void*, unsigned long long, void*))(*(hkpShape_vtbl**)obj)->getContainer)(obj, timeStamp, Value);
+    void** container = (void**)((void* (*)(void*, unsigned long long, void*))(*(hkpShape_vtbl**)obj)->getContainer)(obj, timeStamp, Value);
     hkpShape* shape = bodyB->shape;
     long long shapeType = *(int*)&shape->type;
-    unsigned int shapeKey = (*(unsigned int (**)(void*))((char*)*v13 + 0x10))(v13);
+    unsigned int shapeKey = (*(unsigned int (**)(void*))((char*)*container + 0x10))(container);
     if (shapeKey != 0xFFFFFFFFu) {
         // retail: ONE 0x20-byte cd-body record at rsp+0x40 {+0 child shape, +8 key, +0x10 a1[2], +0x18 a1 (parent)};
         // previously +0x10/+0x18 were separate locals, so the dispatched agent read garbage as the parent body.
@@ -137,16 +138,16 @@ extern "C" void* sub_140c8d8d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCast
         char callbackResult;
         do {
             char* obj2 = (char*)((Struct_140c8d8d0_filter*)input->filter)->unk18;
-            char* r = (*(char* (**)(void*, char*, void*, void*, void*, void*, unsigned int))(*(char**)obj2 + 8))(obj2, &callbackResult, input, bodyB, bodyA, v13, shapeKey);
+            char* r = (*(char* (**)(void*, char*, void*, void*, void*, void*, unsigned int))(*(char**)obj2 + 8))(obj2, &callbackResult, input, bodyB, bodyA, container, shapeKey);
             if (*r) {
-                Struct_140c8d8d0_v18* childShape = (Struct_140c8d8d0_v18*)(*(void* (**)(void*, unsigned int, char*))((char*)*v13 + 0x28))(v13, shapeKey, storage);
+                Struct_140c8d8d0_v18* childShape = (Struct_140c8d8d0_v18*)(*(void* (**)(void*, unsigned int, char*))((char*)*container + 0x28))(container, shapeKey, storage);
                 Struct_140c8d8d0_v19_el* dispatcher = (Struct_140c8d8d0_v19_el*)input->dispatcher;
                 rec.p = childShape;
                 rec.i = shapeKey;
                 unsigned char b = *(unsigned char*)((char*)dispatcher + shapeType + 0x20 * (long long)childShape->unk18 + 0x2b0);
                 (*(void (**)(void*, void*, void*, void*, void*))dispatcher[b + 0x45].unk00)(&rec, bodyB, input, collector, startCollector);
             }
-            shapeKey = (*(unsigned int (**)(void*, unsigned int))((char*)*v13 + 0x18))(v13, shapeKey);
+            shapeKey = (*(unsigned int (**)(void*, unsigned int))((char*)*container + 0x18))(container, shapeKey);
         } while (shapeKey != 0xFFFFFFFFu);
     }
     Struct_140c8d8d0_result* result = (Struct_140c8d8d0_result*)TlsGetValue(hkMonitorStream_m_instance);

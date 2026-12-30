@@ -14,21 +14,21 @@ extern "C" char DAT_1419e6bb8[];
 extern "C" char DAT_1419e6b78[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_140b36f10(hkpSingleShapeContainer* a1, char a2) {
-    void** self = (void**)a1;
+extern "C" void* sub_140b36f10(hkpSingleShapeContainer* shape /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    void** self = (void**)shape;
     self[0] = hkpSingleShapeContainer_vftable;
     void* child = self[1];
     if (child)
         hkReferencedObject_RemoveReference((RefObj*)child);
     self[0] = hkpShapeContainer_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mm = value->heap;
-            mm->blockFree(a1, 0x10);
-            return a1;
+            mm->blockFree(shape, 0x10);
+            return shape;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x10);
+        ((void (*)(void*, int))crt_global_delete)(shape, 0x10);
     }
-    return a1;
+    return shape;
 }

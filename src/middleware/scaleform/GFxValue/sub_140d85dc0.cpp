@@ -89,7 +89,8 @@ extern "C" void GASValue_ctor_0bc90(void* p, void* a);  // 140d0bc90
 extern "C" void GASAsBroadcaster_BroadcastMessage(void* self, void* base, void* pp, int flags, int n);  // 140db8f50
 extern "C" long long GASPagedStack_GASValue_32_Pop3(long long* p);  // 140d2c850
 
-extern "C" long long sub_140d85dc0(GASMovieClipLoader* self, GASEnvironment* environment, GFxASCharacter* asCharacter, const char* str /* src: GUESS (medium) */, int a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140d85dc0(GASMovieClipLoader* self, GASEnvironment* environment, GFxASCharacter* asCharacter, const char* str /* src: GUESS (medium) */, int statusCode /* src: GUESS (low) */) {
     *(unsigned long long*)&environment->Stack += 0x20;
     GFxTaggedValueSlot* stack = environment->Stack;
     if ((unsigned long long)stack >= environment->Stack_pPageEnd) {
@@ -97,7 +98,7 @@ extern "C" long long sub_140d85dc0(GASMovieClipLoader* self, GASEnvironment* env
         stack = environment->Stack;
     }
     size_t position = -1;
-    (*(int*)&stack->valueData) = a5;
+    (*(int*)&stack->valueData) = statusCode;
     stack->valueType = 4;
     do {
         ++position;
@@ -117,12 +118,12 @@ extern "C" long long sub_140d85dc0(GASMovieClipLoader* self, GASEnvironment* env
     if (!unk10)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     *(unsigned long long*)&environment->Stack += 0x20;
-    unsigned long long v14 = (unsigned long long)environment->Stack;
-    if (v14 >= environment->Stack_pPageEnd) {
+    unsigned long long characterSlot = (unsigned long long)environment->Stack;
+    if (characterSlot >= environment->Stack_pPageEnd) {
         GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
-        v14 = (unsigned long long)environment->Stack;
+        characterSlot = (unsigned long long)environment->Stack;
     }
-    GASValue_ctor_0bc90((void*)v14, asCharacter);
+    GASValue_ctor_0bc90((void*)characterSlot, asCharacter);
     int firstArgBottomIndex = (int)(((long long)((unsigned long long)environment->Stack - (unsigned long long)environment->Stack_pPageStart)) >> 5) + (environment->Stack_Pages_Size << 5) - 0x20;
     Struct_140d85dc0_v20* eventName = (Struct_140d85dc0_v20*)GASStringManager_CreateConstStringNode((char*)environment->StringContext_pContext->StringManager, "onLoadError", 0xB, 0);
     ++eventName->unk10;
@@ -130,8 +131,8 @@ extern "C" long long sub_140d85dc0(GASMovieClipLoader* self, GASEnvironment* env
     if (!self)
         pthis = 0;
     GASAsBroadcaster_BroadcastMessage(environment, pthis, &eventName, 3, firstArgBottomIndex);
-    Struct_140d85dc0_v17* v17 = (Struct_140d85dc0_v17*)eventName;
-    if (--v17->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v17);
+    Struct_140d85dc0_v17* eventNameRef = (Struct_140d85dc0_v17*)eventName;
+    if (--eventNameRef->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)eventNameRef);
     return GASPagedStack_GASValue_32_Pop3((long long*)&environment->Stack);
 }

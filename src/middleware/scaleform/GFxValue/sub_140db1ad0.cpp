@@ -66,7 +66,7 @@ extern "C" char DAT_141b58020[];
 extern "C" long long DAT_143275ae0;
 
 extern "C" void sub_140cfd1d0(char* a);
-extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long p3);  // 140cfdf30
+extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long byteCount);  // 140cfdf30
 extern "C" void GStringBuffer_ctor_fcb40(long long* out, const void* p, unsigned long long, long long g);  // 140cfcb40
 extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
@@ -79,7 +79,7 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db1ad0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     long long buffer[7];
-    long long v15;
+    long long argText;
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 8)) {
         GASFnCall_ThisPtrError((char*)fnCall, str_String, 0, 0);
         return;
@@ -90,26 +90,26 @@ extern "C" void sub_140db1ad0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     GStringBuffer_ctor_fcb40(buffer, q->unk00, q->unk18, GMemory_pGlobalHeap);
     for (int i = 0; i < fnCall->NArgs; ++i) {
         char* unk30 = (char*)fnCall->Env;
-        char* v7 = (char*)GASFnCall_Arg((char*)fnCall, i);
-        GASValue_ToStringImpl(v7, &v15, (long long)unk30, -1, 0);
-        Scaleform_StringBuffer_AppendString(buffer, *(const void**)v15, 0xFFFFFFFFFFFFFFFFull);
-        Struct_140db1ad0_v15* v8 = (Struct_140db1ad0_v15*)v15;
-        if (--v8->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v8);
+        char* argStr = (char*)GASFnCall_Arg((char*)fnCall, i);
+        GASValue_ToStringImpl(argStr, &argText, (long long)unk30, -1, 0);
+        Scaleform_StringBuffer_AppendString(buffer, *(const void**)argText, 0xFFFFFFFFFFFFFFFFull);
+        Struct_140db1ad0_v15* argNode = (Struct_140db1ad0_v15*)argText;
+        if (--argNode->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)argNode);
     }
-    char* v10 = str_Empty_19;
+    char* sourceCopy = str_Empty_19;
     if (buffer[0])
-        v10 = (char*)buffer[0];
+        sourceCopy = (char*)buffer[0];
     Struct_140db1ad0_o* o = (Struct_140db1ad0_o*)fnCall->Env;
-    long long p1 = o->unkF0->unk4F8;
-    GASStringNode* rb = (GASStringNode*)GASStringManager_CreateStringNode_0a130(p1, v10, buffer[1]);
+    long long argumentValue = o->unkF0->unk4F8;
+    GASStringNode* rb = (GASStringNode*)GASStringManager_CreateStringNode_0a130(argumentValue, sourceCopy, buffer[1]);
     ++rb->RefCount;
     GASStringNode* unk08 = rb;
-    GASValue* v12 = (GASValue*)fnCall->Result;
-    if (v12->T >= 5)
-        GASValue_DropRefs(v12);
-    v12->T = 5;
-    v12->unk08 = unk08;
+    GASValue* resultValue = (GASValue*)fnCall->Result;
+    if (resultValue->T >= 5)
+        GASValue_DropRefs(resultValue);
+    resultValue->T = 5;
+    resultValue->unk08 = unk08;
     int nodeRefCount = unk08->RefCount;
     unk08->RefCount = nodeRefCount;
     if (!nodeRefCount)

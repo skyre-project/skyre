@@ -34,18 +34,19 @@ static_assert(sizeof(Struct_140d36980_a2) == 0x90, "Struct_140d36980_a2 layout")
 
 extern "C" void GArrayDataBase_Reserve_36d40(Struct_140d7c720* a, void* b, unsigned long long n);  // 140d36d40
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d36980(Struct_140d7c720* self /* src: GUESS (medium) */, Struct_140d36980_a2* object /* src: GUESS (low) */) {
     unsigned long long unk08 = self->unk08;
     unsigned long long unk10 = self->unk10;
     unsigned long long newSize = unk08 + 1;
     if (newSize >= unk08) {
         if (newSize >= unk10) {
-            unsigned long long v7 = newSize + (newSize >> 2);
-            GArrayDataBase_Reserve_36d40(self, self, v7);
+            unsigned long long reserveCount = newSize + (newSize >> 2);
+            GArrayDataBase_Reserve_36d40(self, self, reserveCount);
         }
     } else if (newSize < (unk10 >> 1)) {
-        unsigned long long v7 = unk08 + 1;
-        GArrayDataBase_Reserve_36d40(self, self, v7);
+        unsigned long long reserveCount = unk08 + 1;
+        GArrayDataBase_Reserve_36d40(self, self, reserveCount);
     }
     unsigned char* base = (unsigned char*)self->unk00;
     self->unk08 = newSize;

@@ -16,14 +16,14 @@ extern "C" void* std_Destroy_range_0x70_42b90(void* field, char* first, char* la
 extern "C" unsigned long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" long long sub_1414414e0(Struct_1414414e0_a1* a1) {
-    if (!a1)
+extern "C" long long sub_1414414e0(Struct_1414414e0_a1* self /* src: GUESS (high) */) {
+    if (!self)
         return 0;
-    unsigned long long* p = (unsigned long long*)&a1->unk1598;
+    unsigned long long* p = (unsigned long long*)&self->unk1598;
     if (p[0] == p[1]) {
         unsigned long long i = 0;
         if (p[3]) {
-            unsigned long long* e = &a1->unk15B8;
+            unsigned long long* e = &self->unk15B8;
             do {
                 if (e[0]) {
                     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -37,7 +37,7 @@ extern "C" long long sub_1414414e0(Struct_1414414e0_a1* a1) {
             } while (i < p[3]);
         }
     } else {
-        std_Destroy_range_0x70_42b90(&a1->unk1598, (char*)p[0], (char*)p[1]);
+        std_Destroy_range_0x70_42b90(&self->unk1598, (char*)p[0], (char*)p[1]);
         p[1] = p[0];
     }
     p[3] = 0;
@@ -51,5 +51,5 @@ extern "C" long long sub_1414414e0(Struct_1414414e0_a1* a1) {
         p[1] = 0;
         p[2] = 0;
     }
-    return bnet_Catalog_ItemDetails_dtor(a1);
+    return bnet_Catalog_ItemDetails_dtor(self);
 }

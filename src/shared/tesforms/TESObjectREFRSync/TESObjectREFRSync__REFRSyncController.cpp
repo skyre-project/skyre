@@ -217,11 +217,11 @@ void TESObjectREFRSync__REFRSyncController::ApplySyncedTransform() {
             in.m[2] = sx;
             in.m[5] = sy;
             in.m[8] = sz;
-            float offsetX = b[3].m128_f32[0], p1 = b[3].m128_f32[1], p2 = b[3].m128_f32[2];  // src: GUESS (low)
+            float offsetX = b[3].m128_f32[0], offsetY = b[3].m128_f32[1], offsetZ = b[3].m128_f32[2];  // src: GUESS (low)
             // Translation is scaled by a fixed factor before being combined with the +0x60 offset.
             in.pos[0] = offsetX * 69.991249f;
-            in.pos[1] = p1 * 69.991249f;
-            in.pos[2] = p2 * 69.991249f;
+            in.pos[1] = offsetY * 69.991249f;
+            in.pos[2] = offsetZ * 69.991249f;
             src = (Xf*)NiTransform_times((float*)&in, (float*)&outA, (float*)&this->extraTrans);
         } else {
             Struct_140305230_n50* fallbackNode = (Struct_140305230_n50*)this->sourceObject;  // src: GUESS (medium)

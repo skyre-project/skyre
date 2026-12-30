@@ -5,6 +5,7 @@
 #include "types/Struct_140d271d0.h"
 #include <windows.h>
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140d79300(Struct_140d271d0* self, Struct_140d79230* out /* src: GUESS (medium) */) {
     unsigned int unk4C = self->unk4C;
     int firstBytesLeft = self->unk50 - (int)unk4C;
@@ -35,9 +36,9 @@ extern "C" __int64 sub_140d79300(Struct_140d271d0* self, Struct_140d79230* out /
         GFxStream_PopulateBuffer(self, 1);
         redPosition = self->unk4C;
     }
-    char v12 = *(char*)(redPosition + (char*)self->unk60);
+    char redChannel = *(char*)(redPosition + (char*)self->unk60);
     self->unk4C = redPosition + 1;
-    out->unk00 = v12;
+    out->unk00 = redChannel;
     out->unk03 = 0xFF;
 
     unsigned int alphaPosition = self->unk4C;
@@ -47,9 +48,9 @@ extern "C" __int64 sub_140d79300(Struct_140d271d0* self, Struct_140d79230* out /
         GFxStream_PopulateBuffer(self, 1);
         alphaPosition = self->unk4C;
     }
-    char v15 = *(char*)(alphaPosition + (char*)self->unk60);
+    char alphaChannel = *(char*)(alphaPosition + (char*)self->unk60);
     s64 result = alphaPosition + 1;
     self->unk4C = result;
-    out->unk03 = v15;
+    out->unk03 = alphaChannel;
     return result;
 }

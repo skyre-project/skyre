@@ -6,20 +6,21 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" unsigned int* sub_1401365a0(char** a1, unsigned int* newBuffer /* src: GUESS (medium) */, long long newSize /* src: GUESS (medium) */, long long newCapacity /* src: GUESS (medium) */) {
-    char* v6 = *a1;
-    if (v6) {
-        if (((uintptr_t)(a1[2] - v6) & ~(uintptr_t)3) >= 0x1000) {
-            uintptr_t d = (uintptr_t)v6 - *(uintptr_t*)(v6 - 8) - 8;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int* sub_1401365a0(char** vecFields /* src: GUESS (medium) */, unsigned int* newBuffer /* src: GUESS (medium) */, long long newSize /* src: GUESS (medium) */, long long newCapacity /* src: GUESS (medium) */) {
+    char* oldBuffer = *vecFields;
+    if (oldBuffer) {
+        if (((uintptr_t)(vecFields[2] - oldBuffer) & ~(uintptr_t)3) >= 0x1000) {
+            uintptr_t d = (uintptr_t)oldBuffer - *(uintptr_t*)(oldBuffer - 8) - 8;
             if (d > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
-            v6 = *(char**)(v6 - 8);
+            oldBuffer = *(char**)(oldBuffer - 8);
         }
-        ((void (*)(char*))operator_delete_sized)(v6);
+        ((void (*)(char*))operator_delete_sized)(oldBuffer);
     }
-    *(unsigned int**)a1 = newBuffer;
-    a1[1] = (char*)(newBuffer + newSize);
+    *(unsigned int**)vecFields = newBuffer;
+    vecFields[1] = (char*)(newBuffer + newSize);
     unsigned int* result = newBuffer + newCapacity;
-    a1[2] = (char*)result;
+    vecFields[2] = (char*)result;
     return result;
 }

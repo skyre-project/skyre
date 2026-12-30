@@ -15,21 +15,21 @@ struct Mat4x4 {
 };
 }
 
-extern "C" void sub_140aa82f0(const __m128* a1, __m128* transform /* src: GUESS (medium) */) {
+extern "C" void sub_140aa82f0(const __m128* source /* src: GUESS (medium) */, __m128* transform /* src: GUESS (medium) */) {
     Mat3x4 scaleMat;
     Mat3x4 prodMat;
     Mat4x4 fullMat;
     Mat3x4 rotMat;
 
-    hkRotation_set(reinterpret_cast<float*>(&rotMat), reinterpret_cast<const float*>(&a1[1]));
+    hkRotation_set(reinterpret_cast<float*>(&rotMat), reinterpret_cast<const float*>(&source[1]));
 
-    float sy = reinterpret_cast<const float*>(&a1[2])[1];
+    float sy = reinterpret_cast<const float*>(&source[2])[1];
     __m128 zero = _mm_setzero_ps();
     scaleMat.r[0] = zero;
     scaleMat.r[1] = zero;
     scaleMat.r[2] = zero;
-    reinterpret_cast<float*>(&scaleMat.r[0])[0] = reinterpret_cast<const float*>(&a1[2])[0];
-    reinterpret_cast<float*>(&scaleMat.r[2])[2] = reinterpret_cast<const float*>(&a1[2])[2];
+    reinterpret_cast<float*>(&scaleMat.r[0])[0] = reinterpret_cast<const float*>(&source[2])[0];
+    reinterpret_cast<float*>(&scaleMat.r[2])[2] = reinterpret_cast<const float*>(&source[2])[2];
     reinterpret_cast<float*>(&scaleMat.r[1])[1] = sy;
 
     hkMatrix3_setMul(&prodMat, &rotMat, &scaleMat);
@@ -38,7 +38,7 @@ extern "C" void sub_140aa82f0(const __m128* a1, __m128* transform /* src: GUESS 
     __m128 r1 = prodMat.r[1];
     fullMat.r[0] = r0;
     fullMat.r[2] = prodMat.r[2];
-    fullMat.r[3] = a1[0];
+    fullMat.r[3] = source[0];
     fullMat.r[1] = r1;
 
     hkMatrix4_get_a4580(&fullMat, transform);

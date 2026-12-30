@@ -58,20 +58,21 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GStringBuffer_AppendChar(char* a, long long b);  // 140cfdcb0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db29b0(Struct_140db29b0_a1* object /* src: GUESS (low) */) {
-    long long v10[7];
-    GStringBuffer_ctor_fcaa0((char*)v10, (char*)GMemory_pGlobalHeap);
+    long long bufferStorage[7];
+    GStringBuffer_ctor_fcaa0((char*)bufferStorage, (char*)GMemory_pGlobalHeap);
     for (int i = 0; i < object->NArgs; ++i) {
-        char* v3 = GASFnCall_Arg((char*)object, i);
-        double v4 = GASValue_ToNumber((Val*)v3, object->Env);
-        GStringBuffer_AppendChar((char*)v10, v4);
+        char* argValue = GASFnCall_Arg((char*)object, i);
+        double charCode = GASValue_ToNumber((Val*)argValue, object->Env);
+        GStringBuffer_AppendChar((char*)bufferStorage, charCode);
     }
-    char* v5 = str_Empty_19;
-    if (v10[0])
-        v5 = (char*)v10[0];
+    char* resultText = str_Empty_19;
+    if (bufferStorage[0])
+        resultText = (char*)bufferStorage[0];
     GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
         ((Struct_140db29b0_unkF0*)(((Struct_140db29b0_unk30*)object->Env)->unkF0))->unk4F8,
-        v5, v10[1]);
+        resultText, bufferStorage[1]);
     ++stringNode->RefCount;
     GASValue* unk08 = (GASValue*)object->Result;
     if (unk08->T >= 5)
@@ -82,5 +83,5 @@ extern "C" void sub_140db29b0(Struct_140db29b0_a1* object /* src: GUESS (low) */
     stringNode->RefCount = unk10;
     if (!unk10)
         GASStringNode_ReleaseNode((Obj*)stringNode);
-    sub_140cfd1d0((char*)v10);
+    sub_140cfd1d0((char*)bufferStorage);
 }

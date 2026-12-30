@@ -10,6 +10,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkpPhysicsSystem_removeAll(hkpPhysicsSystem*);  // 140b7aa70
 extern "C" void hkStringPtr_dtor(void*);  // 140aa77d0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140b7a420(hkpPhysicsSystem* self) {
     *(void**)self = hkpPhysicsSystem_vftable;
     hkpPhysicsSystem_removeAll(self);
@@ -38,11 +39,11 @@ extern "C" void** sub_140b7a420(hkpPhysicsSystem* self) {
     self->constraints.data = 0;
     self->constraints.capacityAndFlags = 0x80000000u;
 
-    int v8 = self->rigidBodies.capacityAndFlags;
+    int rbCap = self->rigidBodies.capacityAndFlags;
     self->rigidBodies.size = 0;
-    if (v8 >= 0)
+    if (rbCap >= 0)
         ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-            (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->rigidBodies.data, (v8 & 0x3fffffff) * 8);
+            (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->rigidBodies.data, (rbCap & 0x3fffffff) * 8);
     self->rigidBodies.data = 0;
     self->rigidBodies.capacityAndFlags = 0x80000000u;
 

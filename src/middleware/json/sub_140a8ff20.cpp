@@ -169,19 +169,20 @@ __forceinline void AppendCharStr(StdString& s, const char* lit, size_t len) {
 
 }  // namespace
 
-extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
-    const char* v2 = a2;
-    if (!a2) {
-        a1->size = 0;
-        a1->cap = 0xf;
-        a1->buf[0] = 0;
-        std_string_assign_0d1b0(reinterpret_cast<long long*>(a1), str_Empty_19, 0);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" StdString* sub_140a8ff20(StdString* quoted /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
+    const char* cursor = text;
+    if (!text) {
+        quoted->size = 0;
+        quoted->cap = 0xf;
+        quoted->buf[0] = 0;
+        std_string_assign_0d1b0(reinterpret_cast<long long*>(quoted), str_Empty_19, 0);
+        return quoted;
     }
 
-    if (!strpbrk(a2, DAT_1419b6780)) {
-        const char* p = v2;
-        unsigned char c = *v2;
+    if (!strpbrk(text, DAT_1419b6780)) {
+        const char* p = cursor;
+        unsigned char c = *cursor;
         bool hasCtrl = false;
         if (c != 0) {
             for (;;) {
@@ -205,10 +206,10 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
             size_t len = -1;
             do {
                 ++len;
-            } while (v2[len] != 0);
+            } while (cursor[len] != 0);
 
             StdString* appended = reinterpret_cast<StdString*>(
-                std_string_append_14530(reinterpret_cast<u64*>(&tmp1), v2, len));
+                std_string_append_14530(reinterpret_cast<u64*>(&tmp1), cursor, len));
 
             StdString tmp2;
             _mm_storeu_si128(reinterpret_cast<__m128i*>(&tmp2.size), _mm_setzero_si128());
@@ -234,10 +235,10 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
                     std_string_Reallocate_grow_by_append(reinterpret_cast<const void**>(&tmp2), 1, 0, str_DoubleQuote, 1));
             }
 
-            a1->size = 0;
-            a1->cap = 0;
-            a1->vec = moved->vec;
-            _mm_storeu_si128(reinterpret_cast<__m128i*>(&a1->size),
+            quoted->size = 0;
+            quoted->cap = 0;
+            quoted->vec = moved->vec;
+            _mm_storeu_si128(reinterpret_cast<__m128i*>(&quoted->size),
                              _mm_loadu_si128(reinterpret_cast<const __m128i*>(&moved->size)));
             moved->size = 0;
             moved->cap = 0xf;
@@ -248,14 +249,14 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
             tmp2.buf[0] = 0;
 
             FreeString(tmp1.ptr, tmp1.cap);
-            return a1;
+            return quoted;
         }
     }
 
     size_t initLen = -1;
     do {
         ++initLen;
-    } while (v2[initLen] != 0);
+    } while (cursor[initLen] != 0);
 
     StdString result;
     result.size = 0;
@@ -264,7 +265,7 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
     std_string_Reallocate(reinterpret_cast<char*>(&result), initLen * 2 + 3);
     AppendCharStr(result, str_DoubleQuote, 1);
 
-    char ch = *v2;
+    char ch = *cursor;
     if (ch != 0) {
         for (;;) {
             switch (ch) {
@@ -320,7 +321,7 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
                     int voff2 = *reinterpret_cast<int*>(*reinterpret_cast<char**>(&os3) + 4);
                     pm->pfn(os3_base + voff2, pm->arg);
 
-                    os3.operator<<(*v2);
+                    os3.operator<<(*cursor);
 
                     StdString hexStr;
                     hexStr.size = 0;
@@ -377,8 +378,8 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
                 }
                 break;
             }
-            ++v2;
-            ch = *v2;
+            ++cursor;
+            ch = *cursor;
             if (ch == 0) {
                 break;
             }
@@ -386,8 +387,8 @@ extern "C" StdString* sub_140a8ff20(StdString* a1, const char* a2) {
     }
 
     AppendCharStr(result, str_DoubleQuote, 1);
-    a1->vec = result.vec;
-    _mm_storeu_si128(reinterpret_cast<__m128i*>(&a1->size),
+    quoted->vec = result.vec;
+    _mm_storeu_si128(reinterpret_cast<__m128i*>(&quoted->size),
                      _mm_loadu_si128(reinterpret_cast<const __m128i*>(&result.size)));
-    return a1;
+    return quoted;
 }

@@ -14,25 +14,25 @@ static_assert(sizeof(Struct_140b57fe0_e) == 0x70, "Struct_140b57fe0_e layout");
 }
 extern "C" void hkpWorld_findInitialContactPoints(hkpWorld* self, void* p2, void* p3);  // 140b57f70
 
-extern "C" void sub_140b57fe0(hkpWorld* a1) {
+extern "C" void sub_140b57fe0(hkpWorld* world /* src: GUESS (high) */) {
     int ebp = 0;
     int edi = 0;
-    if (a1->activeSimulationIslands.size > 0) {
+    if (world->activeSimulationIslands.size > 0) {
         long long rsi = 0;
         do {
-            Struct_140b57fe0_e* e = (Struct_140b57fe0_e*)*(char**)(rsi + (char*)a1->activeSimulationIslands.data);
-            hkpWorld_findInitialContactPoints(a1, e->unk60, (void*)(unsigned long long)e->unk68);
+            Struct_140b57fe0_e* e = (Struct_140b57fe0_e*)*(char**)(rsi + (char*)world->activeSimulationIslands.data);
+            hkpWorld_findInitialContactPoints(world, e->unk60, (void*)(unsigned long long)e->unk68);
             ++ebp;
             rsi += 8;
-        } while (ebp < a1->activeSimulationIslands.size);
+        } while (ebp < world->activeSimulationIslands.size);
     }
-    if (a1->inactiveSimulationIslands.size > 0) {
+    if (world->inactiveSimulationIslands.size > 0) {
         long long rsi = 0;
         do {
-            Struct_140b57fe0_e* e = (Struct_140b57fe0_e*)*(char**)(rsi + (char*)a1->inactiveSimulationIslands.data);
-            hkpWorld_findInitialContactPoints(a1, e->unk60, (void*)(unsigned long long)e->unk68);
+            Struct_140b57fe0_e* e = (Struct_140b57fe0_e*)*(char**)(rsi + (char*)world->inactiveSimulationIslands.data);
+            hkpWorld_findInitialContactPoints(world, e->unk60, (void*)(unsigned long long)e->unk68);
             ++edi;
             rsi += 8;
-        } while (edi < a1->inactiveSimulationIslands.size);
+        } while (edi < world->inactiveSimulationIslands.size);
     }
 }

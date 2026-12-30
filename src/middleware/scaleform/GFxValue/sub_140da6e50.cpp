@@ -17,6 +17,7 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da6e50(GASFnCall* fnCall) {
     char vals[4][32];  // retail: ONE array rsp+0x30 .. +0xb0 (sub_140da8f10 fills all four), destroyed back to front
 
@@ -27,14 +28,14 @@ extern "C" void sub_140da6e50(GASFnCall* fnCall) {
 
     char* thisPtr = (char*)fnCall->ThisPtr;
     char* unkF0 = (char*)&fnCall->Env->StringContext_pContext;
-    char* v5 = thisPtr - 0x20;
+    char* thisBase = thisPtr - 0x20;
     vals[0][0] = 0;
     if (!thisPtr)
-        v5 = 0;
+        thisBase = 0;
     vals[1][0] = 0;
     vals[2][0] = 0;
     vals[3][0] = 0;
-    GASRectangleObject_GetProperties_a8f10(v5, unkF0, vals[0]);
+    GASRectangleObject_GetProperties_a8f10(thisBase, unkF0, vals[0]);
 
     bool unk08;
     double width = GASValue_ToNumber((Val*)vals[2], (char*)fnCall->Env);

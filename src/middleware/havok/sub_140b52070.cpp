@@ -8,6 +8,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpLimitedForceConstraintMotor* sub_140b52070(hkpLimitedForceConstraintMotor* self, char flags) {
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -17,13 +18,13 @@ extern "C" hkpLimitedForceConstraintMotor* sub_140b52070(hkpLimitedForceConstrai
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v4 = 0x20;
+        allocSize = 0x20;
     else
-        v4 = w;
+        allocSize = w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

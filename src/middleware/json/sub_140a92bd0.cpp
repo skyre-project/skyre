@@ -75,6 +75,7 @@ __forceinline void initEmpty(Str& s) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140a92bd0(Json__StyledWriter* writer /* src: GUESS (medium) */, Struct_140a92bd0_a2* object /* src: GUESS (low) */) {
     try {
         Struct_140a92bd0_result* result = (Struct_140a92bd0_result*)object->unk10;
@@ -85,9 +86,9 @@ extern "C" void* sub_140a92bd0(Json__StyledWriter* writer /* src: GUESS (medium)
             if (unk08) {
                 Str tmp;
                 initEmpty(tmp);
-                unsigned long long v7 = -1;
-                do { ++v7; } while (unk08[v7]);
-                std_string_assign_0d1b0(&tmp, unk08, v7);
+                unsigned long long leadingLength = -1;
+                do { ++leadingLength; } while (unk08[leadingLength]);
+                std_string_assign_0d1b0(&tmp, unk08, leadingLength);
                 unsigned long long size = tmp.size;
                 Str* text;
                 if (tmp.res == tmp.size) {
@@ -133,19 +134,19 @@ extern "C" void* sub_140a92bd0(Json__StyledWriter* writer /* src: GUESS (medium)
                     destination[1] = 0;
                 }
                 Struct_140a92bd0_v23* unk10 = (Struct_140a92bd0_v23*)object->unk10;
-                const char* v24;
-                unsigned long long v25;
+                const char* trailing;
+                unsigned long long trailingLength;
                 Str t2;
-                if (unk10 && (v24 = unk10->unk10) != 0) {
+                if (unk10 && (trailing = unk10->unk10) != 0) {
                     initEmpty(t2);
-                    do { ++position; } while (v24[position]);
-                    v25 = position;
+                    do { ++position; } while (trailing[position]);
+                    trailingLength = position;
                 } else {
                     initEmpty(t2);
-                    v25 = 0;
-                    v24 = str_Empty_19;
+                    trailingLength = 0;
+                    trailing = str_Empty_19;
                 }
-                std_string_assign_0d1b0(&t2, v24, v25);
+                std_string_assign_0d1b0(&t2, trailing, trailingLength);
                 const char* reloadedBuffer = t2.buf;
                 if (t2.res >= 0x10) reloadedBuffer = t2.ptr;
                 std_string_append_14530(self, reloadedBuffer, t2.size);

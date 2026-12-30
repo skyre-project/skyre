@@ -13,13 +13,13 @@ struct Struct_140c60110_result_el {
 
 extern "C" void hkDataObjectDict_writeAccess(void*, void*, long long, int);  // 140c5f220
 
-extern "C" void* sub_140c60110(hkDataObjectDict* self /* src: LE_MAP */, long long a2, float value /* src: GUESS (low) */) {
+extern "C" void* sub_140c60110(hkDataObjectDict* self /* src: LE_MAP */, long long key /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     struct Out {
         char v5[8];
         int v6;
     };
     Out o;
-    hkDataObjectDict_writeAccess(self, &o, a2, 3);
+    hkDataObjectDict_writeAccess(self, &o, key, 3);
     long long idx = o.v6;
     char* result = (char*)self->unk18;
     ((Struct_140c60110_result_el*)result)[idx].unk08 = value;

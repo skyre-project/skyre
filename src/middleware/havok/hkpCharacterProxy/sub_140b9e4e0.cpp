@@ -333,7 +333,8 @@ __forceinline void InitScratch(ScratchArr* a, int n, int elemShiftOrMul, bool mu
 }
 }  // namespace
 
-extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVector4f* a3, Struct_140b9e4e0* a4, hkpAllCdPointCollector* a5, hkpAllCdPointCollector* collector /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */, hkStepInfo* stepInfo /* src: GUESS (medium) */, clib::hkVector4f* supportVec /* src: GUESS (medium) */, Struct_140b9e4e0* moveOut /* src: GUESS (medium) */, hkpAllCdPointCollector* hitsOut /* src: GUESS (medium) */, hkpAllCdPointCollector* collector /* src: GUESS (medium) */) {
     {
         Struct_140b9e4e0_s* s = (Struct_140b9e4e0_s*)Tls(hkMonitorStream_m_instance);
         Struct_140b9e4e0_cur* cur = (Struct_140b9e4e0_cur*)s->unk08;
@@ -345,12 +346,12 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
         }
     }
 
-    Struct_140b9e4e0_phantom* phantom = (Struct_140b9e4e0_phantom*)*(char**)&a1->shapePhantom;
-    bool hasOut = a4 != nullptr;
+    Struct_140b9e4e0_phantom* phantom = (Struct_140b9e4e0_phantom*)*(char**)&proxy->shapePhantom;
+    bool hasOut = moveOut != nullptr;
     Struct_140b9e4e0_mem* linInput = nullptr;
 
     CastInput castIn;
-    castIn.maxExtraPenetration = a1->keepContactTolerance + a1->keepDistance;
+    castIn.maxExtraPenetration = proxy->keepContactTolerance + proxy->keepDistance;
     castIn.startPointTolerance = *(float*)kFloat_0p01_copy3;
 
     __m128 transform[4];
@@ -360,13 +361,13 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
     transform[3] = *(__m128*)phantom->unk120;
 
     if (hasOut) {
-        ((Struct_140b9e4e0_unk18*)a4->unk18)->unk20 = 0;
+        ((Struct_140b9e4e0_unk18*)moveOut->unk18)->unk20 = 0;
         hkMemoryAllocator* router = *(hkMemoryAllocator**)&((Struct_140b9e4e0_ret*)(Tls(hkMemoryRouter_s_memoryRouter)))->unk58;
         Struct_140b9e4e0_mem* mem = (Struct_140b9e4e0_mem*)router->blockAlloc(0x70);
         linInput = mem;
         if (mem) {
             Struct_140b9e4e0_sub* sub = (Struct_140b9e4e0_sub*)&mem->unk24;
-            mem->unk00 = *(uint64_t*)&a1->shapePhantom->collidable.shape;
+            mem->unk00 = *(uint64_t*)&proxy->shapePhantom->collidable.shape;
             mem->unk10 = &transform[0];
             mem->unk18 = 0;
             mem->unk08 = 0xFFFFFFFFu;
@@ -383,7 +384,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
         } else {
             linInput = nullptr;
         }
-        linInput->unk2C = a1->shapePhantom->collidable.broadPhaseHandle.collisionFilterInfo;  // retail: no null check
+        linInput->unk2C = proxy->shapePhantom->collidable.broadPhaseHandle.collisionFilterInfo;  // retail: no null check
     }
 
     TrigArr trig;
@@ -391,14 +392,14 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
     trig.size = 0;
     trig.capAndFlags = 0x80000000;
     if (hasOut) {
-        trig.data = a4->unk20;
+        trig.data = moveOut->unk20;
         trig.size = 0;
-        trig.capAndFlags = a4->unk14 | (int)0x80000000;
+        trig.capAndFlags = moveOut->unk14 | (int)0x80000000;
     } else {
         hkArrayUtil_reserve(hkContainerTempAllocator_s_alloc, &trig, 0x10, 8);
     }
 
-    float remaining = a2->deltaTime;
+    float remaining = stepInfo->deltaTime;
     float eps = *(float*)kFloat_1p192093em7;
     int iter = 0;
     SimplexOutput sOut;
@@ -408,20 +409,20 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
         float half = *(float*)kFloat_0p5_copy3;
         float three = *(float*)kFloat_3_copy2;
 
-        while (iter < a1->maxCastIterations) {
+        while (iter < proxy->maxCastIterations) {
             Profile("StInitialCast");
-            castIn.to = _mm_add_ps(transform[3], (*(__m128*)&a1->oldDisplacement.x));
-            a5->reset();
+            castIn.to = _mm_add_ps(transform[3], (*(__m128*)&proxy->oldDisplacement.x));
+            hitsOut->reset();
             collector->reset();
             if (hasOut) {
                 if (iter != 0)
-                    hkpWorld_LinearCast(*(void**)&a1->shapePhantom->world, linInput, &castIn, a5, collector);
+                    hkpWorld_LinearCast(*(void**)&proxy->shapePhantom->world, linInput, &castIn, hitsOut, collector);
                 else
-                    sub_140ba91a0(a1, &castIn, a5, collector);
+                    sub_140ba91a0(proxy, &castIn, hitsOut, collector);
             } else {
-                char* ph = (char*)a1->shapePhantom;
+                char* ph = (char*)proxy->shapePhantom;
                 (*(void(__fastcall**)(char*, __m128*, CastInput*, char*, char*))(*(char**)ph + 0x78))(
-                    ph, &transform[3], &castIn, (char*)a5, (char*)collector);
+                    ph, &transform[3], &castIn, (char*)hitsOut, (char*)collector);
             }
 
             Profile("StTriggerVolumes");
@@ -430,26 +431,26 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
             int n6 = collector->hits.size;
             InitScratch(&arrA, n6, 3, true);
             InitScratch(&arrB, n6, 6, false);
-            hkpCharacterProxy_removeTriggerVolumes(a1, collector, &arrA, &arrB);
-            hkpCharacterProxy_updateTriggerVolumes(a1, &arrA, &trig);
+            hkpCharacterProxy_removeTriggerVolumes(proxy, collector, &arrA, &arrB);
+            hkpCharacterProxy_updateTriggerVolumes(proxy, &arrA, &trig);
             LifoFree(arrB.origData, arrB.initCap << 6);
             HeapFree(hkContainerHeapAllocator_s_alloc, arrB.data, arrB.capAndFlags, 6);
             LifoFree(arrA.origData, arrA.initCap * 8);
             HeapFree(hkContainerHeapAllocator_s_alloc, arrA.data, arrA.capAndFlags, 3);
 
-            int n5 = a5->hits.size;
+            int n5 = hitsOut->hits.size;
             InitScratch(&arrB, n5, 3, true);
             InitScratch(&arrA, n5, 6, false);
-            hkpCharacterProxy_removeTriggerVolumes(a1, a5, &arrB, &arrA);
-            if (a5->hits.size > 0) {
-                SortRecordArray(a5);
-                ScaleDistances((char*)a5, (*(__m128*)&a1->oldDisplacement.x), signMask);
+            hkpCharacterProxy_removeTriggerVolumes(proxy, hitsOut, &arrB, &arrA);
+            if (hitsOut->hits.size > 0) {
+                SortRecordArray(hitsOut);
+                ScaleDistances((char*)hitsOut, (*(__m128*)&proxy->oldDisplacement.x), signMask);
             }
 
             Profile("StUpdateManifold");
-            a1->UpdateManifold(collector, a5, &a1->manifold, &a1->bodies, &a1->phantoms, hasOut);
-            if (a5->hits.size > 0)
-                hkpCharacterProxy_updateNearTriggerVolumes(a1, &arrB, &arrA, &trig, ((Struct_140b9e4e0_data*)a5->hits.data)->unk1C);
+            proxy->UpdateManifold(collector, hitsOut, &proxy->manifold, &proxy->bodies, &proxy->phantoms, hasOut);
+            if (hitsOut->hits.size > 0)
+                hkpCharacterProxy_updateNearTriggerVolumes(proxy, &arrB, &arrA, &trig, ((Struct_140b9e4e0_data*)hitsOut->hits.data)->unk1C);
             LifoFree(arrA.origData, arrA.initCap << 6);
             HeapFree(hkContainerHeapAllocator_s_alloc, arrA.data, arrA.capAndFlags, 6);
             LifoFree(arrB.origData, arrB.initCap * 8);
@@ -457,7 +458,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
 
             // surface constraints: manifold size + extra + 10
             ScratchArr cons;  // rbp-0x68
-            int consCap = a1->manifold.size + a1->userPlanes + 10;
+            int consCap = proxy->manifold.size + proxy->userPlanes + 10;
             cons.data = nullptr;
             cons.size = 0;
             cons.capAndFlags = 0x80000000;
@@ -466,15 +467,15 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
             cons.data = pc;
             cons.capAndFlags = consCap | (int)0x80000000;
             cons.origData = pc;
-            cons.size = a1->manifold.size;
-            for (int i = 0; i < a1->manifold.size; ++i) {
-                float t = a2->deltaTime - remaining;
-                a1->ExtractSurfaceConstraintInfo((char*)&((Struct_140b9e4e0_manifold_data_el*)a1->manifold.data)[(intptr_t)i], cons.data + ((intptr_t)i << 6), t);
-                addMaxSlopePlane(a1->maxSlopeCosine, &a1->up, i, &cons);
+            cons.size = proxy->manifold.size;
+            for (int i = 0; i < proxy->manifold.size; ++i) {
+                float t = stepInfo->deltaTime - remaining;
+                proxy->ExtractSurfaceConstraintInfo((char*)&((Struct_140b9e4e0_manifold_data_el*)proxy->manifold.data)[(intptr_t)i], cons.data + ((intptr_t)i << 6), t);
+                addMaxSlopePlane(proxy->maxSlopeCosine, &proxy->up, i, &cons);
             }
             {
                 int cap = cons.capAndFlags & 0x3FFFFFFF;
-                int extra = a1->userPlanes;
+                int extra = proxy->userPlanes;
                 if (cap - cons.size < extra) {
                     int req = cons.size + extra;
                     if (cap < req) {
@@ -490,11 +491,11 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
             sIn.up = *(__m128*)kVec4_0_1_0_0;
             sIn.maxSurfaceVelocity = _mm_set1_ps(1.1920928955078125e-07f);  // xmmword_1419f5730 (overwritten below)
             sIn.position = _mm_setzero_ps();
-            int total = a1->userPlanes + cons.size;
+            int total = proxy->userPlanes + cons.size;
             char* inter = total ? LifoAlloc(total << 4) : nullptr;
             Struct_140b9e4e0_first* hit = nullptr;
             int interCap = total | (int)0x80000000;
-            __m128 vel = (*(__m128*)&a1->velocity.x);
+            __m128 vel = (*(__m128*)&proxy->velocity.x);
             sIn.velocity = vel;
             sIn.deltaTime = remaining;
             sIn.constraints = cons.data;
@@ -504,7 +505,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
                 if (lenSq == 0.0f) {
                     sIn.minDeltaTime = 0.0f;
                 } else {
-                    __m128 v = (*(__m128*)&a1->velocity.x);
+                    __m128 v = (*(__m128*)&proxy->velocity.x);
                     __m128 l = _mm_set_ss(Dot3(_mm_mul_ps(v, v)));
                     l = _mm_shuffle_ps(l, l, 0);
                     __m128 r = _mm_rsqrt_ss(l);
@@ -512,58 +513,58 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
                     __m128 t = _mm_sub_ss(_mm_set_ss(three), _mm_mul_ss(_mm_mul_ss(l, r), r));
                     __m128 inv = _mm_andnot_ps(z, _mm_mul_ss(_mm_mul_ss(_mm_set_ss(half), r), t));
                     volatile float invLen = _mm_cvtss_f32(inv);
-                    sIn.minDeltaTime = invLen * a1->keepDistance * half;
+                    sIn.minDeltaTime = invLen * proxy->keepDistance * half;
                 }
             }
-            __m128 ms = _mm_set_ss(a1->maxCharacterSpeedForSolver);
+            __m128 ms = _mm_set_ss(proxy->maxCharacterSpeedForSolver);
             sIn.maxSurfaceVelocity = _mm_shuffle_ps(ms, ms, 0);
             sIn.position = _mm_setzero_ps();
-            sIn.up = *(__m128*)&a1->up.x;
-            hkpCharacterProxy_fireConstraintsProcessed(a1, &a1->manifold, &sIn);
+            sIn.up = *(__m128*)&proxy->up.x;
+            hkpCharacterProxy_fireConstraintsProcessed(proxy, &proxy->manifold, &sIn);
             sOut.planeInteractions = inter;
             hkSimplexSolverSolve(&sIn, &sOut);
 
             Profile("StApplySurf");
-            a1->resolveContacts((char*)a2, a3, (char*)a4, (char*)&a1->manifold);
+            proxy->resolveContacts((char*)stepInfo, supportVec, (char*)moveOut, (char*)&proxy->manifold);
             Profile("StCastMove");
 
-            __m128 diff = _mm_sub_ps((*(__m128*)&a1->oldDisplacement.x), sOut.position);
+            __m128 diff = _mm_sub_ps((*(__m128*)&proxy->oldDisplacement.x), sOut.position);
             bool moved = true;  // false when the final cast consumed the step itself
             if ((_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(diff, *(__m128*)kMask_AllA_copy2), *(__m128*)kVec4_0p001)) & 7) != 7) {
                 castIn.to = _mm_add_ps(transform[3], sOut.position);
-                a5->reset();
-                Struct_140b9e4e0_ph* ph = (Struct_140b9e4e0_ph*)*(char**)&a1->shapePhantom;
+                hitsOut->reset();
+                Struct_140b9e4e0_ph* ph = (Struct_140b9e4e0_ph*)*(char**)&proxy->shapePhantom;
                 if (hasOut)
-                    hkpWorld_LinearCast(ph->unk10, linInput, &castIn, a5, nullptr);
+                    hkpWorld_LinearCast(ph->unk10, linInput, &castIn, hitsOut, nullptr);
                 else
                     (*(void(__fastcall**)(char*, __m128*, CastInput*, char*, void*))(*(char**)ph + 0x78))(
-                        (char*)ph, &transform[3], &castIn, (char*)a5, nullptr);
+                        (char*)ph, &transform[3], &castIn, (char*)hitsOut, nullptr);
 
-                int n = a5->hits.size;
+                int n = hitsOut->hits.size;
                 if (n != 0) {
                     arrA.size = 0;
                     arrA.initCap = n;
-                    char* p1 = LifoAlloc(n * 8);
-                    arrA.data = p1;
+                    char* scratchA = LifoAlloc(n * 8);
+                    arrA.data = scratchA;
                     arrA.capAndFlags = n | (int)0x80000000;
-                    arrA.origData = p1;
+                    arrA.origData = scratchA;
                     arrB.size = 0;
                     arrB.initCap = n;
-                    char* p2 = LifoAlloc(n << 6);
-                    arrB.data = p2;
-                    arrB.origData = p2;
+                    char* scratchB = LifoAlloc(n << 6);
+                    arrB.data = scratchB;
+                    arrB.origData = scratchB;
                     arrB.capAndFlags = n | (int)0x80000000;
-                    hkpCharacterProxy_removeTriggerVolumes(a1, a5, &arrA, &arrB);
-                    SortRecordArray(a5);
-                    ScaleDistances((char*)a5, sOut.position, signMask);
+                    hkpCharacterProxy_removeTriggerVolumes(proxy, hitsOut, &arrA, &arrB);
+                    SortRecordArray(hitsOut);
+                    ScaleDistances((char*)hitsOut, sOut.position, signMask);
 
-                    while (a5->hits.size > 0) {
-                        Struct_140b9e4e0_first* first = (Struct_140b9e4e0_first*)a5->hits.data;
-                        if (hkpCharacterProxy_findContact(a1, first, &a1->manifold) == 0xFFFFFFFFu) {
-                            // new contact: append to the manifold (hkArray<0x40> at (char*)&a1->manifold.data)
-                            if (a1->manifold.size == (a1->manifold.capacityAndFlags & 0x3FFFFFFF))
-                                hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &a1->manifold, 0x40);
-                            Struct_140b9e4e0_dst* dst = (Struct_140b9e4e0_dst*)&((Struct_140b9e4e0_manifold_data_el*)a1->manifold.data)[(intptr_t)a1->manifold.size];
+                    while (hitsOut->hits.size > 0) {
+                        Struct_140b9e4e0_first* first = (Struct_140b9e4e0_first*)hitsOut->hits.data;
+                        if (hkpCharacterProxy_findContact(proxy, first, &proxy->manifold) == 0xFFFFFFFFu) {
+                            // new contact: append to the manifold (hkArray<0x40> at (char*)&proxy->manifold.data)
+                            if (proxy->manifold.size == (proxy->manifold.capacityAndFlags & 0x3FFFFFFF))
+                                hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &proxy->manifold, 0x40);
+                            Struct_140b9e4e0_dst* dst = (Struct_140b9e4e0_dst*)&((Struct_140b9e4e0_manifold_data_el*)proxy->manifold.data)[(intptr_t)proxy->manifold.size];
                             if (dst) {
                                 *(__m128*)dst = *(__m128*)first;
                                 (*(__m128*)&dst->unk10) = *(__m128*)&first->unk10;
@@ -572,16 +573,16 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
                                 dst->unk30 = first->unk30;
                                 dst->unk38 = first->unk38;
                             }
-                            ++a1->manifold.size;
-                            hkpCharacterProxy_fireContactAdded(a1, first);
-                            if (!*(uint8_t*)&a1->refreshManifoldInCheckSupport && !hasOut)
-                                hkpCharacterProxy_addEntityOrPhantom(a1, first->unk30, &a1->bodies, &a1->phantoms);
-                            hkpCharacterProxy_updateNearTriggerVolumes(a1, &arrA, &arrB, &trig, first->unk1C);
+                            ++proxy->manifold.size;
+                            hkpCharacterProxy_fireContactAdded(proxy, first);
+                            if (!*(uint8_t*)&proxy->refreshManifoldInCheckSupport && !hasOut)
+                                hkpCharacterProxy_addEntityOrPhantom(proxy, first->unk30, &proxy->bodies, &proxy->phantoms);
+                            hkpCharacterProxy_updateNearTriggerVolumes(proxy, &arrA, &arrB, &trig, first->unk1C);
                             hit = first;
                             break;
                         }
                         // known contact: drop the first entry (shift the rest down by 0x40 bytes)
-                        int bytes = --a5->hits.size << 6;
+                        int bytes = --hitsOut->hits.size << 6;
                         if (bytes > 0) {
                             uint64_t* d = (uint64_t*)first;
                             unsigned cnt = ((unsigned)(bytes - 1) >> 3) + 1;
@@ -597,7 +598,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
                     LifoFree(arrA.origData, arrA.initCap * 8);
                     HeapFree(hkContainerHeapAllocator_s_alloc, arrA.data, arrA.capAndFlags, 3);
                     if (hit) {
-                        remaining -= hkpCharacterProxy_moveToLinearCastHitPosition(a1, &sOut, hit, &castIn, &transform[3]);
+                        remaining -= hkpCharacterProxy_moveToLinearCastHitPosition(proxy, &sOut, hit, &castIn, &transform[3]);
                         moved = false;
                     }
                 }
@@ -606,7 +607,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
                 remaining -= sOut.deltaTime;
                 transform[3] = _mm_add_ps(transform[3], sOut.position);
             }
-            (*(__m128*)&a1->oldDisplacement.x) = sOut.position;
+            (*(__m128*)&proxy->oldDisplacement.x) = sOut.position;
 
             LifoFree(inter, total << 4);
             HeapFree(hkContainerHeapAllocator_s_alloc, inter, interCap, 4);
@@ -622,7 +623,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
         }
     }
 
-    (*(__m128*)&a1->velocity.x) = sOut.velocity;
+    (*(__m128*)&proxy->velocity.x) = sOut.velocity;
     if (trig.size < (trig.capAndFlags & 0x3FFFFFFF))
         ((void**)trig.data)[trig.size] = nullptr;
 
@@ -631,10 +632,10 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
             hkMemoryAllocator* router = *(hkMemoryAllocator**)&((Struct_140b9e4e0_ret*)(Tls(hkMemoryRouter_s_memoryRouter)))->unk58;
             router->blockFree(linInput, 0x70);
         }
-        *(__m128*)((Struct_140b9e4e0_a4*)a4)->unk30 = transform[3];
+        *(__m128*)((Struct_140b9e4e0_a4*)moveOut)->unk30 = transform[3];
     } else {
-        hkpShapePhantom_SetPosition(a1->shapePhantom, &transform[3], castIn.maxExtraPenetration);
-        a1->processTriggerVolumes((uintptr_t*)trig.data, 0x10);
+        hkpShapePhantom_SetPosition(proxy->shapePhantom, &transform[3], castIn.maxExtraPenetration);
+        proxy->processTriggerVolumes((uintptr_t*)trig.data, 0x10);
     }
 
     trig.size = 0;

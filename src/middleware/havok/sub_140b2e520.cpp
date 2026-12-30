@@ -31,7 +31,7 @@ __forceinline void* MMAlloc(unsigned n) {
 }
 }
 
-extern "C" long long sub_140b2e520(hkDefaultBuiltinTypeRegistry* a1) {
+extern "C" long long sub_140b2e520(hkDefaultBuiltinTypeRegistry* self /* src: GUESS (high) */) {
     hkDefaultClassNameRegistry* b = (hkDefaultClassNameRegistry*)MMAlloc(0x38);
     *(unsigned int*)&b->memSizeAndFlags = 0x1ffff;
     *(void**)b = hkDynamicClassNameRegistry_vftable;
@@ -62,5 +62,5 @@ extern "C" long long sub_140b2e520(hkDefaultBuiltinTypeRegistry* a1) {
         RefCountedObject_Release(hkSingleton_hkVtableClassRegistry_s_instance);
     hkSingleton_hkVtableClassRegistry_s_instance = d;
 
-    return hkDefaultBuiltinTypeRegistry_init((long long)a1);
+    return hkDefaultBuiltinTypeRegistry_init((long long)self);
 }

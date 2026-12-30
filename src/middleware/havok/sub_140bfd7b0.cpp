@@ -5,6 +5,6 @@ extern "C" unsigned char hkaAnimationControl_getExtractedMotionDeltaReferenceFra
 
 // Forwards (this, deltaTime in xmm1, out) to sub_140bfd850 with 0.0f for both trailing floats (xmm3 and the stack).
 struct Opaque_140bfd7b0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140bfd7b0(Opaque_140bfd7b0_a1* a1, float deltaTime, __m128* out) {
-    hkaAnimationControl_getExtractedMotionDeltaReferenceFrameInternal(a1, deltaTime, out, 0.0f, 0.0f);
+extern "C" void sub_140bfd7b0(Opaque_140bfd7b0_a1* control /* src: GUESS (medium) */, float deltaTime, __m128* out) {
+    hkaAnimationControl_getExtractedMotionDeltaReferenceFrameInternal(control, deltaTime, out, 0.0f, 0.0f);
 }

@@ -14,38 +14,39 @@ extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 extern "C" void hkDataClass_dtor();  // 140c5b3e0
 
 struct Opaque_140c6e5c0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140c6e5c0(Struct_140c6d970* self /* src: GUESS (medium) */, char* klass /* src: GUESS (low) */, Opaque_140c6e5c0_a3* object /* src: GUESS (low) */) {
-    char* v4 = klass;
+    char* targetClass = klass;
     char* typeAttribute;
     char* idAttribute;
-    char* v9;
+    char* classObj;
     unsigned int result;
-    long long v11;
-    long long v12;
+    long long objRef;
+    long long classStorage;
     if (!klass) {
         typeAttribute = Reader_getAttribute((char*)self, "type");
         if (!typeAttribute)
             return 1;
-        v4 = (*(char* (**)(char*, char*))(*(char**)(self->unkB8) + 0x48))((char*)self->unkB8, typeAttribute);
-        if (!v4)
+        targetClass = (*(char* (**)(char*, char*))(*(char**)(self->unkB8) + 0x48))((char*)self->unkB8, typeAttribute);
+        if (!targetClass)
             return 1;
     }
     idAttribute = Reader_getAttribute((char*)self, "id");
-    hkDataClass_ctor((char*)&v12, v4);
-    v9 = (*(char* (**)(char*, char*))(*(char**)(self->unkB8) + 0x20))((char*)self->unkB8, (char*)&v12);
-    hkRefPtr_ctor((char*)&v11, v9);
-    result = Reader_parseObject((char*)self, (char*)&v11);
+    hkDataClass_ctor((char*)&classStorage, targetClass);
+    classObj = (*(char* (**)(char*, char*))(*(char**)(self->unkB8) + 0x20))((char*)self->unkB8, (char*)&classStorage);
+    hkRefPtr_ctor((char*)&objRef, classObj);
+    result = Reader_parseObject((char*)self, (char*)&objRef);
     if (!result) {
         if (idAttribute) {
-            result = hkXmlTagfileReader_DefineReference((char*)self, idAttribute, (char*)&v11);
+            result = hkXmlTagfileReader_DefineReference((char*)self, idAttribute, (char*)&objRef);
             if (result)
                 goto done;
         }
-        hkRefPtr_hkStreamReader_setAndDontIncrementRefCount(object, (char*)&v11);
+        hkRefPtr_hkStreamReader_setAndDontIncrementRefCount(object, (char*)&objRef);
         result = 0;
     }
 done:
-    hkRefPtr_Release((char*)&v11);
-    ((void (*)(char*))hkDataClass_dtor)((char*)&v12);
+    hkRefPtr_Release((char*)&objRef);
+    ((void (*)(char*))hkDataClass_dtor)((char*)&classStorage);
     return result;
 }

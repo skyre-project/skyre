@@ -38,11 +38,11 @@ struct Buf;
 }
 
 extern "C" void bnet_HeaderPair_dtor(void** item);  // 1412dc260
-extern "C" void* bnet_HttpRequest_HttpRequest_FromUrl(void* a1, void* str, void* a3, void* a4);  // 1413748a0
+extern "C" void* bnet_HttpRequest_HttpRequest_FromUrl(void* out, void* str, void* a3, void* a4);  // 1413748a0
 extern "C" void* bnet_StreamRequest_ctor(void* self, int a2, int a3, int a4, long long a5);  // 141374f40
-extern "C" void* bnet_DeleteChunkList_23410(void* a1);  // 141423410
+extern "C" void* bnet_DeleteChunkList_23410(void* self);  // 141423410
 extern "C" void DestroyObject_23ea0(void*** a);  // 141423ea0
-extern "C" void bnet_ChunkBuffer_Resize(Buf* self, size_t a2);  // 141471170
+extern "C" void bnet_ChunkBuffer_Resize(Buf* self, size_t newSize);  // 141471170
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);
@@ -101,6 +101,7 @@ struct VecFrame {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1414236a0(uint64_t* chunk /* src: GUESS (low) */, void* callback /* src: GUESS (low) */) {
     DeleterPair tmp24;
     uint64_t* clonedCallback = (*(uint64_t* (**)(void*, DeleterPair*))(*(uint64_t*)callback + 0x18))(callback, &tmp24);
@@ -113,9 +114,9 @@ extern "C" void* sub_1414236a0(uint64_t* chunk /* src: GUESS (low) */, void* cal
     chunk[0x126] = clonedCallback[0];
     clonedCallback[0] = oldCallback;
 
-    void (*v6)(uint64_t) = (void (*)(uint64_t))clonedCallback[1];
-    if (v6) {
-        v6(oldCallback);
+    void (*releaseFn)(uint64_t) = (void (*)(uint64_t))clonedCallback[1];
+    if (releaseFn) {
+        releaseFn(oldCallback);
     }
     clonedCallback[0] = 0;
 
@@ -169,13 +170,13 @@ extern "C" void* sub_1414236a0(uint64_t* chunk /* src: GUESS (low) */, void* cal
     vec.cap = nullptr;
     vec.count = 0;
 
-    void* v10 = (void*)chunk[0xE];
-    if ((void*)chunk[0x10] == v10) {
-        v10 = chunk + 0x12;
+    void* urlSource = (void*)chunk[0xE];
+    if ((void*)chunk[0x10] == urlSource) {
+        urlSource = chunk + 0x12;
     }
 
     GuardedDeleterPair res22;
-    bnet_HttpRequest_HttpRequest_FromUrl(&res22, v10, &vec, &cb);
+    bnet_HttpRequest_HttpRequest_FromUrl(&res22, urlSource, &vec, &cb);
 
     char* begin = vec.begin;
     char* end = vec.end;
@@ -237,12 +238,12 @@ extern "C" void* sub_1414236a0(uint64_t* chunk /* src: GUESS (low) */, void* cal
     }
     cb.target = nullptr;
 
-    void* v16 = *(void**)(chunk[0x123] + 8);
-    uint64_t v21 = 0;
-    void* v17 = g_bnet_ModDetails_dtor_pItem(0x11F0);
+    void* bufferData = *(void**)(chunk[0x123] + 8);
+    uint64_t outFlags = 0;
+    void* streamMemory = g_bnet_ModDetails_dtor_pItem(0x11F0);
 
     using Fn141374f40 = void* (*)(void*, void*, void*, int, void*);
-    Struct_1414236a0_v18* streamRequest = (Struct_1414236a0_v18*)((Fn141374f40)&bnet_StreamRequest_ctor)(v17, &res22, v16, 0xC800, &v21);
+    Struct_1414236a0_v18* streamRequest = (Struct_1414236a0_v18*)((Fn141374f40)&bnet_StreamRequest_ctor)(streamMemory, &res22, bufferData, 0xC800, &outFlags);
 
     Struct_1414236a0_v19* newMessage = (Struct_1414236a0_v19*)chunk[0x126];
     void* subobj = &streamRequest->unk120;

@@ -51,39 +51,40 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASAsBroadcaster_InitializeInstance_b95c0(long long* a, void** b);  // 140db95c0
 extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long long* list, unsigned char flag);  // 140d1d920
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140dd1710(GVClass_141a387c0* self, long long* stringContext /* src: GUESS (medium) */) {
     GASCFunctionObject_ctor_16080(self, (void**)stringContext, (void*)GASObjectProto_GlobalCtor);
     *(void**)self = DAT_141a387c0;
     self->objectInterfaceVtable = DAT_141a38850;
     GASAsBroadcaster_InitializeInstance_b95c0(stringContext, &self->objectInterfaceVtable);
     GASNameFunction_AddConstMembers(&self->objectInterfaceVtable, stringContext, (long long*)DAT_141a382e0, 7);
-    const char* v4 = *(const char**)GASImeCtorFunction_GASNumberConstTable;
-    if (v4) {
+    const char* nameText = *(const char**)GASImeCtorFunction_GASNumberConstTable;
+    if (nameText) {
         size_t offset = 0;
         do {
             size_t position = -1;
-            alignas(8) unsigned char v12_ff[0x20];  // frame_fix: retail frame object v12 (v12), class 20
+            alignas(8) unsigned char v12_ff[0x20];  // frame_fix: retail frame object frameBuffer (frameBuffer), class 20
             typedef char v12_ff_t[16];
-            v12_ff_t& v12 = *reinterpret_cast<v12_ff_t*>(v12_ff + 0x0);
+            v12_ff_t& frameBuffer = *reinterpret_cast<v12_ff_t*>(v12_ff + 0x0);
             unsigned char propertyFlags = 7;
             Struct_140dd1710_v15* constStringNode;
-            ((Struct_140dd1710_v12*)v12)->unk08 = ((Struct_140dd1710_DAT_141a38350*)((char*)GASImeCtorFunction_GASNumberConstTable + offset))->unk08;
+            ((Struct_140dd1710_v12*)frameBuffer)->unk08 = ((Struct_140dd1710_DAT_141a38350*)((char*)GASImeCtorFunction_GASNumberConstTable + offset))->unk08;
             Struct_140dd1710_v8* globalContext = (Struct_140dd1710_v8*)*(char**)stringContext;
-            v12[0] = 4;
+            frameBuffer[0] = 4;
             do {
                 ++position;
-            } while (v4[position]);
-            constStringNode = (Struct_140dd1710_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, v4, position, 0);
+            } while (nameText[position]);
+            constStringNode = (Struct_140dd1710_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, nameText, position, 0);
             ++constStringNode->unk10;
             void** obj = &self->objectInterfaceVtable;
             (*(void (**)(void*, long long*, long long*, char*, unsigned char*))((char*)*obj + 0x50))(
-                obj, stringContext, (long long*)&constStringNode, v12, &propertyFlags);
+                obj, stringContext, (long long*)&constStringNode, frameBuffer, &propertyFlags);
             if ((constStringNode->unk10)-- == 1)
                 GASStringNode_ReleaseNode((struct Obj*)constStringNode);
-            GASValue_dtor(v12);
+            GASValue_dtor(frameBuffer);
             offset += 16;
-            v4 = *(const char**)(GASImeCtorFunction_GASNumberConstTable + offset);
-        } while (v4);
+            nameText = *(const char**)(GASImeCtorFunction_GASNumberConstTable + offset);
+        } while (nameText);
     }
     return (void**)self;
 }

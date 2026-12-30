@@ -24,14 +24,15 @@ struct ScratchGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141395ef0(Struct_141395ef0_a1* self /* src: GUESS (medium) */, unsigned long long* connectResult /* src: GUESS (medium) */) {
-    unsigned long long v5[3];
-    v5[0] = connectResult[0];
-    v5[2] = connectResult[2];
+    unsigned long long resultCopy[3];
+    resultCopy[0] = connectResult[0];
+    resultCopy[2] = connectResult[2];
     ScratchGuard g;
     FixedString_FixedString_Move_86720(g.v, connectResult + 3);
     g.v[0x44] = connectResult[0x47];
-    sub_141393710(&self->unk08, v5);
+    sub_141393710(&self->unk08, resultCopy);
     if (g.v[0] && g_bnet_ModDetails_dtor_pItem) {
         void* f = g_bnet_ModDetails_dtor_ptr;
         if (f)

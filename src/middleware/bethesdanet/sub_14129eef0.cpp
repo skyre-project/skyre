@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14129eef0_src) == 0x80, "Struct_14129eef0_src layout
 extern "C" void* (*imp_alloc_143356368)(size_t);  // the allocator the library was given
 extern "C" void std_unique_ptr_assign_9e340(void* dst, void* src);  // 14129e340
 extern "C" void bnet_CallbackParams_ctor_9df50(void* dst, void* src);  // 14129df50
-extern "C" void* bnet_DeleteObject_9d590(void* a1);  // 14129d590
+extern "C" void* bnet_DeleteObject_9d590(void* holder);  // 14129d590
 extern "C" char DAT_141ad5738[];
 extern "C" char DAT_141ad5758[];
 

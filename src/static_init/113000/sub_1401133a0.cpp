@@ -45,7 +45,7 @@ static inline unsigned cmp(const Str* a, const Str* b)
     return (unsigned)r >> 31;
 }
 
-extern "C" IterBool* sub_1401133a0(Opaque_1401133a0_a1* a1, IterBool* out, Opaque_1401133a0_unusedArg*, Str* key, Node* nn)
+extern "C" IterBool* sub_1401133a0(Opaque_1401133a0_a1* treeRoot /* src: GUESS (medium) */, IterBool* out, Opaque_1401133a0_unusedArg*, Str* key, Node* nn)
 {
     try {
         Node* head = g_pNode_2;
@@ -61,7 +61,7 @@ extern "C" IterBool* sub_1401133a0(Opaque_1401133a0_a1* a1, IterBool* out, Opaqu
         if (addleft) {
             if (y == g_pNode_2->left) {
                 Node* tmp;
-                Node* r = *std_Tree_Insert_at_130d0(a1, &tmp, 1, y, 0, nn);
+                Node* r = *std_Tree_Insert_at_130d0(treeRoot, &tmp, 1, y, 0, nn);
                 out->it = r;
                 out->ok = 1;
                 return out;
@@ -92,7 +92,7 @@ extern "C" IterBool* sub_1401133a0(Opaque_1401133a0_a1* a1, IterBool* out, Opaqu
         }
         if (cmp(&where->key, key)) {
             Node* tmp;
-            Node* r = *std_Tree_Insert_at_130d0(a1, &tmp, addleft, y, 0, nn);
+            Node* r = *std_Tree_Insert_at_130d0(treeRoot, &tmp, addleft, y, 0, nn);
             out->it = r;
             out->ok = 1;
             return out;

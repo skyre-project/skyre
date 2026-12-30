@@ -31,9 +31,10 @@ extern "C" char GASEnvironment_GetVariable(char* a, char* b, char* c, void* d, v
 extern "C" char GASValue_IsEqual(char* a, char* b, char* c);  // 140d0d0d0
 extern "C" char DAT_141b58020[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d9e210(GFxEditTextCharacter* self) {
     char presult[0x28];
-    long long v7;
+    long long stringNode;
     char* textValue;
     if (((Struct_140d9e210_unk138*)self->unk138)->unk18 == 0)
         return 1;
@@ -48,10 +49,10 @@ extern "C" char sub_140d9e210(GFxEditTextCharacter* self) {
     if (GASValue_IsEqual(presult, textValue, &self->unk140))
         goto cleanup;
     GASValue_assign((unsigned char*)&self->unk140, (unsigned char*)presult);
-    GASValue_ToStringImpl(presult, &v7, (long long)textValue, -1, 0);
-    ((void (*)(void*, void*, void*, void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->SetTextValue)(self, (void*)*(long long*)v7, 0, 0);
+    GASValue_ToStringImpl(presult, &stringNode, (long long)textValue, -1, 0);
+    ((void (*)(void*, void*, void*, void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->SetTextValue)(self, (void*)*(long long*)stringNode, 0, 0);
     {
-        Struct_140d9e210_p* p = (Struct_140d9e210_p*)v7;
+        Struct_140d9e210_p* p = (Struct_140d9e210_p*)stringNode;
         if (--p->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)p);
     }

@@ -18,8 +18,8 @@ extern "C" char DAT_141ab8fd0[];  // zero message
 extern "C" double DAT_141ab8ca0;  // 100000.0
 extern "C" void png_warning_a16f0(void* log, const char* msg);  // 1411a16f0
 
-extern "C" void sub_1411a2e30(void* readContext /* src: GUESS (medium) */, Struct_1411a3740* p2, int g) {
-    if (readContext == 0 || p2 == 0) return;
+extern "C" void sub_1411a2e30(void* readContext /* src: GUESS (medium) */, Struct_1411a3740* info /* src: GUESS (medium) */, int g) {
+    if (readContext == 0 || info == 0) return;
     if (g > 0x7fffffff) {
         png_warning_a16f0(readContext, str_LimitingGammaTo2147483);
         g = 0x7fffffff;
@@ -27,8 +27,8 @@ extern "C" void sub_1411a2e30(void* readContext /* src: GUESS (medium) */, Struc
         png_warning_a16f0(readContext, str_SettingNegativeGammaToZero);
         g = 0;
     }
-    p2->unk08 |= 1;
-    p2->unk140 = g;
-    ((Struct_1411a2e30_p2*)p2)->unk2C = (double)g / kDouble_100000;
+    info->unk08 |= 1;
+    info->unk140 = g;
+    ((Struct_1411a2e30_p2*)info)->unk2C = (double)g / kDouble_100000;
     if (g == 0) png_warning_a16f0(readContext, str_SettingGamma0);
 }

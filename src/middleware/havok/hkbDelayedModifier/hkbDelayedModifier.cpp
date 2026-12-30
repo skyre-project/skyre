@@ -42,12 +42,12 @@ struct TimerObj {
 }
 
 // sub_140b07620  name: hkbDelayedModifier::getChildren  // src: LE_MAP (?getChildren@hkbDelayedModifier@@UAEXHAAUChildrenInfo@hkbNode@@@Z, matched by vtable slot 0x9 of hkbDelayedModifier)
-// sub_140b07620: conditional array-grow + store of a1->0x50 through **a3
+// sub_140b07620: conditional array-grow + store of a1->0x50 through **childrenInfo
 // locals: src: GUESS (confidence: medium) (named from their use)
-void hkbDelayedModifier::getChildren_07620(char a2, void** a3) {
+void hkbDelayedModifier::getChildren_07620(char flags /* src: GUESS (medium) */, void** childrenInfo /* src: GUESS (medium) */) {
     SKD_FN(140b07620);
-    if ((a2 & 2) == 0 && ((a2 & 1) == 0 || (this->isActive && this->enable))) {
-        Struct_140b07620_v5* object = (Struct_140b07620_v5*)*a3;
+    if ((flags & 2) == 0 && ((flags & 1) == 0 || (this->isActive && this->enable))) {
+        Struct_140b07620_v5* object = (Struct_140b07620_v5*)*childrenInfo;
         int c = object->unk0C & 0x3fffffff;
         if (c < 1) {
             c += c;
@@ -56,7 +56,7 @@ void hkbDelayedModifier::getChildren_07620(char a2, void** a3) {
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, n, 0x10);
         }
         object->unk08 = 1;
-        **(long long**)*a3 = (long long)this->modifier;
+        **(long long**)*childrenInfo = (long long)this->modifier;
     }
 }
 

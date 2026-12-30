@@ -28,11 +28,11 @@ extern "C" unsigned int BSPlatform_GetBNetResultFromError(void* a);  // 1412b484
 extern "C" long long std_function_call_827c0(void* obj, unsigned int code, void* out);  // 1412827c0
 extern "C" void bnet_TitleStorage_Download(void* self, void* a, void* b);  // 141284f20
 
-extern "C" long long sub_14127cbd0(void* unusedArg /* src: GUESS (low) */, void* a2, void* a3, void* key /* src: GUESS (medium) */, void* a5, void* object /* src: GUESS (low) */) {
+extern "C" long long sub_14127cbd0(void* unusedArg /* src: GUESS (low) */, void* logContext /* src: GUESS (low) */, void* downloadSink /* src: GUESS (low) */, void* key /* src: GUESS (medium) */, void* resultInfo /* src: GUESS (low) */, void* object /* src: GUESS (low) */) {
     long long result;
-    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(a2, key, a5);
+    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(logContext, key, resultInfo);
     unsigned int status = BSPlatform_GetBNetResultFromError(key);
-    if (status || !a3) {
+    if (status || !downloadSink) {
         __m128i z = _mm_setzero_si128();
         result = std_function_call_827c0(object, status, &z);
     } else {
@@ -49,7 +49,7 @@ extern "C" long long sub_14127cbd0(void* unusedArg /* src: GUESS (low) */, void*
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
         long long proxyStorage[2];
-        bnet_TitleStorage_Download(proxyStorage, a3, buffer);
+        bnet_TitleStorage_Download(proxyStorage, downloadSink, buffer);
         if (proxyStorage[1] == -1) {
             __m128i z = _mm_setzero_si128();
             std_function_call_827c0(object, 1, &z);

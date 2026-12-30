@@ -25,32 +25,33 @@ struct ScopeGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64* sub_141389810(__int64* object /* src: GUESS (low) */, __int64 mid /* src: GUESS (medium) */, unsigned short systemId /* src: GUESS (medium) */) {
     ScopeGuard g;
-    unsigned int v3 = systemId;
+    unsigned int rawSystemId = systemId;
     JsonWriter_BeginMember((char*)object);
     JsonWriter_WriteKey(object, (const void*)mid);
     unsigned long long keyText[2];
-    __m128i v9;
+    __m128i zeroBlock;
     char firstChar;
-    unsigned long long v11[230];
+    unsigned long long formatBuffer[230];
     keyText[0] = 0;
-    v9 = _mm_setzero_si128();
+    zeroBlock = _mm_setzero_si128();
     firstChar = 0;
     keyText[1] = 0;
-    void* v5 = FixedString_FixedString_Format_fff60(v11, v3);
-    FixedString_assign_Move_28600(keyText, v5);
-    if (v11[0]) {
+    void* formattedText = FixedString_FixedString_Format_fff60(formatBuffer, rawSystemId);
+    FixedString_assign_Move_28600(keyText, formattedText);
+    if (formatBuffer[0]) {
         if (*(void**)g_bnet_ModDetails_dtor_pItem && *(void**)g_bnet_ModDetails_dtor_ptr)
-            (*(void (**)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v11[0]);
-        v11[0] = 0;
-        v11[1] = 0;
-        v11[2] = 0;
+            (*(void (**)(void*))g_bnet_ModDetails_dtor_ptr)((void*)formatBuffer[0]);
+        formatBuffer[0] = 0;
+        formatBuffer[1] = 0;
+        formatBuffer[2] = 0;
     }
-    char* v6 = &firstChar;
-    if (((unsigned long long*)&v9)[0] != keyText[0])
-        v6 = (char*)keyText[0];
-    Buf* result = FixedString_Append_8b8d0((Buf*)object, v6);
+    char* keyChars = &firstChar;
+    if (((unsigned long long*)&zeroBlock)[0] != keyText[0])
+        keyChars = (char*)keyText[0];
+    Buf* result = FixedString_Append_8b8d0((Buf*)object, keyChars);
     __int64* ret = (__int64*)result;
     if (keyText[0] && *(void**)g_bnet_ModDetails_dtor_pItem) {
         if (*(void**)g_bnet_ModDetails_dtor_ptr)

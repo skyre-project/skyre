@@ -15,6 +15,7 @@ extern "C" char DAT_141a3df30[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_strcpy_s(char* dst, unsigned long long size, const char* src);  // 1415a9870
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxFontData* sub_140e17ca0(GFxFontData* self, const char* name /* src: GUESS (medium) */, int fontFlags /* src: GUESS (medium) */) {
     *(void* volatile*)self = GRefCountImplCore_vftable;
     self->RefCount = 1;
@@ -37,12 +38,12 @@ extern "C" GFxFontData* sub_140e17ca0(GFxFontData* self, const char* name /* src
         ++position;
     while (name[position]);
     Opaque_140e17ca0_obj* obj = (Opaque_140e17ca0_obj*)GMemory_pGlobalHeap;
-    Opaque_140e17ca0_v7* v7 = (Opaque_140e17ca0_v7*)((void* (*)(void*, unsigned long long, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(obj, position + 1, 0);
-    self->Name = v7;
-    if (v7) {
+    Opaque_140e17ca0_v7* nameBuffer = (Opaque_140e17ca0_v7*)((void* (*)(void*, unsigned long long, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(obj, position + 1, 0);
+    self->Name = nameBuffer;
+    if (nameBuffer) {
         s64 nameLength = (unsigned long long)-1;
         while (name[++nameLength] != 0);
-        crt_strcpy_s((char*)v7, nameLength + 1, name);
+        crt_strcpy_s((char*)nameBuffer, nameLength + 1, name);
     }
     *(unsigned int*)&self->Flags |= 0x2000u;
     return self;

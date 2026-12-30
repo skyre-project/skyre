@@ -56,10 +56,10 @@ struct hkpRigidBody : public hkpEntity {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* ctor(char* info);         // sub_140b4c880
-    SKD_METHOD long long setLinearVelocityAsCriticalOperation(float* a2);      // sub_140b4cff0
-    SKD_METHOD void setAngularVelocityAsCriticalOperation(float* a2);           // sub_140b4d080
-    SKD_METHOD void* applyLinearImpulseAsCriticalOperation(float* a2);          // sub_140b4d110
-    SKD_METHOD long long applyPointImpulseAsCriticalOperation(void* a2, void* a3); // sub_140b4d1a0
+    SKD_METHOD long long setLinearVelocityAsCriticalOperation(float* linVel /* src: GUESS (high) */);      // sub_140b4cff0
+    SKD_METHOD void setAngularVelocityAsCriticalOperation(float* angVel /* src: GUESS (high) */);           // sub_140b4d080
+    SKD_METHOD void* applyLinearImpulseAsCriticalOperation(float* impulse /* src: GUESS (high) */);          // sub_140b4d110
+    SKD_METHOD long long applyPointImpulseAsCriticalOperation(void* pointIn /* src: GUESS (medium) */, void* impulseVec /* src: GUESS (medium) */); // sub_140b4d1a0
     SKD_METHOD __int64 applyAngularImpulseAsCriticalOperation(float* v);         // sub_140b4d260
     SKD_METHOD NiCollisionObject* Getbhk(); // sub_1403fca90
     SKD_METHOD hkpMotion* getStoredDynamicMotion();     // sub_140b4d460

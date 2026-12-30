@@ -15,11 +15,12 @@ struct Map;
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140b210e0(hkbCompiledExpressionSet* a1, Map* variables /* name src: FO4_PDB */) {
-    long long n = a1->rpn.size;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140b210e0(hkbCompiledExpressionSet* exprSet /* src: GUESS (high) */, Map* variables /* name src: FO4_PDB */) {
+    long long n = exprSet->rpn.size;
     for (long long i = 0; i < n; ++i) {
-        char* v6 = (char*)a1->rpn.data;
-        if (((Struct_140b210e0_v6_el*)v6)[i].unk04 == 3)
-            hkMapBase_insert_a6a60(variables, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)(int)((Struct_140b210e0_v6_el*)v6)[i].unk00, 1);
+        char* tokens = (char*)exprSet->rpn.data;
+        if (((Struct_140b210e0_v6_el*)tokens)[i].unk04 == 3)
+            hkMapBase_insert_a6a60(variables, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)(int)((Struct_140b210e0_v6_el*)tokens)[i].unk00, 1);
     }
 }

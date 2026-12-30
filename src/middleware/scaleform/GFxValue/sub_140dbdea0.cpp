@@ -38,13 +38,14 @@ extern "C" void* GASFnCall_Arg(GASFnCall* self, int v);
 extern "C" unsigned long long GASValue_ToUInt32(char* v, char* w);  // 140d0eff0
 extern "C" void GASValue_DropRefs(void* self);  // 140d0cd70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140dbdea0(GASFnCall* object /* src: GUESS (low) */) {
     char* unk10 = (char*)(void*)object->ThisPtr;
     unsigned int keyboardIndex = 0;
     Struct_140d192f0* unk30 = (Struct_140d192f0*)object->Env;
     if (((Struct_140dbdea0_unkF0*)unk30->unkF0)->unk558 == 1 && (*(int*)(uint32_t*)&object->NArgs) >= 1) {
-        char* v5 = (char*)GASFnCall_Arg(object, 0);
-        keyboardIndex = GASValue_ToUInt32(v5, (char*)unk30);
+        char* argumentSlot = (char*)GASFnCall_Arg(object, 0);
+        keyboardIndex = GASValue_ToUInt32(argumentSlot, (char*)unk30);
     }
     Struct_140dbdea0_v6* resultValue = (Struct_140dbdea0_v6*)(*(char**)(uint64_t*)&object->Result);
     unsigned long long keyboardOffset = 12ULL * keyboardIndex;

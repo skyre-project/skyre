@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1412ce150_p) == 0x4D0, "Struct_1412ce150_p layout");
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141ae0ce8[];
 extern "C" char DAT_141ae0d08[];
-extern "C" void* bnet_DeleteObject_cd390(void* a1);  // 1412cd390
+extern "C" void* bnet_DeleteObject_cd390(void* self);  // 1412cd390
 
 namespace {
 struct Pr {
@@ -43,10 +43,10 @@ struct Pr {
 };
 }
 
-extern "C" long long* sub_1412ce150(long long* a1, long long* out /* src: GUESS (medium) */) {
+extern "C" long long* sub_1412ce150(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_1412ce150_p* p = (Struct_1412ce150_p*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     p->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
-    long long callable = a1[1];
+    long long callable = source[1];
     long long* movedPair;
     unsigned int cleanupFlags;
     long long unk08;
@@ -84,8 +84,8 @@ extern "C" long long* sub_1412ce150(long long* a1, long long* out /* src: GUESS 
     p->unk2C0 = 0;
     p->unk4C0 = 0;
     p->unk4C8 = 0;
-    p->unk78 = a1[0xF];
-    p->unk4C0 = a1[0x98];
+    p->unk78 = source[0xF];
+    p->unk4C0 = source[0x98];
     p->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
     *out = (long long)p;
     out[1] = (long long)bnet_DeleteObject_cd390;

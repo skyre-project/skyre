@@ -54,7 +54,7 @@ struct SrwShared {
 };
 }
 
-extern "C" void* sub_1413088b0(Struct_1413088b0_a1* a1) {
+extern "C" void* sub_1413088b0(Struct_1413088b0_a1* self /* src: GUESS (medium) */) {
     Struct_1413088b0_tls* tls = (Struct_1413088b0_tls*)((char**)__readgsqword(0x58))[g_tls_index];
     if (bnet_User_EmptyText_guard > tls->unk2A08) {
         crt_Init_thread_header(&bnet_User_EmptyText_guard);
@@ -63,7 +63,7 @@ extern "C" void* sub_1413088b0(Struct_1413088b0_a1* a1) {
             crt_Init_thread_footer(&bnet_User_EmptyText_guard);
         }
     }
-    SrwShared g((char*)&a1->unk18);
-    Struct_1413088b0_Ptr* Ptr = (Struct_1413088b0_Ptr*)a1->unk20;
+    SrwShared g((char*)&self->unk18);
+    Struct_1413088b0_Ptr* Ptr = (Struct_1413088b0_Ptr*)self->unk20;
     return Ptr ? (char*)&Ptr->unk9C0 : DAT_1420d5e60;
 }

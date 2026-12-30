@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140c41730_r) == 0x20, "Struct_140c41730_r layout");
 extern "C" void hkbBehaviorGraph_generate(void*, void*, void*, unsigned char, float, unsigned char);  // 140acd1d0
 extern "C" unsigned long DAT_14325a8e0;
 
-extern "C" void sub_140c41730(void* a1, Struct_140c41730_a2* a2) {
+extern "C" void sub_140c41730(void* a1, Struct_140c41730_a2* job /* src: GUESS (medium) */) {
     Struct_140c41730_r* r = (Struct_140c41730_r*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c41730_cur* cur = (Struct_140c41730_cur*)r->unk08;
     if ((unsigned long long)cur < r->unk18) {
@@ -63,7 +63,7 @@ extern "C" void sub_140c41730(void* a1, Struct_140c41730_a2* a2) {
         cur->unk08 = __rdtsc();
         r->unk08 = (unsigned long long)cur + 0x18;
     }
-    Struct_140c41730_b* b = (Struct_140c41730_b*)a2->unk10;
+    Struct_140c41730_b* b = (Struct_140c41730_b*)job->unk10;
     hkbBehaviorGraph_generate(b->unk40, b->unk48, b->unk50,
                               b->unk7A, b->unk70, 0);
     r = (Struct_140c41730_r*)TlsGetValue(hkMonitorStream_m_instance);

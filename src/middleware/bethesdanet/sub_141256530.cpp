@@ -35,23 +35,24 @@ struct Cleanup {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141256530(Struct_141256530_a1* platform /* src: GUESS (low) */, void* listId /* src: GUESS (medium) */, Struct_141256530_a3* callback /* src: GUESS (low) */) {
     Cleanup g = {(char*)callback};
     long long r = -1;
     if (((char*)platform)[9]) {
         if (platform->unkD0) {
-            // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v11) +0x0, v12 +0x38} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v11) +0x0, callbackResult +0x38} as ONE object (were separate locals)
             alignas(16) unsigned char slf_buf[0x8 + 0x40];
             using slf_buf_t0 = char[56];
             slf_buf_t0& buf = *reinterpret_cast<slf_buf_t0*>(slf_buf + 0x8 + 0x0);
             static_assert(sizeof(slf_buf_t0) <= 0x38, "splitlocal_fix: buf overruns its retail slot");
             using slf_buf_t1 = void*;
-            slf_buf_t1& v12 = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
-            static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
-            v12 = 0;
-            void*** v8 = (void***)callback->unk38;
-            if (v8) {
-                v12 = (*(void* (**)(void*, void*))(*(char**)v8))(v8, buf);
+            slf_buf_t1& callbackResult = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
+            static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: callbackResult overruns its retail slot");
+            callbackResult = 0;
+            void*** pendingCallback = (void***)callback->unk38;
+            if (pendingCallback) {
+                callbackResult = (*(void* (**)(void*, void*))(*(char**)pendingCallback))(pendingCallback, buf);
             }
             r = BSPlatform_BSCategoryManager_RequestCuratedList(platform->unkD0, listId, buf);
         }

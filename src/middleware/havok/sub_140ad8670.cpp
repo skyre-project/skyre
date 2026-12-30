@@ -40,8 +40,8 @@ struct OutRec {
 
 struct Opaque_140ad8670_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140ad8670(Struct_140ad84b0** a1, hkaSkeleton* skeleton, Opaque_140ad8670_a3* poseWorldOut /* src: GUESS (medium) */) {
-    Struct_140ad84b0* track = *a1;
+extern "C" void* sub_140ad8670(Struct_140ad84b0** trackRef /* src: GUESS (medium) */, hkaSkeleton* skeleton, Opaque_140ad8670_a3* poseWorldOut /* src: GUESS (medium) */) {
+    Struct_140ad84b0* track = *trackRef;
     int unk32;
     if (track->unk04 <= 2)
         unk32 = 0;

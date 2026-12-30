@@ -5,12 +5,12 @@
 extern "C" void bnet_JsonValue_FreeCallback(char* a);  // 1414261c0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void** sub_141427160(void** a1, void*** sourcePtr /* src: GUESS (medium) */) {
+extern "C" void** sub_141427160(void** self /* src: GUESS (high) */, void*** sourcePtr /* src: GUESS (medium) */) {
     void** vtable = *sourcePtr;
     void** newImpl = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     newImpl[0] = vtable[0];
     newImpl[1] = vtable[1];
-    a1[0] = newImpl;
-    a1[1] = (void*)bnet_JsonValue_FreeCallback;
-    return a1;
+    self[0] = newImpl;
+    self[1] = (void*)bnet_JsonValue_FreeCallback;
+    return self;
 }

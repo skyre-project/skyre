@@ -14,11 +14,11 @@ struct Struct_140c5f680_unk18_el {
 extern "C" void hkDataObjectDict_readAccess(void* self, void* out, void* key, int stride);  // 140c5edb0
 
 struct Opaque_140c5f680_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" hkDataArrayImpl* /* src: FO4_PDB */ sub_140c5f680(hkDataObjectDict* a1 /* src: LE_MAP */, Opaque_140c5f680_a2* handle /* name src: FO4_PDB */) {
+extern "C" hkDataArrayImpl* /* src: FO4_PDB */ sub_140c5f680(hkDataObjectDict* self /* src: LE_MAP */, Opaque_140c5f680_a2* handle /* name src: FO4_PDB */) {
     struct {
         char p[8];
         int idx;
     } v;
-    hkDataObjectDict_readAccess(a1, &v, handle, 0x10);
-    return (hkDataArrayImpl*)(((Struct_140c5f680_unk18_el*)((char*)a1->unk18))[(long long)v.idx].unk08);
+    hkDataObjectDict_readAccess(self, &v, handle, 0x10);
+    return (hkDataArrayImpl*)(((Struct_140c5f680_unk18_el*)((char*)self->unk18))[(long long)v.idx].unk08);
 }

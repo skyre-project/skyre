@@ -24,22 +24,23 @@ extern "C" unsigned int sub_140e09260(unsigned long long* arr);
 extern "C" unsigned char sub_140e099b0(unsigned long long* entries, unsigned long long rangeBegin, unsigned long long rangeEnd);
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
-extern "C" void sub_140dcf100(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr((void**)a1, 0x2B)) {
-        GASFnCall_ThisPtrError((char*)a1, "TextSnapshot", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140dcf100(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x2B)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "TextSnapshot", 0, 0);
         return;
     }
 
-    Struct_140dcf100_rsi* rsi = (Struct_140dcf100_rsi*)a1->ThisPtr;
+    Struct_140dcf100_rsi* rsi = (Struct_140dcf100_rsi*)fnCall->ThisPtr;
     char* base = rsi ? ((char*)rsi - 0x20) : nullptr;
-    if (base && a1->NArgs >= 1) {
-        Val* arg0 = GASFnCall_Arg((char*)a1, 0);
-        unsigned int start = GASValue_ToUInt32(arg0, (char*)a1->Env);
+    if (base && fnCall->NArgs >= 1) {
+        Val* startArgument = GASFnCall_Arg((char*)fnCall, 0);
+        unsigned int start = GASValue_ToUInt32(startArgument, (char*)fnCall->Env);
         unsigned long long* snap = &rsi->unk48;
         unsigned int end;
-        if (a1->NArgs > 1) {
-            Val* arg1 = GASFnCall_Arg((char*)a1, 1);
-            end = GASValue_ToUInt32(arg1, (char*)a1->Env);
+        if (fnCall->NArgs > 1) {
+            Val* endArgument = GASFnCall_Arg((char*)fnCall, 1);
+            end = GASValue_ToUInt32(endArgument, (char*)fnCall->Env);
             if (!rsi)
                 snap = (unsigned long long*)0x68;
         } else {
@@ -50,7 +51,7 @@ extern "C" void sub_140dcf100(GASFnCall* a1) {
         if (end <= start)
             end = start + 1;
         unsigned char res = sub_140e099b0(snap, start, end);
-        unsigned char* retVal = (unsigned char*)a1->Result;
+        unsigned char* retVal = (unsigned char*)fnCall->Result;
         GASValue_DropRefs(retVal);
         retVal[8] = res;
         retVal[0] = 2;

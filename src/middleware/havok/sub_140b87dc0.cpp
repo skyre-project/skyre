@@ -30,12 +30,12 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char* hkpPulleyConstraintData_ctor(char* p);  // 140b7a110
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-extern "C" char* sub_140b87dc0(Struct_140b87dc0_a1* a1) {
+extern "C" char* sub_140b87dc0(Struct_140b87dc0_a1* src /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkpPulleyConstraintData* p = (hkpPulleyConstraintData*)(char*)obj->blockAlloc(0x90u);
     p->memSizeAndFlags = 0x90;
     Struct_140b87dc0_r* r = (Struct_140b87dc0_r*)hkpPulleyConstraintData_ctor((char*)p);
-    hkString_memCpy((char*)&r->unk20, (char*)&a1->unk20, (char*)0x70);
+    hkString_memCpy((char*)&r->unk20, (char*)&src->unk20, (char*)0x70);
     return (char*)r;
 }

@@ -17,10 +17,11 @@ extern "C" void* GPrimitiveBufferD3D1x_LockVertices(Struct_14118b320* self, unsi
 extern "C" void GPrimitiveBufferD3D1x_CopyIndexedVertices(Struct_14118b320* self, void* p, unsigned a, unsigned b, int c, int d);  // 14118d350
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14118b790(Struct_14118b320* self /* src: GUESS (medium) */) {
     long long result;
     int i, j, unk8C, instancesLeft, batchCount, remaining;
-    unsigned v9;
+    unsigned indexSize;
     if (self->unk88 == 1) {
         (*(void (**)(void*, int))(*(char**)(self->unk08) + 0xC0))(self->unk08, 4);
         return (*(long long (**)(void*, unsigned, unsigned, unsigned))(*(char**)(self->unk08) + 0x60))(
@@ -57,17 +58,17 @@ extern "C" long long sub_14118b790(Struct_14118b320* self /* src: GUESS (medium)
         for (j = 0; j < (int)result; j += batchCount) {
             batchCount = self->unk8C;
             remaining = (int)result - j;
-            v9 = 4;
+            indexSize = 4;
             if (remaining < batchCount)
                 batchCount = remaining;
             if ((int)self->unk30 == 0x39)
-                v9 = 2;
-            result = (long long)GPrimitiveBufferD3D1x_LockVertices(self, 3 * batchCount, v9);
+                indexSize = 2;
+            result = (long long)GPrimitiveBufferD3D1x_LockVertices(self, 3 * batchCount, indexSize);
             if (!result)
                 break;
             crt_memcpy((void*)result,
-                       (const char*)self->unk20 + v9 * (3 * j + self->unk80),
-                       3 * batchCount * v9);
+                       (const char*)self->unk20 + indexSize * (3 * j + self->unk80),
+                       3 * batchCount * indexSize);
             (*(void (**)(void*, void*, int))(*(char**)(self->unk08) + 0x78))(
                 self->unk08, self->unk48, 0);
             (*(void (**)(void*, void*, int, int))(*(char**)(self->unk08) + 0x98))(

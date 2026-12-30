@@ -55,28 +55,29 @@ extern "C" Val* GASFnCall_Arg(void* self, unsigned int idx);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" unsigned int GASValue_ToUInt32(Val* v, char* env);  // 140d0eff0
 extern "C" long long* GFxStaticTextSnapshotData_GetSubString(char* a1, long long* a2, unsigned long long a3, unsigned long long a4, bool emitLineFeed);  // 140e095a0
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140dcf330(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x2B)) {
-        GASFnCall_ThisPtrError((char*)a1, "TextSnapshot", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140dcf330(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x2B)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "TextSnapshot", 0, 0);
         return;
     }
-    char* p = (char*)a1->ThisPtr;
+    char* p = (char*)fnCall->ThisPtr;
     Struct_140dcf330_obj* obj = (Struct_140dcf330_obj*)(p ? (p - 0x20) : nullptr);
-    if (obj && a1->NArgs >= 2) {
-        Val* v0 = GASFnCall_Arg(a1, 0);
-        unsigned int start = GASValue_ToUInt32(v0, (char*)a1->Env);
-        Val* v1 = GASFnCall_Arg(a1, 1);
-        unsigned int end = GASValue_ToUInt32(v1, (char*)a1->Env);
+    if (obj && fnCall->NArgs >= 2) {
+        Val* startArg = GASFnCall_Arg(fnCall, 0);
+        unsigned int start = GASValue_ToUInt32(startArg, (char*)fnCall->Env);
+        Val* endArg = GASFnCall_Arg(fnCall, 1);
+        unsigned int end = GASValue_ToUInt32(endArg, (char*)fnCall->Env);
         bool nl;
-        if (a1->NArgs >= 3) {
-            Val* v2 = GASFnCall_Arg(a1, 2);
-            nl = GASValue_ToBool((char*)v2, (long long)a1->Env);
+        if (fnCall->NArgs >= 3) {
+            Val* newlineArg = GASFnCall_Arg(fnCall, 2);
+            nl = GASValue_ToBool((char*)newlineArg, (long long)fnCall->Env);
         } else {
             nl = false;
         }
@@ -86,10 +87,10 @@ extern "C" void sub_140dcf330(GASFnCall* a1) {
         long long str = 0;
         GFxStaticTextSnapshotData_GetSubString((char*)&obj->unk68, &str, start, end, nl);
         unsigned long long raw = (unsigned long long)str & ~3ULL;
-        long long mgr = (long long)((GASGlobalContext*)(*(long long*)&a1->Env->StringContext_pContext))->StringManager;
+        long long mgr = (long long)((GASGlobalContext*)(*(long long*)&fnCall->Env->StringContext_pContext))->StringManager;
         GASStringNode* snode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)raw)->Data[0], *(unsigned long long*)raw & 0x7FFFFFFFFFFFFFFFULL);
         (snode->RefCount)++;
-        GASValue* retVal = a1->Result;
+        GASValue* retVal = fnCall->Result;
         if (retVal->T >= 5) {
             GASValue_DropRefs(retVal);
         }

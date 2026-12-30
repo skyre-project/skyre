@@ -102,23 +102,23 @@ struct Msg {
 
 #define NOTIFY_FMT "Notification User %s - NotifyError System: %s, MessageId: %u, Error: %s, AdditionalInfo: %s"
 
-extern "C" void sub_1413972d0(Struct_1413972d0_a1* a1, const char* str /* src: GUESS (medium) */, unsigned short messageId /* src: GUESS (medium) */, unsigned long long error /* src: GUESS (medium) */, const char* message /* src: GUESS (medium) */) {
+extern "C" void sub_1413972d0(Struct_1413972d0_a1* self /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, unsigned short messageId /* src: GUESS (medium) */, unsigned long long error /* src: GUESS (medium) */, const char* message /* src: GUESS (medium) */) {
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
             const char* e = BNetErrorCodeToString(error);
-            const char* u = bnet_Session_GetText_Locked_08740(a1->unk00);
+            const char* u = bnet_Session_GetText_Locked_08740(self->unk00);
             bnet_Log_BDK_Network_f8170(0, NOTIFY_FMT, u, str, messageId, e, message);
         }
         if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
             const char* e = BNetErrorCodeToString(error);
-            const char* u = bnet_Session_GetText_Locked_08740(a1->unk00);
+            const char* u = bnet_Session_GetText_Locked_08740(self->unk00);
             bnet_ReportLog_bdk_network_f81e0(0, NOTIFY_FMT, u, str, messageId, e, message);
         }
     }
-    unsigned long long lock = (unsigned long long)a1 + 0x1358;
+    unsigned long long lock = (unsigned long long)self + 0x1358;
     if (lock)
         bnet_SharedMutex_lock_shared((void*)lock);
-    Struct_1413972d0_tbl* tbl = (Struct_1413972d0_tbl*)&a1->unk1360;
+    Struct_1413972d0_tbl* tbl = (Struct_1413972d0_tbl*)&self->unk1360;
     Struct_1413972d0_it* it = (Struct_1413972d0_it*)tbl->unk00;
     char* end;
     if ((char*)it == tbl->unk08) {

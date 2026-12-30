@@ -11,9 +11,10 @@ extern "C" __int64 FixedString_FixedString_Move_7c310(__int64 a, __int64 b);  //
 extern "C" void sub_141411da0(char* a, long long b, long long c);
 extern "C" void sub_1414122d0(char* a, char* b);
 
-extern "C" unsigned long long sub_14140fc90(long long* allocator /* src: GUESS (medium) */, long long a2, long long a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_14140fc90(long long* allocator /* src: GUESS (medium) */, long long place /* src: GUESS (medium) */, long long entry /* src: GUESS (medium) */) {
     long long oldBegin = allocator[0];
-    long long insertOffset = a2 - oldBegin;
+    long long insertOffset = place - oldBegin;
     long long oldSize = (allocator[1] - oldBegin) >> 6;
     if (oldSize == 0x3FFFFFFFFFFFFFFLL)
         std_vector_Xlen_121c0();
@@ -29,24 +30,24 @@ extern "C" unsigned long long sub_14140fc90(long long* allocator /* src: GUESS (
         newCapacity = newSize;
     }
     unsigned long long byteCount = newCapacity << 6;
-    long long v13 = (long long)((void* (*)(unsigned long long))g_bnet_ModDetails_dtor_pItem)(byteCount);
+    long long newBuffer = (long long)((void* (*)(unsigned long long))g_bnet_ModDetails_dtor_pItem)(byteCount);
     unsigned long long alignedOffset = (unsigned long long)insertOffset & 0xFFFFFFFFFFFFFFC0ULL;
-    long long blk = alignedOffset + v13;
-    FixedString_FixedString_Move_7c310(blk, a3);
+    long long blk = alignedOffset + newBuffer;
+    FixedString_FixedString_Move_7c310(blk, entry);
     long long curBlk = blk;
     try {
         long long s = allocator[0];
         long long e = allocator[1];
-        if (a2 == e) {
-            std_Uninitialized_move_0x40((char*)s, (char*)e, (char*)v13, (char*)allocator, (char*)(blk + 0x40), (char*)v13);
+        if (place == e) {
+            std_Uninitialized_move_0x40((char*)s, (char*)e, (char*)newBuffer, (char*)allocator, (char*)(blk + 0x40), (char*)newBuffer);
         } else {
-            std_Uninitialized_move_0x40((char*)s, (char*)a2, (char*)v13, (char*)allocator, (char*)(blk + 0x40), (char*)v13);
-            curBlk = v13;
-            std_Uninitialized_move_0x40((char*)a2, (char*)e, (char*)(blk + 0x40), (char*)allocator, (char*)(blk + 0x40), (char*)v13);
+            std_Uninitialized_move_0x40((char*)s, (char*)place, (char*)newBuffer, (char*)allocator, (char*)(blk + 0x40), (char*)newBuffer);
+            curBlk = newBuffer;
+            std_Uninitialized_move_0x40((char*)place, (char*)e, (char*)(blk + 0x40), (char*)allocator, (char*)(blk + 0x40), (char*)newBuffer);
         }
     } catch (...) {
         sub_141411da0((char*)allocator, curBlk, blk + 0x40);
-        sub_1414122d0((char*)allocator, (char*)v13);
+        sub_1414122d0((char*)allocator, (char*)newBuffer);
         throw;
     }
     if (allocator[0]) {
@@ -56,8 +57,8 @@ extern "C" unsigned long long sub_14140fc90(long long* allocator /* src: GUESS (
                 ((void (*)(char*))g_bnet_ModDetails_dtor_ptr)((char*)allocator[0]);
         }
     }
-    allocator[0] = v13;
-    allocator[1] = v13 + (long long)(newSize << 6);
-    allocator[2] = (long long)byteCount + v13;
+    allocator[0] = newBuffer;
+    allocator[1] = newBuffer + (long long)(newSize << 6);
+    allocator[2] = (long long)byteCount + newBuffer;
     return alignedOffset + (unsigned long long)allocator[0];
 }

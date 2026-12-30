@@ -4,6 +4,7 @@
 
 extern "C" __m128 DAT_141a1b680;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140ca6b40(__m128* dst, const __m128* qs, const __m128* src, int count) {
     for (int i = (count + 3) / 4 - 1; i >= 0; --i, qs += 12, src += 4, dst += 4) {
         __m128 q0 = qs[1];
@@ -21,15 +22,15 @@ extern "C" void sub_140ca6b40(__m128* dst, const __m128* qs, const __m128* src, 
         __m128 qz = _mm_shuffle_ps(q01_hi, q23_hi, 0x88);
         __m128 qw = _mm_shuffle_ps(q01_hi, q23_hi, 0xDD);
 
-        __m128 v0 = _mm_mul_ps(src[0], qs[2]);
-        __m128 v1 = _mm_mul_ps(src[1], qs[5]);
-        __m128 v2 = _mm_mul_ps(src[2], qs[8]);
-        __m128 v3 = _mm_mul_ps(src[3], qs[11]);
+        __m128 scaledA = _mm_mul_ps(src[0], qs[2]);
+        __m128 scaledB = _mm_mul_ps(src[1], qs[5]);
+        __m128 scaledC = _mm_mul_ps(src[2], qs[8]);
+        __m128 scaledD = _mm_mul_ps(src[3], qs[11]);
 
-        __m128 v01_lo = _mm_shuffle_ps(v0, v1, 0x44);
-        __m128 v01_hi = _mm_shuffle_ps(v0, v1, 0xEE);
-        __m128 v23_lo = _mm_shuffle_ps(v2, v3, 0x44);
-        __m128 v23_hi = _mm_shuffle_ps(v2, v3, 0xEE);
+        __m128 v01_lo = _mm_shuffle_ps(scaledA, scaledB, 0x44);
+        __m128 v01_hi = _mm_shuffle_ps(scaledA, scaledB, 0xEE);
+        __m128 v23_lo = _mm_shuffle_ps(scaledC, scaledD, 0x44);
+        __m128 v23_hi = _mm_shuffle_ps(scaledC, scaledD, 0xEE);
 
         __m128 vx = _mm_shuffle_ps(v01_lo, v23_lo, 0x88);
         __m128 vy = _mm_shuffle_ps(v01_lo, v23_lo, 0xDD);

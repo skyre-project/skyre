@@ -29,7 +29,7 @@ struct Struct_140e82690_a1 {
 };
 static_assert(sizeof(Struct_140e82690_a1) == 0x20, "Struct_140e82690_a1 layout");
 }
-extern "C" void GArrayPagedBase_GStrokeVertexType_allocatePage(unsigned long long* a1, unsigned long long blk);  // 140e82700
+extern "C" void GArrayPagedBase_GStrokeVertexType_allocatePage(unsigned long long* container, unsigned long long blk);  // 140e82700
 
 extern "C" unsigned int sub_140e82690(Struct_140e82690_a1* self, Struct_140e82690_a2* value /* src: GUESS (medium) */) {
     unsigned long long pageIndex = self->unk00 >> 6;

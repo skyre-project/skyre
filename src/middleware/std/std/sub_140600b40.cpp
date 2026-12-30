@@ -6,11 +6,11 @@ extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode)
 extern "C" int DAT_1420b4c48;
 extern "C" int DAT_1420b4c58;
 
-extern "C" int sub_140600b40(long long unusedArg /* src: GUESS (low) */, int* a2, long long a3, long long* a4) {
+extern "C" int sub_140600b40(long long unusedArg /* src: GUESS (low) */, int* flagArg /* src: GUESS (low) */, long long a3, long long* textRef /* src: GUESS (low) */) {
     int result;
     try {
-        if (!*a2) {
-            BSCRC32_GenerateCRC_e2240((unsigned*)&g_uiMarketplaceCurrentHash, (const char*)*a4, 0);
+        if (!*flagArg) {
+            BSCRC32_GenerateCRC_e2240((unsigned*)&g_uiMarketplaceCurrentHash, (const char*)*textRef, 0);
             result = uiMarketplaceUpdatedHash_General;
             if (g_uiMarketplaceCurrentHash != uiMarketplaceUpdatedHash_General)
                 MainMenu_SendMenuProperties_On_5b110();

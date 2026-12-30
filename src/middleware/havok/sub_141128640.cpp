@@ -10,22 +10,23 @@ extern "C" void hkpSimpleMeshShape_dtor_28560(hkpSimpleMeshShape*);  // 14112856
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkpSimpleMeshShape* sub_141128640(hkpSimpleMeshShape* a1, char a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpSimpleMeshShape* sub_141128640(hkpSimpleMeshShape* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
     unsigned int edi;
-    hkpSimpleMeshShape_dtor_28560(a1);
-    if (!(a2 & 1))
-        return a1;
-    if (a2 & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x68);
-        return a1;
+    hkpSimpleMeshShape_dtor_28560(self);
+    if (!(deleteFlags & 1))
+        return self;
+    if (deleteFlags & 4) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x68);
+        return self;
     }
-    unsigned short v4 = a1->memSizeAndFlags;
-    if (v4 == 0xFFFF)
+    unsigned short shapeSize = self->memSizeAndFlags;
+    if (shapeSize == 0xFFFF)
         edi = 0x68;
     else
-        edi = v4;
+        edi = shapeSize;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(a1, edi);
-    return a1;
+    obj->blockFree(self, edi);
+    return self;
 }

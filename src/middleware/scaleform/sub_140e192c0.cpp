@@ -30,11 +30,11 @@ __forceinline void push_back_(Arr* a, long long v) {
 }
 }
 
-// Append a2 to the list at a1+0x48 (single-pointer form upgraded to an array on second insert)
-extern "C" void sub_140e192c0(GFxFontResource* self, s64 a2) {
+// Append handler to the list at a1+0x48 (single-pointer form upgraded to an array on second insert)
+extern "C" void sub_140e192c0(GFxFontResource* self, s64 handler /* src: GUESS (medium) */) {
     s64 unk48 = (long long)self->pHandler;
     if (!unk48) {
-        *(long long*)&self->pHandler = a2;
+        *(long long*)&self->pHandler = handler;
         return;
     }
     if (!(self->HandlerArrayFlag)) {
@@ -53,5 +53,5 @@ extern "C" void sub_140e192c0(GFxFontResource* self, s64 a2) {
         push_back_(array, unk48);
         self->HandlerArrayFlag = 1;
     }
-    push_back_((Arr*)self->pHandler, a2);
+    push_back_((Arr*)self->pHandler, handler);
 }

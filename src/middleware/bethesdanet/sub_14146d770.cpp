@@ -33,9 +33,9 @@ struct CsGuard {
 };
 }
 
-extern "C" long long sub_14146d770(Struct_14146d770_self* self, long long out /* src: GUESS (low) */, __m128i* a3, void* payload /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */) {
+extern "C" long long sub_14146d770(Struct_14146d770_self* self, long long out /* src: GUESS (low) */, __m128i* argument /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */) {
     CsGuard g((char*)&self->unk28);
-    __m128i frameCopy = *a3;
+    __m128i frameCopy = *argument;
     bnet_WebSocketJobFull_StartWriting((char*)self - 0x178, out, &frameCopy, 2, payload, onDone);
     return out;
 }

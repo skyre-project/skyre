@@ -31,6 +31,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3cc90[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e0e210(char* object /* src: GUESS (low) */) {
     unsigned short characterId = GFxLoadProcess_ReadU16(object);
     int baseImageId = (unsigned short)GFxLoadProcess_ReadU16(object);
@@ -40,24 +41,24 @@ extern "C" long long sub_140e0e210(char* object /* src: GUESS (low) */) {
     unsigned short unk2C = GFxLoadProcess_ReadU16(object);
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     void* infoMemory = mm->vtbl->Alloc_A(mm, 0x30, 0);
-    Struct_140e0e210_v9* v9 = (Struct_140e0e210_v9*)infoMemory;
+    Struct_140e0e210_v9* subImageInfo = (Struct_140e0e210_v9*)infoMemory;
     if (infoMemory) {
-        *(void* volatile*)&v9->unk00 = (void*)GRefCountImplCore_vftable;
-        v9->unk00 = DAT_141a3cc90;
-        v9->unk08 = 1;
-        v9->unk18 = 0;
-        *(long long*)&v9->unk24 = 0;
-        v9->unk2C = 0;
+        *(void* volatile*)&subImageInfo->unk00 = (void*)GRefCountImplCore_vftable;
+        subImageInfo->unk00 = DAT_141a3cc90;
+        subImageInfo->unk08 = 1;
+        subImageInfo->unk18 = 0;
+        *(long long*)&subImageInfo->unk24 = 0;
+        subImageInfo->unk2C = 0;
     } else {
-        v9 = 0;
+        subImageInfo = 0;
     }
-    v9->unk10 = baseImageId | 0x90000;
-    v9->unk24 = unk24;
-    v9->unk28 = unk28;
-    v9->unk20 = unk20;
-    v9->unk2C = unk2C;
+    subImageInfo->unk10 = baseImageId | 0x90000;
+    subImageInfo->unk24 = unk24;
+    subImageInfo->unk28 = unk28;
+    subImageInfo->unk20 = unk20;
+    subImageInfo->unk2C = unk2C;
     void* resData[2];
-    GFxSubImageResourceCreator_CreateSubImageResourceData(resData, v9);
+    GFxSubImageResourceCreator_CreateSubImageResourceData(resData, subImageInfo);
     unsigned int rid = characterId;
     struct {
         int ok;
@@ -69,5 +70,5 @@ extern "C" long long sub_140e0e210(char* object /* src: GUESS (low) */) {
         GFxResource_Release_07fb0((void**)handleOut.p);
     if (resData[0])
         (*(void (**)(void*, void*))(*(char**)resData[0] + 0x10))(resData[0], resData[1]);
-    return GRefCountNTSImpl_Release(v9);
+    return GRefCountNTSImpl_Release(subImageInfo);
 }

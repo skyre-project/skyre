@@ -5,14 +5,14 @@ typedef void* (*FnPtr)(void*);
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14141c400(void* a1) {
+extern "C" void* sub_14141c400(void* self /* src: GUESS (high) */) {
     void* result = 0;
-    if (a1) {
-        result = (*(void* (**)(void*, int))(*(char**)a1))(a1, 0);
+    if (self) {
+        result = (*(void* (**)(void*, int))(*(char**)self))(self, 0);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                return ((FnPtr)result)(a1);
+                return ((FnPtr)result)(self);
         }
     }
     return result;

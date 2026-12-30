@@ -8,7 +8,7 @@ typedef unsigned long long u64;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" void Json_Reader_StructuredError_dtor(char* self);  // 140a7ca20
-extern "C" __int64 std_Destroy_range_Json_Reader_StructuredError(__int64 a1, void* a2, void* a3);  // 140a7e690
+extern "C" __int64 std_Destroy_range_Json_Reader_StructuredError(__int64 a1, void* a2, void* end);  // 140a7e690
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 extern "C" void std_Uninitialized_move_7aca0(void* first, void* last, void* dest, void* alloc);  // 140a7aca0
 extern "C" __declspec(noreturn) void std_vector_Xlen_7f9e0();

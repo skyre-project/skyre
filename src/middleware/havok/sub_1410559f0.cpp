@@ -53,12 +53,13 @@ static_assert(sizeof(Struct_1410559f0_v8) == 0x68, "Struct_1410559f0_v8 layout")
 struct ArrData;
 
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" void* hkpConstraintInstance_isEnabled(hkpConstraintInstance* p1, unsigned char* p2);  // 140b642c0
+extern "C" void* hkpConstraintInstance_isEnabled(hkpConstraintInstance* constr, unsigned char* outFlag);  // 140b642c0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" void sub_1410559f0(hkpEntity* entity, Struct_1410559f0_a2* a2);
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410559f0(hkpEntity* entity, Struct_1410559f0_a2* object /* src: GUESS (low) */) {
     if (!entity) return;
     Struct_1410559f0_v4* world = (Struct_1410559f0_v4*)entity->world;
@@ -71,8 +72,8 @@ extern "C" void sub_1410559f0(hkpEntity* entity, Struct_1410559f0_a2* object /* 
         ptrdiff_t offset = 0;
         do {
             hkpConstraintInstance* constraintInstance = (hkpConstraintInstance*)*(char**)((char*)entity->constraintsSlave.data + offset);
-            unsigned char v12;
-            if (*(unsigned char*)hkpConstraintInstance_isEnabled(constraintInstance, &v12) && (unsigned)constraintInstance->data->getType() != 0xB && ((unsigned)constraintInstance->data->getType() != 0xC || !*(unsigned char*)((char*)constraintInstance->internal->runtime + ((Struct_1410559f0_data*)constraintInstance->data)->unk38))) {
+            unsigned char enabledFlag;
+            if (*(unsigned char*)hkpConstraintInstance_isEnabled(constraintInstance, &enabledFlag) && (unsigned)constraintInstance->data->getType() != 0xB && ((unsigned)constraintInstance->data->getType() != 0xC || !*(unsigned char*)((char*)constraintInstance->internal->runtime + ((Struct_1410559f0_data*)constraintInstance->data)->unk38))) {
                 char* otherEntity = (char*)constraintInstance->entities[0];
                 if (otherEntity == (char*)entity) otherEntity = (char*)constraintInstance->entities[1];
                 sub_1410559f0((hkpEntity*)otherEntity, object);

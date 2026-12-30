@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_1403ff4d0_p) == 0x230, "Struct_1403ff4d0_p layout");
 }
 extern "C" char DAT_141867190[];
 
-extern "C" void* sub_1403ff4d0(Struct_1403ff4d0_p* a1) {
-    Struct_1403ff4d0_p* p = a1;
+extern "C" void* sub_1403ff4d0(Struct_1403ff4d0_p* self /* src: GUESS (high) */) {
+    Struct_1403ff4d0_p* p = self;
     try {
         p->unk00 = hkpAllCdPointCollector_vftable;
         p->hits = &p->unk20;

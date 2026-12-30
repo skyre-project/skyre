@@ -41,17 +41,17 @@ struct TaskPacket {
 };
 }  // namespace
 
-extern "C" void* sub_1413d97f0(void* a1, long long options /* src: GUESS (medium) */, void* a3) {
+extern "C" void* sub_1413d97f0(void* out /* src: GUESS (medium) */, long long options /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     bool is_async = bnet_Library_IsRunning();
-    void** vtbl = *(void***)a3;
+    void** vtbl = *(void***)factory;
     if (!is_async) {
         ScopedPtr sp;
-        long long* res = ((long long* (*)(void*, void*))vtbl[3])(a3, &sp);
-        bnet_MakeOperation_AndQueueCallback_d83f0(a1, 0x1000000000006LL, res);
-        return a1;
+        long long* res = ((long long* (*)(void*, void*))vtbl[3])(factory, &sp);
+        bnet_MakeOperation_AndQueueCallback_d83f0(out, 0x1000000000006LL, res);
+        return out;
     } else {
         ScopedPtr sp_inner;
-        void* inner = ((void* (*)(void*, void*))vtbl[3])(a3, &sp_inner);
+        void* inner = ((void* (*)(void*, void*))vtbl[3])(factory, &sp_inner);
         void* raw = g_bnet_ModDetails_dtor_pItem(0x23040);
         void* obj = bnet_Catalog_ListCategoryChildrenRequest_ctor(raw, options, inner);
 
@@ -62,10 +62,10 @@ extern "C" void* sub_1413d97f0(void* a1, long long options /* src: GUESS (medium
         pkt.pad3 = nullptr;
 
         Struct_1413d97f0_ctx* ctx = (Struct_1413d97f0_ctx*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(ctx->unk1A70, a1, &pkt);
+        bnet_Network_StartRequest(ctx->unk1A70, out, &pkt);
         if (pkt.dtor)
             pkt.dtor(pkt.ptr);
         pkt.ptr = nullptr;
-        return a1;
+        return out;
     }
 }

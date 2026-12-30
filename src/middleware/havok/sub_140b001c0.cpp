@@ -5,11 +5,11 @@
 extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
 extern "C" char DAT_1419dd4d8[];
 
-extern "C" hkbTransitionEffect* sub_140b001c0(hkbTransitionEffect* a1, hkbTransitionEffect* te /* name src: FO4_PDB */) {
-    hkbNode_ctor((void**)a1, (char*)te);
-    *(void**)a1 = hkbTransitionEffect_vftable;
-    a1->selfTransitionMode = (char)te->selfTransitionMode;
-    a1->eventMode = (char)te->eventMode;
-    a1->defaultEventMode = 2;
-    return a1;
+extern "C" hkbTransitionEffect* sub_140b001c0(hkbTransitionEffect* self /* src: GUESS (high) */, hkbTransitionEffect* te /* name src: FO4_PDB */) {
+    hkbNode_ctor((void**)self, (char*)te);
+    *(void**)self = hkbTransitionEffect_vftable;
+    self->selfTransitionMode = (char)te->selfTransitionMode;
+    self->eventMode = (char)te->eventMode;
+    self->defaultEventMode = 2;
+    return self;
 }

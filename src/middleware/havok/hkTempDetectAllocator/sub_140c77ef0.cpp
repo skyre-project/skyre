@@ -14,14 +14,14 @@ static_assert(sizeof(Struct_140c77ef0_a1) == 0x10, "Struct_140c77ef0_a1 layout")
 }
 extern "C" void BSTScatterTable_Clear_77dd0(void* p);  // 140c77dd0
 
-extern "C" long long sub_140c77ef0(Struct_140c77ef0_a1* a1, hkMemoryAllocator* a2) {
-    BSTScatterTable_Clear_77dd0(a1);
-    if (a1->unk08 >= 0) {
-        unsigned int n = (unsigned int)(a1->capacity) + 1u;
-        a2->blockFree(a1->unk00, 0x18u * n);
+extern "C" long long sub_140c77ef0(Struct_140c77ef0_a1* table /* src: GUESS (high) */, hkMemoryAllocator* allocator /* src: GUESS (high) */) {
+    BSTScatterTable_Clear_77dd0(table);
+    if (table->unk08 >= 0) {
+        unsigned int n = (unsigned int)(table->capacity) + 1u;
+        allocator->blockFree(table->unk00, 0x18u * n);
     }
-    a1->capacity = -1;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
+    table->capacity = -1;
+    table->unk00 = 0;
+    table->unk08 = 0;
     return 0;
 }

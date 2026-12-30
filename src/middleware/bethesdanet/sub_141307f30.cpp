@@ -53,6 +53,7 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" bool bnet_Logger_GoesToReport(void* a, unsigned int b);  // 14128c1a0
 extern "C" void sub_141309010(void* a);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141307f30(Struct_141307f30_self* self) {
     *(void**)self = DAT_141ae83b0;
     char* lk = (char*)&self->unk18;
@@ -70,10 +71,10 @@ extern "C" void* sub_141307f30(Struct_141307f30_self* self) {
     if (fn0)
         fn0(self->unkB8);
     self->unkB8 = nullptr;
-    void* v4 = self->unk60;
-    if (v4) {
+    void* buffer = self->unk60;
+    if (buffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v4);
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
         self->unk60 = nullptr;
         self->unk68 = nullptr;
         self->unk70 = nullptr;

@@ -9,6 +9,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbCharacterControlCommand* sub_1410d1ae0(hkbCharacterControlCommand* self, char flags) {
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -18,13 +19,13 @@ extern "C" hkbCharacterControlCommand* sub_1410d1ae0(hkbCharacterControlCommand*
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v4 = 0x20;
+        allocSize = 0x20;
     else
-        v4 = w;
+        allocSize = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tls->heap;
-    mgr->blockFree(self, v4);
+    mgr->blockFree(self, allocSize);
     return self;
 }

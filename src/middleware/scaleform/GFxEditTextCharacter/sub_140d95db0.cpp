@@ -113,7 +113,7 @@ extern "C" void sub_140e534d0(Struct_140d95db0* p, int a, int b);
 extern "C" void GFxTextEditorKit_OnKillFocus(void* p);  // 140e52c70
 extern "C" char GFxASCharacter_ModifyOptimizedPlayListLocal(void* self, void* p);  // 140d8be70
 
-extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, GFxASCharacter* arg3 /* src: GUESS (low) */, int value /* src: GUESS (low) */, int flag /* src: GUESS (low) */) {
+extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, GFxASCharacter* target /* src: GUESS (low) */, int value /* src: GUESS (low) */, int flag /* src: GUESS (low) */) {
     GFxEditTextCharacter* self = owner;
     Struct_140d95db0_stateOwner* stateOwner = (Struct_140d95db0_stateOwner*)self->unk118;  // src: GUESS (medium)
     Struct_140d95db0_stateNode* stateNode = (Struct_140d95db0_stateNode*)stateOwner->unk180;  // src: GUESS (medium)
@@ -176,7 +176,7 @@ L18: {
                     refr2->unk25E0 |= 0x400u;
             }
         }
-        GFxASCharacter_OnFocus(owner, mode, arg3, value, flag);
+        GFxASCharacter_OnFocus(owner, mode, target, value, flag);
         result = (unsigned long long)self->unk118;
         Struct_140d95db0_node3* node3 = ((Struct_140d95db0_result*)result)->unk180;  // src: GUESS (medium)
         if (node3) {

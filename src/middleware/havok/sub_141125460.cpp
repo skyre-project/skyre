@@ -9,9 +9,9 @@ struct Obj_sub_141125460 {
     void* __vftable;
 };
 }
-extern "C" void* sub_141125460(Obj_sub_141125460* a1, char a2) {
-    a1->__vftable = hkKdTreeCastCollector_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void* sub_141125460(Obj_sub_141125460* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    self->__vftable = hkKdTreeCastCollector_vftable;
+    if ((deleteFlags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 8);
+    return self;
 }

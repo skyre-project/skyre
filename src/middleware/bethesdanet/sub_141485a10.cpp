@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_141485a10_v4) == 0x308, "Struct_141485a10_v4 layout"
 
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
 extern "C" void* bnet_DeleteObject_7dde0(void* p);  // 14147dde0
-extern "C" long long* bnet_std_Functional_assign_82090(long long* a1, long long* a2);  // 141482090
+extern "C" long long* bnet_std_Functional_assign_82090(long long* dest, long long* source);  // 141482090
 extern "C" void bnet_SecureSocket_SecurityBuffers_ctor(void* dst, void* src);  // 141480c10
 
 extern "C" void* (*DAT_143356368)(size_t);

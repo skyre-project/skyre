@@ -23,7 +23,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkStringPtr_dtor(void* p, long long a2, unsigned v4, long long a4);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 
-extern "C" void sub_140ae0c40(Obj* self, long long a2, long long a3, long long a4) {
+extern "C" void sub_140ae0c40(Obj* self, long long deleteFlags /* src: GUESS (high) */, long long a3, long long a4) {
     Struct_140ae0c40_p* p = (Struct_140ae0c40_p*)self;
     p->unk68 = 0;
     if ((int)p->unk6C >= 0) {
@@ -34,6 +34,6 @@ extern "C" void sub_140ae0c40(Obj* self, long long a2, long long a3, long long a
     if (p->unk58)
         hkReferencedObject_RemoveReference((RefObj*)p->unk58);
     p->unk58 = 0;
-    hkStringPtr_dtor(&p->unk38, a2, 0x80000000u, a4);
+    hkStringPtr_dtor(&p->unk38, deleteFlags, 0x80000000u, a4);
     return hkbNode_dtor_d1a70(self);
 }

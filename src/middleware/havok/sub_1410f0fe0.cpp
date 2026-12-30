@@ -30,26 +30,27 @@ extern "C" void* hkgpConvexHull_ctor(void* p);  // 1410f0e90
 extern "C" void hkgpConvexHullImpl_dtor(void* p);  // 1410f9c70
 extern "C" void* hkgpConvexHullImpl_clone(void* p);  // 1410fbbe0
 
-extern "C" hkgpConvexHull* sub_1410f0fe0(hkgpConvexHull* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkgpConvexHull* sub_1410f0fe0(hkgpConvexHull* srcHull /* src: GUESS (medium) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj58 = value->heap;
-    Struct_1410f0fe0_v3* v3 = (Struct_1410f0fe0_v3*)obj58->blockAlloc(0x28);
-    v3->unk08 = 0x28;
-    hkgpConvexHull* v5 = (hkgpConvexHull*)hkgpConvexHull_ctor(v3);
-    char* v6 = (char*)v5->data;
-    if (v6) {
-        hkgpConvexHullImpl_dtor(v6);
-        hkMemoryRouter* v7 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryAllocator* o = v7->heap;
-        o->blockFree(v6, 0x1d0);
+    Struct_1410f0fe0_v3* cloneRec = (Struct_1410f0fe0_v3*)obj58->blockAlloc(0x28);
+    cloneRec->unk08 = 0x28;
+    hkgpConvexHull* cloneHull = (hkgpConvexHull*)hkgpConvexHull_ctor(cloneRec);
+    char* oldImpl = (char*)cloneHull->data;
+    if (oldImpl) {
+        hkgpConvexHullImpl_dtor(oldImpl);
+        hkMemoryRouter* routerRef = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* o = routerRef->heap;
+        o->blockFree(oldImpl, 0x1d0);
     }
-    v5->data = 0;
-    v5->data = hkgpConvexHullImpl_clone(a1->data);
-    v5->userData = a1->userData;
-    hkgpConvexHull__IUserObject* v8 = a1->userObject;
-    if (v8)
-        *(void**)&v5->userObject = (*(void* (**)(void*))(*(char**)v8 + 8))(v8);
+    cloneHull->data = 0;
+    cloneHull->data = hkgpConvexHullImpl_clone(srcHull->data);
+    cloneHull->userData = srcHull->userData;
+    hkgpConvexHull__IUserObject* userObjRef = srcHull->userObject;
+    if (userObjRef)
+        *(void**)&cloneHull->userObject = (*(void* (**)(void*))(*(char**)userObjRef + 8))(userObjRef);
     else
-        v5->userObject = 0;
-    return v5;
+        cloneHull->userObject = 0;
+    return cloneHull;
 }

@@ -9,9 +9,9 @@ struct Struct_1405b81c0_a1 {
 };
 static_assert(sizeof(Struct_1405b81c0_a1) == 0x10, "Struct_1405b81c0_a1 layout");
 }
-extern "C" long long sub_1405b81c0(Struct_1405b81c0_a1* a1, unsigned int* a2) {
+extern "C" long long sub_1405b81c0(Struct_1405b81c0_a1* callable /* src: GUESS (low) */, unsigned int* keyArg /* src: GUESS (low) */) {
     try {
-        return (*(long long (**)(unsigned int))a1->unk08)(*a2);
+        return (*(long long (**)(unsigned int))callable->unk08)(*keyArg);
     } catch (...) {
         throw;
     }

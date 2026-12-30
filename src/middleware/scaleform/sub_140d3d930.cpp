@@ -27,13 +27,13 @@ static_assert(sizeof(Struct_140d3d930_a1) == 0x30, "Struct_140d3d930_a1 layout")
 }
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 
-extern "C" char* sub_140d3d930(Struct_140d3d930_a1* a1) {
-    a1->passes = 0x40A00000u;
-    a1->blurY = 0;
-    a1->offsetX = 0x40A00000u;
-    *(unsigned long long*)((Struct_140d3d930_a1_2*)a1)->unk14 = 1ULL;
-    a1->color2 = 0;
-    a1->unk28 = 0x3F800000u;
-    GRenderer_Cxform_ctor((char*)&a1->unk2C);
-    return (char*)a1;
+extern "C" char* sub_140d3d930(Struct_140d3d930_a1* colorXform /* src: GUESS (medium) */) {
+    colorXform->passes = 0x40A00000u;
+    colorXform->blurY = 0;
+    colorXform->offsetX = 0x40A00000u;
+    *(unsigned long long*)((Struct_140d3d930_a1_2*)colorXform)->unk14 = 1ULL;
+    colorXform->color2 = 0;
+    colorXform->unk28 = 0x3F800000u;
+    GRenderer_Cxform_ctor((char*)&colorXform->unk2C);
+    return (char*)colorXform;
 }

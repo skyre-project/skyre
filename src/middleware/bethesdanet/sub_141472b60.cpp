@@ -20,10 +20,10 @@ __forceinline void release_slots(long long* a1, int idx) {
 }
 }
 
-extern "C" void sub_141472b60(long long* a1) {
-    if (!a1)
+extern "C" void sub_141472b60(long long* self /* src: GUESS (high) */) {
+    if (!self)
         return;
-    release_slots(a1, 0x3D);
-    release_slots(a1, 0xD);
-    release_slots(a1, 1);
+    release_slots(self, 0x3D);
+    release_slots(self, 0xD);
+    release_slots(self, 1);
 }

@@ -63,7 +63,7 @@ static_assert(sizeof(Struct_1411298a0_a3) == 0x10, "Struct_1411298a0_a3 layout")
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
-extern "C" Struct_1411297d0* hkpMoppDefaultSplitter_createTerminal(hkpMoppDefaultSplitter* self, void* a2, char* extents);
+extern "C" Struct_1411297d0* hkpMoppDefaultSplitter_createTerminal(hkpMoppDefaultSplitter* self, void* parentNode, char* extents);
 extern "C" __int64 hkpMoppDefaultSplitter_calculateMaxMinId(hkpMoppDefaultSplitter* self, unsigned int** primitives, unsigned int* extents);  // 14112abc0
 
 extern "C" char* hkpMoppDefaultSplitter_newInternalNode(char* splitter);  // 141129770
@@ -74,7 +74,7 @@ extern "C" void hkpMoppDefaultSplitter_partitionPrimitives(char* self, char* set
 
 extern "C" void* DAT_14325a898;
 
-extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* src: GUESS (medium) */, Struct_1411297d0* a2, Struct_1411298a0_a3* extents /* src: GUESS (medium) */, int a4, int a5) {
+extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* src: GUESS (medium) */, Struct_1411297d0* parentNode /* src: GUESS (low) */, Struct_1411298a0_a3* extents /* src: GUESS (medium) */, int sideFlag /* src: GUESS (low) */, int recDepth /* src: GUESS (low) */) {
     int i;
     char* v31_ptr;
     char* lastPlane;
@@ -91,7 +91,7 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
             (*(void(__fastcall**)(void*, void*, char*, int))(*(char**)cb + 0x28))(
                 cb, splitter->unk58, (char*)splitter, 0x800);
         }
-        return hkpMoppDefaultSplitter_createTerminal(splitter, a2, (char*)extents);
+        return hkpMoppDefaultSplitter_createTerminal(splitter, parentNode, (char*)extents);
     }
 
     if (cfg->unk14 != 0 && splitter->unk28 == 0) {
@@ -102,20 +102,20 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
 
     Struct_1411297d0* node = (Struct_1411297d0*)hkpMoppDefaultSplitter_newInternalNode((char*)splitter);
     node->unk90 = extents->unk08;
-    node->unk00 = a2;
-    if (a2) {
-        if (a4 == 0)
-            a2->unk80 = node;
+    node->unk00 = parentNode;
+    if (parentNode) {
+        if (sideFlag == 0)
+            parentNode->unk80 = node;
         else
-            a2->unk88 = node;
-        _mm_storeu_ps((float*)((Struct_1411298a0_node*)node)->unk10, _mm_loadu_ps((const float*)((Struct_1411298a0_node*)a2)->unk10));
-        node->unk20 = a2->unk20;
+            parentNode->unk88 = node;
+        _mm_storeu_ps((float*)((Struct_1411298a0_node*)node)->unk10, _mm_loadu_ps((const float*)((Struct_1411298a0_node*)parentNode)->unk10));
+        node->unk20 = parentNode->unk20;
     } else {
         splitter->unk58 = node;
     }
 
     lastPlane = nullptr;
-    hkpMoppDefaultSplitter_rankSplitAxes((char*)splitter, a2, axes, ostream);
+    hkpMoppDefaultSplitter_rankSplitAxes((char*)splitter, parentNode, axes, ostream);
 
     i = 0;
     int curIdx = 0;
@@ -137,7 +137,7 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
             hkAlgorithm_quickSortRecursive_2a7b0(extents->unk00, 0, count - 1, flagZero);
 
         lastPlane = (char*)plane;
-        hkpMoppDefaultSplitter_findBestSplitPosition((char*)splitter, (char*)node, (char*)plane, (char*)extents, nodeSlot, a5);
+        hkpMoppDefaultSplitter_findBestSplitPosition((char*)splitter, (char*)node, (char*)plane, (char*)extents, nodeSlot, recDepth);
 
         if (node->unk68 == nullptr) {
             hkErrStream_ctor(ostream, errBuf, 0x200);
@@ -179,7 +179,7 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
                 hkAlgorithm_quickSortRecursive_2a7b0(extents->unk00, 0, count - 1, flagThree);
 
             lastPlane = (char*)plane;
-            hkpMoppDefaultSplitter_findBestSplitPosition((char*)splitter, (char*)node, (char*)plane, (char*)extents, &v31_ptr, a5);
+            hkpMoppDefaultSplitter_findBestSplitPosition((char*)splitter, (char*)node, (char*)plane, (char*)extents, &v31_ptr, recDepth);
 
             int nextI = i + 1;
             offset += 0x20;
@@ -199,7 +199,7 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
     }
 
     {
-        int depth = a5;
+        int depth = recDepth;
         hkpMoppDefaultSplitter_partitionPrimitives((char*)splitter, (char*)extents, (char*)node, depth, leftSet, rightSet);
         ++depth;
         node->unk88 = sub_1411298a0(splitter, node, (Struct_1411298a0_a3*)rightSet, 1, depth);

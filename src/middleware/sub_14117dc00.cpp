@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_14117dc00_a1) == 0xD0, "Struct_14117dc00_a1 layout")
 extern "C" unsigned long long GHeapPT_AllocEngine_GetFootprint(char* a);  // 141193f30
 extern "C" unsigned long long GHeapAllocEngine_SetLimit(char* a, unsigned long long b);  // 141194450
 
-extern "C" void sub_14117dc00(Struct_14117dc00_a1* a1, unsigned long long a2) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&a1->unk98);
-    if (a2 < a1->unk60 && a2 < GHeapPT_AllocEngine_GetFootprint((char*)a1->pEngine))
-        a2 = GHeapPT_AllocEngine_GetFootprint((char*)a1->pEngine);
-    a1->unk60 = GHeapAllocEngine_SetLimit((char*)a1->pEngine, a2);
-    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unk98);
+extern "C" void sub_14117dc00(Struct_14117dc00_a1* heap /* src: GUESS (medium) */, unsigned long long limit /* src: GUESS (medium) */) {
+    EnterCriticalSection((LPCRITICAL_SECTION)&heap->unk98);
+    if (limit < heap->unk60 && limit < GHeapPT_AllocEngine_GetFootprint((char*)heap->pEngine))
+        limit = GHeapPT_AllocEngine_GetFootprint((char*)heap->pEngine);
+    heap->unk60 = GHeapAllocEngine_SetLimit((char*)heap->pEngine, limit);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&heap->unk98);
 }

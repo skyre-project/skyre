@@ -28,13 +28,13 @@ struct Struct_1410d8a10_a2 {
 static_assert(sizeof(Struct_1410d8a10_a2) == 0x18, "Struct_1410d8a10_a2 layout");
 }
 // sub_1410d8a10: index of the largest |a[i]|*scale above a threshold (-1 if none)
-extern "C" int sub_1410d8a10(float scale, Struct_1410d8a10_a2* a2, const float* a3, int count, char*** a5) {
-    char* body = (char*)a2->unk00;
-    char* tbl = **a5;
-    float best = ((Struct_1410d8a10_tbl_el*)((Struct_1410d8a10_tbl_h*)tbl)->unk2784)[(long long)(signed char)body[0x38]].unk00 * a2->unk10;
+extern "C" int sub_1410d8a10(float scale, Struct_1410d8a10_a2* bodyInfo /* src: GUESS (medium) */, const float* velocities /* src: GUESS (medium) */, int count, char*** tableRef /* src: GUESS (medium) */) {
+    char* body = (char*)bodyInfo->unk00;
+    char* tbl = **tableRef;
+    float best = ((Struct_1410d8a10_tbl_el*)((Struct_1410d8a10_tbl_h*)tbl)->unk2784)[(long long)(signed char)body[0x38]].unk00 * bodyInfo->unk10;
     int idx = -1;
     for (int i = 0; i < count; ++i) {
-        float v = fabsf(a3[i]) * scale;
+        float v = fabsf(velocities[i]) * scale;
         if (v > best) {
             best = v;
             idx = i;

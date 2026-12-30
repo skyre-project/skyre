@@ -64,15 +64,15 @@ __forceinline void Skip2(GFxStream* s) {
 
 }  // namespace
 
-extern "C" void sub_140ddb830(GFxLoadProcess* a1) {
-    GFxStream* s = (GFxStream*)a1->pAltStream;
+extern "C" void sub_140ddb830(GFxLoadProcess* loadProcess /* src: GUESS (medium) */) {
+    GFxStream* s = (GFxStream*)loadProcess->pAltStream;
     if (!s) {
-        s = (GFxStream*)&a1->ProcessInfo_Stream___vftable;
+        s = (GFxStream*)&loadProcess->ProcessInfo_Stream___vftable;
     }
     for (int i = 0; i < 4; ++i) {
-        GFxStream* s2 = (GFxStream*)a1->pAltStream;
+        GFxStream* s2 = (GFxStream*)loadProcess->pAltStream;
         if (!s2) {
-            s2 = (GFxStream*)&a1->ProcessInfo_Stream___vftable;
+            s2 = (GFxStream*)&loadProcess->ProcessInfo_Stream___vftable;
         }
         if (ReadU16(s2) != 0) {
             GFxStream_ReadUInt((char*)s, 2);

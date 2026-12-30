@@ -41,24 +41,24 @@ extern "C" void GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* self);  // 140d
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" char GRefCountNTSImpl_Release(void* self);  // 140cf3270
 
-extern "C" char sub_140d5aad0(Struct_140d5aad0_a1* a1) {
+extern "C" char sub_140d5aad0(Struct_140d5aad0_a1* self /* src: GUESS (medium) */) {
     char v;
-    GArray_GASValue_2_GArrayDefaultPolicy_dtor(&a1->FunctionParams);
-    v = a1->unk40;
+    GArray_GASValue_2_GArrayDefaultPolicy_dtor(&self->FunctionParams);
+    v = self->unk40;
     if ((v & 2) == 0) {
-        Struct_140d5aad0_o* o = (Struct_140d5aad0_o*)a1->unk30;
+        Struct_140d5aad0_o* o = (Struct_140d5aad0_o*)self->unk30;
         if (o) {
             int rc = o->unk10;
             if ((rc & 0x3ffffff) != 0) {
                 o->unk10 = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)o);
-                v = a1->unk40;
+                v = self->unk40;
             }
         }
     }
-    a1->unk30 = 0;
-    if ((a1->unk40 & 1) == 0) {
-        Struct_140d5aad0_p* p = (Struct_140d5aad0_p*)a1->unk38;
+    self->unk30 = 0;
+    if ((self->unk40 & 1) == 0) {
+        Struct_140d5aad0_p* p = (Struct_140d5aad0_p*)self->unk38;
         if (p) {
             int rc = p->unk10;
             if ((rc & 0x3ffffff) != 0) {
@@ -67,10 +67,10 @@ extern "C" char sub_140d5aad0(Struct_140d5aad0_a1* a1) {
             }
         }
     }
-    a1->unk38 = 0;
-    if (a1->pActionBuffer)
-        v = GRefCountNTSImpl_Release(a1->pActionBuffer);
-    if (a1->pCharacter)
-        v = GRefCountNTSImpl_Release(a1->pCharacter);
+    self->unk38 = 0;
+    if (self->pActionBuffer)
+        v = GRefCountNTSImpl_Release(self->pActionBuffer);
+    if (self->pCharacter)
+        v = GRefCountNTSImpl_Release(self->pCharacter);
     return v;
 }

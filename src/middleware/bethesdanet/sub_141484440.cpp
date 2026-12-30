@@ -36,17 +36,17 @@ struct CallbackPair {
 };
 }  // namespace
 
-extern "C" void sub_141484440(Struct_141484440_a1* a1) {
-    if (a1->unk11) {
-        if (!(uint8_t)bnet_AsyncOperationProxy_IsPending((char*)&a1->unk10A8)) {
-            if (a1->unk1098 != 0) {
-                a1->unk38 = a1->unk08;
+extern "C" void sub_141484440(Struct_141484440_a1* self /* src: GUESS (medium) */) {
+    if (self->unk11) {
+        if (!(uint8_t)bnet_AsyncOperationProxy_IsPending((char*)&self->unk10A8)) {
+            if (self->unk1098 != 0) {
+                self->unk38 = self->unk08;
                 CallbackPair pair;
-                pair.ptr = a1->unk1098;
-                pair.deleter = (void (*)(long long))a1->unk10A0;
-                a1->unk1098 = 0;
-                a1->unk10A0 = 0;
-                bnet_JobQueueSet_Push_dd9e0((char**)&a1->unk1090, &pair.ptr);
+                pair.ptr = self->unk1098;
+                pair.deleter = (void (*)(long long))self->unk10A0;
+                self->unk1098 = 0;
+                self->unk10A0 = 0;
+                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk1090, &pair.ptr);
             }
         }
     }

@@ -12,28 +12,29 @@ static_assert(sizeof(Struct_141416240_v4) == 0x10, "Struct_141416240_v4 layout")
 }
 extern "C" void* crt_memset(void*, int, unsigned __int64);  // 1415a97f8
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64* sub_141416240(__int64 unusedArg /* src: GUESS (low) */, __int64* a2, __int64 count /* src: GUESS (low) */) {
     Struct_141416240_v4* cursor = (Struct_141416240_v4*)a2;
-    char* v5 = (char*)(a2 + 0xC);
+    char* fieldPtr = (char*)(a2 + 0xC);
     __int64 n = count;
     if (n) {
         do {
             crt_memset(cursor->unk08, 0, 0xA8);
             *(__int64*)cursor = 0;
-            *(__int64*)(v5 - 0x58) = 0;
-            *(__int64*)(v5 - 0x50) = 0;
-            *(__int64*)(v5 - 0x48) = 0;
-            *(char*)(v5 - 0x40) = 0;
-            v5 += 0xB0;
+            *(__int64*)(fieldPtr - 0x58) = 0;
+            *(__int64*)(fieldPtr - 0x50) = 0;
+            *(__int64*)(fieldPtr - 0x48) = 0;
+            *(char*)(fieldPtr - 0x40) = 0;
+            fieldPtr += 0xB0;
             __int64 bufferStart = *(__int64*)cursor;
             cursor += 11;
-            *(__int64*)(v5 - 0x108) = bufferStart;
-            *(__int64*)(v5 - 0xC8) = 0;
-            *(__int64*)(v5 - 0xC0) = 0;
-            *(__int64*)(v5 - 0xB8) = 0;
-            *(__int64*)(v5 - 0xB0) = 0;
-            *(char*)(v5 - 0xA8) = 0;
-            *(__int64*)(v5 - 0xC0) = *(__int64*)(v5 - 0xC8);
+            *(__int64*)(fieldPtr - 0x108) = bufferStart;
+            *(__int64*)(fieldPtr - 0xC8) = 0;
+            *(__int64*)(fieldPtr - 0xC0) = 0;
+            *(__int64*)(fieldPtr - 0xB8) = 0;
+            *(__int64*)(fieldPtr - 0xB0) = 0;
+            *(char*)(fieldPtr - 0xA8) = 0;
+            *(__int64*)(fieldPtr - 0xC0) = *(__int64*)(fieldPtr - 0xC8);
             --n;
         } while (n);
     }

@@ -62,7 +62,8 @@ struct ScopedDeleter {
 };
 }
 
-extern "C" long long* sub_14145bda0(long long* a1, Struct_14145bda0_a2* object /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_14145bda0(long long* dest /* src: GUESS (medium) */, Struct_14145bda0_a2* object /* src: GUESS (low) */) {
     Struct_14145bda0_v4* newCallback = (Struct_14145bda0_v4*)g_bnet_ModDetails_dtor_pItem(0x2C8);
     newCallback->unk00 = vtbl_141b1cad0;
     Struct_14145bda0_dst_sbo* dst_sbo = (Struct_14145bda0_dst_sbo*)&newCallback->unk08;
@@ -74,9 +75,9 @@ extern "C" long long* sub_14145bda0(long long* a1, Struct_14145bda0_a2* object /
         if (sourceCallable && sourceCallable == (long long)(src_sbo + 2)) {
             {
                 ScopedDeleter tmp;
-                long long* v7 = (*(long long* (**)(long long, ScopedDeleter*, char*, unsigned int))(*(long long*)sourceCallable + 0x18))(
+                long long* cloned = (*(long long* (**)(long long, ScopedDeleter*, char*, unsigned int))(*(long long*)sourceCallable + 0x18))(
                     sourceCallable, &tmp, (char*)&dst_sbo->unk10, 0x60);
-                bnet_OwnedPointer_assign_628e0((long long*)dst_sbo, v7);
+                bnet_OwnedPointer_assign_628e0((long long*)dst_sbo, cloned);
             }
             *(volatile long long*)&src_sbo[0];
             void (*function)(long long) = (void (*)(long long))src_sbo[1];
@@ -98,7 +99,7 @@ extern "C" long long* sub_14145bda0(long long* a1, Struct_14145bda0_a2* object /
     newCallback->unk2B8 = object->unk2B8;
     newCallback->unk2C0 = object->unk2C0;
     newCallback->unk00 = vtbl_141b1cae8;
-    a1[0] = (long long)newCallback;
-    a1[1] = (long long)&bnet_DeleteObject_5cbf0;
-    return a1;
+    dest[0] = (long long)newCallback;
+    dest[1] = (long long)&bnet_DeleteObject_5cbf0;
+    return dest;
 }

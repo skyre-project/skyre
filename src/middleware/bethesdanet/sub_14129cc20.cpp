@@ -53,7 +53,7 @@ extern "C" bool BSFixedString_EqualsNoCase(const char** a, const char* b);  // 1
 extern "C" int BSPlatform_GetPlatformKind();  // 1412b4b50
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSPlatform_CategoryEntry_ParseJson(char* a1, const char* a2);  // 14129c4c0
+extern "C" void BSPlatform_CategoryEntry_ParseJson(char* self, const char* jsonText);  // 14129c4c0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned BSPlatform_GetBNetResultFromError(long long key);  // 1412b4840
 
@@ -84,22 +84,22 @@ inline const char* str3(char* rec) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_14129cc20(char** a1, char** a2) {
-    long long key = (long long)a2[3];
-    BSPlatform_LogOperationResult_Stripped(a2[0], (void*)key, a2 + 4);
+extern "C" void* sub_14129cc20(char** catalog /* src: GUESS (low) */, char** response /* src: GUESS (low) */) {
+    long long key = (long long)response[3];
+    BSPlatform_LogOperationResult_Stripped(response[0], (void*)key, response + 4);
     if (!key) {
-        char** listData = (char**)a2[1];
+        char** listData = (char**)response[1];
         if (listData) {
             char* rec = listData[0];
             if (rec != listData[0] + 0xCF8 * (((long long)(listData[1] - listData[0])) / 0xCF8)) {
                 do {
-                    const char* v8 = str1(rec);
+                    const char* entryName = str1(rec);
                     unsigned index = 0;
                     Struct_14129cc20_v10* object = 0;
                     bool matched = false;
                     for (;;) {
                         object = (Struct_14129cc20_v10*)(g_BSPlatform_CuratedListIds + 0x10ull * index);
-                        if (BSFixedString_EqualsNoCase((const char**)object, v8)) {
+                        if (BSFixedString_EqualsNoCase((const char**)object, entryName)) {
                             matched = true;
                             break;
                         }
@@ -107,7 +107,7 @@ extern "C" void* sub_14129cc20(char** a1, char** a2) {
                             unsigned innerIndex = 0;
                             for (;;) {
                                 object = (Struct_14129cc20_v10*)(g_BSPlatform_MarketplaceCuratedListIds + 0x10ull * innerIndex);
-                                if (BSFixedString_EqualsNoCase((const char**)object, v8)) {
+                                if (BSFixedString_EqualsNoCase((const char**)object, entryName)) {
                                     matched = true;
                                     break;
                                 }
@@ -125,36 +125,36 @@ extern "C" void* sub_14129cc20(char** a1, char** a2) {
                     if (create) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                        Struct_14129cc20_v14* v14 = (Struct_14129cc20_v14*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x20, 0, false);
-                        if (v14) {
-                            BSFixedString_ctor_b0f90((char**)v14, str2(rec));
+                        Struct_14129cc20_v14* entryBlock = (Struct_14129cc20_v14*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+                        if (entryBlock) {
+                            BSFixedString_ctor_b0f90((char**)entryBlock, str2(rec));
                             const char* s3 = str3(rec);
-                            BSFixedString_ctor_b0f90((char**)&v14->unk08, str1(rec));
-                            BSFixedString_ctor_b0f90((char**)&v14->unk10, s3);
-                            v14->unk18 = 0;
-                            BSPlatform_CategoryEntry_ParseJson((char*)v14, str2(rec));
+                            BSFixedString_ctor_b0f90((char**)&entryBlock->unk08, str1(rec));
+                            BSFixedString_ctor_b0f90((char**)&entryBlock->unk10, s3);
+                            entryBlock->unk18 = 0;
+                            BSPlatform_CategoryEntry_ParseJson((char*)entryBlock, str2(rec));
                         } else {
-                            v14 = 0;
+                            entryBlock = 0;
                         }
-                        Struct_14129cc20_v19* array = (Struct_14129cc20_v19*)(*a1 + 0x18);
+                        Struct_14129cc20_v19* array = (Struct_14129cc20_v19*)(*catalog + 0x18);
                         Functor f;
                         f.vt = vtbl_1417e16e8;
                         f.arr = (char*)array;
                         unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&array->unk10, &f, array->unk08, 8u);
                         f.vt = vtbl_1417e1408;
                         if (slotIndex != 0xFFFFFFFFu)
-                            *(char**)(*(char**)array + 8ull * slotIndex) = (char*)v14;
+                            *(char**)(*(char**)array + 8ull * slotIndex) = (char*)entryBlock;
                     }
                     rec += 0xCF8;
                 } while (rec != listData[0] + 0xCF8 * (((long long)(listData[1] - listData[0])) / 0xCF8));
             }
         }
     }
-    *(unsigned*)(*a1 + 0x10) = BSPlatform_GetBNetResultFromError(key);
-    *(long long*)(*a1 + 8) = -1;
-    void* result = a2[2];
+    *(unsigned*)(*catalog + 0x10) = BSPlatform_GetBNetResultFromError(key);
+    *(long long*)(*catalog + 8) = -1;
+    void* result = response[2];
     if (result)
-        result = ((void* (*)(void*))a2[2])(a2[1]);
-    a2[1] = 0;
+        result = ((void* (*)(void*))response[2])(response[1]);
+    response[1] = 0;
     return result;
 }

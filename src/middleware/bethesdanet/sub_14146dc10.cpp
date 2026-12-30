@@ -22,7 +22,7 @@ struct StrView {
 extern "C" void bnet_CriticalSection_Lock(void* cs);  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
 extern "C" void DestroyObject_6b6b0(void*** a);  // 14146b6b0
-extern "C" void* bnet_WebSocketJobFull_StartWriting(char* a1, void* a2, StrView* a3, unsigned char opcode, void* a5, long long* a6);  // 14146d930
+extern "C" void* bnet_WebSocketJobFull_StartWriting(char* self, void* out, StrView* view, unsigned char opcode, void* payload, long long* onDone);  // 14146d930
 
 extern "C" char off_141AE7B00[];
 extern "C" char off_141B1D960[];
@@ -83,11 +83,12 @@ struct DeleterGuard {
 
 }  // namespace
 
-extern "C" void* sub_14146dc10(Struct_14146dc10_a1* a1, void* a2, const __m128i* a3) {
-    CsGuard lock((char*)&a1->unk1A0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14146dc10(Struct_14146dc10_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, const __m128i* argument /* src: GUESS (medium) */) {
+    CsGuard lock((char*)&self->unk1A0);
 
     BigState st;
-    st.f08 = a1->unk180;
+    st.f08 = self->unk180;
     st.vtbl = off_141B1D960;
 
     DeleterGuard dg;
@@ -104,11 +105,11 @@ extern "C" void* sub_14146dc10(Struct_14146dc10_a1* a1, void* a2, const __m128i*
     st.f298 = 0;
     st.f2A0 = 0;
 
-    long long v10 = (long long)off_141AE7B00;
+    long long vtblRef = (long long)off_141AE7B00;
     StrView sv;
-    _mm_storeu_si128(&sv.val, _mm_loadu_si128(a3));
+    _mm_storeu_si128(&sv.val, _mm_loadu_si128(argument));
     uint64_t zero = 0;
 
-    bnet_WebSocketJobFull_StartWriting((char*)a1, a2, &sv, 0x0A, &zero, &v10);
-    return a2;
+    bnet_WebSocketJobFull_StartWriting((char*)self, out, &sv, 0x0A, &zero, &vtblRef);
+    return out;
 }

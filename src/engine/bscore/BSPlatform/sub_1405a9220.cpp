@@ -20,8 +20,8 @@ extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, vo
 extern "C" long long ReleaseSharedControlBlock_75800(void* self);  // 140575800
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" long long BNETRequester_StartRequest_f4380(void* self, unsigned int requestCode, const void* srcName, void* request);  // 1405f4380
-extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_552b0(char* self, char* a2, char* a3);  // 1412552b0
-extern "C" __int64 BSPlatform_BSBethesdaPlatform_UpdateContentPreference_55380(char* self, char* a2, char* a3);  // 141255380
+extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_552b0(char* self, char* a2, char* callbackHolder);  // 1412552b0
+extern "C" __int64 BSPlatform_BSBethesdaPlatform_UpdateContentPreference_55380(char* self, char* a2, char* callbackHolder);  // 141255380
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c

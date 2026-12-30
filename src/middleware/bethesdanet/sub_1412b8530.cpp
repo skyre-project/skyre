@@ -25,10 +25,10 @@ extern "C" void (*DAT_143356370)(void*);
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
 extern "C" long long bnet_FixedVector_push_back_b9310(long long* self, long long* item);  // 1412b9310
 extern "C" void DestroyObject_b9100(void* p);  // 1412b9100
-extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* filter, void* a3);  // 1412e5dd0
+extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* filter, void* factory);  // 1412e5dd0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" void* bnet_Buffer_dtor_81dd0(void** a1);  // 141281dd0
+extern "C" void* bnet_Buffer_dtor_81dd0(void** holder);  // 141281dd0
 extern "C" void* bnet_Buffer_Close_6ded0(void** self);  // 14126ded0
 extern "C" void* bnet_Buffer_Close_81e30(void** self);  // 141281e30
 extern "C" void* bnet_Buffer_Close_81c30(void** self);  // 141281c30
@@ -40,8 +40,8 @@ struct Z16 {
 };
 }
 
-extern "C" void sub_1412b8530(Struct_1412b8530_a1* a1) {
-    char* client = a1->unk00;
+extern "C" void sub_1412b8530(Struct_1412b8530_a1* self /* src: GUESS (medium) */) {
+    char* client = self->unk00;
     if (client && client[0xa]) {
         char fr[0xba0];
         long long four;
@@ -96,7 +96,7 @@ extern "C" void sub_1412b8530(Struct_1412b8530_a1* a1) {
         Q(F(-0x80)) = 0x2710;
         if (!B(F(-0x78)))
             B(F(-0x78)) = 1;
-        Q(F(0x5f0)) = (unsigned long long)a1;
+        Q(F(0x5f0)) = (unsigned long long)self;
         Q(F(0x5e8)) = (unsigned long long)vtbl_141add1c0;
         Q(F(0x5d8)) = (unsigned long long)F(0x5e8);
         Q(F(0x5e0)) = (unsigned long long)DestroyObject_b9100;
@@ -124,16 +124,16 @@ extern "C" void sub_1412b8530(Struct_1412b8530_a1* a1) {
             Q(F(0x5d8)) = 0;
         }
         unsigned long long id = Q(S(0x30));
-        a1->unk08 = id;
+        self->unk08 = id;
         if (id == 0xFFFFFFFFFFFFFFFFull) {
             long long ticks = crt_Xtime_get_ticks();
-            if (a1->unk88 < ticks) {
-                a1->unk88 = ticks + 0x5f5e100;
-                a1->unk08 = 0xFFFFFFFFFFFFFFFFull;
+            if (self->unk88 < ticks) {
+                self->unk88 = ticks + 0x5f5e100;
+                self->unk08 = 0xFFFFFFFFFFFFFFFFull;
             }
-            a1->unk10 = 2;
+            self->unk10 = 2;
         } else {
-            a1->unk10 = 0x2f;
+            self->unk10 = 0x2f;
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)id, "BSBlacklist--bnet::Mods::SearchDefaultContent", 0, 0);
         }
         std_shared_ptr_dtor_84e80((void**)S(0x38));
@@ -167,6 +167,6 @@ extern "C" void sub_1412b8530(Struct_1412b8530_a1* a1) {
         B(F(0x2a9)) = 0;
         bnet_SearchParams_Clear(S(0x50));
     } else {
-        a1->unk10 = 3;
+        self->unk10 = 3;
     }
 }

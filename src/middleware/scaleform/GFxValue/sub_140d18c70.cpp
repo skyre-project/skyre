@@ -9,6 +9,7 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" char* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d18c70(GASFnCall* fnCall) {
     if (fnCall->NArgs < 1) {
         GASValue* resultValue = fnCall->Result;
@@ -17,8 +18,8 @@ extern "C" void sub_140d18c70(GASFnCall* fnCall) {
         resultValue->T = 2;
         return;
     }
-    char* v4 = GASFnCall_Arg((char*)fnCall, 0);
-    double number = GASValue_ToNumber((Val*)v4, (char*)fnCall->Env);
+    char* argSlot = GASFnCall_Arg((char*)fnCall, 0);
+    double number = GASValue_ToNumber((Val*)argSlot, (char*)fnCall->Env);
     unsigned long long bits = *(unsigned long long*)&number;
     bool unk08 = ((bits & 0x7FF0000000000000ULL) == 0x7FF0000000000000ULL) &&
                  ((bits & 0xFFFFFFFFFFFFFULL) != 0);

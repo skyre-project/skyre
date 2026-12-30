@@ -37,9 +37,10 @@ __forceinline void visitBestInClass(char* o, void* arg) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140941f20(Struct_140941f20_a1* player /* src: GUESS (medium) */) {
     // retail +0x17: ONE GFxValue at rsp+0x38 {interface +0, type +8 = 2 (boolean), value +0x10 = 1}; the visitors
-    // overwrite it through &v9 and the tail releases it when the type became managed (0x40)
+    // overwrite it through &interfacePtr and the tail releases it when the type became managed (0x40)
     struct {
         void* v9;
         unsigned v10;
@@ -51,24 +52,24 @@ extern "C" void sub_140941f20(Struct_140941f20_a1* player /* src: GUESS (medium)
     gv.pad = 0;
     gv.v11 = 0;
     *(char*)&gv.v11 = 1;
-    void*& v9 = gv.v9;
+    void*& interfacePtr = gv.v9;
     unsigned& valueType = gv.v10;
     long long& pobj = gv.v11;
     char* unkB0 = (char*)player->unkB0;
-    if (unkB0) visitBestInClass(unkB0, &v9);
+    if (unkB0) visitBestInClass(unkB0, &interfacePtr);
     char* unkB8 = (char*)player->unkB8;
-    if (unkB8) visitBestInClass(unkB8, &v9);
+    if (unkB8) visitBestInClass(unkB8, &interfacePtr);
     char* unkC0 = (char*)player->unkC0;
-    if (unkC0) visitBestInClass(unkC0, &v9);
+    if (unkC0) visitBestInClass(unkC0, &interfacePtr);
     char* unk1C8 = (char*)player->unk1C8;
-    if (unk1C8) visitBestInClass(unk1C8, &v9);
+    if (unk1C8) visitBestInClass(unk1C8, &interfacePtr);
     char* unkC8 = (char*)&player->unkC8;
     int remaining = 0x20;
     do {
-        if (*(void**)unkC8) visitBestInClass(*(char**)unkC8, &v9);
+        if (*(void**)unkC8) visitBestInClass(*(char**)unkC8, &interfacePtr);
         unkC8 += 8;
         --remaining;
     } while (remaining);
     if (valueType & 0x40)
-        GFxValue_ObjectInterface_ObjectRelease(v9, (char*)&v9, (int*)pobj);
+        GFxValue_ObjectInterface_ObjectRelease(interfacePtr, (char*)&interfacePtr, (int*)pobj);
 }

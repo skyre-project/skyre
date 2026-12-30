@@ -24,17 +24,18 @@ static_assert(sizeof(Struct_140da0630_v6) == 0x70, "Struct_140da0630_v6 layout")
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned char* GASFnCall_Arg(char* self, int v);  // 140d0c7f0
-extern "C" GFxASCharacter* GASEnvironment_FindTargetByValue(void* self, unsigned char* value, void* pfmt, void* a4);  // 140d24e70
+extern "C" GFxASCharacter* GASEnvironment_FindTargetByValue(void* self, unsigned char* value, void* pfmt, void* errorExtra);  // 140d24e70
 extern "C" void* GRefCountWeakSupportImpl_CreateWeakProxy(char* self);  // 140cf31f0
 extern "C" void** GASColorObject_ctor(void** self, char* ctx, void* a3);  // 140d9ff50
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da0630(GASFnCall* fnCall) {
     char* target = 0;
     if (fnCall->NArgs >= 1) {
-        unsigned char* v3 = GASFnCall_Arg((char*)fnCall, 0);
-        target = (char*)((long long (*)(void*, unsigned char*))GASEnvironment_FindTargetByValue)(fnCall->Env, v3);
+        unsigned char* argValue = GASFnCall_Arg((char*)fnCall, 0);
+        target = (char*)((long long (*)(void*, unsigned char*))GASEnvironment_FindTargetByValue)(fnCall->Env, argValue);
     }
     GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
     Struct_140da0630_v6* colorObject;

@@ -9,7 +9,7 @@ struct Struct_140cf96c0_self_h {
     unsigned char unk60[0x8];  // 60
 };
 }
-extern "C" bool sub_140cf96c0(char* self, int idx, unsigned int a3, void* a4) {
+extern "C" bool sub_140cf96c0(char* self, int idx, unsigned int buttonId /* src: GUESS (medium) */, void* nameBuffer /* src: GUESS (medium) */) {
     BSIInputDevice* v = ((BSIInputDevice**)((Struct_140cf96c0_self_h*)self)->unk60)[(__int64)idx];
-    return v && v->GetButtonNameFromID(a3, a4);
+    return v && v->GetButtonNameFromID(buttonId, nameBuffer);
 }

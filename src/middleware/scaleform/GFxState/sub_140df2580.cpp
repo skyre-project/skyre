@@ -18,14 +18,14 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" char DAT_141a3bce0[];
 extern "C" char DAT_141a2a6e0[];
 
-extern "C" void* sub_140df2580(GFxLoader* a1) {
-    (*(void**)a1) = GFxLoader_vftable;
-    GFxLoaderImpl* impl = a1->pImpl;
+extern "C" void* sub_140df2580(GFxLoader* self /* src: GUESS (high) */) {
+    (*(void**)self) = GFxLoader_vftable;
+    GFxLoaderImpl* impl = self->pImpl;
     if (impl)
         RefCountImpl_Release(impl);
-    GFxResourceLib* lib = a1->pStrongResourceLib;
+    GFxResourceLib* lib = self->pStrongResourceLib;
     if (lib)
         RefCountImpl_Release(lib);
-    (*(void**)a1) = GFxStateBag_vftable;
+    (*(void**)self) = GFxStateBag_vftable;
     return GFxStateBag_vftable;
 }

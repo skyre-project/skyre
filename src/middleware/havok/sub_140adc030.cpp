@@ -13,8 +13,8 @@ struct Struct_140adc030_a3 {
 static_assert(sizeof(Struct_140adc030_a3) == 0x50, "Struct_140adc030_a3 layout");
 }
 
-extern "C" uint64_t sub_140adc030(hkbGenerator* a1, void* a2, Struct_140adc030_a3* a3) {
-    a3->unk48 = 0x3F800000ULL;
-    a3->unk40 = 0;
+extern "C" uint64_t sub_140adc030(hkbGenerator* a1, void* a2, Struct_140adc030_a3* result /* src: GUESS (high) */) {
+    result->unk48 = 0x3F800000ULL;
+    result->unk40 = 0;
     return 0;
 }

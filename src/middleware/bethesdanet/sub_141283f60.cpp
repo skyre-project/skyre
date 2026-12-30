@@ -41,10 +41,10 @@ struct FunctorArg {
 };
 }  // namespace
 
-extern "C" void** sub_141283f60(char* a1, void** out /* src: GUESS (medium) */, char* a3, unsigned long long a4) {
-    FunctorArg arg(a1);
+extern "C" void** sub_141283f60(char* owner /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, char* source /* src: GUESS (low) */, unsigned long long roomSize /* src: GUESS (low) */) {
+    FunctorArg arg(owner);
     TempResult tmp;
-    void** res = bnet_std_Functional_ctor_7f6b0((void**)&tmp, (char*)&arg, a3, a4);
+    void** res = bnet_std_Functional_ctor_7f6b0((void**)&tmp, (char*)&arg, source, roomSize);
     out[0] = res[0];
     out[1] = res[1];
     res[0] = nullptr;

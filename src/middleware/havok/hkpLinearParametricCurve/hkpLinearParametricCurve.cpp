@@ -13,7 +13,7 @@ struct Struct_140b728c0_this {
 };
 }
 extern "C" __m128 DAT_14183dd50;
-extern "C" unsigned int hkMath_hkFloatToInt(float a1);  // 140aabd30
+extern "C" unsigned int hkMath_hkFloatToInt(float floatIn);  // 140aabd30
 namespace {
 
 __forceinline float Dot3(__m128 a, __m128 b) {
@@ -99,41 +99,43 @@ struct PathObj {
 }
 
 // sub_140b72810  name: hkpLinearParametricCurve::getPoint  // src: HAVOK_SDK (vtable slot 0x3 of hkpLinearParametricCurve, declared by hkpParametricCurve: void getPoint(float t, void* pointOnPathOut))
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b72810: interpolates 4D vector from array at +0x30 given float parameter
-void hkpLinearParametricCurve::getPoint(float a2, void* a3__p) {
+void hkpLinearParametricCurve::getPoint(float curveParam /* src: GUESS (high) */, void* a3__p) {
     SKD_FN(140b72810);
-    __m128* a3 = (__m128*)a3__p;
+    __m128* pointOut = (__m128*)a3__p;
     int idx;
-    if (a2 >= 0.0f) {
-        idx = hkMath_hkFloatToInt(a2);
+    if (curveParam >= 0.0f) {
+        idx = hkMath_hkFloatToInt(curveParam);
     } else {
         idx = 0;
     }
 
     int nextIdx = idx + 1;
-    __m128 frac = _mm_set_ss(a2 - (float)idx);
+    __m128 frac = _mm_set_ss(curveParam - (float)idx);
     __m128 weight = _mm_shuffle_ps(frac, frac, 0);
 
     if (nextIdx < this->points.size) {
         __m128* arr = (__m128*)this->points.data;
         __m128 invWeight = _mm_sub_ps(kVec4_1_copy2, weight);
-        __m128 v0 = _mm_mul_ps(invWeight, arr[idx]);
-        __m128 v1 = _mm_mul_ps(arr[nextIdx], weight);
-        *a3 = _mm_add_ps(v0, v1);
+        __m128 leftTerm = _mm_mul_ps(invWeight, arr[idx]);
+        __m128 rightTerm = _mm_mul_ps(arr[nextIdx], weight);
+        *pointOut = _mm_add_ps(leftTerm, rightTerm);
     } else {
         __m128* arr = (__m128*)this->points.data;
-        *a3 = arr[idx];
+        *pointOut = arr[idx];
     }
 }
 
 // sub_140b728c0  name: hkpLinearParametricCurve::getNearestPoint  // src: HAVOK_SDK (vtable slot 0x4 of hkpLinearParametricCurve, declared by hkpParametricCurve: float getNearestPoint(float t, void* nearPoint, void* pointOnPathOut))
-// sub_140b728c0: projects a 3D point onto a polyline starting near parameter a2 and interpolates the closest point.
-float hkpLinearParametricCurve::getNearestPoint(float a2, void* a3__p, void* a4__p) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140b728c0: projects a 3D point onto a polyline starting near parameter searchT and interpolates the closest point.
+float hkpLinearParametricCurve::getNearestPoint(float searchT /* src: GUESS (medium) */, void* a3__p, void* a4__p) {
     SKD_FN(140b728c0);
-    __m128* a3 = (__m128*)a3__p;
-    __m128* a4 = (__m128*)a4__p;
+    __m128* targetPoint = (__m128*)a3__p;
+    __m128* pointOut = (__m128*)a4__p;
     __m128 zero = _mm_setzero_ps();
-    float clamped_a2 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a2), zero));
+    float clamped_a2 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(searchT), zero));
     int idx0 = hkMath_hkFloatToInt(clamped_a2);
 
     int count = this->points.size;
@@ -145,15 +147,15 @@ float hkpLinearParametricCurve::getNearestPoint(float a2, void* a3__p, void* a4_
 
     __m128* pts = (__m128*)this->points.data;
     int idx2 = idx1 + 1;
-    __m128 target = *a3;
-    __m128* p1 = pts + idx1;
-    __m128* p0 = pts + idx0;
+    __m128 target = *targetPoint;
+    __m128* segEnd = pts + idx1;
+    __m128* segStart = pts + idx0;
 
     float t;
     for (;;) {
-        __m128 v_p1 = *p1;
-        __m128 diff0 = _mm_sub_ps(target, *p0);
-        __m128 seg = _mm_sub_ps(v_p1, *p0);
+        __m128 v_p1 = *segEnd;
+        __m128 diff0 = _mm_sub_ps(target, *segStart);
+        __m128 seg = _mm_sub_ps(v_p1, *segStart);
 
         volatile float num_slot = Dot3(diff0, seg);
         float num = num_slot;
@@ -165,10 +167,10 @@ float hkpLinearParametricCurve::getNearestPoint(float a2, void* a3__p, void* a4_
                 break;
             }
             --idx0;
-            --p0;
+            --segStart;
             --idx1;
             --idx2;
-            --p1;
+            --segEnd;
             continue;
         }
 
@@ -178,13 +180,13 @@ float hkpLinearParametricCurve::getNearestPoint(float a2, void* a3__p, void* a4_
             break;
         }
 
-        __m128 v_p2 = p1[1];
-        ++p1;
+        __m128 v_p2 = segEnd[1];
+        ++segEnd;
         __m128 seg2 = _mm_sub_ps(v_p2, v_p1);
         volatile float dot2_slot = Dot3(seg2, diff1);
         if (dot2_slot > 0.0f) {
             ++idx0;
-            ++p0;
+            ++segStart;
             ++idx1;
             ++idx2;
             continue;
@@ -229,7 +231,7 @@ float hkpLinearParametricCurve::getNearestPoint(float a2, void* a3__p, void* a4_
     float param = (float)idx0 + t;
     __m128 t_vec = _mm_shuffle_ps(_mm_set_ss(t), _mm_set_ss(t), 0x00);
     __m128 one_minus_t = _mm_sub_ps(kVec4_1_copy2, t_vec);
-    *a4 = _mm_add_ps(_mm_mul_ps(one_minus_t, pts[idx0]), _mm_mul_ps(pts[idx1], t_vec));
+    *pointOut = _mm_add_ps(_mm_mul_ps(one_minus_t, pts[idx0]), _mm_mul_ps(pts[idx1], t_vec));
 
     if ((uint8_t)this->closedLoop != 0) {
         float max_idx = this->points.size - 1;
@@ -237,12 +239,12 @@ float hkpLinearParametricCurve::getNearestPoint(float a2, void* a3__p, void* a4_
         if (param < 0.25f) {
             float wrapped = max_idx - (1.0f - param);
             VFunc4 fn = *(VFunc4*)&((Struct_140b728c0_this*)(*(char**)this))->unk20[0];
-            return fn(this, wrapped, a3, a4);
+            return fn(this, wrapped, targetPoint, pointOut);
         }
         if (param > max_idx - 0.25f) {
             float wrapped = 1.0f - (max_idx - param);
             VFunc4 fn = *(VFunc4*)&((Struct_140b728c0_this*)(*(char**)this))->unk20[0];
-            return fn(this, wrapped, a3, a4);
+            return fn(this, wrapped, targetPoint, pointOut);
         }
     }
 
@@ -250,10 +252,11 @@ float hkpLinearParametricCurve::getNearestPoint(float a2, void* a3__p, void* a4_
 }
 
 // sub_140b72c50  name: hkpLinearParametricCurve::getTangent  // src: HAVOK_SDK (vtable slot 0x5 of hkpLinearParametricCurve, declared by hkpParametricCurve: void getTangent(float t, void* tangentOut))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b72c50: computes smoothed normalized segment tangent along a 3D point array
 void hkpLinearParametricCurve::getTangent(float t /* name src: FO4_PDB */, void* a3__p) {
     SKD_FN(140b72c50);
-    __m128* a3 = (__m128*)a3__p;
+    __m128* tangentOut = (__m128*)a3__p;
     float radius = this->smoothingFactor;
     float invRadius = 1.0f / radius;
     int idx0 = hkMath_hkFloatToInt(t);
@@ -274,7 +277,7 @@ void hkpLinearParametricCurve::getTangent(float t /* name src: FO4_PDB */, void*
     __m128 diff = _mm_sub_ps(pts[idx1], pts[idx0]);
     __m128 dir = NormalizeVec3(diff);
     float dist0 = t - (float)idx0;
-    *a3 = dir;
+    *tangentOut = dir;
 
     if (dist0 < radius && idx0 > 0) {
         --idx1;
@@ -287,8 +290,8 @@ void hkpLinearParametricCurve::getTangent(float t /* name src: FO4_PDB */, void*
         wVec = _mm_shuffle_ps(wVec, wVec, 0x00);
 
         __m128 oneMinusW = _mm_sub_ps(kVec4_1_copy2, wVec);
-        __m128 blended = _mm_add_ps(_mm_mul_ps(prevDir, wVec), _mm_mul_ps(oneMinusW, *a3));
-        *a3 = NormalizeVec3(blended);
+        __m128 blended = _mm_add_ps(_mm_mul_ps(prevDir, wVec), _mm_mul_ps(oneMinusW, *tangentOut));
+        *tangentOut = NormalizeVec3(blended);
     }
 
     float dist1 = (float)idx1 - t;
@@ -302,8 +305,8 @@ void hkpLinearParametricCurve::getTangent(float t /* name src: FO4_PDB */, void*
         wVec = _mm_shuffle_ps(wVec, wVec, 0x00);
 
         __m128 oneMinusW = _mm_sub_ps(kVec4_1_copy2, wVec);
-        __m128 blended = _mm_add_ps(_mm_mul_ps(nextDir, wVec), _mm_mul_ps(oneMinusW, *a3));
-        *a3 = NormalizeVec3(blended);
+        __m128 blended = _mm_add_ps(_mm_mul_ps(nextDir, wVec), _mm_mul_ps(oneMinusW, *tangentOut));
+        *tangentOut = NormalizeVec3(blended);
     }
 }
 
@@ -347,9 +350,9 @@ float hkpLinearParametricCurve::getEnd_140b72fb0() {
 
 // sub_140b72fd0  name: hkpLinearParametricCurve::getLengthFromStart  // src: LE_MAP (?getLengthFromStart@hkpLinearParametricCurve@@UBEMM@Z, matched by vtable slot 0x8 of hkpLinearParametricCurve)
 // sub_140b72fd0: piecewise linear lookup/interpolation in a float table at +0x38/+0x40
-float hkpLinearParametricCurve::getLengthFromStart_140b72fd0(float a2) {
+float hkpLinearParametricCurve::getLengthFromStart_140b72fd0(float distanceIn /* src: GUESS (medium) */) {
     SKD_FN(140b72fd0);
-    int idx = (int)hkMath_hkFloatToInt(a2);
+    int idx = (int)hkMath_hkFloatToInt(distanceIn);
     int last = this->points.size - 1;
     float* data = this->distance.items;
     int base;
@@ -362,7 +365,7 @@ float hkpLinearParametricCurve::getLengthFromStart_140b72fd0(float a2) {
         slope = data[base + 1] - data[base];
     }
     _ReadWriteBarrier();
-    return (a2 - (float)base) * slope + (this->distance.items)[base];
+    return (distanceIn - (float)base) * slope + (this->distance.items)[base];
 }
 
 // sub_140b73210  name: hkpLinearParametricCurve::addPoint  // src: FO4_PDB (hkpLinearParametricCurve::addPoint, Diaphora partial match (Local affinity, ratio 0.816), agrees with candidate rank 1)

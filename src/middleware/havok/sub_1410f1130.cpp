@@ -36,11 +36,12 @@ struct Tmp {
 }
 
 struct Opaque_1410f1130_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_1410f1130(hkgpConvexHull* a1, ArrSrc* points /* name src: FO4_PDB */, Opaque_1410f1130_a3* config /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_1410f1130(hkgpConvexHull* hull /* src: GUESS (medium) */, ArrSrc* points /* name src: FO4_PDB */, Opaque_1410f1130_a3* config /* name src: FO4_PDB */) {
     if (points->stride == 0x10) {
         void* p = points->data;
         if (((uintptr_t)p & 0xf) == 0)
-            return hkgpConvexHull_build_f1100(a1, p, points->count, config);
+            return hkgpConvexHull_build_f1100(hull, p, points->count, config);
     }
     int n = points->count;
     char* src = (char*)points->data;
@@ -64,8 +65,8 @@ extern "C" unsigned int sub_1410f1130(hkgpConvexHull* a1, ArrSrc* points /* name
         } while (i < points->count);
         n = t.count;
     }
-    void* p2 = n ? t.data : 0;
-    unsigned int ebx = hkgpConvexHull_build_f1100(a1, p2, n, config);
+    void* pointData = n ? t.data : 0;
+    unsigned int ebx = hkgpConvexHull_build_f1100(hull, pointData, n, config);
     t.count = 0;
     if (t.cap >= 0) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(t.data, (t.cap & 0x3fffffff) << 4);

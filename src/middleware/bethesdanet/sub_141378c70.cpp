@@ -19,15 +19,16 @@ static_assert(sizeof(Struct_141378c70_a1) == 0x20A00, "Struct_141378c70_a1 layou
 extern "C" void bnet_FixedVector_clear_7a2a0(void* p);  // 14137a2a0
 extern "C" long long std_vector_dtor_7a220(void* p);  // 14137a220
 
-extern "C" long long sub_141378c70(Struct_141378c70_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141378c70(Struct_141378c70_a1* self /* src: GUESS (medium) */) {
     try {
-        a1->unk209F8 = 0;
-        a1->unk20810 = 0;
-        a1->unk20628 = 0;
-        a1->unk20440 = 0;
-        void* v1 = &a1->unk20;
-        bnet_FixedVector_clear_7a2a0(v1);
-        return std_vector_dtor_7a220(v1);
+        self->unk209F8 = 0;
+        self->unk20810 = 0;
+        self->unk20628 = 0;
+        self->unk20440 = 0;
+        void* elements = &self->unk20;
+        bnet_FixedVector_clear_7a2a0(elements);
+        return std_vector_dtor_7a220(elements);
     } catch (...) {
         throw;
     }

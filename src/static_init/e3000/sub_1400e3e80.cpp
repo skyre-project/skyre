@@ -20,13 +20,14 @@ extern "C" unsigned DAT_143273b70;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1400e3e80() {
   try {
     BSResource_ID_ctor((long long*)&DAT_143273b68, ".xwm");
-    void* v4[2];
-    v4[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
-    v4[1] = &g_RegisterFuzFileExtension_data;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)g_InitGuardedStaticGlobal_BSTArrayBase, (IAllocatorFunctor*)v4,
+    void* allocFunctor[2];
+    allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
+    allocFunctor[1] = &g_RegisterFuzFileExtension_data;
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)g_InitGuardedStaticGlobal_BSTArrayBase, (IAllocatorFunctor*)allocFunctor,
                                  (unsigned)g_RegisterFuzFileExtension_data & 0x7FFFFFFFu, 12);
     if (idx != 0xFFFFFFFFu) {
       char* base = (char*)&g_BSXAudio2DataSrc_DoQueuedSyncOpen_data;

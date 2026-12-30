@@ -35,16 +35,16 @@ struct Struct_140e03240_b {
 };
 static_assert(sizeof(Struct_140e03240_b) == 0x28, "Struct_140e03240_b layout");
 }
-extern "C" bool sub_140e03240(void* a1, const GFxGradientData* a2, void* const* pair) {
-    if (a1 != pair[0]) return false;
+extern "C" bool sub_140e03240(void* ownerKey /* src: GUESS (medium) */, const GFxGradientData* gradientData /* src: GUESS (medium) */, void* const* pair) {
+    if (ownerKey != pair[0]) return false;
     const Struct_140e03240_b* b = (Struct_140e03240_b*)pair[1];
-    unsigned short n = a2->RecordCount;
+    unsigned short n = gradientData->RecordCount;
     if (n != (const unsigned short)b->unk12) return false;
-    if (a2->Type != (const unsigned char)b->unk11) return false;
-    if (!(a2->FocalRatio == b->unk20)) return false;
-    if (*(const unsigned char*)&a2->LinearRGB != (const unsigned char)b->unk10) return false;
+    if (gradientData->Type != (const unsigned char)b->unk11) return false;
+    if (!(gradientData->FocalRatio == b->unk20)) return false;
+    if (*(const unsigned char*)&gradientData->LinearRGB != (const unsigned char)b->unk10) return false;
     const unsigned char* pb = (const unsigned char* const)b->unk18;
-    const unsigned char* pa = (const unsigned char* const)a2->pRecords;
+    const unsigned char* pa = (const unsigned char* const)gradientData->pRecords;
     for (unsigned i = 0; i < n; ++i) {
         if (pa[i * 8] != pb[i * 8]) return false;
         if (*(const unsigned*)&ARRAY_ELEMENT(Struct_GFxGradientData_pRecords_el, pa, i)->unk04 != *(const unsigned*)&ARRAY_ELEMENT(Struct_140e03240_pb_el, pb, i)->unk04) return false;

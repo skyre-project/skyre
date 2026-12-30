@@ -42,16 +42,16 @@ struct Struct_140dae7c0_v4 {
 };
 static_assert(sizeof(Struct_140dae7c0_v4) == 0x10, "Struct_140dae7c0_v4 layout");
 }
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, long long p2);  // 140d10210
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
 
 // Walks the array at this+0xa0, bumps refcounts, relinks flagged nodes into the list at arg+0x58.
-extern "C" void sub_140dae7c0(long long a1, long long prcc /* src: GUESS (medium) */) {
-    Struct_140dae7c0_self* self = (Struct_140dae7c0_self*)a1;
+extern "C" void sub_140dae7c0(long long objectBase /* src: GUESS (medium) */, long long prcc /* src: GUESS (medium) */) {
+    Struct_140dae7c0_self* self = (Struct_140dae7c0_self*)objectBase;
     GRefCountCollector_323* arg = (GRefCountCollector_323*)prcc;
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(a1, prcc);
-    GASFunctionRefBase_ForEachChild_GC_15c20(a1 + 0x70, prcc);
-    GASFunctionRefBase_ForEachChild_GC_15c20(a1 + 0x88, prcc);
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(objectBase, prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20(objectBase + 0x70, prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20(objectBase + 0x88, prcc);
     Struct_140dae7c0_v4* unkA0 = self->unkA0;
     if (unkA0) {
         unsigned long long n = unkA0->unk08;

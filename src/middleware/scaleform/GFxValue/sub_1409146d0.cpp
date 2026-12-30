@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_1409146d0_item) == 0x40, "Struct_1409146d0_item layo
 }
 
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
-extern "C" unsigned int ItemList_Item_GetFilterFlag(char* a1);  // 140915090
+extern "C" unsigned int ItemList_Item_GetFilterFlag(char* entry);  // 140915090
 extern "C" bool sub_140940f40(char* a);
-extern "C" void ItemCard_GetEquipValueAndWeightChange(void* a1, void* a2, float* a3, int* a4, bool a5, bool a6);  // 140941680
+extern "C" void ItemCard_GetEquipValueAndWeightChange(void* slotTable, void* entryRef, float* a3, int* valueOut, bool withSlots, bool skipWorn);  // 140941680
 extern "C" char ItemChange_IsQuestObject(char* self);  // 140228e90
-extern "C" unsigned int ItemList_QuickSortPartition(__int64* a1, __int64 a2, unsigned int lo, unsigned int hi);  // 140914130
+extern "C" unsigned int ItemList_QuickSortPartition(__int64* entries, __int64 a2, unsigned int lo, unsigned int hi);  // 140914130
 extern "C" void QuickSort_14360(void* array, void* compare, unsigned first, unsigned last);  // 140914360
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 
@@ -48,38 +48,39 @@ struct Obj {
 };
 }
 
-extern "C" void sub_1409146d0(Obj* a1, void* compare /* src: GUESS (medium) */) {
-    GFxValue_ObjectInterface_RemoveElements(a1->f20, a1->f30, 0, -1);
-    for (char* item : a1->arr) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1409146d0(Obj* list /* src: GUESS (medium) */, void* compare /* src: GUESS (medium) */) {
+    GFxValue_ObjectInterface_RemoveElements(list->f20, list->f30, 0, -1);
+    for (char* item : list->arr) {
         unsigned int id = ItemList_Item_GetFilterFlag(item);
         bool ok = sub_140940f40((char*)(uintptr_t)id);
         ((Struct_1409146d0_item*)item)->unk39 = ok;
         if (ok) {
-            void* p8 = ((Struct_1409146d0_item*)item)->unk08;
+            void* itemChange = ((Struct_1409146d0_item*)item)->unk08;
             unsigned int bits = 0x00800000;
             float val = *(float*)&bits;
             int count = 0;
-            ItemCard_GetEquipValueAndWeightChange(compare, p8, &val, &count, true, false);
+            ItemCard_GetEquipValueAndWeightChange(compare, itemChange, &val, &count, true, false);
             ((Struct_1409146d0_item*)item)->unk30 = val;
             ((Struct_1409146d0_item*)item)->unk34 = count;
             ((Struct_1409146d0_item*)item)->unk38 = ItemChange_IsQuestObject((char*)((Struct_1409146d0_item*)item)->unk08);
         }
     }
-    uint32_t n = a1->arr.size;
+    uint32_t n = list->arr.size;
     if (n > 1) {
         uint32_t last = n - 1;
         if (last != 0) {
-            unsigned int p = ItemList_QuickSortPartition((__int64*)&a1->arr, (__int64)compare, 0, last);
+            unsigned int p = ItemList_QuickSortPartition((__int64*)&list->arr, (__int64)compare, 0, last);
             if (p != 0) {
-                QuickSort_14360(&a1->arr, compare, 0, p - 1);
+                QuickSort_14360(&list->arr, compare, 0, p - 1);
             }
-            if (p < a1->arr.size - 1) {
-                QuickSort_14360(&a1->arr, compare, p + 1, last);
+            if (p < list->arr.size - 1) {
+                QuickSort_14360(&list->arr, compare, p + 1, last);
             }
         }
     }
-    for (char** it = a1->arr.begin(); it != a1->arr.end(); ++it) {
-        GFxValue_ObjectInterface_PushBack(a1->f20, a1->f30, *it + 0x18);
+    for (char** it = list->arr.begin(); it != list->arr.end(); ++it) {
+        GFxValue_ObjectInterface_PushBack(list->f20, list->f30, *it + 0x18);
     }
-    a1->f50 = false;
+    list->f50 = false;
 }

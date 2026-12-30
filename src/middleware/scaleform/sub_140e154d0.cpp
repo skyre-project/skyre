@@ -33,44 +33,45 @@ struct Obj {
 };
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e154d0(Obj* self, unsigned index /* src: GUESS (low) */, GFxResourceBindData* resource /* src: GUESS (low) */) {
     EnterCriticalSection(&self->cs);
-    unsigned v7 = (index + 0x10) & 0xFFFFFFF0u;
-    if (v7 > self->count) {
+    unsigned newCapacity = (index + 0x10) & 0xFFFFFFF0u;
+    if (newCapacity > self->count) {
         void** al = self->alloc;
-        unsigned v11 = v7;
-        unsigned long long size = (unsigned long long)v7 << 4;
+        unsigned remaining = newCapacity;
+        unsigned long long size = (unsigned long long)newCapacity << 4;
         if (self->arr) {
-            unsigned v13 = 0;
+            unsigned copyIndex = 0;
             Ent* nw = (Ent*)(*(void* (**)(void**, unsigned long long, int))(*(char**)al + 0x50))(al, size, 0);
             Ent* z = nw;
-            if (v7) {
+            if (newCapacity) {
                 do {
                     z->a = 0;
                     z->b = 0;
                     z++;
-                    --v11;
-                } while (v11);
+                    --remaining;
+                } while (remaining);
             }
             if (self->count) {
                 do {
-                    Ent* o = &self->arr[v13];
-                    Ent* n = &nw[v13];
+                    Ent* o = &self->arr[copyIndex];
+                    Ent* n = &nw[copyIndex];
                     if (o->a) GFxResource_AddRef_077d0(o->a);
                     if (n->a) GFxResource_Release_07fb0((void**)n->a);
-                    ++v13;
+                    ++copyIndex;
                     n->a = o->a;
                     n->b = o->b;
-                } while (v13 < self->count);
+                } while (copyIndex < self->count);
             }
-            unsigned v21 = self->count;
+            unsigned oldCount = self->count;
             Ent* old = self->arr;
-            if (v21) {
+            if (oldCount) {
                 do {
                     if (old->a) GFxResource_Release_07fb0((void**)old->a);
                     old++;
-                    --v21;
-                } while (v21);
+                    --oldCount;
+                } while (oldCount);
             }
             void* oldarr = self->arr;
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, oldarr);
@@ -79,16 +80,16 @@ extern "C" void sub_140e154d0(Obj* self, unsigned index /* src: GUESS (low) */, 
             Ent* nw = (Ent*)(*(void* (**)(void**, unsigned long long, int))(*(char**)al + 0x50))(al, size, 0);
             self->arr = nw;
             Ent* z = self->arr;
-            if (v7) {
+            if (newCapacity) {
                 do {
                     z->a = 0;
                     z->b = 0;
                     z++;
-                    --v11;
-                } while (v11);
+                    --remaining;
+                } while (remaining);
             }
         }
-        self->count = v7;
+        self->count = newCapacity;
     }
     Ent* slot = &self->arr[index];
     if (resource->pResource) GFxResource_AddRef_077d0(resource->pResource);

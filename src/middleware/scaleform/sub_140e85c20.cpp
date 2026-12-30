@@ -83,7 +83,7 @@ struct Struct_140e85c20_a1 {
 };
 static_assert(sizeof(Struct_140e85c20_a1) == 0x90, "Struct_140e85c20_a1 layout");
 }
-extern "C" void* GArrayPagedBase_allocatePage_86200(void* a1, unsigned long long a2);  // 140e86200
+extern "C" void* GArrayPagedBase_allocatePage_86200(void* container, unsigned long long a2);  // 140e86200
 extern "C" void G_QuickSortSliced_85140(void*** cells, long long start, long long end, unsigned char (*isLess)(void*, void*));  // 140e85140
 extern "C" unsigned char GRasterizer_CompareCells(void* a, void* b);  // 140e862a0
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
@@ -206,14 +206,14 @@ extern "C" char sub_140e85c20(Struct_140e85c20_a1* self) {
         unsigned long long sortedRow = 0;
         do {
             char* sortedRows = (char*)self->SortedYs_Data;
-            unsigned long long v26 = ((Struct_140e85c20_rowTable_el*)sortedRows)[sortedRow].unk04;
-            if ((unsigned int)v26) {
+            unsigned long long rowCellCount = ((Struct_140e85c20_rowTable_el*)sortedRows)[sortedRow].unk04;
+            if ((unsigned int)rowCellCount) {
                 unsigned long long firstCell = *(unsigned int*)&((Struct_140e85c20_rowTable_el*)sortedRows)[sortedRow].unk00;
                 char* unk40 = (char*)self->SortedCells_Data;
                 void* cells[2];
                 cells[0] = (char*)&((Struct_140e85c20_unk40_el*)unk40)[firstCell];
-                cells[1] = (void*)v26;
-                G_QuickSortSliced_85140((void***)cells, 0, (long long)(unsigned int)v26, GRasterizer_CompareCells);
+                cells[1] = (void*)rowCellCount;
+                G_QuickSortSliced_85140((void***)cells, 0, (long long)(unsigned int)rowCellCount, GRasterizer_CompareCells);
             }
             sortedRow = ++index;
         } while ((unsigned long long)index < self->SortedYs_Size);

@@ -9,18 +9,19 @@ extern "C" char DAT_1417e0528[];
 extern "C" char DAT_1417e0450[];
 extern "C" char DAT_1417e03c8[];
 
-extern "C" void BSTHashMap_Clear_49b10(char* param_1);  // 140149b10
+extern "C" void BSTHashMap_Clear_49b10(char* table);  // 140149b10
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140149460(NiTStringTemplateMap* self) {
     *(char**)self = NiTStringTemplateMap_NiTMap_char_const_ptr64_Setting_ptr64_Setting_ptr64_vftable;
     if (*(unsigned char*)&self->_copy) {
         for (unsigned i = 0; i < self->hashSize; i = i + 1) {
             void** vtable = *(void***)(*(char**)&self->ppkHashTable + 8 * (unsigned __int64)i);
             while (vtable) {
-                void* v4 = vtable[1];
+                void* entryItem = vtable[1];
                 vtable = (void**)*vtable;
-                crt_NiFree((char*)v4);
+                crt_NiFree((char*)entryItem);
             }
         }
     }

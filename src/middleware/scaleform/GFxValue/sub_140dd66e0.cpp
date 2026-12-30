@@ -17,7 +17,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" GASObject* GASGlobalContext_GetActualPrototype(char* self, long long* environment, unsigned int type);  // 140d27540
 extern "C" GVClass_141a29f00* GFxASCharacter_ctor(GVClass_141a29f00* self, char* pbindingDefImpl, char* pparent, int* id);  // 140d302f0
 extern "C" GASEnvironment* GFxCharacter_GetASEnvironment(char* self);  // 140d33360
-extern "C" long long GFxASCharacter_GetGC(void* a1);  // 140d33a90
+extern "C" long long GFxASCharacter_GetGC(void* character);  // 140d33a90
 extern "C" void GFxButtonCharacter_RecreateCharacters(GFxButtonCharacter* a1);  // 140dda760
 extern "C" void GArrayDataBase_GPtr_GFxASCharacter_Reserve_dafb0(Struct_140ddafb0* self, void* pheapAddr, unsigned __int64 newCapacity);
 extern "C" void* GFxButtonCharacter_SetScale9Grid(GFxButtonCharacter* self, __m128i* grid);  // 140ddb2d0
@@ -27,10 +27,10 @@ extern "C" char DAT_141a393e0[];
 extern "C" char DAT_141a393f0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GUESS (medium) */, Struct_140dda760* a2, char* pbindingDefImpl /* src: GUESS (medium) */, char* pparent /* src: GUESS (medium) */, int* a5) {
-    int id = *a5;
+extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GUESS (medium) */, Struct_140dda760* charDef /* src: GUESS (low) */, char* pbindingDefImpl /* src: GUESS (medium) */, char* pparent /* src: GUESS (medium) */, int* idSource /* src: GUESS (low) */) {
+    int id = *idSource;
     GFxASCharacter_ctor(self, pbindingDefImpl, pparent, &id);
-    self->unk110 = a2;
+    self->unk110 = charDef;
     Struct_140ddafb0* arr = (Struct_140ddafb0*)&self->unk120;
     *(void**)self = DAT_141a39110;
     self->__vftable_GFxLogBase = DAT_141a393e0;
@@ -43,7 +43,7 @@ extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GU
     self->unk140 = 0;
     self->unk148 = 0;
 
-    GFxButtonCharacter_SetScale9Grid(self, (__m128i*)a2->unk58);
+    GFxButtonCharacter_SetScale9Grid(self, (__m128i*)charDef->unk58);
 
     Struct_140dd66e0* def = (Struct_140dd66e0*)self->unk110;
     uint32_t flags = *(uint32_t*)&self->unkE8;
@@ -81,8 +81,8 @@ extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GU
     }
 
     long long* environment = (long long*)GFxCharacter_GetASEnvironment((char*)self);
-    char* v17 = (char*)GFxASCharacter_GetGC(self);
-    GFxValueStorage* actualPrototype = (GFxValueStorage*)GASGlobalContext_GetActualPrototype(v17, environment, 9u);
+    char* prototypeObject = (char*)GFxASCharacter_GetGC(self);
+    GFxValueStorage* actualPrototype = (GFxValueStorage*)GASGlobalContext_GetActualPrototype(prototypeObject, environment, 9u);
     if (actualPrototype) {
         actualPrototype->valueType = (actualPrototype->valueType + 1) & 0x8FFFFFFFu;
     }

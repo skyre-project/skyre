@@ -119,32 +119,32 @@ __forceinline void tt_mark(const char* name) {
 
 struct Opaque_140aef940_p7;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140aef940_p5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140aef940(hkbStateMachine* key /* src: GUESS (medium) */, hkbBehaviorGraph* p2, void* p3, Struct_140aef940_p4* p4, Opaque_140aef940_p5* table /* src: GUESS (medium) */, long long* p6, Opaque_140aef940_p7* nodeInfos /* src: GUESS (medium) */,
-                              long long p8, Struct_140aef940_p9* p9) {
+extern "C" void sub_140aef940(hkbStateMachine* key /* src: GUESS (medium) */, hkbBehaviorGraph* p2, void* p3, Struct_140aef940_p4* nodeList /* src: GUESS (low) */, Opaque_140aef940_p5* table /* src: GUESS (medium) */, long long* indexTable /* src: GUESS (low) */, Opaque_140aef940_p7* nodeInfos /* src: GUESS (medium) */,
+                              long long depth /* src: GUESS (low) */, Struct_140aef940_p9* walkCtx /* src: GUESS (low) */) {
     tt_mark(str_TtcollectActiveNodesLeafFirst);
-    Struct_140aef940_lVar9* lVar9 = p9->unk18;
-    if (lVar9 == 0) lVar9 = (p9->unk00)->unk80;
+    Struct_140aef940_lVar9* lVar9 = walkCtx->unk18;
+    if (lVar9 == 0) lVar9 = (walkCtx->unk00)->unk80;
     unsigned long long saved18 = lVar9->unk18;
     bool saved20 = lVar9->unk20 != 0;
-    p9->unk10 = p8;
-    hkbUtils_collectActiveNodesLeafFirstInternal(key, (long long*)p9, p9->unk00->unk58, p6, nodeInfos, p8, (long long*)p4, table, false);
-    int nodes = p4->unk08;
-    *(unsigned char*)(p4->unk00 + 0x87 + (long long)(nodes - 1) * 0x90) = 0;
-    if (p6 != nullptr) {
+    walkCtx->unk10 = depth;
+    hkbUtils_collectActiveNodesLeafFirstInternal(key, (long long*)walkCtx, walkCtx->unk00->unk58, indexTable, nodeInfos, depth, (long long*)nodeList, table, false);
+    int nodes = nodeList->unk08;
+    *(unsigned char*)(nodeList->unk00 + 0x87 + (long long)(nodes - 1) * 0x90) = 0;
+    if (indexTable != nullptr) {
         int iVar8 = nodes - 2;
         long long lVar9b = iVar8;
         if (iVar8 >= 0) {
             long long lVar6 = lVar9b * 0x90;
             do {
-                long long lVar5 = p4->unk00;
+                long long lVar5 = nodeList->unk00;
                 if (((Struct_140aef940_lVar6*)((char*)lVar6 + lVar5))->unk84 != 0) {
                     long long lVar7 = ((Struct_140aef940_lVar6*)((char*)lVar6 + lVar5))->unk70;
                     if (lVar7 > 0) {
                         long long off = (long long)((Struct_140aef940_lVar6*)((char*)lVar6 + lVar5))->unk74 * 4;
                         do {
-                            long long idx = *(int*)(off + *p6);
-                            if (((Struct_140aef940_unk00_el*)p4->unk00)[idx].unk7C == iVar8) {
-                                ((Struct_140aef940_unk00_el*)p4->unk00)[idx].unk84 = 1;
+                            long long idx = *(int*)(off + *indexTable);
+                            if (((Struct_140aef940_unk00_el*)nodeList->unk00)[idx].unk7C == iVar8) {
+                                ((Struct_140aef940_unk00_el*)nodeList->unk00)[idx].unk84 = 1;
                             }
                             off += 4;
                             --lVar7;
@@ -157,10 +157,10 @@ extern "C" void sub_140aef940(hkbStateMachine* key /* src: GUESS (medium) */, hk
             } while (lVar9b >= 0);
         }
     }
-    lVar9 = p9->unk18;
-    if (lVar9 == 0) lVar9 = (p9->unk00)->unk80;
+    lVar9 = walkCtx->unk18;
+    if (lVar9 == 0) lVar9 = (walkCtx->unk00)->unk80;
     lVar9->unk18 = saved18;
     lVar9->unk20 = saved20;
-    p9->unk10 = 0;
+    walkCtx->unk10 = 0;
     tt_mark(str_Et);
 }

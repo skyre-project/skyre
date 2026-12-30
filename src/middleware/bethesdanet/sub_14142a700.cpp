@@ -21,16 +21,16 @@ extern "C" void bnet_FixedVector_bnet_OwnedPointer_assign(void* self, void* out)
 extern "C" unsigned long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" unsigned long long* sub_14142a700(unsigned long long* a1, unsigned long long* a2, unsigned long long path /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_14142a700(unsigned long long* context /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long path /* src: GUESS (medium) */) {
     Vec v;
     v.begin = 0;
     v.end = 0;
     v.cap = 0;
     v.count = 0;
-    bnet_JsonReader_ReadStrings(*a1, path, &v);
-    std_vector_ctor_27f30(a2, &v);
-    a2[3] = 0;
-    bnet_FixedVector_bnet_OwnedPointer_assign(a2, &v);
+    bnet_JsonReader_ReadStrings(*context, path, &v);
+    std_vector_ctor_27f30(out, &v);
+    out[3] = 0;
+    bnet_FixedVector_bnet_OwnedPointer_assign(out, &v);
     Ent* b = v.begin;
     Ent* e = v.end;
     if (b == e) {
@@ -73,5 +73,5 @@ extern "C" unsigned long long* sub_14142a700(unsigned long long* a1, unsigned lo
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(b);
     }
-    return a2;
+    return out;
 }

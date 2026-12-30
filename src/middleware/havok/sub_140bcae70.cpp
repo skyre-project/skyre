@@ -233,28 +233,29 @@ struct MainObj {
 };
 }
 
-extern "C" void sub_140bcae70(Struct_140bcae70_a1* a1, Struct_140bcae70_a2* a2) {
-    void** v4 = (void**)a1->unk220;
-    int v5 = 0;
-    Struct_140bcae70_v6* v6 = (Struct_140bcae70_v6*)*v4;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140bcae70(Struct_140bcae70_a1* source /* src: GUESS (medium) */, Struct_140bcae70_a2* dest /* src: GUESS (medium) */) {
+    void** headerSlot = (void**)source->unk220;
+    int i = 0;
+    Struct_140bcae70_v6* v6 = (Struct_140bcae70_v6*)*headerSlot;
     if (v6->unk04 > 0) {
-        intptr_t v7 = 0;
+        intptr_t offset = 0;
         do {
-            *(uint32_t*)(v7 + (char*)&v6->unk18) = 0;
-            *(uint8_t*)&((Struct_140bcae70_v4*)((char*)(*v4) + v7))->unk1C &= 0xFEu;
-            v6 = (Struct_140bcae70_v6*)*v4;
-            if ((*(uint8_t*)(v7 + (char*)&v6->unk1C) & 6) != 0) {
-                *(uint16_t*)(v7 + (char*)&v6->unk12) = 0;
-                v6 = (Struct_140bcae70_v6*)*v4;
+            *(uint32_t*)(offset + (char*)&v6->unk18) = 0;
+            *(uint8_t*)&((Struct_140bcae70_v4*)((char*)(*headerSlot) + offset))->unk1C &= 0xFEu;
+            v6 = (Struct_140bcae70_v6*)*headerSlot;
+            if ((*(uint8_t*)(offset + (char*)&v6->unk1C) & 6) != 0) {
+                *(uint16_t*)(offset + (char*)&v6->unk12) = 0;
+                v6 = (Struct_140bcae70_v6*)*headerSlot;
             }
-            ++v5;
-            v7 += 0x10;
-        } while (v5 < v6->unk04);
-        v6 = (Struct_140bcae70_v6*)*(char**)a1->unk220;
+            ++i;
+            offset += 0x10;
+        } while (i < v6->unk04);
+        v6 = (Struct_140bcae70_v6*)*(char**)source->unk220;
     }
-    v6->unk32 = a1->unk240;
+    v6->unk32 = source->unk240;
 
-    void* v11 = new ((char*)&a2->unk80) SubObj80(((char*)a1));
-    new ((char*)a2) MainObj(a1->unk208, a1->unk220, v11);
-    a2->unk7A = 0;
+    void* innerSlot = new ((char*)&dest->unk80) SubObj80(((char*)source));
+    new ((char*)dest) MainObj(source->unk208, source->unk220, innerSlot);
+    dest->unk7A = 0;
 }

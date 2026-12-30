@@ -135,23 +135,24 @@ struct Arg3Guard {
 
 }  // namespace
 
-extern "C" uint64_t sub_1412c51e0(Struct_1412c51e0_a1* a1, void* collection /* src: GUESS (low) */, char* onResult /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t sub_1412c51e0(Struct_1412c51e0_a1* owner /* src: GUESS (medium) */, void* collection /* src: GUESS (low) */, char* onResult /* src: GUESS (low) */) {
     Arg3Guard g3{onResult};
-    uint64_t v5 = 0xFFFFFFFFFFFFFFFFULL;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
+    uint64_t result = 0xFFFFFFFFFFFFFFFFULL;
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
         ReqData req(collection);
         ResultObj res;
         {
             CallbackObj cb;
-            void** v7 = ((void** (*)())sub_1412b71c0)();
-            sub_1412dfc70(&res, *v7, req.buf, cb.buf);
+            void** context = ((void** (*)())sub_1412b71c0)();
+            sub_1412dfc70(&res, *context, req.buf, cb.buf);
         }
-        v5 = res.handle;
-        if (v5 != 0xFFFFFFFFFFFFFFFFULL) {
+        result = res.handle;
+        if (result != 0xFFFFFFFFFFFFFFFFULL) {
             AllocTask* t = new AllocTask(&res, onResult);
-            BSPlatform_BSAsyncRequestMap_Add(v5, (unsigned long long)t);
-            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)v5, "bnet::Mods::CreateCollection", 0, 0);
+            BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)t);
+            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::CreateCollection", 0, 0);
         }
     }
-    return v5;
+    return result;
 }

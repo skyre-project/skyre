@@ -97,7 +97,7 @@ struct M128DU {
 extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" char* sub_141187220(char* a, char* b);
-extern "C" void GArrayDataBase_GRendererD3D1x_RTState_Reserve(void** a1, void* a2, unsigned long long a3);  // 14118f550
+extern "C" void GArrayDataBase_GRendererD3D1x_RTState_Reserve(void** slotArray, void* heapOwner, unsigned long long newCount);  // 14118f550
 
 extern "C" __m128 DAT_141829440;
 extern "C" int DAT_141aafc58[];
@@ -126,6 +126,7 @@ static_assert(offsetof(RenderStateEntry, f20) == 0x20, "RenderStateEntry layout"
 static_assert(offsetof(RenderStateEntry, f60) == 0x60, "RenderStateEntry layout");
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14118daa0(GVClass_141ab7768* self /* src: GUESS (medium) */) {
     Struct_14118daa0* unk740 = (Struct_14118daa0*)self->unk740;
     int stencilValue = 0;
@@ -147,17 +148,17 @@ extern "C" void sub_14118daa0(GVClass_141ab7768* self /* src: GUESS (medium) */)
     uint64_t unk08 = arr->unk08;
     uint64_t unk10 = arr->unk10;
     uint64_t newSize = unk08 - 1;
-    uint64_t v9;
+    uint64_t reserveCount;
     if (newSize < unk08) {
         if (newSize >= (unk10 >> 1))
             goto LABEL_12;
-        v9 = newSize;
+        reserveCount = newSize;
     } else {
         if (newSize < unk10)
             goto LABEL_12;
-        v9 = newSize + (newSize >> 2);
+        reserveCount = newSize + (newSize >> 2);
     }
-    GArrayDataBase_GRendererD3D1x_RTState_Reserve((void**)arr, arr, v9);
+    GArrayDataBase_GRendererD3D1x_RTState_Reserve((void**)arr, arr, reserveCount);
 
 LABEL_12:
     arr->unk08 = newSize;
@@ -184,11 +185,11 @@ LABEL_12:
         } while (remaining != 0);
     }
 
-    __m128i v12 = entry.f08;
+    __m128i entryPos = entry.f08;
     *(uint64_t*)&self->unk740 = entry.f00;
     float unk4E4 = entry.f1c;
     int32_t unk518 = entry.fd8;
-    _mm_storeu_si128((__m128i*)&self->unk4D0, v12);
+    _mm_storeu_si128((__m128i*)&self->unk4D0, entryPos);
     *(int32_t*)&self->unk4E0 = entry.f18;
     __m128i viewportStart = entry.fa8;
     self->unk4E4 = unk4E4;

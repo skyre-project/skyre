@@ -79,8 +79,9 @@ extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_findIndex_NoCase
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
 extern "C" Struct_140d12190* GHashNode_GASString_GASMember_GHashNode_Copy(Struct_140d12190* self, void** a2);  // 140d10e80
 extern "C" void sub_140d2b1f0(char* a);
-extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(Struct_140d12190* a1);
+extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(Struct_140d12190* node);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContext, unsigned long long* name) {
     Struct_140d12190* unk18 = (Struct_140d12190*)&self->unk18;
     long long index;
@@ -130,16 +131,16 @@ extern "C" char sub_140d12240(GASObject* self, Struct_140d12240_a2* stringContex
                     return 1;
                 unk10 = (Struct_140d12190*)&((Struct_140d12190_unk00_el*)unk00)[slotIndex].unk10[0];
             }
-            unsigned long long v17 = (unsigned long long)unk10->unk00;
+            unsigned long long nextIndex = (unsigned long long)unk10->unk00;
             if (naturalIndex == slotIndex) {
-                if (v17 != 0xFFFFFFFFFFFFFFFFULL) {
-                    Struct_140d12240_v18* nextEntry = (Struct_140d12240_v18*)((Struct_140d12240_v9_el*)unk00)[v17].unk00;
+                if (nextIndex != 0xFFFFFFFFFFFFFFFFULL) {
+                    Struct_140d12240_v18* nextEntry = (Struct_140d12240_v18*)((Struct_140d12240_v9_el*)unk00)[nextIndex].unk00;
                     GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(unk10);
                     GHashNode_GASString_GASMember_GHashNode_Copy(unk10, (void**)&nextEntry->unk10);
                     unk10 = (Struct_140d12190*)&nextEntry->unk10;
                 }
             } else {
-                ((Struct_140d12240_v9_el*)unk00)[previousIndex].unk10 = v17;
+                ((Struct_140d12240_v9_el*)unk00)[previousIndex].unk10 = nextIndex;
             }
             GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(unk10);
             --*(unsigned long long*)unk18->unk00;

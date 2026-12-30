@@ -61,6 +61,7 @@ struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140b3b0d0(bhkFilteredCdBodyCollector* self, hkpCdBody* bodyA, hkpCdBody* bodyB) {
     Struct_140b3b0d0_v3* unk10 = (Struct_140b3b0d0_v3*)&self->hits;
     if (self->hitCount == (((Struct_140b3b0d0_a1*)self)->unk1C & 0x3FFFFFFF))
@@ -73,12 +74,12 @@ extern "C" unsigned long long sub_140b3b0d0(bhkFilteredCdBodyCollector* self, hk
     for (i = (Struct_140b3b0d0_i*)bodyA->parent; i; i = i->unk18)
         unk00 = (char*)i;
     newPair->unk00 = unk00;
-    char* v9 = (char*)bodyB;
+    char* rootB = (char*)bodyB;
     newPair->unk08 = bodyA->shapeKey;
     Struct_140b3b0d0_j* j;
     for (j = (Struct_140b3b0d0_j*)bodyB->parent; j; j = j->unk18)
-        v9 = (char*)j;
-    newPair->unk10 = v9;
+        rootB = (char*)j;
+    newPair->unk10 = rootB;
     unsigned int result = bodyB->shapeKey;
     newPair->unk18 = result;
     return result;

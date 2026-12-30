@@ -3,6 +3,6 @@
 
 extern "C" void* bnet_Task_delete_c7130(void* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 1413c7130
 
-extern "C" void* sub_1413c70b8(void* a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
-    return bnet_Task_delete_c7130((char*)a1 - 0x18, flags);
+extern "C" void* sub_1413c70b8(void* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return bnet_Task_delete_c7130((char*)self - 0x18, flags);
 }

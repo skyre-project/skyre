@@ -90,15 +90,15 @@ extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" long long sub_140de6870(long long* map, long long heap, long long** valueRef, long long hashMask);
 extern "C" IterPair* BSScatterTable_LookupKey(long long* table, IterPair* out, uint64_t* key);  // 140de9b70
-extern "C" void GArrayDataBase_Reserve_8_eb4f0(void** array, void* a2, unsigned long long newCapacity);  // 140deb4f0
+extern "C" void GArrayDataBase_Reserve_8_eb4f0(void** array, void* heapOwner, unsigned long long newCapacity);  // 140deb4f0
 
-extern "C" void* sub_140dea710(int64_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
-    int64_t count = a4;
-    uint64_t low = a3;
-    EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 0x70));
+extern "C" void* sub_140dea710(int64_t self /* src: GUESS (medium) */, uint32_t keyHigh /* src: GUESS (medium) */, uint32_t keyLow /* src: GUESS (medium) */, uint32_t entryCount /* src: GUESS (medium) */) {
+    int64_t count = entryCount;
+    uint64_t low = keyLow;
+    EnterCriticalSection((LPCRITICAL_SECTION)(self + 0x70));
 
-    long long* map = (long long*)(a1 + 0x58);
-    uint64_t key = low + ((uint64_t)a2 << 32);
+    long long* map = (long long*)(self + 0x58);
+    uint64_t key = low + ((uint64_t)keyHigh << 32);
 
     IterPair it;
     BSScatterTable_LookupKey(map, &it, &key);
@@ -106,9 +106,9 @@ extern "C" void* sub_140dea710(int64_t a1, uint32_t a2, uint32_t a3, uint32_t a4
     uint64_t* tbl = it.tablePtr;
     int64_t idx;
     if (!tbl || !*tbl || (idx = it.index, idx > *(int64_t*)&((Struct_140dea710_tbl*)(*tbl))->unk08)) {
-        int allocFlags = 2;
+        int statId = 2;
         GMemoryHeap* heap = GMemory_pGlobalHeap;
-        RefObj* obj = (RefObj*)heap->vtbl->AllocAutoHeap_E(heap, (const void*)a1, 0x28, &allocFlags);
+        RefObj* obj = (RefObj*)heap->vtbl->AllocAutoHeap_E(heap, (const void*)self, 0x28, &statId);
 
         if (obj) {
             int64_t signedCount = (int32_t)count;

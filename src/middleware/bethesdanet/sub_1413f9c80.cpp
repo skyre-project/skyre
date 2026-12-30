@@ -29,6 +29,7 @@ extern "C" void std_Destroy_range_64e70(void*, void*, void*);  // 141264e70
 extern "C" void FixedVector_DestroyInline_fc620(void*);  // 1413fc620
 extern "C" void std_vector_dtor_73b00(void*);  // 141273b00
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1413f9c80(Struct_1413f9c80_a1* self /* src: GUESS (medium) */, Struct_1413f9c80_a2* object /* src: GUESS (low) */) {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -56,11 +57,11 @@ extern "C" char* sub_1413f9c80(Struct_1413f9c80_a1* self /* src: GUESS (medium) 
             } while (index < unk18);
         }
         self->unk18 = unk18;
-        long long* v9 = (long long*)object->unk08;
-        if ((long long*)object->unk00 == v9) {
+        long long* objectEnd = (long long*)object->unk08;
+        if ((long long*)object->unk00 == objectEnd) {
             FixedVector_DestroyInline_fc620(object);
         } else {
-            std_Destroy_range_64e70((void*)object->unk00, v9, object);
+            std_Destroy_range_64e70((void*)object->unk00, objectEnd, object);
             object->unk08 = object->unk00;
         }
     } else {

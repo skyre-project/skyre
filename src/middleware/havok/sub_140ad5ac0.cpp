@@ -98,25 +98,26 @@ __forceinline char* ModelOf(void** a2) {
 }
 }
 
-extern "C" void sub_140ad5ac0(void* a1, void** a2, __m128* a3, __m128* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ad5ac0(void* a1, void** owner /* src: GUESS (medium) */, __m128* pelvisXf /* src: GUESS (medium) */, __m128* normal /* src: GUESS (medium) */) {
     (void)a1;
-    Struct_140ad5ac0_m* m = (Struct_140ad5ac0_m*)ModelOf(a2);
+    Struct_140ad5ac0_m* m = (Struct_140ad5ac0_m*)ModelOf(owner);
     Struct_140ad5ac0_params* params = (Struct_140ad5ac0_params*)m->unk88;
     if (!(1.0f > params->unk34) && !(1.0f > params->unk38))
         return;
 
-    __m128 q = a3[1];
+    __m128 q = pelvisXf[1];
     alignas(16) __m128 axis30 = Normalize3(QuatRotate(*(__m128*)m->unk30, q));  // rsp+0x50
-    alignas(16) __m128 v20;  // rsp+0x20
-    alignas(16) __m128 v30;  // rsp+0x30
-    alignas(16) __m128 v40;  // rsp+0x40
-    alignas(16) __m128 v60;  // rsp+0x60
+    alignas(16) __m128 rotA;  // rsp+0x20
+    alignas(16) __m128 axisA;  // rsp+0x30
+    alignas(16) __m128 rotB;  // rsp+0x40
+    alignas(16) __m128 axisB;  // rsp+0x60
 
     __m128 Q = q;
-    __m128 diff = _mm_and_ps(_mm_sub_ps(*a4, axis30), kMask_AllA_copy2);
+    __m128 diff = _mm_and_ps(_mm_sub_ps(*normal, axis30), kMask_AllA_copy2);
     if ((_mm_movemask_ps(_mm_cmple_ps(diff, kVec4_0p001)) & 7) != 7) {
-        hkQuaternionf_setShortestRotation(&v20, &axis30, a4);
-        float c = v20.m128_f32[3];
+        hkQuaternionf_setShortestRotation(&rotA, &axis30, normal);
+        float c = rotA.m128_f32[3];
         c = c < 0.0f ? -c : c;
         float ang;
         if (!((c < 0.0f ? -c : c) >= 1.0f))  // jc: below or unordered
@@ -126,9 +127,9 @@ extern "C" void sub_140ad5ac0(void* a1, void** a2, __m128* a3, __m128* a4) {
         else
             ang = 3.14159274f;
         if (ang * 2.0f > 0.0f) {
-            // quaternion product v20 * q
-            __m128 rq = v20;
-            __m128 qq = a3[1];
+            // quaternion product rotA * q
+            __m128 rq = rotA;
+            __m128 qq = pelvisXf[1];
             __m128 prod = _mm_mul_ps(rq, qq);
             float d = Dot3(rq, qq);
             __m128 vec = _mm_add_ps(_mm_add_ps(CrossC9(rq, qq),
@@ -139,34 +140,34 @@ extern "C" void sub_140ad5ac0(void* a1, void** a2, __m128* a3, __m128* a4) {
         }
     }
 
-    m = (Struct_140ad5ac0_m*)ModelOf(a2);
-    v40 = QuatRotate(*(__m128*)m->unk50, Q);
-    v20 = QuatRotate(*(__m128*)m->unk40, Q);
-    __m128 n50 = Normalize3(QuatRotate(*(__m128*)m->unk50, a3[1]));
+    m = (Struct_140ad5ac0_m*)ModelOf(owner);
+    rotB = QuatRotate(*(__m128*)m->unk50, Q);
+    rotA = QuatRotate(*(__m128*)m->unk40, Q);
+    __m128 n50 = Normalize3(QuatRotate(*(__m128*)m->unk50, pelvisXf[1]));
 
-    __m128 up = *hkbContext_getWorldUpWS(a2);
+    __m128 up = *hkbContext_getWorldUpWS(owner);
     float d = Dot3(up, n50);
     if (!(d >= kFootIkMinSlopeCosine) || d > kFootIkMaxSlopeCosine) {
-        *a4 = QuatRotate(*(__m128*)&((Struct_140ad5ac0_ret*)(ModelOf(a2)))->unk30[0], a3[1]);
+        *normal = QuatRotate(*(__m128*)&((Struct_140ad5ac0_ret*)(ModelOf(owner)))->unk30[0], pelvisXf[1]);
         return;
     }
 
-    v30 = Normalize3(CrossC9(up, n50));
-    hkbFootIkDriver_computeAxis(params->unk34, &v30, &v20);
-    __m128 up2 = *hkbContext_getWorldUpWS(a2);
-    v60 = CrossC9(v30, up2);
-    hkbFootIkDriver_computeAxis(params->unk38, &v60, &v40);
+    axisA = Normalize3(CrossC9(up, n50));
+    hkbFootIkDriver_computeAxis(params->unk34, &axisA, &rotA);
+    __m128 up2 = *hkbContext_getWorldUpWS(owner);
+    axisB = CrossC9(axisA, up2);
+    hkbFootIkDriver_computeAxis(params->unk38, &axisB, &rotB);
 
-    float dd = Dot3(v20, v40);
+    float dd = Dot3(rotA, rotB);
     dd = dd < 0.0f ? -dd : dd;
     float e = dd - 1.0f;
     e = e < 0.0f ? -e : e;
     if (e >= kFloat_0p001) {
-        *a4 = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(v20, v20, 0xd2), _mm_shuffle_ps(v40, v40, 0xc9)),
-                         _mm_mul_ps(_mm_shuffle_ps(v20, v20, 0xc9), _mm_shuffle_ps(v40, v40, 0xd2)));
+        *normal = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(rotA, rotA, 0xd2), _mm_shuffle_ps(rotB, rotB, 0xc9)),
+                         _mm_mul_ps(_mm_shuffle_ps(rotA, rotA, 0xc9), _mm_shuffle_ps(rotB, rotB, 0xd2)));
     } else {
-        *a4 = QuatRotate(*(__m128*)&((Struct_140ad5ac0_ret*)(ModelOf(a2)))->unk30[0], a3[1]);
+        *normal = QuatRotate(*(__m128*)&((Struct_140ad5ac0_ret*)(ModelOf(owner)))->unk30[0], pelvisXf[1]);
     }
-    __m128 o = *a4;
-    *a4 = _mm_mul_ps(_mm_set1_ps(InvSqrtNR(Dot3(o, o))), o);
+    __m128 o = *normal;
+    *normal = _mm_mul_ps(_mm_set1_ps(InvSqrtNR(Dot3(o, o))), o);
 }

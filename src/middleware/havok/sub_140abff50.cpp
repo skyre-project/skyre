@@ -47,10 +47,10 @@ struct Map {
 extern "C" void** DAT_1420bce08;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" hkTrackerTypeLayout* hkTrackerLayoutCalculator_getLayout(long long a1, unsigned long long type);  // 140ac2720
+extern "C" hkTrackerTypeLayout* hkTrackerLayoutCalculator_getLayout(long long calc, unsigned long long type);  // 140ac2720
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140abff50(Struct_140abff50_v8* scanSnapshot, unsigned long long rootBlock, Map* dontFollowMap, hkScanReportUtil__FollowFilter* filter, Map* parentMap) {
@@ -73,27 +73,27 @@ extern "C" void sub_140abff50(Struct_140abff50_v8* scanSnapshot, unsigned long l
         Struct_140abff50_v12* block = (Struct_140abff50_v12*)stack.data[nextIdx];
         stack.size = nextIdx;
         if (block) {
-            hkTrackerTypeLayout* v13 = 0;
+            hkTrackerTypeLayout* typeLayout = 0;
             unsigned long long deref12 = block->unk00;
             if (deref12) {
-                v13 = hkTrackerLayoutCalculator_getLayout(unkE0, deref12);
+                typeLayout = hkTrackerLayoutCalculator_getLayout(unkE0, deref12);
             }
-            __int64 v14 = curScanSnapshot->unk40;
-            int v15 = block->unk20 - 1;
-            unsigned long long* base = &((unsigned long long*)v14)[block->unk1C];
-            if (v15 >= 0) {
-                unsigned long long* slot = base + v15;
+            __int64 snapshotBase = curScanSnapshot->unk40;
+            int slotIndex = block->unk20 - 1;
+            unsigned long long* base = &((unsigned long long*)snapshotBase)[block->unk1C];
+            if (slotIndex >= 0) {
+                unsigned long long* slot = base + slotIndex;
                 do {
                     unsigned long long key = *slot;
                     if (key) {
                         if (hkMapBase_findKey(map, key) > map->limit) {
                             if (!dontFollowMap || hkMapBase_findKey(dontFollowMap, key) > dontFollowMap->limit) {
                                 int memberIndex = -1;
-                                if (v13 && !v13->fullScan) {
-                                    memberIndex = v15 % v13->members.size;
+                                if (typeLayout && !typeLayout->fullScan) {
+                                    memberIndex = slotIndex % typeLayout->members.size;
                                 }
                                 typedef unsigned char*(__fastcall * PredFn)(void*, void*, unsigned long long, unsigned long long, long long, long long, int);
-                                if (!filter || *(*(PredFn**)filter)[1](filter, &parentMap, (unsigned long long)block, key, i, (long long)v13, memberIndex)) {
+                                if (!filter || *(*(PredFn**)filter)[1](filter, &parentMap, (unsigned long long)block, key, i, (long long)typeLayout, memberIndex)) {
                                     hkMapBase_insert_a6a60(map, &hkContainerHeapAllocator_s_alloc, key, (unsigned long long)block);
                                     if (stack.size == (stack.capAndFlags & 0x3FFFFFFF)) {
                                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &stack, 8);
@@ -105,8 +105,8 @@ extern "C" void sub_140abff50(Struct_140abff50_v8* scanSnapshot, unsigned long l
                         }
                     }
                     --slot;
-                    --v15;
-                } while (v15 >= 0);
+                    --slotIndex;
+                } while (slotIndex >= 0);
             }
             curScanSnapshot = scanSnapshot;
         }

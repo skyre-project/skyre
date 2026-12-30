@@ -403,7 +403,7 @@ extern "C" void BSTArray_CopyTo_AtOffset_0x48(char* a, void* outArr);  // 141261
 extern "C" void sub_141261200(char* a, unsigned char b, void* req);
 extern "C" void bnet_Mods_SearchParams_ctor(void* req);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* self);  // 141282420
-extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long key, long long filter, char** a4);  // 1412e6950
+extern "C" long long bnet_Mods_SearchPlayerContent(long long self, long long key, long long filter, char** factory);  // 1412e6950
 extern "C" void BSPlatform_pagedPlayerContentSearch_ctor(void* self, void* funcBuf, void* req, unsigned int doubleCount, unsigned int count, const char* str);  // 141335e10
 extern "C" void DestroyObject_3b7d0(void*** a);  // 14133b7d0
 extern "C" void sub_14133bde0(void*** a);
@@ -413,7 +413,7 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
 extern "C" void DestroyObject_3b800(void*** a);  // 14133b800
 extern "C" void* bnet_Mods_UploadContent(void* out, long long a, void* args, void* cb);  // 1412e1dd0
-extern "C" long long BSAsyncRequest_std_function_ctor(void* self, void* res, void* a3);  // 141334a00
+extern "C" long long BSAsyncRequest_std_function_ctor(void* self, void* res, void* source);  // 141334a00
 extern "C" char DAT_141af0050[];
 extern "C" char DAT_141adfcd8[];
 namespace {
@@ -539,7 +539,7 @@ struct Buf {
 };
 }
 extern "C" const char* sub_1412b4f30();
-extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* filter, void* a3);  // 1412e5dd0
+extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* filter, void* factory);  // 1412e5dd0
 extern "C" void FixedString_Assign_OrWarn_f5c70(void* self, const char* s);  // 1412f5c70
 extern "C" void DestroyObject_3b7e0(void*** a);  // 14133b7e0
 extern "C" char vtbl_141af0190[];

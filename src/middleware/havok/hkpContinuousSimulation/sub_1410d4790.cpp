@@ -148,7 +148,7 @@ extern "C" char DAT_1419c09c0[];
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" unsigned long long hkMemorySystem_getInstance();  // 140abfb50
 extern "C" void sub_140b58bc0(char* a);
 extern "C" void sub_140b58c00(char* a);
@@ -159,15 +159,15 @@ extern "C" void hkpTypedBroadPhaseDispatcher_removePairs(char* tbl, char** pair,
 extern "C" void sub_140c1efb0(char* a);
 extern "C" void sub_140c1efd0(char* a);
 
-extern "C" void sub_1410d4790(void* a1, char** a2, unsigned int a3, hkpWorld* a4, volatile unsigned char* a5) {
+extern "C" void sub_1410d4790(void* a1, char** entities /* src: GUESS (medium) */, unsigned int entityCount /* src: GUESS (medium) */, hkpWorld* world /* src: GUESS (medium) */, volatile unsigned char* exportFlag /* src: GUESS (medium) */) {
     (void)a1;
-    if (!a3)
+    if (!entityCount)
         return;
 
-    unsigned int count = a3;
+    unsigned int count = entityCount;
     mon_push2("LtBroadPhase", "StGatherAabbs", hkMonitorStream_m_instance);
 
-    int initCap1 = a4->broadPhaseUpdateSize;
+    int initCap1 = world->broadPhaseUpdateSize;
     PairArr added;
     added.data = 0;
     added.size = 0;
@@ -190,7 +190,7 @@ extern "C" void sub_1410d4790(void* a1, char** a2, unsigned int a3, hkpWorld* a4
     }
     added.data = buf1;
     added.capacityAndFlags = initCap1 | 0x80000000;
-    int initCap2 = a4->broadPhaseUpdateSize;
+    int initCap2 = world->broadPhaseUpdateSize;
     added.initialStorage = buf1;
 
     PairArr removed;
@@ -238,7 +238,7 @@ extern "C" void sub_1410d4790(void* a1, char** a2, unsigned int a3, hkpWorld* a4
     int rem = (int)count - 1;
     if (rem >= 0) {
         int* outAabb = &aabbBuf->unk08;
-        ptrdiff_t delta = (char*)a2 - ptrBuf;
+        ptrdiff_t delta = (char*)entities - ptrBuf;
         char** outPtr = (char**)ptrBuf;
         do {
             Struct_1410d4790_coll* coll = (Struct_1410d4790_coll*)*(char**)((char*)outPtr + delta);
@@ -249,7 +249,7 @@ extern "C" void sub_1410d4790(void* a1, char** a2, unsigned int a3, hkpWorld* a4
             }
             *outPtr = (char*)&coll->unk44;
             if (coll->unk50 > coll->unk60) {
-                hkpEntityAabbUtil_entityBatchRecalcAabb(a4->collisionInput, &collLocal, 1);
+                hkpEntityAabbUtil_entityBatchRecalcAabb(world->collisionInput, &collLocal, 1);
             }
             unsigned char shift = coll->unk5F;
             ++outPtr;
@@ -272,14 +272,14 @@ extern "C" void sub_1410d4790(void* a1, char** a2, unsigned int a3, hkpWorld* a4
 
     mon_push1("St3AxisSweep", hkMonitorStream_m_instance);
 
-    hkpBroadPhase* bp = a4->broadPhase;
+    hkpBroadPhase* bp = world->broadPhase;
     if (bp->criticalSection)
         sub_140c1efb0((char*)bp);
 
-    bp = a4->broadPhase;
+    bp = world->broadPhase;
     bp->updateAabbsUint32(ptrBuf, aabbBuf, count, &added, &removed);
 
-    bp = a4->broadPhase;
+    bp = world->broadPhase;
     if (bp->criticalSection)
         sub_140c1efd0((char*)bp);
 
@@ -305,28 +305,28 @@ extern "C" void sub_1410d4790(void* a1, char** a2, unsigned int a3, hkpWorld* a4
         hkpTypedBroadPhaseDispatcher_removeDuplicates(&added, &removed);
     }
 
-    if (a5) {
+    if (exportFlag) {
         mon_push1("TtWaitForExport", hkMonitorStream_m_instance);
-        while (*a5 != 1 && *a5 != 2) {
+        while (*exportFlag != 1 && *exportFlag != 2) {
         }
         mon_push1(str_Et, hkMonitorStream_m_instance);
     }
 
     if (added.size + removed.size > 0) {
         mon_push1("StRemoveAgt", hkMonitorStream_m_instance);
-        sub_140b58bc0((char*)a4);
-        hkpTypedBroadPhaseDispatcher_removePairs((char*)a4->broadPhaseDispatcher, removed.data, removed.size);
+        sub_140b58bc0((char*)world);
+        hkpTypedBroadPhaseDispatcher_removePairs((char*)world->broadPhaseDispatcher, removed.data, removed.size);
         int addCount = added.size;
         bhkMemorySystem* memSys = (bhkMemorySystem*)hkMemorySystem_getInstance();
         bool ok = memSys->heapCanAllocTotal(addCount << 10);
         if (ok) {
             mon_push1("StAddAgt", hkMonitorStream_m_instance);
-            Struct_1410d4790_d0* d0 = (Struct_1410d4790_d0*)*(char**)&a4->collisionFilter;
+            Struct_1410d4790_d0* d0 = (Struct_1410d4790_d0*)*(char**)&world->collisionFilter;
             char** cmp = d0 ? (char**)&d0->unk10 : 0;
-            hkpTypedBroadPhaseDispatcher_addPairs((char*)a4->broadPhaseDispatcher, added.data, added.size, cmp);
-            sub_140b58c00((char*)a4);
+            hkpTypedBroadPhaseDispatcher_addPairs((char*)world->broadPhaseDispatcher, added.data, added.size, cmp);
+            sub_140b58c00((char*)world);
         } else {
-            sub_140b58c00((char*)a4);
+            sub_140b58c00((char*)world);
         }
     }
 

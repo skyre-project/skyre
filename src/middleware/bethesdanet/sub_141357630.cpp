@@ -54,6 +54,7 @@ struct Frame {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141357630(char* self, Struct_141357630_a2* object /* src: GUESS (low) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     {
         Frame f;
@@ -62,13 +63,13 @@ extern "C" void* sub_141357630(char* self, Struct_141357630_a2* object /* src: G
         f.st = 1;
         bnet_Url_AppendPath((char*)f.v, object->unk00);
         if (((char*)object)[9]) {
-            char* v7 = ((char*)object)[8] ? str_true : str_false;
-            bnet_Url_AppendParameter(f.v, str_draft, v7);
+            char* draftText = ((char*)object)[8] ? str_true : str_false;
+            bnet_Url_AppendParameter(f.v, str_draft, draftText);
         }
         if (!bnet_IsNullOrEmpty(object->unk10))
             bnet_Url_AppendParameter(f.v, str_product, object->unk10);
-        char* v8 = (((long long*)url)[2] == ((long long*)url)[0]) ? (char*)&url->unk20 : (char*)((long long*)url)[0];
-        bnet_Mods_ContentRequest_Base_ctor(self, 10, v8, 0, contentType, false, false);
+        char* urlBase = (((long long*)url)[2] == ((long long*)url)[0]) ? (char*)&url->unk20 : (char*)((long long*)url)[0];
+        bnet_Mods_ContentRequest_Base_ctor(self, 10, urlBase, 0, contentType, false, false);
     }
     *(void**)self = DAT_141af4a68;
     bnet_Request_AddStandardHeaders(self);

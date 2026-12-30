@@ -45,14 +45,14 @@ static_assert(sizeof(Struct_140df6650_self) == 0x40, "Struct_140df6650_self layo
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140df6650(GFxLoaderImpl* a1, GFxLoaderTask* a2) {
-    GFxLoaderImpl* self = a1;
+extern "C" void sub_140df6650(GFxLoaderImpl* loader /* src: GUESS (medium) */, GFxLoaderTask* loaderTask /* src: GUESS (medium) */) {
+    GFxLoaderImpl* self = loader;
     EnterCriticalSection((LPCRITICAL_SECTION)(*(unsigned char(*)[8])(&self->LoadProcessesLock_cs)));
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     Struct_140df6650_n* node = (Struct_140df6650_n*)((void* (*)(void*, unsigned int, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(obj, 0x18, 0);
     Struct_140df6650_n* n = node;
     if (node)
-        node->unk10 = a2;
+        node->unk10 = loaderTask;
     else
         n = nullptr;
     void* head = (self->LoadProcesses);

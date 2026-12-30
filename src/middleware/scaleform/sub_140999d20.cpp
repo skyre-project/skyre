@@ -45,7 +45,7 @@ extern "C" unsigned char TESQuest_GetActive(char* a);  // 1403d0720
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" __int64 GFxValue_SetString(char* self, char* a2);  // 14093cf80
-extern "C" void MapMarker_AddDescriptionItem(char* descriptions, char* a2, void* a3, void* movieView);  // 14099ab10
+extern "C" void MapMarker_AddDescriptionItem(char* descriptions, char* label, void* payload, void* movieView);  // 14099ab10
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -140,12 +140,13 @@ __forceinline char* get_entry_str(ItemEntry* e) {
 
 }  // namespace
 
-extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned int a3, void* movieView /* src: GUESS (medium) */) {
-    unsigned int flags = a1->unk08;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140999d20(Struct_140999d20_a1* descriptionHost /* src: GUESS (low) */, ItemArray* itemArray /* src: GUESS (low) */, unsigned int itemIndex /* src: GUESS (low) */, void* movieView /* src: GUESS (medium) */) {
+    unsigned int flags = descriptionHost->unk08;
     if (((flags & 0x8F) - 6) > 2 || !movieView)
         return;
 
-    ItemEntry* entry = &a2->data[a3];
+    ItemEntry* entry = &itemArray->data[itemIndex];
     unsigned int handle = entry->handle;
     RefGuard ref;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
@@ -155,23 +156,23 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned i
     // retail: ONE array of two values at rbp-0x49 (eh vector ctor, count 2); the movie's CreateArray (vfunc +0x70)
     // fills vals[1] (rbp-0x31). The draft had a separate, uninitialised record here (type flag 0x40 by chance ->
     // release of a garbage object).
-    OutPair& v37 = *reinterpret_cast<OutPair*>(&vals[1]);
-    (*(void (**)(void*, OutPair*))(*(uint64_t*)movieView + 0x70))(movieView, &v37);
+    OutPair& descArray = *reinterpret_cast<OutPair*>(&vals[1]);
+    (*(void (**)(void*, OutPair*))(*(uint64_t*)movieView + 0x70))(movieView, &descArray);
 
     char* refPtr = ref.p;
     if (entry->type18 == 1) {
         unsigned int i = 0;
-        if (a2->size > 0) {
+        if (itemArray->size > 0) {
             do {
                 if ((vals[0].type & 0x8F) != 0)
                     break;
-                ItemEntry* cur = &a2->data[i];
+                ItemEntry* cur = &itemArray->data[i];
                 if (cur->type18 == 0 && cur->handle == entry->handle) {
                     char* s = get_entry_str(cur);
                     GFxValue_SetString((char*)vals, s);
                 }
                 ++i;
-            } while (i < a2->size);
+            } while (i < itemArray->size);
         }
 
         if (entry->nextIdx20 == 0xFFFFFFFF) {
@@ -188,29 +189,29 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned i
                     p = alt;
                 char* s = SkipIDTagPrefix(p);
                 GFxTempVal tmp((int*)s);
-                MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, movieView);
+                MapMarker_AddDescriptionItem((char*)&descArray, nullptr, &tmp, movieView);
             }
         } else {
             unsigned int lastValid = 0xFFFFFFFF;
-            if (a3 != 0xFFFFFFFF) {
+            if (itemIndex != 0xFFFFFFFF) {
                 do {
-                    if (a3 < a2->size) {
-                        ItemEntry* cur = &a2->data[a3];
+                    if (itemIndex < itemArray->size) {
+                        ItemEntry* cur = &itemArray->data[itemIndex];
                         if (!cur->cond28 || TESQuest_GetActive(cur->cond28)) {
-                            lastValid = a3;
-                            ItemEntry* cur2 = &a2->data[a3];
+                            lastValid = itemIndex;
+                            ItemEntry* cur2 = &itemArray->data[itemIndex];
                             char* s = get_entry_str(cur2);
                             GFxTempVal tmp((int*)s);
-                            MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, movieView);
+                            MapMarker_AddDescriptionItem((char*)&descArray, nullptr, &tmp, movieView);
                         }
                     }
-                    a3 = a2->data[a3].nextIdx20;
-                } while (a3 != 0xFFFFFFFF);
+                    itemIndex = itemArray->data[itemIndex].nextIdx20;
+                } while (itemIndex != 0xFFFFFFFF);
             }
-            if ((vals[0].type & 0x8F) == 0 && GFxValue_ObjectInterface_GetArraySize(v37.a, v37.c) == 1 && lastValid < a2->size) {
-                char* s = get_entry_str(&a2->data[lastValid]);
+            if ((vals[0].type & 0x8F) == 0 && GFxValue_ObjectInterface_GetArraySize(descArray.a, descArray.c) == 1 && lastValid < itemArray->size) {
+                char* s = get_entry_str(&itemArray->data[lastValid]);
                 GFxValue_SetString((char*)vals, s);
-                GFxValue_ObjectInterface_RemoveElements(v37.a, v37.c, 0, -1);
+                GFxValue_ObjectInterface_RemoveElements(descArray.a, descArray.c, 0, -1);
             }
         }
     } else {
@@ -232,7 +233,7 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned i
                     if ((*(unsigned char (**)(char*, void*))(*(uint64_t*)subObj + 0x20))(subObj, DAT_14219d848)) {
                         if ((unsigned char)obj->everCleared != 0) {
                             GFxTempVal tmp(sCleared);
-                            MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, movieView);
+                            MapMarker_AddDescriptionItem((char*)&descArray, nullptr, &tmp, movieView);
                         }
                     }
                 }
@@ -240,6 +241,6 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned i
         }
     }
 
-    char resolve = ((a1->unk08 & 0x8F) == 8);
-    GFxValue_ObjectInterface_Invoke((void**)a1->unk00, a1->unk10, 0, "SetDescription", (char*)vals, 2, resolve);
+    char resolve = ((descriptionHost->unk08 & 0x8F) == 8);
+    GFxValue_ObjectInterface_Invoke((void**)descriptionHost->unk00, descriptionHost->unk10, 0, "SetDescription", (char*)vals, 2, resolve);
 }

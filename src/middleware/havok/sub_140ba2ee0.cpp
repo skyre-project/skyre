@@ -27,18 +27,19 @@ static_assert(sizeof(Struct_140ba2ee0_a2) == 0x10, "Struct_140ba2ee0_a2 layout")
 extern "C" DWORD DAT_14325a844;
 extern "C" void* hkpMotorAction_ctor(hkpMotorAction* a, void* b, void* c, float d, float e);  // 140ba2cc0
 
-// Builds a 0x60-byte object via TLS allocator and copies fields from a1 into the result.
-extern "C" hkpMotorAction* sub_140ba2ee0(hkpMotorAction* a1, Struct_140ba2ee0_a2* a2, Struct_140ba2ee0_a3* a3) {
-    if (a2->unk08 != 1 || a3->unk08)
+// Builds a 0x60-byte object via TLS allocator and copies fields from source into the result.
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpMotorAction* sub_140ba2ee0(hkpMotorAction* source /* src: GUESS (high) */, Struct_140ba2ee0_a2* infoA /* src: GUESS (high) */, Struct_140ba2ee0_a3* infoB /* src: GUESS (high) */) {
+    if (infoA->unk08 != 1 || infoB->unk08)
         return 0;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    hkpMotorAction* v7 = (hkpMotorAction*)obj->blockAlloc(0x60);
-    v7->memSizeAndFlags = 0x60;
-    float f2 = a1->gain;
-    float f1 = a1->spinRate;
-    hkpMotorAction* r = (hkpMotorAction*)hkpMotorAction_ctor(v7, *(void**)a2->unk00, &a1->axis, f1, f2);
-    r->active = (char)a1->active;
-    *(void**)&r->userData = (void*)a1->userData;
+    hkpMotorAction* newAction = (hkpMotorAction*)obj->blockAlloc(0x60);
+    newAction->memSizeAndFlags = 0x60;
+    float f2 = source->gain;
+    float f1 = source->spinRate;
+    hkpMotorAction* r = (hkpMotorAction*)hkpMotorAction_ctor(newAction, *(void**)infoA->unk00, &source->axis, f1, f2);
+    r->active = (char)source->active;
+    *(void**)&r->userData = (void*)source->userData;
     return r;
 }

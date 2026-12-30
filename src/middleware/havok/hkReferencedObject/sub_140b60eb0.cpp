@@ -61,7 +61,7 @@ struct Swept;
 extern "C" void* DAT_1420bce08;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkpEntity_sortConstraintsSlavesDeterministically(hkpRigidBody* self);  // 140b4b410
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* self, hkpEntity* obj, int p3, int flag);  // 140b56fd0
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
@@ -71,19 +71,19 @@ extern "C" void hkpWorldOperationUtil_removeEntitySI(hkpWorld* self, hkpRigidBod
 extern "C" hkpConstraintInstance* hkpWorldOperationUtil_addConstraintImmediately(hkpWorld* self, void* a, int c);  // 140b5e980
 extern "C" void hkpWorldOperationUtil_mergeIslands(hkpWorld* self, char* a, char* b);  // 140b5eea0
 extern "C" long long hkpWorldOperationUtil_removeAttachedActionsFromFixedIsland(char* self, hkpRigidBody* entity, ArrData* actionsToBeMoved);  // 140b60a10
-extern "C" unsigned int hkpWorldOperationUtil_removeAttachedActionsFromDynamicIsland(char* self, hkpEntity* a2, ArrData* a3);  // 140b60b40
+extern "C" unsigned int hkpWorldOperationUtil_removeAttachedActionsFromDynamicIsland(char* self, hkpEntity* entity, ArrData* actionsOut);  // 140b60b40
 extern "C" void hkpWorldOperationUtil_addActionsToEntitysIsland(hkpWorld* world, hkpEntity* entity, char* actionsToBeMoved);  // 140b60d00
 extern "C" void hkpWorldOperationUtil_replaceMotionObject(char* body, unsigned int newState, bool newStateNeedsInertia, bool oldStateNeedsInertia, hkpWorld* world);  // 140b61450
 extern "C" __int64 sub_140b61910(char* track, hkpEntity* entity, char* newTrack, int newMotionType);
 extern "C" __int64 hkpWorldOperationUtil_removeAttachedConstraints(hkpEntity* body, ArrData* removed);  // 140b61a20
 extern "C" unsigned __int64 hkpWorldCallbackUtil_fireInactiveEntityMoved(hkpWorld* world, __int64 entity);  // 140b6c550
-extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(char** a1, int a2, hkpWorld* a3);  // 140b6d390
+extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(char** entities, int numEntities, hkpWorld* world);  // 140b6d390
 extern "C" void hkSweptTransformUtil_freezeMotionState_02dc0(float time, Swept* s);  // 140c02dc0
-extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
+extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* dest);  // 140c03870
 extern "C" void hkpLinkedCollidable_sortEntries(char* self);  // 140c03990
 extern "C" void hkAgentNnMachine_AppendTrack(char* dst, void* src);  // 140c05aa0
 
-extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, unsigned int a3, unsigned int a4) {
+extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, unsigned int addMode /* src: GUESS (medium) */, unsigned int filterMode /* src: GUESS (medium) */) {
     unsigned int oldMotionType = entity->motion.type;
     if (oldMotionType == newMotionType)
         return;
@@ -103,7 +103,7 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
     if (!world || (oldMotionType == 5) == (newMotionType == 5)) {
         hkpWorldOperationUtil_replaceMotionObject((char*)entity, newMotionType, newNotFixedOrKeyframed, oldNotFixedOrKeyframed, world);
         if (world)
-            hkpWorld_updateCollisionFilterOnEntity(world, entity, a4, 1);
+            hkpWorld_updateCollisionFilterOnEntity(world, entity, filterMode, 1);
     } else {
         ArrData arrActions;
         ArrData arrConstraints;
@@ -147,7 +147,7 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
 
         hkpWorldOperationUtil_removeEntitySI(world, entity);
         hkpWorldOperationUtil_replaceMotionObject((char*)entity, newMotionType, newNotFixedOrKeyframed, oldNotFixedOrKeyframed, world);
-        hkpWorldOperationUtil_addEntitySI(world, entity, a3);
+        hkpWorldOperationUtil_addEntitySI(world, entity, addMode);
         hkpWorldOperationUtil_addActionsToEntitysIsland(world, entity, (char*)&arrConstraints);
 
         world->criticalOperationsAllowed = 1;
@@ -191,7 +191,7 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
             --world->criticalOperationsLockCount;
         }
 
-        hkpWorld_updateCollisionFilterOnEntity(world, entity, a4, 1);
+        hkpWorld_updateCollisionFilterOnEntity(world, entity, filterMode, 1);
         world->blockExecutingPendingOperations = 0;
         if (world->criticalOperationsLockCount == 0) {
             if (world->pendingOperationsCount != 0)

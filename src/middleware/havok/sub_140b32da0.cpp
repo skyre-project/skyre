@@ -21,23 +21,24 @@ extern "C" unsigned int hkString_strCmp(void* p, void* arg);  // 140aa58f0
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 
 struct Opaque_140b32da0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b32da0(hkMemoryResourceHandle* a1, Opaque_140b32da0_a2* memberName /* name src: FO4_PDB */) {
-    int v2 = 0;
-    if (a1->references.size > 0) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b32da0(hkMemoryResourceHandle* self /* src: GUESS (medium) */, Opaque_140b32da0_a2* memberName /* name src: FO4_PDB */) {
+    int index = 0;
+    if (self->references.size > 0) {
         long long i = 0;
-        while (hkString_strCmp((void*)(*(unsigned long long*)((char*)a1->references.data + i) & 0xFFFFFFFFFFFFFFFEULL), memberName)) {
-            if (++v2 >= a1->references.size) return;
+        while (hkString_strCmp((void*)(*(unsigned long long*)((char*)self->references.data + i) & 0xFFFFFFFFFFFFFFFEULL), memberName)) {
+            if (++index >= self->references.size) return;
             i += 0x10;
         }
-        long long v9 = 0x10LL * v2;
-        Struct_140b32da0_v10* v10 = (Struct_140b32da0_v10*)((char*)a1->references.data + v9);
-        hkStringPtr_dtor(&v10->unk08);
-        hkStringPtr_dtor(v10);
-        long long v14 = --a1->references.size;
-        if ((int)v14 != v2) {
-            char* base = (char*)a1->references.data;
-            unsigned long long* dst = (unsigned long long*)(base + v9);
-            char* src = (char*)&((Struct_hkMemoryResourceHandle_references_data_el*)base)[v14];
+        long long offset = 0x10LL * index;
+        Struct_140b32da0_v10* ref = (Struct_140b32da0_v10*)((char*)self->references.data + offset);
+        hkStringPtr_dtor(&ref->unk08);
+        hkStringPtr_dtor(ref);
+        long long newCount = --self->references.size;
+        if ((int)newCount != index) {
+            char* base = (char*)self->references.data;
+            unsigned long long* dst = (unsigned long long*)(base + offset);
+            char* src = (char*)&((Struct_hkMemoryResourceHandle_references_data_el*)base)[newCount];
             long long d = src - (char*)dst;
             int k = 2;
             do {

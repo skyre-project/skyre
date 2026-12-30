@@ -26,13 +26,14 @@ inline float Sum3(__m128 v) {  // z + (y + x)
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140a9ec70(Struct_140a9ec70* self, Struct_140a9ddf0* input, __m128* footWS, __m128* footEndWS, __m128* projectedFootWSOut, __m128* groundNormalWSOut) {
     bool noFilter = input->unk90 == 0;
     unsigned bits = 0x7F7FFFEEu;
     float big = *(float*)&bits;
     float unk7C = self->unk7C;
     float castLength = self->unk80 + unk7C;
-    __m128 v15 = _mm_set1_ps(unk7C);
+    __m128 heelOffset = _mm_set1_ps(unk7C);
     __m128 negatedRaiseHeight = _mm_set1_ps(-self->unk80);
     __m128 axis = *(__m128*)((Struct_140a9ec70_a1*)self)->unk40;
 
@@ -44,7 +45,7 @@ extern "C" bool sub_140a9ec70(Struct_140a9ec70* self, Struct_140a9ddf0* input, _
     float savedBig = big;
 
     castEnd = _mm_add_ps(_mm_mul_ps(axis, negatedRaiseHeight), *footWS);
-    X1 = _mm_add_ps(_mm_mul_ps(v15, axis), *footWS);
+    X1 = _mm_add_ps(_mm_mul_ps(heelOffset, axis), *footWS);
     void** q = (void**)input->unk68;
     const char* r;
     if (noFilter)
@@ -60,7 +61,7 @@ extern "C" bool sub_140a9ec70(Struct_140a9ec70* self, Struct_140a9ddf0* input, _
     if (!skip) {
         q = (void**)input->unk68;
         X1 = _mm_add_ps(_mm_mul_ps(axis, negatedRaiseHeight), toeStart);
-        castEnd = _mm_add_ps(_mm_mul_ps(v15, axis), toeStart);
+        castEnd = _mm_add_ps(_mm_mul_ps(heelOffset, axis), toeStart);
         if (input->unk90 == 0)
             r = (*(CastNoFilter*)((char*)*q + 0x10))(q, &toeDistance, &castEnd, &X1, &toeFraction, &toeNormal);
         else
@@ -72,7 +73,7 @@ extern "C" bool sub_140a9ec70(Struct_140a9ec70* self, Struct_140a9ddf0* input, _
         float slopeCosine = Sum3(_mm_mul_ps(upAxis, toeNormal));
         toeProjection = slopeCosine;
         if (slopeCosine > 0.0f) {
-            __m128 ankleProducts = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(v15, upAxis), *footWS), toeNormal);
+            __m128 ankleProducts = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(heelOffset, upAxis), *footWS), toeNormal);
             __m128 hitProducts = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(X1, castEnd), _mm_set1_ps(toeFraction)), castEnd), toeNormal);
             toeDistance = 0.0f - Sum3(hitProducts);
             toeProjection = Sum3(ankleProducts);

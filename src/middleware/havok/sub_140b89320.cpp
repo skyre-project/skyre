@@ -28,6 +28,7 @@ struct Ctx {
 }
 
 struct Opaque_140b89320_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b89320(Opaque_140b89320_a1* island /* src: GUESS (medium) */) {
     Ctx c;
     c.v4 = 1;
@@ -44,11 +45,11 @@ extern "C" long long sub_140b89320(Opaque_140b89320_a1* island /* src: GUESS (me
     c.v15 = 0;
     c.v16 = 0;
     long long result = hkpConstraintSolverSetup_calcBufferOffsetsForSolve(island, 0, 0, &c);
-    unsigned int v2 = result;
+    unsigned int resCount = result;
     if (c.v10 >= 0) {
         unsigned int sz = ((unsigned int)c.v10 & 0x3fffffffu) << 3;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree((void*)c.v8, sz);
-        return v2;
+        return resCount;
     }
     return result;
 }

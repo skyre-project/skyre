@@ -54,25 +54,26 @@ struct ScatterEntry {
 
 }  // namespace
 
-extern "C" void* sub_140bdcdb0(uint64_t* a1, int a2, BSFadeNode* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140bdcdb0(uint64_t* nameHandle /* src: GUESS (medium) */, int a2, BSFadeNode* fadeNode /* src: GUESS (medium) */) {
     ParseContext ctx;
-    ctx.a1 = a1;
+    ctx.a1 = nameHandle;
     ctx.middle[0] = 0;
     ctx.suffix[0] = 0;
     ctx.prefix[0] = 0;
 
-    char* str = (char*)(*a1 & ~1ULL);
-    char* p1 = str;
-    char* p2 = nullptr;
+    char* str = (char*)(*nameHandle & ~1ULL);
+    char* firstSep = str;
+    char* secondSep = nullptr;
 
     char c = *str;
     if (c) {
         while (c != ':') {
-            c = *++p1;
+            c = *++firstSep;
             if (!c)
                 goto PARSE_DONE;
         }
-        char* after_first = p1 + 1;
+        char* after_first = firstSep + 1;
         char* cur = after_first;
         char c2 = *after_first;
         if (c2) {
@@ -81,13 +82,13 @@ extern "C" void* sub_140bdcdb0(uint64_t* a1, int a2, BSFadeNode* a3) {
                 if (!c2)
                     goto SECOND_DONE;
             }
-            p2 = cur;
+            secondSep = cur;
         }
     SECOND_DONE:
-        if (p1 && CopyTrimmed(ctx.prefix, str, p1 - str, 0x20)) {
-            if (p2) {
-                CopyTrimmed(ctx.middle, after_first, p2 - after_first, 0x40);
-                CopyTrimmed(ctx.suffix, p2 + 1, 0x1F, 0x20);
+        if (firstSep && CopyTrimmed(ctx.prefix, str, firstSep - str, 0x20)) {
+            if (secondSep) {
+                CopyTrimmed(ctx.middle, after_first, secondSep - after_first, 0x40);
+                CopyTrimmed(ctx.suffix, secondSep + 1, 0x1F, 0x20);
             } else {
                 CopyTrimmed(ctx.middle, after_first, 0x3F, 0x40);
             }
@@ -96,7 +97,7 @@ extern "C" void* sub_140bdcdb0(uint64_t* a1, int a2, BSFadeNode* a3) {
 
 PARSE_DONE:
     ctx.a2 = a2;
-    ctx.a3 = (int64_t)a3;
+    ctx.a3 = (int64_t)fadeNode;
 
     void* created = nullptr;
     {

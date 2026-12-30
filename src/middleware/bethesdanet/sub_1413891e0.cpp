@@ -36,7 +36,7 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" char* SessionOperation_ctor_b36a0(char* self, void* operation, unsigned long long* unk158, void* callback);  // 1413b36a0
-extern "C" void* bnet_DeleteTask_1d770(void* a1);  // 14131d770
+extern "C" void* bnet_DeleteTask_1d770(void* self);  // 14131d770
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, void* op);  // 1412ed4b0
 
 namespace {
@@ -52,9 +52,9 @@ struct Task {
 };
 }
 
-extern "C" void* sub_1413891e0(void** a1, void* operation /* src: GUESS (medium) */, void** a3) {
+extern "C" void* sub_1413891e0(void** out /* src: GUESS (medium) */, void* operation /* src: GUESS (medium) */, void** callback /* src: GUESS (medium) */) {
     FnPair cbp;
-    void* obj = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &cbp);
+    void* obj = (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &cbp);
     unsigned long long key = *(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
     char* mem = (char*)g_bnet_ModDetails_dtor_pItem(0x168);
     Struct_1413891e0_req* req = (Struct_1413891e0_req*)SessionOperation_ctor_b36a0(mem, operation, &key, obj);
@@ -62,12 +62,12 @@ extern "C" void* sub_1413891e0(void** a1, void* operation /* src: GUESS (medium)
         cbp.fn(cbp.p);
     cbp.p = 0;
     Struct_1413891e0_mgr* mgr = (Struct_1413891e0_mgr*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
-    bnet_AsyncOperationProxy_ctor_ed4b0(a1, req ? (void*)&req->unk120 : (void*)0);
+    bnet_AsyncOperationProxy_ctor_ed4b0(out, req ? (void*)&req->unk120 : (void*)0);
     Task t;
     t.p = req;
     t.fn = (void*)&bnet_DeleteTask_1d770;
     t.z0 = 0;
     t.z1 = 0;
     (**(void (***)(void*, void*))((Struct_1413891e0_mgr_2*)mgr)->unk10)(&mgr->unk10, &t);
-    return a1;
+    return out;
 }

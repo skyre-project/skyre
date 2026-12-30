@@ -21,7 +21,7 @@ struct Struct_14133c090_a3 {
 static_assert(sizeof(Struct_14133c090_a3) == 0x8, "Struct_14133c090_a3 layout");
 }
 
-extern "C" void sub_141337a90(void* self, int a2, void* a3, void* query);
+extern "C" void sub_141337a90(void* self, int forceFlag, void* argRef, void* query);
 
 extern "C" void sub_14133c090(Struct_14133c090_a1* object /* src: GUESS (low) */, int* index /* src: GUESS (low) */, Struct_14133c090_a3* page /* src: GUESS (medium) */, Opaque_14133c090_a4* output /* src: GUESS (low) */) {
     sub_141337a90(&object->unk08, *index, page->unk00, output);

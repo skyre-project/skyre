@@ -49,18 +49,19 @@ inline __m128 EdgeSide(__m128 ax, __m128 ay, __m128 az, __m128 bx, __m128 by, __
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __m128* sub_140b449f0(const Triangle* self, __m128* result /* src: GUESS (high) */, const Input* input /* src: GUESS (high) */,
                                  Output* outputs /* src: GUESS (high) */, const __m128* activeMask /* src: GUESS (high) */) {
     using namespace hksimd;
     using havok::MarkTime;
     MarkTime("TtrayBundleTriangle");
-    __m128 v0 = self->vertex[0];
-    __m128 v1 = self->vertex[1];
-    __m128 edge1 = _mm_sub_ps(v1, v0);
-    __m128 edge2 = _mm_sub_ps(self->vertex[2], v0);
+    __m128 vertA = self->vertex[0];
+    __m128 vertB = self->vertex[1];
+    __m128 edge1 = _mm_sub_ps(vertB, vertA);
+    __m128 edge2 = _mm_sub_ps(self->vertex[2], vertA);
     *result = *activeMask;
     __m128 normal = Cross(edge1, edge2);
-    float planeDistance = Dot3(normal, v0);
+    float planeDistance = Dot3(normal, vertA);
     __m128 nx = Splat<0>(normal);
     __m128 ny = Splat<1>(normal);
     __m128 nz = Splat<2>(normal);
@@ -81,16 +82,16 @@ extern "C" __m128* sub_140b449f0(const Triangle* self, __m128* result /* src: GU
     __m128 tolerance = _mm_mul_ps(_mm_set1_ps(normalLengthSq), _mm_set1_ps(kEdgeTolerance));
 
     // the corners seen from the hit points
-    __m128 p1x = _mm_sub_ps(Splat<0>(v1), hitX);
-    __m128 p0x = _mm_sub_ps(Splat<0>(v0), hitX);
-    __m128 p0z = _mm_sub_ps(Splat<2>(v0), hitZ);
-    __m128 p1y = _mm_sub_ps(Splat<1>(v1), hitY);
-    __m128 p0y = _mm_sub_ps(Splat<1>(v0), hitY);
-    __m128 p1z = _mm_sub_ps(Splat<2>(v1), hitZ);
-    __m128 v2 = self->vertex[2];
-    __m128 p2x = _mm_sub_ps(Splat<0>(v2), hitX);
-    __m128 p2y = _mm_sub_ps(Splat<1>(v2), hitY);
-    __m128 p2z = _mm_sub_ps(Splat<2>(v2), hitZ);
+    __m128 relBx = _mm_sub_ps(Splat<0>(vertB), hitX);
+    __m128 relAx = _mm_sub_ps(Splat<0>(vertA), hitX);
+    __m128 relAz = _mm_sub_ps(Splat<2>(vertA), hitZ);
+    __m128 relBy = _mm_sub_ps(Splat<1>(vertB), hitY);
+    __m128 relAy = _mm_sub_ps(Splat<1>(vertA), hitY);
+    __m128 relBz = _mm_sub_ps(Splat<2>(vertB), hitZ);
+    __m128 vertC = self->vertex[2];
+    __m128 relCx = _mm_sub_ps(Splat<0>(vertC), hitX);
+    __m128 relCy = _mm_sub_ps(Splat<1>(vertC), hitY);
+    __m128 relCz = _mm_sub_ps(Splat<2>(vertC), hitZ);
 
     const __m128 zero = _mm_setzero_ps();
     const __m128 allSet = _mm_castsi128_ps(_mm_set1_epi32(-1));
@@ -101,9 +102,9 @@ extern "C" __m128* sub_140b449f0(const Triangle* self, __m128* result /* src: GU
                                           _mm_unpacklo_ps(_mm_set_ss(outputs[1].hitFraction), _mm_set_ss(outputs[3].hitFraction)));
     __m128 hits = _mm_and_ps(_mm_andnot_ps(sameSide, allSet), *result);
     hits = _mm_and_ps(hits, _mm_cmplt_ps(fraction, oldFractions));
-    hits = _mm_and_ps(hits, _mm_cmple_ps(tolerance, EdgeSide(p0x, p0y, p0z, p1x, p1y, p1z, nx, ny, nz)));
-    hits = _mm_and_ps(hits, _mm_cmple_ps(tolerance, EdgeSide(p1x, p1y, p1z, p2x, p2y, p2z, nx, ny, nz)));
-    hits = _mm_and_ps(hits, _mm_cmple_ps(tolerance, EdgeSide(p2x, p2y, p2z, p0x, p0y, p0z, nx, ny, nz)));
+    hits = _mm_and_ps(hits, _mm_cmple_ps(tolerance, EdgeSide(relAx, relAy, relAz, relBx, relBy, relBz, nx, ny, nz)));
+    hits = _mm_and_ps(hits, _mm_cmple_ps(tolerance, EdgeSide(relBx, relBy, relBz, relCx, relCy, relCz, nx, ny, nz)));
+    hits = _mm_and_ps(hits, _mm_cmple_ps(tolerance, EdgeSide(relCx, relCy, relCz, relAx, relAy, relAz, nx, ny, nz)));
     *result = hits;
 
     alignas(16) float fractions[4];

@@ -23,8 +23,8 @@ struct Struct_141285eb0_s {
 };
 static_assert(sizeof(Struct_141285eb0_s) == 0x58, "Struct_141285eb0_s layout");
 }
-extern "C" void* sub_141285eb0(void* a1, Struct_141285eb0_s* s) {
-    Struct_141285eb0_d* d = (Struct_141285eb0_d*)a1;
+extern "C" void* sub_141285eb0(void* dest /* src: GUESS (medium) */, Struct_141285eb0_s* s) {
+    Struct_141285eb0_d* d = (Struct_141285eb0_d*)dest;
     try {
         long long sourceNumber;
         d->unk00 = s->unk00;
@@ -43,5 +43,5 @@ extern "C" void* sub_141285eb0(void* a1, Struct_141285eb0_s* s) {
     } catch (...) {
         throw;
     }
-    return a1;
+    return dest;
 }

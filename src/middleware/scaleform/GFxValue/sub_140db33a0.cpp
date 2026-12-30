@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140db33a0_v7) == 0x500, "Struct_140db33a0_v7 layout"
 }
 extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 
-extern "C" long long* sub_140db33a0(long long* a1, long long* contextPtr /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, long long length /* src: GUESS (low) */) {
+extern "C" long long* sub_140db33a0(long long* outString /* src: GUESS (high) */, long long* contextPtr /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, long long length /* src: GUESS (low) */) {
     int n;
     if (length == 0) {
         unsigned long long v = -1;
@@ -42,7 +42,7 @@ extern "C" long long* sub_140db33a0(long long* a1, long long* contextPtr /* src:
     } else {
         unk10 = (Struct_140db33a0_v8*)GASStringManager_CreateStringNode_0a130(globalContext->unk4F8, (char*)str, (unsigned long long)(long long)c);
     }
-    *a1 = (long long)unk10;
+    *outString = (long long)unk10;
     ++unk10->unk10;
-    return a1;
+    return outString;
 }

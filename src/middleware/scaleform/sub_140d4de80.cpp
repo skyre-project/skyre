@@ -69,36 +69,37 @@ __forceinline void release_void(unsigned long long h) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140d4de80(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxLoadStates* pls, GString* level0Path) {
     long long result = GString_GetLength(&pentry->unk10);
     if (result) {
-        int v13 = 6;
-        unsigned long long v12, v14, basePath, v16;
-        GString_ctor_fc640(&v14, &pentry->unk10);
+        int urlFlags = 6;
+        unsigned long long resolvedUrl, entryPath, basePath, builtUrl;
+        GString_ctor_fc640(&entryPath, &pentry->unk10);
         GString_ctor_fc640(&basePath, (unsigned long long*)level0Path);
-        GString_ctor_fc9d0(&v16);
-        Scaleform_GFx_LoadStates_BuildURL(pls, &v16, &v13);
-        GString_ctor_fc860((void**)&v12, ((GString__DataDesc*)(v16 & ~3ULL))->Data);
+        GString_ctor_fc9d0(&builtUrl);
+        Scaleform_GFx_LoadStates_BuildURL(pls, &builtUrl, &urlFlags);
+        GString_ctor_fc860((void**)&resolvedUrl, ((GString__DataDesc*)(builtUrl & ~3ULL))->Data);
         {
             void* obj = pentry->unkC0;
             void* val = pls->pBindStates->pFileOpener;
-            (*(void (**)(void*, unsigned long long*, void*))(*(char**)obj + 8))(obj, &v12, val);
+            (*(void (**)(void*, unsigned long long*, void*))(*(char**)obj + 8))(obj, &resolvedUrl, val);
         }
-        release_void(v12);
+        release_void(resolvedUrl);
         {
             GFxSprite* obj1 = self->pLevel0Movie;
-            void* v7 = ((void* (*)(void*))obj1->vtbl->vf1C)(obj1);
+            void* movieCtx = ((void* (*)(void*))obj1->vtbl->vf1C)(obj1);
             void* unkC0 = pentry->unkC0;
             Struct_140d4de80_vt* vt = (Struct_140d4de80_vt*)*(void**)unkC0;
-            long long styleSheet = GASValue_ToObject((char*)((Struct_140d4de80_a2*)pentry)->unkA0, (long long*)v7);
-            (*(void (**)(void*, void*, long long))vt->unk10)(unkC0, v7, styleSheet);
+            long long styleSheet = GASValue_ToObject((char*)((Struct_140d4de80_a2*)pentry)->unkA0, (long long*)movieCtx);
+            (*(void (**)(void*, void*, long long))vt->unk10)(unkC0, movieCtx, styleSheet);
         }
-        release_void(v16);
+        release_void(builtUrl);
         result = (unsigned int)_InterlockedExchangeAdd(&((GString__DataDesc*)(basePath & ~3ULL))->RefCount, -1);
         if ((unsigned int)result == 1)
             result = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(basePath & ~3ULL));
-        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(v14 & ~3ULL))->RefCount, -1) == 1)
-            return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(v14 & ~3ULL));
+        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(entryPath & ~3ULL))->RefCount, -1) == 1)
+            return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(entryPath & ~3ULL));
     }
     return result;
 }

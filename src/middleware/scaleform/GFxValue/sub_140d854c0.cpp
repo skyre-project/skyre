@@ -34,14 +34,15 @@ static_assert(sizeof(Struct_140d854c0_base) == 0x28, "Struct_140d854c0_base layo
 // sub_140d854c0: release refcounted entries of block *a1, free via global vtable slot 0x60, clear *a1.
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d854c0(long long* hash /* src: GUESS (low) */) {
     Struct_140d854c0_result* result = (Struct_140d854c0_result*)*hash;
     if (result) {
         long long off = 0;
         long long n = result->unk08 + 1;
         do {
-            long long v5 = *hash;
-            Struct_140d854c0_base* base = (Struct_140d854c0_base*)((char*)v5 + off);
+            long long tableBase = *hash;
+            Struct_140d854c0_base* base = (Struct_140d854c0_base*)((char*)tableBase + off);
             if (base->unk10 != -2LL) {
                 long v = _InterlockedExchangeAdd(
                     &((GString__DataDesc*)(base->unk20 & ~3ULL))->RefCount, -1);

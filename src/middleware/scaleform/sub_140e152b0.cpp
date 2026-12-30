@@ -5,12 +5,12 @@
 
 extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
 
-extern "C" GFxResourceBinding* sub_140e152b0(GFxResourceBinding* a1, MemoryHeap* pheap /* src: FO4_PDB */ /* name src: FO4_PDB */) {
-    *(void**)&a1->pHeap = pheap;
-    GLock_ctor(&a1->ResourceLock_cs, 0);
-    a1->pResources = 0;
-    a1->ResourceCount = 0;
-    a1->Frozen = 0;
-    a1->pOwnerDefRes = 0;
-    return a1;
+extern "C" GFxResourceBinding* sub_140e152b0(GFxResourceBinding* self /* src: GUESS (high) */, MemoryHeap* pheap /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+    *(void**)&self->pHeap = pheap;
+    GLock_ctor(&self->ResourceLock_cs, 0);
+    self->pResources = 0;
+    self->ResourceCount = 0;
+    self->Frozen = 0;
+    self->pOwnerDefRes = 0;
+    return self;
 }

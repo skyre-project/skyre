@@ -33,11 +33,11 @@ struct Obj;
 extern "C" void GArrayDataBase_GASString_Reserve(long long* self, long long pheapAddr, unsigned long long newCapacity);  // 140d00720
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
-extern "C" long long sub_140d6cc80(Struct_140d6cc80_a1* a1, long long* a2) {
-    unsigned long long oldSize = a1->unk08;
+extern "C" long long sub_140d6cc80(Struct_140d6cc80_a1* self /* src: GUESS (medium) */, long long* itemHandle /* src: GUESS (medium) */) {
+    unsigned long long oldSize = self->unk08;
     unsigned long long newSize = oldSize + 1;
     if (newSize < oldSize) {
-        Obj** p = (Obj**)a1->unk00 + (oldSize - 1);
+        Obj** p = (Obj**)self->unk00 + (oldSize - 1);
         unsigned long long count = oldSize - newSize;
         if (count != 0) {
             do {
@@ -48,17 +48,17 @@ extern "C" long long sub_140d6cc80(Struct_140d6cc80_a1* a1, long long* a2) {
                 --count;
             } while (count != 0);
         }
-        if (newSize < ((unsigned long long)a1->unk10 >> 1)) {
-            GArrayDataBase_GASString_Reserve((long long*)a1, (long long)a1, newSize);
+        if (newSize < ((unsigned long long)self->unk10 >> 1)) {
+            GArrayDataBase_GASString_Reserve((long long*)self, (long long)self, newSize);
         }
     } else {
-        if (newSize >= (unsigned long long)a1->unk10) {
-            GArrayDataBase_GASString_Reserve((long long*)a1, (long long)a1, newSize + (newSize >> 2));
+        if (newSize >= (unsigned long long)self->unk10) {
+            GArrayDataBase_GASString_Reserve((long long*)self, (long long)self, newSize + (newSize >> 2));
         }
     }
-    long long data = a1->unk00;
-    a1->unk08 = newSize;
-    Struct_140d6cc80_item* item = (Struct_140d6cc80_item*)*a2;
+    long long data = self->unk00;
+    self->unk08 = newSize;
+    Struct_140d6cc80_item* item = (Struct_140d6cc80_item*)*itemHandle;
     ((long long*)data)[newSize - 1] = (long long)item;
     ++(item->unk10);
     return data;

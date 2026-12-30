@@ -76,43 +76,44 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d00080(Struct_140d00080_a1* self, long long ppathToVar /* src: GUESS (medium) */) {
     char presult[40];
-    long long v20;
+    long long textHandle;
     long long varname;
     long long pbuff = 0;
     char* unk58 = (char*)self->unk58;
     if (!unk58)
         return 0;
-    GASEnvironment* v6 = (GASEnvironment*)(*(void* (**)(void*))(*(char**)unk58 + 0xE0))(unk58);
-    Struct_140d00080_v7* stringNode = (Struct_140d00080_v7*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)v6->StringContext_pContext))->StringManager, (void*)ppathToVar);
+    GASEnvironment* environment = (GASEnvironment*)(*(void* (**)(void*))(*(char**)unk58 + 0xE0))(unk58);
+    Struct_140d00080_v7* stringNode = (Struct_140d00080_v7*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)environment->StringContext_pContext))->StringManager, (void*)ppathToVar);
     varname = (long long)stringNode;
     ++stringNode->unk10;
     presult[0] = 0;
-    if (GASEnvironment_GetVariable(v6, &varname, presult, 0, 0, 0, 0)) {
+    if (GASEnvironment_GetVariable(environment, &varname, presult, 0, 0, 0, 0)) {
         self->unk24A8->unk30 = 0;
         GArrayDataBase_GASString_Resize(&self->unk24A8->unk10, 1);
-        GASValue_ToStringImpl(presult, &v20, (long long)v6, -1, 0);
-        int length = GASString_GetLength(&v20);
+        GASValue_ToStringImpl(presult, &textHandle, (long long)environment, -1, 0);
+        int length = GASString_GetLength(&textHandle);
         Struct_140d00080_v10* unk24A8 = (Struct_140d00080_v10*)self->unk24A8;
         unsigned paddedSize = 2 * (unsigned)length + 0x1001;
         unsigned unk08 = unk24A8->unk08;
-        unsigned v13 = paddedSize & 0xFFFFF000;
-        if (unk08 < v13 || (unk08 > v13 && unk08 - v13 > 0x1000)) {
+        unsigned clampedSize = paddedSize & 0xFFFFF000;
+        if (unk08 < clampedSize || (unk08 > clampedSize && unk08 - clampedSize > 0x1000)) {
             GMemoryHeap* mm = GMemory_pGlobalHeap;
             void* r;
             if (unk24A8->unk00)
-                r = ((void* (*)(void*, void*, unsigned))mm->vtbl->Realloc)(mm, unk24A8->unk00, v13);
+                r = ((void* (*)(void*, void*, unsigned))mm->vtbl->Realloc)(mm, unk24A8->unk00, clampedSize);
             else
-                r = mm->vtbl->Alloc_A(mm, v13, 0);
+                r = mm->vtbl->Alloc_A(mm, clampedSize, 0);
             unk24A8->unk00 = r;
-            unk24A8->unk08 = v13;
+            unk24A8->unk08 = clampedSize;
         }
         pbuff = (long long)unk24A8->unk00;
-        GUTF8Util_DecodeString((void*)pbuff, *(void**)v20, 0xFFFFFFFFFFFFFFFFull);
-        Struct_140d00080_v16* v16 = (Struct_140d00080_v16*)v20;
-        if (--v16->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v16);
+        GUTF8Util_DecodeString((void*)pbuff, *(void**)textHandle, 0xFFFFFFFFFFFFFFFFull);
+        Struct_140d00080_v16* decodedNode = (Struct_140d00080_v16*)textHandle;
+        if (--decodedNode->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)decodedNode);
     }
     GASValue_dtor(presult);
     Struct_140d00080_v18* nameNode = (Struct_140d00080_v18*)varname;

@@ -15,7 +15,7 @@ extern "C" char vtbl_141a3c2f8[];
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
-extern "C" void* GFxMovieDefBindStates_ctor_f75d0(void* movieDefBindStates, void** a2);  // 140df75d0
+extern "C" void* GFxMovieDefBindStates_ctor_f75d0(void* movieDefBindStates, void** sourceSlots);  // 140df75d0
 
 namespace {
 
@@ -92,14 +92,15 @@ struct StateObj {
 
 }  // namespace
 
-extern "C" GFxLoadStates* sub_140df8880(GFxLoadStates* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFxLoadStates* sub_140df8880(GFxLoadStates* loadStates /* src: GUESS (medium) */) {
     GMemoryHeap* heap = GMemory_pGlobalHeap;
     void* mem = heap->vtbl->Alloc_A(heap, 0x58, 0);
-    char* v3 = mem ? (char*)GFxMovieDefBindStates_ctor_f75d0(mem, (void**)a1->pBindStates) : nullptr;
+    char* bindStatesObj = mem ? (char*)GFxMovieDefBindStates_ctor_f75d0(mem, (void**)loadStates->pBindStates) : nullptr;
 
-    StateObj* v5 = new StateObj(v3, (char*)a1);
+    StateObj* stateWrapper = new StateObj(bindStatesObj, (char*)loadStates);
 
-    if (v3)
-        RefCountImpl_Release((RefObj*)v3);
-    return (GFxLoadStates*)v5;
+    if (bindStatesObj)
+        RefCountImpl_Release((RefObj*)bindStatesObj);
+    return (GFxLoadStates*)stateWrapper;
 }

@@ -25,10 +25,10 @@ struct Table {
 };
 }
 
-extern "C" int sub_140402cd0(char* table /* src: GUESS (medium) */, const uint64_t* a2, const uint16_t* a3) {
+extern "C" int sub_140402cd0(char* table /* src: GUESS (medium) */, const uint64_t* keyIn /* src: GUESS (high) */, const uint16_t* payload /* src: GUESS (high) */) {
     Table* tbl = reinterpret_cast<Table*>(table);
     unsigned h = 0;
-    BSCRC32_CRC_8Bytes(&h, *a2);
+    BSCRC32_CRC_8Bytes(&h, *keyIn);
     unsigned hash = h;
 
     Entry* entries;
@@ -39,16 +39,16 @@ extern "C" int sub_140402cd0(char* table /* src: GUESS (medium) */, const uint64
             Entry* slot = &entries[hash & mask];
             if (!slot->next) {
                 Entry* sent = tbl->sentinel;
-                slot->key = *a2;
-                slot->value = *a3;
+                slot->key = *keyIn;
+                slot->value = *payload;
                 slot->next = sent;
                 --tbl->freeCount;
                 return 1;
             }
             Entry* cur = &entries[hash & (tbl->capacity - 1)];
             do {
-                if (cur->key == *a2) {
-                    cur->value = *a3;
+                if (cur->key == *keyIn) {
+                    cur->value = *payload;
                     return 1;
                 }
                 cur = cur->next;
@@ -73,8 +73,8 @@ extern "C" int sub_140402cd0(char* table /* src: GUESS (medium) */, const uint64
                     Entry* head = &entries[h2 & (tbl->capacity - 1)];
                     if (slot == head) {
                         Entry* nxt = slot->next;
-                        freeSlot->key = *a2;
-                        freeSlot->value = *a3;
+                        freeSlot->key = *keyIn;
+                        freeSlot->value = *payload;
                         freeSlot->next = nxt;
                         slot->next = freeSlot;
                     } else {
@@ -86,8 +86,8 @@ extern "C" int sub_140402cd0(char* table /* src: GUESS (medium) */, const uint64
                         *freeSlot = *slot;
                         head->next = freeSlot;
                         Entry* sent = tbl->sentinel;
-                        slot->key = *a2;
-                        slot->value = *a3;
+                        slot->key = *keyIn;
+                        slot->value = *payload;
                         slot->next = sent;
                     }
                     return 1;

@@ -60,7 +60,7 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, Struct_141379810_a3* object /* src: GUESS (low) */) {
     unsigned long long cookie = security_cookie ^ (unsigned long long)(&cookie);
-    long long v17[2];
+    long long resultPair[2];
     char errorStorage[16];
     // splitlocal_fix: retail stack record rsp+0x40..0x50 {request +0x0, v20 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v19[0x0 + 0x10];
@@ -71,7 +71,7 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
     slf_v19_t1& errorLength = *reinterpret_cast<slf_v19_t1*>(slf_v19 + 0x0 + 0x8);
     static_assert(sizeof(slf_v19_t1) <= 0x8, "splitlocal_fix: v20 overruns its retail slot");
     char errorText[512];
-    unsigned v22[2];
+    unsigned statusPair[2];
     // splitlocal_fix: retail stack record rsp+0x258..0x269 {v23 +0x0, v24 +0x8, v25 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v23[0x8 + 0x20];
     using slf_v23_t0 = char[8];
@@ -87,13 +87,13 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
     char escapedFirstChar;
     char buffer[528];
 
-    v17[0] = (long long)out;
+    resultPair[0] = (long long)out;
     unsigned unk10 = object->code;
     unsigned unk0C = object->status;
     long long errorMessage = (long long)bnet_HttpResponse_GetErrorMessage((char*)object, (long long*)errorStorage);
     Struct_141379810_v9* escapedMessage = (Struct_141379810_v9*)json_Unescape_768e0((void*)errorMessage, buffer);
-    v22[0] = unk0C;
-    v22[1] = unk10;
+    statusPair[0] = unk0C;
+    statusPair[1] = unk10;
     messageLength = 0;
     messageCapacity = 0;
     FixedString_Append_8baf0(messageText, &escapedMessage->unk10, escapedMessage->unk08);
@@ -101,7 +101,7 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
     *(char*)&escapedMessage->unk10 = 0;
     escapedLength = 0;
     escapedFirstChar = 0;
-    bnet_HttpResponseInfo_ctor(self->unk23028 + 0x98, v22);
+    bnet_HttpResponseInfo_ctor(self->unk23028 + 0x98, statusPair);
     long long* vt = (long long*)*(long long*)self;
     long long unusedCheck = (*(char**)vt + 0x28)
                                 ? 0
@@ -115,15 +115,15 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(void*, long long*, long long))(*(char**)self + 0x20))(self, out, resultCode);
     } else {
-        v17[0] = 0;
+        resultPair[0] = 0;
         errorLength = 0;
         errorText[0] = 0;
         long long unk23040 = self->unk23040;
         char* json = bnet_HttpResponse_GetJson((char*)object);
-        bnet_CustomDataConverter_Convert_0abb0(json, (void*)unk23040, v17, request);
-        if (v17[0]) {
+        bnet_CustomDataConverter_Convert_0abb0(json, (void*)unk23040, resultPair, request);
+        if (resultPair[0]) {
             (*(void (**)(void*, char*))(*(char**)self + 0x30))(self, errorText);
-            (*(void (**)(void*, long long*, long long))(*(char**)self + 0x20))(self, out, v17[0]);
+            (*(void (**)(void*, long long*, long long))(*(char**)self + 0x20))(self, out, resultPair[0]);
         } else {
             ((Struct_141379810_unk23028*)self->unk23028)->unk90 = 0;
             bnet_Callback_SetAnswer_763c0(self->unk23028, &self->unk23040);

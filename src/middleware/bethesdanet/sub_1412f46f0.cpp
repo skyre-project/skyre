@@ -11,17 +11,17 @@ static_assert(sizeof(Struct_1412f46f0_a2) == 0x30, "Struct_1412f46f0_a2 layout")
 extern "C" void std_vector_Tidy_8a250(void* p);  // 14128a250
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-// Iterates 0x78-byte records from a2+0x28 until a3, calling two per-record helpers.
-extern "C" char* sub_1412f46f0(void* unusedArg /* src: GUESS (low) */, Struct_1412f46f0_a2* a2, char* a3) {
+// Iterates 0x78-byte records from begin+0x28 until end, calling two per-record helpers.
+extern "C" char* sub_1412f46f0(void* unusedArg /* src: GUESS (low) */, Struct_1412f46f0_a2* begin /* src: GUESS (medium) */, char* end /* src: GUESS (medium) */) {
     char* result;
-    if ((char*)a2 != a3) {
-        char* unk28 = (char*)&a2->unk28;
+    if ((char*)begin != end) {
+        char* unk28 = (char*)&begin->unk28;
         do {
             std_vector_Tidy_8a250(unk28 + 0x28);
             FreeBlockAndNull((void**)unk28);
             unk28 += 0x78;
             result = unk28 - 0x28;
-        } while (result != a3);
+        } while (result != end);
     }
     return result;
 }

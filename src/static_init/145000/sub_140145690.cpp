@@ -9,11 +9,11 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 
 #include "call_noexcept.h"
 
-extern "C" void* sub_140145690(ConcreteFormFactory* self, unsigned int a2) {
+extern "C" void* sub_140145690(ConcreteFormFactory* self, unsigned int freeFlag /* src: GUESS (medium) */) {
   *(void**)self = ConcreteFormFactory_AlchemyItem_46_vftable;
   CallNoexcept(IFormFactory_UnregisterFormFactory, (unsigned char)0x2e);
   *(void**)self = IFormFactory_vftable;
-  if (a2 & 1)
+  if (freeFlag & 1)
     CallNoexcept(operator_delete_sized, (void*)self, 0x10);
   return (void*)self;
 }

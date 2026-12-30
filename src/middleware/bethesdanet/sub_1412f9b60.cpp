@@ -5,14 +5,14 @@ extern "C" void* std_Tree_clear_ff980(void* p);  // 1412ff980
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1412f9b60(void** a1) {
+extern "C" void* sub_1412f9b60(void** self /* src: GUESS (medium) */) {
     void* result;
     try {
-        result = std_Tree_clear_ff980(a1);
+        result = std_Tree_clear_ff980(self);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (g_bnet_ModDetails_dtor_ptr)
-                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(*a1);
+                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(*self);
         }
         return result;
     } catch (...) {

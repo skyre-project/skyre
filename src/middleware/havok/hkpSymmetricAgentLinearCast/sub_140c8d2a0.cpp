@@ -31,12 +31,13 @@ extern "C" char hkpConvexListAgent_processCollision(void*, void*, void*, void*, 
 extern "C" char DAT_1418ea790[];
 
 struct Opaque_140c8d2a0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140c8d2a0(Opaque_140c8d2a0_a1* a1, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, __m128* output /* src: GUESS (medium) */) {
-    __m128* v5 = *(__m128**)output;
+    __m128* oldEnd = *(__m128**)output;
     float v6 = output[0x303].m128_f32[0];
     char r = hkpConvexListAgent_processCollision(a1, bodyA, bodyB, input, output);
-    if ((unsigned long long)v5 < *(unsigned long long*)output) {
-        __m128* p = v5 + 1;
+    if ((unsigned long long)oldEnd < *(unsigned long long*)output) {
+        __m128* p = oldEnd + 1;
         do {
             __m128 x = _mm_load_ps((float*)p);
             __m128 acc = _mm_load_ps((float*)(p - 1));

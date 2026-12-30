@@ -16,19 +16,19 @@ static_assert(sizeof(Struct_1405f3c30_a1) == 0x58, "Struct_1405f3c30_a1 layout")
 extern "C" void* DAT_1432049c0;
 extern "C" void BGSChargenUtils_ClearMetadata(void* p);  // 1405f6c50
 
-extern "C" Struct_1405f3c30* sub_1405f3c30(Struct_1405f3c30* a1) {
+extern "C" Struct_1405f3c30* sub_1405f3c30(Struct_1405f3c30* requesterSelf /* src: GUESS (medium) */) {
     try {
-        g_pRequester = a1;
-        a1->unk08 = 0;
-        InitializeCriticalSection((LPCRITICAL_SECTION)((Struct_1405f3c30_a1*)a1)->unk18);
-        a1->unk40 = 0;
-        a1->unk48 = 0;
-        InitializeCriticalSection((LPCRITICAL_SECTION)((Struct_1405f3c30_a1*)a1)->unk50);
-        a1->unk80 = 0;
-        a1->unk88 = 0;
-        BGSChargenUtils_ClearMetadata(a1);
+        g_pRequester = requesterSelf;
+        requesterSelf->unk08 = 0;
+        InitializeCriticalSection((LPCRITICAL_SECTION)((Struct_1405f3c30_a1*)requesterSelf)->unk18);
+        requesterSelf->unk40 = 0;
+        requesterSelf->unk48 = 0;
+        InitializeCriticalSection((LPCRITICAL_SECTION)((Struct_1405f3c30_a1*)requesterSelf)->unk50);
+        requesterSelf->unk80 = 0;
+        requesterSelf->unk88 = 0;
+        BGSChargenUtils_ClearMetadata(requesterSelf);
     } catch (...) {
         throw;
     }
-    return a1;
+    return requesterSelf;
 }

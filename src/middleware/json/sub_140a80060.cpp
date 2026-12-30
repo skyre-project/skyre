@@ -27,29 +27,30 @@ extern "C" char DAT_1417c85a8[];  // import slot (initdata/import_thunks.cpp)
 extern "C" char DAT_1417c8640[];  // import slot (initdata/import_thunks.cpp)
 extern "C" char DAT_1417c8778[];  // import slot (initdata/import_thunks.cpp)
 
-extern "C" char sub_140a80060(char* a1) {
-    switch ((signed char)a1[8]) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140a80060(char* self /* src: GUESS (medium) */) {
+    switch ((signed char)self[8]) {
     case 0:
         return 0;
     case 1:
     case 2:
-        return *(long long*)a1 != 0;
+        return *(long long*)self != 0;
     case 3:
-        return *(double*)a1 != 0.0;
+        return *(double*)self != 0.0;
     }
-    if (a1[8] != 5) {
+    if (self[8] != 5) {
         alignas(16) char store[0x110];
         char* frame = store + 0xC;  // the stream object (frame + 4) 16-aligned
         try {
             Struct_140a80060_obj* obj = (Struct_140a80060_obj*)(frame + 4);
-            int* v8p = (int*)frame;
+            int* streamBase = (int*)frame;
             obj->unk00 = std_basic_ostringstream_char_vbtable;
             ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk88);
             ((void (*)(void*, void*, int, int))(*(void**)import_basic_ostream_char_ctor_streambuf))(obj, &obj->unk08, 0, 0);
             {
                 int* vb = (int*)obj->unk00;
                 *(void**)((char*)obj + vb[1]) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;
-                *(int*)((char*)v8p + vb[1]) = vb[1] - 0x88;
+                *(int*)((char*)streamBase + vb[1]) = vb[1] - 0x88;
             }
             ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk08);
             obj->unk08 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
@@ -60,5 +61,5 @@ extern "C" char sub_140a80060(char* a1) {
             abort();
         } catch (...) { throw; }
     }
-    return *a1;
+    return *self;
 }

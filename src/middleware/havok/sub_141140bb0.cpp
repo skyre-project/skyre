@@ -213,32 +213,33 @@ extern "C" __declspec(thread) int boot_tls2a08;
 
 extern "C" int hkgpMesh_countParts(hkgpMesh* self);
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void* m, void* alloc, int count);  // 140aa6d10
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey(char* self, unsigned long long key);  // 140aa6bb0
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void hkMapBase_dtor(void* m);  // 140aa6510
-extern "C" void* hkgpMesh_ctor(void* a1);  // 14113fef0
+extern "C" void* hkgpMesh_ctor(void* mesh);  // 14113fef0
 extern "C" Struct_141152400* hkgpAbstractMeshDefinitions_List_allocate_520d0(void* self, void* src);  // 1411520d0
 extern "C" long long hkgpAbstractMeshDefinitions_List_allocate_52240(char* self, char* initialValue);  // 141152240
 extern "C" void hkgpMesh_computeVertexNormals(void* self);  // 141146490
-extern "C" void hkgpMesh_buildTriangleTree(char* a1, float a2);  // 141143cd0
+extern "C" void hkgpMesh_buildTriangleTree(char* mesh, float padScale);  // 141143cd0
 extern "C" bool hkgpMesh_isClosedManifold(void* self);  // 141140160
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void hkgpMesh_locate(void* mesh, void* point, void* location, bool useTree);  // 141142d30
 extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_queryTreeTree(void* treeA, void* treeB, void* collector);  // 14113f420
 extern "C" int hkGeometryProcessing_checkTrianglesIntersection(__m128* a1, __m128* a2);  // 141120070
-extern "C" char hkgpMesh_rebuildConvexHull(char* a1);  // 141143b80
-extern "C" float hkgpMesh_getConvexHullVolume(char* a1);  // 141143390
-extern "C" void hkgpMesh_copyFrom(void* a1, void* a2);  // 1411437e0
+extern "C" char hkgpMesh_rebuildConvexHull(char* mesh);  // 141143b80
+extern "C" float hkgpMesh_getConvexHullVolume(char* meshObj);  // 141143390
+extern "C" void hkgpMesh_copyFrom(void* dest, void* source);  // 1411437e0
 extern "C" void hkAlgorithm_quickSortRecursive_50530(void* arr, int low, int high, unsigned char flag);  // 141150530
 extern "C" void hkgpMesh_simplify(void* self, void* tolerances);  // 141142140
 
-extern "C" int sub_141140bb0(hkgpMesh* a1, ArrData* sets /* name src: FO4_PDB */, bool doSimplify /* name src: FO4_PDB */, bool doConvexHulls /* name src: FO4_PDB */, bool sort /* name src: FO4_PDB */, int hollowPolicy /* name src: FO4_PDB */) {
-    int count = hkgpMesh_countParts(a1);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* sets /* name src: FO4_PDB */, bool doSimplify /* name src: FO4_PDB */, bool doConvexHulls /* name src: FO4_PDB */, bool sort /* name src: FO4_PDB */, int hollowPolicy /* name src: FO4_PDB */) {
+    int count = hkgpMesh_countParts(mesh);
     intptr_t numComp = count;
     int outCount = count;
     if (!count)
@@ -267,7 +268,7 @@ extern "C" int sub_141140bb0(hkgpMesh* a1, ArrData* sets /* name src: FO4_PDB */
     edgeMap->numElems = 0;
     edgeMap->hashMod = -1;
 
-    hkMapBase_unsigned_long_long_unsigned_long_long_reserve(edgeMap, &hkContainerHeapAllocator_s_alloc, a1->unk38 * 3);
+    hkMapBase_unsigned_long_long_unsigned_long_long_reserve(edgeMap, &hkContainerHeapAllocator_s_alloc, mesh->unk38 * 3);
 
     int tempCap = tempArr.capAndFlags & 0x3FFFFFFF;
     if (tempCap < (int)numComp) {
@@ -294,7 +295,7 @@ extern "C" int sub_141140bb0(hkgpMesh* a1, ArrData* sets /* name src: FO4_PDB */
         ((Map**)tempArr.data)[idx] = m;
     }
 
-    for (Struct_141140bb0_face* face = (Struct_141140bb0_face*)a1->unk30; face; face = (Struct_141140bb0_face*)face->unk00) {
+    for (Struct_141140bb0_face* face = (Struct_141140bb0_face*)mesh->unk30; face; face = (Struct_141140bb0_face*)face->unk00) {
         intptr_t compIdx = face->unk50;
         if ((int)compIdx != -1) {
             if (!outBase[compIdx]) {
@@ -303,7 +304,7 @@ extern "C" int sub_141140bb0(hkgpMesh* a1, ArrData* sets /* name src: FO4_PDB */
                 mem->unk08 = 0x120;
                 Struct_141140bb0_obj* obj = (Struct_141140bb0_obj*)hkgpMesh_ctor(mem);
                 outBase[compIdx] = (char*)obj;
-                obj->unk40 = a1->unk40;
+                obj->unk40 = mesh->unk40;
             }
             Map* vmap = ((Map**)tempArr.data)[face->unk50];
             Struct_141140bb0_newFace* newFace = (Struct_141140bb0_newFace*)hkgpAbstractMeshDefinitions_List_allocate_520d0(outBase[compIdx] + 0x28, face);
@@ -427,12 +428,12 @@ extern "C" int sub_141140bb0(hkgpMesh* a1, ArrData* sets /* name src: FO4_PDB */
                     qctx.f40 = 0x7F7FFFEE;
                     qctx.hit = 0;
                     qctx.f48 = 0;
-                    __m128 v0 = *(__m128*)((Struct_141140bb0_n*)f->unk10)->unk20;
-                    edgeMapStorage = v0;
-                    __m128 v1 = _mm_add_ps(v0, *(__m128*)((Struct_141140bb0_n*)f->unk18)->unk20);
-                    edgeMapStorage = v1;
-                    __m128 v2 = *(__m128*)((Struct_141140bb0_n*)f->unk20)->unk20;
-                    edgeMapStorage = _mm_mul_ps(_mm_add_ps(v2, v1), kVec4_OneThird);
+                    __m128 pointA = *(__m128*)((Struct_141140bb0_n*)f->unk10)->unk20;
+                    edgeMapStorage = pointA;
+                    __m128 pointPair = _mm_add_ps(pointA, *(__m128*)((Struct_141140bb0_n*)f->unk18)->unk20);
+                    edgeMapStorage = pointPair;
+                    __m128 pointFarC = *(__m128*)((Struct_141140bb0_n*)f->unk20)->unk20;
+                    edgeMapStorage = _mm_mul_ps(_mm_add_ps(pointFarC, pointPair), kVec4_OneThird);
                     qctx.m0 = kVec4_Zero_copy2;
                     qctx.m1 = kVec4_Zero_copy2;
                     qctx.m2 = kVec4_Zero_copy2;

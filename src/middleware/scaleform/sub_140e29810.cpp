@@ -125,7 +125,7 @@ extern "C" long long GFxLogBase_GFxStream_LogWarning(char* self, long long forma
 extern "C" int GFxStream_ReadRect(char* self, float* rect);  // 140d79150: read a RECT
 extern "C" bool GFxStream_PopulateBuffer1(char* s);  // 140d78530
 extern "C" int GFx_ReadFillStyles(char* styles, Struct_140e05a40* process, int tagType);  // 140e277e0: read fill styles
-extern "C" unsigned int GFx_ReadLineStyles(Struct_140e279d0* a1, Struct_140e05a40* a2, unsigned int tagType);  // read line styles
+extern "C" unsigned int GFx_ReadLineStyles(Struct_140e279d0* a1, Struct_140e05a40* process, unsigned int tagType);  // read line styles
 extern "C" unsigned __int64 GFxPathAllocator_AllocMemoryBlock(char* self, unsigned int sizeForCurrentPage, unsigned int sizeInNewPage);  // 140e26770: alloc
 extern "C" char GFxPathAllocator_ReallocLastBlock(char* self, long long ptr, unsigned int oldSize, unsigned int newSize);  // 140e2b240: shrink
 extern "C" unsigned int GFxStream_ReadToBuffer(char* self, char* destination, unsigned int size);  // 140d798a0: read bytes

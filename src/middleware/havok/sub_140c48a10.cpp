@@ -8,23 +8,24 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
-// Flag-dispatched release/route of object a1 via TLS-held manager vtable slot +0x10.
-extern "C" hkxMaterial* sub_140c48a10(hkxMaterial* a1, char a2) {
-    hkxMaterial_dtor_a2ff0(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(long long, unsigned int))crt_global_delete)((long long)a1, 0xB0);
-        return a1;
+// Flag-dispatched release/route of object self via TLS-held manager vtable slot +0x10.
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkxMaterial* sub_140c48a10(hkxMaterial* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkxMaterial_dtor_a2ff0(self);
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(long long, unsigned int))crt_global_delete)((long long)self, 0xB0);
+        return self;
     }
-    unsigned short v4 = a1->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0xB0;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int blockBytes;
+    if (memSize == 0xFFFF)
+        blockBytes = 0xB0;
     else
-        v5 = v4;
+        blockBytes = memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree((void*)((long long)a1), v5);
-    return a1;
+    obj->blockFree((void*)((long long)self), blockBytes);
+    return self;
 }

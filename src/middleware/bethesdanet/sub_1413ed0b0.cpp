@@ -53,13 +53,14 @@ struct Buf {
 };
 }
 
-extern "C" bool sub_1413ed0b0(Struct_1413ed0b0_a1* self /* src: GUESS (medium) */, const char* a2, char* (*function /* src: GUESS (medium) */)(const char**, char*), long long* out /* src: GUESS (medium) */, unsigned char optional /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_1413ed0b0(Struct_1413ed0b0_a1* self /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, char* (*function /* src: GUESS (medium) */)(const char**, char*), long long* out /* src: GUESS (medium) */, unsigned char optional /* src: GUESS (medium) */) {
     long long enumValue;
-    Ctx v19;
-    v19.name = "ConvertEnum";
-    v19.f1 = self->unk08;
-    v19.f2 = self->unk10;
-    v19.f3 = (long long)self->unk18;
+    Ctx context;
+    context.name = "ConvertEnum";
+    context.f1 = self->unk08;
+    context.f2 = self->unk10;
+    context.f3 = (long long)self->unk18;
     Buf b;
     b.p = 0;
     b.n = 0;
@@ -68,10 +69,10 @@ extern "C" bool sub_1413ed0b0(Struct_1413ed0b0_a1* self /* src: GUESS (medium) *
     unsigned char inl[32];
     inl[0] = 0;
     bool r;
-    if (ReadJsonString_ee180(&v19, a2, &b, optional, 0)) {
+    if (ReadJsonString_ee180(&context, path, &b, optional, 0)) {
         char* src = (char*)inl;
         if (b.f != (long long)b.p) src = (char*)b.p;
-        Struct_1413ed0b0_rp* rp = (Struct_1413ed0b0_rp*)function((const char**)&v19, src);
+        Struct_1413ed0b0_rp* rp = (Struct_1413ed0b0_rp*)function((const char**)&context, src);
         unsigned char f = rp->unk08;
         long long unk00;
         if (f) {
@@ -81,7 +82,7 @@ extern "C" bool sub_1413ed0b0(Struct_1413ed0b0_a1* self /* src: GUESS (medium) *
         } else {
             unk00 = enumValue;
         }
-        *(unsigned char*)&v19.f1 = 0;
+        *(unsigned char*)&context.f1 = 0;
         if (f) {
             *out = unk00;
             r = true;
@@ -91,7 +92,7 @@ extern "C" bool sub_1413ed0b0(Struct_1413ed0b0_a1* self /* src: GUESS (medium) *
             if (b.f != (long long)b.p) curInl = (char*)b.p;
             FixedText512_Format(self->unk18,
                                 "%s: \"%s\": \"%s\" could not be converted to a valid enumeration value",
-                                (const char*)self->unk00, a2, curInl);
+                                (const char*)self->unk00, path, curInl);
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkInternal) <= 1)
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", (self->unk18) + 0x10);

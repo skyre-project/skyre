@@ -36,9 +36,9 @@ struct Rel {
 };
 }
 
-extern "C" long long sub_141256280(Struct_141256280_a1* self /* src: GUESS (medium) */, long long a2, Struct_141256280_a3* a3) {
+extern "C" long long sub_141256280(Struct_141256280_a1* self /* src: GUESS (medium) */, long long searchOptions /* src: GUESS (low) */, Struct_141256280_a3* callbackHolder /* src: GUESS (low) */) {
     Rel g;
-    g.a3 = (long long)a3;
+    g.a3 = (long long)callbackHolder;
     long long result = -1;
     if (self->unk09) {
         long long unk40 = self->unk40;
@@ -47,12 +47,12 @@ extern "C" long long sub_141256280(Struct_141256280_a1* self /* src: GUESS (medi
             alignas(16) char buffer[0x40];
             long long& copy = *reinterpret_cast<long long*>(buffer + 0x38);
             copy = 0;
-            void* unk38 = a3->unk38;
+            void* unk38 = callbackHolder->unk38;
             if (unk38) {
                 copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
                 unk40 = self->unk40;
             }
-            result = bnet_Mods_SearchDefaultContent_7c200(unk40, a2, buffer);
+            result = bnet_Mods_SearchDefaultContent_7c200(unk40, searchOptions, buffer);
         }
     }
     return result;

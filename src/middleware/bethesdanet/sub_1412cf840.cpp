@@ -47,7 +47,7 @@ struct Pair {
 };
 }
 
-extern "C" __int64* sub_1412cf840(__int64* a1, __int64* a2) {
+extern "C" __int64* sub_1412cf840(__int64* dest /* src: GUESS (medium) */, __int64* source /* src: GUESS (medium) */) {
     Struct_1412cf840_v4* newCallback = (Struct_1412cf840_v4*)g_bnet_ModDetails_dtor_pItem(0xCE0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_bnet_HttpResponseInfo_vf;
     Pair tmp;
@@ -55,7 +55,7 @@ extern "C" __int64* sub_1412cf840(__int64* a1, __int64* a2) {
     unsigned char cleanupFlags;
     Pair* pair;
     __int64 value;
-    void* callable = (void*)a2[1];
+    void* callable = (void*)source[1];
     if (callable) {
         pair = (Pair*)(*(__int64* (**)(void*, void*, void*, int, int))(*(char**)callable + 0x10))(
             callable, &tmp, &newCallback->unk18, 0x60, 0);
@@ -91,10 +91,10 @@ extern "C" __int64* sub_1412cf840(__int64* a1, __int64* a2) {
     newCallback->unkAD0 = 0;
     newCallback->unkCD0 = 0;
     newCallback->unkCD8 = 0;
-    newCallback->unk78 = a2[0xF];
-    newCallback->unkCD0 = a2[0x19A];
+    newCallback->unk78 = source[0xF];
+    newCallback->unkCD0 = source[0x19A];
     newCallback->unk00 = bnet_Callback_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_bnet_HttpResponseInfo_vftable;
-    *a1 = (__int64)newCallback;
-    a1[1] = (__int64)bnet_DeleteObject_d0580;
-    return a1;
+    *dest = (__int64)newCallback;
+    dest[1] = (__int64)bnet_DeleteObject_d0580;
+    return dest;
 }

@@ -53,24 +53,24 @@ extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
     if ((*(int*)(uint32_t*)&object->NArgs) >= 1) {
         Struct_140d84b90_v5* target;
         if (*GASFnCall_Arg(object, 0) == 7) {
-            char* v4 = GASFnCall_Arg(object, 0);
-            target = (Struct_140d84b90_v5*)GASValue_ToASCharacter(v4, (Struct_140d192f0*)object->Env);
+            char* characterArgument = GASFnCall_Arg(object, 0);
+            target = (Struct_140d84b90_v5*)GASValue_ToASCharacter(characterArgument, (Struct_140d192f0*)object->Env);
             if (target)
                 ++target->unk08;
         } else {
             char* targetArgument = GASFnCall_Arg(object, 0);
             Struct_140d192f0* unk30 = (Struct_140d192f0*)object->Env;
             if ((unsigned char)(*targetArgument - 3) <= 1) {
-                char* v8 = GASFnCall_Arg(object, 0);
-                int key = GASValue_ToInt32((Val*)v8, (char*)unk30);
+                char* levelArgument = GASFnCall_Arg(object, 0);
+                int key = GASValue_ToInt32((Val*)levelArgument, (char*)unk30);
                 void* movieRoot = ((RetFn)GASEnvironment_GetMovieRoot)((char*)(Struct_140d192f0*)object->Env);
                 target = (Struct_140d84b90_v5*)GFxMovieRoot_GetLevelMovie(movieRoot, key);
                 if (target)
                     ++target->unk08;
             } else {
-                char* v11 = GASFnCall_Arg(object, 0);
+                char* pathArgument = GASFnCall_Arg(object, 0);
                 Struct_140d84b90_v17* path;
-                GASValue_ToStringImpl(v11, (long long*)&path, (long long)unk30, -1, 0);
+                GASValue_ToStringImpl(pathArgument, (long long*)&path, (long long)unk30, -1, 0);
                 target = (Struct_140d84b90_v5*)GASEnvironment_FindTarget((Struct_140d192f0*)object->Env, (long long*)&path, 0);
                 if (target)
                     ++target->unk08;

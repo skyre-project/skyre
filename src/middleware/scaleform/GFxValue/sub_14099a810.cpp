@@ -125,7 +125,7 @@ extern "C" void MapMarkerData_dtor(void** self);  // 1401908c0
 extern "C" unsigned* TESQuestTarget_GetTargetRef(char* self, unsigned* out, char flag, void* src);  // 1403e2be0
 extern "C" int* Map_GetVisibleTarget(int* result, int* target, char* path, int map, char needsPath);  // 140999780
 extern "C" bool AreMarkersInSameWorld(char* worlds);  // 14099a5a0
-extern "C" __int64 MapMenu_AddTarget(__int64 a1, int* handlePtr, int a3, int a4, const char* str);  // 14099a680
+extern "C" __int64 MapMenu_AddTarget(__int64 a1, int* handlePtr, int kind, int a4, const char* str);  // 14099a680
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" float BSFixedString_Release(void* self);  // 140eb1100
@@ -152,13 +152,13 @@ struct AllocFunctor {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_14099a810(Struct_14099a810_a1* a1, Struct_14099a810_a2* a2) {
-    Struct_14099a810_result* result = (Struct_14099a810_result*)a1;
+extern "C" __int64 sub_14099a810(Struct_14099a810_a1* targetList /* src: GUESS (medium) */, Struct_14099a810_a2* ctx /* src: GUESS (medium) */) {
+    Struct_14099a810_result* result = (Struct_14099a810_result*)targetList;
     unsigned int i = 0;
-    if (a1->unk18 > 0) {
+    if (targetList->unk18 > 0) {
         do {
-            TESQuestTarget* v5 = (TESQuestTarget*)((char**)(*(uintptr_t*)&result->unk10))[i];
-            Struct_14099a810_arr0* arr0 = a2->unk00;
+            TESQuestTarget* questTarget = (TESQuestTarget*)((char**)(*(uintptr_t*)&result->unk10))[i];
+            Struct_14099a810_arr0* arr0 = ctx->unk00;
             unsigned int idx = 0xFFFFFFFF;
             unsigned int count0 = arr0->unk10;
             unsigned int j = 0;
@@ -167,27 +167,27 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* a1, Struct_14099a810_a2* a
                     if (idx != 0xFFFFFFFF)
                         break;
                     idx = j;
-                    if (((char**)(*(uintptr_t*)arr0))[j] != (char*)v5)
+                    if (((char**)(*(uintptr_t*)arr0))[j] != (char*)questTarget)
                         idx = 0xFFFFFFFF;
                     ++j;
                 } while (j < count0);
 
                 if (idx != 0xFFFFFFFF) {
-                    const char** pStr = (const char**)a2->unk20;
+                    const char** pStr = (const char**)ctx->unk20;
                     const char* str = str_Empty_19;
                     if (*pStr)
                         str = *pStr;
 
-                    char* v11 = (char*)&v5->teleportPath;
-                    int map = a2->unk18;
+                    char* pathField = (char*)&questTarget->teleportPath;
+                    int map = ctx->unk18;
                     unsigned int tempOut;
-                    unsigned int* targetRef = TESQuestTarget_GetTargetRef((char*)v5, &tempOut, 1, a2->unk10);
-                    __int64 v14 = (long long)a2->unk08;
-                    int v33 = *targetRef;
-                    int v34;
-                    Map_GetVisibleTarget(&v34, &v33, v11, map, 1);
+                    unsigned int* targetRef = TESQuestTarget_GetTargetRef((char*)questTarget, &tempOut, 1, ctx->unk10);
+                    __int64 destRef = (long long)ctx->unk08;
+                    int targetHandle = *targetRef;
+                    int visibleHandle;
+                    Map_GetVisibleTarget(&visibleHandle, &targetHandle, pathField, map, 1);
 
-                    unsigned int handle = v34;
+                    unsigned int handle = visibleHandle;
                     unsigned int index = handle & 0xFFFFF;
                     Struct_14099a810_entry* entry = (Struct_14099a810_entry*)&BSPointerHandleManager_5_HandleEntries[index * 4];
                     unsigned int flags = ((unsigned int*)entry)[0];
@@ -196,51 +196,51 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* a1, Struct_14099a810_a2* a
                         (flags & 0x3F00000) == (handle & 0x3F00000) &&
                         (((Struct_14099a810_unk08*)(*(uintptr_t*)entry->unk08))->unk08 >> 11) == index &&
                         handle != hPlayer &&
-                        AreMarkersInSameWorld(v11)) {
-                        v33 = handle;
-                        unsigned int dstIdx = MapMenu_AddTarget(v14, &v33, 1, map, str);
+                        AreMarkersInSameWorld(pathField)) {
+                        targetHandle = handle;
+                        unsigned int dstIdx = MapMenu_AddTarget(destRef, &targetHandle, 1, map, str);
                         if (dstIdx != 0xFFFFFFFF) {
-                            *(uintptr_t*)&((Struct_14099a810_unk08_el*)(*(uintptr_t*)a2->unk08))[dstIdx].unk28 = (uintptr_t)a2->unk10;
-                            Struct_14099a810_v19* v19 = (Struct_14099a810_v19*)a2->unk08;
-                            unsigned int v20 = ((Struct_Container_data_el_3*)v19->unk00)[dstIdx].unk08;
-                            ScrapArray* v21 = (ScrapArray*)a2->unk28;
+                            *(uintptr_t*)&((Struct_14099a810_unk08_el*)(*(uintptr_t*)ctx->unk08))[dstIdx].unk28 = (uintptr_t)ctx->unk10;
+                            Struct_14099a810_v19* destList = (Struct_14099a810_v19*)ctx->unk08;
+                            unsigned int destId = ((Struct_Container_data_el_3*)destList->unk00)[dstIdx].unk08;
+                            ScrapArray* destIds = (ScrapArray*)ctx->unk28;
 
                             unsigned int idx2 = 0xFFFFFFFF;
-                            unsigned int count2 = v21->size;
+                            unsigned int count2 = destIds->size;
                             unsigned int k = 0;
                             if (count2 != 0) {
                                 do {
                                     if (idx2 != 0xFFFFFFFF)
                                         break;
                                     idx2 = k;
-                                    if (v21->data[k] != v20)
+                                    if (destIds->data[k] != destId)
                                         idx2 = 0xFFFFFFFF;
                                     ++k;
                                 } while (k < count2);
                             }
 
                             if (idx2 != 0xFFFFFFFF) {
-                                unsigned int rem = v19->unk10 - dstIdx - 1;
-                                unsigned int v25 = 1;
+                                unsigned int rem = destList->unk10 - dstIdx - 1;
+                                unsigned int moveCount = 1;
                                 if (rem < 1)
-                                    v25 = rem;
-                                Struct_14099a810_elem* elem = (Struct_14099a810_elem*)(v19->unk00)[dstIdx].unk00;
+                                    moveCount = rem;
+                                Struct_14099a810_elem* elem = (Struct_14099a810_elem*)(destList->unk00)[dstIdx].unk00;
                                 void** ptr = (void**)elem->unk00;
                                 if (ptr) {
                                     MapMarkerData_dtor(ptr);
                                     operator_delete_sized(ptr, 0x18);
                                 }
                                 BSFixedString_Release(&elem->unk10);
-                                BSTArrayBase_MoveItems(&v19->unk10, (char*)v19->unk00, dstIdx, v19->unk10 - v25, v25, 0x38);
-                                v19->unk10 -= 1;
+                                BSTArrayBase_MoveItems(&destList->unk10, (char*)destList->unk00, dstIdx, destList->unk10 - moveCount, moveCount, 0x38);
+                                destList->unk10 -= 1;
                             } else {
                                 unsigned int newIdx;
                                 {
-                                    AllocFunctor func(v21);
-                                    newIdx = BSTArrayBase_AddUninitialized(&v21->size, (IAllocatorFunctor*)&func, v21->cap, 4);
+                                    AllocFunctor func(destIds);
+                                    newIdx = BSTArrayBase_AddUninitialized(&destIds->size, (IAllocatorFunctor*)&func, destIds->cap, 4);
                                 }
                                 if (newIdx != 0xFFFFFFFF) {
-                                    v21->data[newIdx] = v20;
+                                    destIds->data[newIdx] = destId;
                                 }
                             }
                         }
@@ -248,8 +248,8 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* a1, Struct_14099a810_a2* a
                 }
             }
             ++i;
-            result = (Struct_14099a810_result*)a1;
-        } while (i < a1->unk18);
+            result = (Struct_14099a810_result*)targetList;
+        } while (i < targetList->unk18);
     }
     return (__int64)result;
 }

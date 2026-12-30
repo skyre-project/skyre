@@ -9,9 +9,9 @@ extern "C" void GASColorMatrixFilterCtorFunction_GlobalCtor();  // 140de5a90
 extern "C" char DAT_141a3b1e0[];
 extern "C" char DAT_141a3b268[];
 
-extern "C" void** sub_140de5050(GASColorMatrixFilterCtorFunction* a1, Opaque_140de5050_a2** str /* src: GUESS (medium) */) {
-    GASCFunctionObject_ctor_16080((void**)a1, (void**)str, (void*)GASColorMatrixFilterCtorFunction_GlobalCtor);
-    *(void**)a1 = DAT_141a3b1e0;
-    a1->unk20 = DAT_141a3b268;
-    return (void**)a1;
+extern "C" void** sub_140de5050(GASColorMatrixFilterCtorFunction* colorMatrixCtor /* src: GUESS (medium) */, Opaque_140de5050_a2** str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)colorMatrixCtor, (void**)str, (void*)GASColorMatrixFilterCtorFunction_GlobalCtor);
+    *(void**)colorMatrixCtor = DAT_141a3b1e0;
+    colorMatrixCtor->unk20 = DAT_141a3b268;
+    return (void**)colorMatrixCtor;
 }

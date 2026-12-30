@@ -26,17 +26,17 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_1412ef440(void* object /* src: GUESS (low) */, void* a2, void* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_1412ef440(void* object /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning(object)) {
         Guard g;
         void* r = (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &g);
-        bnet_MakeErrorResult_AndQueueCallback_da290((char*)a2, (void*)0x1000000000006ULL, (Holder*)r);
-        return a2;
+        bnet_MakeErrorResult_AndQueueCallback_da290((char*)out, (void*)0x1000000000006ULL, (Holder*)r);
+        return out;
     } else {
         Guard g;
         bnet_FileDownload_Start(object, &g, callback);
         Struct_1412ef440_t* t = (Struct_1412ef440_t*)bnet_GetGlobalContext();
-        bnet_Client_QueueTask_ee6b0(t->unk1A70, (void**)a2, (void**)&g);
-        return a2;
+        bnet_Client_QueueTask_ee6b0(t->unk1A70, (void**)out, (void**)&g);
+        return out;
     }
 }

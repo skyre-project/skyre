@@ -15,10 +15,10 @@ struct Struct_1411a5950_v6 {
 };
 static_assert(sizeof(Struct_1411a5950_v6) == 0x30, "Struct_1411a5950_v6 layout");
 }
-extern "C" unsigned long long sub_1411a5950(Struct_1411a53a0* traits /* src: GUESS (medium) */, unsigned long long* a2, char* visitor /* src: GUESS (medium) */, unsigned int category /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1411a5950(Struct_1411a53a0* traits /* src: GUESS (medium) */, unsigned long long* entry /* src: GUESS (low) */, char* visitor /* src: GUESS (medium) */, unsigned int category /* src: GUESS (medium) */) {
     unsigned long long result = 0;
-    if (a2) {
-        Struct_1411a5950_v6* unk10 = (Struct_1411a5950_v6*)a2;
+    if (entry) {
+        Struct_1411a5950_v6* unk10 = (Struct_1411a5950_v6*)entry;
         do {
             sub_1411a5950(traits, (unsigned long long*)unk10->unk08, visitor, category);
             unsigned long long alignedStart = traits->unk10;

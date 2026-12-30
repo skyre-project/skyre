@@ -87,6 +87,7 @@ struct LocalArray {  // rsp+0x20
 static_assert(sizeof(LocalArray) == 0x20, "LocalArray");
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140b98920(__int64* character /* src: GUESS (medium) */, __int64 stepInfo /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
     Struct_140b98920_Value* Value = (Struct_140b98920_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b98920_v7* unk08 = (Struct_140b98920_v7*)Value->unk08;
@@ -131,9 +132,9 @@ extern "C" __int64 sub_140b98920(__int64* character /* src: GUESS (medium) */, _
     arr.size = size;
     int allocatedBytes = (0x30 * arr.initCap + 0x7F) & 0xFFFFFF80;
     hkMemoryRouter* stackReleaser = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v21 = (allocatedBytes + 0xF) & 0xFFFFFFF0;
-    if (allocatedBytes > stackReleaser->stack.slabSize || initData + v21 != (long long)stackReleaser->stack.cur || (long long)stackReleaser->stack.firstNonLifoEnd == initData)
-        hkLifoAllocator_slowBlockFree(stackReleaser, (void*)initData, v21);
+    int releaseBytes = (allocatedBytes + 0xF) & 0xFFFFFFF0;
+    if (allocatedBytes > stackReleaser->stack.slabSize || initData + releaseBytes != (long long)stackReleaser->stack.cur || (long long)stackReleaser->stack.firstNonLifoEnd == initData)
+        hkLifoAllocator_slowBlockFree(stackReleaser, (void*)initData, releaseBytes);
     else
         *(long long*)&stackReleaser->stack.cur = initData;
     int result = arr.capAndFlags;

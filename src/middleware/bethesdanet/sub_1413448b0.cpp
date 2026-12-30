@@ -12,11 +12,11 @@ extern "C" void bnet_HttpConnection_dtor(void* p);  // 1413d2cf0
 extern "C" void bnet_ServerAddress_dtor(void* p);  // 1412f9f40
 
 // Member-dtor at +0x448 then forward to sub_1412f9f40 on non-null object.
-extern "C" void* sub_1413448b0(Struct_1413448b0_a1* a1) {
+extern "C" void* sub_1413448b0(Struct_1413448b0_a1* self /* src: GUESS (medium) */) {
     void* result;
-    if (a1) {
-        bnet_HttpConnection_dtor(&a1->unk448);
-        bnet_ServerAddress_dtor(a1);
+    if (self) {
+        bnet_HttpConnection_dtor(&self->unk448);
+        bnet_ServerAddress_dtor(self);
     }
     return result;
 }

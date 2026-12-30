@@ -22,25 +22,26 @@ extern "C" void hkStackTracer_CallTree_quit(void*);  // 140ab27e0
 extern "C" void hkStackTracer_CallTree_dtor();  // 140ab27d0
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140abda70(Struct_140abda70_a1* a1) {
-    if (a1->unk40)
-        hkStackTracer_CallTree_quit(&a1->unk20);
-    ((void (*)(void*))hkStackTracer_CallTree_dtor)(&a1->unk20);
-    int cnt = a1->unk1C;
-    a1->unk18 = 0;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140abda70(Struct_140abda70_a1* self /* src: GUESS (high) */) {
+    if (self->unk40)
+        hkStackTracer_CallTree_quit(&self->unk20);
+    ((void (*)(void*))hkStackTracer_CallTree_dtor)(&self->unk20);
+    int cnt = self->unk1C;
+    self->unk18 = 0;
     long long result = cnt;
     if (cnt >= 0) {
         unsigned n = (unsigned)cnt & 0x3fffffffu;
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk10, n * 0x18u);
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk10, n * 0x18u);
     }
-    a1->unk10 = 0;
-    a1->unk1C = 0x80000000u;
-    int v3 = a1->unk0C;
-    a1->unk08 = 0;
-    if (v3 >= 0) {
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk00, ((unsigned)v3 & 0x3fffffffu) << 5);
+    self->unk10 = 0;
+    self->unk1C = 0x80000000u;
+    int capacity = self->unk0C;
+    self->unk08 = 0;
+    if (capacity >= 0) {
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk00, ((unsigned)capacity & 0x3fffffffu) << 5);
     }
-    a1->unk0C = 0x80000000u;
-    a1->unk00 = 0;
+    self->unk0C = 0x80000000u;
+    self->unk00 = 0;
     return result;
 }

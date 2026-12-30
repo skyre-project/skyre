@@ -15,17 +15,17 @@ static_assert(sizeof(Struct_141300380_a1) == 0x28, "Struct_141300380_a1 layout")
 }
 extern "C" void bnet_impl_detail_FixedString_format(void* self, const char* fmt, ...);  // 141301390
 
-extern "C" void* sub_141300380(Struct_141300380_a1* a1, long long a2) {
+extern "C" void* sub_141300380(Struct_141300380_a1* self /* src: GUESS (medium) */, long long number /* src: GUESS (medium) */) {
     try {
-        a1->text = 0;
-        a1->length = 0;
-        a1->unk10 = 0;
-        a1->unk18 = 0;
-        a1->unk20 = 0;
-        *(volatile long long*)&a1->length = *(volatile long long*)&a1->text;
-        bnet_impl_detail_FixedString_format(a1, "%I64i", a2);
+        self->text = 0;
+        self->length = 0;
+        self->unk10 = 0;
+        self->unk18 = 0;
+        self->unk20 = 0;
+        *(volatile long long*)&self->length = *(volatile long long*)&self->text;
+        bnet_impl_detail_FixedString_format(self, "%I64i", number);
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

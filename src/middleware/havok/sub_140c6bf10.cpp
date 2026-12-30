@@ -29,21 +29,21 @@ struct Struct_140c6bf10_a2 {
 };
 static_assert(sizeof(Struct_140c6bf10_a2) == 0x10, "Struct_140c6bf10_a2 layout");
 }
-extern "C" unsigned int sub_140c6bf10(Struct_140c6bf10_a1* a1, Struct_140c6bf10_a2* key /* src: GUESS (low) */, unsigned int a3) {
-    int n = a1->unk0C;
+extern "C" unsigned int sub_140c6bf10(Struct_140c6bf10_a1* table /* src: GUESS (medium) */, Struct_140c6bf10_a2* key /* src: GUESS (low) */, unsigned int fallback /* src: GUESS (medium) */) {
+    int n = table->unk0C;
     if (n <= 0)
-        return a3;
+        return fallback;
     long long k = key->unk00;
     unsigned int i = (unsigned int)n & (0x9E3779B1u * (unsigned int)((unsigned long long)k >> 4));
-    char* base = (char*)a1->unk00;
+    char* base = (char*)table->unk00;
     Struct_140c6bf10_e* e = &((Struct_140c6bf10_e*)base)[(unsigned long long)i];
     if (e->unk00 == -1LL)
-        return a3;
+        return fallback;
     while (e->unk00 != k || e->unk08 != key->unk08) {
         i = (unsigned int)n & (i + 1);
         e = &((Struct_140c6bf10_e*)base)[(unsigned long long)i];
         if (e->unk00 == -1LL)
-            return a3;
+            return fallback;
     }
     return e->unk10;
 }

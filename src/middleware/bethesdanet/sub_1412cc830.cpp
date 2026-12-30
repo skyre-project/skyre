@@ -37,21 +37,21 @@ struct CbFunctor {
 };
 }
 
-extern "C" long long sub_1412cc830(Struct_1412cc830_a1* a1) {
-    Struct_1412cc830_result* result = (Struct_1412cc830_result*)*((long long*)a1->unk08);
+extern "C" long long sub_1412cc830(Struct_1412cc830_a1* self /* src: GUESS (medium) */) {
+    Struct_1412cc830_result* result = (Struct_1412cc830_result*)*((long long*)self->unk08);
     if (result && *(char*)&result->unk0A) {
-        if (!*((long long*)a1->unk30)) {
+        if (!*((long long*)self->unk30)) {
             CbFunctor f;
             f.vt = std_Func_impl_no_alloc_lambda_5bf28152be4cdf3664be1ebf94acd6a9_void_BSPlatform_BNetResult_std_shared_ptr_unsig;
-            f.a1 = (unsigned int*)a1;
+            f.a1 = (unsigned int*)self;
             *(void**)((char*)&f + 0x38) = &f;
-            bnet_TitleStorage_Get(*((void**)a1->unk10), ((unsigned int*)a1)[0], 0, 0, &f);
+            bnet_TitleStorage_Get(*((void**)self->unk10), ((unsigned int*)self)[0], 0, 0, &f);
         }
-        result = (Struct_1412cc830_result*)BSPlatform_Mods_ListCategories(a1);
+        result = (Struct_1412cc830_result*)BSPlatform_Mods_ListCategories(self);
         if ((char)(long long)result)
-            ((unsigned int*)a1)[8] = 0x2F;
+            ((unsigned int*)self)[8] = 0x2F;
     } else {
-        ((unsigned int*)a1)[8] = 3;
+        ((unsigned int*)self)[8] = 3;
     }
     return (long long)result;
 }

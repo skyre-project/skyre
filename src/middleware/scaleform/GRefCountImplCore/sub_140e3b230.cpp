@@ -47,6 +47,7 @@ extern "C" void GFxValue_ctor_fcc30(void*, void*);  // 140cfcc30
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
 extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);  // 140dfeaf0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxStyledText* sub_140e3b230(GFxStyledText* self) {
     *(void**)self = GRefCountImplCore_vftable;
     self->RefCount = 1;
@@ -62,10 +63,10 @@ extern "C" GFxStyledText* sub_140e3b230(GFxStyledText* self) {
 
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     Struct_140985670* mvt = (Struct_140985670*)*(void***)mm;
-    char* v2 = (char*)((void* (*)(void*, void*))mvt->unk78)(mm, self);
+    char* allocator = (char*)((void* (*)(void*, void*))mvt->unk78)(mm, self);
 
-    void** v2vt = *(void***)v2;
-    Struct_140e3b230_v4* paragraphFormat = (Struct_140e3b230_v4*)((void* (*)(void*, unsigned, unsigned))v2vt[10])(v2, 0x20, 0);
+    void** v2vt = *(void***)allocator;
+    Struct_140e3b230_v4* paragraphFormat = (Struct_140e3b230_v4*)((void* (*)(void*, unsigned, unsigned))v2vt[10])(allocator, 0x20, 0);
     if (paragraphFormat) {
         paragraphFormat->unk00 = 1;
         paragraphFormat->unk08 = 0;
@@ -84,12 +85,12 @@ extern "C" GFxStyledText* sub_140e3b230(GFxStyledText* self) {
     }
     *(void**)&self->pDefaultParagraphFormat = paragraphFormat;
 
-    Struct_140e3b230_v7* formatMemory = (Struct_140e3b230_v7*)((void* (*)(void*, unsigned, unsigned))v2vt[10])(v2, 0x48, 0);
+    Struct_140e3b230_v7* formatMemory = (Struct_140e3b230_v7*)((void* (*)(void*, unsigned, unsigned))v2vt[10])(allocator, 0x48, 0);
     Struct_140e3b230_v7* textFormat = formatMemory;
     if (formatMemory) {
         formatMemory->unk00 = 1;
-        GFxValue_ctor_fcc30(&formatMemory->unk08, v2);
-        GFxValue_ctor_fcc30(&formatMemory->unk18, v2);
+        GFxValue_ctor_fcc30(&formatMemory->unk08, allocator);
+        GFxValue_ctor_fcc30(&formatMemory->unk18, allocator);
         formatMemory->unk28 = 0;
         formatMemory->unk30 = 0;
         formatMemory->unk38 = 0xFF000000;

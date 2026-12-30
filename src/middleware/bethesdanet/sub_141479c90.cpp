@@ -31,17 +31,17 @@ struct EhGuard {
 };
 }
 
-extern "C" void* sub_141479c90(Struct_141479c90_a1* a1) {
-    EhGuard g(((char*)a1));
-    *(void**)a1 = bnet_Socket_SendOperation_vftable;
-    a1->unk18 = bnet_Socket_SendOperation_vftable_for_Observable;
-    bnet_Subscription_Detach((char*)&a1->unk18);
-    void (*f)(void*) = *(void (**)(void*))(&a1->unk50);
+extern "C" void* sub_141479c90(Struct_141479c90_a1* self /* src: GUESS (high) */) {
+    EhGuard g(((char*)self));
+    *(void**)self = bnet_Socket_SendOperation_vftable;
+    self->unk18 = bnet_Socket_SendOperation_vftable_for_Observable;
+    bnet_Subscription_Detach((char*)&self->unk18);
+    void (*f)(void*) = *(void (**)(void*))(&self->unk50);
     if (f)
-        f(a1->unk48);
-    a1->unk48 = nullptr;
-    a1->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&a1->unk18);
-    *(void**)a1 = bnet_Job_vftable;
+        f(self->unk48);
+    self->unk48 = nullptr;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->unk18);
+    *(void**)self = bnet_Job_vftable;
     return bnet_Job_vftable;
 }

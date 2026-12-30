@@ -8,8 +8,8 @@
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" long long sub_140cbef60(unsigned int a1) {
+extern "C" long long sub_140cbef60(unsigned int byteCount /* src: GUESS (high) */) {
     hkMemoryRouter* p = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = p->heap;
-    return (long long)obj->blockAlloc(a1);
+    return (long long)obj->blockAlloc(byteCount);
 }

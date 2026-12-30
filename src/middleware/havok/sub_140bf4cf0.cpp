@@ -22,24 +22,24 @@ static_assert(sizeof(Struct_140bf4cf0_el) == 0x18, "Struct_140bf4cf0_el layout")
 extern "C" unsigned char* hkpWorld_removeConstraint(long long ctx, void* out, long long ent);  // 140b55a60
 extern "C" void hkpWorld_removeEntityBatch(long long ctx, long long head, unsigned int n);  // 140b55500
 
-extern "C" int sub_140bf4cf0(hkaRagdollInstance* param_1) {
-    long long* A = (long long*)param_1->rigidBodies.data;
+extern "C" int sub_140bf4cf0(hkaRagdollInstance* ragdoll /* src: GUESS (high) */) {
+    long long* A = (long long*)ragdoll->rigidBodies.data;
     if (A != 0 && *A != 0) {
         long long lVar1 = ((Struct_140bf4cf0_A*)(*A))->unk10;
         if (lVar1 != 0) {
             unsigned long long local = 0;
-            if (param_1->constraints.size > 0) {
+            if (ragdoll->constraints.size > 0) {
                 int i = 0;
                 long long off = 0;
                 do {
-                    Struct_140bf4cf0_el* el = (Struct_140bf4cf0_el*)*(long long*)((long long)param_1->constraints.data + off);
+                    Struct_140bf4cf0_el* el = (Struct_140bf4cf0_el*)*(long long*)((long long)ragdoll->constraints.data + off);
                     if (el->unk10 != 0)
                         hkpWorld_removeConstraint(lVar1, &local, (long long)el);
                     ++i;
                     off += 8;
-                } while (i < param_1->constraints.size);
+                } while (i < ragdoll->constraints.size);
             }
-            hkpWorld_removeEntityBatch(lVar1, (long long)param_1->rigidBodies.data, param_1->rigidBodies.size);
+            hkpWorld_removeEntityBatch(lVar1, (long long)ragdoll->rigidBodies.data, ragdoll->rigidBodies.size);
             return 0;
         }
     }

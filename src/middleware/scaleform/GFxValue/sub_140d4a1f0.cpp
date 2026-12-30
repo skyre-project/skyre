@@ -18,19 +18,20 @@ static_assert(sizeof(Struct_140d4a1f0_a1) == 0x68, "Struct_140d4a1f0_a1 layout")
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" void GFxStream_SetPosition(char* a, int b);  // 140d79cc0
 
-extern "C" long long sub_140d4a1f0(Struct_140d4a1f0_a1* a1) {
-    int r8 = a1->unk50;
-    unsigned int edx = a1->unk4C;
-    a1->unk29 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d4a1f0(Struct_140d4a1f0_a1* stream /* src: GUESS (medium) */) {
+    int r8 = stream->unk50;
+    unsigned int edx = stream->unk4C;
+    stream->unk29 = 0;
     if ((int)(r8 - edx) < 1) {
-        GFxStream_PopulateBuffer1((char*)a1);
-        edx = a1->unk4C;
-        r8 = a1->unk50;
+        GFxStream_PopulateBuffer1((char*)stream);
+        edx = stream->unk4C;
+        r8 = stream->unk50;
     }
-    unsigned char bl = *(unsigned char*)((char*)a1->unk60 + (unsigned long long)edx);
-    unsigned int v5 = edx + 1;
-    int ecx = a1->unk54 - r8;
-    a1->unk4C = v5;
-    GFxStream_SetPosition((char*)a1, ecx - 1 + (int)v5);
+    unsigned char bl = *(unsigned char*)((char*)stream->unk60 + (unsigned long long)edx);
+    unsigned int nextPos = edx + 1;
+    int ecx = stream->unk54 - r8;
+    stream->unk4C = nextPos;
+    GFxStream_SetPosition((char*)stream, ecx - 1 + (int)nextPos);
     return bl >> 7;
 }

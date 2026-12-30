@@ -67,6 +67,7 @@ extern "C" void GString_UnescapeSpecialHTML(char* p, unsigned int d, long long* 
 extern "C" void GString_ctor_fc9d0(long long* p);  // 140cfc9d0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d19890(GASFnCall* fnCall /* src: GUESS (medium) */) {
     unsigned char* unk08 = (unsigned char*)(char*)fnCall->Result;
     GASValue_DropRefs((GASValue*)unk08);
@@ -74,18 +75,18 @@ extern "C" char sub_140d19890(GASFnCall* fnCall /* src: GUESS (medium) */) {
     char r = 0;
     if (fnCall->NArgs == 1) {
         long long unk30 = (long long)fnCall->Env;
-        long long v5 = GASFnCall_Arg((char*)fnCall, 0);
-        long long v13;
-        Struct_140d19890_v14* v14;
-        GASValue_ToStringImpl((char*)v5, (long long*)&v14, unk30, -1, 0);
-        GString_ctor_fc9d0(&v13);
-        char* unk00 = v14->unk00;
-        unsigned int length = GASString_GetLength((long long*)&v14);
-        GString_UnescapeSpecialHTML(unk00, length, &v13);
+        long long argSlot = GASFnCall_Arg((char*)fnCall, 0);
+        long long unescaped;
+        Struct_140d19890_v14* srcText;
+        GASValue_ToStringImpl((char*)argSlot, (long long*)&srcText, unk30, -1, 0);
+        GString_ctor_fc9d0(&unescaped);
+        char* unk00 = srcText->unk00;
+        unsigned int length = GASString_GetLength((long long*)&srcText);
+        GString_UnescapeSpecialHTML(unk00, length, &unescaped);
         GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
             ((Struct_140d19890_unkF0*)(((Struct_140d19890_unk30*)(long long)fnCall->Env)->unkF0))->unk4F8,
-            ((GString__DataDesc*)(v13 & ~3LL))->Data,
-            *(unsigned long long*)(v13 & ~3LL) & 0x7FFFFFFFFFFFFFFFULL);
+            ((GString__DataDesc*)(unescaped & ~3LL))->Data,
+            *(unsigned long long*)(unescaped & ~3LL) & 0x7FFFFFFFFFFFFFFFULL);
         ++stringNode->RefCount;
         GASValue* resultValue = (GASValue*)(char*)fnCall->Result;
         if (resultValue->T >= 5)
@@ -96,12 +97,12 @@ extern "C" char sub_140d19890(GASFnCall* fnCall /* src: GUESS (medium) */) {
         stringNode->RefCount = eax;
         if (eax == 0)
             GASStringNode_ReleaseNode((Obj*)stringNode);
-        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(v13 & ~3LL))->RefCount, -1) == 1) {
+        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(unescaped & ~3LL))->RefCount, -1) == 1) {
             GMemoryHeap* obj = GMemory_pGlobalHeap;
-            obj->vtbl->Free(obj, (void*)(v13 & ~3LL));
+            obj->vtbl->Free(obj, (void*)(unescaped & ~3LL));
         }
-        if (--v14->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v14);
+        if (--srcText->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)srcText);
     }
     return r;
 }

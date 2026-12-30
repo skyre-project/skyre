@@ -10,25 +10,25 @@ extern "C" __int64 WalletDebitRequest_ctor(void* out, void* pair, __int64 a, __i
 extern "C" char DAT_143356368[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_1413106d0(__int64* a1, __int64* a2, __int64* a3, char* a4, __int64 callback /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1413106d0(__int64* sharedSession /* src: GUESS (medium) */, __int64* amountRef /* src: GUESS (medium) */, __int64* currencyRef /* src: GUESS (medium) */, char* flagSlot /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
     void* alloc = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
-    char flag = a4[1];
+    char flag = flagSlot[1];
     char loc[2];
     loc[1] = flag;
     if (flag) {
-        loc[0] = a4[0];
-        a4[1] = 0;
+        loc[0] = flagSlot[0];
+        flagSlot[1] = 0;
     }
     __int64 session[2];
     _mm_storeu_si128((__m128i*)session, _mm_setzero_si128());
-    __int64 controlBlock = a1[1];
+    __int64 controlBlock = sharedSession[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a1[1];
+        controlBlock = sharedSession[1];
     }
-    __int64 currencyId = *a3;
-    __int64 amount = *a2;
-    session[0] = *a1;
+    __int64 currencyId = *currencyRef;
+    __int64 amount = *amountRef;
+    session[0] = *sharedSession;
     session[1] = controlBlock;
     return WalletDebitRequest_ctor(alloc, session, amount, currencyId, loc, callback);
 }

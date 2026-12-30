@@ -9,6 +9,7 @@ extern "C" char DAT_1420bce08[];
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140b787f0(hkpGenericConstraintData* self) {
     int index = 0;
     *(void**)self = vtbl_1419f5cb8;
@@ -38,10 +39,10 @@ extern "C" void** sub_140b787f0(hkpGenericConstraintData* self) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->scheme.commands.data, (unsigned int)((reloadedCapacityAndFlags & 0x3fffffff) << 2));
     self->scheme.commands.data = 0;
     self->scheme.commands.capacityAndFlags = 0x80000000u;
-    int v7 = self->scheme.data.capacityAndFlags;
+    int dataFlags = self->scheme.data.capacityAndFlags;
     self->scheme.data.size = 0;
-    if (v7 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->scheme.data.data, (unsigned int)((v7 & 0x3fffffff) << 4));
+    if (dataFlags >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->scheme.data.data, (unsigned int)((dataFlags & 0x3fffffff) << 4));
     self->scheme.data.data = 0;
     self->scheme.data.capacityAndFlags = 0x80000000u;
     *(void**)self = vtbl_141820b98;

@@ -27,25 +27,25 @@ struct RelGuard {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_141399470(void** object /* src: GUESS (low) */, char* a2, void** a3, unsigned short systemId /* src: GUESS (medium) */, unsigned short a5, unsigned short a6, void* a7, void* a8, void* factory /* src: GUESS (medium) */) {
-    RelGuard g = {a3};
+extern "C" char* sub_141399470(void** object /* src: GUESS (low) */, char* subscriberKey /* src: GUESS (low) */, void** sessionPair /* src: GUESS (low) */, unsigned short systemId /* src: GUESS (medium) */, unsigned short a5, unsigned short a6, void* a7, void* a8, void* factory /* src: GUESS (medium) */) {
+    RelGuard g = {sessionPair};
     long long subscribers = *(long long*)((char*)bnet_GetGlobalContext() + 0x1a70) + 0xccf0;
     char buf[16];
     long long lockedSession = std_weak_ptr_lock((char*)*object + 8, buf);
-    long long v27 = subscribers;
+    long long subscriberList = subscribers;
     unsigned short messageId = a6;
     short copy = a5;
-    bnet_NotificationSubscribers_Connect(a2, lockedSession, &v27, systemId, copy, messageId);
+    bnet_NotificationSubscribers_Connect(subscriberKey, lockedSession, &subscriberList, systemId, copy, messageId);
     unsigned long long session[2] = {0, 0};
-    if (a3[1]) {
-        _InterlockedIncrement((volatile long*)((char*)a3[1] + 8));
+    if (sessionPair[1]) {
+        _InterlockedIncrement((volatile long*)((char*)sessionPair[1] + 8));
     }
-    void* controlBlock = a3[1];
-    session[0] = (unsigned long long)a3[0];
+    void* controlBlock = sessionPair[1];
+    session[0] = (unsigned long long)sessionPair[0];
     session[1] = (unsigned long long)controlBlock;
-    unsigned long long subscription = sub_141418010(a2);
-    void* v26[10];
-    void* streamHolder = sub_141390590(v26, session, subscription, a8, factory);
+    unsigned long long subscription = sub_141418010(subscriberKey);
+    void* streamBuffer[10];
+    void* streamHolder = sub_141390590(streamBuffer, session, subscription, a8, factory);
     NotificationUser_RegisterHandler(object, systemId, a5, messageId, a7, streamHolder);
-    return a2;
+    return subscriberKey;
 }

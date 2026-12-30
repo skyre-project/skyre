@@ -35,9 +35,9 @@ extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* sel
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
 
-extern "C" Proxy* sub_1412da970(Proxy* self /* src: GUESS (medium) */, void* a2, Holder* object /* src: GUESS (low) */) {
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, a2);
-    object->obj->unk90 = a2;
+extern "C" Proxy* sub_1412da970(Proxy* self /* src: GUESS (medium) */, void* error /* src: GUESS (medium) */, Holder* object /* src: GUESS (low) */) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, error);
+    object->obj->unk90 = error;
     object->obj->unk78 = self->f8;
     Guard g;
     g.p = (long long)object->obj;

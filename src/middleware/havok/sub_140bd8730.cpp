@@ -14,21 +14,22 @@ struct Buf {
 };
 }
 
-extern "C" __int64 sub_140bd8730(Buf* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140bd8730(Buf* self /* src: GUESS (high) */) {
     __int64 result = 0;
-    a1->z = 0;
-    int v2 = a1->cap;
-    if (v2 < 0) {
-        a1->p = 0;
-        a1->cap = 0x80000000;
+    self->z = 0;
+    int capacityAndFlags = self->cap;
+    if (capacityAndFlags < 0) {
+        self->p = 0;
+        self->cap = 0x80000000;
     } else {
         try {
-            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->p, 8 * (v2 & 0x3fffffff));
+            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->p, 8 * (capacityAndFlags & 0x3fffffff));
         } catch (...) {
             throw;
         }
-        a1->p = 0;
-        a1->cap = 0x80000000;
+        self->p = 0;
+        self->cap = 0x80000000;
     }
     return result;
 }

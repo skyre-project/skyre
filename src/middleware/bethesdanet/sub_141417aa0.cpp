@@ -30,7 +30,7 @@ extern "C" char DAT_141b11ed8[];
 extern "C" long long Subscription_ctor(long long self, long long* session, long long counter, short system, short message, short version);  // 141417c50
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long* sub_141417aa0(long long* a1, long long unusedArg /* src: GUESS (low) */, long long* a3, long long counter /* src: GUESS (medium) */, unsigned short* a5, short* a6, short* a7) {
+extern "C" long long* sub_141417aa0(long long* out /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, long long* a3, long long counter /* src: GUESS (medium) */, unsigned short* system /* src: GUESS (medium) */, short* message /* src: GUESS (medium) */, short* version /* src: GUESS (medium) */) {
     try {
         Struct_141417aa0_v10* newBlock = (Struct_141417aa0_v10*)g_bnet_ModDetails_dtor_pItem(0x30);
         newBlock->unk08 = 1;
@@ -49,10 +49,10 @@ extern "C" long long* sub_141417aa0(long long* a1, long long unusedArg /* src: G
         long long session[2];
         session[0] = a3[0];
         session[1] = (long long)controlBlock;
-        Subscription_ctor((long long)unk10, session, counter, *a5, *a6, *a7);
-        a1[0] = (long long)unk10;
-        a1[1] = (long long)newBlock;
-        return a1;
+        Subscription_ctor((long long)unk10, session, counter, *system, *message, *version);
+        out[0] = (long long)unk10;
+        out[1] = (long long)newBlock;
+        return out;
     } catch (...) {
         throw;
     }

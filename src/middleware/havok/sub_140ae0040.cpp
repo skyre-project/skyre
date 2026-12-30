@@ -6,28 +6,28 @@ extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 extern "C" char DAT_1419c0800[];
 extern "C" char DAT_1419e2418[];
 
-extern "C" hkbSequence* sub_140ae0040(hkbSequence* a1) {
-    a1->cachedBindables.capacityAndFlags = 0x80000000u;
-    a1->cachedBindables.data = 0;
-    a1->cachedBindables.size = 0;
-    a1->areBindablesCached = 0;
-    *(void**)a1 = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0((char*)&a1->name);
-    a1->id = 0xFFFF;
-    *(void**)a1 = hkbSequence_vftable;
-    a1->variableIdMap = 0;
-    a1->eventIdMap = 0;
-    a1->nextSampleEvents.data = 0;
-    a1->nextSampleEvents.size = 0;
-    a1->nextSampleEvents.capacityAndFlags = 0x80000000u;
-    a1->nextSampleReals.data = 0;
-    a1->nextSampleReals.size = 0;
-    a1->nextSampleReals.capacityAndFlags = 0x80000000u;
-    a1->nextSampleBools.data = 0;
-    a1->nextSampleBools.size = 0;
-    a1->nextSampleBools.capacityAndFlags = 0x80000000u;
-    a1->nextSampleInts.data = 0;
-    a1->nextSampleInts.size = 0;
-    a1->nextSampleInts.capacityAndFlags = 0x80000000u;
-    return a1;
+extern "C" hkbSequence* sub_140ae0040(hkbSequence* self /* src: GUESS (high) */) {
+    self->cachedBindables.capacityAndFlags = 0x80000000u;
+    self->cachedBindables.data = 0;
+    self->cachedBindables.size = 0;
+    self->areBindablesCached = 0;
+    *(void**)self = hkbNode_vftable;
+    hkStringPtr_ctor_a77c0((char*)&self->name);
+    self->id = 0xFFFF;
+    *(void**)self = hkbSequence_vftable;
+    self->variableIdMap = 0;
+    self->eventIdMap = 0;
+    self->nextSampleEvents.data = 0;
+    self->nextSampleEvents.size = 0;
+    self->nextSampleEvents.capacityAndFlags = 0x80000000u;
+    self->nextSampleReals.data = 0;
+    self->nextSampleReals.size = 0;
+    self->nextSampleReals.capacityAndFlags = 0x80000000u;
+    self->nextSampleBools.data = 0;
+    self->nextSampleBools.size = 0;
+    self->nextSampleBools.capacityAndFlags = 0x80000000u;
+    self->nextSampleInts.data = 0;
+    self->nextSampleInts.size = 0;
+    self->nextSampleInts.capacityAndFlags = 0x80000000u;
+    return self;
 }

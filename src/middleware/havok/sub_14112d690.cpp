@@ -73,7 +73,7 @@ static_assert(offsetof(Struct_14112d690_state, alignedMin) == 0x48, "alignedMin"
 static_assert(offsetof(Struct_14112d690_state, alignedMax) == 0x54, "alignedMax");
 }
 
-extern "C" unsigned int hkMath_hkFloatToInt(float a1);  // 140aabd30
+extern "C" unsigned int hkMath_hkFloatToInt(float floatIn);  // 140aabd30
 extern "C" int hkMath_hkToIntFast(float value);  // 140aabde0
 extern "C" void sub_14112ce60(Struct_14112d690_assembler* self, Struct_14112d690_node* node, Struct_14112d690_state* info, int* rightMin, int* leftMax);
 extern "C" void hkpMoppDefaultAssembler_recalcRescale(Struct_14112d690_assembler* self, Struct_14112d690_state* parent, Struct_14112d690_state* state, char* flag);  // 14112d3f0

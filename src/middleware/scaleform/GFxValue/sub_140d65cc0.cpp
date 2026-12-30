@@ -48,7 +48,7 @@ extern "C" const char DAT_141a2a410[];
 extern "C" void GMsgFormat_ctor(char* self, InitArg* a);  // 140d70350
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
 extern "C" bool GMsgFormat_NextFormatter(char* self);  // 140d72dd0
-extern "C" void* GLongFormatter_GLongFormatter_Int(void* node, char* it, unsigned int a2);  // 140d6fd70
+extern "C" void* GLongFormatter_GLongFormatter_Int(void* node, char* it, unsigned int initialNumber);  // 140d6fd70
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
@@ -67,6 +67,7 @@ struct Frame {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140d65cc0(GFxSprite* sprite /* src: GUESS (low) */, unsigned int level /* src: GUESS (low) */) {
     sprite->Level = level;
     Frame f;
@@ -98,12 +99,12 @@ extern "C" unsigned long long sub_140d65cc0(GFxSprite* sprite /* src: GUESS (low
     it[9]++;
     GMsgFormat_FinishFormatD(it);
     GMsgFormat_dtor(it);
-    Struct_140d65cc0_v12* v12 = (Struct_140d65cc0_v12*)GASStringManager_CreateStringNode_09c80(((Struct_140d65cc0_unk258*)sprite->ASEnvironment_StringContext_pContext)->unk4F8, f.v21);
-    ++v12->unk10;
+    Struct_140d65cc0_v12* levelName = (Struct_140d65cc0_v12*)GASStringManager_CreateStringNode_09c80(((Struct_140d65cc0_unk258*)sprite->ASEnvironment_StringContext_pContext)->unk4F8, f.v21);
+    ++levelName->unk10;
     unsigned long long result =
-        ((unsigned long long (*)(char*, char**))sprite->vtbl->vfA)((char*)sprite, (char**)&v12);
-    Struct_140d65cc0_v10* v10 = (Struct_140d65cc0_v10*)v12;
-    if ((v10->unk10)-- == 1)
-        GASStringNode_ReleaseNode((Obj*)v10);
+        ((unsigned long long (*)(char*, char**))sprite->vtbl->vfA)((char*)sprite, (char**)&levelName);
+    Struct_140d65cc0_v10* levelNode = (Struct_140d65cc0_v10*)levelName;
+    if ((levelNode->unk10)-- == 1)
+        GASStringNode_ReleaseNode((Obj*)levelNode);
     return result;
 }

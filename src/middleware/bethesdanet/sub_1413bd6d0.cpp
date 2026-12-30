@@ -2,15 +2,15 @@
 // sub_1413bd6d0: if (a1[1]) { r = a1[1](a1[0]); a1[0] = 0; return r; } else { a1[0] = 0; return 0; }
 typedef void* (*FnPtr_1413bd6d0)(void*);
 
-extern "C" void* sub_1413bd6d0(void** a1) {
+extern "C" void* sub_1413bd6d0(void** ownedSlot /* src: GUESS (medium) */) {
     try {
-        FnPtr_1413bd6d0 f = (FnPtr_1413bd6d0)a1[1];
+        FnPtr_1413bd6d0 f = (FnPtr_1413bd6d0)ownedSlot[1];
         if (f) {
-            void* r = f(a1[0]);
-            a1[0] = 0;
+            void* r = f(ownedSlot[0]);
+            ownedSlot[0] = 0;
             return r;
         }
-        a1[0] = 0;
+        ownedSlot[0] = 0;
         return 0;
     } catch (...) {
         throw;

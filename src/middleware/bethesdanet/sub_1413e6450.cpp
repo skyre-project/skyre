@@ -24,22 +24,22 @@ static_assert(sizeof(Struct_1413e6450_a1) == 0x48, "Struct_1413e6450_a1 layout")
 extern "C" void bnet_JsonNode_DestroyChildren(void* p, long long n, long long m);  // 1413e64e0
 extern "C" long long bnet_JsonNode_NewArray(void* p, long long n);  // 1413e7450
 
-extern "C" long long sub_1413e6450(Struct_1413e6450_a1* a1, long long a2) {
-    long long v = a1->first;
+extern "C" long long sub_1413e6450(Struct_1413e6450_a1* self /* src: GUESS (medium) */, long long newCount /* src: GUESS (medium) */) {
+    long long v = self->first;
     if (v)
-        bnet_JsonNode_DestroyChildren(&a1->unk28, v, a1->count);
-    a1->unk28 = a1->unk40;
+        bnet_JsonNode_DestroyChildren(&self->unk28, v, self->count);
+    self->unk28 = self->unk40;
     long long r;
-    if (a2)
-        r = bnet_JsonNode_NewArray(&a1->unk28, a2);
+    if (newCount)
+        r = bnet_JsonNode_NewArray(&self->unk28, newCount);
     else
         r = 0;
-    a1->first = r;
-    a1->count = a2;
+    self->first = r;
+    self->count = newCount;
     Struct_1413e6450_result* result = (Struct_1413e6450_result*)r;
-    char* end = (char*)result + 0x48 * a2;
+    char* end = (char*)result + 0x48 * newCount;
     while ((char*)result != end) {
-        result->unk40 = a1->unk40;
+        result->unk40 = self->unk40;
         ++result;
     }
     return (long long)result;

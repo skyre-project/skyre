@@ -1979,8 +1979,8 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                                 char* p;
                                 int32_t i;
                                 int32_t pad;
-                            } v79 = {object, idx, 0};
-                            unsigned long long heapAndInfo[2] = {(unsigned long long)((char*)&this->nodeHeap), (unsigned long long)&v79};
+                            } nodeKey = {object, idx, 0};
+                            unsigned long long heapAndInfo[2] = {(unsigned long long)((char*)&this->nodeHeap), (unsigned long long)&nodeKey};
 
                             int pathResult = AStarSearch_GetOrCreateAStarNode(((char*)this), (unsigned long long)(object + idx), totalCost, heapAndInfo, &noEdges);
                             Struct_14123b930_v42* savedNoEdges = (Struct_14123b930_v42*)noEdges;

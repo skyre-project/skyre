@@ -4,12 +4,13 @@
 #include "types/hkpPhantomListener.h"
 extern "C" long long hkpPhantom_CleanupPhantomListeners(hkpPhantom* p);  // 140b6ff00
 
-extern "C" long long sub_140b6f940(hkpPhantom* a1) {
-    int i = a1->phantomListeners.size - 1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140b6f940(hkpPhantom* self /* src: GUESS (medium) */) {
+    int i = self->phantomListeners.size - 1;
     for (; i >= 0; --i) {
-        hkpPhantomListener* v4 = ((hkpPhantomListener**)a1->phantomListeners.data)[i];
-        if (v4)
-            (*(const hkpPhantomListener_vtbl**)v4)->phantomShapeSetCallback(v4, a1);
+        hkpPhantomListener* listener = ((hkpPhantomListener**)self->phantomListeners.data)[i];
+        if (listener)
+            (*(const hkpPhantomListener_vtbl**)listener)->phantomShapeSetCallback(listener, self);
     }
-    return hkpPhantom_CleanupPhantomListeners(a1);
+    return hkpPhantom_CleanupPhantomListeners(self);
 }

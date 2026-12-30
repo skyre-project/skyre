@@ -28,12 +28,12 @@ struct FactoryArgs {
 
 extern "C" char GMsgFormat_ReplaceFormatter(char* self, unsigned long long oldf, unsigned long long newf, unsigned char allocated);  // 140d74140
 
-extern "C" void sub_140d73ab0(GResourceFormatter* a1, const StrView* a2) {
+extern "C" void sub_140d73ab0(GResourceFormatter* resourceFmt /* src: GUESS (medium) */, const StrView* specView /* src: GUESS (medium) */) {
     void* obj = nullptr;
     StrView suffix = {nullptr, 0};
     size_t i = 0;
-    size_t len = a2->size;
-    const char* str = a2->data;
+    size_t len = specView->size;
+    const char* str = specView->data;
     if (len != 0) {
         do {
             char c = str[i];
@@ -43,9 +43,9 @@ extern "C" void sub_140d73ab0(GResourceFormatter* a1, const StrView* a2) {
         } while (i < len);
     }
 
-    Struct_140d73ab0_ctx* ctx = (Struct_140d73ab0_ctx*)a1->pParentFmt;
+    Struct_140d73ab0_ctx* ctx = (Struct_140d73ab0_ctx*)resourceFmt->pParentFmt;
     StrView prefix;
-    prefix.data = a2->data;
+    prefix.data = specView->data;
     prefix.size = i;
 
     void* factory = ctx->unk20;
@@ -53,13 +53,13 @@ extern "C" void sub_140d73ab0(GResourceFormatter* a1, const StrView* a2) {
         FactoryArgs args;
         args.ctx = ctx;
         args.prefix = &prefix;
-        args.target = &a1->Value;
+        args.target = &resourceFmt->Value;
         obj = (*(void* (**)(void*, FactoryArgs*))(*(char**)factory + 8))(factory, &args);
-        str = a2->data;
+        str = specView->data;
         i = prefix.size;
     }
 
-    size_t total = a2->size;
+    size_t total = specView->size;
     size_t next = i + 1;
     if (total < next)
         next = total;
@@ -71,6 +71,6 @@ extern "C" void sub_140d73ab0(GResourceFormatter* a1, const StrView* a2) {
         if (rem != 0) {
             (*(void (**)(void*, StrView*))(*(char**)obj + 0x10))(obj, &suffix);
         }
-        GMsgFormat_ReplaceFormatter((char*)a1->pParentFmt, (unsigned long long)a1, (unsigned long long)obj, 1);
+        GMsgFormat_ReplaceFormatter((char*)resourceFmt->pParentFmt, (unsigned long long)resourceFmt, (unsigned long long)obj, 1);
     }
 }

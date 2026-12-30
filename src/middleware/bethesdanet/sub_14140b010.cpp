@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_14140b010_a3) == 0x14, "Struct_14140b010_a3 layout")
 typedef unsigned long long u64;
 
 extern "C" void CustomDataConverter_ReadFirstMatchingKey(void* a1, void* a2, void* a3, u64* a4, void* a5);  // 14140a750
-extern "C" void bnet_CustomDataConverter_ReadObject(void* root, void* a2, void* a3, u64* a4, void* request);  // 14140a910
-extern "C" void bnet_CustomDataConverter_ReadArray(void* root, void* a2, void* a3, u64* a4, void* request);  // 14140a530
-extern "C" void bnet_CustomDataConverter_ReadString(void* json, void* a2, void* a3, u64* a4, void* a5);  // 14140a350
+extern "C" void bnet_CustomDataConverter_ReadObject(void* root, void* memberName, void* converter, u64* error, void* request);  // 14140a910
+extern "C" void bnet_CustomDataConverter_ReadArray(void* root, void* memberName, void* converter, u64* error, void* request);  // 14140a530
+extern "C" void bnet_CustomDataConverter_ReadString(void* json, void* memberName, void* bytes, u64* error, void* request);  // 14140a350
 extern "C" int bnet_JsonNode_ReadBool(void* json, void* str, unsigned char* out);  // 1413e6660
-extern "C" int bnet_JsonNode_ReadInt(void* a1, void* a2, int* out);  // 1413e67c0
+extern "C" int bnet_JsonNode_ReadInt(void* a1, void* path, int* out);  // 1413e67c0
 extern "C" int bnet_JsonNode_ReadInt64_e68c0(void* json, void* name, u64* out);  // 1413e68c0
 extern "C" int bnet_JsonNode_ReadUInt64(void* json, void* str, u64* out);  // 1413e7330
 extern "C" int bnet_JsonNode_ReadFloat(void* json, void* str, double* out);  // 1413e66e0

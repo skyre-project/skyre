@@ -69,6 +69,7 @@ extern "C" void** GPtr_GFxCharacterHandle_assign(void** a1, void** out);  // 140
 extern "C" char GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GFxMovieRoot_QueueSetFocusTo(char* self, void* p, int z, unsigned int b, int two);  // 140d4f710
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d47b50(Struct_140d47b50_a1* self, Struct_140d47b50_a2* pfocusInfo /* src: GUESS (medium) */) {
     size_t unk26 = pfocusInfo->unk26;
     size_t groupOffset = 0x50 * (size_t)((Struct_140d47b50_self*)((char*)self + unk26))->unk2B4C;
@@ -78,14 +79,14 @@ extern "C" char sub_140d47b50(Struct_140d47b50_a1* self, Struct_140d47b50_a2* pf
             int i = pfocusInfo->unk10;
             if (i >= 0 && i < ((Struct_140d47b50_self_b*)((char*)self + groupOffset))->unk2658) {
                 void* ch = ((void**)((Struct_140d47b50_self_b*)((char*)self + groupOffset))->unk2650)[i];
-                Struct_140d47b50_v12* v12;
-                r = (char)(size_t)GPtr_GFxCharacterHandle_assign((void**)((char*)self + groupOffset + 0x2670), (void**)&v12);
-                void* newCharacter = v12;
-                if (v12) {
-                    v12->unk08 += 1;
-                    newCharacter = v12;
-                    if (v12)
-                        r = GRefCountNTSImpl_Release(v12);
+                Struct_140d47b50_v12* handleRef;
+                r = (char)(size_t)GPtr_GFxCharacterHandle_assign((void**)((char*)self + groupOffset + 0x2670), (void**)&handleRef);
+                void* newCharacter = handleRef;
+                if (handleRef) {
+                    handleRef->unk08 += 1;
+                    newCharacter = handleRef;
+                    if (handleRef)
+                        r = GRefCountNTSImpl_Release(handleRef);
                 }
                 if (newCharacter != ch) {
                     ((Struct_140d47b50_self_b*)((char*)self + groupOffset))->unk2680 = pfocusInfo->unk24;

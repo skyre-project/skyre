@@ -5,11 +5,12 @@ extern "C" unsigned int hkColor_rgbFromChars(char* a, char* b, char* c, char* d)
 extern "C" unsigned int hkMath_hkFloatToInt(float x);  // 140aabd30
 extern "C" float DAT_141b5bf6c;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_140aa5420(float x0, float x1, float x2, float x3) {
     float k = kFloat_255;
-    unsigned char v0 = hkMath_hkFloatToInt(x3 * k);
-    unsigned char v1 = hkMath_hkFloatToInt(x0 * k);
-    unsigned char v2 = hkMath_hkFloatToInt(x1 * k);
-    unsigned char v3 = hkMath_hkFloatToInt(x2 * k);
-    return hkColor_rgbFromChars((char*)(size_t)v1, (char*)(size_t)v2, (char*)(size_t)v3, (char*)(size_t)v0);
+    unsigned char alpha = hkMath_hkFloatToInt(x3 * k);
+    unsigned char red = hkMath_hkFloatToInt(x0 * k);
+    unsigned char green = hkMath_hkFloatToInt(x1 * k);
+    unsigned char blue = hkMath_hkFloatToInt(x2 * k);
+    return hkColor_rgbFromChars((char*)(size_t)red, (char*)(size_t)green, (char*)(size_t)blue, (char*)(size_t)alpha);
 }

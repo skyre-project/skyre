@@ -33,12 +33,12 @@ extern "C" char DAT_141b0fdc8[];
 extern "C" char DAT_141b01780[];
 extern "C" char DAT_141b01740[];
 
-extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char optional /* src: GUESS (low) */, char nullable /* src: GUESS (low) */) {
+extern "C" char sub_1413ede40(char** context /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, Struct_1413ede40_a3* dest /* src: GUESS (medium) */, char optional /* src: GUESS (low) */, char nullable /* src: GUESS (low) */) {
     struct {
         char* p;
         long long n;
     } v = {0, 0};
-    int rc = bnet_JsonNode_ReadStringView(a1[1], a2, (unsigned long long*)&v);
+    int rc = bnet_JsonNode_ReadStringView(context[1], path, (unsigned long long*)&v);
     if (!rc) {
         char* p = v.p;
         char esc = 0;
@@ -48,7 +48,7 @@ extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char
             char out;
             if (esc) {
                 if (c == 0x75) {
-                    p = p + UnescapeJsonUnicode_Append_f34b0(p - 1, 6, (char*)a3) - 2;
+                    p = p + UnescapeJsonUnicode_Append_f34b0(p - 1, 6, (char*)dest) - 2;
                     esc = 0;
                     continue;
                 }
@@ -71,44 +71,44 @@ extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char
                 out = c;
             }
             char ch = out;
-            FixedString_WarnUnless_5a2a0(a3, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
-            long long len = a3->unk08;
+            FixedString_WarnUnless_5a2a0(dest, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
+            long long len = dest->unk08;
             unsigned long long n = 0xFF - len;
             if (n > 1) n = 1;
-            crt_memcpy_s_06000((char*)a3 + len + 0x10, n, &ch, n);
-            a3->unk08 += n;
-            ((char*)a3)[a3->unk08 + 0x10] = 0;
+            crt_memcpy_s_06000((char*)dest + len + 0x10, n, &ch, n);
+            dest->unk08 += n;
+            ((char*)dest)[dest->unk08 + 0x10] = 0;
         }
 
         return 1;
     }
     if (rc == 0x22) {
         if (!nullable) {
-            FixedText512_Format(a1[3], str_wasNullInJSON, *a1, a2);
+            FixedText512_Format(context[3], str_wasNullInJSON, *context, path);
             goto err33;
         }
     } else if (!optional) {
-        const char* name = *a1;
-        char* log = a1[3];
+        const char* name = *context;
+        char* log = context[3];
         if (rc == 0x21) {
-            FixedText512_Format(log, str_notFoundInJSON, name, a2);
-            *(long long*)a1[2] = 0x1000000010001LL;
+            FixedText512_Format(log, str_notFoundInJSON, name, path);
+            *(long long*)context[2] = 0x1000000010001LL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
-                    bnet_Log_BDK_Internal(1, str_JSONResponseErrorInNotFound, *a1, a2);
+                    bnet_Log_BDK_Internal(1, str_JSONResponseErrorInNotFound, *context, path);
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
-                    bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorInNotFound, *a1, a2);
+                    bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorInNotFound, *context, path);
             }
             return 0;
         }
-        FixedText512_Format(log, str_wasInvalidInJSON, name, a2);
+        FixedText512_Format(log, str_wasInvalidInJSON, name, path);
     err33:
-        *(long long*)a1[2] = 0x1000000010002LL;
+        *(long long*)context[2] = 0x1000000010002LL;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
-                bnet_Log_BDK_Internal(1, str_JSONResponseErrorIn, a1[3] + 0x10);
+                bnet_Log_BDK_Internal(1, str_JSONResponseErrorIn, context[3] + 0x10);
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
-                bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorIn, a1[3] + 0x10);
+                bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorIn, context[3] + 0x10);
         }
     }
     return 0;

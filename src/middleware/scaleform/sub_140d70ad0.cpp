@@ -26,10 +26,10 @@ struct Pair16 {
 extern "C" void GMsgFormat_AddFormatterRecord(unsigned long long* self, Elem24* e);  // 140d73df0
 
 }  // namespace
-extern "C" void sub_140d70ad0(const char* self, u64 stringRecord /* src: GUESS (medium) */, unsigned char a3) {
+extern "C" void sub_140d70ad0(const char* self, u64 stringRecord /* src: GUESS (medium) */, unsigned char recordFlags /* src: GUESS (medium) */) {
     Pair16 t;
     t.v = stringRecord;
-    t.f = a3;
+    t.f = recordFlags;
     Elem24 e;
     e.tag = 2;
     memcpy((char*)&((Struct_140d70ad0_e*)(&e))->unk08[0], &t, 16);

@@ -71,48 +71,48 @@ struct TempStr {
 };
 }  // namespace
 
-extern "C" void sub_14147ad10(Struct_14147ad10_a1* a1) {
-    if (a1->unk60) {
+extern "C" void sub_14147ad10(Struct_14147ad10_a1* self /* src: GUESS (medium) */) {
+    if (self->unk60) {
         return;
     }
-    if (a1->unk11) {
-        a1->unk38 = a1->unk08;
+    if (self->unk11) {
+        self->unk38 = self->unk08;
         {
             CallbackPair cb;
-            cb.obj = a1->unk48;
-            cb.fn = (void (*)(long long))a1->unk50;
-            a1->unk48 = 0;
-            a1->unk50 = 0;
-            bnet_JobQueueSet_Push_dd9e0((char**)&a1->unk58, &cb.obj);
+            cb.obj = self->unk48;
+            cb.fn = (void (*)(long long))self->unk50;
+            self->unk48 = 0;
+            self->unk50 = 0;
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk58, &cb.obj);
         }
-        _InterlockedExchange8((volatile char*)&a1->unk60, 1);
+        _InterlockedExchange8((volatile char*)&self->unk60, 1);
         return;
     }
 
-    const char* base = a1->unk68;
-    const char* cur = base + a1->unk78;
-    int len = base + a1->unk70 - cur;
-    int sent = send(a1->unk40, cur, len, 0);
+    const char* base = self->unk68;
+    const char* cur = base + self->unk78;
+    int len = base + self->unk70 - cur;
+    int sent = send(self->unk40, cur, len, 0);
 
     if (sent == -1) {
         int err = WSAGetLastError();
         if (err != 10035) {
             uint64_t code = ErrorFromWinSock(err);
-            if (!a1->unk08) {
-                (*(void (**)(char*, uint64_t))(*(uint64_t*)a1 + 0x28))((char*)a1, code);
+            if (!self->unk08) {
+                (*(void (**)(char*, uint64_t))(*(uint64_t*)self + 0x28))((char*)self, code);
                 TempStr tmp("Socket send");
-                FixedString_assign_79d10(a1->unk48 + 0x90, (long long)tmp.buf);
+                FixedString_assign_79d10(self->unk48 + 0x90, (long long)tmp.buf);
             }
         }
         sent = 0;
     }
 
-    a1->unk78 += sent;
-    if ((uint64_t)(int64_t)a1->unk78 >= a1->unk70) {
-        if (!a1->unk08) {
-            *(uint64_t*)((uint64_t)a1->unk48 + 0x88) = 0;
-            if (!_InterlockedExchange8((volatile char*)&a1->unk11, 1)) {
-                (*(void (**)(char*))(*(uint64_t*)a1 + 0x20))((char*)a1);
+    self->unk78 += sent;
+    if ((uint64_t)(int64_t)self->unk78 >= self->unk70) {
+        if (!self->unk08) {
+            *(uint64_t*)((uint64_t)self->unk48 + 0x88) = 0;
+            if (!_InterlockedExchange8((volatile char*)&self->unk11, 1)) {
+                (*(void (**)(char*))(*(uint64_t*)self + 0x20))((char*)self);
             }
         }
     }

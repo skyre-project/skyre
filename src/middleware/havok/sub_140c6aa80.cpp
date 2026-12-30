@@ -74,45 +74,45 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" hkOArchive* hkOArchive_ctor(char* self, void* streamWriter, char byteswap);  // 140ab7730
-extern "C" unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(void* a1, long long allocator, void* key, int a4);  // 140c6c060
+extern "C" unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(void* table, long long allocator, void* key, int valueIdx);  // 140c6c060
 
 extern "C" void** DAT_1420bce00;
 extern "C" void** DAT_1420bce08;
 
 struct Opaque_140c6aa80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* streamWriter /* src: GUESS (medium) */, void* listener /* src: GUESS (low) */, Struct_140c6aa80_a4* options /* src: GUESS (low) */) {
-    hkOArchive_ctor((char*)a1, streamWriter, 0);
-    hkCachedHashMap_ctor_b5560((void**)&a1->unk20);
-    hkCachedHashMap_ctor_b5560((void**)&a1->unk38);
+extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* writer /* src: GUESS (medium) */, Opaque_140c6aa80_a2* streamWriter /* src: GUESS (medium) */, void* listener /* src: GUESS (low) */, Struct_140c6aa80_a4* options /* src: GUESS (low) */) {
+    hkOArchive_ctor((char*)writer, streamWriter, 0);
+    hkCachedHashMap_ctor_b5560((void**)&writer->unk20);
+    hkCachedHashMap_ctor_b5560((void**)&writer->unk38);
 
-    a1->unk50 = 1;
-    a1->unk64 = 0xFFFFFFFF;
-    a1->unk58 = 0;
-    a1->unk60 = 0;
-    a1->unk68 = 0;
-    a1->unk70 = 0;
-    a1->unk74 = 0x80000000;
-    a1->unk78 = 0;
-    a1->unk80 = 0;
-    a1->unk84 = 0x80000000;
-    a1->unk88 = listener;
-    a1->unk90 = 0;
-    a1->unk98 = 0;
-    a1->unk9C = 0xFFFFFFFF;
-    a1->unkA0 = 0;
-    a1->unkA8 = 0;
-    a1->unkAC = 0x80000000;
-    a1->unkB0 = 0;
-    a1->unkB8 = options->unk02;
+    writer->unk50 = 1;
+    writer->unk64 = 0xFFFFFFFF;
+    writer->unk58 = 0;
+    writer->unk60 = 0;
+    writer->unk68 = 0;
+    writer->unk70 = 0;
+    writer->unk74 = 0x80000000;
+    writer->unk78 = 0;
+    writer->unk80 = 0;
+    writer->unk84 = 0x80000000;
+    writer->unk88 = listener;
+    writer->unk90 = 0;
+    writer->unk98 = 0;
+    writer->unk9C = 0xFFFFFFFF;
+    writer->unkA0 = 0;
+    writer->unkA8 = 0;
+    writer->unkAC = 0x80000000;
+    writer->unkB0 = 0;
+    writer->unkB8 = options->unk02;
 
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->unk38, "", nullptr);
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->unk20, "", nullptr);
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&writer->unk38, "", nullptr);
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&writer->unk20, "", nullptr);
 
     __m128i zero = _mm_setzero_si128();
     __m128i key = zero;
-    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(&a1->unk58, (long long)&hkContainerHeapAllocator_s_alloc, &key, 0);
+    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(&writer->unk58, (long long)&hkContainerHeapAllocator_s_alloc, &key, 0);
 
-    ArrData* arr78 = (ArrData*)&a1->unk78;
+    ArrData* arr78 = (ArrData*)&writer->unk78;
     if ((uint32_t)arr78->size == (arr78->cap & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, arr78, 0x18);
     }
@@ -123,7 +123,7 @@ extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* str
     _mm_storeu_si128((__m128i*)elem, zero);
     elem->unk14 = 0;
 
-    ArrData* arr68 = (ArrData*)&a1->unk68;
+    ArrData* arr68 = (ArrData*)&writer->unk68;
     uint32_t cap1 = arr68->cap & 0x3FFFFFFF;
     if (cap1 < 0x200) {
         uint32_t n = cap1 * 2;
@@ -140,5 +140,5 @@ extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* str
         hkArrayUtil_reserve(&hkContainerTempAllocator_s_alloc, arr78, req, 0x18);
     }
 
-    return (char*)a1;
+    return (char*)writer;
 }

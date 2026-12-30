@@ -60,42 +60,43 @@ static_assert(sizeof(Struct_140c810a0_a1) == 0x20, "Struct_140c810a0_a1 layout")
 extern "C" unsigned long DAT_14325a844;
 extern "C" char* hkpBvAgent_ctor_81030(void* a, void* b, void* c, void* d);  // 140c81030
 
-extern "C" hkpPhantomAgent* sub_140c810a0(Struct_140c810a0_a1* a1, Struct_140c810a0_a1* a2, void* a3, hkpSimpleConstraintContactMgr* contactMgr /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" hkpPhantomAgent* sub_140c810a0(Struct_140c810a0_a1* bodyA /* src: GUESS (low) */, Struct_140c810a0_a1* bodyB /* src: GUESS (low) */, void* input /* src: GUESS (low) */, hkpSimpleConstraintContactMgr* contactMgr /* src: GUESS (medium) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkpBvAgent* v9 = (hkpBvAgent*)value->heap->blockAlloc(0x40);
-    v9->memSizeAndFlags = 0x40;
-    hkpPhantomAgent* v10 = (hkpPhantomAgent*)hkpBvAgent_ctor_81030(v9, a1, a2, contactMgr);
-    if (v10->bodyTypeA == 0x1e) {
-        Struct_140c810a0_v11* v11 = (Struct_140c810a0_v11*)a2->unk18;
-        char* v12 = (char*)a2;
-        char* i = (char*)a1->unk00;
-        while (v11) {
-            v12 = (char*)v11;
-            v11 = (Struct_140c810a0_v11*)v11->unk18;
+    hkpBvAgent* newAgent = (hkpBvAgent*)value->heap->blockAlloc(0x40);
+    newAgent->memSizeAndFlags = 0x40;
+    hkpPhantomAgent* phantomAgent = (hkpPhantomAgent*)hkpBvAgent_ctor_81030(newAgent, bodyA, bodyB, contactMgr);
+    if (phantomAgent->bodyTypeA == 0x1e) {
+        Struct_140c810a0_v11* cursorA = (Struct_140c810a0_v11*)bodyB->unk18;
+        char* lastA = (char*)bodyB;
+        char* i = (char*)bodyA->unk00;
+        while (cursorA) {
+            lastA = (char*)cursorA;
+            cursorA = (Struct_140c810a0_v11*)cursorA->unk18;
         }
-        Struct_140c810a0_v14* v14 = (Struct_140c810a0_v14*)a1->unk18;
-        char* j = (char*)a1;
-        while (v14) {
-            j = (char*)v14;
-            v14 = (Struct_140c810a0_v14*)v14->unk18;
+        Struct_140c810a0_v14* cursorB = (Struct_140c810a0_v14*)bodyA->unk18;
+        char* j = (char*)bodyA;
+        while (cursorB) {
+            j = (char*)cursorB;
+            cursorB = (Struct_140c810a0_v14*)cursorB->unk18;
         }
-        ((hkpPhantomCallbackShape*)i)->phantomEnterEvent((hkpCollidable*)j, (hkpCollidable*)v12, (hkpCollisionInput*)a3);
-        *(char**)&v10->shapeA = i;
+        ((hkpPhantomCallbackShape*)i)->phantomEnterEvent((hkpCollidable*)j, (hkpCollidable*)lastA, (hkpCollisionInput*)input);
+        *(char**)&phantomAgent->shapeA = i;
     }
-    if (v10->bodyTypeB == 0x1e) {
-        Struct_140c810a0_v16* v16 = (Struct_140c810a0_v16*)a1->unk18;
-        char* k = (char*)a2->unk00;
-        while (v16) {
-            a1 = (Struct_140c810a0_a1*)v16;
-            v16 = (Struct_140c810a0_v16*)v16->unk18;
+    if (phantomAgent->bodyTypeB == 0x1e) {
+        Struct_140c810a0_v16* cursorC = (Struct_140c810a0_v16*)bodyA->unk18;
+        char* k = (char*)bodyB->unk00;
+        while (cursorC) {
+            bodyA = (Struct_140c810a0_a1*)cursorC;
+            cursorC = (Struct_140c810a0_v16*)cursorC->unk18;
         }
-        Struct_140c810a0_m* m = (Struct_140c810a0_m*)a2->unk18;
+        Struct_140c810a0_m* m = (Struct_140c810a0_m*)bodyB->unk18;
         while (m) {
-            a2 = (Struct_140c810a0_a1*)m;
+            bodyB = (Struct_140c810a0_a1*)m;
             m = (Struct_140c810a0_m*)m->unk18;
         }
-        (*(void (**)(void*, void*, void*, void*))(*(char**)k + 0x58))(k, a2, a1, a3);
-        *(char**)&v10->shapeB = k;
+        (*(void (**)(void*, void*, void*, void*))(*(char**)k + 0x58))(k, bodyB, bodyA, input);
+        *(char**)&phantomAgent->shapeB = k;
     }
-    return v10;
+    return phantomAgent;
 }

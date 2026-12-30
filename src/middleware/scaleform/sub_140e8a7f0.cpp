@@ -28,6 +28,7 @@ static_assert(sizeof(Struct_140e8a7f0_a1) == 0xA8, "Struct_140e8a7f0_a1 layout")
 extern "C" long long GStrokerAA_addTriangle(char* self, unsigned int firstVertex, unsigned int secondVertex, int thirdVertex);  // 140e87b80
 extern "C" unsigned int GStrokerAA_addVertex(void* self, float a2, float a3, int id);  // 140e87bf0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e8a7f0(GStrokerAA* self, float* vertex /* src: GUESS (medium) */, GStrokerAA__WidthsType* strokerAAWidthsType, GStrokerAA__JoinParamType* joinParamType) {
     bool isSet = joinParamType->overlapPrev || joinParamType->overlapThis;
     float px = vertex[0];
@@ -112,10 +113,10 @@ extern "C" void sub_140e8a7f0(GStrokerAA* self, float* vertex /* src: GUESS (med
             float stepAngle = acosf(totalWidthL / (product + totalWidthL));
             int stepCount = (int)(angleSweep / (stepAngle + stepAngle)) + 1;
             float angleStep = angleSweep / (float)stepCount;
-            float v26 = startAngle - angleStep;
+            float sweepAngle = startAngle - angleStep;
             for (int i = 0; i < stepCount; ++i) {
-                float c = cosf(v26);
-                float s = sinf(v26);
+                float c = cosf(sweepAngle);
+                float s = sinf(sweepAngle);
                 if (strokerAAWidthsType->solidFlag) {
                     float r = strokerAAWidthsType->solidWidthL;
                     solidL = GStrokerAA_addVertex(self, r * c + vertex[0], r * s + vertex[1], self->StyleLeft);
@@ -134,7 +135,7 @@ extern "C" void sub_140e8a7f0(GStrokerAA* self, float* vertex /* src: GUESS (med
                     GStrokerAA_addTriangle((char*)self, self->TotalL, solidL, newTotalVertex);
                 }
                 self->SolidL = solidL;
-                v26 -= angleStep;
+                sweepAngle -= angleStep;
                 self->TotalL = newTotalVertex;
             }
         }
@@ -217,10 +218,10 @@ extern "C" void sub_140e8a7f0(GStrokerAA* self, float* vertex /* src: GUESS (med
             float rightStepAngle = acosf(totalWidthR / (totalWidthR + product));
             int rightStepCount = (int)(difference / (rightStepAngle + rightStepAngle)) + 1;
             float quotient = difference / (float)rightStepCount;
-            float v46 = rightStartAngle + quotient;
+            float sweepCursor = rightStartAngle + quotient;
             for (int i = 0; i < rightStepCount; ++i) {
-                float c = cosf(v46);
-                float s = sinf(v46);
+                float c = cosf(sweepCursor);
+                float s = sinf(sweepCursor);
                 if (strokerAAWidthsType->solidFlag) {
                     float r = strokerAAWidthsType->solidWidthR;
                     solidR = GStrokerAA_addVertex(self, r * c + vertex[0], r * s + vertex[1], self->StyleRight);
@@ -239,7 +240,7 @@ extern "C" void sub_140e8a7f0(GStrokerAA* self, float* vertex /* src: GUESS (med
                     GStrokerAA_addTriangle((char*)self, self->TotalR, newRightVertex, solidR);
                 }
                 self->SolidR = solidR;
-                v46 += quotient;
+                sweepCursor += quotient;
                 self->TotalR = newRightVertex;
             }
         }

@@ -180,14 +180,15 @@ struct BoundsPair {
 
 }  // namespace
 
-extern "C" bool sub_140402820(void* a1, TESObjectCELL* a2, GridArray* a3, __m128* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140402820(void* a1, TESObjectCELL* targetCell /* src: GUESS (medium) */, GridArray* grid /* src: GUESS (medium) */, __m128* outBounds /* src: GUESS (medium) */) {
     (void)a1;
-    bhkSerializable* v7 = (bhkSerializable*)a2->GetbhkWorld();
-    if (!v7) {
+    bhkSerializable* serializable = (bhkSerializable*)targetCell->GetbhkWorld();
+    if (!serializable) {
         return false;
     }
-    hkpWorld* v8 = v7->GetWorld1();
-    if (!v8) {
+    hkpWorld* world = serializable->GetWorld1();
+    if (!world) {
         return false;
     }
 
@@ -198,10 +199,10 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* a2, GridArray* a3, __m128
     char buf[112];
 
     char* subObj = nullptr;
-    if ((*(unsigned char*)&a2->cellFlags & 1) != 0 ||
-        ((subObj = (char*)a2->worldSpace) != nullptr && TESWorldSpace_TestFlagsBit4(subObj))) {
-        WorldLockGuard guard(((Struct_140402820_v8*)v8)->unk430);
-        hkpSimulationIsland* listObj = v8->fixedIsland;
+    if ((*(unsigned char*)&targetCell->cellFlags & 1) != 0 ||
+        ((subObj = (char*)targetCell->worldSpace) != nullptr && TESWorldSpace_TestFlagsBit4(subObj))) {
+        WorldLockGuard guard(((Struct_140402820_v8*)world)->unk430);
+        hkpSimulationIsland* listObj = world->fixedIsland;
         int count = listObj->entities.unk08;
         if (count > 0) {
             int idx = 0;
@@ -209,7 +210,7 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* a2, GridArray* a3, __m128
             do {
                 Struct_140402820_entry* entry = (Struct_140402820_entry*)*(char**)((char*)listObj->entities.unk00 + offset);
                 if (entry->unk20) {
-                    char* mgr = (char*)v8->broadPhase;
+                    char* mgr = (char*)world->broadPhase;
                     ((hkpBroadPhase*)mgr)->getAabb((char*)&entry->unk44, &localBounds);
                     maxBound = _mm_max_ps(maxBound, localBounds.maxv);
                     minBound = _mm_min_ps(minBound, localBounds.minv);
@@ -219,14 +220,14 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* a2, GridArray* a3, __m128
                 offset += 8;
             } while (idx < listObj->entities.unk08);
         }
-    } else if (a3) {
-        unsigned int dim = a3->length;
+    } else if (grid) {
+        unsigned int dim = grid->length;
         unsigned int y = 0;
         if (dim) {
             float scale = kFloat_0p1;
             do {
                 for (unsigned int x = 0; x < dim; ++x) {
-                    char** cellPtr = (char**)GridCellArray_Get((char*)a3, (char*)(uintptr_t)y, (char*)(uintptr_t)x);
+                    char** cellPtr = (char**)GridCellArray_Get((char*)grid, (char*)(uintptr_t)y, (char*)(uintptr_t)x);
                     Struct_140402820_cell* cell = (Struct_140402820_cell*)*cellPtr;
                     if (cell) {
                         CellMopp* node = (CellMopp*)ExtraDataList_GetCellHfCollision(&cell->unk48);
@@ -237,8 +238,8 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* a2, GridArray* a3, __m128
                             if (data->unk20) {
                                 if ((*(char*(__fastcall**)(char*))(*(char**)child + 0x138))((char*)child)) {
                                     {
-                                        WorldLockGuard guard(ahkpWorld_GetUserData(v8));
-                                        char* mgr = (char*)v8->broadPhase;
+                                        WorldLockGuard guard(ahkpWorld_GetUserData(world));
+                                        char* mgr = (char*)world->broadPhase;
                                         ((hkpBroadPhase*)mgr)->getAabb((char*)&data->unk44, &localBounds);
                                         guard.Unlock();
                                     }
@@ -265,8 +266,8 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* a2, GridArray* a3, __m128
         }
     }
 
-    _mm_storeu_ps((float*)&a4[0], minBound);
-    _mm_storeu_ps((float*)&a4[1], maxBound);
+    _mm_storeu_ps((float*)&outBounds[0], minBound);
+    _mm_storeu_ps((float*)&outBounds[1], maxBound);
     // retail: ucomiss + jz -> a NaN bound counts as equal (returns false); `!=` would return true for NaN
     {
         float mx = _mm_cvtss_f32(maxBound), mn = _mm_cvtss_f32(minCopy);

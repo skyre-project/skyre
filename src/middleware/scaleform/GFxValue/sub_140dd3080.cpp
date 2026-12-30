@@ -27,11 +27,11 @@ extern "C" char DAT_141a384e0[];
 extern "C" char DAT_141a38528[];
 
 // Allocates and builds a 0x68-byte object, hands it to a consumer, then releases one ref.
-extern "C" void sub_140dd3080(Struct_140dd3080_a1* a1) {
+extern "C" void sub_140dd3080(Struct_140dd3080_a1* request /* src: GUESS (medium) */) {
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     GASIme* obj = (GASIme*)(char*)mm->vtbl->Alloc_A(mm, 0x68, 0);
     if (obj) {
-        GASEnvironment* ctx = (GASEnvironment*)a1->unk30;
+        GASEnvironment* ctx = (GASEnvironment*)request->unk30;
         GASObject_ctor_10f50((void**)obj, ctx);
         *(void**)obj = GASIme_vftable;
         obj->unk20 = GASIme_vftable_GASObjectInterface;
@@ -41,7 +41,7 @@ extern "C" void sub_140dd3080(Struct_140dd3080_a1* a1) {
     } else {
         obj = 0;
     }
-    GASValue_SetAsObject((char*)a1->unk08, (char*)obj);
+    GASValue_SetAsObject((char*)request->unk08, (char*)obj);
     if (obj) {
         unsigned v = obj->RefCount;
         if (v & 0x3ffffff) {

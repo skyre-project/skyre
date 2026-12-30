@@ -26,9 +26,10 @@ extern "C" char DAT_1420cc320[];
 extern "C" char DAT_1420cc30c[];
 extern "C" char DAT_141a20800[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400e3c00() {
-    char v1;
-    void* v2;
+    char inserted;
+    void* factoryRef;
     try {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
         char* blk = (char*)tls[g_tls_index];
@@ -46,8 +47,8 @@ extern "C" int sub_1400e3c00() {
                 crt_Init_thread_footer(&BSXAudio2Audio_InitSDM_guard);
             }
         }
-        v2 = g_AutoRegisterFactory_BSTDerivedCreator_BSNullImplAudio_BSAudio_BSTCreateFactoryManager_BSFixedStringCI_BSAudi;
-        BucketHashTable_Insert(BSXAudio2Audio_InitSDM_static_data_2, DAT_143273ac8, &v2, &v1);
+        factoryRef = g_AutoRegisterFactory_BSTDerivedCreator_BSNullImplAudio_BSAudio_BSTCreateFactoryManager_BSFixedStringCI_BSAudi;
+        BucketHashTable_Insert(BSXAudio2Audio_InitSDM_static_data_2, DAT_143273ac8, &factoryRef, &inserted);
         *(char**)g_AutoRegisterFactory_BSTDerivedCreator_BSNullImplAudio_BSAudio_BSTCreateFactoryManager_BSFixedStringCI_BSAudi = AutoRegisterCreator_BSNullImplAudio_BSTCreateFactoryManager_BSFixedStringCI_BSAudio_4_vftable;
         return crt_atexit(sub_1417b0e60);
     } catch (...) {

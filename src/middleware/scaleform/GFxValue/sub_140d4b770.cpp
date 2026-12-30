@@ -155,13 +155,13 @@ extern "C" void** GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
 extern "C" void GFxASCharacter_AddToPlayList(void* self, void* proot);  // 140d31170
 extern "C" long long GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
 extern "C" char* sub_140d33260(char* a, char* b);
-extern "C" __int64 GFxMovieRoot_DoActions(char* a1);  // 140d46b60
+extern "C" __int64 GFxMovieRoot_DoActions(char* movieRoot);  // 140d46b60
 extern "C" char* GFxMovieRoot_GetLevelMovie(char* self, unsigned int key);  // 140d48630
 extern "C" char GFxMovieRoot_ReleaseLevelMovie(char* self, unsigned int level);  // 140d4fc80
 extern "C" long long GFxMovieRoot_ResolveStickyVariables(long long self, long long* character);  // 140d510a0
 extern "C" char GFxMovieRoot_SetLevelMovie(char* self, unsigned int level, int* psprite);  // 140d52090
-extern "C" GFxSprite* GFxSprite_ctor(char* self, char* a2, long long pbindingDefImpl, char* a4, char* pparent, int* a6, bool a7);  // 140d5a340
-extern "C" __int64 GFxSprite_ExecuteFrame0Events(GFxSprite* a1);  // 140d5df40
+extern "C" GFxSprite* GFxSprite_ctor(char* self, char* spriteDef, long long pbindingDefImpl, char* movieRoot, char* pparent, int* characterId, bool isRootSprite);  // 140d5a340
+extern "C" __int64 GFxSprite_ExecuteFrame0Events(GFxSprite* sprite);  // 140d5df40
 extern "C" unsigned long long GFxSprite_SetLevel(GFxSprite* a1, unsigned int a2);  // 140d65cc0
 extern "C" void sub_140d66be0(char* a, char* b, char* c);
 extern "C" __int64* GFxMovieDefImpl_GetCharacterCreateInfo(char* self, __int64* result, int* characterId);  // 140d7f720
@@ -223,12 +223,12 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
                 return 1;
 
             int rid = 0x10001;
-            char* v24 = (*(char* (**)(char*))(*(char**)unk30 + 0xB8))(unk30);
-            __int64 v66[2];
-            GFxMovieDefImpl_GetCharacterCreateInfo(v24, v66, &rid);
+            char* exportDef = (*(char* (**)(char*))(*(char**)unk30 + 0xB8))(unk30);
+            __int64 createInfo[2];
+            GFxMovieDefImpl_GetCharacterCreateInfo(exportDef, createInfo, &rid);
             int newCharId = self->NewCharId;
-            GFxASCharacter* newCharacter = (GFxASCharacter*)(*(char* (**)(__int64, char*, int*, __int64))(*(char**)v66[0] + 0x48))(
-                v66[0], unk30, &newCharId, v66[1]);
+            GFxASCharacter* newCharacter = (GFxASCharacter*)(*(char* (**)(__int64, char*, int*, __int64))(*(char**)createInfo[0] + 0x48))(
+                createInfo[0], unk30, &newCharId, createInfo[1]);
 
             newCharacter->CreateFrame = self->pOldChar->CreateFrame;
             newCharacter->Depth = self->pOldChar->Depth;
@@ -247,9 +247,9 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             GFxASCharacter_AddToPlayList(newCharacter, self->pMovieRoot);
             (*(void (**)(char*, char*, char*))(*(char**)unk30 + 0x268))(unk30, (char*)self->pOldChar, (char*)newCharacter);
             ++newCharacter->RefCount;
-            char* v28 = (char*)self->pOldChar;
-            if (v28 != nullptr)
-                GRefCountNTSImpl_Release(v28);
+            char* priorChar = (char*)self->pOldChar;
+            if (priorChar != nullptr)
+                GRefCountNTSImpl_Release(priorChar);
             *(void**)&self->pOldChar = newCharacter;
             GRefCountNTSImpl_Release(newCharacter);
         } else {
@@ -302,12 +302,12 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
         }
 
         GMemoryHeap* allocObj = (GMemoryHeap*)(((char*)self->pMovieRoot->pHeap));
-        char* v39 = (char*)allocObj->vtbl->Alloc_A(allocObj, 0x350, 0);
+        char* spriteMem = (char*)allocObj->vtbl->Alloc_A(allocObj, 0x350, 0);
         GFxSprite* sprite;
-        if (v39 != nullptr) {
+        if (spriteMem != nullptr) {
             int id = self->NewCharId;
             Struct_140d4b770_r15_38* r15_38 = (Struct_140d4b770_r15_38*)(Struct_140d4b770_v18_unk38*)pdefImpl->pBindData;
-            sprite = GFxSprite_ctor(v39, r15_38->unk18, (long long)pdefImpl, (char*)self->pMovieRoot, parent, &id, true);
+            sprite = GFxSprite_ctor(spriteMem, r15_38->unk18, (long long)pdefImpl, (char*)self->pMovieRoot, parent, &id, true);
         } else {
             sprite = nullptr;
         }
@@ -354,8 +354,8 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             char* r8 = (char*)self->pOldChar;
             self->BytesLoaded = r9d;
             Struct_140d4b770_r15_38_2* r15_38_2 = (Struct_140d4b770_r15_38_2*)(Struct_140d4b770_v18_unk38*)pdefImpl->pBindData;
-            int arg5 = ((Struct_140d4b770_unk40_b*)((char*)((GFxMovieDataDef*)r15_38_2->unk18)->pData))->unk50;
-            (*(void (**)(char*, char*, char*, unsigned int, int))(*(char**)listenerObject + 0x68))(listenerObject, spriteEnvironment, r8, r9d, arg5);
+            int frameCount = ((Struct_140d4b770_unk40_b*)((char*)((GFxMovieDataDef*)r15_38_2->unk18)->pData))->unk50;
+            (*(void (**)(char*, char*, char*, unsigned int, int))(*(char**)listenerObject + 0x68))(listenerObject, spriteEnvironment, r8, r9d, frameCount);
         }
         self->CharSwitched = 1;
         GRefCountNTSImpl_Release(sprite);
@@ -370,8 +370,8 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
         char* oldChar = (char*)self->pOldChar;
         self->BytesLoaded = r9d;
         Struct_140d4b770_r15_38_2* r15_38_2 = (Struct_140d4b770_r15_38_2*)(Struct_140d4b770_v18_unk38*)pdefImpl->pBindData;
-        int arg5 = ((Struct_140d4b770_unk40_b*)((char*)((GFxMovieDataDef*)r15_38_2->unk18)->pData))->unk50;
-        (*(void (**)(char*, char*, char*, unsigned int, int))(*(char**)listenerObject + 0x68))(listenerObject, childEnvironment, oldChar, r9d, arg5);
+        int frameCount = ((Struct_140d4b770_unk40_b*)((char*)((GFxMovieDataDef*)r15_38_2->unk18)->pData))->unk50;
+        (*(void (**)(char*, char*, char*, unsigned int, int))(*(char**)listenerObject + 0x68))(listenerObject, childEnvironment, oldChar, r9d, frameCount);
     }
 
     if (ch == 1 && self->FirstFrameLoaded == 0 && (*(unsigned int*)(unsigned char*)&((GFxMovieDefImpl__BindTaskData*)((Struct_140d4b770_v18_unk38*)pdefImpl->pBindData))->BindState & 0x100) != 0) {
@@ -420,43 +420,43 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
     }
 
     unsigned int reloadedLevel = self->pQueueEntry->Level;
-    GFxSprite* v58;
+    GFxSprite* targetSprite;
     if (reloadedLevel == 0xFFFFFFFF) {
-        v58 = (GFxSprite*)GASObjectInterface_ToSprite_14810((void**)&self->pOldChar->unk98);
-        if (v58 != nullptr)
-            ++v58->RefCount;
+        targetSprite = (GFxSprite*)GASObjectInterface_ToSprite_14810((void**)&self->pOldChar->unk98);
+        if (targetSprite != nullptr)
+            ++targetSprite->RefCount;
         GFxMovieRoot_ResolveStickyVariables((long long)self->pMovieRoot, (long long*)self->pOldChar);
     } else {
-        v58 = (GFxSprite*)GFxMovieRoot_GetLevelMovie((char*)self->pMovieRoot, reloadedLevel);
-        if (v58 != nullptr)
-            ++v58->RefCount;
+        targetSprite = (GFxSprite*)GFxMovieRoot_GetLevelMovie((char*)self->pMovieRoot, reloadedLevel);
+        if (targetSprite != nullptr)
+            ++targetSprite->RefCount;
     }
 
-    if (v58 == nullptr)
+    if (targetSprite == nullptr)
         return 1;
 
     if (ch != 1)
-        v58->unkE8 &= ~4u;
+        targetSprite->unkE8 &= ~4u;
 
     if (listenerObject != nullptr) {
-        char* completeEnvironment = ((char* (*)(char*))v58->vtbl->vf1C)((char*)v58);
-        (*(void (**)(char*, char*, char*, uint64_t))(*(char**)listenerObject + 0x50))(listenerObject, completeEnvironment, (char*)v58, 0);
+        char* completeEnvironment = ((char* (*)(char*))targetSprite->vtbl->vf1C)((char*)targetSprite);
+        (*(void (**)(char*, char*, char*, uint64_t))(*(char**)listenerObject + 0x50))(listenerObject, completeEnvironment, (char*)targetSprite, 0);
     }
 
     if (self->FirstFrameLoaded == 0) {
-        ((void (*)(char*, uint64_t))v58->vtbl->vf52)((char*)v58, 0);
+        ((void (*)(char*, uint64_t))targetSprite->vtbl->vf52)((char*)targetSprite, 0);
         unsigned int unkEC = pdefImpl->pBindData->BytesLoaded;
         unsigned int loadedByteCount = (*(unsigned int (**)(char*))((*(Struct_140d4b770_unk00**)pdefImpl))->unk28)((char*)pdefImpl);
-        sub_140d66be0((char*)v58, (char*)(uintptr_t)unkEC, (char*)(uintptr_t)loadedByteCount);
-        GFxSprite_ExecuteFrame0Events(v58);
+        sub_140d66be0((char*)targetSprite, (char*)(uintptr_t)unkEC, (char*)(uintptr_t)loadedByteCount);
+        GFxSprite_ExecuteFrame0Events(targetSprite);
         GFxMovieRoot_DoActions((char*)self->pMovieRoot);
         if (listenerObject != nullptr) {
-            char* initializeEnvironment = ((char* (*)(char*))v58->vtbl->vf1C)((char*)v58);
-            (*(void (**)(char*, char*, char*))(*(char**)listenerObject + 0x58))(listenerObject, initializeEnvironment, (char*)v58);
+            char* initializeEnvironment = ((char* (*)(char*))targetSprite->vtbl->vf1C)((char*)targetSprite);
+            (*(void (**)(char*, char*, char*))(*(char**)listenerObject + 0x58))(listenerObject, initializeEnvironment, (char*)targetSprite);
         }
     }
 
     self->FirstFrameLoaded = 1;
-    GRefCountNTSImpl_Release(v58);
+    GRefCountNTSImpl_Release(targetSprite);
     return 1;
 }

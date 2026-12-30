@@ -89,21 +89,22 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* a, char* b, unsigned long long** c, int d, int e);  // 140db8f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd2150(GASEnvironment* environment, GASEnvironment* imeName) {
     void** stringContext_pContext = (void**)&environment->StringContext_pContext;
     char buffer[0x20];
-    char v18[0x20];
+    char statusValue[0x20];
     char memberValue[0x20];
     Struct_140dd2150_v20* constStringNode;
     Struct_140dd2150_v21* object;
     memberValue[0] = 0;
-    v18[0] = 0;
+    statusValue[0] = 0;
     object = (Struct_140dd2150_v21*)GASStringManager_CreateConstStringNode(((Struct_140dd2150_stringContext_pContext*)(*stringContext_pContext))->unk4F8, "System", 6, 0);
     ++object->unk10;
     Struct_140dd2150_x* x = (Struct_140dd2150_x*)((Struct_140dd2150_stringContext_pContext*)(*stringContext_pContext))->unk550;
     char* sub = (char*)&x->unk20;
-    if ((*(unsigned char (**)(char*, char*, unsigned long long**, char*))(*(char**)sub + 0x58))(sub, (char*)stringContext_pContext, (unsigned long long**)&object, v18)) {
-        Struct_140dd2150_v5* globalObject = (Struct_140dd2150_v5*)GASValue_ToObject(v18, (long long*)environment);
+    if ((*(unsigned char (**)(char*, char*, unsigned long long**, char*))(*(char**)sub + 0x58))(sub, (char*)stringContext_pContext, (unsigned long long**)&object, statusValue)) {
+        Struct_140dd2150_v5* globalObject = (Struct_140dd2150_v5*)GASValue_ToObject(statusValue, (long long*)environment);
         char* s5 = (char*)&globalObject->unk20;
         if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)s5 + 0x58))(s5, (char*)stringContext_pContext, (char*)*stringContext_pContext + 0xC0, memberValue)) {
             Struct_140dd2150_v6* imeObject = (Struct_140dd2150_v6*)GASValue_ToObject(memberValue, (long long*)environment);
@@ -148,6 +149,6 @@ extern "C" void sub_140dd2150(GASEnvironment* environment, GASEnvironment* imeNa
     }
     if (--object->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)object);
-    GASValue_dtor(v18);
+    GASValue_dtor(statusValue);
     GASValue_dtor(memberValue);
 }

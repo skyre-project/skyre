@@ -42,6 +42,7 @@ extern "C" GFxLoaderImpl* GFxLoaderImpl_ctor_f3650(void*, void*, bool);  // 140d
 extern "C" void* GFxMeshCacheManager_ctor(void*, bool);  // 140df1160
 extern "C" void* RefCountImpl_Release(void*);  // 140cf3250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140df2e60(GFxLoader* self, GFxLoader__LoaderConfig* config) {
     int v = *(int*)config;
     self->DefLoadFlags = v;
@@ -55,20 +56,20 @@ extern "C" long long sub_140df2e60(GFxLoader* self, GFxLoader__LoaderConfig* con
     if (result) {
         ((void (*)(GFxLoader*, unsigned, void*))self->vtbl->vf2)(self, 0xA, (void*)config->pFileOpener);
         Struct_140df2e60_v11* stateMemory = (Struct_140df2e60_v11*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x20, 0);
-        Struct_140df2e60_v11* v12;
+        Struct_140df2e60_v11* stateBlock;
         if (stateMemory) {
             stateMemory->unk10 = 0xD;
             *(void* volatile*)&stateMemory->unk00 = (void*)GRefCountImplCore_vftable;
             stateMemory->unk00 = DAT_141a3bcd8;
             stateMemory->unk08 = 1;
             stateMemory->unk18 = 0;
-            v12 = stateMemory;
+            stateBlock = stateMemory;
         } else {
-            v12 = 0;
+            stateBlock = 0;
         }
-        ((void (*)(GFxLoader*, unsigned, void*))self->vtbl->vf2)(self, 0xD, v12);
-        if (v12)
-            RefCountImpl_Release(v12);
+        ((void (*)(GFxLoader*, unsigned, void*))self->vtbl->vf2)(self, 0xD, stateBlock);
+        if (stateBlock)
+            RefCountImpl_Release(stateBlock);
         ((void (*)(GFxLoader*, unsigned, void*))self->vtbl->vf2)(self, 0x1E, (void*)config->pZLibSupport);
         ((void (*)(GFxLoader*, unsigned, void*))self->vtbl->vf2)(self, 0x1D, (void*)config->pJpegSupport);
         void* cacheMemory = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x38, 0);

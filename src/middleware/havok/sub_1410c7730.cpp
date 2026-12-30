@@ -48,16 +48,17 @@ extern "C" void* DAT_14325a898;
 extern "C" char DAT_141a92330[];
 extern "C" char DAT_141a92380[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_1410c7730(Struct_1410c7730_a1* constraints /* src: GUESS (medium) */) {
     int n = constraints->unk08;
     for (int i = 0; i < n; ++i) {
         Struct_1410c74b0* object = (Struct_1410c74b0*)((char**)(*(char**)constraints))[i];
         if (CheckConstraintType(object, 1)) {
             Struct_1410c7730_v5* unk30 = (Struct_1410c7730_v5*)object->unk30;
-            __m128 v8 = *(__m128*)((Struct_1410c7730_unk28*)object->unk28)->unk1A0;
+            __m128 inputPos = *(__m128*)((Struct_1410c7730_unk28*)object->unk28)->unk1A0;
             *(__m128*)crt_accessConstraintPivotA(object) = _mm_setzero_ps();
             char* pivotB = (char*)crt_accessConstraintPivotB(object);
-            hkVector4_setTransformedInversePos((__m128*)pivotB, (const __m128*)&unk30->unk170, &v8);
+            hkVector4_setTransformedInversePos((__m128*)pivotB, (const __m128*)&unk30->unk170, &inputPos);
         }
         void* obj = object->unk18;
         if ((*(unsigned (**)(void*))(*(char**)obj + 0x58))(obj) == 8) {

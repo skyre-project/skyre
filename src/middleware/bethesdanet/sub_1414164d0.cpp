@@ -17,28 +17,29 @@ extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1414164d0(char* self) {
     unsigned long long buf[0x3F8];
-    Blk v5;
+    Blk headerName;
     const unsigned short* key = (const unsigned short*)L"X-BNET-Agent";
-    v5.a = 0;
-    v5.b = 0;
-    v5.c = 0;
-    v5.d = 0;
-    v5.e = 0;
+    headerName.a = 0;
+    headerName.b = 0;
+    headerName.c = 0;
+    headerName.d = 0;
+    headerName.e = 0;
     WOut* rbx = bnet_Request_BuildAgentText((WOut*)buf);
     unsigned long long n = wcslen16(key);
-    FixedStringW_48_Append((long long*)&v5, key, n);
-    bnet_Request_AddHeader_49860(self, &v5, rbx);
+    FixedStringW_48_Append((long long*)&headerName, key, n);
+    bnet_Request_AddHeader_49860(self, &headerName, rbx);
     void* r = g_bnet_ModDetails_dtor_ptr;
-    if (v5.a) {
+    if (headerName.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
-            ((void (*)(unsigned long long))g_bnet_ModDetails_dtor_ptr)(v5.a);
+            ((void (*)(unsigned long long))g_bnet_ModDetails_dtor_ptr)(headerName.a);
             r = g_bnet_ModDetails_dtor_ptr;
         }
-        v5.a = 0;
-        v5.b = 0;
-        v5.c = 0;
+        headerName.a = 0;
+        headerName.b = 0;
+        headerName.c = 0;
     }
     if (buf[0] && g_bnet_ModDetails_dtor_pItem) {
         if (r)

@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_141468250_v_sub) == 0x98, "Struct_141468250_v_sub la
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" void* FixedString_ctor_90280(void* self, long long text);  // 141390280
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
-extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, long long a2);  // 1414627a0
+extern "C" long long FixedString_FixedString_Copy_627a0(long long dest, long long source);  // 1414627a0
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -95,13 +95,14 @@ struct MovedHandle {
 };
 }  // namespace
 
-extern "C" void sub_141468250(Struct_141468250_a1* a1, long long* a2) {
-    Payload240 p(a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141468250(Struct_141468250_a1* self /* src: GUESS (medium) */, long long* payload /* src: GUESS (medium) */) {
+    Payload240 p(payload);
 
-    Struct_141468250_v_sub* v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)a1->unk08)->unk58;
+    Struct_141468250_v_sub* v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->unk08)->unk58;
     v_sub->unk78 = p.f0;
 
-    v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)a1->unk08)->unk58;
+    v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->unk08)->unk58;
     v_sub->unk88 = p.f10;
 
     const char* str_ptr = p.v14;
@@ -110,17 +111,17 @@ extern "C" void sub_141468250(Struct_141468250_a1* a1, long long* a2) {
 
     {
         TempStr ts(str_ptr);
-        v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)a1->unk08)->unk58;
+        v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->unk08)->unk58;
         FixedString_FixedString_Copy_627a0((long long)&v_sub->unk90, (long long)ts.buf);
     }
 
-    Struct_141468250_v5* v5 = (Struct_141468250_v5*)a1->unk08;
+    Struct_141468250_v5* state = (Struct_141468250_v5*)self->unk08;
     {
         MovedHandle mh;
-        mh.ptr = v5->unk58;
-        mh.dtor = (void (*)(long long))v5->unk60;
-        v5->unk58 = 0;
-        v5->unk60 = 0;
-        bnet_JobQueueSet_Push_dd9e0((char**)(a1->unk08 + 0x50), &mh.ptr);
+        mh.ptr = state->unk58;
+        mh.dtor = (void (*)(long long))state->unk60;
+        state->unk58 = 0;
+        state->unk60 = 0;
+        bnet_JobQueueSet_Push_dd9e0((char**)(self->unk08 + 0x50), &mh.ptr);
     }
 }

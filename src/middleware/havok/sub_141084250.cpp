@@ -37,20 +37,21 @@ extern "C" float DAT_1417fde5c;
 extern "C" __m128 DAT_141a04870;
 extern "C" __m128 DAT_141a04880;
 
-extern "C" void sub_141084250(char* a1, __m128* mat /* src: GUESS (medium) */) {
-    *(__m128*)&((Struct_141084250_a0*)a1)->unk30[0] = mat[0];
-    *(__m128*)&((Struct_141084250_a0*)a1)->unk40[0] = mat[1];
-    *(__m128*)&((Struct_141084250_a0*)a1)->unk50[0] = mat[2];
-    *(__m128*)&((Struct_141084250_a0*)a1)->unk60[0] = mat[3];
-    uint32_t count = *(uint32_t*)&((Struct_141084250_a0*)a1)->unkBC;
-    *(__m128*)&((Struct_141084250_a0*)a1)->unk70[0] = kVec4_3p40282e38_3p40282e38_3p40282e38_0;
-    *(__m128*)&((Struct_141084250_a0*)a1)->unk80[0] = kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141084250(char* shapeState /* src: GUESS (low) */, __m128* mat /* src: GUESS (medium) */) {
+    *(__m128*)&((Struct_141084250_a0*)shapeState)->unk30[0] = mat[0];
+    *(__m128*)&((Struct_141084250_a0*)shapeState)->unk40[0] = mat[1];
+    *(__m128*)&((Struct_141084250_a0*)shapeState)->unk50[0] = mat[2];
+    *(__m128*)&((Struct_141084250_a0*)shapeState)->unk60[0] = mat[3];
+    uint32_t count = *(uint32_t*)&((Struct_141084250_a0*)shapeState)->unkBC;
+    *(__m128*)&((Struct_141084250_a0*)shapeState)->unk70[0] = kVec4_3p40282e38_3p40282e38_3p40282e38_0;
+    *(__m128*)&((Struct_141084250_a0*)shapeState)->unk80[0] = kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0;
     if (count != 0) {
         uint64_t offset = 0;
         uint64_t rem = count;
         float scale = kFloat_0p0142875;
         do {
-            uint64_t base = *(uint64_t*)&((Struct_141084250_a0*)a1)->unkB0;
+            uint64_t base = *(uint64_t*)&((Struct_141084250_a0*)shapeState)->unkB0;
             Struct_141084250_data* data = (Struct_141084250_data*)*reinterpret_cast<char**>(base + offset);
             uint16_t numVerts = *(uint16_t*)&data->unk10;
             float* verts = *(float**)&data->unk28;
@@ -58,19 +59,19 @@ extern "C" void sub_141084250(char* a1, __m128* mat /* src: GUESS (medium) */) {
                 float* p = verts + 2;
                 uint64_t vrem = numVerts;
                 do {
-                    __m128 v13;
-                    __m128 v14;
-                    reinterpret_cast<float*>(&v13)[0] = p[-2] * scale;
-                    reinterpret_cast<float*>(&v13)[1] = p[-1] * scale;
+                    __m128 localPt;
+                    __m128 worldPt;
+                    reinterpret_cast<float*>(&localPt)[0] = p[-2] * scale;
+                    reinterpret_cast<float*>(&localPt)[1] = p[-1] * scale;
                     float z = p[0];
-                    reinterpret_cast<uint32_t*>(&v13)[3] = 0;
-                    __m128 tmp = _mm_shuffle_ps(v13, v13, 0xD2);
+                    reinterpret_cast<uint32_t*>(&localPt)[3] = 0;
+                    __m128 tmp = _mm_shuffle_ps(localPt, localPt, 0xD2);
                     tmp = _mm_move_ss(tmp, _mm_set_ss(z * scale));
-                    v13 = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), *(__m128*)&((Struct_141084250_a0*)a1)->unk90[0]);
-                    hkVector4_setTransformedPos_a71c0(&v14, mat, &v13);
+                    localPt = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), *(__m128*)&((Struct_141084250_a0*)shapeState)->unk90[0]);
+                    hkVector4_setTransformedPos_a71c0(&worldPt, mat, &localPt);
                     p += 3;
-                    *(__m128*)&((Struct_141084250_a0*)a1)->unk70[0] = _mm_min_ps(*(__m128*)&((Struct_141084250_a0*)a1)->unk70[0], v14);
-                    *(__m128*)&((Struct_141084250_a0*)a1)->unk80[0] = _mm_max_ps(*(__m128*)&((Struct_141084250_a0*)a1)->unk80[0], v14);
+                    *(__m128*)&((Struct_141084250_a0*)shapeState)->unk70[0] = _mm_min_ps(*(__m128*)&((Struct_141084250_a0*)shapeState)->unk70[0], worldPt);
+                    *(__m128*)&((Struct_141084250_a0*)shapeState)->unk80[0] = _mm_max_ps(*(__m128*)&((Struct_141084250_a0*)shapeState)->unk80[0], worldPt);
                     --vrem;
                 } while (vrem != 0);
             }

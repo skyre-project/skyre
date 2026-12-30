@@ -14,10 +14,10 @@ struct Struct_140121590_v4 {
 static_assert(sizeof(Struct_140121590_v4) == 0x10, "Struct_140121590_v4 layout");
 }
 
-extern "C" void** sub_140121590(void** a1, void* a2) {
+extern "C" void** sub_140121590(void** a1, void* newRef /* src: GUESS (medium) */) {
     Struct_140121590_v4* oldObject = (Struct_140121590_v4*)a1[0];
     if (oldObject && _InterlockedExchangeAdd((volatile long*)&oldObject->unk08, -1) == 1)
         ((PolymorphicObject*)oldObject)->DeletingDtor(1);
-    a1[0] = a2;
+    a1[0] = newRef;
     return a1;
 }

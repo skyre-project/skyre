@@ -30,6 +30,7 @@ struct Frame {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_141300150(void* object /* src: GUESS (low) */, const char* text /* src: GUESS (medium) */) {
     OutObj* o = (OutObj*)object;
     o->a = 0;
@@ -47,36 +48,36 @@ extern "C" unsigned long long sub_141300150(void* object /* src: GUESS (low) */,
     const char* cursor = text;
     for (char i = *text; *cursor; i = *cursor) {
         const char* escaped = cursor;
-        unsigned long long v6 = 1;
+        unsigned long long escapedLength = 1;
         switch (i) {
         case 9:
             escaped = "\\t";
-            v6 = 2;
+            escapedLength = 2;
             break;
         case 0xA:
             escaped = "\\n";
-            v6 = 2;
+            escapedLength = 2;
             break;
         case 0xD:
             escaped = "\\r";
-            v6 = 2;
+            escapedLength = 2;
             break;
         case 0x22:
             escaped = DAT_1419b6788;
-            v6 = 2;
+            escapedLength = 2;
             break;
         case 0x2F:
             escaped = "\\/";
-            v6 = 2;
+            escapedLength = 2;
             break;
         case 0x5C:
             escaped = "\\\\";
-            v6 = 2;
+            escapedLength = 2;
             break;
         default:
             break;
         }
-        FixedString_Append_00a70(&f, escaped, v6);
+        FixedString_Append_00a70(&f, escaped, escapedLength);
         ++cursor;
     }
     unsigned long long n1 = bnet_StringLength(str_DoubleQuote);

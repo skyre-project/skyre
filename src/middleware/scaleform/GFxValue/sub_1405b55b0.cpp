@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" void ModManager_UninstallFromFileList(char* self, bool flag);  // 1405b3bc0
 extern "C" void ModManager_SaveLoadOrder(bool flag);  // 1405b4af0
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** rootHandle, void* arrayObj, int index, void* tag);  // 140cf5820
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
 extern "C" char* TESDataHandler_GetListFile(char* self, const char* name);  // 1401bd730
@@ -43,11 +43,12 @@ struct Frame {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_1405b55b0() {
     Frame f;
     unsigned int changeCount;
     unsigned int i;
-    const char* v2;
+    const char* fileName;
     char* listFile;
     f.v5 = 0;
     f.v6 = 0;
@@ -65,10 +66,10 @@ extern "C" long long sub_1405b55b0() {
             f.v9 = 0;
             GFxValue_ObjectInterface_GetMember((void**)f.v5, (VObj*)f.v7, str_filename, (char*)&f.v8, (f.v6 & 0x8F) == 8);
             if ((f.v9 & 0x40) != 0)
-                v2 = *f.v10;
+                fileName = *f.v10;
             else
-                v2 = (const char*)f.v10;
-            listFile = TESDataHandler_GetListFile((char*)g_pTESDataHandler, v2);
+                fileName = (const char*)f.v10;
+            listFile = TESDataHandler_GetListFile((char*)g_pTESDataHandler, fileName);
             if (listFile)
                 TESFile_SetChecked(listFile, 0);
             if ((f.v9 & 0x40) != 0)

@@ -50,13 +50,14 @@ __forceinline __m128 crossv(__m128 a, __m128 b) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __m128* sub_140b4fba0(Struct_140b4fba0_o* o, __m128* pivotA /* src: GUESS (medium) */, __m128* pivotB /* src: GUESS (medium) */, __m128* axisA /* src: GUESS (medium) */, __m128* axisB /* src: GUESS (medium) */, __m128* axisAPerp /* src: GUESS (medium) */, __m128* axisBPerp /* src: GUESS (medium) */) {
     *(__m128*)o->unk60 = _mm_load_ps((const float*)pivotA);
     *(__m128*)o->unkA0 = _mm_load_ps((const float*)pivotB);
     *(__m128*)o->atoms_transforms_transformA = nrmScale(_mm_load_ps((const float*)axisA));
-    __m128 v25 = nrmScale(_mm_load_ps((const float*)axisAPerp));
-    *(__m128*)o->unk40 = v25;
-    *(__m128*)o->unk50 = crossv(*(__m128*)o->atoms_transforms_transformA, v25);
+    __m128 axisAPerpUnit = nrmScale(_mm_load_ps((const float*)axisAPerp));
+    *(__m128*)o->unk40 = axisAPerpUnit;
+    *(__m128*)o->unk50 = crossv(*(__m128*)o->atoms_transforms_transformA, axisAPerpUnit);
     *(__m128*)o->atoms_transforms_transformB = nrmScale(_mm_load_ps((const float*)axisB));
     __m128 axisBPerpUnit = nrmScale(_mm_load_ps((const float*)axisBPerp));
     *(__m128*)o->unk80 = axisBPerpUnit;

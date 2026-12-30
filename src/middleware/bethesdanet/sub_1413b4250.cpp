@@ -24,13 +24,13 @@ struct Frame {
 };
 }
 
-extern "C" long long* sub_1413b4250(char* unusedArg /* src: GUESS (low) */, long long* a2) {
+extern "C" long long* sub_1413b4250(char* unusedArg /* src: GUESS (low) */, long long* source /* src: GUESS (medium) */) {
     Frame f;
-    f.v6 = *a2;
-    FixedString_FixedString_Move_8b220((char*)f.v7, (char*)(a2 + 1));
-    f.v8 = a2[0x44];
-    bnet_DownloadParams_DownloadParams_Move(f.v9, (char*)(a2 + 0x45));
-    f.v11 = a2[0xCA];
+    f.v6 = *source;
+    FixedString_FixedString_Move_8b220((char*)f.v7, (char*)(source + 1));
+    f.v8 = source[0x44];
+    bnet_DownloadParams_DownloadParams_Move(f.v9, (char*)(source + 0x45));
+    f.v11 = source[0xCA];
     long long* result = &f.v6;
     if (f.v8) {
         const char* errorName = BNetErrorCodeToString(f.v8);

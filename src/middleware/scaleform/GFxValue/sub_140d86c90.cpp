@@ -18,14 +18,14 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
 
-extern "C" void sub_140d86c90(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x1B)) {
-        GASFnCall_ThisPtrError((char*)a1, "LoadVars", 0, 0);
+extern "C" void sub_140d86c90(GASFnCall* fnCall /* src: GUESS (high) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x1B)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "LoadVars", 0, 0);
         return;
     }
 
-    Struct_140d86c90_obj* obj = (Struct_140d86c90_obj*)a1->ThisPtr;
-    GASValue* retVal = a1->Result;
+    Struct_140d86c90_obj* obj = (Struct_140d86c90_obj*)fnCall->ThisPtr;
+    GASValue* retVal = fnCall->Result;
     double* pVal = (double*)(obj ? (char*)&obj->unk50 : (char*)0x70);
     double val = *pVal;
 

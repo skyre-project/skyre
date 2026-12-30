@@ -7,10 +7,11 @@ extern "C" char* hkTrackerTypeTreeNode_isNamedType_bb5c0(char* a, char* b);  // 
 extern "C" char* hkSubString_equals_bb490(char* a, char* b, void* c);  // 140abb490
 
 struct Opaque_140abb5f0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140abb5f0(hkTrackerTypeTreeNode* self, char* out /* src: GUESS (medium) */, Opaque_140abb5f0_a3* name) {
-    char v7;
+    char isNamed;
     char isEqual;
-    if (*hkTrackerTypeTreeNode_isNamedType_bb5c0((char*)self, &v7) && *hkSubString_equals_bb490((char*)&self->name, &isEqual, name)) {
+    if (*hkTrackerTypeTreeNode_isNamedType_bb5c0((char*)self, &isNamed) && *hkSubString_equals_bb490((char*)&self->name, &isEqual, name)) {
         *out = 1;
         return out;
     }

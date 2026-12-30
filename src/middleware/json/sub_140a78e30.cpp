@@ -23,17 +23,17 @@ static_assert(sizeof(Struct_140a78e30_a2) == 0x20, "Struct_140a78e30_a2 layout")
 }
 // sub_140a78e30: call sub_140a7e590(a1), reset its fields, move 32 bytes from *a2 into it, clear *a2.
 extern "C" Struct_140a78e30* std_Tree_std_string_Json_Value_Buynode0(void*);  // 140a7e590
-extern "C" void* sub_140a78e30(void* a1, Struct_140a78e30_a2* a2) {
-    Struct_140a78e30* result = std_Tree_std_string_Json_Value_Buynode0(a1);
+extern "C" void* sub_140a78e30(void* alloc /* src: GUESS (medium) */, Struct_140a78e30_a2* srcElem /* src: GUESS (medium) */) {
+    Struct_140a78e30* result = std_Tree_std_string_Json_Value_Buynode0(alloc);
     result->unk18 = 0;
     result->unk30 = 0;
     result->unk38 = 0;
-    __m128i x = _mm_loadu_si128((__m128i*)a2);
+    __m128i x = _mm_loadu_si128((__m128i*)srcElem);
     _mm_storeu_si128((__m128i*)((Struct_140a78e30_result*)result)->unk20, x);
-    __m128i y = _mm_loadu_si128((__m128i*)&a2->unk10);
+    __m128i y = _mm_loadu_si128((__m128i*)&srcElem->unk10);
     _mm_storeu_si128((__m128i*)&result->unk30, y);
-    a2->unk10 = 0;
-    a2->unk18 = 0xF;
-    a2->unk00 = 0;
+    srcElem->unk10 = 0;
+    srcElem->unk18 = 0xF;
+    srcElem->unk00 = 0;
     return result;
 }

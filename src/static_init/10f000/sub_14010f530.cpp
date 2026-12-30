@@ -30,7 +30,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14010f530(Struct_14010f530_a1* a1) {
-    AllocFunctor f(((char*)a1));
-    return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f, a1->unk08, 0x10);
+extern "C" unsigned sub_14010f530(Struct_14010f530_a1* stringArray /* src: GUESS (medium) */) {
+    AllocFunctor f(((char*)stringArray));
+    return BSTArrayBase_AddUninitialized((unsigned*)&stringArray->unk10, (IAllocatorFunctor*)&f, stringArray->unk08, 0x10);
 }

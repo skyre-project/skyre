@@ -5,14 +5,14 @@
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" long long sub_1412f0d80(long long* a1, long long capacity /* src: GUESS (medium) */) {
-    long long used = a1[1] - *a1;
+extern "C" long long sub_1412f0d80(long long* storage /* src: GUESS (medium) */, long long capacity /* src: GUESS (medium) */) {
+    long long used = storage[1] - *storage;
     char* dst = (char*)g_bnet_ModDetails_dtor_pItem(capacity);
     try {
-        char* src = (char*)*a1;
-        long long n = a1[1] - *a1;
+        char* src = (char*)*storage;
+        long long n = storage[1] - *storage;
         long long i = 0;
-        if ((unsigned long long)*a1 > (unsigned long long)a1[1])
+        if ((unsigned long long)*storage > (unsigned long long)storage[1])
             n = 0;
         if (n) {
             do {
@@ -20,11 +20,11 @@ extern "C" long long sub_1412f0d80(long long* a1, long long capacity /* src: GUE
                 ++i;
             } while (i != n);
         }
-        if (*a1 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            g_bnet_ModDetails_dtor_ptr((void*)*a1);
-        *a1 = (long long)dst;
-        a1[1] = (long long)dst + used;
-        a1[2] = (long long)dst + capacity;
+        if (*storage && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            g_bnet_ModDetails_dtor_ptr((void*)*storage);
+        *storage = (long long)dst;
+        storage[1] = (long long)dst + used;
+        storage[2] = (long long)dst + capacity;
     } catch (...) {
         throw;
     }

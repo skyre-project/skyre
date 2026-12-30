@@ -2,12 +2,12 @@
 #include "types/hkReferencedObject.h"
 
 // sub_140bfaa90: store ptr into *a1 (calling sub_140aa26b0 on non-null); returns a1
-extern "C" void** sub_140bfaa90(void** a1, hkReferencedObject* a2) {
-    if (a2) {
-        a2->AddReference();
-        *a1 = a2;
+extern "C" void** sub_140bfaa90(void** a1, hkReferencedObject* newRef /* src: GUESS (high) */) {
+    if (newRef) {
+        newRef->AddReference();
+        *a1 = newRef;
         return a1;
     }
-    *a1 = a2;
+    *a1 = newRef;
     return a1;
 }

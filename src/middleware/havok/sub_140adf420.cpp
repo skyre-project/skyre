@@ -8,17 +8,17 @@ extern "C" char DAT_1419c0800[];
 extern "C" char DAT_1419df890[];
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 
-extern "C" void** sub_140adf420(hkbModifierWrapper* a1) {
+extern "C" void** sub_140adf420(hkbModifierWrapper* self /* src: GUESS (high) */) {
     void** result;
-    if (a1) {
-        a1->cachedBindables.capacityAndFlags = 0x80000000u;
-        a1->cachedBindables.data = nullptr;
-        a1->cachedBindables.size = 0;
-        *(char*)&a1->areBindablesCached = 0;
-        *(void**)a1 = hkbNode_vftable;
-        hkStringPtr_ctor_a77c0((char*)&a1->name);
-        *(short*)&a1->id = (short)-1;
-        *(void**)a1 = hkbModifierWrapper_vftable;
+    if (self) {
+        self->cachedBindables.capacityAndFlags = 0x80000000u;
+        self->cachedBindables.data = nullptr;
+        self->cachedBindables.size = 0;
+        *(char*)&self->areBindablesCached = 0;
+        *(void**)self = hkbNode_vftable;
+        hkStringPtr_ctor_a77c0((char*)&self->name);
+        *(short*)&self->id = (short)-1;
+        *(void**)self = hkbModifierWrapper_vftable;
         return (void**)hkbModifierWrapper_vftable;
     }
     return result;

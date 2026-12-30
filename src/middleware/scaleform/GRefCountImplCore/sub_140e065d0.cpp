@@ -36,6 +36,7 @@ static_assert(sizeof(Struct_140e065d0_a1) == 0x20, "Struct_140e065d0_a1 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // sub_140e065d0: resize the 8-byte-entry array at this+0x18 to a2 entries, copying min(old,new) entries, freeing the old block.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e065d0(Struct_140e065d0_a1* self, unsigned short count /* src: GUESS (medium) */) {
     if (count == self->RecordCount)
         return 1;
@@ -43,8 +44,8 @@ extern "C" char sub_140e065d0(Struct_140e065d0_a1* self, unsigned short count /*
     if (count == 0 ||
         (unk18 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, (unsigned long long)count * 8, 0),
          unk18 != 0)) {
-        void* v6 = self->pRecords;
-        if (v6) {
+        void* oldRecords = self->pRecords;
+        if (oldRecords) {
             unsigned short unk12 = self->RecordCount;
             if (count < unk12)
                 unk12 = count;
@@ -58,9 +59,9 @@ extern "C" char sub_140e065d0(Struct_140e065d0_a1* self, unsigned short count /*
                     ++cursor;
                     --remaining;
                 } while (remaining);
-                v6 = self->pRecords;
+                oldRecords = self->pRecords;
             }
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v6);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, oldRecords);
         }
         self->pRecords = unk18;
         self->RecordCount = count;

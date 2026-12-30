@@ -90,78 +90,79 @@ inline void* lifoFree(char* p, int rounded) {
 }
 }
 
-// Blend a sparse weighted pose (pairA: header + data) scaled by w into a3 / buf (index map + row data + weights)
-extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */, float w, Struct_140aedb80_a3* a3, float* buf /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
+// Blend a sparse weighted pose (pairA: header + data) scaled by w into dstPose / buf (index map + row data + weights)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */, float w, Struct_140aedb80_a3* dstPose /* src: GUESS (medium) */, float* buf /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
     Struct_140aedb80_hdr* hdr = (Struct_140aedb80_hdr*)pairA->unk00;
-    int v9 = hdr->unk02;
+    int srcCount = hdr->unk02;
     if (!(hdr->unk02) || !(w < 0.0f || w > 0.0f))
         return;
-    Struct_140aedb80_h3* h3 = (Struct_140aedb80_h3*)a3->unk00;
-    int v11 = h3->unk02;
-    int v12 = hdr->unk00;
-    int v13 = hdr->unk06;
-    int v14 = v12 * v13;
-    int v15 = v13 >> 2;
-    char* v16 = (char*)pairA->unk08 + ((long long)(v14 + 0xf) & ~0xfLL);
-    char* v17 = (char*)a3->unk08 + ((long long)((int)h3->unk00 * (int)h3->unk06 + 0xf) & ~0xfLL);
-    int v84 = v12;
-    if (h3->unk02 && (v9 != v11 || hkString_memCmp(v16, v17, v12))) {
-        int v18 = v11 * v15;
+    Struct_140aedb80_h3* h3 = (Struct_140aedb80_h3*)dstPose->unk00;
+    int dstCount = h3->unk02;
+    int rowCount = hdr->unk00;
+    int rowWidth = hdr->unk06;
+    int totalCells = rowCount * rowWidth;
+    int quadCount = rowWidth >> 2;
+    char* srcMap = (char*)pairA->unk08 + ((long long)(totalCells + 0xf) & ~0xfLL);
+    char* dstMap = (char*)dstPose->unk08 + ((long long)((int)h3->unk00 * (int)h3->unk06 + 0xf) & ~0xfLL);
+    int mapBytes = rowCount;
+    if (h3->unk02 && (srcCount != dstCount || hkString_memCmp(srcMap, dstMap, rowCount))) {
+        int dstCells = dstCount * quadCount;
         int r90, r89, r88;
-        char* A = lifoAlloc(v12, r90);
-        char* B = lifoAlloc(4 * v18, r89);
-        char* C = lifoAlloc(4 * v11, r88);
-        hkString_memCpy(A, v17, v12);
+        char* A = lifoAlloc(rowCount, r90);
+        char* B = lifoAlloc(4 * dstCells, r89);
+        char* C = lifoAlloc(4 * dstCount, r88);
+        hkString_memCpy(A, dstMap, rowCount);
         {
-            const unsigned* s = (const unsigned*)a3->unk08;
+            const unsigned* s = (const unsigned*)dstPose->unk08;
             unsigned* d = (unsigned*)B;
-            for (int i = v18; i > 0; --i)
+            for (int i = dstCells; i > 0; --i)
                 *d++ = *s++;
         }
-        for (int i = 0; i < v11; ++i)
+        for (int i = 0; i < dstCount; ++i)
             ((unsigned*)C)[i] = ((unsigned*)buf)[i];
         {
-            char* row = (char*)a3->unk08;  // new data rows
-            char* m = v17;  // new map
+            char* row = (char*)dstPose->unk08;  // new data rows
+            char* m = dstMap;  // new map
             unsigned* wp = (unsigned*)buf;
-            for (int j = 0; j < v12; ++j) {
+            for (int j = 0; j < rowCount; ++j) {
                 int idx = (signed char)A[j];
                 if (idx == -1) {
-                    for (int k = 0; k < v15; ++k)
+                    for (int k = 0; k < quadCount; ++k)
                         ((unsigned*)row)[k] = 0;
                     *wp = 0;
                     *m = 0xff;
                 } else {
-                    const unsigned* s = (const unsigned*)(B + 4LL * v15 * idx);
-                    for (int k = 0; k < v15; ++k)
+                    const unsigned* s = (const unsigned*)(B + 4LL * quadCount * idx);
+                    for (int k = 0; k < quadCount; ++k)
                         ((unsigned*)row)[k] = s[k];
                     *wp = ((unsigned*)C)[idx];
                     *m = j;
                 }
-                row += 4LL * v15;
+                row += 4LL * quadCount;
                 ++wp;
                 ++m;
             }
         }
         {
-            float* dst = (float*)a3->unk08;
-            char* m = v17;
+            float* dst = (float*)dstPose->unk08;
+            char* m = dstMap;
             float* wp = buf;
-            long long off = v16 - v17;
-            for (int j = 0; j < v12; ++j) {
+            long long off = srcMap - dstMap;
+            for (int j = 0; j < rowCount; ++j) {
                 int idx = (signed char)m[off];
                 if (idx == -1) {
-                    dst += v15;
+                    dst += quadCount;
                 } else {
-                    const float* src = (const float*)((char*)pairA->unk08 + 4LL * v15 * idx);
+                    const float* src = (const float*)((char*)pairA->unk08 + 4LL * quadCount * idx);
                     if (flag && (unsigned char)*m != 0xff) {
-                        for (int k = 0; k < v15; ++k)
+                        for (int k = 0; k < quadCount; ++k)
                             dst[k] = 0.0f;
                         *wp = 0.0f;
                     }
-                    for (int k = 0; k < v15; ++k)
+                    for (int k = 0; k < quadCount; ++k)
                         dst[k] = (w * src[k]) + dst[k];
-                    dst += v15;
+                    dst += quadCount;
                     *wp = w + *wp;
                     *m = j;
                 }
@@ -169,26 +170,26 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */,
                 ++m;
             }
         }
-        a3->unk00->unk02 = v12;
+        dstPose->unk00->unk02 = rowCount;
         lifoFree(C, r88);
         lifoFree(B, r89);
         lifoFree(A, r90);
     } else {
-        short* v66 = (short*)a3->unk08;
-        int v67 = v9 * v15;
-        float* v68 = (float*)pairA->unk08;
-        if (flag || !v11) {
-            hkString_memCpy(v17, v16, v84);
-            for (int i = 0; i < v67; ++i)
-                ((unsigned*)v66)[i] = 0;
-            for (int i = 0; i < v9; ++i)
+        short* dstShorts = (short*)dstPose->unk08;
+        int copyWords = srcCount * quadCount;
+        float* srcData = (float*)pairA->unk08;
+        if (flag || !dstCount) {
+            hkString_memCpy(dstMap, srcMap, mapBytes);
+            for (int i = 0; i < copyWords; ++i)
+                ((unsigned*)dstShorts)[i] = 0;
+            for (int i = 0; i < srcCount; ++i)
                 ((unsigned*)buf)[i] = 0;
-            a3->unk00->unk02 = v9;
+            dstPose->unk00->unk02 = srcCount;
         }
-        float* d = (float*)v66;
-        for (int i = 0; i < v67; ++i)
-            d[i] = (w * v68[i]) + d[i];
-        for (int i = 0; i < v9; ++i)
+        float* d = (float*)dstShorts;
+        for (int i = 0; i < copyWords; ++i)
+            d[i] = (w * srcData[i]) + d[i];
+        for (int i = 0; i < srcCount; ++i)
             buf[i] = buf[i] + w;
     }
 }

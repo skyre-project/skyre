@@ -62,9 +62,10 @@ extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" void hkStringPtr_dtor(void* self);  // 140aa77d0
 extern "C" void hkRefVariant_set(void* self, void* a, void* b);  // 140bfaae0
 extern "C" void* hkaInterleavedUncompressedAnimation_dtor_fab20(void* self);  // 140bfab20
-extern "C" void hkpHavokSnapshot_save_98100(void* a1, void* d, void* unk, __int64 writer, int a5, __int64 a6, __int64 z);  // 140b98100
+extern "C" void hkpHavokSnapshot_save_98100(void* okOut, void* d, void* unk, __int64 writer, int modeBits, __int64 a6, __int64 z);  // 140b98100
 
-extern "C" bool* sub_140b97f30(bool* object /* src: GUESS (low) */, hkClass* a2, hkStreamWriter* streamWriter, __int64 writer /* src: GUESS (medium) */, int a5, __int64 a6) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool* sub_140b97f30(bool* object /* src: GUESS (low) */, hkClass* klass /* src: GUESS (low) */, hkStreamWriter* streamWriter, __int64 writer /* src: GUESS (medium) */, int flagsIn /* src: GUESS (low) */, __int64 extraIn /* src: GUESS (low) */) {
     Arr arr;
     arr.cap = 0x80000000u;
     arr.data = 0;
@@ -82,18 +83,18 @@ extern "C" bool* sub_140b97f30(bool* object /* src: GUESS (low) */, hkClass* a2,
     }
     arr.n = i + 1;
     Struct_140b97f30_el* el = (Struct_140b97f30_el*)&((Struct_140b97f30_base_el*)base)[i];
-    unsigned long long v14 = hkClass_getName((char*)streamWriter);
-    hkStringPtr_ctor_a77f0(el, (void*)v14);
-    hkRefVariant_set(&el->unk10, a2, streamWriter);
+    unsigned long long nameBits = hkClass_getName((char*)streamWriter);
+    hkStringPtr_ctor_a77f0(el, (void*)nameBits);
+    hkRefVariant_set(&el->unk10, klass, streamWriter);
     void* classToSave;
     if (hkaInterleavedUncompressedAnimation_dtor_fab20(&el->unk10)) {
-        void* v19 = hkaInterleavedUncompressedAnimation_dtor_fab20(&el->unk10);
-        classToSave = (void*)hkClass_getName((char*)v19);
+        void* saveClass = hkaInterleavedUncompressedAnimation_dtor_fab20(&el->unk10);
+        classToSave = (void*)hkClass_getName((char*)saveClass);
     } else {
         classToSave = 0;
     }
     hkStringPtr_ctor_a77f0(&el->unk08, classToSave);
-    hkpHavokSnapshot_save_98100(object, &arr, hkRootLevelContainerClass, writer, a5, a6, 0);
+    hkpHavokSnapshot_save_98100(object, &arr, hkRootLevelContainerClass, writer, flagsIn, extraIn, 0);
     long long k = arr.n - 1;
     if (k >= 0) {
         void** p = (void**)&((Struct_140b97f30_data_el*)arr.data)[k].unk10[0];

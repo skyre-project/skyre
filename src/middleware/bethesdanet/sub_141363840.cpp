@@ -18,11 +18,12 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141363840(Struct_141363840_self* self, char flags) {
     self->unk00 = bnet_Mods_MediaUploadInitiateRequest_Base_vftable;
-    void (*v4)(void*) = (void (*)(void*))self->unk23030;
-    if (v4)
-        v4(self->unk23028);
+    void (*releaseFn)(void*) = (void (*)(void*))self->unk23030;
+    if (releaseFn)
+        releaseFn(self->unk23028);
     self->unk23028 = 0;
     bnet_TextBuffers_Clear((void**)&self->unk21FB8);
     bnet_Request_dtor_283c0((char*)self);

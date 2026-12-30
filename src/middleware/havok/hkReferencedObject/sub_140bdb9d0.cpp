@@ -238,7 +238,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* ptr, unsigned int size);  // 140aa3430
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkbRagdollDriver_setRagdoll(char* self, char* nw);  // 140ac6b80
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
 extern "C" int hkaRagdollInstance_FindBoneIndexForRigidBody(unsigned long long self, char* rigidBodyPtr);  // 140acad50
@@ -284,19 +284,19 @@ struct ScrapArrayGuard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFadeNode* fadeNode) {
     char* ragdollDriver = *(char**)&self->ragdollDriver;
-    unsigned long long v5;
+    unsigned long long ragdoll;
     if (!ragdollDriver) {
-        v5 = 0;
+        ragdoll = 0;
         hkbRagdollDriver_setRagdoll(*(char**)&self->ragdollDriver, nullptr);
-        return v5 == 0;
+        return ragdoll == 0;
     }
 
-    v5 = hkbRagdollDriver_getRagdoll(ragdollDriver);
-    hkaRagdollInstance* ragdollInstance = (hkaRagdollInstance*)v5;
+    ragdoll = hkbRagdollDriver_getRagdoll(ragdollDriver);
+    hkaRagdollInstance* ragdollInstance = (hkaRagdollInstance*)ragdoll;
     bool result = false;
-    if (!v5 || !bDriveRagdollWithGraph_Animation || !*(void**)&self->setup) {
+    if (!ragdoll || !bDriveRagdollWithGraph_Animation || !*(void**)&self->setup) {
         hkbRagdollDriver_setRagdoll(*(char**)&self->ragdollDriver, nullptr);
-        return v5 == 0;
+        return ragdoll == 0;
     }
 
     TempPtrArray arr1;
@@ -309,7 +309,7 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
     hkaSkeletonMapper* animationToRagdollSkeletonMapper = setup->animationToRagdollSkeletonMapper;
     hkaSkeleton* animationSkeleton = setup->animationSkeleton;
 
-    if (animationSkeleton && *(uint64_t*)&((Struct_140bdb9d0_v5*)v5)->unk40 && ragdollToAnimationSkeletonMapper && animationToRagdollSkeletonMapper) {
+    if (animationSkeleton && *(uint64_t*)&((Struct_140bdb9d0_v5*)ragdoll)->unk40 && ragdollToAnimationSkeletonMapper && animationToRagdollSkeletonMapper) {
         bool isEmpty = false;
         {
             ScrapArrayGuard scrap(((unsigned int)ragdollToAnimationSkeletonMapper->unk28));
@@ -348,17 +348,17 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                     ++index;
                     offset += 0x40;
                 } while (index < ragdollToAnimationSkeletonMapper->unk28);
-                v5 = (unsigned long long)ragdollInstance;
+                ragdoll = (unsigned long long)ragdollInstance;
             }
             isEmpty = (scrap.arr.size == 0);
         }
 
         if (isEmpty) {
-            int unk18 = ((Struct_140bdb9d0_v5*)v5)->unk18;
+            int unk18 = ((Struct_140bdb9d0_v5*)ragdoll)->unk18;
             int size = arr1.size;
-            if (size >= unk18 && arr2.size >= ((Struct_140bdb9d0_v5*)v5)->unk28) {
+            if (size >= unk18 && arr2.size >= ((Struct_140bdb9d0_v5*)ragdoll)->unk28) {
                 char allMatched = 1;
-                Struct_140bdb9d0_v77* v29 = nullptr;
+                Struct_140bdb9d0_v77* sharedMotor = nullptr;
                 Struct_140bdb9d0_v77* constraintMotor = nullptr;
                 int index = 0;
                 if (unk18 <= 0) {
@@ -371,13 +371,13 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                     return result;
                 }
 
-                intptr_t v85 = 0;
+                intptr_t constraintOffset = 0;
                 intptr_t bodyOffset = 0;
                 char anyReplaced = 0;
                 do {
                     char hasProperty = 0;
-                    Struct_140bdb9d0_v31* rigidBodyPtr = (Struct_140bdb9d0_v31*)*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk10 + bodyOffset);
-                    int boneIndex = hkaRagdollInstance_FindBoneIndexForRigidBody(v5, (char*)rigidBodyPtr);
+                    Struct_140bdb9d0_v31* rigidBodyPtr = (Struct_140bdb9d0_v31*)*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)ragdoll)->unk10 + bodyOffset);
+                    int boneIndex = hkaRagdollInstance_FindBoneIndexForRigidBody(ragdoll, (char*)rigidBodyPtr);
                     int animationBone = -1;
                     if (boneIndex != -1) {
                         int boneMappingIndex = 0;
@@ -395,16 +395,16 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                         }
                     }
 
-                    const char* v37 = nullptr;
+                    const char* boneName = nullptr;
                     if (animationBone != -1) {
                         uintptr_t tbl = (uintptr_t)animationSkeleton->bones.data;
-                        v37 = (const char*)(*(uintptr_t*)&((Struct_140bdb9d0_tbl_el*)tbl)[animationBone].unk00 & ~1ULL);
+                        boneName = (const char*)(*(uintptr_t*)&((Struct_140bdb9d0_tbl_el*)tbl)[animationBone].unk00 & ~1ULL);
                     }
-                    if (!v37) {
+                    if (!boneName) {
                         uintptr_t text = *(uintptr_t*)&rigidBodyPtr->unkB0 & ~1ULL;
                         size_t len = strlen((const char*)text);
                         if (len > g_uiRagdollPrefixLength)
-                            v37 = (const char*)(text + g_uiRagdollPrefixLength);
+                            boneName = (const char*)(text + g_uiRagdollPrefixLength);
                     }
 
                     int candidateIndex = 0;
@@ -421,17 +421,17 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                                 if (propertyObject)
                                     unk10 = (const char*)propertyObject->unk10;
                             }
-                            if (v37 && unk10 && !_stricmp(v37, unk10)) {
+                            if (boneName && unk10 && !_stricmp(boneName, unk10)) {
                                 hasProperty = 1;
-                                hkReferencedObject_RemoveReference(*(RefObj**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk10 + bodyOffset));
-                                *(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk10 + bodyOffset) = *(char**)((char*)arr1.data + candidateOffset);
-                                hkReferencedObject_AddReference(*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk10 + bodyOffset));
+                                hkReferencedObject_RemoveReference(*(RefObj**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)ragdoll)->unk10 + bodyOffset));
+                                *(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)ragdoll)->unk10 + bodyOffset) = *(char**)((char*)arr1.data + candidateOffset);
+                                hkReferencedObject_AddReference(*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)ragdoll)->unk10 + bodyOffset));
 
-                                intptr_t numConstraints = *(int*)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk30 + v85);
+                                intptr_t numConstraints = *(int*)(*(uintptr_t*)((Struct_140bdb9d0_v5*)ragdoll)->unk30 + constraintOffset);
                                 if ((int)numConstraints <= 0) {
-                                    v5 = (unsigned long long)ragdollInstance;
+                                    ragdoll = (unsigned long long)ragdollInstance;
                                 } else {
-                                    if (!v29) {
+                                    if (!sharedMotor) {
                                         hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                                         hkMemoryAllocator* alloc58 = lifo->heap;
                                         Struct_140bdb9d0_vtbl58* vtbl58 = (Struct_140bdb9d0_vtbl58*)*(void**)alloc58;
@@ -449,11 +449,11 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                                     char* poweredConstraint = hkpConstraintUtils_convertToPowered((char*)originalConstraint, (char*)constraintMotor, nullptr);
                                     (*(void(__fastcall**)(void*, char*))(*(uintptr_t*)constraintOwner + 0x128))(constraintOwner, poweredConstraint);
                                     hkReferencedObject_RemoveReference((RefObj*)poweredConstraint);
-                                    v5 = (unsigned long long)ragdollInstance;
+                                    ragdoll = (unsigned long long)ragdollInstance;
                                     hkReferencedObject_RemoveReference(*(RefObj**)((uintptr_t)ragdollInstance->constraints.data + 8 * numConstraints - 8));
-                                    *(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk20 + 8 * numConstraints - 8) = poweredConstraint;
-                                    hkReferencedObject_AddReference(*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk20 + 8 * numConstraints - 8));
-                                    v29 = constraintMotor;
+                                    *(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)ragdoll)->unk20 + 8 * numConstraints - 8) = poweredConstraint;
+                                    hkReferencedObject_AddReference(*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)ragdoll)->unk20 + 8 * numConstraints - 8));
+                                    sharedMotor = constraintMotor;
                                 }
                             }
                             ++candidateIndex;
@@ -467,12 +467,12 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                     allMatched = isReplaced;
                     ++index;
                     bodyOffset += 8;
-                    v85 += 4;
+                    constraintOffset += 4;
                     ragdollToAnimationSkeletonMapper = savedRagdollToAnimationSkeletonMapper;
-                } while (index < ((Struct_140bdb9d0_v5*)v5)->unk18);
+                } while (index < ((Struct_140bdb9d0_v5*)ragdoll)->unk18);
 
-                if (v29) {
-                    hkReferencedObject_RemoveReference((RefObj*)v29);
+                if (sharedMotor) {
+                    hkReferencedObject_RemoveReference((RefObj*)sharedMotor);
                     size = arr1.size;
                 }
                 if (anyReplaced) {

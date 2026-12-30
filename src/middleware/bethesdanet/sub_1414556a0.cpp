@@ -6,10 +6,10 @@ extern "C" void bnet_Catalog_BundlePreviewBundleItem_dtor(void* p, int flag);  /
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" long long sub_1414556a0(long long* a1, long long newBuffer /* src: GUESS (medium) */, long long a3, long long a4) {
-    long long position = *a1;
+extern "C" long long sub_1414556a0(long long* items /* src: GUESS (medium) */, long long newBuffer /* src: GUESS (medium) */, long long count /* src: GUESS (medium) */, long long capacity /* src: GUESS (medium) */) {
+    long long position = *items;
     if (position) {
-        long long oldEnd = a1[1];
+        long long oldEnd = items[1];
         if (position != oldEnd) {
             do {
                 if (position)
@@ -17,13 +17,13 @@ extern "C" long long sub_1414556a0(long long* a1, long long newBuffer /* src: GU
                 position += 0x900;
             } while (position != oldEnd);
         }
-        position = *a1;
+        position = *items;
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr((void*)position);
     }
-    a1[0] = newBuffer;
-    a1[1] = newBuffer + 0x900 * a3;
-    long long r = newBuffer + 0x900 * a4;
-    a1[2] = r;
+    items[0] = newBuffer;
+    items[1] = newBuffer + 0x900 * count;
+    long long r = newBuffer + 0x900 * capacity;
+    items[2] = r;
     return r;
 }

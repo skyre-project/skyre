@@ -7,10 +7,10 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
 extern "C" long long hkCachedHashMap_hkStringMapOperations_getWithDefault(void* p, void* q, long long);  // 140abf510
 
 struct Opaque_140abe9d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140abe9d0(hkDefaultMemoryTracker* a1, Opaque_140abe9d0_a2* typeName /* name src: FO4_PDB */) {
-    hkCriticalSection* cs = &a1->criticalSection;
+extern "C" long long sub_140abe9d0(hkDefaultMemoryTracker* tracker /* src: GUESS (high) */, Opaque_140abe9d0_a2* typeName /* name src: FO4_PDB */) {
+    hkCriticalSection* cs = &tracker->criticalSection;
     EnterCriticalSection(cs);
-    long long v = hkCachedHashMap_hkStringMapOperations_getWithDefault(&a1->nameTypeMap, typeName, 0);
+    long long v = hkCachedHashMap_hkStringMapOperations_getWithDefault(&tracker->nameTypeMap, typeName, 0);
     LeaveCriticalSection(cs);
     return v;
 }

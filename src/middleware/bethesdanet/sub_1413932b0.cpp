@@ -63,14 +63,14 @@ struct Packet {
 };
 }
 
-extern "C" void sub_1413932b0(Struct_1413932b0_a1* a1, uint16_t a2, uint16_t a3, uint16_t a4) {
+extern "C" void sub_1413932b0(Struct_1413932b0_a1* self /* src: GUESS (medium) */, uint16_t packetType /* src: GUESS (medium) */, uint16_t packetFlags /* src: GUESS (medium) */, uint16_t packetCode /* src: GUESS (medium) */) {
     crt_Lock_shared_ptr_spin_lock();
-    RefBlock* rep = (RefBlock*)a1->unk28;
+    RefBlock* rep = (RefBlock*)self->unk28;
     if (rep) {
         _InterlockedIncrement(&rep->uses);
-        rep = (RefBlock*)a1->unk28;
+        rep = (RefBlock*)self->unk28;
     }
-    Struct_1413932b0_ptr* ptr = (Struct_1413932b0_ptr*)a1->unk20;
+    Struct_1413932b0_ptr* ptr = (Struct_1413932b0_ptr*)self->unk20;
     SharedGuard guard{(char*)ptr, rep};
     crt_Unlock_shared_ptr_spin_lock();
 
@@ -80,9 +80,9 @@ extern "C" void sub_1413932b0(Struct_1413932b0_a1* a1, uint16_t a2, uint16_t a3,
             Packet pkt;
             Packet* pPkt = &pkt;
             (void)pPkt;
-            pkt.w0 = a2;
-            pkt.w1 = a3;
-            bnet_FixedVector_ctor_8a740(pkt.sub1, &a4, &a4 + 1);
+            pkt.w0 = packetType;
+            pkt.w1 = packetFlags;
+            bnet_FixedVector_ctor_8a740(pkt.sub1, &packetCode, &packetCode + 1);
             bnet_FixedVector_ctor_8a740(pkt.sub2, nullptr, nullptr);
             bnet_NotificationUser_SendRecord_Locked(guard.ptr, (unsigned long long)&pkt);
         }

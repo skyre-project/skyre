@@ -29,11 +29,12 @@ struct LambdaFunc {
 };
 }
 
-extern "C" unsigned sub_14132b830(void** a1, Struct_14132b830_a2* a2) {
-    unsigned v14 = 2;
-    char* p = (char*)((void**)a2)[0];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned sub_14132b830(void** self /* src: GUESS (medium) */, Struct_14132b830_a2* entries /* src: GUESS (medium) */) {
+    unsigned result = 2;
+    char* p = (char*)((void**)entries)[0];
     if (p) {
-        unsigned long long n = a2->unk10;
+        unsigned long long n = entries->unk10;
         if (n) {
             char* obj = p;
             do {
@@ -43,17 +44,17 @@ extern "C" unsigned sub_14132b830(void** a1, Struct_14132b830_a2* a2) {
                 --n;
             } while (n);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)a2);
-        a2->unk10 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)entries);
+        entries->unk10 = 0;
     }
-    if (!BSPlatform_BSBethesdaPlatform_IsAvailable((char*)a1[1]))
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable((char*)self[1]))
         return 5;
     LambdaFunc f;
     f.vt = std_Func_impl_no_alloc_lambda_5745a6f5aa7c37155a76c02c085037fc_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-    f.holder = (void**)a2;
-    f.out = &v14;
-    void** vt = (void**)a1[0];
-    unsigned long long r = ((unsigned long long (*)(void**, void*))vt[3])(a1, &f);
+    f.holder = (void**)entries;
+    f.out = &result;
+    void** vt = (void**)self[0];
+    unsigned long long r = ((unsigned long long (*)(void**, void*))vt[3])(self, &f);
     BSPlatform_BSAsyncRequestMap_Wait(r);
-    return v14;
+    return result;
 }

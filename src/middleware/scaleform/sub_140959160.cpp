@@ -27,15 +27,16 @@ extern "C" void* DAT_143223e60;
 extern "C" void* DAT_1420b0208;
 extern "C" void* DAT_143210eb0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140959160() {
     char bdelayed /* name src: FO4_PDB */;
-    unsigned v11;
+    unsigned charGenFormId;
     AppResourceCaching_Pause();
     Main_bGameSystemsShouldUpdate = 1;
     Main_DoBeforeNewOrLoad();
-    v11 = 0;
-    sscanf_d6b20(sCharGenQuest_General, str_X, &v11);
-    TESForm* byID = (TESForm*)TESForm_GetFormByNumericID(v11);
+    charGenFormId = 0;
+    sscanf_d6b20(sCharGenQuest_General, str_X, &charGenFormId);
+    TESForm* byID = (TESForm*)TESForm_GetFormByNumericID(charGenFormId);
     if (byID) {
         if ((char)byID->formType == 0x4d) {
             bdelayed = 0;

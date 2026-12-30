@@ -7,11 +7,11 @@ struct ClearGuard {
 };
 }
 
-extern "C" void* sub_14131fd80(void** a1) {
-    ClearGuard g{a1};
+extern "C" void* sub_14131fd80(void** self /* src: GUESS (high) */) {
+    ClearGuard g{self};
     typedef void* (*Fn)(void*);
-    Fn f = (Fn)a1[1];
+    Fn f = (Fn)self[1];
     if (f)
-        return f(*a1);
+        return f(*self);
     return f;
 }

@@ -3,15 +3,15 @@
 // sub_1413cd650: iterate [begin,end) with stride 0x530, calling sub_1413cc9b0 on each non-null element.
 extern "C" void bnet_Entitlements_Item_dtor(void* p);  // 1413cc9b0
 
-extern "C" void* sub_1413cd650(void* unusedArg /* src: GUESS (low) */, char* a2, char* a3) {
+extern "C" void* sub_1413cd650(void* unusedArg /* src: GUESS (low) */, char* begin /* src: GUESS (high) */, char* end /* src: GUESS (high) */) {
     void* result;
-    if (a2 != a3) {
-        char* cursor = a2;
+    if (begin != end) {
+        char* cursor = begin;
         do {
             if (cursor)
                 bnet_Entitlements_Item_dtor(cursor);
             cursor += 0x530;
-        } while (cursor != a3);
+        } while (cursor != end);
     }
     return result;
 }

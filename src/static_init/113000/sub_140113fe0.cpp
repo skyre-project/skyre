@@ -3,7 +3,7 @@
 struct Opaque_140113fe0_p;
 extern "C" void std_string_push_back(void* obj, char);  // 1401143a0
 
-extern "C" void* sub_140113fe0(Opaque_140113fe0_p* p, char a2) {
-  std_string_push_back(p, a2);
+extern "C" void* sub_140113fe0(Opaque_140113fe0_p* p, char character /* src: GUESS (medium) */) {
+  std_string_push_back(p, character);
   return p;
 }

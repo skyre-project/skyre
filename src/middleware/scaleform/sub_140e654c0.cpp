@@ -212,22 +212,22 @@ static_assert(sizeof(Struct_140e654c0_v93) == 0x10, "Struct_140e654c0_v93 layout
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" double GMatrix2D_GetRotation(void* a1);  // 140d038e0
-extern "C" double GMatrix2D_GetXScale(void* a1);  // 140d03910
-extern "C" double GMatrix2D_GetYScale(void* a1);  // 140d03940
+extern "C" double GMatrix2D_GetRotation(void* matrix);  // 140d038e0
+extern "C" double GMatrix2D_GetXScale(void* matrix);  // 140d03910
+extern "C" double GMatrix2D_GetYScale(void* matrix);  // 140d03940
 extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" void GMatrix2D_SetInverse(void* dst, void* src);  // 140d03ac0
 extern "C" void GMatrix2D_Transform(void* a1, void* out, void* in);  // 140d03e90
 extern "C" GFxFillStyle* GFxFillStyle_ctor_037f0(char* self);  // 140e037f0
 extern "C" void GFxFillStyle_dtor(void* self);  // 140e03a50
-extern "C" long long GArray_GFxFillStyle_dtor_25000(void* a1);  // 140e25000
+extern "C" long long GArray_GFxFillStyle_dtor_25000(void* self);  // 140e25000
 extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long idx);  // 140e2bf20
 extern "C" long long GCompoundShape_BeginPath_628b0(char* self, int a2, int a3, int a4);  // 140e628b0
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" void GCompoundShape_SetCurveTolerance(void* dst, float value);  // 140e636a0
-extern "C" long long GFxMesh_AddTriangles(char* a1, int a2, char* a3);  // 140e65120
+extern "C" long long GFxMesh_AddTriangles(char* mesh, int styleIndex, char* tessellator);  // 140e65120
 extern "C" long long GFxMesh_Display(char* self, GFxDisplayContext* a2, char* pfills, unsigned int fillsSize, unsigned int vertexStartIndex, unsigned int vertexCount, float scaleMultiplier, char* imgAdjustMatrices, char useEdgeAA);  // 140e66a90
-extern "C" void GArrayDataBase_GFxFillStyle_PushBack(void* a1, void* a2);  // 140e678f0
+extern "C" void GArrayDataBase_GFxFillStyle_PushBack(void* fillStyles, void* fillTemplate);  // 140e678f0
 extern "C" void GArrayDataBase_unsigned_short_Reserve(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140e67a50
 extern "C" void GArrayData_Resize_681c0(void* rcx, unsigned long long rdx);  // 140e681c0
 extern "C" void TessellateCompoundShapePaths(void* a1, void* a2, unsigned int a3, void* a4, char forceBoth);  // 140e83cf0
@@ -235,12 +235,12 @@ extern "C" long long GFxVertexArray_ApplyToRenderer(void* self, void* prenderer,
 extern "C" long long GFxVertexArray_Clear(void* vertexArray);  // 140e86ec0
 extern "C" long long GFxVertexArray_Resize(unsigned int* a1, unsigned int count);  // 140e87340
 extern "C" char GFxVertexArray_SetFormat(char* self, int format);  // 140e87430
-extern "C" void GStrokerAA_Tessellate(void* self, void* a2, unsigned int a3);  // 140e875c0
+extern "C" void GStrokerAA_Tessellate(void* self, void* segments, unsigned int segType);  // 140e875c0
 extern "C" unsigned int sub_140e8cdc0(char* a);
 extern "C" __int64 GTessellator_AddShape(char* self, char* shape, unsigned int addStyle);  // 140e8d9e0
 extern "C" __int64 GTessellator_TriangulateMonotone(char* self, unsigned int index);  // 140e8e350
-extern "C" char GFxEdgeAAGenerator_GenerateSolidMesh(char* a1, unsigned int* a2, char* a3, void* a4);  // 140e96870
-extern "C" char sub_140e96cd0(char* a1, unsigned int* a2, char* a3, float a4);
+extern "C" char GFxEdgeAAGenerator_GenerateSolidMesh(char* shapeSource, unsigned int* vertexArray, char* indexOwner, void* matrix);  // 140e96870
+extern "C" char sub_140e96cd0(char* shapeData, unsigned int* vertexArray, char* indexArray, float scale);
 extern "C" unsigned int sub_140e98100(char* a);
 extern "C" long long sub_140e98110(char* self, char* tessellator, void* styles, void* numStyles, float width, unsigned int method, unsigned int unk10C);
 
@@ -435,8 +435,8 @@ extern "C" char sub_140e654c0(
     float adjustedWidth = strokeWidth * horizontalWidthScale;
 
     if (!*((void**)self + 9)) {
-        uint32_t allocType = 2;
-        Struct_140e654c0_v51* newStrokeData = (Struct_140e654c0_v51*)(char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (unsigned int*)self, 0x40, &allocType);
+        uint32_t statId = 2;
+        Struct_140e654c0_v51* newStrokeData = (Struct_140e654c0_v51*)(char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (unsigned int*)self, 0x40, &statId);
         if (newStrokeData) {
             newStrokeData->unk18 = 0;
             newStrokeData->unk20 = 0;

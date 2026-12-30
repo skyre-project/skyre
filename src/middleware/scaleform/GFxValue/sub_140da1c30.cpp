@@ -33,24 +33,24 @@ extern "C" long long sub_140da1c30(GASFnCall* fnCall) {
         return 0;
     }
     long long result = (long long)fnCall->ThisPtr;
-    char* v3 = (char*)(result - 0x20);
+    char* matrixBase = (char*)(result - 0x20);
     if (!result)
-        v3 = 0;
-    if (v3) {
+        matrixBase = 0;
+    if (matrixBase) {
         if (fnCall->NArgs > 1) {
-            char* v4 = GASFnCall_Arg((void**)fnCall, 0);
-            float translateX = GASValue_ToNumber((Val*)v4, (char*)fnCall->Env);
+            char* argValue = GASFnCall_Arg((void**)fnCall, 0);
+            float translateX = GASValue_ToNumber((Val*)argValue, (char*)fnCall->Env);
             char* secondArgument = GASFnCall_Arg((void**)fnCall, 1);
             float translateY = GASValue_ToNumber((Val*)secondArgument, (char*)fnCall->Env);
             float matrix[6];
-            GASMatrixObject_GetMatrixTwips(v3, matrix, (char*)fnCall->Env);
+            GASMatrixObject_GetMatrixTwips(matrixBase, matrix, (char*)fnCall->Env);
             matrix[0] = matrix[0] * translateX;
             matrix[1] = matrix[1] * translateX;
             matrix[2] = matrix[2] * translateX;
             matrix[3] = matrix[3] * translateY;
             matrix[4] = matrix[4] * translateY;
             matrix[5] = matrix[5] * translateY;
-            return GASMatrixObject_SetMatrix(v3, (char*)fnCall->Env, matrix);
+            return GASMatrixObject_SetMatrix(matrixBase, (char*)fnCall->Env, matrix);
         }
     }
     return result;

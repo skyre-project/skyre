@@ -121,8 +121,8 @@ extern "C" void sub_140d890a0(GASFnCall* self /* src: GUESS (high) */) {
         if (formObj3 && ((ClassIdFn)(*(const GVClass_141a300e0_vtbl**)&formObj3->unk20)->vf2)(&formObj3->unk20) == 0x1e) {
             double startValue = GASValue_ToNumber(GASFnCall_Arg(self, 0), self->Env);  // src: GUESS (low)
             double startClamped = 0.0 > startValue ? 0.0 : startValue;  // MAXSD  // src: GUESS (medium)
-            double a1v = GASValue_ToNumber(GASFnCall_Arg(self, 1), self->Env);  // src: GUESS (low)
-            double endClamped = 0.0 > a1v ? 0.0 : a1v;  // src: GUESS (medium)
+            double endArg = GASValue_ToNumber(GASFnCall_Arg(self, 1), self->Env);  // src: GUESS (low)
+            double endClamped = 0.0 > endArg ? 0.0 : endArg;  // src: GUESS (medium)
             if (!(endClamped < startClamped)) {
                 unsigned s = (unsigned)(long long)startClamped;  // src: GUESS (medium)
                 unsigned e = (unsigned)(long long)endClamped;  // src: GUESS (medium)

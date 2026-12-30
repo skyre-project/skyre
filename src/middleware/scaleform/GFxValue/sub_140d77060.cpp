@@ -8,14 +8,15 @@ extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void* GASFnCall_Arg(char* a, unsigned b);  // 140d0c7f0
 extern "C" void GFxMovieRoot_ClearIntervalTimer(void* a, int b);  // 140d454e0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d77060(GASFnCall* self /* src: GUESS (medium) */) {
     if (self->NArgs >= 1) {
-        char* v2 = ((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)self->Env);
-        char* v3 = (char*)GASFnCall_Arg((char*)self, 0);
-        double timerId = GASValue_ToNumber((Val*)v3, (char*)self->Env);
+        char* movieRoot = ((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)self->Env);
+        char* timerArgument = (char*)GASFnCall_Arg((char*)self, 0);
+        double timerId = GASValue_ToNumber((Val*)timerArgument, (char*)self->Env);
         unsigned long long bits = *(unsigned long long*)&timerId;
         if ((bits & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL ||
             (bits & 0xFFFFFFFFFFFFFULL) == 0)
-            GFxMovieRoot_ClearIntervalTimer(v2, timerId);
+            GFxMovieRoot_ClearIntervalTimer(movieRoot, timerId);
     }
 }

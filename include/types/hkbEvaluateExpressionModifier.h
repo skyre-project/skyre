@@ -75,7 +75,7 @@ struct hkbEvaluateExpressionModifier : public hkbModifier {
     SKD_METHOD unsigned long long activate();           // sub_140b083f0
     SKD_METHOD void precompute_084a0(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b084a0
     SKD_METHOD long long getActiveVariablesSpecial_08ae0(void* activeVariables /* name src: FO4_PDB */); // sub_140b08ae0
-    SKD_METHOD void getInternalStateUser_08b70(void* rootBehavior /* name src: FO4_PDB */, char* a3); // sub_140b08b70
+    SKD_METHOD void getInternalStateUser_08b70(void* rootBehavior /* name src: FO4_PDB */, char* outStates /* src: GUESS (medium) */); // sub_140b08b70
     SKD_METHOD __int64 setInternalStateUser_08c20(__int64 unusedSelf /* src: GUESS (low) */, char* internalState /* src: GUESS (medium) */); // sub_140b08c20
     SKD_METHOD unsigned short* getInternalState_09270(char* internalStateOut /* name src: FO4_PDB */); // sub_140b09270
     SKD_METHOD unsigned short* setInternalState_09350(char* internalStateIn /* name src: FO4_PDB */); // sub_140b09350

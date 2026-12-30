@@ -12,9 +12,10 @@ struct Rec7 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1413b35f0(void* other /* src: GUESS (medium) */, __int64 pay /* src: GUESS (medium) */) {
     Rec7 operationCopy;
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    void* v5 = bnet_Operation_Operation_Copy(&operationCopy, other);
-    return bnet_Session_LogoutRequest_ctor(memory, v5, pay);
+    void* copiedOperation = bnet_Operation_Operation_Copy(&operationCopy, other);
+    return bnet_Session_LogoutRequest_ctor(memory, copiedOperation, pay);
 }

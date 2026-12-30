@@ -1,5 +1,5 @@
 // name: InitHkxVertexDescriptionElementDeclClass  // src: GUESS (confidence: medium) (static init passes the class name string and a 0x10 size to a registration helper, returns its descr)
-extern "C" char* hkClass_ctor(char* self, void* a2, void* a3, int size, int a5, int a6, void* a7, int a8, void* a9, int a10, void* a11, void* a12, int a13, int a14);  // 140ab1660
+extern "C" char* hkClass_ctor(char* self, void* a2, void* a3, int size, int a5, int numInterfaces, void* enums, int a8, void* members, int a10, void* a11, void* a12, int a13, int version);  // 140ab1660
 extern "C" char DAT_143272d40[];
 extern "C" char DAT_1420c8030[];
 

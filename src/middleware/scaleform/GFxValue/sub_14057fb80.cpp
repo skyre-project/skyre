@@ -39,8 +39,8 @@ struct GFxMovieView {
 };
 }
 
-extern "C" void sub_14057fb80(Struct_14057fb80_a1* a1) {
-    GFxMovieView* view = (GFxMovieView*)a1->unk10;
+extern "C" void sub_14057fb80(Struct_14057fb80_a1* menu /* src: GUESS (medium) */) {
+    GFxMovieView* view = (GFxMovieView*)menu->unk10;
     if (view) {
         typedef bool (*IsAvailableFn)(GFxMovieView*, const char*);
         typedef void (*GetVariableFn)(GFxMovieView*, GFxVal*, const char*);
@@ -49,20 +49,20 @@ extern "C" void sub_14057fb80(Struct_14057fb80_a1* a1) {
 
         if (((IsAvailableFn)view->vtbl[0x50 / 8])(view, "_root.CodeObj")) {
             GFxVal codeObj;
-            ((GetVariableFn)view->vtbl[0x88 / 8])((GFxMovieView*)a1->unk10, &codeObj, "_root.CodeObj");
+            ((GetVariableFn)view->vtbl[0x88 / 8])((GFxMovieView*)menu->unk10, &codeObj, "_root.CodeObj");
             {
                 GFxVal funcVal;
-                ((CreateFunctionFn)((GFxMovieView*)a1->unk10)->vtbl[0x78 / 8])((GFxMovieView*)a1->unk10, &funcVal, &a1->unk30, 0);
+                ((CreateFunctionFn)((GFxMovieView*)menu->unk10)->vtbl[0x78 / 8])((GFxMovieView*)menu->unk10, &funcVal, &menu->unk30, 0);
                 codeObj.SetMember("requestCredits", &funcVal);
 
-                ((CreateFunctionFn)((GFxMovieView*)a1->unk10)->vtbl[0x78 / 8])((GFxMovieView*)a1->unk10, &funcVal, &a1->unk30, 1);
+                ((CreateFunctionFn)((GFxMovieView*)menu->unk10)->vtbl[0x78 / 8])((GFxMovieView*)menu->unk10, &funcVal, &menu->unk30, 1);
                 codeObj.SetMember("getScrollSpeed", &funcVal);
 
-                ((CreateFunctionFn)((GFxMovieView*)a1->unk10)->vtbl[0x78 / 8])((GFxMovieView*)a1->unk10, &funcVal, &a1->unk30, 2);
+                ((CreateFunctionFn)((GFxMovieView*)menu->unk10)->vtbl[0x78 / 8])((GFxMovieView*)menu->unk10, &funcVal, &menu->unk30, 2);
                 codeObj.SetMember("closeMenu", &funcVal);
             }
-            if (((IsAvailableFn)((GFxMovieView*)a1->unk10)->vtbl[0x50 / 8])((GFxMovieView*)a1->unk10, "_root.onCodeObjectInit")) {
-                ((InvokeFn)((GFxMovieView*)a1->unk10)->vtbl[0xB8 / 8])((GFxMovieView*)a1->unk10, "_root.onCodeObjectInit", nullptr, nullptr, 0);
+            if (((IsAvailableFn)((GFxMovieView*)menu->unk10)->vtbl[0x50 / 8])((GFxMovieView*)menu->unk10, "_root.onCodeObjectInit")) {
+                ((InvokeFn)((GFxMovieView*)menu->unk10)->vtbl[0xB8 / 8])((GFxMovieView*)menu->unk10, "_root.onCodeObjectInit", nullptr, nullptr, 0);
             }
         }
     }

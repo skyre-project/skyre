@@ -82,11 +82,12 @@ struct IterRef {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int64_t sub_140e28120(const IterState* self) {
     IterState local;
     IterRef ref;
 
-    __m128i v1 = _mm_loadu_si128((const __m128i*)&self->f08);
+    __m128i stateHead = _mm_loadu_si128((const __m128i*)&self->f08);
     int8_t edgeState = self->f34;
     local.f28 = self->f28;
     local.f2c = self->f2c;
@@ -114,7 +115,7 @@ extern "C" int64_t sub_140e28120(const IterState* self) {
     local.f34 = edgeState;
     ref.flag = 0;
     __m128i positionBits = _mm_loadu_si128((const __m128i*)&self->f18);
-    _mm_storeu_si128((__m128i*)&local.f08, v1);
+    _mm_storeu_si128((__m128i*)&local.f08, stateHead);
     local.f80 = self->f80;
     _mm_storeu_si128((__m128i*)&local.f18, positionBits);
 

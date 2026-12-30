@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_140b687d0_tls2) == 0x20, "Struct_140b687d0_tls2 layo
 extern "C" uint32_t DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void sub_140b687d0(hkpEntity* self, hkpCollisionEvent* arg2) {
+extern "C" void sub_140b687d0(hkpEntity* self, hkpCollisionEvent* evt /* src: GUESS (high) */) {
     for (int64_t i = (int)self->contactListeners.size - 1; i >= 0; --i) {
         void** list = (void**)self->contactListeners.data;
         if (list[i]) {
@@ -77,7 +77,7 @@ extern "C" void sub_140b687d0(hkpEntity* self, hkpCollisionEvent* arg2) {
                 tls->unk08 = (uint64_t)&cur->unk10;
             }
             void* listener = ((void**)self->contactListeners.data)[i];
-            (*(void (**)(void*, void*))(*(uint64_t*)listener + 0x10))(listener, arg2);
+            (*(void (**)(void*, void*))(*(uint64_t*)listener + 0x10))(listener, evt);
             Struct_140b687d0_tls2* tls2 = (Struct_140b687d0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b687d0_cur2* cur2 = (Struct_140b687d0_cur2*)tls2->unk08;
             if ((uint64_t)cur2 < tls2->unk18) {

@@ -40,21 +40,21 @@ extern "C" __m128 DAT_1419ba670;
 extern "C" __m128 DAT_1419ba680;
 extern "C" __m128 DAT_141a98810;
 
-extern "C" int sub_14113a170(Struct_14113a170_a1* a1, void* a2, const __m128* a3, void* a4, float a5, uint64_t* a6, int a7) {
+extern "C" int sub_14113a170(Struct_14113a170_a1* tree /* src: GUESS (medium) */, void* a2, const __m128* rayPts /* src: GUESS (medium) */, void* hitCallback /* src: GUESS (medium) */, float padDist /* src: GUESS (medium) */, uint64_t* hitOut /* src: GUESS (medium) */, int hitLimit /* src: GUESS (medium) */) {
     (void)a2;
-    if (!a1)
+    if (!tree)
         return 0;
 
-    __m128* node = *reinterpret_cast<__m128**>((char*)((Struct_14113a170_a1_2*)a1)->unk10);
+    __m128* node = *reinterpret_cast<__m128**>((char*)((Struct_14113a170_a1_2*)tree)->unk10);
     if (!node)
         return 0;
 
     int count = 0;
     __m128 maxT = kVec4_1;
-    __m128 rayStart = a3[0];
-    __m128 rayDelta = _mm_sub_ps(a3[1], rayStart);
-    __m128 pad = _mm_set_ss(a5);
-    pad = _mm_add_ps(_mm_shuffle_ps(pad, pad, 0), a3[2]);
+    __m128 rayStart = rayPts[0];
+    __m128 rayDelta = _mm_sub_ps(rayPts[1], rayStart);
+    __m128 pad = _mm_set_ss(padDist);
+    pad = _mm_add_ps(_mm_shuffle_ps(pad, pad, 0), rayPts[2]);
 
     __m128 zeroMask = _mm_cmpeq_ps(kVec4_Zero_copy2, rayDelta);
     __m128 safeDelta = _mm_or_ps(_mm_and_ps(zeroMask, kVec4_1_copy3), _mm_andnot_ps(zeroMask, rayDelta));
@@ -72,7 +72,7 @@ extern "C" int sub_14113a170(Struct_14113a170_a1* a1, void* a2, const __m128* a3
         if (skipIdx == 0x7FFFFFFF)
             skipNode = nullptr;
         else
-            skipNode = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&a1->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(skipIdx)))));
+            skipNode = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&tree->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(skipIdx)))));
 
         __m128 t0 = _mm_mul_ps(_mm_sub_ps(boxMin, rayStart), invDelta);
         __m128 t1 = _mm_mul_ps(_mm_sub_ps(boxMax, rayStart), invDelta);
@@ -88,16 +88,16 @@ extern "C" int sub_14113a170(Struct_14113a170_a1* a1, void* a2, const __m128* a3
         if ((_mm_movemask_ps(_mm_cmplt_ps(tEnter, tExit)) & 1) != 0) {
             if (((Struct_14113a170_skipNode*)node)->unk28 >= 0) {
                 int childIdx = *(int*)&((Struct_14113a170_skipNode*)node)->unk20;
-                node = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&a1->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(childIdx)))));
+                node = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&tree->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(childIdx)))));
                 continue;
             }
-            if (a4) {
-                float newMaxT = (*reinterpret_cast<float (**)(void*, void*)>(*reinterpret_cast<char**>(a4) + 0x8))(a4, node);
+            if (hitCallback) {
+                float newMaxT = (*reinterpret_cast<float (**)(void*, void*)>(*reinterpret_cast<char**>(hitCallback) + 0x8))(hitCallback, node);
                 __m128 v = _mm_set_ss(newMaxT);
                 maxT = _mm_shuffle_ps(v, v, 0);
-            } else if (a6) {
-                *a6++ = *(uint64_t*)&((Struct_14113a170_skipNode*)node)->unk20;
-                if (count >= a7)
+            } else if (hitOut) {
+                *hitOut++ = *(uint64_t*)&((Struct_14113a170_skipNode*)node)->unk20;
+                if (count >= hitLimit)
                     return count;
             }
             ++count;

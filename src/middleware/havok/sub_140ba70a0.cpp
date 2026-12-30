@@ -29,8 +29,9 @@ extern "C" void** hkpFirstPersonGun_dtor_a6b20(hkpFirstPersonGun* self, __int64 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkQueue_hkpRigidBody_releaseMemory(char* obj);  // 140ba7570
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140ba70a0(hkpBallGun* self, __int64 flags, __int64 a3, __int64 a4) {
-    unsigned char v16;
+    unsigned char removeOut;
     *(void**)self = hkpBallGun_vftable;
     while (((Struct_140ba70a0_addedBodies*)self->addedBodies)->unk14) {
         Struct_140ba70a0* addedBodies = (Struct_140ba70a0*)self->addedBodies;
@@ -48,7 +49,7 @@ extern "C" void** sub_140ba70a0(hkpBallGun* self, __int64 flags, __int64 a3, __i
         }
         hkpWorld* world = rigidBody->world;
         if (world)
-            world->RemoveEntity(&v16, (char*)rigidBody);
+            world->RemoveEntity(&removeOut, (char*)rigidBody);
         hkReferencedObject_RemoveReference((RefObj*)rigidBody);
     }
     char* reloadedAddedBodies = (char*)self->addedBodies;

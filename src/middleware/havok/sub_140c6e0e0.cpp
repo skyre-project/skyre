@@ -18,6 +18,7 @@ extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140c6e0e0(hkXmlStreamParser* self) {
     int capacityAndFlags = self->lexemes.capacityAndFlags;
     self->lexemes.size = 0;
@@ -37,10 +38,10 @@ extern "C" void sub_140c6e0e0(hkXmlStreamParser* self) {
     }
     self->keyStorage.data = 0;
     self->keyStorage.capacityAndFlags = 0x80000000;
-    int v4 = self->keys.capacityAndFlags;
+    int keyCapacity = self->keys.capacityAndFlags;
     self->keys.size = 0;
-    if (v4 >= 0) {
-        unsigned int sz = ((unsigned int)v4 & 0x3fffffff) << 3;
+    if (keyCapacity >= 0) {
+        unsigned int sz = ((unsigned int)keyCapacity & 0x3fffffff) << 3;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->keys.data, sz);
     }
     self->keys.data = 0;

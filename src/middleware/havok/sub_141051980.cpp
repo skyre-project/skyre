@@ -7,13 +7,14 @@
 extern "C" float DAT_1420c2d38;
 extern "C" char* hkpTriangleUtil_isDegenerate(char* result, __m128* a2, __m128* a3, __m128* a4, float tolerance);  // 140b3e920
 
-extern "C" bool sub_141051980(const float* a1, const float* a2, const float* a3, float tolerance /* src: GUESS (low) */) {
-    float x1 = a1[0];
-    float x2 = a2[0];
-    float y1 = a1[1];
-    float y2 = a2[1];
-    float z1 = a1[2];
-    float z2 = a2[2];
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_141051980(const float* vecA /* src: GUESS (low) */, const float* vecB /* src: GUESS (low) */, const float* vecC /* src: GUESS (low) */, float tolerance /* src: GUESS (low) */) {
+    float x1 = vecA[0];
+    float x2 = vecB[0];
+    float y1 = vecA[1];
+    float y2 = vecB[1];
+    float z1 = vecA[2];
+    float z2 = vecB[2];
 
     float dx1 = x1 - x2;
     float dx2 = x2 - x1;
@@ -27,25 +28,25 @@ extern "C" bool sub_141051980(const float* a1, const float* a2, const float* a3,
         return true;
     }
 
-    __m128 v13;
-    __m128 v14;
-    __m128 v15;
+    __m128 vecCRef;
+    __m128 vecBRef;
+    __m128 vecARef;
     char outBuf;
 
-    v13.m128_f32[0] = a3[0];
-    v13.m128_f32[1] = a3[1];
-    v13.m128_f32[2] = a3[2];
-    v13.m128_i32[3] = 0;
+    vecCRef.m128_f32[0] = vecC[0];
+    vecCRef.m128_f32[1] = vecC[1];
+    vecCRef.m128_f32[2] = vecC[2];
+    vecCRef.m128_i32[3] = 0;
 
-    v14.m128_f32[0] = x2;
-    v14.m128_f32[1] = y2;
-    v14.m128_f32[2] = z2;
-    v14.m128_i32[3] = 0;
+    vecBRef.m128_f32[0] = x2;
+    vecBRef.m128_f32[1] = y2;
+    vecBRef.m128_f32[2] = z2;
+    vecBRef.m128_i32[3] = 0;
 
-    v15.m128_f32[0] = x1;
-    v15.m128_f32[1] = y1;
-    v15.m128_f32[2] = z1;
-    v15.m128_i32[3] = 0;
+    vecARef.m128_f32[0] = x1;
+    vecARef.m128_f32[1] = y1;
+    vecARef.m128_f32[2] = z1;
+    vecARef.m128_i32[3] = 0;
 
-    return *hkpTriangleUtil_isDegenerate(&outBuf, &v15, &v14, &v13, hkDefaultTriangleDegeneracyTolerance) != 0;
+    return *hkpTriangleUtil_isDegenerate(&outBuf, &vecARef, &vecBRef, &vecCRef, hkDefaultTriangleDegeneracyTolerance) != 0;
 }

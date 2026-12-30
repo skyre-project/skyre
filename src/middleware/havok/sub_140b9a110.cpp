@@ -55,6 +55,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 extern "C" char* hkpMouseSpringAction_ctor_999c0(char* obj, void* p);  // 140b999c0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpAction* /* src: LE_MAP */ sub_140b9a110(hkpMouseSpringAction* self /* src: GUESS (medium) */, Struct_140b9a110_a2* newEntities /* src: GUESS (medium) */, Struct_140b9a110_a3* newPhantoms /* src: GUESS (medium) */) {
     if (newEntities->unk08 != 1 || newPhantoms->unk08)
         return nullptr;
@@ -76,9 +77,9 @@ extern "C" hkpAction* /* src: LE_MAP */ sub_140b9a110(hkpMouseSpringAction* self
     if (r8 < self->applyCallbacks.size) {
         if (unk84 >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(mouseSpringAction->unk78, (unsigned int)(r8 * 8));
-        int v13 = self->applyCallbacks.size * 8;
-        mouseSpringAction->unk78 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v13);
-        mouseSpringAction->unk84 = v13 / 8;
+        int bytesNeeded = self->applyCallbacks.size * 8;
+        mouseSpringAction->unk78 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&bytesNeeded);
+        mouseSpringAction->unk84 = bytesNeeded / 8;
     }
     long long* unk78 = (long long*)mouseSpringAction->unk78;
     long long unk80 = self->applyCallbacks.size;

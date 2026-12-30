@@ -40,7 +40,7 @@ struct Frame {
 };
 }
 
-extern "C" __int64 sub_1413b34a0(__int64* a1, __int64 a2) {
+extern "C" __int64 sub_1413b34a0(__int64* sessionPair /* src: GUESS (medium) */, __int64 a2) {
     Frame f;
     void* obj = g_bnet_ModDetails_dtor_pItem(0x68);
     f.fn.ctx = 0;
@@ -56,10 +56,10 @@ extern "C" __int64 sub_1413b34a0(__int64* a1, __int64 a2) {
     f.m2f0 = 0;
     f.f2f8 = 0;
     f.fn.vt = bnet_Callback_void_t_Message_vftable;
-    f.lo = a1[0];
-    f.hi = a1[1];
-    a1[0] = 0;
-    a1[1] = 0;
+    f.lo = sessionPair[0];
+    f.hi = sessionPair[1];
+    sessionPair[0] = 0;
+    sessionPair[1] = 0;
     char* r = Operation_ctor((char*)obj, (unsigned long long*)&f.lo,
                              (unsigned long long*)a2, (char*)&f.fn);
     __int64 res = (__int64)r;

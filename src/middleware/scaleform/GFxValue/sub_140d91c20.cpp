@@ -12,19 +12,20 @@ extern "C" char DAT_141a30738[];
 extern "C" char DAT_141a30750[];
 extern "C" char DAT_141a30760[];
 
-extern "C" int sub_140d91c20(const char*** a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140d91c20(const char*** segmentRef /* src: GUESS (medium) */) {
     int otherStyle = 5;
-    const char* v2 = **a1;
-    int result = crt_strcmp(v2, str_compositionSegment);
+    const char* segmentName = **segmentRef;
+    int result = crt_strcmp(segmentName, str_compositionSegment);
     if (result) {
-        if (!crt_strcmp(v2, str_clauseSegment)) {
+        if (!crt_strcmp(segmentName, str_clauseSegment)) {
             return 1;
-        } else if (!crt_strcmp(v2, str_convertedSegment)) {
+        } else if (!crt_strcmp(segmentName, str_convertedSegment)) {
             return 2;
-        } else if (!crt_strcmp(v2, str_phraseLengthAdj)) {
+        } else if (!crt_strcmp(segmentName, str_phraseLengthAdj)) {
             return 3;
         } else {
-            result = crt_strcmp(v2, str_lowConfSegment);
+            result = crt_strcmp(segmentName, str_lowConfSegment);
             return (result == 0) ? 4 : otherStyle;
         }
     }

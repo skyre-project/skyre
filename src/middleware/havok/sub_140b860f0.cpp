@@ -161,28 +161,29 @@ __forceinline __m128 mulMat3Vec(const __m128* m, __m128 v) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint32_t sub_140b860f0(
-    uintptr_t a1,
-    Struct_140b860f0_a2* a2,
-    const __m128* a3,
-    const uintptr_t* a4,
-    int a5,
-    int a6) {
-    int count = a5 - 1;
-    __m128 v8 = _mm_castsi128_ps(_mm_load_si128((const __m128i*)kVec4_Zero_copy2));
+    uintptr_t cfgBase /* src: GUESS (low) */,
+    Struct_140b860f0_a2* stepIn /* src: GUESS (low) */,
+    const __m128* srcVec /* src: GUESS (low) */,
+    const uintptr_t* motionList /* src: GUESS (low) */,
+    int motionCount /* src: GUESS (low) */,
+    int motionOff /* src: GUESS (low) */) {
+    int count = motionCount - 1;
+    __m128 lastVec = _mm_castsi128_ps(_mm_load_si128((const __m128i*)kVec4_Zero_copy2));
     uint32_t minCounter = 0x7FFFFFFF;
     if (count < 0)
         return minCounter;
 
-    intptr_t offset = a6;
-    const __m128* cur = a3 + 2;
+    intptr_t offset = motionOff;
+    const __m128* cur = srcVec + 2;
     const float scale10 = k_DAT_1419f6458;
     const float one11 = F32(kFloat_1_copy10);
 
     do {
-        uintptr_t rbx = *a4 + offset;
-        __m128 v4;
-        __m128 v5;
+        uintptr_t rbx = *motionList + offset;
+        __m128 rowLin;
+        __m128 rowAng;
 
         switch (*(uint8_t*)&((Struct_140b860f0_rbx*)rbx)->unk10) {
         case 0:
@@ -192,7 +193,7 @@ extern "C" uint32_t sub_140b860f0(
             __m128 rcp = _mm_rcp_ps(d0);
             __m128 nr = _mm_sub_ps(_mm_add_ps(rcp, rcp), _mm_mul_ps(_mm_mul_ps(rcp, d0), rcp));
             __m128 t = _mm_mul_ps(s0, nr);
-            v8 = mulMat3Vec((const __m128*)&((Struct_140b860f0_rbx*)rbx)->unk20[0], t);
+            lastVec = mulMat3Vec((const __m128*)&((Struct_140b860f0_rbx*)rbx)->unk20[0], t);
         }
         // fall through
         case 3: {
@@ -202,56 +203,56 @@ extern "C" uint32_t sub_140b860f0(
             __m128 y = _mm_mul_ps(_mm_shuffle_ps(s0, s0, 0x55), *(__m128*)&((Struct_140b860f0_rbx*)rbx)->unk30[0]);
             __m128 z = _mm_mul_ps(_mm_shuffle_ps(s0, s0, 0xAA), *(__m128*)&((Struct_140b860f0_rbx*)rbx)->unk40[0]);
             *(__m128*)(rbx + 0xF0) = _mm_add_ps(_mm_add_ps(y, x), z);
-            v5 = mulMat3Vec((const __m128*)&((Struct_140b860f0_rbx*)rbx)->unk20[0], cur[3]);
-            v4 = cur[2];
+            rowAng = mulMat3Vec((const __m128*)&((Struct_140b860f0_rbx*)rbx)->unk20[0], cur[3]);
+            rowLin = cur[2];
             goto integrate;
         }
         case 2:
         case 7:
             *(__m128*)(rbx + 0xE0) = cur[-1];
             *(__m128*)(rbx + 0xF0) = cur[0];
-            v5 = cur[3];
-            v4 = cur[2];
+            rowAng = cur[3];
+            rowLin = cur[2];
             goto integrate;
         case 4:
-            v4 = *(__m128*)(rbx + 0xE0);
-            v5 = *(__m128*)&((Struct_140b860f0_rbx*)rbx)->unkF0[0];
+            rowLin = *(__m128*)(rbx + 0xE0);
+            rowAng = *(__m128*)&((Struct_140b860f0_rbx*)rbx)->unkF0[0];
         integrate: {
             uint32_t stepBits = (int32_t)*(int16_t*)&((Struct_140b860f0_rbx*)rbx)->unkC8 << 16;
-            __m128 step0 = _mm_mul_ss(_mm_castsi128_ps(_mm_cvtsi32_si128(stepBits)), _mm_load_ss((const float*)&a2->unk08));
+            __m128 step0 = _mm_mul_ss(_mm_castsi128_ps(_mm_cvtsi32_si128(stepBits)), _mm_load_ss((const float*)&stepIn->unk08));
             __m128 stepVec = _mm_shuffle_ps(step0, step0, 0);
 
-            __m128 c5 = _mm_cmplt_ps(_mm_and_ps(v5, V128(kMask_AllA_copy2)), k_DAT_141a0d860);
-            __m128 c4 = _mm_cmplt_ps(_mm_and_ps(v4, V128(kMask_AllA_copy2)), k_DAT_141a0d860);
-            __m128 eq5 = _mm_cmpeq_ps(v5, v5);
-            __m128 eq4 = _mm_cmpeq_ps(v4, v4);
+            __m128 c5 = _mm_cmplt_ps(_mm_and_ps(rowAng, V128(kMask_AllA_copy2)), k_DAT_141a0d860);
+            __m128 c4 = _mm_cmplt_ps(_mm_and_ps(rowLin, V128(kMask_AllA_copy2)), k_DAT_141a0d860);
+            __m128 eq5 = _mm_cmpeq_ps(rowAng, rowAng);
+            __m128 eq4 = _mm_cmpeq_ps(rowLin, rowLin);
             __m128 valid = _mm_and_ps(_mm_and_ps(_mm_and_ps(c5, c4), eq4), eq5);
             if ((_mm_movemask_ps(valid) & 7) != 7) {
-                v4 = V128(hkTransformIdentity);
-                v5 = v4;
+                rowLin = V128(hkTransformIdentity);
+                rowAng = rowLin;
             }
 
             *(__m128*)(rbx + 0x60) = *(__m128*)(rbx + 0x70);
-            *(uint32_t*)&((Struct_140b860f0_rbx*)rbx)->unk6C = a2->unk00;
+            *(uint32_t*)&((Struct_140b860f0_rbx*)rbx)->unk6C = stepIn->unk00;
 
-            float lenSq4 = hsum3(_mm_mul_ps(v4, v4));
+            float lenSq4 = hsum3(_mm_mul_ps(rowLin, rowLin));
             float maxLin = ((const float*)str_Empty_11)[*(uint8_t*)&((Struct_140b860f0_rbx*)rbx)->unkCA];
             if (lenSq4 > maxLin * maxLin) {
                 __m128 m = _mm_set_ss(maxLin);
                 __m128 sq = _mm_sqrt_ss(_mm_set_ss(lenSq4));
                 __m128 sc = _mm_div_ss(m, sq);
-                v4 = _mm_mul_ps(v4, _mm_shuffle_ps(sc, sc, 0));
+                rowLin = _mm_mul_ps(rowLin, _mm_shuffle_ps(sc, sc, 0));
             }
 
-            *(__m128*)&((Struct_140b860f0_rbx*)rbx)->unk70[0] = _mm_add_ps(_mm_mul_ps(stepVec, v4), *(__m128*)&((Struct_140b860f0_rbx*)rbx)->unk70[0]);
-            *(uint32_t*)&((Struct_140b860f0_rbx*)rbx)->unk7C = a2->unk0C;
+            *(__m128*)&((Struct_140b860f0_rbx*)rbx)->unk70[0] = _mm_add_ps(_mm_mul_ps(stepVec, rowLin), *(__m128*)&((Struct_140b860f0_rbx*)rbx)->unk70[0]);
+            *(uint32_t*)&((Struct_140b860f0_rbx*)rbx)->unk7C = stepIn->unk0C;
 
             __m128 q = *(__m128*)(rbx + 0x90);
             uint8_t angIdx = *(uint8_t*)&((Struct_140b860f0_rbx*)rbx)->unkCB;
             *(__m128*)(rbx + 0x80) = q;
 
             __m128 halfStep = _mm_mul_ps(_mm_shuffle_ps(V128(hkQuadRealHalf), V128(hkQuadRealHalf), 0), stepVec);
-            __m128 dq = _mm_mul_ps(_mm_shuffle_ps(halfStep, halfStep, 0), v5);
+            __m128 dq = _mm_mul_ps(_mm_shuffle_ps(halfStep, halfStep, 0), rowAng);
             __m128 localDq = dq;
 
             float dqLenSq = hsum3(_mm_mul_ps(dq, dq)) * k_DAT_1419f6464;
@@ -330,9 +331,9 @@ extern "C" uint32_t sub_140b860f0(
             __m128 c2 = _mm_shuffle_ps(hi, m2, 0xE4);
             __m128 tv = _mm_add_ps(
                 _mm_add_ps(
-                    _mm_mul_ps(c1, _mm_shuffle_ps(v8, v8, 0x55)),
-                    _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0x00), c0)),
-                _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0xAA), c2));
+                    _mm_mul_ps(c1, _mm_shuffle_ps(lastVec, lastVec, 0x55)),
+                    _mm_mul_ps(_mm_shuffle_ps(lastVec, lastVec, 0x00), c0)),
+                _mm_mul_ps(_mm_shuffle_ps(lastVec, lastVec, 0xAA), c2));
             __m128 arg = _mm_mul_ps(tv, *(__m128*)&((Struct_140b860f0_rbx*)rbx)->unkD0[0]);
             hkVector4_setRotatedDir((__m128*)&((Struct_140b860f0_rbx*)rbx)->unkF0[0], m, &arg);
         }
@@ -377,7 +378,7 @@ extern "C" uint32_t sub_140b860f0(
 
             __m128 posDiff = _mm_sub_ps(((__m128*)rbx)[(slot + 0x10)], *(__m128*)&((Struct_140b860f0_rbx*)rbx)->unk70[0]);
             float posDiffSq = hsum3(_mm_mul_ps(posDiff, posDiff));
-            uintptr_t cfg = a1 + (uintptr_t)*(uint8_t*)&((Struct_140b860f0_rbx*)rbx)->unkCC * 0x1C;
+            uintptr_t cfg = cfgBase + (uintptr_t)*(uint8_t*)&((Struct_140b860f0_rbx*)rbx)->unkCC * 0x1C;
 
             bool exceeded = posDiffSq > ((const float*)((Struct_140b860f0_cfg_h*)cfg)->unk74)[slot];
             if (!exceeded) {
@@ -405,11 +406,11 @@ extern "C" uint32_t sub_140b860f0(
             if (!exceeded) {
                 int c = *wptr & 0x7F;
                 uint16_t low = c - (c >> 6) + 1;
-                uint16_t hi = (((uint16_t)*(uint8_t*)&((Struct_140b860f0_a1*)((char*)a1 + slot))->unk125 << 7) | (uint16_t)c) << 7;
+                uint16_t hi = (((uint16_t)*(uint8_t*)&((Struct_140b860f0_a1*)((char*)cfgBase + slot))->unk125 << 7) | (uint16_t)c) << 7;
                 *wptr = low | hi;
             } else {
                 uint16_t c = *wptr & 0x7F;
-                uint16_t hi = (((uint16_t)*(uint8_t*)&((Struct_140b860f0_a1*)((char*)a1 + slot))->unk125 << 7) | c) << 7;
+                uint16_t hi = (((uint16_t)*(uint8_t*)&((Struct_140b860f0_a1*)((char*)cfgBase + slot))->unk125 << 7) | c) << 7;
                 *wptr = hi;
                 ((__m128*)rbx)[(slot + 0x10)] = _mm_and_ps(*(__m128*)&((Struct_140b860f0_rbx*)rbx)->unk70[0], V128(kMask_FFF0_copy2));
                 ((uint32_t*)((Struct_140b860f0_rbx_hh*)rbx)->unk120)[slot] = hkVector4Util_packQuaternionIntoInt32((const void*)&((Struct_140b860f0_rbx*)rbx)->unk90[0]);
@@ -421,11 +422,11 @@ extern "C" uint32_t sub_140b860f0(
         uint32_t c0 = *(uint16_t*)&((Struct_140b860f0_rbx*)rbx)->unk12 & 0x7F;
         if ((int)c0 > (int)c1)
             c1 = c0;
-        offset = a6;
+        offset = motionOff;
         if ((int)minCounter < (int)c1)
             c1 = minCounter;
         minCounter = c1;
-        ++a4;
+        ++motionList;
         cur += 8;
         --count;
     } while (count >= 0);

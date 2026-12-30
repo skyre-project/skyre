@@ -14,12 +14,12 @@ struct Struct_140e6cb20_cur {
 static_assert(sizeof(Struct_140e6cb20_cur) == 0x10, "Struct_140e6cb20_cur layout");
 }
 
-extern "C" void sub_140e6cb20(GImageInfoBaseImpl* a1, void* a2, int a3) {
+extern "C" void sub_140e6cb20(GImageInfoBaseImpl* imageInfo /* src: GUESS (low) */, void* a2, int actionCode /* src: GUESS (low) */) {
     (void)a2;
-    void** slot = (void**)&a1->RefCount;
+    void** slot = (void**)&imageInfo->RefCount;
     void* obj = *slot;
-    if (obj && a3 == 2) {
-        void* owner = ((char*)a1 - 0x10 != nullptr) ? (void*)a1 : nullptr;
+    if (obj && actionCode == 2) {
+        void* owner = ((char*)imageInfo - 0x10 != nullptr) ? (void*)imageInfo : nullptr;
         (*(void (**)(void*, void*))(*(char**)obj + 0x58))(obj, owner);
         Struct_140e6cb20_cur* cur = (Struct_140e6cb20_cur*)*slot;
         if (cur) {

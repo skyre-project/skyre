@@ -49,6 +49,6 @@ struct FullObj {
 };
 }  // namespace
 
-extern "C" void sub_1412bd7f0(FullObj* a1) {
-    a1->FullObj::~FullObj();
+extern "C" void sub_1412bd7f0(FullObj* self /* src: GUESS (high) */) {
+    self->FullObj::~FullObj();
 }

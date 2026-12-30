@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_141263200_a1) == 0x18, "Struct_141263200_a1 layout")
 }
 extern "C" void FixedString_Append_71ac0(void* self, void* arg);  // 141271ac0
 
-extern "C" void* sub_141263200(Struct_141263200_a1* self /* src: GUESS (medium) */, void** a2) {
+extern "C" void* sub_141263200(Struct_141263200_a1* self /* src: GUESS (medium) */, void** source /* src: GUESS (medium) */) {
     self->unk08 = 0;
     self->unk10 = 0;
-    FixedString_Append_71ac0(self, *a2);
+    FixedString_Append_71ac0(self, *source);
     return self;
 }

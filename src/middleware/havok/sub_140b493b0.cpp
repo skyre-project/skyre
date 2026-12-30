@@ -82,7 +82,7 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419eb320[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" bool* sub_140b493b0(Struct_140b493b0_a1* collection /* src: GUESS (medium) */, bool* out /* src: GUESS (medium) */, Struct_140b493b0_a3* a3, Struct_140b493b0_a4* a4) {
+extern "C" bool* sub_140b493b0(Struct_140b493b0_a1* collection /* src: GUESS (medium) */, bool* out /* src: GUESS (medium) */, Struct_140b493b0_a3* queryIn /* src: GUESS (medium) */, Struct_140b493b0_a4* hitCtx /* src: GUESS (medium) */) {
     Struct_140b493b0_Value* Value = (Struct_140b493b0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b493b0_v10* unk08 = (Struct_140b493b0_v10*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
@@ -91,20 +91,20 @@ extern "C" bool* sub_140b493b0(Struct_140b493b0_a1* collection /* src: GUESS (me
         unk08->unk08 = (unsigned int)t;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
-    ++a4->unk40;
+    ++hitCtx->unk40;
     unsigned int esi = 0xFFFFFFFF;
     unsigned char shapeBuffer[512];
     unsigned char childHit;
     unsigned char isEnabled;
-    if (a3->unk28) {
+    if (queryIn->unk28) {
         char* self = (char*)&collection->unk20;
         unsigned int i = (*(unsigned int (**)(char*))(*(char**)self + 0x10))(self);
         while (i != 0xFFFFFFFF) {
-            char* fobj = a3->unk28;
-            unsigned char* r = (*(unsigned char* (**)(char*, unsigned char*, char*, char*, char*, unsigned int))(*(char**)fobj))(fobj, &isEnabled, (char*)a3, (char*)collection, self, i);
+            char* fobj = queryIn->unk28;
+            unsigned char* r = (*(unsigned char* (**)(char*, unsigned char*, char*, char*, char*, unsigned int))(*(char**)fobj))(fobj, &isEnabled, (char*)queryIn, (char*)collection, self, i);
             if (*r) {
                 char* o = (*(char* (**)(char*, unsigned int, unsigned char*))(*(char**)self + 0x28))(self, i, shapeBuffer);
-                (*(void (**)(char*, unsigned char*, char*, char*))(*(char**)o + 0x40))(o, &childHit, (char*)a3, (char*)a4);
+                (*(void (**)(char*, unsigned char*, char*, char*))(*(char**)o + 0x40))(o, &childHit, (char*)queryIn, (char*)hitCtx);
                 if (childHit)
                     esi = i;
             }
@@ -115,15 +115,15 @@ extern "C" bool* sub_140b493b0(Struct_140b493b0_a1* collection /* src: GUESS (me
         unsigned int j = (*(unsigned int (**)(char*))(*(char**)self + 0x10))(self);
         while (j != 0xFFFFFFFF) {
             char* o = (*(char* (**)(char*, unsigned int, unsigned char*))(*(char**)self + 0x28))(self, j, shapeBuffer);
-            (*(void (**)(char*, unsigned char*, char*, char*))(*(char**)o + 0x40))(o, &childHit, (char*)a3, (char*)a4);
+            (*(void (**)(char*, unsigned char*, char*, char*))(*(char**)o + 0x40))(o, &childHit, (char*)queryIn, (char*)hitCtx);
             if (childHit)
                 esi = j;
             j = (*(unsigned int (**)(char*, unsigned int))(*(char**)self + 0x18))(self, j);
         }
     }
-    --a4->unk40;
+    --hitCtx->unk40;
     if (esi != 0xFFFFFFFF)
-        ((unsigned int*)&a4->unk20[0])[(int)a4->unk40] = esi;
+        ((unsigned int*)&hitCtx->unk20[0])[(int)hitCtx->unk40] = esi;
     Struct_140b493b0_V2* V2 = (Struct_140b493b0_V2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b493b0_v19* timerCommand = (Struct_140b493b0_v19*)V2->unk08;
     if ((unsigned long long)timerCommand < V2->unk18) {

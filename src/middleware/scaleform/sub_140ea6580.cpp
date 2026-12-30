@@ -43,9 +43,10 @@ struct HidCapsLocal {
 };
 }
 
-extern "C" long long sub_140ea6580(int a1, char* src /* src: GUESS (medium) */, unsigned short size /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140ea6580(int deviceId /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */, unsigned short size /* src: GUESS (medium) */) {
     Struct_140ea6580_p* p = (Struct_140ea6580_p*)g_PadDevices;
-    while (!*(void**)p || p->unk08 != a1) {
+    while (!*(void**)p || p->unk08 != deviceId) {
         p = (Struct_140ea6580_p*)((__int64)p + 0x1e8);
         if ((__int64)p >= (__int64)g_PadDeviceThreads)
             return 0x8001002D;
@@ -62,11 +63,11 @@ extern "C" long long sub_140ea6580(int a1, char* src /* src: GUESS (medium) */, 
     crt_memset(&caps, 0, sizeof(caps));
     if (HidP_GetCaps_b9418(pd, &caps) == 0x110000) {
         unsigned int outLen = caps.OutputReportByteLength;
-        unsigned int v7 = size;
+        unsigned int reportSize = size;
         unsigned int nbw = 0x4E;
-        unsigned int v6;
+        unsigned int writeStatus;
         if (outLen < (unsigned int)size) {
-            v6 = 0x80010028;
+            writeStatus = 0x80010028;
         } else {
             char* buf;
             if (g_scePad_Shutdown_ptr)
@@ -88,22 +89,22 @@ extern "C" long long sub_140ea6580(int a1, char* src /* src: GUESS (medium) */, 
                 }
                 {
                     BOOL ok = WriteFile(dev, buf, outLen, (LPDWORD)&nbw, nullptr);
-                    v6 = 0x8001002B;
+                    writeStatus = 0x8001002B;
                     if (ok)
-                        v6 = 0;
+                        writeStatus = 0;
                 }
                 if (g_scePad_Shutdown_data)
                     ((void (*)(void*))g_scePad_Shutdown_data)(buf);
                 else
                     free(buf);
             } else {
-                v6 = 0x80010004;
+                writeStatus = 0x80010004;
             }
         }
         HidD_FreePreparsedData_b9436(pd);
-        if (!v6)
-            return v7;
-        return v6;
+        if (!writeStatus)
+            return reportSize;
+        return writeStatus;
     }
 fail:
     HidD_FreePreparsedData_b9436(pd);

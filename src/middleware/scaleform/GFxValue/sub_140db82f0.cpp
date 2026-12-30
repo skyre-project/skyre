@@ -30,12 +30,13 @@ struct DescLocal {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db82f0(GASFnCall* fnCall) {
     if (fnCall->NArgs >= 1) {
         long long environment = (long long)fnCall->Env;
-        char* v3 = GASFnCall_Arg((char*)fnCall, 0);
+        char* eventArgument = GASFnCall_Arg((char*)fnCall, 0);
         long long eventName;
-        GASValue_ToStringImpl(v3, &eventName, environment, -1, 0);
+        GASValue_ToStringImpl(eventArgument, &eventName, environment, -1, 0);
         long long pthis = (long long)fnCall->ThisPtr;
         GASEnvironment* reloadedEnvironment = fnCall->Env;
         if (pthis) {
@@ -49,8 +50,8 @@ extern "C" void sub_140db82f0(GASFnCall* fnCall) {
         unsigned char* resultValue = (unsigned char*)fnCall->Result;
         GASValue_DropRefs(resultValue);
         *resultValue = 0;
-        Struct_140db82f0_v8* v8 = (Struct_140db82f0_v8*)eventName;
-        if ((v8->unk10)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v8);
+        Struct_140db82f0_v8* eventNode = (Struct_140db82f0_v8*)eventName;
+        if ((eventNode->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)eventNode);
     }
 }

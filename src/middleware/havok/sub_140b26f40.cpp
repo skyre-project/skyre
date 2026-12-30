@@ -5,9 +5,9 @@
 extern "C" char DAT_1419dd2f8[];
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-extern "C" hkbAttachmentSetup* sub_140b26f40(hkbAttachmentSetup* a1, hkbAttachmentSetup* setup /* src: FO4_PDB */ /* name src: FO4_PDB */) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = hkbAttachmentSetup_vftable;
-    hkString_memCpy((char*)&a1->blendInTime, (char*)&setup->blendInTime, (char*)0x1d);
-    return a1;
+extern "C" hkbAttachmentSetup* sub_140b26f40(hkbAttachmentSetup* self /* src: GUESS (high) */, hkbAttachmentSetup* setup /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
+    *(void**)self = hkbAttachmentSetup_vftable;
+    hkString_memCpy((char*)&self->blendInTime, (char*)&setup->blendInTime, (char*)0x1d);
+    return self;
 }

@@ -23,22 +23,23 @@ extern "C" char DAT_141ad84a0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_SizedDeallocate(void* p, unsigned long long);  // 14010ed20
 
-extern "C" void* sub_1412ab4b0(void** a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412ab4b0(void** source /* src: GUESS (medium) */) {
     void* result;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1412ab4b0_obj* obj = (Struct_1412ab4b0_obj*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, false);
-    void* v6 = obj;
+    void* objBlock = obj;
     try {
         obj->unk00 = std_Func_impl_no_alloc_lambda_1459e3345bd16f8390f2a6d7e256b9ad_void_BSPlatform_BNetResult_unsigned_int64_vftab;
-        obj->unk08 = a1[0];
+        obj->unk08 = source[0];
         obj->unk48 = 0;
-        void** callable = (void**)a1[8];
+        void** callable = (void**)source[8];
         if (callable)
             obj->unk48 = (*(void* (**)(void*, void*)) * callable)(callable, &obj->unk10);
         result = obj;
     } catch (...) {
-        MemoryManager_SizedDeallocate(v6, 0x50);
+        MemoryManager_SizedDeallocate(objBlock, 0x50);
         throw;
     }
     return result;

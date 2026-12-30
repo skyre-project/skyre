@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" void* sub_14141b470(void* a1, void* out, void* a3, void* systemsPtr, long long a5, long long a6);
+extern "C" void* sub_14141b470(void* sessionId, void* out, void* a3, void* systemsPtr, long long timestamp, long long locker);
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 
 namespace {
@@ -19,10 +19,10 @@ struct Slot {
 };
 }
 
-extern "C" void* sub_14141b640(long long* object /* src: GUESS (low) */, void* a2, void* a3, const void* systems /* src: GUESS (medium) */, long long a5, long long a6) {
+extern "C" void* sub_14141b640(long long* object /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, void* session /* src: GUESS (medium) */, const void* systems /* src: GUESS (medium) */, long long timeRef /* src: GUESS (medium) */, long long locker /* src: GUESS (medium) */) {
     Slot s;
     __m128 copy = _mm_loadu_ps((const float*)systems);
-    void* listSystemRequest = sub_14141b470(object, &s, a3, &copy, a5, a6);
-    bnet_Network_StartRequest((char*)*object, a2, listSystemRequest);
-    return a2;
+    void* listSystemRequest = sub_14141b470(object, &s, session, &copy, timeRef, locker);
+    bnet_Network_StartRequest((char*)*object, out, listSystemRequest);
+    return out;
 }

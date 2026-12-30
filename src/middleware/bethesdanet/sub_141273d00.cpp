@@ -7,10 +7,10 @@ extern "C" void std_Destroy_range_650a0(void* a, void* b, void* c);  // 1412650a
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141273d00(void* a1) {
-    void** p = (void**)a1;
+extern "C" void sub_141273d00(void* self /* src: GUESS (medium) */) {
+    void** p = (void**)self;
     if (p[0]) {
-        std_Destroy_range_650a0(p[0], p[1], a1);
+        std_Destroy_range_650a0(p[0], p[1], self);
         if (g_bnet_ModDetails_dtor_pItem) {
             void* f = g_bnet_ModDetails_dtor_ptr;
             if (f)

@@ -29,7 +29,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" GFxResourceKey* GFxResourceKey_ctor_06930(unsigned long long* out, long long* obj, unsigned long long v);  // 140d06930
 
-extern "C" unsigned long long* sub_140d7ee50(unsigned long long* object /* src: GUESS (low) */, const char* str /* src: GUESS (medium) */, unsigned long long a3, BSScaleformFileOpener* fileOpener, void* a5, void* a6) {
+extern "C" unsigned long long* sub_140d7ee50(unsigned long long* object /* src: GUESS (low) */, const char* str /* src: GUESS (medium) */, unsigned long long resourceSize /* src: GUESS (low) */, BSScaleformFileOpener* fileOpener, void* heapOwner /* src: GUESS (low) */, void* cacheOwner /* src: GUESS (low) */) {
     Struct_140d7ee50_v* v;
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     v = (Struct_140d7ee50_v*)obj->vtbl->Alloc_A(obj, 0x38, 0);
@@ -42,7 +42,7 @@ extern "C" unsigned long long* sub_140d7ee50(unsigned long long* object /* src: 
         v->unk28 = 0;
         v->unk30 = 0;
         BSFixedString_Set((unsigned long long*)&v->unk10, str);
-        v->unk20 = a3;
+        v->unk20 = resourceSize;
         if (fileOpener)
             RefCountImpl_AddRef(fileOpener);
         {
@@ -51,22 +51,22 @@ extern "C" unsigned long long* sub_140d7ee50(unsigned long long* object /* src: 
                 RefCountImpl_Release(t);
         }
         v->unk18 = fileOpener;
-        if (a5)
-            RefCountImpl_AddRef(a5);
+        if (heapOwner)
+            RefCountImpl_AddRef(heapOwner);
         {
             void* t = v->unk28;
             if (t)
                 RefCountImpl_Release(t);
         }
-        v->unk28 = a5;
-        if (a6)
-            RefCountImpl_AddRef(a6);
+        v->unk28 = heapOwner;
+        if (cacheOwner)
+            RefCountImpl_AddRef(cacheOwner);
         {
             void* t = v->unk30;
             if (t)
                 RefCountImpl_Release(t);
         }
-        v->unk30 = a6;
+        v->unk30 = cacheOwner;
     } else {
         v = 0;
     }

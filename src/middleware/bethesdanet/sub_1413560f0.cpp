@@ -19,7 +19,7 @@ extern "C" char* bnet_Url_ctor(char* self);  // 1413e5980
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void bnet_Mods_CollectionRequest_Base_ctor(void* self, int n, void* s, int z, const wchar_t* a3, bool b1, bool b2);  // 141356040
+extern "C" void bnet_Mods_CollectionRequest_Base_ctor(void* self, int n, void* s, int z, const wchar_t* callbackRef, bool b1, bool b2);  // 141356040
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" char DAT_141af4570[];

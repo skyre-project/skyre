@@ -107,12 +107,13 @@ static_assert(sizeof(Struct_140e5ff70_node) == 0x40, "Struct_140e5ff70_node layo
 extern "C" unsigned int GFxAmpMemItem_SumValues(Struct_140e5ff70_node* node /* src: GUESS (medium) */, char* key /* src: GUESS (medium) */);
 
 // sub_140e582b0  name: GFxAmpMemItem::operator=  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.608, 1 matched callees agree; declared GFxAmpMemItem & GFxAmpMemItem::operator=(GFxAmpMemItem const &))
-// sub_140e582b0: deep-copy a node (a2) into a1, recursing over the child array at +0x30.
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_140e582b0: deep-copy a node (a2) into dest, recursing over the child array at +0x30.
 void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
     SKD_FN(140e582b0);
-    void* a1 = (void*)this;
+    void* dest = (void*)this;
     Struct_140e582b0_a2* src = (Struct_140e582b0_a2*)src__p;
-    Struct_140e582b0_a2* self = (Struct_140e582b0_a2*)a1;
+    Struct_140e582b0_a2* self = (Struct_140e582b0_a2*)dest;
     GString_assign_fd1f0(&self->unk10, &src->unk10);
     self->unk18 = src->unk18;
     self->unk1C = src->unk1C;
@@ -121,7 +122,7 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
     if (src->unk28) {
         int allocArg = 2;  // src: GUESS (medium) allocator flags argument
         void* obj = GMemory_pGlobalHeap;
-        Struct_140e582b0_allocNode* allocNode = (Struct_140e582b0_allocNode*)(*(AllocFn*)(*(char**)obj + 0x70))(obj, a1, 0x28, &allocArg);  // src: GUESS (medium) node allocated from the pool
+        Struct_140e582b0_allocNode* allocNode = (Struct_140e582b0_allocNode*)(*(AllocFn*)(*(char**)obj + 0x70))(obj, dest, 0x28, &allocArg);  // src: GUESS (medium) node allocated from the pool
         Struct_140e582b0_newSlot* newSlot;  // src: GUESS (medium) new block stored at self+0x28
         if (allocNode) {
             allocNode->unk00 = GRefCountImplCore_vftable;
@@ -158,7 +159,7 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
     for (unsigned long long i = 0; i < src->unk38; ++i) {
         int allocArg2 = 2;  // src: GUESS (medium) allocator flags argument
         void* obj = GMemory_pGlobalHeap;
-        Struct_140e582b0_child* child = (Struct_140e582b0_child*)(*(AllocFn*)(*(char**)obj + 0x70))(obj, a1, 0x48, &allocArg2);  // src: GUESS (medium) child node allocated from the pool
+        Struct_140e582b0_child* child = (Struct_140e582b0_child*)(*(AllocFn*)(*(char**)obj + 0x70))(obj, dest, 0x48, &allocArg2);  // src: GUESS (medium) child node allocated from the pool
         if (child) {
             int childTag = *(int*)(((char**)src->unk30)[i] + 0x20);  // src: GUESS (low) tag copied from the source child
             child->unk00 = GRefCountImplCore_vftable;
@@ -184,7 +185,7 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
         if (child)
             RefCountImpl_Release(child);
     }
-    return a1;
+    return dest;
 }
 
 // sub_140e5fed0  name: GFxAmpMemItem::SearchForName  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.955; declared GFxAmpMemItem * GFxAmpMemItem::SearchForName(char const *))

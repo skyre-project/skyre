@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" void* bnet_EventRecord218_EventRecord218_Move(void* a1, void* a2);  // 141345580
+extern "C" void* bnet_EventRecord218_EventRecord218_Move(void* dest, void* a2);  // 141345580
 extern "C" void std_vector_Change_array_489c0(void* self, void* items, unsigned long long size, unsigned long long capacity);  // 1413489c0
 extern "C" __declspec(noreturn) void std_vector_Xlen_48ea0();
 

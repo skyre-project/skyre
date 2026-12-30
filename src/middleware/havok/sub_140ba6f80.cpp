@@ -18,9 +18,9 @@ extern "C" char DAT_1419fb2b0[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-extern "C" char* sub_140ba6f80(hkpBallGun* self, unsigned int a2) {
-    unsigned int unk48 = a2;
-    hkpFirstPersonGun_ctor_a6a70(self, a2);
+extern "C" char* sub_140ba6f80(hkpBallGun* self, unsigned int maxBullets /* src: GUESS (medium) */) {
+    unsigned int unk48 = maxBullets;
+    hkpFirstPersonGun_ctor_a6a70(self, maxBullets);
     *(unsigned int*)&self->bulletRadius = 0x3E4CCCCD;
     (*(void**)self) = hkpBallGun_vftable;
     (*(__m128*)(unsigned char*)&self->bulletOffsetFromCenter) = _mm_setzero_ps();

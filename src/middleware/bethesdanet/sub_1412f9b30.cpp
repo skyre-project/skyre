@@ -2,11 +2,12 @@
 // sub_1412f9b30: if (*a1) ReleaseSRWLockShared(*a1)
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
 
-extern "C" void sub_1412f9b30(void** a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1412f9b30(void** guard /* src: GUESS (medium) */) {
     try {
-        void* v1 = *a1;
-        if (v1)
-            ((void (*)(void*))bnet_SharedMutex_unlock_shared)(v1);
+        void* sharedMutex = *guard;
+        if (sharedMutex)
+            ((void (*)(void*))bnet_SharedMutex_unlock_shared)(sharedMutex);
     } catch (...) {
         throw;
     }

@@ -17,15 +17,15 @@ static_assert(sizeof(Struct_140e2f330_a1) == 0x10, "Struct_140e2f330_a1 layout")
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
-extern "C" void sub_140e2f330(GFxFontLib__FontResult* a1, Opaque_140e2f330_a2* pmovieDef /* name src: FO4_PDB */, Opaque_140e2f330_a3* pfont /* name src: FO4_PDB */) {
+extern "C" void sub_140e2f330(GFxFontLib__FontResult* fontResult /* src: GUESS (medium) */, Opaque_140e2f330_a2* pmovieDef /* name src: FO4_PDB */, Opaque_140e2f330_a3* pfont /* name src: FO4_PDB */) {
     if (pmovieDef)
         GFxResource_AddRef_077d0(pmovieDef);
     if (pfont)
         GFxResource_AddRef_077d0(pfont);
-    if (a1->pMovieDef)
-        GFxResource_Release_07fb0((void**)a1->pMovieDef);
-    if (a1->pFontResource)
-        GFxResource_Release_07fb0((void**)a1->pFontResource);
-    *(void**)&a1->pMovieDef = pmovieDef;
-    *(void**)&a1->pFontResource = pfont;
+    if (fontResult->pMovieDef)
+        GFxResource_Release_07fb0((void**)fontResult->pMovieDef);
+    if (fontResult->pFontResource)
+        GFxResource_Release_07fb0((void**)fontResult->pFontResource);
+    *(void**)&fontResult->pMovieDef = pmovieDef;
+    *(void**)&fontResult->pFontResource = pfont;
 }

@@ -68,6 +68,7 @@ static_assert(sizeof(Struct_140d55590_a1) == 0x28, "Struct_140d55590_a1 layout")
 }
 extern "C" void GFxMovieRoot_ActionQueueType_AddToFreeList(void* tbl, void* node);  // 140d42df0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d55590(GFxMovieRoot__ActionQueueSessionIterator* self) {
     GFxMovieRoot__ActionQueueType* actionQueue;
     int currentPrio;
@@ -75,7 +76,7 @@ extern "C" void* sub_140d55590(GFxMovieRoot__ActionQueueSessionIterator* self) {
     char* unk10;
     char* nextEntry;
     Struct_140d55590_v7* queue;
-    char* v8;
+    char* newTail;
     GFxMovieRoot__ActionEntry* lastEntry;
 
     actionQueue = self->pActionQueue;
@@ -116,10 +117,10 @@ extern "C" void* sub_140d55590(GFxMovieRoot__ActionQueueSessionIterator* self) {
             ((Struct_140d55590_pActionQueue_el*)self->pActionQueue)[(long long)self->CurrentPrio].unk10 = unk10;
         queue = (Struct_140d55590_v7*)((Struct_140d55590_pActionQueue_el*)self->pActionQueue)[(long long)self->CurrentPrio].unk00;
         if ((char*)unk00 == queue->unk08) {
-            v8 = unk00->unk00;
-            if (!v8)
-                v8 = unk10;
-            queue->unk08 = v8;
+            newTail = unk00->unk00;
+            if (!newTail)
+                newTail = unk10;
+            queue->unk08 = newTail;
         }
         unk00->unk00 = 0;
     }

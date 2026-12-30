@@ -136,10 +136,10 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" uint64_t sub_1412c4f00(Struct_1412c4f00_a1* a1, void* a2, StdFunc* a3) {
+extern "C" uint64_t sub_1412c4f00(Struct_1412c4f00_a1* owner /* src: GUESS (medium) */, void* a2, StdFunc* callback /* src: GUESS (medium) */) {
     uint64_t result = ~0ull;
 
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
         ContentData content;
         BSPlatform_BNet_FillContentInfo(a2, content.raw);
 
@@ -185,19 +185,19 @@ extern "C" uint64_t sub_1412c4f00(Struct_1412c4f00_a1* a1, void* a2, StdFunc* a3
                 *(void**)asyncReq = vtbl_141ad1940;
                 StdFunc* dstFunc = (StdFunc*)&asyncReq->unk48;
                 dstFunc->impl = nullptr;
-                void* srcImpl = a3->impl;
+                void* srcImpl = callback->impl;
                 if (srcImpl) {
-                    if (srcImpl != (void*)a3) {
+                    if (srcImpl != (void*)callback) {
                         dstFunc->impl = srcImpl;
-                        a3->impl = nullptr;
+                        callback->impl = nullptr;
                     } else {
                         void* (**vt)(void*, void*) = *(void* (***)(void*, void*))srcImpl;
                         dstFunc->impl = vt[1](srcImpl, dstFunc);
-                        void* curImpl = a3->impl;
+                        void* curImpl = callback->impl;
                         if (curImpl) {
                             void (**vtDel)(void*, unsigned char) = *(void (***)(void*, unsigned char))curImpl;
-                            vtDel[4](curImpl, curImpl != (void*)a3);
-                            a3->impl = nullptr;
+                            vtDel[4](curImpl, curImpl != (void*)callback);
+                            callback->impl = nullptr;
                         }
                     }
                 }
@@ -209,11 +209,11 @@ extern "C" uint64_t sub_1412c4f00(Struct_1412c4f00_a1* a1, void* a2, StdFunc* a3
         }
     }
 
-    void* finalImpl = a3->impl;
+    void* finalImpl = callback->impl;
     if (finalImpl) {
         void (**vtDel)(void*, unsigned char) = *(void (***)(void*, unsigned char))finalImpl;
-        vtDel[4](finalImpl, finalImpl != (void*)a3);
-        a3->impl = nullptr;
+        vtDel[4](finalImpl, finalImpl != (void*)callback);
+        callback->impl = nullptr;
     }
 
     return result;

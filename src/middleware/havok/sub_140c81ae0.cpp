@@ -22,12 +22,12 @@ static_assert(sizeof(Struct_140c81ae0_r) == 0x20, "Struct_140c81ae0_r layout");
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a1a2e8[];
 
-extern "C" void* sub_140c81ae0(void* a1, void* a2, void* a3, hkpSimpleConstraintContactMgr* a4) {
+extern "C" void* sub_140c81ae0(void* a1, void* a2, void* a3, hkpSimpleConstraintContactMgr* contactMgr /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = tls->heap;
     Struct_140c81ae0_r* r = (Struct_140c81ae0_r*)alloc->blockAlloc(0x20);
     r->unk08 = 0x1ffff;
-    r->unk10 = a4;
+    r->unk10 = contactMgr;
     r->unk00 = hkpSphereSphereAgent_vftable;
     r->unk18 = 0xffff;
     return r;

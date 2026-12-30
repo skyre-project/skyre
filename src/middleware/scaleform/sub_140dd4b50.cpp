@@ -10,7 +10,7 @@ struct Opaque_140dd4b50_a1;
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" char DAT_1417eaaa0[];
 
-extern "C" void** sub_140dd4b50(Opaque_140dd4b50_a1* a1, Opaque_140dd4b50_a2** a2) {
-    GString_ctor_fc860((void**)a2, str_UNKNOWN);
-    return (void**)a2;
+extern "C" void** sub_140dd4b50(Opaque_140dd4b50_a1* a1, Opaque_140dd4b50_a2** outString /* src: GUESS (medium) */) {
+    GString_ctor_fc860((void**)outString, str_UNKNOWN);
+    return (void**)outString;
 }

@@ -5,11 +5,11 @@
 
 extern "C" void hkSemaphoreBusyWait_release_Thunk();  // 140c03c60
 
-extern "C" void sub_140bf9e60(hkJobQueue* a1, hkJobQueue__DynamicData* data /* name src: FO4_PDB */) {
+extern "C" void sub_140bf9e60(hkJobQueue* self /* src: GUESS (high) */, hkJobQueue__DynamicData* data /* name src: FO4_PDB */) {
     int i = 0;
-    if (a1->numQueueSemaphores > 0) {
+    if (self->numQueueSemaphores > 0) {
         unsigned short* p = &data->numThreadsWaiting[0];
-        void** f = (void**)&a1->queueSemaphores[0];
+        void** f = (void**)&self->queueSemaphores[0];
         do {
             int n = *p;
             *p = 0;
@@ -18,6 +18,6 @@ extern "C" void sub_140bf9e60(hkJobQueue* a1, hkJobQueue__DynamicData* data /* n
             ++i;
             ++p;
             ++f;
-        } while (i < a1->numQueueSemaphores);
+        } while (i < self->numQueueSemaphores);
     }
 }

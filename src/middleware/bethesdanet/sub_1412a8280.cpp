@@ -30,7 +30,7 @@ struct Tmp {
 };
 }
 
-extern "C" void** sub_1412a8280(void** a1, Struct_14127e770* object /* src: GUESS (low) */) {
+extern "C" void** sub_1412a8280(void** out /* src: GUESS (medium) */, Struct_14127e770* object /* src: GUESS (low) */) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Wallet_Balance_bnet_HttpResponseInfo_vftable;
     newCallback->unk08 = 0;
@@ -61,7 +61,7 @@ extern "C" void** sub_1412a8280(void** a1, Struct_14127e770* object /* src: GUES
     bnet_CallbackParams_ctor_ab970((char*)&newCallback->unk78, (char*)&object->unk78);
     newCallback->unk4C8 = object->unk4C8;
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Wallet_Balance_bnet_HttpResponseInfo_vftable;
-    a1[0] = newCallback;
-    a1[1] = (void*)bnet_DeleteObject_a8fa0;
-    return a1;
+    out[0] = newCallback;
+    out[1] = (void*)bnet_DeleteObject_a8fa0;
+    return out;
 }

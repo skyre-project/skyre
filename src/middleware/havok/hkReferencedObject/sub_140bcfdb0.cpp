@@ -214,11 +214,11 @@ struct RefGuard {
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void BShkbAnimationGraph_DestroyGeneratorOutputs(long long* self);  // 140bcc4b0
-extern "C" void BShkbAnimationGraph_ReadPoseFromNodes(void* a1);  // 140bd02f0
+extern "C" void BShkbAnimationGraph_ReadPoseFromNodes(void* self);  // 140bd02f0
 extern "C" unsigned int BShkbUtils_RemoveControllersRecursive(void* self, void* a2);  // 140bd6ce0
 extern "C" bool ReplaceRagdoll(void* self, void* fadeNode);  // 140bdb9d0
-extern "C" void* sub_140bdcdb0(void* a1, unsigned int a2, void* a3);
-extern "C" void BShkbUtils_FindNodesByNames(void* a1, void* a2, void* a3);  // 140bdf620
+extern "C" void* sub_140bdcdb0(void* nameHandle, unsigned int a2, void* fadeNode);
+extern "C" void BShkbUtils_FindNodesByNames(void* source, void* boneTree, void* dest);  // 140bdf620
 extern "C" void BShkbUtils_SetupBoneLODArray(void* a1, void* a2, unsigned short a3, void* a4);  // 140bdf7c0
 extern "C" long long BShkbUtils_RemoveControllersFunctor_call(void* a1, char* pkNode);  // 140bdfee0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -255,13 +255,13 @@ __forceinline RefGuard GetSub88(char* p) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObject /* src: GUESS (medium) */) {
-    volatile long* v2 = rootObject;
+    volatile long* newRoot = rootObject;
     volatile BSFadeNode* old = self->rootNode;
     if ((volatile long*)old != rootObject) {
         if (rootObject) {
             _InterlockedIncrement(rootObject + 2);
         }
-        *(volatile long**)&self->rootNode = v2;
+        *(volatile long**)&self->rootNode = newRoot;
         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1) {
             ((void (*)(volatile long*))(*(const BSFadeNode_vtbl**)old)->DeleteThis)((volatile long*)old);
         }
@@ -276,10 +276,10 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
     *(unsigned int*)&self->interpolationTimeOffsets[1] = 0xff7fffff;
 
     uint64_t controllerWalker;
-    if (v2) {
-        uint32_t walkResult = BShkbUtils_RemoveControllersFunctor_call(&controllerWalker, (char*)v2);
+    if (newRoot) {
+        uint32_t walkResult = BShkbUtils_RemoveControllersFunctor_call(&controllerWalker, (char*)newRoot);
         if (walkResult != 2) {
-            NiNode* node = ((NiObject*)v2)->AsNode();
+            NiNode* node = ((NiObject*)newRoot)->AsNode();
             if (node) {
                 uint32_t freeIdx = node->children.freeIdx;
                 uint32_t index = 0;
@@ -303,8 +303,8 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
         if (controller->unk6C > 0) {
             uint32_t idx = 0;
             do {
-                void* v13 = ((void**)controller->unk60)[idx];
-                (*(void (**)(void*, float, void*))(*(uintptr_t*)v13 + 0x128))(v13, 0.0f, nullptr);
+                void* controllerItem = ((void**)controller->unk60)[idx];
+                (*(void (**)(void*, float, void*))(*(uintptr_t*)controllerItem + 0x128))(controllerItem, 0.0f, nullptr);
                 ++idx;
             } while (idx < controller->unk6C);
         }
@@ -314,7 +314,7 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
     RefObj* refObj = (unk50 ? GetSub20(unk50) : RefGuard(nullptr)).p;
 
     if (refObj) {
-        BShkbUtils_FindNodesByNames(refObj, (void*)v2, &self->boneNodes);
+        BShkbUtils_FindNodesByNames(refObj, (void*)newRoot, &self->boneNodes);
         if (self->unk247) {
             uint16_t highestLevel = 0;
             Struct_140bcfdb0_v21* skeletonSetup = (Struct_140bcfdb0_v21*)self->characterInstance.unk50;
@@ -342,7 +342,7 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
                     offset += 0x60;
                 }
             }
-            BShkbUtils_SetupBoneLODArray(refObj, (void*)v2, highestLevel, &self->unk190.data);
+            BShkbUtils_SetupBoneLODArray(refObj, (void*)newRoot, highestLevel, &self->unk190.data);
         }
 
         for (uint32_t i = 0; i < self->fadeControllers.size; ++i) {
@@ -391,24 +391,24 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
             }
         }
 
-        if (ReplaceRagdoll(&self->characterInstance, (void*)v2)) {
+        if (ReplaceRagdoll(&self->characterInstance, (void*)newRoot)) {
             self->ToggleConstraints(true);
             void** firstOutput = (void**)self->generatorOutputs[0];
             if (firstOutput) {
                 int32_t index = 0;
                 Struct_140bcfdb0_v42* firstHeader = (Struct_140bcfdb0_v42*)*firstOutput;
                 if (firstHeader->unk04 > 0) {
-                    uintptr_t v43 = 0;
+                    uintptr_t firstOffset = 0;
                     do {
-                        *(uint32_t*)&((Struct_140bcfdb0_firstHeader*)((char*)firstHeader + v43))->unk18 = 0;
-                        *(char*)&((Struct_140bcfdb0_firstOutput*)((char*)(*firstOutput) + v43))->unk1C &= ~1;
+                        *(uint32_t*)&((Struct_140bcfdb0_firstHeader*)((char*)firstHeader + firstOffset))->unk18 = 0;
+                        *(char*)&((Struct_140bcfdb0_firstOutput*)((char*)(*firstOutput) + firstOffset))->unk1C &= ~1;
                         firstHeader = (Struct_140bcfdb0_v42*)*firstOutput;
-                        if ((*(char*)&((Struct_140bcfdb0_firstOutput*)((char*)(*firstOutput) + v43))->unk1C & 6) != 0) {
-                            *(uint16_t*)&((Struct_140bcfdb0_firstHeader*)((char*)firstHeader + v43))->unk12 = 0;
+                        if ((*(char*)&((Struct_140bcfdb0_firstOutput*)((char*)(*firstOutput) + firstOffset))->unk1C & 6) != 0) {
+                            *(uint16_t*)&((Struct_140bcfdb0_firstHeader*)((char*)firstHeader + firstOffset))->unk12 = 0;
                             firstHeader = (Struct_140bcfdb0_v42*)*firstOutput;
                         }
                         ++index;
-                        v43 += 0x10;
+                        firstOffset += 0x10;
                     } while (index < firstHeader->unk04);
                     firstHeader = (Struct_140bcfdb0_v42*)*(char**)self->generatorOutputs[0];
                 }
@@ -419,17 +419,17 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
                 int32_t index = 0;
                 Struct_140bcfdb0_v46* secondHeader = (Struct_140bcfdb0_v46*)*secondOutput;
                 if (secondHeader->unk04 > 0) {
-                    uintptr_t v47 = 0;
+                    uintptr_t secondOffset = 0;
                     do {
-                        *(uint32_t*)&((Struct_140bcfdb0_secondHeader*)((char*)secondHeader + v47))->unk18 = 0;
-                        *(char*)&((Struct_140bcfdb0_secondOutput*)((char*)(*secondOutput) + v47))->unk1C &= ~1;
+                        *(uint32_t*)&((Struct_140bcfdb0_secondHeader*)((char*)secondHeader + secondOffset))->unk18 = 0;
+                        *(char*)&((Struct_140bcfdb0_secondOutput*)((char*)(*secondOutput) + secondOffset))->unk1C &= ~1;
                         secondHeader = (Struct_140bcfdb0_v46*)*secondOutput;
-                        if ((*(char*)&((Struct_140bcfdb0_secondOutput*)((char*)(*secondOutput) + v47))->unk1C & 6) != 0) {
-                            *(uint16_t*)&((Struct_140bcfdb0_secondHeader*)((char*)secondHeader + v47))->unk12 = 0;
+                        if ((*(char*)&((Struct_140bcfdb0_secondOutput*)((char*)(*secondOutput) + secondOffset))->unk1C & 6) != 0) {
+                            *(uint16_t*)&((Struct_140bcfdb0_secondHeader*)((char*)secondHeader + secondOffset))->unk12 = 0;
                             secondHeader = (Struct_140bcfdb0_v46*)*secondOutput;
                         }
                         ++index;
-                        v47 += 0x10;
+                        secondOffset += 0x10;
                     } while (index < secondHeader->unk04);
                     secondHeader = (Struct_140bcfdb0_v46*)*(char**)self->generatorOutputs[1];
                 }

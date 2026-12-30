@@ -219,8 +219,8 @@ extern "C" long long* GFxMovieDefImpl_GetCharacterCreateInfo(GFxMovieDefImpl* se
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(char* p);  // 140d31c90
 extern "C" long long GFxLogBase_GFxCharacter_LogError(char* self, const char* pfmt, ...);  // 140d63420
 extern "C" Struct_140d3aaa0* GFxDisplayList_GetCharacterAtDepth(void** self, int depth, bool* pisMarkedForRemove);
-extern "C" long long GFxASCharacter_GetOriginalName(char* a1);  // 140d33f40
-extern "C" unsigned long long* GArray_GFxFilterDesc_ctor(unsigned long long* pheapAddr, unsigned long long* a2);  // 140d301c0
+extern "C" long long GFxASCharacter_GetOriginalName(char* character);  // 140d33f40
+extern "C" unsigned long long* GArray_GFxFilterDesc_ctor(unsigned long long* pheapAddr, unsigned long long* source);  // 140d301c0
 extern "C" void sub_140d6e9b0(char* a);
 extern "C" char GRenderer_Cxform_IsIdentity(char* a);  // 140d6e5d0
 extern "C" void GFxDisplayList_MoveDisplayObject(void* self, void* position);  // 140d3b010
@@ -242,7 +242,7 @@ extern "C" void GFx_FindClassAndInitializeClassInstance(char* fnCall);  // 140d5
 extern "C" unsigned long long* GArray_GASValue_assign(unsigned long long* self, unsigned long long* other);  // 140d5afc0
 extern "C" unsigned int GFxCharacter_GetVersion(void* self);  // 140d35710
 extern "C" char GASValue_SetAsObjectInterface(char* self, char* a2);  // 140d0d810
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" long long GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* self);  // 140d3f180
 extern "C" int GFxMovieRoot_ActionQueueType_StartNewSession(char* a, int* b);  // 140d53920
 extern "C" void GFxASCharacter_AddToPlayList(char* a, long long b);  // 140d31170

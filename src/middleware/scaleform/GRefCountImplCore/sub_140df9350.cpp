@@ -99,106 +99,107 @@ struct HandlePair {
 };
 }
 
-extern "C" char sub_140df9350(void* a1, Struct_140df9350_a2* a2, void*** a3, void* a4, void* a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_140df9350(void* a1, Struct_140df9350_a2* resourceEntry /* src: GUESS (low) */, void*** bindingContext /* src: GUESS (low) */, void* a4, void* allocHeap /* src: GUESS (low) */) {
     (void)a1;
     (void)a4;
-    void** v5 = (void**)a2->unk18;
-    if (!v5) {
-        unsigned int id = a2->unk10;
+    void** resolvedHandle = (void**)resourceEntry->unk18;
+    if (!resolvedHandle) {
+        unsigned int id = resourceEntry->unk10;
         ResBindData bind;
         bind.type = 0;
         bind.ptr = nullptr;
 
-        Struct_140df9350_v9* p1 = (Struct_140df9350_v9*)a3[1];
-        Struct_140df9350_p2* p2 = (Struct_140df9350_p2*)p1->unk48;
-        Struct_140df9350_p3* p3 = (Struct_140df9350_p3*)p2->unk38;
-        Struct_140df9350_p4* p4 = (Struct_140df9350_p4*)p3->unk18;
-        char* p5 = p4->unk40;
-        GFxMovieDataDef_LoadTaskData_GetResourceHandle(p5, (char*)&bind, &id);
+        Struct_140df9350_v9* loaderState = (Struct_140df9350_v9*)bindingContext[1];
+        Struct_140df9350_p2* loadTaskData = (Struct_140df9350_p2*)loaderState->unk48;
+        Struct_140df9350_p3* movieDataDef = (Struct_140df9350_p3*)loadTaskData->unk38;
+        Struct_140df9350_p4* packageContext = (Struct_140df9350_p4*)movieDataDef->unk18;
+        char* resourceLibrary = packageContext->unk40;
+        GFxMovieDataDef_LoadTaskData_GetResourceHandle(resourceLibrary, (char*)&bind, &id);
 
-        GFxResourceBinding* v9 = (GFxResourceBinding*)a3[1];
-        void** v10;
-        void** v11;
+        GFxResourceBinding* bindingTable = (GFxResourceBinding*)bindingContext[1];
+        void** boundResource;
+        void** pendingResource;
         if (bind.type == 0) {
-            v10 = bind.ptr;
-            v11 = v10;
+            boundResource = bind.ptr;
+            pendingResource = boundResource;
         } else {
-            uint8_t flag = v9->Frozen;
+            uint8_t flag = bindingTable->Frozen;
             HandlePair pair = {nullptr, nullptr};
             unsigned int idx = (unsigned int)(uintptr_t)bind.ptr;
-            if (flag && idx < v9->ResourceCount) {
-                HandlePair* slot = &((HandlePair*)v9->pResources)[(uintptr_t)idx];
+            if (flag && idx < bindingTable->ResourceCount) {
+                HandlePair* slot = &((HandlePair*)bindingTable->pResources)[(uintptr_t)idx];
                 if (slot->ptr) {
                     GFxResource_AddRef_077d0(slot->ptr);
                     if (pair.ptr) {
                         GFxResource_Release_07fb0(pair.ptr);
                     }
                 }
-                v11 = slot->ptr;
-                pair.ptr = v11;
+                pendingResource = slot->ptr;
+                pair.ptr = pendingResource;
                 pair.unk = slot->unk;
             } else {
-                GFxResourceBinding_GetResourceData_Locked_153d0(v9, (void**)&pair, idx);
-                v11 = pair.ptr;
+                GFxResourceBinding_GetResourceData_Locked_153d0(bindingTable, (void**)&pair, idx);
+                pendingResource = pair.ptr;
             }
-            if (v11) {
-                GFxResource_Release_07fb0(v11);
+            if (pendingResource) {
+                GFxResource_Release_07fb0(pendingResource);
             }
-            v10 = bind.ptr;
+            boundResource = bind.ptr;
         }
 
-        if (v11) {
-            unsigned int resType = (*(unsigned int (**)(void**))((char*)*v11 + 0x10))(v11);
-            v10 = bind.ptr;
+        if (pendingResource) {
+            unsigned int resType = (*(unsigned int (**)(void**))((char*)*pendingResource + 0x10))(pendingResource);
+            boundResource = bind.ptr;
             if ((resType & 0xFF00u) == 0x100u) {
-                v5 = v11;
+                resolvedHandle = pendingResource;
             }
         }
-        if (bind.type == 0 && v10) {
-            GFxResource_Release_07fb0(v10);
+        if (bind.type == 0 && boundResource) {
+            GFxResource_Release_07fb0(boundResource);
         }
-        if (!v5) {
+        if (!resolvedHandle) {
             return 0;
         }
     }
 
-    char* v17 = (char*)v5[3];
-    if (!(*(unsigned int (**)(char*))(*(char**)v17 + 0x30))(v17)) {
-        GImageInfo_SetTextureUsage(v17, 0);
+    char* imageInfo = (char*)resolvedHandle[3];
+    if (!(*(unsigned int (**)(char*))(*(char**)imageInfo + 0x30))(imageInfo)) {
+        GImageInfo_SetTextureUsage(imageInfo, 0);
     }
 
-    void* heap = a5;
-    Struct_140df9350_v19* v19 = (Struct_140df9350_v19*)(*(char* (**)(void*, unsigned int, unsigned int))(*(char**)heap + 0x50))(heap, 0x50, 0);
-    if (v19) {
-        char* v20 = (char*)v5[3];
-        char* v21;
-        if (v20) {
-            v21 = (*(char* (**)(char*, char*, void*))(*(char**)v20 + 0x20))(v20, (char*)&a2->unk20, heap);
+    void* heap = allocHeap;
+    Struct_140df9350_v19* imageRecord = (Struct_140df9350_v19*)(*(char* (**)(void*, unsigned int, unsigned int))(*(char**)heap + 0x50))(heap, 0x50, 0);
+    if (imageRecord) {
+        char* imageTexture = (char*)resolvedHandle[3];
+        char* imageSource;
+        if (imageTexture) {
+            imageSource = (*(char* (**)(char*, char*, void*))(*(char**)imageTexture + 0x20))(imageTexture, (char*)&resourceEntry->unk20, heap);
         } else {
-            v21 = nullptr;
+            imageSource = nullptr;
         }
-        int v22 = (*(int (**)(void**))((char*)*v5 + 0x28))(v5);
-        GFxImageResource_ctor((char*)v19, v21, v22);
-        if (v21) {
-            GRefCountNTSImpl_Release(v21);
+        int resourceFormat = (*(int (**)(void**))((char*)*resolvedHandle + 0x28))(resolvedHandle);
+        GFxImageResource_ctor((char*)imageRecord, imageSource, resourceFormat);
+        if (imageSource) {
+            GRefCountNTSImpl_Release(imageSource);
         }
-        v19->__vftable = vtbl_141a3c288;
-        uint32_t r3 = a2->unk2C;
-        uint32_t r2 = a2->unk28;
-        uint32_t r1 = a2->unk24;
-        uint32_t r0 = a2->unk20;
-        v19->unk38 = r0;
-        v19->unk3C = r1;
-        v19->unk40 = r2;
-        v19->unk44 = r3;
-        v19->unk48 = 0;
+        imageRecord->__vftable = vtbl_141a3c288;
+        uint32_t r3 = resourceEntry->unk2C;
+        uint32_t r2 = resourceEntry->unk28;
+        uint32_t r1 = resourceEntry->unk24;
+        uint32_t r0 = resourceEntry->unk20;
+        imageRecord->unk38 = r0;
+        imageRecord->unk3C = r1;
+        imageRecord->unk40 = r2;
+        imageRecord->unk44 = r3;
+        imageRecord->unk48 = 0;
     } else {
-        v19 = nullptr;
+        imageRecord = nullptr;
     }
 
-    if (*a3) {
-        GFxResource_Release_07fb0(*a3);
+    if (*bindingContext) {
+        GFxResource_Release_07fb0(*bindingContext);
     }
-    *a3 = (void**)v19;
+    *bindingContext = (void**)imageRecord;
     return 1;
 }

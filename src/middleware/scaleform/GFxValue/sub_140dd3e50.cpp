@@ -107,20 +107,20 @@ extern "C" void sub_140dd5790(char* self);
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140dd3e50(GFxIMEManager* a1, __int64 a2) {
-    unsigned long long v19;
-    GString_ctor_fc990(&v19, a2);
-    Struct_140dd3dc0* impl = (Struct_140dd3dc0*)a1->pImpl;
-    unsigned long long v4 = v19 & ~3ULL;
+extern "C" void sub_140dd3e50(GFxIMEManager* imeManager /* src: GUESS (low) */, __int64 textSource /* src: GUESS (low) */) {
+    unsigned long long stringHandle;
+    GString_ctor_fc990(&stringHandle, textSource);
+    Struct_140dd3dc0* impl = (Struct_140dd3dc0*)imeManager->pImpl;
+    unsigned long long rawHandle = stringHandle & ~3ULL;
     Arr24 arr = {0, 0, 0};
     if (impl->unk00) {
         char* disp = ((Struct_140dd3e50_unk00*)impl->unk00)->unk58;
-        Struct_140dd3e50_v5* v5 = (Struct_140dd3e50_v5*)(*(long long (**)(char*))(*(char**)disp + 0xE0))(disp);
-        Struct_140dd3e50_v6* v6 = (Struct_140dd3e50_v6*)GASStringManager_CreateStringNode_09c80(v5->unkF0->unk4F8, v4 + 0xC);
+        Struct_140dd3e50_v5* environment = (Struct_140dd3e50_v5*)(*(long long (**)(char*))(*(char**)disp + 0xE0))(disp);
+        Struct_140dd3e50_v6* stringNode = (Struct_140dd3e50_v6*)GASStringManager_CreateStringNode_09c80(environment->unkF0->unk4F8, rawHandle + 0xC);
         Val24 val;
         val.type = 5;
-        val.strNode = v6;
-        v6->unk10 += 2;
+        val.strNode = stringNode;
+        stringNode->unk10 += 2;
         GArrayDataBase_GASValue_ResizeNoConstruct((long long*)&arr, (long long)&arr, 1);
         GASValue_ctor_0b700((char*)(arr.data - 0x20 + (arr.size << 5)), (char*)&val);
         GASValue_dtor((char*)&val);
@@ -142,12 +142,12 @@ extern "C" void sub_140dd3e50(GFxIMEManager* a1, __int64 a2) {
         entry->unk18 = nullptr;
         *(void (**)(char*))((Struct_140dd3e50_entry_2*)entry)->unk48 = sub_140dd5790;
         GArray_GASValue_assign(&((Struct_140dd3e50_entry_2*)entry)->unk50, (unsigned long long*)&arr);
-        if ((v6->unk10)-- == 1) {
-            GASStringNode_ReleaseNode((Obj*)v6);
+        if ((stringNode->unk10)-- == 1) {
+            GASStringNode_ReleaseNode((Obj*)stringNode);
         }
     }
     GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&arr);
-    unsigned long long raw2 = v19 & ~3ULL;
+    unsigned long long raw2 = stringHandle & ~3ULL;
     if (_InterlockedExchangeAdd(&((GString__DataDesc*)raw2)->RefCount, -1) == 1) {
         GMemoryHeap* heap = GMemory_pGlobalHeap;
         heap->vtbl->Free(heap, (void*)raw2);

@@ -59,30 +59,30 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
 extern "C" hkpBroadPhase* hkpBroadPhase_ctor(hkpBroadPhase* self, short type, short size, int caps);  // 140c1ee70
 
-extern "C" char* sub_140c07770(hkp3AxisSweep* a1, const __m128* a2, const __m128* a3, int a4) {
-    hkpBroadPhase_ctor(a1, 0, 0x110, 0x101B);
-    *(void***)a1 = vtbl_141a0ff38;
+extern "C" char* sub_140c07770(hkp3AxisSweep* self /* src: GUESS (medium) */, const __m128* minBounds /* src: GUESS (medium) */, const __m128* maxBounds /* src: GUESS (medium) */, int markerCount /* src: GUESS (medium) */) {
+    hkpBroadPhase_ctor(self, 0, 0x110, 0x101B);
+    *(void***)self = vtbl_141a0ff38;
 
-    _mm_storeu_ps((float*)&a1->aabb, *a2);
-    _mm_storeu_ps(&a1->aabb.max.x, *a3);
+    _mm_storeu_ps((float*)&self->aabb, *minBounds);
+    _mm_storeu_ps(&self->aabb.max.x, *maxBounds);
 
-    ArrData* nodes = (ArrData*)&a1->nodes;
+    ArrData* nodes = (ArrData*)&self->nodes;
     nodes->data = nullptr;
     nodes->size = 0;
     nodes->capacityAndFlags = 0x80000000;
 
-    ArrData* axis = (ArrData*)&a1->axis[0];
+    ArrData* axis = (ArrData*)&self->axis[0];
     for (int k = 0; k < 3; ++k) {
         axis[k].data = nullptr;
         axis[k].size = 0;
         axis[k].capacityAndFlags = 0x80000000;
     }
 
-    if (!a4)
-        a4 = 1;
+    if (!markerCount)
+        markerCount = 1;
 
     int ld2 = -1;
-    for (; a4 > 0; a4 >>= 1)
+    for (; markerCount > 0; markerCount >>= 1)
         ++ld2;
 
     int cap = nodes->capacityAndFlags & 0x3FFFFFFF;
@@ -103,9 +103,9 @@ extern "C" char* sub_140c07770(hkp3AxisSweep* a1, const __m128* a2, const __m128
     float fHalf = kFloat_0p5_copy3;
     float fOne = kFloat_1_copy10;
 
-    (*(__m128*)&a1->offsetLow.x) = zero;
-    (*(__m128*)&a1->offsetHigh.x) = zero;
-    (*(__m128*)&a1->scale.x) = scale;
+    (*(__m128*)&self->offsetLow.x) = zero;
+    (*(__m128*)&self->offsetHigh.x) = zero;
+    (*(__m128*)&self->scale.x) = scale;
 
     for (int64_t iter = 0x17; iter != 0; --iter) {
         float mid = (fHigh + fLow) * fHalf;
@@ -125,10 +125,10 @@ extern "C" char* sub_140c07770(hkp3AxisSweep* a1, const __m128* a2, const __m128
             fLow = mid;
     }
 
-    (*(__m128*)&a1->scale.x) = zero;
-    (*(__m128*)&a1->offsetLow.x) = zero;
-    (*(__m128*)&a1->offsetHigh.x) = zero;
-    a1->intToFloatFloorCorrection = (fHigh + fLow) * fHalf - fHighInit;
+    (*(__m128*)&self->scale.x) = zero;
+    (*(__m128*)&self->offsetLow.x) = zero;
+    (*(__m128*)&self->offsetHigh.x) = zero;
+    self->intToFloatFloorCorrection = (fHigh + fLow) * fHalf - fHighInit;
 
     if (nodes->size == (nodes->capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, nodes, 0x18);
@@ -173,19 +173,19 @@ extern "C" char* sub_140c07770(hkp3AxisSweep* a1, const __m128* a2, const __m128
     PushAxisVal(axisY, bpVal);
     PushAxisVal(axisZ, bpVal);
 
-    a1->ld2NumMarkers = ld2;
+    self->ld2NumMarkers = ld2;
     int numMarkers = numMarkersPlus1 - 1;
-    a1->numMarkers = numMarkers;
-    a1->markers = nullptr;
+    self->numMarkers = numMarkers;
+    self->markers = nullptr;
 
     if (numMarkers != 0) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        *(void**)&a1->markers = hkMemoryRouter_easyAlloc((void**)tls->heap, 0x18 * numMarkers);
+        *(void**)&self->markers = hkMemoryRouter_easyAlloc((void**)tls->heap, 0x18 * numMarkers);
     }
 
-    for (int m = 0; m < a1->numMarkers; ++m) {
+    for (int m = 0; m < self->numMarkers; ++m) {
         int64_t offset = 0x18LL * m;
-        Marker* mk = (Marker*)((char*)a1->markers + offset);
+        Marker* mk = (Marker*)((char*)self->markers + offset);
         if (mk) {
             *(uint64_t*)mk = 0;
             *(uint64_t*)&mk->overlappingObjects.size = 0;
@@ -197,7 +197,7 @@ extern "C" char* sub_140c07770(hkp3AxisSweep* a1, const __m128* a2, const __m128
         }
 
         uint16_t nIdx = nodes->size;
-        uint16_t mVal = (m + 1) << (16 - a1->ld2NumMarkers);
+        uint16_t mVal = (m + 1) << (16 - self->ld2NumMarkers);
         mk->value = mVal;
         mk->nodeIndex = nIdx;
 
@@ -235,5 +235,5 @@ extern "C" char* sub_140c07770(hkp3AxisSweep* a1, const __m128* a2, const __m128
     PushAxisVal(axisY, bpVal);
     PushAxisVal(axisZ, bpVal);
 
-    return (char*)a1;
+    return (char*)self;
 }

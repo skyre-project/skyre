@@ -16,14 +16,15 @@ extern "C" char DAT_1419c0800[];
 extern "C" char DAT_1419df890[];
 
 }  // namespace
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140ae68c0(void) {
     volatile Blk140ae68c0 o;
-    char v1[48];
+    char scratch[48];
     o.hi = 0x80000000;
     o.q = 0;
     o.lo = 0;
     o.b = 0;
     o.vt = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0(v1);
+    hkStringPtr_ctor_a77c0(scratch);
     return (void**)hkbModifierWrapper_vftable;
 }

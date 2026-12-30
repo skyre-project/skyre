@@ -62,7 +62,7 @@ struct Struct_140d4fc80_a1 {
 };
 static_assert(sizeof(Struct_140d4fc80_a1) == 0x25E8, "Struct_140d4fc80_a1 layout");
 }
-extern "C" __int64 GFxMovieRoot_DoActions(char* a1);  // 140d46b60
+extern "C" __int64 GFxMovieRoot_DoActions(char* movieRoot);  // 140d46b60
 extern "C" void* GArrayBase_GArrayData_RemoveAt_4fe80(long long* self, long long index);  // 140d4fe80
 extern "C" __int64 GFxMovieRoot_ShutdownTimers(char* self);  // 140d537c0
 extern "C" void sub_140d5f4b0(char* a);
@@ -70,6 +70,7 @@ extern "C" void GArrayDataBase_GFxMovieRoot_LevelInfo_Resize(char* self, unsigne
 extern "C" void GRefCountNTSImpl_Release(char* a);  // 140cf3270
 extern "C" void* crt_memmove(void* d, const void* s, unsigned long long n);  // 1415a97f2
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d4fc80(GFxMovieRoot* self, unsigned int level /* src: GUESS (medium) */) {
     unsigned int index = 0;
     if (level == 0) {
@@ -87,9 +88,9 @@ extern "C" char sub_140d4fc80(GFxMovieRoot* self, unsigned int level /* src: GUE
                 GArrayDataBase_GFxMovieRoot_LevelInfo_Resize((char*)&self->MovieLevels, 0);
             } else {
                 char* movieLevels = (char*)self->MovieLevels;
-                char* v10 = ((Struct_140d4fc80_movieLevels_el*)movieLevels)[lastIndex].unk08;
-                if (v10) {
-                    GRefCountNTSImpl_Release(v10);
+                char* lastLevel = ((Struct_140d4fc80_movieLevels_el*)movieLevels)[lastIndex].unk08;
+                if (lastLevel) {
+                    GRefCountNTSImpl_Release(lastLevel);
                     unk48 = self->MovieLevels_Size;
                     movieLevels = (char*)self->MovieLevels;
                 }
@@ -111,16 +112,16 @@ extern "C" char sub_140d4fc80(GFxMovieRoot* self, unsigned int level /* src: GUE
         if ((unsigned long long)index >= n)
             return 0;
     }
-    Struct_140d4fc80_v16* v16 = (Struct_140d4fc80_v16*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].unk08;
-    if (v16) {
-        ++v16->unk08;
-        v16 = (Struct_140d4fc80_v16*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].unk08;
+    Struct_140d4fc80_v16* targetLevel = (Struct_140d4fc80_v16*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].unk08;
+    if (targetLevel) {
+        ++targetLevel->unk08;
+        targetLevel = (Struct_140d4fc80_v16*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].unk08;
     }
-    (*(void (**)(void*))(*(char**)v16 + 0x110))(v16);
+    (*(void (**)(void*))(*(char**)targetLevel + 0x110))(targetLevel);
     GFxMovieRoot_DoActions((char*)self);
-    sub_140d5f4b0((char*)v16);
+    sub_140d5f4b0((char*)targetLevel);
     GArrayBase_GArrayData_RemoveAt_4fe80((long long*)&self->MovieLevels, index);
     self->Flags |= 0x100u;
-    GRefCountNTSImpl_Release((char*)v16);
+    GRefCountNTSImpl_Release((char*)targetLevel);
     return 1;
 }

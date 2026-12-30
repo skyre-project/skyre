@@ -42,9 +42,9 @@ struct ShGuard {
 };
 }
 
-extern "C" const char* sub_141308d00(Struct_141308d00_a1* a1) {
-    ShGuard g((char*)&a1->unk18);
-    Struct_141308d00_ptr* ptr = (Struct_141308d00_ptr*)a1->unk20;
+extern "C" const char* sub_141308d00(Struct_141308d00_a1* self /* src: GUESS (medium) */) {
+    ShGuard g((char*)&self->unk18);
+    Struct_141308d00_ptr* ptr = (Struct_141308d00_ptr*)self->unk20;
     const char* v;
     if (ptr) {
         v = ptr->unk808;

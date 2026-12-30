@@ -14,19 +14,20 @@ struct Struct_140cf7020_a1 {
 static_assert(sizeof(Struct_140cf7020_a1) == 0x18, "Struct_140cf7020_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140cf7020(Struct_140cf7020_a1* self, void* a2, unsigned long long newCapacity);
-extern "C" void sub_140cf7020(Struct_140cf7020_a1* self /* src: GUESS (medium) */, void* a2, unsigned long long newCapacity /* src: GUESS (medium) */) {
+extern "C" void sub_140cf7020(Struct_140cf7020_a1* self, void* heapOwner, unsigned long long newCapacity);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140cf7020(Struct_140cf7020_a1* self /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
     void* unk00 = self->unk00;
     if (newCapacity) {
         unsigned long long unk10 = (newCapacity + 3) & ~3ULL;
-        unsigned long long v7 = 8 * unk10;
+        unsigned long long byteSize = 8 * unk10;
         if (unk00) {
-            self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, v7);
+            self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, byteSize);
             self->unk10 = (void*)unk10;
             return;
         }
-        int v8 = 2;
-        self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a2, v7, &v8);
+        int allocFlag = 2;
+        self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapOwner, byteSize, &allocFlag);
         self->unk10 = (void*)unk10;
     } else {
         if (unk00) {

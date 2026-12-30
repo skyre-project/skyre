@@ -19,17 +19,18 @@ struct Struct_140c76b50_a1 {
 };
 static_assert(sizeof(Struct_140c76b50_a1) == 0x40, "Struct_140c76b50_a1 layout");
 }
-extern "C" long long sub_140c76b50(hkPooledAllocator* pooledAllocator, void* internalAllocator /* src: GUESS (medium) */, void* largeAllocator /* src: GUESS (medium) */, void** blockAllocator /* src: GUESS (medium) */, unsigned a5, void* a6, int a7) {
-    pooledAllocator->curPtr = a6;
-    pooledAllocator->curBytesLeft = a7;
-    unsigned blockSize = a5;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140c76b50(hkPooledAllocator* pooledAllocator, void* internalAllocator /* src: GUESS (medium) */, void* largeAllocator /* src: GUESS (medium) */, void** blockAllocator /* src: GUESS (medium) */, unsigned requestedBlock /* src: GUESS (medium) */, void* initialPtr /* src: GUESS (medium) */, int bytesLeft /* src: GUESS (medium) */) {
+    pooledAllocator->curPtr = initialPtr;
+    pooledAllocator->curBytesLeft = bytesLeft;
+    unsigned blockSize = requestedBlock;
     *(void**)&pooledAllocator->internal = internalAllocator;
     *(void**)&pooledAllocator->large = largeAllocator;
     *(void**)&pooledAllocator->block = blockAllocator;
     if (!blockSize) {
-        long long v9 = (*(long long (**)(void*, unsigned*))(*(char**)blockAllocator + 0x18))(blockAllocator, &a5);
-        pooledAllocator->block->bufFree((void*)v9, a5);
-        blockSize = a5;
+        long long blockBuf = (*(long long (**)(void*, unsigned*))(*(char**)blockAllocator + 0x18))(blockAllocator, &requestedBlock);
+        pooledAllocator->block->bufFree((void*)blockBuf, requestedBlock);
+        blockSize = requestedBlock;
     }
     pooledAllocator->blockSize = blockSize;
     *(long long*)&pooledAllocator->statsAllocated = 0;

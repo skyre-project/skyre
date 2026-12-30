@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140ba7d20_elem) == 0x230, "Struct_140ba7d20_elem lay
 }
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
 extern "C" float bhkRigidBody_GetInverseMass(void* self);  // 140b4f4b0
-extern "C" void* hkpWorld_castRay(void* a1, void* input, void* collector);  // 140b599e0
+extern "C" void* hkpWorld_castRay(void* world, void* input, void* collector);  // 140b599e0
 extern "C" void* vtbl_141867638[];
 #pragma comment(linker, "/alternatename:vtbl_141867638=??_7hkpClosestRayHitCollector@@6B@")
 extern "C" __m128 DAT_1417ed6c0;
@@ -117,18 +117,19 @@ extern "C" char DAT_141b5c730[];
 extern "C" float DAT_141b5be14;
 
 // sub_140ba79e0  name: hkpGravityGun::pickBody  // src: LE_MAP (?pickBody@hkpGravityGun@@ABEPAVhkpRigidBody@@ABVhkTransform@@PBV2@PBVhkpWorld@@@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_140ba79e0: searches entity lists for closest visible target within cone.
-void* hkpGravityGun::pickBody(void* a2__p, void* a3, char* a4) {
+void* hkpGravityGun::pickBody(void* a2__p, void* skipBody /* src: GUESS (medium) */, char* world /* src: GUESS (medium) */) {
     SKD_FN(140ba79e0);
-    const __m128* a2 = (const __m128*)a2__p;
+    const __m128* viewXf = (const __m128*)a2__p;
     float bestScore = kFloat_0p35;
     float minX = kFloat_0p1;
     __m128 absMask = kMask_AllA;
     float xBias = kFloat_1_copy10;
 
     void* bestTarget = nullptr;
-    ArrayHeader* curList = (ArrayHeader*)&((hkpWorld*)a4)->activeSimulationIslands.data;
-    ArrayHeader* nextList = (ArrayHeader*)&((hkpWorld*)a4)->inactiveSimulationIslands.data;
+    ArrayHeader* curList = (ArrayHeader*)&((hkpWorld*)world)->activeSimulationIslands.data;
+    ArrayHeader* nextList = (ArrayHeader*)&((hkpWorld*)world)->inactiveSimulationIslands.data;
     int64_t passCount = 2;
 
     do {
@@ -143,10 +144,10 @@ void* hkpGravityGun::pickBody(void* a2__p, void* a3, char* a4) {
                     do {
                         Struct_140ba79e0_target* target = (Struct_140ba79e0_target*)*(char**)(group->unk60 + offsetJ);
                         __m128 localPos;
-                        hkVector4_setTransformedInversePos(&localPos, a2, (const __m128*)&target->unk1C0);
+                        hkVector4_setTransformedInversePos(&localPos, viewXf, (const __m128*)&target->unk1C0);
 
                         float px = _mm_cvtss_f32(localPos);
-                        if (px >= minX && px <= this->maxDistOfObjectPicked && (void*)target != a3) {
+                        if (px >= minX && px <= this->maxDistOfObjectPicked && (void*)target != skipBody) {
                             __m128 pyVec = _mm_shuffle_ps(localPos, localPos, 0x55);
                             __m128 pzVec = _mm_shuffle_ps(localPos, localPos, 0xAA);
                             float absZ = _mm_cvtss_f32(_mm_and_ps(pzVec, absMask));
@@ -176,7 +177,7 @@ void* hkpGravityGun::pickBody(void* a2__p, void* a3, char* a4) {
                                 ClosestRayHitCollector collector;
 
                                 collector.vftable = vtbl_141867638;
-                                rayInput.from = a2[3];
+                                rayInput.from = viewXf[3];
                                 rayInput.to = *(__m128*)&target->unk1C0;
                                 collector.rootCollidable = nullptr;
                                 collector.hitFraction = 1.0f;
@@ -187,7 +188,7 @@ void* hkpGravityGun::pickBody(void* a2__p, void* a3, char* a4) {
                                 rayInput.enableShapeCollectionFilter = 0;
                                 rayInput.filterInfo = 0;
 
-                                hkpWorld_castRay(a4, &rayInput, &collector);
+                                hkpWorld_castRay(world, &rayInput, &collector);
                                 if (!collector.rootCollidable || collector.rootCollidable == (void*)&target->unk20) {
                                     bestScore = score;
                                     bestTarget = target;
@@ -211,31 +212,32 @@ void* hkpGravityGun::pickBody(void* a2__p, void* a3, char* a4) {
 }
 
 // sub_140ba7ca0  name: hkpGravityGun::takeObject  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.750))
-// Appends a2 to the pointer array at self+0x38 (grow when full), then tail-calls sub_140b4cdf0(a2).
-void hkpGravityGun::takeObject(char* a2) {
+// Appends body to the pointer array at self+0x38 (grow when full), then tail-calls sub_140b4cdf0(body).
+void hkpGravityGun::takeObject(char* body /* src: GUESS (high) */) {
     SKD_FN(140ba7ca0);
-    hkReferencedObject_AddReference(a2);
+    hkReferencedObject_AddReference(body);
     if (this->grabbedBodies.size == (int)((unsigned int)this->grabbedBodies.capacityAndFlags & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&this->grabbedBodies, 8);
     int idx = this->grabbedBodies.size;
-    ((char**)this->grabbedBodies.data)[idx] = a2;
+    ((char**)this->grabbedBodies.data)[idx] = body;
     (this->grabbedBodies.size)++;
-    volatile float t = ((Struct_140ba7ca0_a2*)a2)->unk22C;
+    volatile float t = ((Struct_140ba7ca0_a2*)body)->unk22C;
     float u = t * *(float*)kFloat_100;
     // retail tail-jumps with xmm1 = u: sub_140b4cdf0 forwards it into its vfunc 0x20 (was computed and dropped;
     // 2026-11-12, same as sub_140ba7d20)
-    reinterpret_cast<void (*)(char*, float)>(&sub_140b4cdf0)(a2, u);
+    reinterpret_cast<void (*)(char*, float)>(&sub_140b4cdf0)(body, u);
 }
 
 // sub_140ba7d20  name: hkpGravityGun::dropObject  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.761))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_140ba7d20: removes element at index from array, updates and decrements refcount.
-void* hkpGravityGun::dropObject(int a2) {
+void* hkpGravityGun::dropObject(int index /* src: GUESS (medium) */) {
     SKD_FN(140ba7d20);
     char** arr = (char**)this->grabbedBodies.data;
-    Struct_140ba7d20_elem* elem = (Struct_140ba7d20_elem*)arr[a2];
+    Struct_140ba7d20_elem* elem = (Struct_140ba7d20_elem*)arr[index];
     int newCount = --(this->grabbedBodies.size);
-    char** p = &arr[a2];
-    int byteCount = (newCount - a2) << 3;
+    char** p = &arr[index];
+    int byteCount = (newCount - index) << 3;
     if (byteCount > 0) {
         uint64_t count = ((uint32_t)(byteCount - 1) >> 3) + 1;
         do {
@@ -245,25 +247,25 @@ void* hkpGravityGun::dropObject(int a2) {
         } while (count);
     }
     volatile float temp = elem->unk22C;
-    float arg1 = temp * kFloat_0p01_copy3;
-    reinterpret_cast<void (*)(char*, float)>(&sub_140b4cdf0)((char*)elem, arg1);
+    float dropSpeed = temp * kFloat_0p01_copy3;
+    reinterpret_cast<void (*)(char*, float)>(&sub_140b4cdf0)((char*)elem, dropSpeed);
     hkReferencedObject_RemoveReference(reinterpret_cast<RefObj*>(elem));
     return elem;
 }
 
 // sub_140ba7db0  name: hkpGravityGun::gravityGunPull  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.651))
-// sub_140ba7db0: resolve child via sub_140ba79e0, then either tail-call sub_140ba7ca0 or sign-flip *a2 scaled by a1+0x54 and dispatch vfunc+0x98 on child+0x150.
+// sub_140ba7db0: resolve child via sub_140ba79e0, then either tail-call sub_140ba7ca0 or sign-flip *direction scaled by a1+0x54 and dispatch vfunc+0x98 on child+0x150.
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* hkpGravityGun::gravityGunPull(void* a2__p, void* viewTransform /* src: GUESS (medium) */, void* characterBody /* src: GUESS (medium) */) {
     SKD_FN(140ba7db0);
-    __m128* a2 = (__m128*)a2__p;
-    Struct_140ba79e0* r = (Struct_140ba79e0*)this->pickBody(a2, viewTransform, (char*)characterBody);
+    __m128* direction = (__m128*)a2__p;
+    Struct_140ba79e0* r = (Struct_140ba79e0*)this->pickBody(direction, viewTransform, (char*)characterBody);
     if (!r)
         return r;
     float t = r->unk22C * this->maxMassOfObjectPicked;
     if (t < 1.0f || this->grabbedBodies.size >= this->maxNumObjectsPicked) {
-        __m128 v8 = _mm_xor_ps(_mm_set_ss(this->impulseAppliedWhenObjectNotPicked), _mm_load_ps((float*)kMask_AllS_copy3));
-        __m128 impulse = _mm_mul_ps(_mm_shuffle_ps(v8, v8, 0), *a2);
+        __m128 flippedImpulse = _mm_xor_ps(_mm_set_ss(this->impulseAppliedWhenObjectNotPicked), _mm_load_ps((float*)kMask_AllS_copy3));
+        __m128 impulse = _mm_mul_ps(_mm_shuffle_ps(flippedImpulse, flippedImpulse, 0), *direction);
         hkpEntity_Activate((char*)r);
         return (*(void* (**)(void*, void*))((Struct_140ba7db0_unk150*)r->unk150)->unk98)(&r->unk150, &impulse);
     }
@@ -272,31 +274,32 @@ void* hkpGravityGun::gravityGunPull(void* a2__p, void* viewTransform /* src: GUE
 }
 
 // sub_140ba7e70  name: hkpGravityGun::gravityGunPush  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.782))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ba7e70: if self->+0x40 set, scale vec by +0x58 + offset vec and vcall +0x80 on sub-object; else fetch sub-object via sub_140ba79e0 and vcall +0x98.
-long long hkpGravityGun::gravityGunPush(void* a2__p, void* a3__p, void* a4) {
+long long hkpGravityGun::gravityGunPush(void* a2__p, void* a3__p, void* characterBody /* src: GUESS (medium) */) {
     SKD_FN(140ba7e70);
-    __m128* a2 = (__m128*)a2__p;
-    __m128* a3 = (__m128*)a3__p;
+    __m128* direction = (__m128*)a2__p;
+    __m128* offsetVec = (__m128*)a3__p;
     long long result;
-    __m128 v10;
+    __m128 throwVec;
     if (this->grabbedBodies.size) {
-        hkpEntity* v7 = (hkpEntity*)this->dropObject(0);
-        v10 = _mm_mul_ps(_mm_set1_ps(this->throwVelocity), *a2);
-        float s = _mm_cvtss_f32(_mm_shuffle_ps(v10, v10, 0x55)) + kFloat_0p5_copy3;
-        ((float*)&v10)[1] = s;
-        v10 = _mm_add_ps(v10, a3[0x23]);
-        v7->Activate();
-        char* o = (char*)&v7->motion;
-        result = (*(long long (**)(void*, void*))(*(char**)o + 0x80))(o, &v10);
-        v7->collidable.broadPhaseHandle.objectQualityType = 6;
+        hkpEntity* heldBody = (hkpEntity*)this->dropObject(0);
+        throwVec = _mm_mul_ps(_mm_set1_ps(this->throwVelocity), *direction);
+        float s = _mm_cvtss_f32(_mm_shuffle_ps(throwVec, throwVec, 0x55)) + kFloat_0p5_copy3;
+        ((float*)&throwVec)[1] = s;
+        throwVec = _mm_add_ps(throwVec, offsetVec[0x23]);
+        heldBody->Activate();
+        char* o = (char*)&heldBody->motion;
+        result = (*(long long (**)(void*, void*))(*(char**)o + 0x80))(o, &throwVec);
+        heldBody->collidable.broadPhaseHandle.objectQualityType = 6;
     } else {
-        hkpEntity* v9 = (hkpEntity*)this->pickBody(a2, a3, (char*)a4);
-        result = (long long)v9;
-        if (v9) {
-            v10 = _mm_mul_ps(_mm_set1_ps(this->impulseAppliedWhenObjectNotPicked), *a2);
-            hkpEntity_Activate((char*)v9);
-            char* o = (char*)&v9->motion;
-            return (*(long long (**)(void*, void*))(*(char**)o + 0x98))(o, &v10);
+        hkpEntity* pickedBody = (hkpEntity*)this->pickBody(direction, offsetVec, (char*)characterBody);
+        result = (long long)pickedBody;
+        if (pickedBody) {
+            throwVec = _mm_mul_ps(_mm_set1_ps(this->impulseAppliedWhenObjectNotPicked), *direction);
+            hkpEntity_Activate((char*)pickedBody);
+            char* o = (char*)&pickedBody->motion;
+            return (*(long long (**)(void*, void*))(*(char**)o + 0x98))(o, &throwVec);
         }
     }
     return result;

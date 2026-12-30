@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_140d11220_v7) == 0x18, "Struct_140d11220_v7 layout")
 extern "C" void* GASGlobalContext_GetGC(void* p);  // 140d27aa0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 
 extern "C" char vtbl_141a27f20[];
 extern "C" char vtbl_141a27f68[];

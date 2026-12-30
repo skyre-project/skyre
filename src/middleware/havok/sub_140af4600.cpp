@@ -52,25 +52,26 @@ struct TempArr {
 };
 }
 
-extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* self, char* a2, unsigned int a3, unsigned int a4, unsigned int toStateId, bool ignoreEvents, bool ignoreToState, void* a8, void* a9, TempArr* a10);  // 140af5a90
-extern "C" void hkbStateMachine_requestTransitions(hkbStateMachine* self, void* a2, TempArr* a3, unsigned int a4, bool a5, bool a6);  // 140af6700
+extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* self, char* behaviorGraph, unsigned int eventId, unsigned int fromStateId, unsigned int toStateId, bool ignoreEvents, bool ignoreToState, void* a8, void* ctxRef, TempArr* outRecords);  // 140af5a90
+extern "C" void hkbStateMachine_requestTransitions(hkbStateMachine* self, void* ctx, TempArr* a3, unsigned int eventKey, bool recomputeKeep, bool keepPrevFlag);  // 140af6700
 extern "C" void hkbStateMachine_endTransition(hkbStateMachine* self, unsigned int idx, void* ctx);  // 140af7730
 extern "C" void hkbStateMachine_setStateInternal(char* self, unsigned int stateId, unsigned long long keepPrev, void** ctx, bool recurse);  // 140af7e60
 extern "C" void* DAT_1420bce08;
 
-extern "C" void sub_140af4600(hkbStateMachine* a1, unsigned int stateId /* name src: FO4_PDB */, Struct_140c40020* context /* name src: FO4_PDB */, bool ignoreTransitions /* name src: FO4_PDB */, bool forceTransition /* name src: FO4_PDB */, unsigned char clearStateHistory /* name src: FO4_PDB */) {
-    Struct_140af4600* v9 = (Struct_140af4600*)((Struct_140af4600_unk00*)context->unk00)->unk58;
-    if (a1->isActive && !ignoreTransitions) {
-        if (a1->canTransition((char*)v9)) {
-            void* v11 = ((Struct_140c40020_unk08*)context->unk08)->unkB8;
-            unsigned int v12 = a1->currentStateID;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, unsigned int stateId /* name src: FO4_PDB */, Struct_140c40020* context /* name src: FO4_PDB */, bool ignoreTransitions /* name src: FO4_PDB */, bool forceTransition /* name src: FO4_PDB */, unsigned char clearStateHistory /* name src: FO4_PDB */) {
+    Struct_140af4600* stateData = (Struct_140af4600*)((Struct_140af4600_unk00*)context->unk00)->unk58;
+    if (self->isActive && !ignoreTransitions) {
+        if (self->canTransition((char*)stateData)) {
+            void* eventData = ((Struct_140c40020_unk08*)context->unk08)->unkB8;
+            unsigned int fromStateId = self->currentStateID;
             TempArr arr;
             arr.data = nullptr;
             arr.size = 0;
             arr.cap = 0x80000000;
-            hkbStateMachine_findBestTransitions(a1, (char*)v9, 0xFFFFFFFF, v12, stateId, true, false, v11, context, &arr);
+            hkbStateMachine_findBestTransitions(self, (char*)stateData, 0xFFFFFFFF, fromStateId, stateId, true, false, eventData, context, &arr);
             if (arr.size > 0) {
-                hkbStateMachine_requestTransitions(a1, context, &arr, 0xFFFFFFFF, true, clearStateHistory != 0);
+                hkbStateMachine_requestTransitions(self, context, &arr, 0xFFFFFFFF, true, clearStateHistory != 0);
                 int32_t cap = arr.cap;
                 arr.size = 0;
                 if (cap >= 0) {
@@ -90,11 +91,11 @@ extern "C" void sub_140af4600(hkbStateMachine* a1, unsigned int stateId /* name 
             return;
         }
     }
-    hkbStateMachine_endTransition(a1, a1->activeTransitions.size - 1, context);
-    a1->delayedTransitions.size = 0;
-    *(uint8_t*)&a1->stateOrTransitionChanged = 1;
-    v9->unk12E = ((char)v9->unk12E != 0) | 1;
+    hkbStateMachine_endTransition(self, self->activeTransitions.size - 1, context);
+    self->delayedTransitions.size = 0;
+    *(uint8_t*)&self->stateOrTransitionChanged = 1;
+    stateData->unk12E = ((char)stateData->unk12E != 0) | 1;
     context->unk30 = 1;
-    hkbStateMachine_setStateInternal((char*)a1, stateId, clearStateHistory, (void**)context, false);
-    a1->setSyncVariable((long long*)context, stateId);
+    hkbStateMachine_setStateInternal((char*)self, stateId, clearStateHistory, (void**)context, false);
+    self->setSyncVariable((long long*)context, stateId);
 }

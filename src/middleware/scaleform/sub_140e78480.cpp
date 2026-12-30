@@ -3,6 +3,6 @@
 #include "types/GCompoundShape.h"
 extern "C" long long GCompoundShape_AddCurve(void* self, float a, float b, float c, float d);  // 140e62780
 
-extern "C" long long sub_140e78480(float* a1, GCompoundShape* a2) {
-    return GCompoundShape_AddCurve(a2, a1[0], a1[1], a1[2], a1[3]);
+extern "C" long long sub_140e78480(float* coords /* src: GUESS (medium) */, GCompoundShape* shape /* src: GUESS (medium) */) {
+    return GCompoundShape_AddCurve(shape, coords[0], coords[1], coords[2], coords[3]);
 }

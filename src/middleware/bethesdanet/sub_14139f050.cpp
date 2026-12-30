@@ -3,9 +3,9 @@
 extern "C" void std_allocator_construct_9f0e0(void*, void*, void*);  // 14139f0e0
 extern "C" void std_Destroy_range_0x88_9ea80(void*, void*, void*);  // 14139ea80
 
-extern "C" void* sub_14139f050(char* a1, char* last /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, void* allocator /* src: GUESS (medium) */) {
-    char* i = a1;
-    if (a1 != last) {
+extern "C" void* sub_14139f050(char* begin /* src: GUESS (medium) */, char* last /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, void* allocator /* src: GUESS (medium) */) {
+    char* i = begin;
+    if (begin != last) {
         do {
             std_allocator_construct_9f0e0(allocator, object, i);
             object += 0x88;

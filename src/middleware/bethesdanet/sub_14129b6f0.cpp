@@ -62,16 +62,17 @@ struct Z16 {
 };
 }
 
-extern "C" void sub_14129b6f0(Struct_14129b6f0_a1* a1) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14129b6f0(Struct_14129b6f0_a1* out /* src: GUESS (low) */) {
     char fr[0x730];
-    char* v2 = 0;
-    unsigned v4;
+    char* savedRef = 0;
+    unsigned status;
 #define S(off) (fr + (off))
 #define F(off) (fr + 0x100 + (off))
 #define Q(p) (*(unsigned long long*)(p))
 #define B(p) (*(unsigned char*)(p))
 #define V(p) (*(Z16*)(p))
-    a1->unk10 = 0;
+    out->unk10 = 0;
     B(S(0x54)) = 0;
     B(S(0x5c)) = 0;
     B(S(0x68)) = 0;
@@ -102,9 +103,9 @@ extern "C" void sub_14129b6f0(Struct_14129b6f0_a1* a1) {
     Q(F(-0x80)) = (unsigned long long)(long long)kInt32_100_copy2;
     if (!B(F(-0x78)))
         B(F(-0x78)) = 1;
-    Q(F(0x180)) = (unsigned long long)a1;
+    Q(F(0x180)) = (unsigned long long)out;
     Q(F(0x178)) = (unsigned long long)vtbl_141ad57e8;
-    v4 = 6;
+    status = 6;
     Q(F(0x168)) = (unsigned long long)F(0x178);
     Q(F(0x170)) = (unsigned long long)DestroyObject_9f250;
     Q(F(0x1d8)) = 0xFFFFFFFFFFFFFFFFull;
@@ -131,25 +132,25 @@ extern "C" void sub_14129b6f0(Struct_14129b6f0_a1* a1) {
         Q(F(0x168)) = 0;
     }
     unsigned long long id = Q(S(0x30));
-    a1->unk08 = id;
+    out->unk08 = id;
     if (id != 0xFFFFFFFFFFFFFFFFull) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_14129b6f0_obj* obj = (Struct_14129b6f0_obj*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
         if (obj) {
             Q(F(0x158)) = 0;
-            v4 = 7;
+            status = 7;
             BSAsyncRequestBase_ctor((void**)obj, (void**)S(0x28));
             *(void**)obj = vtbl_141ad47d8;
             obj->unk80 = 0;
         } else {
-            v2 = (char*)Q(F(0x158));
+            savedRef = (char*)Q(F(0x158));
         }
-        BSPlatform_BSAsyncRequestMap_Add(a1->unk08, (unsigned long long)obj);
-        if ((v4 & 1) && v2) {
-            (*(void (**)(char*, bool))(*(char**)v2 + 0x20))(v2, v2 != F(0x120));
+        BSPlatform_BSAsyncRequestMap_Add(out->unk08, (unsigned long long)obj);
+        if ((status & 1) && savedRef) {
+            (*(void (**)(char*, bool))(*(char**)savedRef + 0x20))(savedRef, savedRef != F(0x120));
         }
-        BSPlatform_BSAsyncRequestMap_SetRequestName((void*)a1->unk08, "bnet::Mods::SearchDefaultCuratedLists", 0, 0);
+        BSPlatform_BSAsyncRequestMap_SetRequestName((void*)out->unk08, "bnet::Mods::SearchDefaultCuratedLists", 0, 0);
     }
     std_shared_ptr_dtor_84e80((void**)S(0x38));
     bnet_Buffer_Close_6dff0((void**)F(0xb8));

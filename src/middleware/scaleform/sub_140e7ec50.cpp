@@ -34,21 +34,21 @@ static_assert(sizeof(Struct_140e7ec50_a1) == 0x70, "Struct_140e7ec50_a1 layout")
 
 extern "C" void* GArrayPagedBase_allocatePage_813c0(unsigned long long* self, unsigned long long a2);  // 140e813c0
 
-extern "C" void sub_140e7ec50(Struct_140e7ec50_a1* a1, int16_t a2, int16_t a3) {
-    uint64_t lastPathIdx = a1->unk50 - 1;
+extern "C" void sub_140e7ec50(Struct_140e7ec50_a1* shape /* src: GUESS (medium) */, int16_t pointX /* src: GUESS (medium) */, int16_t pointY /* src: GUESS (medium) */) {
+    uint64_t lastPathIdx = shape->unk50 - 1;
     uint32_t* lastPath = reinterpret_cast<uint32_t*>(
-        (uint32_t*)&((Struct_140e7ec50_lastPathIdx_el*)(((uint64_t*)a1->unk68)[(lastPathIdx >> 6)]))[(lastPathIdx & 0x3F)]);
+        (uint32_t*)&((Struct_140e7ec50_lastPathIdx_el*)(((uint64_t*)shape->unk68)[(lastPathIdx >> 6)]))[(lastPathIdx & 0x3F)]);
 
     if (lastPath[1] != 0) {
-        uint64_t lastVertIdx = a1->unk30 - 1;
-        uint32_t lastPacked = ((uint32_t*)(((uint64_t*)a1->unk48)[(lastVertIdx >> 6)]))[(lastVertIdx & 0x3F)];
+        uint64_t lastVertIdx = shape->unk30 - 1;
+        uint32_t lastPacked = ((uint32_t*)(((uint64_t*)shape->unk48)[(lastVertIdx >> 6)]))[(lastVertIdx & 0x3F)];
         int16_t lastX = static_cast<int16_t>(lastPacked) >> 1;
-        if (a2 == lastX && static_cast<uint16_t>(a3) == static_cast<uint16_t>(lastPacked >> 16)) {
+        if (pointX == lastX && static_cast<uint16_t>(pointY) == static_cast<uint16_t>(lastPacked >> 16)) {
             return;
         }
     }
 
-    uint64_t vertIdx = a1->unk30;
+    uint64_t vertIdx = shape->unk30;
     uint64_t pageIdx = vertIdx >> 6;
     union {
         struct {
@@ -57,18 +57,18 @@ extern "C" void sub_140e7ec50(Struct_140e7ec50_a1* a1, int16_t a2, int16_t a3) {
         } s;
         uint32_t u;
     } packed;
-    packed.s.x = a2 * 2;
-    packed.s.y = a3;
+    packed.s.x = pointX * 2;
+    packed.s.y = pointY;
 
-    if (pageIdx >= a1->unk38) {
-        GArrayPagedBase_allocatePage_813c0(&a1->unk30, pageIdx);
-        vertIdx = a1->unk30;
+    if (pageIdx >= shape->unk38) {
+        GArrayPagedBase_allocatePage_813c0(&shape->unk30, pageIdx);
+        vertIdx = shape->unk30;
     }
 
-    ((uint32_t*)(((uint64_t*)a1->unk48)[pageIdx]))[(vertIdx & 0x3F)] = packed.u;
-    ++a1->unk30;
+    ((uint32_t*)(((uint64_t*)shape->unk48)[pageIdx]))[(vertIdx & 0x3F)] = packed.u;
+    ++shape->unk30;
 
-    uint64_t pathIdx = a1->unk50 - 1;
-    uint64_t pageBase = ((uint64_t*)a1->unk68)[(pathIdx >> 6)];
+    uint64_t pathIdx = shape->unk50 - 1;
+    uint64_t pageBase = ((uint64_t*)shape->unk68)[(pathIdx >> 6)];
     ++*(uint32_t*)&((Struct_140e7ec50_pageBase_el*)pageBase)[(pathIdx & 0x3F)].unk04;
 }

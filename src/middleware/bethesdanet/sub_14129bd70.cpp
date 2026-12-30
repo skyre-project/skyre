@@ -15,11 +15,11 @@ extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140
 extern "C" char DAT_143351620[];
 extern "C" char* DAT_1431e0138;
 
-extern "C" char sub_14129bd70(void* a1, char** a2) {
+extern "C" char sub_14129bd70(void* platform /* src: GUESS (medium) */, char** outText /* src: GUESS (medium) */) {
     char* rbx = g_BSPlatform_MarketplaceCuratedListIds + 0xC;
     unsigned i = 0;
     for (;;) {
-        if (*(unsigned*)(rbx - 4) == BSPlatform_GetPlatformKind(a1)) {
+        if (*(unsigned*)(rbx - 4) == BSPlatform_GetPlatformKind(platform)) {
             Struct_14129bd70_rax* rax = (Struct_14129bd70_rax*)g_pBSPlatform_BSBethesdaPlatform;
             unsigned ecx = rax->unk10;
             if (*(unsigned*)rbx == ecx)
@@ -30,6 +30,6 @@ extern "C" char sub_14129bd70(void* a1, char** a2) {
         if (i >= 0xC)
             return 0;
     }
-    BSFixedString_assign_b11e0(a2, (char**)(g_BSPlatform_MarketplaceCuratedListIds + i * 16));
+    BSFixedString_assign_b11e0(outText, (char**)(g_BSPlatform_MarketplaceCuratedListIds + i * 16));
     return 1;
 }

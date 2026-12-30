@@ -21,13 +21,14 @@ static_assert(sizeof(Struct_1413928b0_self) == 0x18, "Struct_1413928b0_self layo
 }
 // sub_1413928b0: shared-pointer release (strong/weak count), optional free of 0x18-byte object, returns self
 extern "C" void operator_delete_sized();  // 1415a743c
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413928b0(Struct_1413928b0_self* self, char flag) {
-    Struct_1413928b0_v3* v3 = (Struct_1413928b0_v3*)self->unk10;
-    if (v3) {
-        if (_InterlockedExchangeAdd((volatile long*)&v3->unk08, -1) == 1) {
-            (*(void (**)(void*))(v3->unk00))(v3);
-            if (_InterlockedExchangeAdd((volatile long*)&v3->unk0C, -1) == 1)
-                (*(void (**)(void*))((v3->unk00) + 8))(v3);
+    Struct_1413928b0_v3* controlBlock = (Struct_1413928b0_v3*)self->unk10;
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+            (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+                (*(void (**)(void*))((controlBlock->unk00) + 8))(controlBlock);
         }
     }
     if (flag & 1)

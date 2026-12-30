@@ -43,11 +43,12 @@ struct __declspec(align(16)) Blk {
 };
 }
 
-extern "C" unsigned int sub_140b41240(__m128* self /* src: GUESS (medium) */, __m128* a2, void* hits /* src: GUESS (medium) */, int maxHits /* src: GUESS (medium) */) {
-    __m128 v4 = self[4];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140b41240(__m128* self /* src: GUESS (medium) */, __m128* bounds /* src: GUESS (medium) */, void* hits /* src: GUESS (medium) */, int maxHits /* src: GUESS (medium) */) {
+    __m128 center = self[4];
     int unk38 = ((Struct_140b41240_a1*)self)->unk38;
     unsigned long long unk30 = ((Struct_140b41240_a1*)self)->unk30;
-    __m128 minCorner = _mm_max_ps(v4, a2[0]);
+    __m128 minCorner = _mm_max_ps(center, bounds[0]);
     Arg arg;
     arg.p = hits;
     arg.flags = (int)((unsigned int)maxHits | 0x80000000u);
@@ -55,14 +56,14 @@ extern "C" unsigned int sub_140b41240(__m128* self /* src: GUESS (medium) */, __
     __m128 boundsCorners[2];
     boundsCorners[0] = minCorner;
     Blk blk;
-    blk.x = v4;
+    blk.x = center;
     blk.q = unk30;
     blk.d1 = unk38;
     blk.d2 = unk38;
     blk.b = 2;
     float s = 16777216.0f / self[4].m128_f32[3];
     __m128 sb = _mm_shuffle_ps(_mm_set_ss(s), _mm_set_ss(s), 0);
-    boundsCorners[1] = _mm_min_ps(_mm_add_ps(sb, v4), a2[1]);
+    boundsCorners[1] = _mm_min_ps(_mm_add_ps(sb, center), bounds[1]);
     long long machineStorage[10];
     hkpMoppObbVirtualMachine_queryAabb(machineStorage, &blk, boundsCorners, &arg);
     unsigned int result = ((Struct_140b41240_machineStorage*)machineStorage[0])->unk08;

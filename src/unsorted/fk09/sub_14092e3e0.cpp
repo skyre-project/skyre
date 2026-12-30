@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_14092e3e0_arr) == 0x18, "Struct_14092e3e0_arr layout
 }
 
 extern "C" char sub_1405d5c00(char* a1, __int64 aw2, __int64 aw3, __int64 aw4);
-extern "C" unsigned int FavoritesMenu_AddItem(void* a1, void* a2, void* a3);  // 14092e280
+extern "C" unsigned int FavoritesMenu_AddItem(void* entries, void* form, void* extraList);  // 14092e280
 extern "C" unsigned int Actor_GetEquipState(void* actor, TESForm* form, long long rightHand, long long leftHand);  // 140940fc0
-extern "C" char MagicFavorites_GetHotkeyIndex(void* self, void* a2);  // 140951260
+extern "C" char MagicFavorites_GetHotkeyIndex(void* self, void* form);  // 140951260
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void* a, void* obj, void* c);  // 140cf6ab0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350

@@ -52,7 +52,7 @@ struct Struct_1413fb1e0_s {
 static_assert(sizeof(Struct_1413fb1e0_s) == 0x21, "Struct_1413fb1e0_s layout");
 }
 
-extern "C" void* FixedString_FixedString_Move_f9910(char* self, char* a2);  // 1413f9910
+extern "C" void* FixedString_FixedString_Move_f9910(char* self, char* source);  // 1413f9910
 extern "C" void* FixedString_FixedString_Move_f9700(void* dst, void* src);  // 1413f9700
 extern "C" void FixedString_Append_59dd0(char* self, const char* text, unsigned long long length);  // 141259dd0
 extern "C" void bnet_FixedString_Append_8bbf0(void* self, const char* text, unsigned long long length);  // 14128bbf0

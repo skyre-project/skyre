@@ -33,17 +33,17 @@ extern "C" long long sub_141278020(long long* object /* src: GUESS (low) */, lon
     unsigned long long size = usedBytes / 0x30 + 1;
     unsigned long long oldCapacity = (object[2] - oldBegin) / 0x30;
     unsigned long long halfCapacity = oldCapacity >> 1;
-    unsigned long long v12;
+    unsigned long long newCapacity;
     if (oldCapacity <= 0x555555555555555ULL - halfCapacity) {
-        v12 = halfCapacity + oldCapacity;
-        if (v12 < size)
-            v12 = size;
+        newCapacity = halfCapacity + oldCapacity;
+        if (newCapacity < size)
+            newCapacity = size;
     } else {
-        v12 = size;
+        newCapacity = size;
     }
-    long long items = (long long)g_bnet_ModDetails_dtor_pItem(0x30 * v12);
+    long long items = (long long)g_bnet_ModDetails_dtor_pItem(0x30 * newCapacity);
     long long insertOffset = 0x30 * insertIndex;
-    long long v20 = items + insertOffset + 0x30;
+    long long insertedEnd = items + insertOffset + 0x30;
     Elem30* e = (Elem30*)(items + insertOffset);
     e->fa = s->fa;
     if (s->fa)
@@ -51,25 +51,25 @@ extern "C" long long sub_141278020(long long* object /* src: GUESS (low) */, lon
     e->fb = s->fb;
     if (s->fb)
         e->b = s->b;
-    long long v21;
+    long long insertedBegin;
     try {
         e->c = s->c;
         e->d = s->d;
-        v21 = items + insertOffset;
+        insertedBegin = items + insertOffset;
         long long oldEnd = object[1];
         long long savedBegin = *object;
         if (place == oldEnd) {
             std_Uninitialized_move_0x30((void*)savedBegin, (void*)oldEnd, (void*)items, object);
         } else {
             std_Uninitialized_move_0x30((void*)savedBegin, (void*)place, (void*)items, object);
-            v21 = items;
-            std_Uninitialized_move_0x30((void*)place, (void*)object[1], (void*)v20, object);
+            insertedBegin = items;
+            std_Uninitialized_move_0x30((void*)place, (void*)object[1], (void*)insertedEnd, object);
         }
     } catch (...) {
-        std_Destroy_range_7abb0(object, (void*)v21, (void*)v20);
+        std_Destroy_range_7abb0(object, (void*)insertedBegin, (void*)insertedEnd);
         sub_14127acf0((char*)object, (char*)items);
         throw;
     }
-    std_vector_Change_array_7aaf0(object, (void*)items, (void*)size, (void*)v12);
+    std_vector_Change_array_7aaf0(object, (void*)items, (void*)size, (void*)newCapacity);
     return insertOffset + *object;
 }

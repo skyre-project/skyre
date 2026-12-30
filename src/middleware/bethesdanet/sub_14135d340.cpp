@@ -12,10 +12,10 @@ struct MoveGuard {
 };
 }
 
-extern "C" void** sub_14135d340(void** self, long long* a2) {
-    MoveGuard g = {a2};
-    long long v = *a2;
-    *a2 = 0;
+extern "C" void** sub_14135d340(void** self, long long* source /* src: GUESS (high) */) {
+    MoveGuard g = {source};
+    long long v = *source;
+    *source = 0;
     *self = (void*)v;
     self[1] = (void*)bnet_DeleteObject_09e30;
     return self;

@@ -48,8 +48,9 @@ struct Obj;
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" bool GASValue_ToBool(char* p1, GASEnvironment* environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, GASEnvironment* environment);  // 140d0dde0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dd8b90(GFxButtonCharacter* self) {
     char result = ((char (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetVisible)((char*)self);
     if (!result)
@@ -67,9 +68,9 @@ extern "C" char sub_140dd8b90(GFxButtonCharacter* self) {
     ++constStringNode->unk10;
     char memberFound = (*(char (**)(char*, char*, unsigned long long**, char*))((Struct_140dd8b90_objectPtr*)unkA8->objectPtr)->unk58)(
         (char*)&unkA8->objectPtr, (char*)&environment->StringContext_pContext, (unsigned long long**)&constStringNode, buffer);
-    Struct_140dd8b90_v7* v7 = (Struct_140dd8b90_v7*)constStringNode;
-    if (--v7->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v7);
+    Struct_140dd8b90_v7* nodeRef = (Struct_140dd8b90_v7*)constStringNode;
+    if (--nodeRef->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)nodeRef);
     if (memberFound && buffer[0] && buffer[0] != 0xA) {
         char isEnabled = GASValue_ToBool(buffer, environment);
         GASValue_dtor(buffer);

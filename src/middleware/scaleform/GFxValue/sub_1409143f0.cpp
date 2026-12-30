@@ -55,7 +55,7 @@ extern "C" void* DAT_143230778;
 extern "C" void* ExtraDataList_GetOwner(void* self);  // 140164570
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool PlayerCharacter_IsFriendAnOwner(void** self, char* form, int minCount);  // 14075b130
-extern "C" unsigned int ItemList_Item_GetFilterFlag(char* a1);  // 140915090
+extern "C" unsigned int ItemList_Item_GetFilterFlag(char* entry);  // 140915090
 extern "C" bool sub_140940f40(char* a);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -80,6 +80,7 @@ struct Rel {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS (medium) */, Struct_1409143f0_a2* handle /* src: GUESS (medium) */) {
     unsigned cnt = itemArray->unk10;
     if (cnt) {
@@ -89,10 +90,10 @@ extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS 
             do {
                 {
                     bool isStealing = false;
-                    char* v21 = 0;
-                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handle, &v21);
-                    Rel g(v21);
-                    TESObjectREFR* refr = (TESObjectREFR*)v21;
+                    char* smartRef = 0;
+                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handle, &smartRef);
+                    Rel g(smartRef);
+                    TESObjectREFR* refr = (TESObjectREFR*)smartRef;
                     if (refr) {
                         TESObjectREFR* actorReference = 0;
                         if ((char)refr->formType == 0x3e)
@@ -116,9 +117,9 @@ extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS 
                                     void* owner = 0;
                                     bool ok = false;
                                     if (extraLists) {
-                                        char* v14 = (char*)extraLists->unk00;
-                                        if (v14) {
-                                            owner = ExtraDataList_GetOwner(v14);
+                                        char* extraList = (char*)extraLists->unk00;
+                                        if (extraList) {
+                                            owner = ExtraDataList_GetOwner(extraList);
                                             if (owner)
                                                 ok = true;
                                         }

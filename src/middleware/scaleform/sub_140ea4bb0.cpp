@@ -20,8 +20,8 @@ struct Struct_140ea4bb0_a1 {
 static_assert(sizeof(Struct_140ea4bb0_a1) == 0x8, "Struct_140ea4bb0_a1 layout");
 }
 
-extern "C" uint64_t sub_140ea4bb0(Struct_140ea4bb0_a1* a1) {
-    *(uint64_t*)((Struct_140ea4bb0_a1_2*)a1)->unk04 = 0x3F800000ULL;
-    a1->unk00 = 0;
+extern "C" uint64_t sub_140ea4bb0(Struct_140ea4bb0_a1* stateBlock /* src: GUESS (low) */) {
+    *(uint64_t*)((Struct_140ea4bb0_a1_2*)stateBlock)->unk04 = 0x3F800000ULL;
+    stateBlock->unk00 = 0;
     return 0;
 }

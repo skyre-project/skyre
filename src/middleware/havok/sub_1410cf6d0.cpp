@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1410cf6d0_stream) == 0x20, "Struct_1410cf6d0_stream 
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void* bhkConstraintManager_GetInfo(int a1);  // 1410cf960
+extern "C" void* bhkConstraintManager_GetInfo(int cinfoType);  // 1410cf960
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 
 namespace {
@@ -41,14 +41,14 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_1410cf6d0(Struct_1410cf6d0_a1* a1, char* newChild /* src: GUESS (medium) */) {
+extern "C" void sub_1410cf6d0(Struct_1410cf6d0_a1* saveCtx /* src: GUESS (medium) */, char* newChild /* src: GUESS (medium) */) {
     TagScope scope(0x32);
     int id = (*(int (**)(void*))(*(char**)newChild + 0x58))(newChild);
     char* wrapper = (char*)bhkConstraintManager_GetInfo(id);
     hkConstraintCinfo_SetData(wrapper, newChild);
-    Struct_1410cf6d0_stream* stream = (Struct_1410cf6d0_stream*)a1->unk2A0;
+    Struct_1410cf6d0_stream* stream = (Struct_1410cf6d0_stream*)saveCtx->unk2A0;
     int elemSize = 4;
     stream->unk08 += (((int (*)(void*, int*, int, int*, int))stream->unk18))(stream, &id, 4, &elemSize, 1);
-    (*(void (**)(void*, char*))(*(char**)wrapper + 0x18))(wrapper, (char*)a1);
+    (*(void (**)(void*, char*))(*(char**)wrapper + 0x18))(wrapper, (char*)saveCtx);
     (*(void (**)(void*, int))(*(char**)wrapper + 0x00))(wrapper, 1);
 }

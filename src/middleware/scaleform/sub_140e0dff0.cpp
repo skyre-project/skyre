@@ -35,6 +35,7 @@ struct OutRec {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e0dff0(GFxLoadProcess* object /* src: GUESS (low) */, unsigned* pa) {
     Struct_140d271d0* unk3E8 = (Struct_140d271d0*)(char*)object->pAltStream;
     if (!unk3E8)
@@ -71,21 +72,21 @@ extern "C" long long sub_140e0dff0(GFxLoadProcess* object /* src: GUESS (low) */
     unsigned edi = (unsigned char)unk60[secondPosition];
     unsigned ebx = (unsigned char)unk60[secondPosition + 1];
     unk3E8->unk4C = secondPosition + 2;
-    unsigned long long v17;
-    GString_ctor_fc9d0(&v17);
-    GFxStream_ReadStringWithLength_79810(unk3E8, &v17);
+    unsigned long long fileString;
+    GString_ctor_fc9d0(&fileString);
+    GFxStream_ReadStringWithLength_79810(unk3E8, &fileString);
     GFxLogBase_LogParse_634c0(unk3E8, str_DefineExternalGradientImageTagInfo, (int)*pa, (int)ebp, (int)r15w,
-                              (void*)((v17 & 0xFFFFFFFFFFFFFFFCull) + 0xC), (int)((ebx << 8) | edi));
-    unsigned v16 = ebp;
+                              (void*)((fileString & 0xFFFFFFFFFFFFFFFCull) + 0xC), (int)((ebx << 8) | edi));
+    unsigned resourceId = ebp;
     OutRec r;
-    GFx_AddImageFileResource(&r, object, &v16, (const char*)((v17 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
+    GFx_AddImageFileResource(&r, object, &resourceId, (const char*)((fileString & 0xFFFFFFFFFFFFFFFCull) + 0xC),
                              str_Empty_19, r15w, 0, 0, 1);
     if (!r.ok && r.p)
         GFxResource_Release_07fb0((void**)r.p);
-    long result = _InterlockedExchangeAdd((volatile long*)&((Struct_140e0dff0_xFFFFFFFFFFFFFFFCull*)(v17 & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1);
+    long result = _InterlockedExchangeAdd((volatile long*)&((Struct_140e0dff0_xFFFFFFFFFFFFFFFCull*)(fileString & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1);
     if (result == 1) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(v17 & 0xFFFFFFFFFFFFFFFCull));
+        return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(fileString & 0xFFFFFFFFFFFFFFFCull));
     }
     return (unsigned)result;
 }

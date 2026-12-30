@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_140d11540_a1) == 0x10, "Struct_140d11540_a1 layout")
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d11540(Struct_140d11540_a1* a1) {
-    size_t n = a1->unk08;
-    void** p = (void**)(a1->unk00) + (n - 1);
+extern "C" void sub_140d11540(Struct_140d11540_a1* refArray /* src: GUESS (high) */) {
+    size_t n = refArray->unk08;
+    void** p = (void**)(refArray->unk00) + (n - 1);
     for (; n; --n) {
         Struct_140d11540_o* o = (Struct_140d11540_o*)*p;
         if (o) {
@@ -39,5 +39,5 @@ extern "C" void sub_140d11540(Struct_140d11540_a1* a1) {
         p--;
     }
     // the block of the array itself goes back to the heap
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->unk00);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, refArray->unk00);
 }

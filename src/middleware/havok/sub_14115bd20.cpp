@@ -67,7 +67,7 @@ struct RayCastCollectorStack {
 };
 }  // namespace
 
-extern "C" void sub_14115bd20(void* object /* src: GUESS (low) */, Struct_14115bd20_a2* start /* src: GUESS (medium) */, char* a3, hkpFixedBufferRayHitCollector* rayHitCollector) {
+extern "C" void sub_14115bd20(void* object /* src: GUESS (low) */, Struct_14115bd20_a2* start /* src: GUESS (medium) */, char* outputBuf /* src: GUESS (medium) */, hkpFixedBufferRayHitCollector* rayHitCollector) {
     if (!object)
         return;
 
@@ -82,14 +82,14 @@ extern "C" void sub_14115bd20(void* object /* src: GUESS (low) */, Struct_14115b
     collector.hit = 0;
     collector.collidable0 = unk30;
     collector.collidable1 = unk30;
-    collector.output = a3;
+    collector.output = outputBuf;
     collector.filterInfo = unk24;
     collector.input1 = start;
     collector.input0 = start;
 
     Struct_14115bd20_v7* copy = 0;
     if (start->unk20)
-        copy = (Struct_14115bd20_v7*)a3;
+        copy = (Struct_14115bd20_v7*)outputBuf;
     if (copy)
         collector.shapeKeyPtr = &copy->unk20;
     else

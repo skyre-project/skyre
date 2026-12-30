@@ -21,13 +21,13 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" long long crt_Query_perf_frequency();  // 1415a6eea
 extern "C" long long crt_Query_perf_counter();  // 1415a6ee4
 
-// Checks whether the perf-counter time in nanoseconds is below the stored deadline at a1+8, gated by config flags.
-extern "C" bool sub_14143c6e0(Struct_14143c6e0_a1* a1) {
+// Checks whether the perf-counter time in nanoseconds is below the stored deadline at deadline+8, gated by config flags.
+extern "C" bool sub_14143c6e0(Struct_14143c6e0_a1* deadline /* src: GUESS (medium) */) {
     Struct_14143c6e0_g* g = (Struct_14143c6e0_g*)*(char**)((char*)bnet_GetGlobalContext() + 0x1a70);
-    if (!*(char*)&g->unkB659 || !((char*)a1)[1])
+    if (!*(char*)&g->unkB659 || !((char*)deadline)[1])
         return 0;
     long long freq = crt_Query_perf_frequency();
     long long cnt = crt_Query_perf_counter();
     long long r = 0x3B9ACA00LL * (cnt / freq) + 0x3B9ACA00LL * (cnt % freq) / freq;
-    return r < a1->unk08;
+    return r < deadline->unk08;
 }

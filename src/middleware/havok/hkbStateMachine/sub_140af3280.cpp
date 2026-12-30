@@ -45,6 +45,7 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void* hkStringPtr_assign_a7820(void* self, unsigned long long* p);  // 140aa7820
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140af3280(hkbStateMachine* self, hkbBehaviorGraph* rootBehavior /* name src: FO4_PDB */ /* src: FO4_PDB */, Struct_140af3280_a3* internalState) {
     long long n = self->activeTransitions.size;
     if (n > 0) {
@@ -64,17 +65,17 @@ extern "C" void sub_140af3280(hkbStateMachine* self, hkbBehaviorGraph* rootBehav
                     *(char**)nodeInternalStateInfo = hkbNodeInternalStateInfo_vftable;
                     hkStringPtr_ctor_a76c0((char*)&nodeInternalStateInfo->name);
                     nodeInternalStateInfo->internalState = nullptr;
-                    char* v12 = *(char* volatile*)&nodeInternalStateInfo->internalState;
-                    if (v12 && v12 != heldState)
-                        hkReferencedObject_RemoveReference((RefObj*)v12);
+                    char* previousHeld = *(char* volatile*)&nodeInternalStateInfo->internalState;
+                    if (previousHeld && previousHeld != heldState)
+                        hkReferencedObject_RemoveReference((RefObj*)previousHeld);
                     *(char**)&nodeInternalStateInfo->internalState = heldState;
-                    char* v13 = oldState;
+                    char* nodeKey = oldState;
                     if (oldState[0x42] == 2)
-                        v13 = hkbBehaviorGraph_getNodeClone_ce660((char*)rootBehavior, oldState);
-                    char* v14 = (char*)&((Struct_140acbb50_unk00_el*)(*(char**)rootBehavior->activeNodes))[(long long)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)rootBehavior->activeNodeTemplateToIndexMap.unk00, v13, 0)];
-                    hkString_memCpy((char*)&nodeInternalStateInfo->syncInfo, v14, (char*)0x50);
+                        nodeKey = hkbBehaviorGraph_getNodeClone_ce660((char*)rootBehavior, oldState);
+                    char* nodeTemplate = (char*)&((Struct_140acbb50_unk00_el*)(*(char**)rootBehavior->activeNodes))[(long long)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)rootBehavior->activeNodeTemplateToIndexMap.unk00, nodeKey, 0)];
+                    hkString_memCpy((char*)&nodeInternalStateInfo->syncInfo, nodeTemplate, (char*)0x50);
                     *(unsigned char*)&nodeInternalStateInfo->syncInfo.isMirrored = 0;
-                    *(unsigned char*)&nodeInternalStateInfo->hasActivateBeenCalled = v14[0x88];
+                    *(unsigned char*)&nodeInternalStateInfo->hasActivateBeenCalled = nodeTemplate[0x88];
                     hkStringPtr_assign_a7820(&nodeInternalStateInfo->name, (unsigned long long*)(oldState + 0x38));
                     ((Struct_140af3280_unk10*)((char*)internalState->unk10 + offset))->unk08 = (char*)nodeInternalStateInfo;
                 }

@@ -5,15 +5,15 @@ extern "C" char DAT_141ad1bc0[];
 extern "C" char DAT_141ad1be8[];
 extern "C" void* (*DAT_143356368)(unsigned long long);
 
-extern "C" unsigned long long* sub_141280660(unsigned long long* a1) {
+extern "C" unsigned long long* sub_141280660(unsigned long long* source /* src: GUESS (medium) */) {
     unsigned long long* result = (unsigned long long*)g_bnet_ModDetails_dtor_pItem(0x18);
     result[0] = (unsigned long long)bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne;
     result[1] = 0;
     result[2] = 0;
-    result[1] = a1[0];
-    result[2] = a1[1];
-    a1[0] = 0;
-    a1[1] = 0;
+    result[1] = source[0];
+    result[2] = source[1];
+    source[0] = 0;
+    source[1] = 0;
     result[0] = (unsigned long long)bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne_2;
     return result;
 }

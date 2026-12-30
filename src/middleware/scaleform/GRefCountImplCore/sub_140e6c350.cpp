@@ -9,13 +9,13 @@ extern "C" char DAT_141a3fce8[];
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GImageInfoBaseImpl_dtor(void* p);  // 140e6c390
 // Derived-class dtor: reset vptrs, release member at +0x28 if set, chain to base dtor.
-extern "C" void sub_140e6c350(GImageInfo* a1) {
-    ((void**)a1)[0] = GImageInfo_vftable;
-    a1->__vftable_GTexture_ChangeHandler = GImageInfo_vftable_GTexture_ChangeHandler;
-    Opaque_140e6c350_v* v = (Opaque_140e6c350_v*)(*(void**)&a1->pImage);
+extern "C" void sub_140e6c350(GImageInfo* imageInfo /* src: GUESS (medium) */) {
+    ((void**)imageInfo)[0] = GImageInfo_vftable;
+    imageInfo->__vftable_GTexture_ChangeHandler = GImageInfo_vftable_GTexture_ChangeHandler;
+    Opaque_140e6c350_v* v = (Opaque_140e6c350_v*)(*(void**)&imageInfo->pImage);
     if (v)
         GRefCountNTSImpl_Release(v);
-    GImageInfoBaseImpl_dtor(a1);
+    GImageInfoBaseImpl_dtor(imageInfo);
 }
 
 #pragma comment(linker, "/include:sub_140e6c390")

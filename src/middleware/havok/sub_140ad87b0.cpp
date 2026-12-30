@@ -25,6 +25,7 @@ struct OutRec {
 }
 
 struct Opaque_140ad87b0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140ad87b0(Struct_140ad84b0** output /* src: GUESS (medium) */, Struct_140bb8930* skeleton /* src: GUESS (medium) */, Opaque_140ad87b0_a3* transforms /* src: GUESS (medium) */) {
     Struct_140ad84b0* track = *output;
     int unk32;
@@ -32,13 +33,13 @@ extern "C" void* sub_140ad87b0(Struct_140ad84b0** output /* src: GUESS (medium) 
         unk32 = 0;
     else
         unk32 = (short)track->unk32;
-    char* v6 = (char*)track + (short)track->unk34;
+    char* poseLocal = (char*)track + (short)track->unk34;
     volatile int boneCount = unk32 + 1;
     OutRec o;
     o.lo = (unk32 + 0x20) >> 5;
-    o.p = (char*)ARRAY_ELEMENT(Struct_hkbBehaviorGraph_rootGenerator_el_2, v6, unk32);
+    o.p = (char*)ARRAY_ELEMENT(Struct_hkbBehaviorGraph_rootGenerator_el_2, poseLocal, unk32);
     o.ctl = o.lo | 0x80000000;
-    void* result = hkbLodUtils_initPoseFromPartialPoseLocal(v6, unk32, skeleton, &o, transforms);
+    void* result = hkbLodUtils_initPoseFromPartialPoseLocal(poseLocal, unk32, skeleton, &o, transforms);
     o.lo = 0;
     if (o.ctl >= 0)
         return ((void* (*)(hkMemoryAllocator*, char*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, o.p, (unsigned)(o.ctl & 0x3fffffff) << 2);

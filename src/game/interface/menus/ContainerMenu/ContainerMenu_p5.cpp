@@ -118,7 +118,7 @@ static_assert(sizeof(Struct_140911cb0_a1) == 0x30, "Struct_140911cb0_a1 layout")
 }
 extern "C" void ControlMap_MapEvents(void* self, InputEvent* events);
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, void* tag, void* obj);
-extern "C" char** ButtonEvent_Init(char* self, int a2, int a3, float a4, float a5);
+extern "C" char** ButtonEvent_Init(char* self, int deviceType, int buttonCode, float a4, float a5);
 extern "C" void BSFixedString_Release(void* str);
 extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* self, void* fxResponseArgs);
 extern "C" char vtbl_141935110[];

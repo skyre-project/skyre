@@ -22,16 +22,16 @@ struct Pair16 {
 };
 }
 
-extern "C" long long sub_1412d89f0(void** a1, long long a2, long long a3) {
+extern "C" long long sub_1412d89f0(void** sharedRef /* src: GUESS (medium) */, long long a2, long long contentType /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
     Pair16 v = {0, 0};
-    Struct_1412d89f0_r* r = (Struct_1412d89f0_r*)a1[1];
+    Struct_1412d89f0_r* r = (Struct_1412d89f0_r*)sharedRef[1];
     if (r) {
         _InterlockedIncrement((volatile long*)&r->unk08);
-        r = (Struct_1412d89f0_r*)a1[1];
+        r = (Struct_1412d89f0_r*)sharedRef[1];
     }
-    void* first = *a1;
+    void* first = *sharedRef;
     v.y = r;
     v.x = first;
-    return bnet_Mods_GetContentRequest_ctor_57780(obj, &v, a2, a3);
+    return bnet_Mods_GetContentRequest_ctor_57780(obj, &v, a2, contentType);
 }

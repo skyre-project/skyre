@@ -6,8 +6,8 @@
 
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" __int64 sub_140c6ae50(unsigned int a1) {
+extern "C" __int64 sub_140c6ae50(unsigned int byteSize /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    return (__int64)obj->blockAlloc(a1);
+    return (__int64)obj->blockAlloc(byteSize);
 }

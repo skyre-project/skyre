@@ -8,10 +8,10 @@ extern "C" void GMutex_Lock(char* self);  // 140e14600
 extern "C" void GWaitConditionImpl_NotifyAll(char** self);  // 140e14720
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 
-extern "C" void sub_140d81780(GFxMovieBindProcess* a1, bool a2) {
-    GFxMovieDefImpl__BindTaskData* rdi = a1->pBindData;
+extern "C" void sub_140d81780(GFxMovieBindProcess* bindProcess /* src: GUESS (medium) */, bool cancelOnly /* src: GUESS (medium) */) {
+    GFxMovieDefImpl__BindTaskData* rdi = bindProcess->pBindData;
     if (!rdi) return;
-    if (a2) {
+    if (cancelOnly) {
         rdi->BindingCanceled = 1;
         return;
     }

@@ -8,23 +8,23 @@ extern "C" void* bnet_GameAccountLoginOperation_ctor(void*, void*, long long, lo
 extern "C" void* bnet_DeleteObject_1d6f0(void* p);  // 14131d6f0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_14131c450(void** a1, long long* a2, long long* a3, long long* a4, long long* a5, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" void* sub_14131c450(void** out /* src: GUESS (medium) */, long long* sharedSession /* src: GUESS (medium) */, long long* serviceRef /* src: GUESS (medium) */, long long* accountRef /* src: GUESS (medium) */, long long* parentRef /* src: GUESS (medium) */, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x1b8);
     long long session[2];
-    long long controlBlock = a2[1];
+    long long controlBlock = sharedSession[1];
     session[0] = 0;
     session[1] = 0;
-    long long r11 = *a5;
+    long long r11 = *parentRef;
     long long ownerBase = r11 ? r11 + 8 : 0;
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a2[1];
+        controlBlock = sharedSession[1];
     }
-    long long r9 = *a4;
-    long long r8 = *a3;
-    session[0] = *a2;
+    long long r9 = *accountRef;
+    long long r8 = *serviceRef;
+    session[0] = *sharedSession;
     session[1] = controlBlock;
-    a1[0] = bnet_GameAccountLoginOperation_ctor(obj, session, r8, r9, ownerBase, list, callback);
-    a1[1] = (void*)bnet_DeleteObject_1d6f0;
-    return a1;
+    out[0] = bnet_GameAccountLoginOperation_ctor(obj, session, r8, r9, ownerBase, list, callback);
+    out[1] = (void*)bnet_DeleteObject_1d6f0;
+    return out;
 }

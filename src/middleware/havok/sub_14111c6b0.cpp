@@ -71,9 +71,9 @@ extern "C" void sub_14111c6b0(Struct_14111b210* tolerances, long long* hull, cli
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &tmp, 0x10);
                     count = tmp.count;
                 }
-                char* v17 = (char*)ARRAY_ELEMENT(Struct_14111c6b0_data_el, tmp.data, count);
-                if (v17) {
-                    *(Oword*)v17 = *(Oword*)(offset + data);
+                char* neighbourSlot = (char*)ARRAY_ELEMENT(Struct_14111c6b0_data_el, tmp.data, count);
+                if (neighbourSlot) {
+                    *(Oword*)neighbourSlot = *(Oword*)(offset + data);
                     count = tmp.count;
                 }
                 ++count;

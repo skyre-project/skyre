@@ -6,11 +6,11 @@
 extern "C" void hkbModifierWrapper_ctor_07300(void* self);  // 140b07300
 extern "C" char DAT_1419df960[];
 
-extern "C" void* sub_140b074f0(hkbDelayedModifier* a1) {
-    hkbModifierWrapper_ctor_07300(a1);
-    (*(void**)a1) = hkbDelayedModifier_vftable;
-    *(unsigned long long*)&a1->delaySeconds = 0;
-    a1->secondsElapsed = 0;
-    a1->isActive = 0;
-    return a1;
+extern "C" void* sub_140b074f0(hkbDelayedModifier* self /* src: GUESS (high) */) {
+    hkbModifierWrapper_ctor_07300(self);
+    (*(void**)self) = hkbDelayedModifier_vftable;
+    *(unsigned long long*)&self->delaySeconds = 0;
+    self->secondsElapsed = 0;
+    self->isActive = 0;
+    return self;
 }

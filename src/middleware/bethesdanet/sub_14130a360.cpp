@@ -16,9 +16,9 @@ extern "C" char DAT_141ae87c8[];
 extern "C" char DAT_141ae87c0[];
 extern "C" void bnet_CriticalSection_dtor(void* cs);  // 1412ed480: DeleteCriticalSection thunk
 
-extern "C" unsigned int sub_14130a360(Struct_14130a360_a1* a1) {
-    a1->unk00 = bnet_impl_SharedMutex_vftable;
-    bnet_CriticalSection_dtor(&a1->unk10);  // the critical section at +0x10 (retail: add rcx,0x10); was called with no argument
-    a1->unk00 = bnet_impl_RefCount_vftable;
-    return a1->unk08;
+extern "C" unsigned int sub_14130a360(Struct_14130a360_a1* self /* src: GUESS (medium) */) {
+    self->unk00 = bnet_impl_SharedMutex_vftable;
+    bnet_CriticalSection_dtor(&self->unk10);  // the critical section at +0x10 (retail: add rcx,0x10); was called with no argument
+    self->unk00 = bnet_impl_RefCount_vftable;
+    return self->unk08;
 }

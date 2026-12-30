@@ -98,22 +98,22 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void** GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
 extern "C" GASActionBuffer* GASActionBuffer_ctor(char* self, void** stringContext, char* pbufferData);  // 140d1c1c0
 extern "C" int sub_140d1edf0(void* keyEvent);
-extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** a3);  // 140d27890
+extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** baseRef);  // 140d27890
 extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int kind);  // 140d4aca0
 extern "C" __int64 GFxSprite_AddActionBuffer(char* self, char* actionBuffer, int prio);  // 140d5b920
 extern "C" void GFxButtonCharacter_RecreateCharacters(GFxButtonCharacter* a1);  // 140dda760
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* keyEvent /* src: GUESS (medium) */) {
-    uint16_t flags96 = a1->Flags;
+extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src: GUESS (medium) */, GFxEventId* keyEvent /* src: GUESS (medium) */) {
+    uint16_t flags96 = buttonCharacter->Flags;
     if ((flags96 & 0x100) != 0)
         return 0;
-    if (a1->Depth < -1)
+    if (buttonCharacter->Depth < -1)
         return 0;
     if (((uint8_t)(flags96 >> 4) & 1) != 0)
         return 0;
-    uint32_t flagsE8 = *(uint32_t*)&a1->unkE8;
+    uint32_t flagsE8 = *(uint32_t*)&buttonCharacter->unkE8;
     if (((uint8_t)(flagsE8 >> 4) & 1) == 0)
         return 0;
 
@@ -123,18 +123,18 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* keyEve
         switch (evType) {
         case 0x400:
         case 0x8000:
-            a1->unk140 = 1;
+            buttonCharacter->unk140 = 1;
             break;
         case 0x800:
         case 0x2000:
-            a1->unk140 = 2;
+            buttonCharacter->unk140 = 2;
             break;
         case 0x1000:
         case 0x4000:
-            a1->unk140 = 0;
+            buttonCharacter->unk140 = 0;
             break;
         case 0x10000:
-            a1->unk140 = ((~(flagsE8 >> 13)) & 1u) * 2u;
+            buttonCharacter->unk140 = ((~(flagsE8 >> 13)) & 1u) * 2u;
             break;
         case 0x20000:
             break;
@@ -163,12 +163,12 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* keyEve
             keyCode = sub_140d1edf0(keyEvent);
         }
 
-        GFxButtonCharacter_RecreateCharacters(a1);
-        Struct_140dd8cb0_parent* parent = (Struct_140dd8cb0_parent*)a1->pParent;
+        GFxButtonCharacter_RecreateCharacters(buttonCharacter);
+        Struct_140dd8cb0_parent* parent = (Struct_140dd8cb0_parent*)buttonCharacter->pParent;
         if (parent) {
             void** target = GASObjectInterface_ToSprite_14810((void**)&parent->unk98);
             if (target) {
-                ActionArray* arr = (ActionArray*)a1->unk110;
+                ActionArray* arr = (ActionArray*)buttonCharacter->unk110;
                 uint32_t idx = 0;
                 if (arr->size > 0) {
                     do {
@@ -176,11 +176,11 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* keyEve
                         int eflags = entry->flags;
                         if ((eflags & mask) != 0 || (keyCode > 0 && ((eflags >> 9) & 0x7F) == keyCode)) {
                             Struct_140dd8cb0_ctx* ctx = (Struct_140dd8cb0_ctx*)(*(char* (**)(void*))(*(char**)target + 0xE0))(target);
-                            arr = (ActionArray*)a1->unk110;
+                            arr = (ActionArray*)buttonCharacter->unk110;
                             uint64_t itemCount = arr->data[idx].count;
                             if (itemCount != 0) {
                                 for (uint64_t j = 0; j < itemCount; ++j) {
-                                    arr = (ActionArray*)a1->unk110;
+                                    arr = (ActionArray*)buttonCharacter->unk110;
                                     Struct_140dd8cb0_item* item = (Struct_140dd8cb0_item*)arr->data[idx].items[j];
                                     if (item->unk18 >= 1 && *(uint8_t*)item->unk10 != 0) {
                                         Struct_140dd8cb0_heapContainer* heapContainer = (Struct_140dd8cb0_heapContainer*)ctx->unkF0;
@@ -188,7 +188,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* keyEve
                                         char* mem = (*(char* (**)(void*, uint64_t, uint64_t))(*(char**)allocObj + 0x50))(allocObj, 0x40, 0);
                                         char* constructed = nullptr;
                                         if (mem) {
-                                            arr = (ActionArray*)a1->unk110;
+                                            arr = (ActionArray*)buttonCharacter->unk110;
                                             constructed = (char*)GASActionBuffer_ctor(mem, (void**)&ctx->unkF0, arr->data[idx].items[j]);
                                         }
                                         GFxSprite_AddActionBuffer((char*)target, constructed, 4);
@@ -199,7 +199,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* keyEve
                                 handled = true;
                             }
                         }
-                        arr = (ActionArray*)a1->unk110;
+                        arr = (ActionArray*)buttonCharacter->unk110;
                         ++idx;
                     } while ((uint64_t)idx < arr->size);
                 }
@@ -207,7 +207,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* keyEve
         }
     }
 
-    Struct_140dd8cb0_root* root = (Struct_140dd8cb0_root*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetASEnvironment_1C)((char*)a1);
+    Struct_140dd8cb0_root* root = (Struct_140dd8cb0_root*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
     if (root) {
         char** envPtr = (char**)&root->unkF0;
         unsigned long long strObj = 0;
@@ -216,19 +216,19 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* keyEve
         if (strPtr->unk18 > 0) {
             char localBuf[40];
             localBuf[0] = 0;
-            void* subObj = &a1->unk98;
+            void* subObj = &buttonCharacter->unk98;
             if ((*(uint8_t (**)(void*, char**, unsigned long long*, char*))(*(char**)subObj + 0x58))(subObj, envPtr, &strObj, localBuf)) {
                 handled = true;
-                Struct_140dd8cb0_mgr* mgr = (Struct_140dd8cb0_mgr*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetMovieRoot)((char*)a1);
+                Struct_140dd8cb0_mgr* mgr = (Struct_140dd8cb0_mgr*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)((char*)buttonCharacter);
                 Struct_140d4aca0* qentry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&mgr->unk2510, 4);
                 if (qentry) {
                     __m128i evCopy = _mm_loadu_si128((const __m128i*)keyEvent);
                     qentry->unk08 = 2;
-                    a1->RefCount += 1;
+                    buttonCharacter->RefCount += 1;
                     void* old10 = qentry->unk10;
                     if (old10)
                         GRefCountNTSImpl_Release(old10);
-                    qentry->unk10 = a1;
+                    qentry->unk10 = buttonCharacter;
                     void* old18 = qentry->unk18;
                     if (old18)
                         GRefCountNTSImpl_Release(old18);

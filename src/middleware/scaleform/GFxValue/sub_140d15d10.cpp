@@ -59,7 +59,7 @@ struct Struct_relink_node_x58_b {
     long long unk08;  // 08
 };
 }
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, long long p2);  // 140d10210
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* pair, long long ctx);  // 140d15c20
 
 namespace {
@@ -80,12 +80,12 @@ __forceinline void relink_node(char* n, long long a2) {
 }
 }
 
-extern "C" void sub_140d15d10(void* a1, long long a2) {
-    GVClass_141a288b0* p = (GVClass_141a288b0*)a1;
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)a1, a2);
+extern "C" void sub_140d15d10(void* owner /* src: GUESS (high) */, long long collector /* src: GUESS (high) */) {
+    GVClass_141a288b0* p = (GVClass_141a288b0*)owner;
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)owner, collector);
     char* n4 = (char*)p->unk68;
-    if (n4) relink_node(n4, a2);
+    if (n4) relink_node(n4, collector);
     char* n7 = (char*)p->unk70;
-    if (n7) relink_node(n7, a2);
-    GASFunctionRefBase_ForEachChild_GC_15c20(&p->unk80, a2);
+    if (n7) relink_node(n7, collector);
+    GASFunctionRefBase_ForEachChild_GC_15c20(&p->unk80, collector);
 }

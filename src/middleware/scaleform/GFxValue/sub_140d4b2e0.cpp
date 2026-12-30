@@ -34,7 +34,7 @@ extern "C" char GAS_InvokeParsed_26aa0(long long a, long long b, long long c, lo
 extern "C" void GRefCountNTSImpl_Release(long long a);  // 140cf3270
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140d4b2e0(GFxMovieRoot* self, long long pmethodName, GFxMovieRoot__InvokeAliasInfo* alias, GASValue* presult, const char* methodArgFmt, long long a6) {
+extern "C" char sub_140d4b2e0(GFxMovieRoot* self, long long pmethodName, GFxMovieRoot__InvokeAliasInfo* alias, GASValue* presult, const char* methodArgFmt, long long invokeFlags /* src: GUESS (medium) */) {
     if (!self->pLevel0Movie)
         return 0;
     Struct_140d4b180* unk00 = (Struct_140d4b180*)alias->ThisObject;
@@ -62,7 +62,7 @@ extern "C" char sub_140d4b2e0(GFxMovieRoot* self, long long pmethodName, GFxMovi
     long long environment = ((long long (*)(char*))obj->vtbl->vf1C)((char*)obj);
     unsigned char buffer[32];
     GASValue_ctor_0baa0(buffer, (long long*)alias + 2);
-    char result = GAS_InvokeParsed_26aa0((long long)buffer, (long long)presult, (long long)unk20, environment, (long long)methodArgFmt, a6, pmethodName);
+    char result = GAS_InvokeParsed_26aa0((long long)buffer, (long long)presult, (long long)unk20, environment, (long long)methodArgFmt, invokeFlags, pmethodName);
     GASValue_dtor((char*)buffer);
     if (character)
         GRefCountNTSImpl_Release((long long)character);

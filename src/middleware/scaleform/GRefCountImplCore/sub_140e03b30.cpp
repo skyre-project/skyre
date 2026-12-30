@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140e03b30_s) == 0x10, "Struct_140e03b30_s layout");
 extern "C" void GFxResource_AddRef_077d0(void** self);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
-extern "C" void* sub_140e03b30(Struct_140e03b30_d* a1, Struct_140e03b30_s* a2) {
-    Struct_140e03b30_d* d = a1;
-    Struct_140e03b30_s* s = a2;
+extern "C" void* sub_140e03b30(Struct_140e03b30_d* destHandle /* src: GUESS (medium) */, Struct_140e03b30_s* srcHandle /* src: GUESS (medium) */) {
+    Struct_140e03b30_d* d = destHandle;
+    Struct_140e03b30_s* s = srcHandle;
     if (s->unk00 == 0) {
         void* v = s->unk08;
         if (v)
@@ -38,5 +38,5 @@ extern "C" void* sub_140e03b30(Struct_140e03b30_d* a1, Struct_140e03b30_s* a2) {
     }
     d->unk00 = s->unk00;
     d->unk08 = s->unk08;
-    return a1;
+    return destHandle;
 }

@@ -72,10 +72,10 @@ static __forceinline void ConstructEntry(Struct_140dcc410_entry* dst, long long 
 }
 }
 
-extern "C" void sub_140dcc410(Struct_140dcc410_set* set /* src: GUESS (high) */, long long a2 /* src: GUESS (low) */,
+extern "C" void sub_140dcc410(Struct_140dcc410_set* set /* src: GUESS (high) */, long long keySeed /* src: GUESS (low) */,
                               Struct_140dcc410_value* value /* src: GUESS (high) */,
                               unsigned long long hashValue /* src: GUESS (high) */) {
-    sub_140dcd490(set, a2);
+    sub_140dcd490(set, keySeed);
 
     const unsigned long long index = hashValue & set->table->sizeMask;
     ++set->table->entryCount;

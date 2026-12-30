@@ -42,7 +42,7 @@ struct PairTmp {
 };
 typedef PairTmp* (*ProduceFn)(void*, PairTmp*, void*, unsigned int, int);
 
-extern "C" __int64* sub_1413313c0(__int64* a1, __int64* a2) {
+extern "C" __int64* sub_1413313c0(__int64* out /* src: GUESS (medium) */, __int64* source /* src: GUESS (medium) */) {
     PairTmp tA;
     PairTmp tB;
     unsigned int cleanupFlags;
@@ -57,7 +57,7 @@ extern "C" __int64* sub_1413313c0(__int64* a1, __int64* a2) {
     tB.b = 0;
     obj = (Struct_1413313c0_obj*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
-    callable = a2[1];
+    callable = source[1];
     if (callable) {
         pairTmp = ((ProduceFn)(*(void**)(*(char**)callable + 0x10)))((void*)callable, &tB, &obj->unk18, 0x60, 0);
         cleanupFlags = 2;
@@ -90,10 +90,10 @@ extern "C" __int64* sub_1413313c0(__int64* a1, __int64* a2) {
     obj->unk2C0 = 0;
     obj->unk4C0 = 0;
     obj->unk4C8 = 0;
-    obj->unk78 = a2[0xf];
-    obj->unk4C0 = a2[0x98];
+    obj->unk78 = source[0xf];
+    obj->unk4C0 = source[0x98];
     obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
-    *a1 = (__int64)obj;
-    a1[1] = (__int64)(void*)bnet_DeleteObject_31d70;
-    return a1;
+    *out = (__int64)obj;
+    out[1] = (__int64)(void*)bnet_DeleteObject_31d70;
+    return out;
 }

@@ -11,7 +11,7 @@ struct Struct_140d171b0_unk00 {
 };
 static_assert(sizeof(Struct_140d171b0_unk00) == 0x70, "Struct_140d171b0_unk00 layout");
 }
-extern "C" bool sub_140d171b0(GASCFunctionObject* a1, GASFunctionObject* a2) {
-    return (*(unsigned char (**)(void*))((Struct_140d171b0_unk00*)a2->unk00)->unk68)(a2) &&
-           (long long)a1->pFunction == (long long)a2->unk68;
+extern "C" bool sub_140d171b0(GASCFunctionObject* nativeFunc /* src: GUESS (high) */, GASFunctionObject* candidate /* src: GUESS (high) */) {
+    return (*(unsigned char (**)(void*))((Struct_140d171b0_unk00*)candidate->unk00)->unk68)(candidate) &&
+           (long long)nativeFunc->pFunction == (long long)candidate->unk68;
 }

@@ -60,11 +60,11 @@ extern "C" long long sub_140badcf0(long long* constraints /* src: GUESS (medium)
     long long current;
     if (numConstraints) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v8 = (8 * numConstraints + 0x7F) & 0xFFFFFF80;
+        int reserveBytes = (8 * numConstraints + 0x7F) & 0xFFFFFF80;
         current = (long long)Value->stack.cur;
-        unsigned long long newCurrent = current + v8;
-        if (v8 > Value->stack.slabSize || newCurrent > (unsigned long long)Value->stack.end) {
-            current = (long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, v8);
+        unsigned long long newCurrent = current + reserveBytes;
+        if (reserveBytes > Value->stack.slabSize || newCurrent > (unsigned long long)Value->stack.end) {
+            current = (long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, reserveBytes);
             queueTail = f.v20;
         } else {
             *(long long*)&Value->stack.cur = newCurrent;
@@ -90,17 +90,17 @@ extern "C" long long sub_140badcf0(long long* constraints /* src: GUESS (medium)
     }
     hkpConstraintUtils_collectConstraints_ae690(&f, rootBody, inertiaFactorHint);
     unsigned queueHead = f.v20;
-    long long v15 = f.v22;
-    if (v15 == f.v19)
+    long long queueBase = f.v22;
+    if (queueBase == f.v19)
         queueHead = 0;
     f.v20 = queueHead;
     int allocatedBytes = (8 * f.v23 + 0x7F) & 0xFFFFFF80;
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = (allocatedBytes + 0xF) & 0xFFFFFFF0;
-    if (allocatedBytes > result->stack.slabSize || v15 + size != (long long)result->stack.cur || (long long)result->stack.firstNonLifoEnd == v15)
-        result = (hkMemoryRouter*)hkLifoAllocator_slowBlockFree(result, v15, size);
+    if (allocatedBytes > result->stack.slabSize || queueBase + size != (long long)result->stack.cur || (long long)result->stack.firstNonLifoEnd == queueBase)
+        result = (hkMemoryRouter*)hkLifoAllocator_slowBlockFree(result, queueBase, size);
     else
-        *(long long*)&result->stack.cur = v15;
+        *(long long*)&result->stack.cur = queueBase;
     f.v20 = 0;
     if (f.v21 >= 0)
         return ((long long (*)(hkMemoryAllocator*, long long, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, f.v19, (f.v21 & 0x3fffffff) << 3);

@@ -32,24 +32,25 @@ static_assert(sizeof(Struct_140aa8880_v1) == 0x28, "Struct_140aa8880_v1 layout")
 extern "C" DWORD DAT_14325a844;
 extern "C" DWORD DAT_14325a8e0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140aa8880(void) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->debug;
     void* (*alloc)(void*, unsigned int) =
         (void* (*)(void*, unsigned int))(*(void***)obj)[1];
-    Struct_140aa8880_v1* v1 = (Struct_140aa8880_v1*)alloc(obj, 0x28);
-    if (v1) {
-        ((Struct_140aa8880_v1_2*)v1)->unk00 = 0;
-        ((Struct_140aa8880_v1_2*)v1)->unk08 = 0;
-        ((Struct_140aa8880_v1_2*)v1)->unk10 = 0;
-        ((Struct_140aa8880_v1_2*)v1)->unk18 = 0;
-        ((Struct_140aa8880_v1_2*)v1)->unk20 = 0;
+    Struct_140aa8880_v1* monitorStream = (Struct_140aa8880_v1*)alloc(obj, 0x28);
+    if (monitorStream) {
+        ((Struct_140aa8880_v1_2*)monitorStream)->unk00 = 0;
+        ((Struct_140aa8880_v1_2*)monitorStream)->unk08 = 0;
+        ((Struct_140aa8880_v1_2*)monitorStream)->unk10 = 0;
+        ((Struct_140aa8880_v1_2*)monitorStream)->unk18 = 0;
+        ((Struct_140aa8880_v1_2*)monitorStream)->unk20 = 0;
     }
-    TlsSetValue(hkMonitorStream_m_instance, v1);
-    ((char*)v1)[0x20] = 0;
-    ((Struct_140aa8880_v1_2*)v1)->unk00 = 0;
-    ((Struct_140aa8880_v1_2*)v1)->unk10 = 0;
-    ((Struct_140aa8880_v1_2*)v1)->unk08 = 0;
-    ((Struct_140aa8880_v1_2*)v1)->unk18 = 0;
+    TlsSetValue(hkMonitorStream_m_instance, monitorStream);
+    ((char*)monitorStream)[0x20] = 0;
+    ((Struct_140aa8880_v1_2*)monitorStream)->unk00 = 0;
+    ((Struct_140aa8880_v1_2*)monitorStream)->unk10 = 0;
+    ((Struct_140aa8880_v1_2*)monitorStream)->unk08 = 0;
+    ((Struct_140aa8880_v1_2*)monitorStream)->unk18 = 0;
     return 0;
 }

@@ -92,17 +92,18 @@ struct Struct_140d1b680_v4 {
 };
 static_assert(sizeof(Struct_140d1b680_v4) == 0x10, "Struct_140d1b680_v4 layout");
 }
-extern "C" long long GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(Struct_140d1e7a0* self, void* a2, unsigned long long a3);  // 140d2f370
+extern "C" long long GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(Struct_140d1e7a0* self, void* heapOwner, unsigned long long newCount);  // 140d2f370
 extern "C" long long GHashNode_assign_1cd60(long long* self, long long** a2);  // 140d1cd60
 
-extern "C" long long sub_140d1b680(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* a2, long long** pair /* src: GUESS (low) */, unsigned long long a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d1b680(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* pmemAddr /* src: GUESS (medium) */, long long** pair /* src: GUESS (low) */, unsigned long long hashValue /* src: GUESS (medium) */) {
     long long result;
     Struct_140d2f370* unk00;
-    unsigned long long v8, unk08, slotIndex, sizeMask, freeIndex, naturalIndex;
+    unsigned long long newCap, unk08, slotIndex, sizeMask, freeIndex, naturalIndex;
     Struct_140d2f370* tableData;
     Struct_140d1b680_v12* occupiedEntry;
     Struct_140d1b680_v20* freeEntry;
-    long long unk10, oldNode, v17, unk18, movedObject, movedNode, chainedObject, i;
+    long long unk10, oldNode, altNode, unk18, movedObject, movedNode, chainedObject, i;
     Struct_140d2f370* newValue;
     long long* chainLink;
     Struct_140d1b680_k* k;
@@ -111,13 +112,13 @@ extern "C" long long sub_140d1b680(Struct_140d1e7a0* self /* src: GUESS (medium)
         unk08 = unk00->unk08;
         if (5ULL * (unsigned long long)unk00->unk00 <= (unsigned long long)(4 * unk08 + 4))
             goto L6;
-        v8 = 2 * unk08 + 2;
+        newCap = 2 * unk08 + 2;
     } else {
-        v8 = 8;
+        newCap = 8;
     }
-    GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(self, a2, v8);
+    GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(self, pmemAddr, newCap);
 L6:
-    slotIndex = (unsigned long long)self->unk00->unk08 & a4;
+    slotIndex = (unsigned long long)self->unk00->unk08 & hashValue;
     ++*(long long*)&self->unk00->unk00;
     tableData = self->unk00;
     occupiedEntry = (Struct_140d1b680_v12*)((Struct_140d1b680_v11_el*)tableData)[slotIndex].unk00;
@@ -130,13 +131,13 @@ L6:
         newValue = (Struct_140d2f370*)pair[1];
         result = newValue->unk00;
         occupiedEntry->unk20 = result;
-        v17 = newValue->unk08;
-        if (v17) {
-            result = (((Struct_140d1b680_v17*)v17)->unk10 + 1) & 0x8fffffff;
-            ((Struct_140d1b680_v17*)v17)->unk10 = result;
-            v17 = newValue->unk08;
+        altNode = newValue->unk08;
+        if (altNode) {
+            result = (((Struct_140d1b680_v17*)altNode)->unk10 + 1) & 0x8fffffff;
+            ((Struct_140d1b680_v17*)altNode)->unk10 = result;
+            altNode = newValue->unk08;
         }
-        occupiedEntry->unk28 = v17;
+        occupiedEntry->unk28 = altNode;
     } else {
         sizeMask = tableData->unk08;
         freeIndex = slotIndex;

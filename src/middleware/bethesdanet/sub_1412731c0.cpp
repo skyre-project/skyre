@@ -29,18 +29,19 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsi
 extern "C" void ZeroFillPairRange(void* arr, unsigned oldN, unsigned count);  // 141272480
 extern "C" void BSTArray_DestroyItems_72850(void* arr, unsigned newN, unsigned count);  // 141272850
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
-    Struct_1412731c0_a1* a1 = (Struct_1412731c0_a1*)self;
+    Struct_1412731c0_a1* pointerArray = (Struct_1412731c0_a1*)self;
     bool r = true;
     unsigned cnt;
     unsigned cap;
     volatile long** p;
     volatile long* o;
     if (n == 0) {
-        if (a1->unk00) {
-            cnt = a1->unk10;
+        if (pointerArray->unk00) {
+            cnt = pointerArray->unk10;
             if (cnt) {
-                p = (volatile long**)(a1->unk00 + 8);
+                p = (volatile long**)(pointerArray->unk00 + 8);
                 do {
                     o = *p;
                     if (o) {
@@ -56,29 +57,29 @@ extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
         }
         goto store;
     }
-    cnt = a1->unk10;
+    cnt = pointerArray->unk10;
     if (n == cnt) {
         r = true;
         goto store;
     }
-    cap = a1->unk08;
+    cap = pointerArray->unk08;
     if (n <= cap) {
         if (n < cnt) {
-            BSTArray_DestroyItems_72850(a1, n, cnt - n);
+            BSTArray_DestroyItems_72850(pointerArray, n, cnt - n);
             goto store;
         }
         goto grow_tail;
     }
     if (cap)
-        r = BSTArrayHeapAllocator_Reallocate((void**)a1, n, cnt, 0, 0, 0x10);
+        r = BSTArrayHeapAllocator_Reallocate((void**)pointerArray, n, cnt, 0, 0, 0x10);
     else
-        r = BSTArrayHeapAllocator_Allocate((void**)a1, n, 0x10);
+        r = BSTArrayHeapAllocator_Allocate((void**)pointerArray, n, 0x10);
     if (!r)
         return r;
     cnt = *(unsigned*)(self == 0 ? 0 : (char*)&self->unk10);
 grow_tail:
-    ZeroFillPairRange(a1, cnt, n - cnt);
+    ZeroFillPairRange(pointerArray, cnt, n - cnt);
 store:
-    a1->unk10 = n;
+    pointerArray->unk10 = n;
     return r;
 }

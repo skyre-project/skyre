@@ -14,10 +14,10 @@ struct RangeGuard {
 };
 }
 
-extern "C" char* sub_14011f940(char* a1, char* a2, char* a3, char* allocator /* src: GUESS (medium) */) {
-    RangeGuard g(a3, allocator);
-    char* d = a3;
-    for (char* i = a1; i != a2; i += 0xF8) {
+extern "C" char* sub_14011f940(char* srcBegin /* src: GUESS (medium) */, char* srcEnd /* src: GUESS (medium) */, char* dstBegin /* src: GUESS (medium) */, char* allocator /* src: GUESS (medium) */) {
+    RangeGuard g(dstBegin, allocator);
+    char* d = dstBegin;
+    for (char* i = srcBegin; i != srcEnd; i += 0xF8) {
         sub_14011e180(d, i);
         d += 0xF8;
         g.last = d;

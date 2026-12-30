@@ -5,9 +5,9 @@ extern "C" void* bnet_Legal_ListDocumentsRequest_ctor_242a0(void*, void*, void*,
 extern "C" void* bnet_DeleteObject_a41f0(void* request);  // 1413a41f0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void** sub_1413a6760(void** self, void* a2, void* a3, void* callback /* src: GUESS (medium) */) {
+extern "C" void** sub_1413a6760(void** self, void* a2, void* options /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* p = g_bnet_ModDetails_dtor_pItem(0x23040);
-    self[0] = bnet_Legal_ListDocumentsRequest_ctor_242a0(p, a2, a3, callback);
+    self[0] = bnet_Legal_ListDocumentsRequest_ctor_242a0(p, a2, options, callback);
     self[1] = (void*)bnet_DeleteObject_a41f0;
     return self;
 }

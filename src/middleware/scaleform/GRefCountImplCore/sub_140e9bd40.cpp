@@ -33,9 +33,9 @@ extern "C" GFile* GFileFILEOpen(void*, unsigned, unsigned);  // 140eaa720
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void* GBufferedFile_ctor_15700(void*, void*);  // 140e15700
 
-// Constructs ref-counted wrapper object at a1 around sub_140eaa720(a2,a3,a4) result, optionally allocating a 0x38/0x10 helper.
-extern "C" void* sub_140e9bd40(Struct_140e9bd40_self* a1, void* path /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */) {
-    Struct_140e9bd40_self* self = a1;
+// Constructs ref-counted wrapper object at fileWrapper around sub_140eaa720(a2,a3,a4) result, optionally allocating a 0x38/0x10 helper.
+extern "C" void* sub_140e9bd40(Struct_140e9bd40_self* fileWrapper /* src: GUESS (medium) */, void* path /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */) {
+    Struct_140e9bd40_self* self = fileWrapper;
     unsigned char savedFlags = flags;
     self->__vftable = GRefCountImplCore_vftable;
     self->unk08 = 1;
@@ -74,5 +74,5 @@ extern "C" void* sub_140e9bd40(Struct_140e9bd40_self* a1, void* path /* src: GUE
             RefCountImpl_Release(unk10);
         self->pFile = newFile;
     }
-    return a1;
+    return fileWrapper;
 }

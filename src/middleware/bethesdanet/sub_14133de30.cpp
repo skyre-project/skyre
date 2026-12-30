@@ -15,7 +15,7 @@ extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" void crt_memcpy_s_3e350(unsigned long long, unsigned long long, void*, unsigned long long);  // 14133e350
 extern "C" void FixedString_resize_68070(unsigned long long* p, unsigned long long n);  // 141268070
 
-extern "C" char sub_14133de30(void* a1, void* object /* src: GUESS (low) */, Struct_14133de30_a3* textOut /* src: GUESS (medium) */) {
+extern "C" char sub_14133de30(void* out /* src: GUESS (medium) */, void* object /* src: GUESS (low) */, Struct_14133de30_a3* textOut /* src: GUESS (medium) */) {
     unsigned long long len = (unsigned long long)bnet_Base64EncodedLength(object);
     if (((unsigned long long*)textOut)[2] == ((unsigned long long*)textOut)[0]) {
         if (len <= 0x40) {
@@ -35,6 +35,6 @@ extern "C" char sub_14133de30(void* a1, void* object /* src: GUESS (low) */, Str
     unsigned long long unk20 = ((unsigned long long*)textOut)[0];
     if (((unsigned long long*)textOut)[2] == ((unsigned long long*)textOut)[0])
         unk20 = (unsigned long long)&textOut->unk20;
-    base64_encode_bhvr(a1, (void*)unk20, object, 0);
+    base64_encode_bhvr(out, (void*)unk20, object, 0);
     return 1;
 }

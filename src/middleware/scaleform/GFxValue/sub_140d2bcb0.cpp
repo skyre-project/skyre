@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_140d2bcb0_self) == 0x20, "Struct_140d2bcb0_self layo
 
 extern "C" void G_Format(void* ctx, const char* fmt, void* args, void* extra);  // 140d1ad40
 
-extern "C" void sub_140d2bcb0(Struct_140d2bcb0_self* a1, const char* pfmt /* src: GUESS (medium) */, ...) {
+extern "C" void sub_140d2bcb0(Struct_140d2bcb0_self* logger /* src: GUESS (high) */, const char* pfmt /* src: GUESS (medium) */, ...) {
     va_list va;
     va_start(va, pfmt);
-    Struct_140d2bcb0_self* self = a1;
+    Struct_140d2bcb0_self* self = logger;
     void* unk08 = self->pLog;
     if (unk08) {
         const char* outputText;

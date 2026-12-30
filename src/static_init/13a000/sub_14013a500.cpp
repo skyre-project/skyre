@@ -14,13 +14,13 @@ extern "C" void std_basic_stringbuf_char_dtor(char* p);  // 14013ab60
 extern "C" char DAT_1418406d8[];
 extern "C" char DAT_1417c8670[];
 
-extern "C" void* sub_14013a500(char* a1) {
-    Struct_14013a500_p* p = (Struct_14013a500_p*)*(char**)(a1 - 0x98);
+extern "C" void* sub_14013a500(char* streamBuf /* src: GUESS (low) */) {
+    Struct_14013a500_p* p = (Struct_14013a500_p*)*(char**)(streamBuf - 0x98);
     long long d = p->unk04;
-    *(void**)(a1 + d - 0x98) = std_basic_stringstream_char_std_char_traits_char_std_allocator_char_vftable_98;
-    p = (Struct_14013a500_p*)*(char**)(a1 - 0x98);
+    *(void**)(streamBuf + d - 0x98) = std_basic_stringstream_char_std_char_traits_char_std_allocator_char_vftable_98;
+    p = (Struct_14013a500_p*)*(char**)(streamBuf - 0x98);
     d = p->unk04;
-    *(int*)(a1 + d - 0x9c) = (int)(d - 0x98);
-    std_basic_stringbuf_char_dtor(a1 - 0x80);
-    return ((void*(*)(char*))*(void**)DAT_1417c8670)(a1 - 0x78);
+    *(int*)(streamBuf + d - 0x9c) = (int)(d - 0x98);
+    std_basic_stringbuf_char_dtor(streamBuf - 0x80);
+    return ((void*(*)(char*))*(void**)DAT_1417c8670)(streamBuf - 0x78);
 }

@@ -39,11 +39,12 @@ __forceinline void heap_free(void* p, unsigned int size) {
 }
 }
 
-extern "C" void sub_141111410(Struct_141111410_a1* a1) {
-    char* data = (char*)a1->unk08;
-    long long v4 = a1->unk10 - 1;
-    if ((int)v4 >= 0) {
-        Struct_141111410_b* b = &((Struct_141111410_b*)data)[v4];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141111410(Struct_141111410_a1* table /* src: GUESS (medium) */) {
+    char* data = (char*)table->unk08;
+    long long rowRem = table->unk10 - 1;
+    if ((int)rowRem >= 0) {
+        Struct_141111410_b* b = &((Struct_141111410_b*)data)[rowRem];
         do {
             int c24 = b->unk24;
             b->unk20 = 0;
@@ -58,13 +59,13 @@ extern "C" void sub_141111410(Struct_141111410_a1* a1) {
             b->unk08 = 0;
             b->unk14 = 0x80000000;
             --b;
-            --v4;
-        } while (v4 >= 0);
+            --rowRem;
+        } while (rowRem >= 0);
     }
-    int c = a1->unk14;
-    a1->unk10 = 0;
+    int c = table->unk14;
+    table->unk10 = 0;
     if (c >= 0)
-        heap_free(a1->unk08, 0x38 * (c & 0x3fffffff));
-    a1->unk08 = 0;
-    a1->unk14 = 0x80000000;
+        heap_free(table->unk08, 0x38 * (c & 0x3fffffff));
+    table->unk08 = 0;
+    table->unk14 = 0x80000000;
 }

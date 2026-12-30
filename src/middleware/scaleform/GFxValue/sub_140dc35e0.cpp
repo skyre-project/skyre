@@ -80,6 +80,7 @@ extern "C" long long GRefCountNTSImpl_Release(char* p);  // 140cf3270
 extern "C" void GASValue_SetNumber(char* a, double d);  // 140d2e430
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (medium) */) {
     long long result;
     GASValue* unk08 = (GASValue*)fnCall->Result;
@@ -90,15 +91,15 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
     *(unsigned long long*)&unk08->unk08 = 0xBFF0000000000000ULL;
     Struct_140dc35e0_v4* unk30 = (Struct_140dc35e0_v4*)fnCall->Env;
     if (unk30) {
-        char* v5 = (char*)unk30;
+        char* movieBase = (char*)unk30;
         unsigned int controllerIndex = 0;
         if (unk30->unkF0->unk558 == 1 && fnCall->NArgs >= 1) {
-            char* v7 = GASFnCall_Arg((char*)fnCall, 0);
-            unsigned int indexValue = ((unsigned int (*)(char*, char*))GASValue_ToUInt32)(v7, (char*)unk30);
-            v5 = fnCall->Env;
+            char* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
+            unsigned int indexValue = ((unsigned int (*)(char*, char*))GASValue_ToUInt32)(argumentSlot, (char*)unk30);
+            movieBase = fnCall->Env;
             controllerIndex = indexValue;
         }
-        result = ((long long (*)(char*))GASEnvironment_GetMovieRoot)(v5);
+        result = ((long long (*)(char*))GASEnvironment_GetMovieRoot)(movieBase);
         char* base = (char*)result;
         char** focusedSlot = (char**)&((Struct_140dc35e0_base_el*)base)[((unsigned long long)*(unsigned char*)(base + (unsigned long long)controllerIndex + 0x2b4c) + 0x7b)];
         Struct_140dc35e0_v10* focusedProxy = (Struct_140dc35e0_v10*)*focusedSlot;

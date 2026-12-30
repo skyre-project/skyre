@@ -39,10 +39,10 @@ extern "C" unsigned long long std_vector_Emplace_reallocate_f78c0(long long* sel
 extern "C" long long std_vector_Reallocate_039b0(long long* self, long long capacity);  // 1414039b0
 extern "C" __declspec(noreturn) void std_vector_Xlen_042e0();
 
-extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, unsigned long long* a3) {
-    if (a3[0] != a3[1])
-        a3[1] = a3[0];
-    a3[3] = 0;
+extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, unsigned long long* pairs /* src: GUESS (medium) */) {
+    if (pairs[0] != pairs[1])
+        pairs[1] = pairs[0];
+    pairs[3] = 0;
 
     void* node = 0;
     int err = FindJsonMember_e6be0(root, path, &node, 2);
@@ -50,16 +50,16 @@ extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /*
         return err;
 
     Struct_1413f2020_d* d = (Struct_1413f2020_d*)node;
-    unsigned long long first = a3[0];
+    unsigned long long first = pairs[0];
     Struct_1413f2020_cur* cur = (Struct_1413f2020_cur*)d->unk38;
     unsigned long long count = d->unk30;
-    unsigned long long cap = (first == a3[1]) ? 6ULL : ((long long)(a3[2] - first) >> 4);
+    unsigned long long cap = (first == pairs[1]) ? 6ULL : ((long long)(pairs[2] - first) >> 4);
 
     if (count > cap) {
-        if (count > (unsigned long long)((long long)(a3[2] - first) >> 4)) {
+        if (count > (unsigned long long)((long long)(pairs[2] - first) >> 4)) {
             if (count > 0xFFFFFFFFFFFFFFFULL)
                 std_vector_Xlen_042e0();
-            std_vector_Reallocate_039b0((long long*)a3, count);
+            std_vector_Reallocate_039b0((long long*)pairs, count);
             d = (Struct_1413f2020_d*)node;
         }
     }
@@ -69,20 +69,20 @@ extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /*
         return err;
 
     while (*(unsigned int*)cur == 3) {
-        unsigned long long* last = (unsigned long long*)a3[1];
+        unsigned long long* last = (unsigned long long*)pairs[1];
         unsigned long long v0 = cur->unk18;
         unsigned long long v1 = cur->unk20;
         unsigned long long tmp[2];
         tmp[0] = v0;
         tmp[1] = v1;
 
-        if ((unsigned long long*)a3[0] == last) {
-            unsigned long long new_size = a3[3] + 1;
+        if ((unsigned long long*)pairs[0] == last) {
+            unsigned long long new_size = pairs[3] + 1;
             if (new_size <= 6) {
                 unsigned long long idx = (new_size + 1) * 2;
-                a3[idx] = v0;
-                a3[idx + 1] = v1;
-                ++a3[3];
+                pairs[idx] = v0;
+                pairs[idx + 1] = v1;
+                ++pairs[3];
                 goto next_iter;
             }
 
@@ -101,52 +101,52 @@ extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /*
                 }
             }
 
-            unsigned long long end_cap = a3[2];
-            if (new_size > (unsigned long long)((long long)(end_cap - a3[0]) >> 4)) {
+            unsigned long long end_cap = pairs[2];
+            if (new_size > (unsigned long long)((long long)(end_cap - pairs[0]) >> 4)) {
                 if (new_size > 0xFFFFFFFFFFFFFFFULL)
                     std_vector_Xlen_042e0();
-                std_vector_Reallocate_039b0((long long*)a3, new_size);
-                end_cap = a3[2];
+                std_vector_Reallocate_039b0((long long*)pairs, new_size);
+                end_cap = pairs[2];
             }
 
             unsigned long long i = 0;
-            if (a3[3] > 0) {
-                unsigned long long* src = a3 + 4;
+            if (pairs[3] > 0) {
+                unsigned long long* src = pairs + 4;
                 do {
-                    unsigned long long* dst = (unsigned long long*)a3[1];
-                    if ((unsigned long long*)a3[2] == dst) {
-                        std_vector_Emplace_reallocate_f78c0((long long*)a3, dst, src);
+                    unsigned long long* dst = (unsigned long long*)pairs[1];
+                    if ((unsigned long long*)pairs[2] == dst) {
+                        std_vector_Emplace_reallocate_f78c0((long long*)pairs, dst, src);
                     } else {
                         dst[0] = src[0];
                         dst[1] = src[1];
-                        a3[1] += 0x10;
+                        pairs[1] += 0x10;
                     }
-                    last = (unsigned long long*)a3[1];
+                    last = (unsigned long long*)pairs[1];
                     ++i;
                     src += 2;
-                } while (i < a3[3]);
-                end_cap = a3[2];
+                } while (i < pairs[3]);
+                end_cap = pairs[2];
             } else {
-                last = (unsigned long long*)a3[1];
+                last = (unsigned long long*)pairs[1];
             }
 
             if ((unsigned long long*)end_cap == last) {
-                std_vector_Emplace_reallocate_f7200(a3, last, tmp);
+                std_vector_Emplace_reallocate_f7200(pairs, last, tmp);
             } else {
                 last[0] = v0;
                 last[1] = v1;
-                a3[1] += 0x10;
+                pairs[1] += 0x10;
             }
-            a3[3] = (long long)(a3[1] - a3[0]) >> 4;
+            pairs[3] = (long long)(pairs[1] - pairs[0]) >> 4;
         } else {
-            if ((unsigned long long*)a3[2] == last) {
-                std_vector_Emplace_reallocate_f7200(a3, last, tmp);
+            if ((unsigned long long*)pairs[2] == last) {
+                std_vector_Emplace_reallocate_f7200(pairs, last, tmp);
             } else {
                 last[0] = v0;
                 last[1] = v1;
-                a3[1] += 0x10;
+                pairs[1] += 0x10;
             }
-            a3[3] = (long long)(a3[1] - a3[0]) >> 4;
+            pairs[3] = (long long)(pairs[1] - pairs[0]) >> 4;
         }
 
     next_iter:

@@ -183,11 +183,11 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
     int unk38 = listShape->unk38;
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int keyBytes = 4 * unk38;
-    int v13 = (keyBytes + 0x7F) & ~0x7F;
+    int paddedBytes = (keyBytes + 0x7F) & ~0x7F;
     uint8_t* current = (uint8_t*)memoryRouter->stack.cur;
-    uint8_t* newCurrent = current + v13;
-    if (v13 > memoryRouter->stack.slabSize || (uint64_t)newCurrent > (unsigned long long)memoryRouter->stack.end) {
-        current = (uint8_t*)hkLifoAllocator_allocateFromNewSlab((Lifo*)memoryRouter, v13);
+    uint8_t* newCurrent = current + paddedBytes;
+    if (paddedBytes > memoryRouter->stack.slabSize || (uint64_t)newCurrent > (unsigned long long)memoryRouter->stack.end) {
+        current = (uint8_t*)hkLifoAllocator_allocateFromNewSlab((Lifo*)memoryRouter, paddedBytes);
     } else {
         memoryRouter->stack.cur = newCurrent;
     }
@@ -208,13 +208,13 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
     }
     *numKeysOut = index;
 
-    Struct_140c30a50_v20* v20 = (Struct_140c30a50_v20*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c30a50_v21* timerCommand = (Struct_140c30a50_v21*)v20->unk08;
-    if ((uint64_t)timerCommand < v20->unk18) {
+    Struct_140c30a50_v20* monitorTls = (Struct_140c30a50_v20*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c30a50_v21* timerCommand = (Struct_140c30a50_v21*)monitorTls->unk08;
+    if ((uint64_t)timerCommand < monitorTls->unk18) {
         timerCommand->unk00 = "TtWriteShapeKeys";
         uint64_t t = __rdtsc();
         timerCommand->unk08 = t;
-        v20->unk08 = (uint64_t)&timerCommand->unk10;
+        monitorTls->unk08 = (uint64_t)&timerCommand->unk10;
     }
 
     uint64_t* keyBlock = (uint64_t*)shapeKeyConsumer->unk08;
@@ -222,8 +222,8 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
     while (index > 0) {
         int curIndex = 0x7E - shapeKeyConsumer->unk10;
         if (curIndex == 0) {
-            hkMemoryRouter* v26 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            hkMemoryAllocator* allocObj = v26->heap;
+            hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            hkMemoryAllocator* allocObj = router->heap;
             uint64_t* newBlock = (uint64_t*)allocObj->blockAlloc(0x200);
             *keyBlock = (uint64_t)newBlock;
             keyBlock = newBlock;

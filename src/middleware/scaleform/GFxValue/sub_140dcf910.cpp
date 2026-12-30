@@ -62,14 +62,14 @@ struct Struct_140dcf910_a2 {
 };
 static_assert(sizeof(Struct_140dcf910_a2) == 0x60, "Struct_140dcf910_a2 layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, long long collector);  // 140d0fbb0
+extern "C" void GASObject_ForEachChild_GC(long long owner, long long collector);  // 140d0fbb0
 extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, long long ctx);  // 140d15850
 
-extern "C" long long sub_140dcf910(void* p1, long long collector /* src: GUESS (medium) */) {
-    Struct_140dcf910_a1* savedP1 = (Struct_140dcf910_a1*)p1;
+extern "C" long long sub_140dcf910(void* objectBase /* src: GUESS (medium) */, long long collector /* src: GUESS (medium) */) {
+    Struct_140dcf910_a1* savedP1 = (Struct_140dcf910_a1*)objectBase;
     Struct_140dcf910_a2* savedP2 = (Struct_140dcf910_a2*)collector;
     Struct_140dcf910_result* result;
-    GASObject_ForEachChild_GC((long long)p1, collector);
+    GASObject_ForEachChild_GC((long long)objectBase, collector);
     GASFunctionRefBase_ForEachChild_GC_15850(&savedP1->unk98, collector);
     result = (Struct_140dcf910_result*)GASFunctionRefBase_ForEachChild_GC_15850(&savedP1->unkB0, collector);
     Struct_140dcf910_v5* unkC8 = savedP1->unkC8;

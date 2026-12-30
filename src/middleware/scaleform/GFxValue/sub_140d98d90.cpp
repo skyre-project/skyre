@@ -6,10 +6,10 @@
 
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
-extern "C" void sub_140d98d90(GFxTextClipboard* a1) {
-    GFxStyledText* v = a1->pStyledText;  // src: SCALEFORM_SDK (GFxTextClipboard::pStyledText, Include)
+extern "C" void sub_140d98d90(GFxTextClipboard* clipboard /* src: GUESS (high) */) {
+    GFxStyledText* v = clipboard->pStyledText;  // src: SCALEFORM_SDK (GFxTextClipboard::pStyledText, Include)
     if (v) {
         GRefCountNTSImpl_Release(v);
-        a1->pStyledText = 0;
+        clipboard->pStyledText = 0;
     }
 }

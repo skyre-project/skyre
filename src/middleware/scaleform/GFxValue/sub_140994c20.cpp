@@ -217,6 +217,7 @@ struct DisplayInfo {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium) */) {
     if ((u64)markers->unk303E8 == 0) {
         return;
@@ -415,20 +416,20 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium
                     }
 
                     {
-                        GFxVal v0(visible);
-                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx - 2, (__int64)&v0);
+                        GFxVal visibleVal(visible);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx - 2, (__int64)&visibleVal);
                     }
                     {
-                        GFxVal v1((double)outX);
-                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx - 1, (__int64)&v1);
+                        GFxVal outXVal((double)outX);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx - 1, (__int64)&outXVal);
                     }
                     {
-                        GFxVal v2((double)outY);
-                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx, (__int64)&v2);
+                        GFxVal outYVal((double)outY);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx, (__int64)&outYVal);
                     }
                     {
-                        GFxVal v3((double)angle);
-                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx + 1, (__int64)&v3);
+                        GFxVal angleVal((double)angle);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx + 1, (__int64)&angleVal);
                     }
 
                     ++idx;

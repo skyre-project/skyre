@@ -111,7 +111,7 @@ struct FillContext {  // record read by sub_140990f50
 
 }  // namespace
 
-extern "C" void sub_14098f600(Struct_14098f600_self* self, Struct_14098f170* a2) {
+extern "C" void sub_14098f600(Struct_14098f600_self* self, Struct_14098f170* source /* src: GUESS (medium) */) {
     if ((self->unk38 & 0x8F) == 0)
         return;
 
@@ -133,7 +133,7 @@ extern "C" void sub_14098f600(Struct_14098f600_self* self, Struct_14098f170* a2)
     flags.type = 0;
 
     // movie->CreateObject(&entry, nullptr, nullptr, 0)
-    void* movie = a2->unk00;
+    void* movie = source->unk00;
     (*(void (**)(void*, GFxValue*, void*, void*, unsigned))(*(char**)movie + 0x68))(movie, &entry, nullptr, nullptr, 0);
 
     {
@@ -150,7 +150,7 @@ extern "C" void sub_14098f600(Struct_14098f600_self* self, Struct_14098f170* a2)
     GFxValue_ObjectInterface_PushBack((void**)self->unk30, self->unk40, &entry);
 
     FillContext ctx;
-    ctx.movie = (void**)a2;
+    ctx.movie = (void**)source;
     ctx.entryObj = &entry;
     ctx.idVal = &idVal;
     ctx.flagsVal = &flags;
@@ -167,6 +167,6 @@ extern "C" void sub_14098f600(Struct_14098f600_self* self, Struct_14098f170* a2)
             resp.count = 2;
             *(GFxValue*)&resp.args[1] = arg;
         }
-        FxValue_AssignAndInvokeCall(a2->unk00, "onFillCharacterListComplete", &resp);
+        FxValue_AssignAndInvokeCall(source->unk00, "onFillCharacterListComplete", &resp);
     }
 }

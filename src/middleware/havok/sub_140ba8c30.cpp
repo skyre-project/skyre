@@ -5,8 +5,8 @@
 extern "C" char DAT_1419fb440[];
 extern "C" void hkpFirstPersonGun_ctor_a6ad0(void* self, volatile int);  // 140ba6ad0
 
-extern "C" void* sub_140ba8c30(void* self, volatile int a2) {
-    hkpFirstPersonGun_ctor_a6ad0(self, a2);
+extern "C" void* sub_140ba8c30(void* self, volatile int ctorFlags /* src: GUESS (medium) */) {
+    hkpFirstPersonGun_ctor_a6ad0(self, ctorFlags);
     hkpProjectileGun* p = (hkpProjectileGun*)self;
     *(void**)p = hkpProjectileGun_vftable;
     p->projectiles.data = 0;

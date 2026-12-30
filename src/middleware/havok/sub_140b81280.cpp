@@ -121,12 +121,12 @@ extern "C" void* sub_140b81280(Struct_140b81280_a1* self) {
         int unk28 = self->unk28;
         long long unk18 = self->unk18;
         int capacity = self->unk1C & 0x3FFFFFFF;
-        int v9 = (int)unk18 + unk28;
+        int wantCount = (int)unk18 + unk28;
         if (capacity < (int)unk18 + unk28) {
             int doubledCapacity = 2 * capacity;
-            if (v9 < doubledCapacity)
-                v9 = doubledCapacity;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk10, v9, 0x18);
+            if (wantCount < doubledCapacity)
+                wantCount = doubledCapacity;
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk10, wantCount, 0x18);
         }
         char* unk10 = (char*)self->unk10;
         self->unk18 += unk28;
@@ -147,14 +147,14 @@ extern "C" void* sub_140b81280(Struct_140b81280_a1* self) {
     }
     long long remaining = self->unk18;
     if (remaining > 0) {
-        long long v17 = 0;
+        long long srcOff = 0;
         do {
             char* unk10 = (char*)self->unk10;
-            void* mgr = *(void**)(unk10 + v17);
+            void* mgr = *(void**)(unk10 + srcOff);
             void* constraintData = (*(void* (**)(void*))(*(char**)mgr + 0x80))(mgr);
             if (sub_140b63a80((char*)constraintData)[0x32] & 0xC)
-                hkpEndOfStepCallbackUtil_fireContactPointEventsForCollision(mgr, ((Struct_140b81280_unk10*)((char*)unk10 + v17))->unk08, ((Struct_140b81280_unk10*)((char*)unk10 + v17))->unk10);
-            v17 += 0x18;
+                hkpEndOfStepCallbackUtil_fireContactPointEventsForCollision(mgr, ((Struct_140b81280_unk10*)((char*)unk10 + srcOff))->unk08, ((Struct_140b81280_unk10*)((char*)unk10 + srcOff))->unk10);
+            srcOff += 0x18;
             --remaining;
         } while (remaining);
     }

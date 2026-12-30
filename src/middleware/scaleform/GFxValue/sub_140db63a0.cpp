@@ -9,9 +9,10 @@ extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" void* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140db63a0(GASFnCall* fnCall) {
     GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
     if (thisPtr && ((unsigned int (*)(GASObjectInterface*))thisPtr->vtbl->GASObjectInterface_02)(thisPtr) == 10 &&
@@ -22,13 +23,13 @@ extern "C" char sub_140db63a0(GASFnCall* fnCall) {
         if (!booleanInterface)
             booleanObject = 0;
         char buffer[32];
-        char v15[32];
+        char emptyValue[32];
         char argumentCopy[40];
         char* value;
         int ownsCopy;
         if (fnCall->NArgs <= 0) {
-            v15[0] = 0;
-            value = v15;
+            emptyValue[0] = 0;
+            value = emptyValue;
             ownsCopy = 0;
             cleanupFlags = 2;
         } else {
@@ -38,7 +39,7 @@ extern "C" char sub_140db63a0(GASFnCall* fnCall) {
         }
         GASValue_ctor_0b700(buffer, value);
         if (cleanupFlags)
-            GASValue_dtor(v15);
+            GASValue_dtor(emptyValue);
         if (ownsCopy)
             GASValue_dtor(argumentCopy);
         (*(void (**)(char*, long long, char*))(*(char**)booleanObject + 0x18))(booleanObject, (long long)fnCall->Env, buffer);
@@ -48,8 +49,8 @@ extern "C" char sub_140db63a0(GASFnCall* fnCall) {
         GASValue* resultValue;
         char result;
         if (fnCall->NArgs) {
-            void* v11 = GASFnCall_Arg((char*)fnCall, 0);
-            char unk08 = GASValue_ToBool((char*)v11, (long long)fnCall->Env);
+            void* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
+            char unk08 = GASValue_ToBool((char*)argumentSlot, (long long)fnCall->Env);
             resultValue = fnCall->Result;
             result = ((char (*)(unsigned char*))GASValue_DropRefs)((unsigned char*)resultValue);
             *(char*)&resultValue->unk08 = unk08;

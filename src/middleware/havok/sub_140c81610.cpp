@@ -86,6 +86,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_141b5be28[];
 extern "C" char DAT_14325a850[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c81610(void* self, void** bodyA, void** bodyB, hkpCollisionInput* input, void** pointDetails) {
     (void)self;
     Struct_140c81610_tv* tv = (Struct_140c81610_tv*)TlsGetValue(hkMonitorStream_m_instance);
@@ -95,9 +96,9 @@ extern "C" void* sub_140c81610(void* self, void** bodyA, void** bodyB, hkpCollis
         c->unk08 = __rdtsc();
         tv->unk08 = (unsigned long long)((Struct_140c81610_c_2*)c)->unk10;
     }
-    __m128 v11 = *(const __m128*)&((Struct_140c81610_bodyB*)bodyB[2])->unk30[0];
+    __m128 centerB = *(const __m128*)&((Struct_140c81610_bodyB*)bodyB[2])->unk30[0];
     float radiusSum = ((Struct_140c81610_bodyB_b*)(*bodyB))->unk20 + ((Struct_140c81610_bodyA*)(*bodyA))->unk20;
-    __m128 centerDifference = _mm_sub_ps(*(const __m128*)&((Struct_140c81610_bodyA_b*)bodyA[2])->unk30[0], v11);
+    __m128 centerDifference = _mm_sub_ps(*(const __m128*)&((Struct_140c81610_bodyA_b*)bodyA[2])->unk30[0], centerB);
     __m128 squaredComponents = _mm_mul_ps(centerDifference, centerDifference);
     float distanceSquared = _mm_cvtss_f32(_mm_shuffle_ps(squaredComponents, squaredComponents, 0xAA)) + (_mm_cvtss_f32(_mm_shuffle_ps(squaredComponents, squaredComponents, 0x55)) + _mm_cvtss_f32(squaredComponents));
     float r = radiusSum + input->tolerance;
@@ -122,7 +123,7 @@ extern "C" void* sub_140c81610(void* self, void** bodyA, void** bodyB, hkpCollis
         f[3] = distance - radiusSum;
         __m128 normalAndDistance = _mm_load_ps(f);
         alignas(16) __m128 out[3];
-        out[0] = _mm_add_ps(_mm_mul_ps(radiusB, normal), v11);
+        out[0] = _mm_add_ps(_mm_mul_ps(radiusB, normal), centerB);
         out[1] = normalAndDistance;
         out[2] = normalAndDistance;
         char* obj = (char*)*pointDetails;

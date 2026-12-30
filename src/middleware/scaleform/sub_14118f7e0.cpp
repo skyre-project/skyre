@@ -6,7 +6,7 @@
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_14118f7e0(Struct_14118f7e0* object /* src: GUESS (low) */, Struct_14118f7e0* a2, unsigned __int64 newCapacity /* src: GUESS (medium) */) {
+extern "C" void sub_14118f7e0(Struct_14118f7e0* object /* src: GUESS (low) */, Struct_14118f7e0* heapOwner /* src: GUESS (medium) */, unsigned __int64 newCapacity /* src: GUESS (medium) */) {
     __int64 unk00 = object->unk00;
     if (newCapacity == 0) {
         if (unk00) {
@@ -26,6 +26,6 @@ extern "C" void sub_14118f7e0(Struct_14118f7e0* object /* src: GUESS (low) */, S
         return;
     }
     int allocInfo = 2;
-    object->unk00 = (__int64)((GMemoryHeap*)o)->vtbl->AllocAutoHeap_E((GMemoryHeap*)o, a2, byteCount, &allocInfo);
+    object->unk00 = (__int64)((GMemoryHeap*)o)->vtbl->AllocAutoHeap_E((GMemoryHeap*)o, heapOwner, byteCount, &allocInfo);
     object->unk10 = unk10;
 }

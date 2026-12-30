@@ -53,28 +53,29 @@ struct Ctx {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASFunctionRef* sub_140ddad10(GASFunctionRef* constructor, GASGlobalContext* globalContext) {
     Ctx ctx;
     ctx.p = (long long*)globalContext;
     ctx.f = 8;
     Struct_140ddad10_v6* buttonProto = 0;
     GASCFunctionObject* cFunctionObject;
-    GASCFunctionObject* v5 = (GASCFunctionObject*)globalContext->pHeap->vtbl->Alloc_A(globalContext->pHeap, 0x70u, 0);
-    if (v5) {
-        GASCFunctionObject_ctor_16080(v5, (void**)&ctx, (void*)EmptyFunction_d8b70);
-        *(void**)v5 = DAT_141a38fe0;
-        v5->objectInterfaceVtable = DAT_141a39068;
-        cFunctionObject = v5;
+    GASCFunctionObject* ctorObject = (GASCFunctionObject*)globalContext->pHeap->vtbl->Alloc_A(globalContext->pHeap, 0x70u, 0);
+    if (ctorObject) {
+        GASCFunctionObject_ctor_16080(ctorObject, (void**)&ctx, (void*)EmptyFunction_d8b70);
+        *(void**)ctorObject = DAT_141a38fe0;
+        ctorObject->objectInterfaceVtable = DAT_141a39068;
+        cFunctionObject = ctorObject;
     } else {
         cFunctionObject = 0;
     }
     constructor->Flags = 0;
     *(void**)&constructor->Function = cFunctionObject;
     constructor->LocalFrame = 0;
-    void* v8 = globalContext->pHeap->vtbl->Alloc_A(globalContext->pHeap, 0xB0u, 0);
-    if (v8) {
+    void* buttonProtoMem = globalContext->pHeap->vtbl->Alloc_A(globalContext->pHeap, 0xB0u, 0);
+    if (buttonProtoMem) {
         unsigned long long prototype = GASGlobalContext_GetPrototype((char*)globalContext, 1);
-        buttonProto = (Struct_140ddad10_v6*)GASButtonProto_ctor(v8, &ctx, prototype, constructor);
+        buttonProto = (Struct_140ddad10_v6*)GASButtonProto_ctor(buttonProtoMem, &ctx, prototype, constructor);
         if (buttonProto) {
             buttonProto->unk10 = (buttonProto->unk10 + 1) & 0x8fffffffu;
         }

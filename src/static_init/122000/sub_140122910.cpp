@@ -23,13 +23,14 @@ struct Struct_140122910_b {
 static_assert(sizeof(Struct_140122910_b) == 0x20, "Struct_140122910_b layout");
 }
 extern "C" int crt_memcmp(const void* a, const void* b, size_t n);  // 1415a9804
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140122910(void* Buf1, void* Buf2) {
   Struct_140122910_a* a = (Struct_140122910_a*)Buf1;
   Struct_140122910_b* b = (Struct_140122910_b*)Buf2;
-  const char* p2 = (char*)b;
-  if (b->unk18 >= 0x10) p2 = b->unk00;
-  const char* p1 = (char*)a;
-  if (a->unk18 >= 0x10) p1 = a->unk00;
+  const char* rightChars = (char*)b;
+  if (b->unk18 >= 0x10) rightChars = b->unk00;
+  const char* leftChars = (char*)a;
+  if (a->unk18 >= 0x10) leftChars = a->unk00;
   size_t n = *(size_t*)&a->unk10;
-  return n == *(size_t*)&b->unk10 && !crt_memcmp(p1, p2, n);
+  return n == *(size_t*)&b->unk10 && !crt_memcmp(leftChars, rightChars, n);
 }

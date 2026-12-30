@@ -13,9 +13,9 @@ extern "C" char DAT_141820b98[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 
-extern "C" void** sub_140bbcf30(hkaAnimationBinding* a1) {
-    hkaAnimationBinding* const self_ = a1;
-    hkaAnimationBinding* self = a1;
+extern "C" void** sub_140bbcf30(hkaAnimationBinding* binding /* src: GUESS (high) */) {
+    hkaAnimationBinding* const self_ = binding;
+    hkaAnimationBinding* self = binding;
     unsigned int n = self_->floatTrackToFloatSlotIndices.capacityAndFlags;
     self_->floatTrackToFloatSlotIndices.size = 0;
     if ((int)n >= 0) {

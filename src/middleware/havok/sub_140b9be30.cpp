@@ -11,22 +11,23 @@ extern "C" void hkpBinaryAction_dtor_2e4f0(hkpBinaryAction*);  // 140c2e4f0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkpAngularDashpotAction* sub_140b9be30(hkpAngularDashpotAction* a1, char a2) {
-    hkpBinaryAction_dtor_2e4f0(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x60);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpAngularDashpotAction* sub_140b9be30(hkpAngularDashpotAction* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    hkpBinaryAction_dtor_2e4f0(self);
+    if ((flags & 1) == 0)
+        return self;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x60);
+        return self;
     }
-    unsigned short v4 = a1->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x60;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned int allocSize;
+    if (sizeField == 0xFFFF)
+        allocSize = 0x60;
     else
-        v5 = v4;
+        allocSize = sizeField;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v5);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

@@ -8,10 +8,11 @@
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" long long sub_140ae8780(hkbClipGenerator* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140ae8780(hkbClipGenerator* source /* src: GUESS (high) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    hkbClipGenerator* v3 = (hkbClipGenerator*)obj->blockAlloc(0x110);
-    v3->memSizeAndFlags = 0x110;
-    return (long long)v3->ctor(a1);
+    hkbClipGenerator* clipCopy = (hkbClipGenerator*)obj->blockAlloc(0x110);
+    clipCopy->memSizeAndFlags = 0x110;
+    return (long long)clipCopy->ctor(source);
 }

@@ -5,7 +5,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" char std_vector_unsigned_int_Buy(void* a1, unsigned long long a2);  // 14142ae10
+extern "C" char std_vector_unsigned_int_Buy(void* items, unsigned long long count);  // 14142ae10
 extern "C" __declspec(noreturn) void std_vector_Xlen_18c60();
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

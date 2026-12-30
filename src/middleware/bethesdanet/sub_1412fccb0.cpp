@@ -33,9 +33,10 @@ struct Struct_1412fccb0_st {
 static_assert(sizeof(Struct_1412fccb0_st) == 0x1A80, "Struct_1412fccb0_st layout");
 }
 extern "C" void Thread_Join(void*);  // 141385cf0
-// sub_1412fccb0: flush/teardown on state object at a1->+8, then set flag and dispatch.
-extern "C" int sub_1412fccb0(Struct_1412fccb0_a1* a1) {
-    Struct_1412fccb0_st* st = (Struct_1412fccb0_st*)a1->unk08;
+// sub_1412fccb0: flush/teardown on state object at self->+8, then set flag and dispatch.
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_1412fccb0(Struct_1412fccb0_a1* self /* src: GUESS (medium) */) {
+    Struct_1412fccb0_st* st = (Struct_1412fccb0_st*)self->unk08;
     Struct_1412fccb0_obj* obj = (Struct_1412fccb0_obj*)st->unk1A70;
     Thread_Join(&obj->unkB938);
     Thread_Join(&obj->unkD9A0);
@@ -48,8 +49,8 @@ extern "C" int sub_1412fccb0(Struct_1412fccb0_a1* a1) {
         fn(0);
     }
     char result = _InterlockedExchange8((char volatile*)&st->unk1A54, 1);
-    void* v6 = st->unk150;
-    if (v6)
-        return (*(char (**)(void*))(*(char**)v6 + 8))(v6);
+    void* callable = st->unk150;
+    if (callable)
+        return (*(char (**)(void*))(*(char**)callable + 8))(callable);
     return result;
 }

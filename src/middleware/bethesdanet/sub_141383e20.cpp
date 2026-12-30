@@ -8,15 +8,15 @@ extern "C" void __cdecl bnet_ServerAddress_ctor(void* p);  // 141384130
 extern "C" void __cdecl bnet_ServerAddress_dtor(void* p);  // 1412f9f40
 extern "C" void bnet_ServerAddress_CopyTexts(void* a, void* b);  // 141384560
 
-extern "C" void* sub_141383e20(void* a1, void* a2) {
+extern "C" void* sub_141383e20(void* dest /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
     int n = 0x14;
-    EHVectorConstructorIterator(a1, 0x448, 0x14, bnet_ServerAddress_ctor, bnet_ServerAddress_dtor);
-    char* cur = (char*)a1;
-    intptr_t d = (char*)a2 - (char*)a1;
+    EHVectorConstructorIterator(dest, 0x448, 0x14, bnet_ServerAddress_ctor, bnet_ServerAddress_dtor);
+    char* cur = (char*)dest;
+    intptr_t d = (char*)source - (char*)dest;
     do {
         bnet_ServerAddress_CopyTexts(cur, (void*)(d + (intptr_t)cur));
         cur += 0x448;
         --n;
     } while (n);
-    return a1;
+    return dest;
 }

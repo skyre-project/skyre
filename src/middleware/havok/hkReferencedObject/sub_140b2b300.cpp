@@ -9,10 +9,11 @@ extern "C" void hkbCharacterSetup_setCharacterPropertyIdMap(hkbCharacterSetup* s
 extern "C" void* hkbSymbolLinker_link(void* a, unsigned long long* src, int n);  // 140c01090
 
 struct Opaque_140b2b300_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140b2b300(hkbCharacterSetup* characterSetup /* name src: FO4_PDB */, Opaque_140b2b300_a2* characterPropertyLinker /* name src: FO4_PDB */) {
     hkbCharacterStringData* p = (hkbCharacterStringData*)*(char**)&characterSetup->data->stringData;
-    void* v3 = hkbSymbolLinker_link(characterPropertyLinker, (unsigned long long*)p->characterPropertyNames.data, (unsigned int)p->characterPropertyNames.size);
-    hkbCharacterSetup_setCharacterPropertyIdMap(characterSetup, v3);
-    if (v3)
-        hkReferencedObject_RemoveReference((RefObj*)v3);
+    void* idMap = hkbSymbolLinker_link(characterPropertyLinker, (unsigned long long*)p->characterPropertyNames.data, (unsigned int)p->characterPropertyNames.size);
+    hkbCharacterSetup_setCharacterPropertyIdMap(characterSetup, idMap);
+    if (idMap)
+        hkReferencedObject_RemoveReference((RefObj*)idMap);
 }

@@ -38,36 +38,37 @@ __forceinline void release_buf(StrBuf* s) {
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140ab1350(Struct_140ab1350_name* name /* name src: FO4_PDB */) {
     StrBuf s;
     if (!((int (*)(char*, char*, unsigned int))hkString_strNcmp)((char*)name, "hkArray<", 8u)) {
         int n = hkString_strLen((char*)&name->class_);
         hkStringBuf_ctor_ad4d0(&s, (char*)&name->class_, n - 1);
-        unsigned int v3 = hkClassMember_getTypeOf(s.data);
+        unsigned int elementType = hkClassMember_getTypeOf(s.data);
         release_buf(&s);
-        return (char*)(size_t)v3;
+        return (char*)(size_t)elementType;
     }
     if (!((int (*)(char*, char*, unsigned int))hkString_strNcmp)((char*)name, "hkRelArray<", 0xBu)) {
         int n = hkString_strLen((char*)&name->unk0B);
         hkStringBuf_ctor_ad4d0(&s, (char*)&name->unk0B, n - 1);
-        unsigned int v3 = hkClassMember_getTypeOf(s.data);
+        unsigned int elementType = hkClassMember_getTypeOf(s.data);
         release_buf(&s);
-        return (char*)(size_t)v3;
+        return (char*)(size_t)elementType;
     }
     if (!((int (*)(char*, char*, unsigned int))hkString_strNcmp)((char*)name, "hkSimpleArray<", 0xEu)) {
         int n = hkString_strLen((char*)&name->unk0E);
         hkStringBuf_ctor_ad4d0(&s, (char*)&name->unk0E, n - 1);
-        unsigned int v3 = hkClassMember_getTypeOf(s.data);
+        unsigned int elementType = hkClassMember_getTypeOf(s.data);
         release_buf(&s);
-        return (char*)(size_t)v3;
+        return (char*)(size_t)elementType;
     }
     char* p = ((char* (*)(char*, int))crt_strchr_a5bf0)((char*)name, 0x5B);
     if (p) {
         unsigned int e = (unsigned int)(size_t)((char* (*)(char*, int))crt_strchr_a5bf0)((char*)name, 0x5D);
         hkStringBuf_ctor_ad4d0(&s, p + 1, e - (unsigned int)(size_t)p - 1);
-        unsigned int v12 = ((unsigned int (*)(char*, int))hkString_atoi)(s.data, 0);
+        unsigned int arrayCount = ((unsigned int (*)(char*, int))hkString_atoi)(s.data, 0);
         release_buf(&s);
-        return (char*)(size_t)v12;
+        return (char*)(size_t)arrayCount;
     }
     return p;
 }

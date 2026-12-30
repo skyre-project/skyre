@@ -5,10 +5,10 @@ struct Pair16 {
     void* second;
 };
 
-extern "C" Pair16* sub_1413d0ac0(Pair16* self, void** a2, void* a3) {
+extern "C" Pair16* sub_1413d0ac0(Pair16* self, void** source /* src: GUESS (medium) */, void* a3) {
     try {
-        void* v = *a2;
-        *a2 = 0;
+        void* v = *source;
+        *source = 0;
         self->first = v;
         self->second = a3;
         return self;

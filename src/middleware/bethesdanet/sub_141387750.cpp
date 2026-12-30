@@ -28,11 +28,12 @@ struct SrwShared {
 };
 }
 
-extern "C" bool sub_141387750(Struct_141387750_a1* a1) {
-    bool v3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_141387750(Struct_141387750_a1* self /* src: GUESS (medium) */) {
+    bool finishedFlag;
     {
-        SrwShared g((char*)&a1->unkE0);
-        v3 = bnet_Task_IsFinished(a1) != 0;
+        SrwShared g((char*)&self->unkE0);
+        finishedFlag = bnet_Task_IsFinished(self) != 0;
     }
-    return v3 && *(char*)&a1->unk11;
+    return finishedFlag && *(char*)&self->unk11;
 }

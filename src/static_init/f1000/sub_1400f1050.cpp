@@ -34,6 +34,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f1050() {
     try {
         int messageID = (int)BSPathingRequest_GetClassType_icrc;
@@ -41,9 +42,9 @@ extern "C" int sub_1400f1050() {
             BSCRC32_GenerateCRC_e2240((unsigned*)&BSPathingRequest_GetClassType_icrc, "BSPathingRequest", 0);
             messageID = (int)BSPathingRequest_GetClassType_icrc;
         }
-        int v3 = messageID;
+        int typeID = messageID;
         char inserted;
-        void* v4;
+        void* factorySlot;
         DAT_143350928 = (void*)AutoRegisterFactory_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_BSTSmartPointerPathingFactoryManager_B;
         unsigned idx = g_tls_index;
         unsigned off = 0x2a08;
@@ -60,8 +61,8 @@ extern "C" int sub_1400f1050() {
                 crt_Init_thread_footer(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
             }
         }
-        v4 = &DAT_143350928;
-        BSTScatterTable_int_InsertOrAssign((long long)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, &v3, (unsigned long long*)&v4);
+        factorySlot = &DAT_143350928;
+        BSTScatterTable_int_InsertOrAssign((long long)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, &typeID, (unsigned long long*)&factorySlot);
         DAT_143350928 = (void*)AutoRegisterPathing_BSPathingRequest_BSTSmartPointerPathingFactoryManager_BSPathingRequest_64_vftable;
         return crt_atexit(sub_1417b5d30);
     } catch (...) {

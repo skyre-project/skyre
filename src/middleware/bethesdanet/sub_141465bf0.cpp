@@ -58,6 +58,7 @@ extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_141465bf0(Struct_141465bf0_a1* subscription) {
     Struct_141465bf0_result* result = (Struct_141465bf0_result*)subscription->unk18;
     unsigned int r = 0;
@@ -67,17 +68,17 @@ extern "C" unsigned long long sub_141465bf0(Struct_141465bf0_a1* subscription) {
         Struct_141465bf0_v4* subscribers = (Struct_141465bf0_v4*)subscription->unk10;
         if (subscribers) {
             Struct_141465bf0_v5* unk08 = (Struct_141465bf0_v5*)subscribers->unk08;
-            char* v6;
+            char* guardAddr;
             if (unk08) {
-                v6 = (char*)&unk08->unk10;
-                ((void (*)(void*))bnet_CriticalSection_Lock)(v6);
+                guardAddr = (char*)&unk08->unk10;
+                ((void (*)(void*))bnet_CriticalSection_Lock)(guardAddr);
             } else {
-                v6 = (char*)0x10;
+                guardAddr = (char*)0x10;
             }
             subscribers->unk10 = subscription->unk20;
             subscribers->unk00 = 0;
             if (unk08)
-                ((void (*)(void*))bnet_CriticalSection_Unlock)(v6);
+                ((void (*)(void*))bnet_CriticalSection_Unlock)(guardAddr);
         }
         ((void (*)(void*))bnet_CriticalSection_Unlock)(unk10);
         Struct_141465bf0_v7* unk18 = (Struct_141465bf0_v7*)subscription->unk18;

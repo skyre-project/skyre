@@ -28,18 +28,18 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_141309140(Struct_141309140_self* self, void** a2) {
+extern "C" void sub_141309140(Struct_141309140_self* self, void** other /* src: GUESS (medium) */) {
     LockGuard g = {(char*)&self->unk18};
     if (g.p)
         ((void (*)(void*))bnet_SharedMutex_lock)(g.p);
     void* ptr = self->unk38;
-    self->unk38 = a2[1];
-    a2[1] = ptr;
+    self->unk38 = other[1];
+    other[1] = ptr;
     void* unk30 = self->unk30;
-    self->unk30 = a2[0];
-    a2[0] = unk30;
-    void (*function)(void*) = (void (*)(void*))a2[1];
+    self->unk30 = other[0];
+    other[0] = unk30;
+    void (*function)(void*) = (void (*)(void*))other[1];
     if (function)
         function(unk30);
-    a2[0] = nullptr;
+    other[0] = nullptr;
 }

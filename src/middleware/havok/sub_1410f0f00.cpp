@@ -11,16 +11,17 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void hkgpConvexHullImpl_dtor(void* p);  // 1410f9c70
 extern "C" void hkgpConvexHull_deleteUserObject(void* p);  // 1410f10d0
 
-extern "C" void** sub_1410f0f00(void** a1) {
-    Struct_1410f34f0* v1 = (Struct_1410f34f0*)a1[2];
-    a1[0] = hkgpConvexHull_vftable;
-    if (v1) {
-        hkgpConvexHullImpl_dtor(v1);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void** sub_1410f0f00(void** self /* src: GUESS (high) */) {
+    Struct_1410f34f0* implPtr = (Struct_1410f34f0*)self[2];
+    self[0] = hkgpConvexHull_vftable;
+    if (implPtr) {
+        hkgpConvexHullImpl_dtor(implPtr);
         hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = v->heap;
-        obj->blockFree(v1, 0x1d0);
+        obj->blockFree(implPtr, 0x1d0);
     }
-    hkgpConvexHull_deleteUserObject(a1);
-    a1[0] = hkBaseObject_vftable;
+    hkgpConvexHull_deleteUserObject(self);
+    self[0] = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

@@ -32,7 +32,7 @@ struct PairRef {
 }  // namespace
 
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" void* GHashSetBase_setRawCapacity_55680(void* a1, void* pmemAddr, unsigned long long a3);  // 140d55680
+extern "C" void* GHashSetBase_setRawCapacity_55680(void* hashOwner, void* pmemAddr, unsigned long long bucketCount);  // 140d55680
 
 extern "C" void sub_140d3d2a0(Table** self, Opaque_140d3d2a0_heap* heap, const PairRef* pair, u64 hash) {
     Table* t = *self;

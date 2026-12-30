@@ -10,18 +10,19 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkgpTriangulatorBase* sub_1411519a0(hkgpTriangulatorBase* a1, char a2) {
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x10);
-        return a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkgpTriangulatorBase* sub_1411519a0(hkgpTriangulatorBase* triBase /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(void**)triBase = hkBaseObject_vftable;
+    if ((flags & 1) == 0)
+        return triBase;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(triBase, 0x10);
+        return triBase;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v4 = (w == 0xFFFF) ? 0x10u : (unsigned int)w;
+    unsigned short w = triBase->memSizeAndFlags;
+    unsigned int blockSize = (w == 0xFFFF) ? 0x10u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v4);
-    return a1;
+    obj->blockFree(triBase, blockSize);
+    return triBase;
 }

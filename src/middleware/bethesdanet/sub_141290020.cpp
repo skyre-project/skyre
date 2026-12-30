@@ -31,14 +31,15 @@ struct Rel {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" const char* sub_141290020(void* a) {
     Pair p;
     Rel r = {&p};
     bnet_UserRegistry_FindSession(&p, a);
-    const char* v0;
+    const char* sessionText;
     if (p.obj)
-        v0 = sub_141308af0(p.obj);
+        sessionText = sub_141308af0(p.obj);
     else
-        v0 = str_Empty_19;
-    return v0;
+        sessionText = str_Empty_19;
+    return sessionText;
 }

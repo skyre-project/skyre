@@ -47,6 +47,7 @@ struct JStr {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" u64* sub_140a7fa40(Struct_140a7fa40_self* self, const char* begin /* src: GUESS (medium) */, u64 end /* src: GUESS (medium) */, int placement /* src: GUESS (medium) */) {
     JStr s;
     if (!self->unkC8)
@@ -56,10 +57,10 @@ extern "C" u64* sub_140a7fa40(Struct_140a7fa40_self* self, const char* begin /* 
     if (placement == 1) {
         if (!self->unk90)
             _wassert(L"lastValue_ != 0", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0x5E6);
-        const char* v7 = (const char*)&s;
+        const char* text = (const char*)&s;
         if (s.cap >= 0x10)
-            v7 = s.u.p;
-        result = Json_Value_setComment(self->unk90, v7, s.size, 1);
+            text = s.u.p;
+        result = Json_Value_setComment(self->unk90, text, s.size, 1);
     } else {
         const char* commentText = (const char*)&s;
         if (s.cap >= 0x10)

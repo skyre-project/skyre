@@ -21,11 +21,11 @@ extern "C" void hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0();  // 1
 extern "C" void hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60();  // 140c8ba60
 extern "C" void hkpSymmetricAgent_staticLinearCast_8bae0();  // 140c8bae0
 
-extern "C" char* sub_140c8afe0(Struct_140c8afe0_a1* a1) {
-    a1->unk00 = (void*)hkpListAgent_createListBAgent;
-    a1->unk08 = (void*)hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0;
-    a1->unk10 = (void*)hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60;
-    a1->dispatcher = (void*)hkpSymmetricAgent_staticLinearCast_8bae0;
-    a1->unk20 = 0x100;
+extern "C" char* sub_140c8afe0(Struct_140c8afe0_a1* agent /* src: GUESS (medium) */) {
+    agent->unk00 = (void*)hkpListAgent_createListBAgent;
+    agent->unk08 = (void*)hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0;
+    agent->unk10 = (void*)hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60;
+    agent->dispatcher = (void*)hkpSymmetricAgent_staticLinearCast_8bae0;
+    agent->unk20 = 0x100;
     return (char*)hkpSymmetricAgent_staticLinearCast_8bae0;
 }

@@ -3,9 +3,9 @@
 #include "types/Struct_1412817b0.h"
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1412a24a0(void* a1, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1412a24a0(void* block /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
-        Struct_1412817b0* self = (Struct_1412817b0*)a1;
+        Struct_1412817b0* self = (Struct_1412817b0*)block;
         void (*f1)(void*) = *(void (**)(void*))(&self->unk88);
         if (f1)
             f1(self->unk80);

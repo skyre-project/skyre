@@ -36,32 +36,33 @@ struct HkArrayU16 {
 };
 }
 
-extern "C" void sub_140c422a0(hkpEasePenetrationAction* a1, hkStepInfo* a2) {
-    hkpEntity* v3 = a1->entity;
-    float v4 = a1->originalAllowedPenetrationDepth;
-    float v5 = v4 * a1->initialAllowedPenetrationDepthMultiplier + a1->initialAdditionalAllowedPenetrationDepth;
-    v3->collidable.allowedPenetrationDepth = ((v4 - v5) * a1->timePassed) / a1->duration + v5;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c422a0(hkpEasePenetrationAction* action /* src: GUESS (medium) */, hkStepInfo* stepInfo /* src: GUESS (medium) */) {
+    hkpEntity* v3 = action->entity;
+    float origDepth = action->originalAllowedPenetrationDepth;
+    float curDepth = origDepth * action->initialAllowedPenetrationDepthMultiplier + action->initialAdditionalAllowedPenetrationDepth;
+    v3->collidable.allowedPenetrationDepth = ((origDepth - curDepth) * action->timePassed) / action->duration + curDepth;
 
-    if (a1->reducePenetrationDistance) {
-        hkpEntity* v7 = a1->entity;
-        int32_t v8 = 0;
-        float v9 = ((kFloat_1_copy10 - a1->initialContactDepthMultiplier) * a1->timePassed) / a1->duration + a1->initialContactDepthMultiplier;
-        if (v7->collidable.collisionEntries.size > 0) {
-            int64_t v10 = 0;
+    if (action->reducePenetrationDistance) {
+        hkpEntity* entityRef = action->entity;
+        int32_t contactIdx = 0;
+        float contactScale = ((kFloat_1_copy10 - action->initialContactDepthMultiplier) * action->timePassed) / action->duration + action->initialContactDepthMultiplier;
+        if (entityRef->collidable.collisionEntries.size > 0) {
+            int64_t entryOffset = 0;
             do {
-                hkpDynamicsContactMgr* v11 = *(hkpDynamicsContactMgr**)&((Struct_140c422a0_v10*)(*(char**)((char*)v7->collidable.collisionEntries.data + v10)))->unk08;
-                int32_t isDis = ((int32_t (*)(void*))(*(hkpDynamicsContactMgr_vtbl**)v11)->getType)(v11);
+                hkpDynamicsContactMgr* contactMgr = *(hkpDynamicsContactMgr**)&((Struct_140c422a0_v10*)(*(char**)((char*)entityRef->collidable.collisionEntries.data + entryOffset)))->unk08;
+                int32_t isDis = ((int32_t (*)(void*))(*(hkpDynamicsContactMgr_vtbl**)contactMgr)->getType)(contactMgr);
                 if (!isDis) {
                     HkArrayU16 arr;
                     arr.data = nullptr;
                     arr.size = 0;
                     arr.capacityAndFlags = 0x80000000u;
-                    v11->getAllContactPointIds(&arr);
+                    contactMgr->getAllContactPointIds(&arr);
                     for (int32_t i = 0; i < arr.size; ++i) {
-                        Struct_140c422a0_elem* elem = (Struct_140c422a0_elem*)((char* (*)(void*, uint32_t))(*(hkpDynamicsContactMgr_vtbl**)v11)->getContactPoint)(v11, arr.data[i]);
+                        Struct_140c422a0_elem* elem = (Struct_140c422a0_elem*)((char* (*)(void*, uint32_t))(*(hkpDynamicsContactMgr_vtbl**)contactMgr)->getContactPoint)(contactMgr, arr.data[i]);
                         float w = elem->unk1C;
                         if (!(w >= 0.0f)) {  // FIX: comiss w,0 / jnc skip -- NaN multiplies, as retail
-                            elem->unk1C = w * v9;
+                            elem->unk1C = w * contactScale;
                         }
                     }
                     arr.size = 0;
@@ -74,17 +75,17 @@ extern "C" void sub_140c422a0(hkpEasePenetrationAction* a1, hkStepInfo* a2) {
                     arr.data = nullptr;
                     arr.capacityAndFlags = 0x80000000u;
                 }
-                ++v8;
-                v10 += 0x10;
-            } while (v8 < v7->collidable.collisionEntries.size);
+                ++contactIdx;
+                entryOffset += 0x10;
+            } while (contactIdx < entityRef->collidable.collisionEntries.size);
         }
     }
 
-    float v15 = a2->deltaTime + a1->timePassed;
-    float dur = a1->duration;
-    a1->timePassed = v15;
-    if (!(v15 < dur)) {
-        a1->entity->collidable.allowedPenetrationDepth = a1->originalAllowedPenetrationDepth;
-        hkpWorld_removeAction((char*)a1->entity->world, a1);
+    float newTime = stepInfo->deltaTime + action->timePassed;
+    float dur = action->duration;
+    action->timePassed = newTime;
+    if (!(newTime < dur)) {
+        action->entity->collidable.allowedPenetrationDepth = action->originalAllowedPenetrationDepth;
+        hkpWorld_removeAction((char*)action->entity->world, action);
     }
 }

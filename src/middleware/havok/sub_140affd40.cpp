@@ -9,6 +9,7 @@ extern "C" char DAT_1419e4148[];
 extern "C" char DAT_141820b98[];
 extern "C" void* DAT_1420bce08;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140affd40(hkbCharacterSetup* self) {
     *(void**)self = hkbCharacterSetup_vftable;
     {
@@ -46,19 +47,19 @@ extern "C" void** sub_140affd40(hkbCharacterSetup* self) {
         if (v) hkReferencedObject_RemoveReference((RefObj*)v);
         self->animationSkeleton = nullptr;
     }
-    void** v9 = (void**)(*(clib::hkArray*)&self->retargetingSkeletonMappers).data;
+    void** mapperArr = (void**)(*(clib::hkArray*)&self->retargetingSkeletonMappers).data;
     for (long long i = (long long)((*(clib::hkArray*)&self->retargetingSkeletonMappers).size) - 1; i >= 0; i--) {
-        void* v12 = v9[i];
-        if (v12) hkReferencedObject_RemoveReference((RefObj*)v12);
-        v9[i] = 0;
+        void* elemRef = mapperArr[i];
+        if (elemRef) hkReferencedObject_RemoveReference((RefObj*)elemRef);
+        mapperArr[i] = 0;
     }
-    int v13 = (*(clib::hkArray*)&self->retargetingSkeletonMappers).capacityAndFlags;
+    int capacity = (*(clib::hkArray*)&self->retargetingSkeletonMappers).capacityAndFlags;
     (*(clib::hkArray*)&self->retargetingSkeletonMappers).size = 0;
-    if (v13 >= 0) {
+    if (capacity >= 0) {
         typedef void (*FreeFn)(void*, void*, unsigned int);
         void** vt = (void**)hkContainerHeapAllocator_s_alloc;
         ((FreeFn)vt[4])(&hkContainerHeapAllocator_s_alloc, (*(clib::hkArray*)&self->retargetingSkeletonMappers).data,
-                        (v13 & 0x3fffffff) << 3);
+                        (capacity & 0x3fffffff) << 3);
     }
     (*(clib::hkArray*)&self->retargetingSkeletonMappers).data = 0;
     (*(clib::hkArray*)&self->retargetingSkeletonMappers).capacityAndFlags = 0x80000000;

@@ -5,7 +5,7 @@
 struct Opaque_140903660_a2;
 
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
-extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
+extern "C" void ItemList_CalcItemValue(void* a1, char* valueRec);  // 140940240
 extern "C" void ItemList_SortItemsByValue(__int64* items, __int64 order, unsigned int first, unsigned int last);  // 1409030c0
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 
@@ -31,17 +31,17 @@ struct Obj {
 };
 }
 
-extern "C" void sub_140903660(Obj* a1, Opaque_140903660_a2* order /* src: GUESS (medium) */) {
-    GFxValue_ObjectInterface_RemoveElements(a1->f20, a1->f30, 0, -1);
-    for (char* item : a1->arr) {
+extern "C" void sub_140903660(Obj* list /* src: GUESS (medium) */, Opaque_140903660_a2* order /* src: GUESS (medium) */) {
+    GFxValue_ObjectInterface_RemoveElements(list->f20, list->f30, 0, -1);
+    for (char* item : list->arr) {
         ItemList_CalcItemValue(order, item);
     }
-    uint32_t n = a1->arr.size;
+    uint32_t n = list->arr.size;
     if (n > 1) {
-        ItemList_SortItemsByValue((__int64*)&a1->arr, (__int64)order, 0, n - 1);
+        ItemList_SortItemsByValue((__int64*)&list->arr, (__int64)order, 0, n - 1);
     }
-    for (char** it = a1->arr.begin(); it != a1->arr.end(); ++it) {
-        GFxValue_ObjectInterface_PushBack(a1->f20, a1->f30, *it + 0x18);
+    for (char** it = list->arr.begin(); it != list->arr.end(); ++it) {
+        GFxValue_ObjectInterface_PushBack(list->f20, list->f30, *it + 0x18);
     }
-    a1->f50 = false;
+    list->f50 = false;
 }

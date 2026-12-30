@@ -31,9 +31,10 @@ struct SP {
 };
 }
 
-extern "C" void* sub_1413af5d0(Struct_1413af5d0_a1* thisAdj /* src: GUESS (medium) */, Holder* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413af5d0(Struct_1413af5d0_a1* thisAdj /* src: GUESS (medium) */, Holder* callbackHolder /* src: GUESS (medium) */) {
     SP sp;
-    void* v4 = *(void**)bnet_unknown_GetShared((char*)&thisAdj->unk140, &sp);
+    void* sharedObject = *(void**)bnet_unknown_GetShared((char*)&thisAdj->unk140, &sp);
     Ctrl* c = sp.c;
     if (c) {
         if (_InterlockedExchangeAdd(&c->strong, -1) == 1) {
@@ -43,20 +44,20 @@ extern "C" void* sub_1413af5d0(Struct_1413af5d0_a1* thisAdj /* src: GUESS (mediu
         }
     }
     void* result;
-    if (v4) {
-        Holder tmp = *a2;
-        a2->obj = 0;
-        a2->fn = 0;
+    if (sharedObject) {
+        Holder tmp = *callbackHolder;
+        callbackHolder->obj = 0;
+        callbackHolder->fn = 0;
         bnet_TaskList_AddTask((char*)thisAdj, &tmp);
-        result = (void*)a2->fn;
+        result = (void*)callbackHolder->fn;
         if (result)
-            result = a2->fn(a2->obj);
-        a2->obj = 0;
+            result = callbackHolder->fn(callbackHolder->obj);
+        callbackHolder->obj = 0;
     } else {
-        result = (void*)a2->fn;
+        result = (void*)callbackHolder->fn;
         if (result)
-            a2->fn(a2->obj);
-        a2->obj = 0;
+            callbackHolder->fn(callbackHolder->obj);
+        callbackHolder->obj = 0;
     }
     return result;
 }

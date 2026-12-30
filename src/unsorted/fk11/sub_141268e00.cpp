@@ -242,7 +242,7 @@ extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* onc
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void sub_140ce80e0(char* a, __int64 aw2, __int64 aw3, __int64 aw4);
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" void* BSPlatform_ContentId_ContentId_FromOther(void* self, int* contentType, void* a3);  // 14125b360
+extern "C" void* BSPlatform_ContentId_ContentId_FromOther(void* self, int* contentType, void* contentName);  // 14125b360
 extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* self, const char* text);  // 14125b430
 extern "C" void sub_14125d3a0(char* self, long long code);
 extern "C" void CopyTrimmedText_74c60(char* Source, BSStr* result);  // 141274c60
@@ -250,7 +250,7 @@ extern "C" int crt_memcpy_s_74d70(void* to, size_t room, const void* from, size_
 extern "C" unsigned int bnet_GetConfigNumber_90fc0(void);  // 141290fc0
 extern "C" int BSPlatform_GetPlatformFlag(uint64_t typeCode);  // 1412b4530
 extern "C" void FormatTime_b4880(long long* time, char* text);  // 1412b4880
-extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, long long source);  // 1412ea760
+extern "C" void** BSTSmartPointer_assign_MakeShared(void** dest, long long source);  // 1412ea760
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
 
 namespace {

@@ -45,7 +45,7 @@ struct Struct_140b8a6f0_v9 {
 static_assert(sizeof(Struct_140b8a6f0_v9) == 0x68, "Struct_140b8a6f0_v9 layout");
 }
 
-extern "C" bool* sub_140b8a6f0(bool* a1, Struct_140b89660* object /* src: GUESS (low) */, long long* constraints /* src: GUESS (low) */, int numConstraints /* src: GUESS (low) */) {
+extern "C" bool* sub_140b8a6f0(bool* outFlag /* src: GUESS (medium) */, Struct_140b89660* object /* src: GUESS (low) */, long long* constraints /* src: GUESS (low) */, int numConstraints /* src: GUESS (low) */) {
     long long** cursor = (long long**)constraints;
     unsigned long long unkB8 = object->unkB8;
     unsigned long long schemaSizes[3];
@@ -63,11 +63,11 @@ extern "C" bool* sub_140b8a6f0(bool* a1, Struct_140b89660* object /* src: GUESS 
         } while ((unsigned long long)cursor < constraintsEnd);
     }
     unsigned long long* unk48 = (unsigned long long*)((Struct_140b8a6f0_a2*)object)->unk48;
-    *a1 = unkB8 <= object->unkB0;
+    *outFlag = unkB8 <= object->unkB0;
     for (long long i = 0; i < 3; ++i) {
-        bool isSet = *a1 && (schemaSizes[i] + 4ULL) <= *unk48;
-        *a1 = isSet;
+        bool isSet = *outFlag && (schemaSizes[i] + 4ULL) <= *unk48;
+        *outFlag = isSet;
         unk48 += 4;
     }
-    return a1;
+    return outFlag;
 }

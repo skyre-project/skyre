@@ -20,6 +20,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141a05f10[];
 extern "C" char DAT_141820b98[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140c3c300(hkLoader* self) {
     int index = 0;
     *(void***)self = (void**)hkLoader_vftable;
@@ -35,11 +36,11 @@ extern "C" void** sub_140c3c300(hkLoader* self) {
     }
     int resourceIndex = 0;
     if (self->loadedData.size > 0) {
-        long long v6 = 0;
+        long long byteOffset = 0;
         do {
-            hkReferencedObject_RemoveReference(*(RefObj**)((long long)self->loadedData.data + v6));
+            hkReferencedObject_RemoveReference(*(RefObj**)((long long)self->loadedData.data + byteOffset));
             ++resourceIndex;
-            v6 += 8;
+            byteOffset += 8;
         } while (resourceIndex < self->loadedData.size);
     }
     self->loadedData.size = 0;

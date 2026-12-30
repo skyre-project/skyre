@@ -29,22 +29,22 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3fad0[];
 extern "C" void GStringLH_ctor_fd1b0(void*);  // 140cfd1b0
 
-extern "C" char* sub_140e578e0(Struct_140e578e0_a1* a1) {
-    *(char* volatile*)&a1->unk00 = GRefCountImplCore_vftable;
-    a1->unk08 = 1;
-    a1->unk00 = DAT_141a3fad0;
-    a1->unk10 = 0;
-    GStringLH_ctor_fd1b0(&a1->unk18);
-    GStringLH_ctor_fd1b0(&a1->unk20);
-    GStringLH_ctor_fd1b0(&a1->unk28);
-    GStringLH_ctor_fd1b0(&a1->unk30);
-    GStringLH_ctor_fd1b0(&a1->unk38);
-    a1->unk40 = 0;
-    a1->unk48 = 0;
-    a1->unk50 = 0;
-    a1->unk58 = 0;
-    a1->unk60 = 0;
-    a1->unk68 = 0;
-    a1->unk70 = 0;
-    return (char*)a1;
+extern "C" char* sub_140e578e0(Struct_140e578e0_a1* targetRecord /* src: GUESS (low) */) {
+    *(char* volatile*)&targetRecord->unk00 = GRefCountImplCore_vftable;
+    targetRecord->unk08 = 1;
+    targetRecord->unk00 = DAT_141a3fad0;
+    targetRecord->unk10 = 0;
+    GStringLH_ctor_fd1b0(&targetRecord->unk18);
+    GStringLH_ctor_fd1b0(&targetRecord->unk20);
+    GStringLH_ctor_fd1b0(&targetRecord->unk28);
+    GStringLH_ctor_fd1b0(&targetRecord->unk30);
+    GStringLH_ctor_fd1b0(&targetRecord->unk38);
+    targetRecord->unk40 = 0;
+    targetRecord->unk48 = 0;
+    targetRecord->unk50 = 0;
+    targetRecord->unk58 = 0;
+    targetRecord->unk60 = 0;
+    targetRecord->unk68 = 0;
+    targetRecord->unk70 = 0;
+    return (char*)targetRecord;
 }

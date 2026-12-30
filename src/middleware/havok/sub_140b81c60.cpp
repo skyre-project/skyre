@@ -104,6 +104,7 @@ __forceinline void Cp24(char* d, const char* s) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b81c60(Struct_140b81c60_a1* self /* src: GUESS (medium) */, Struct_140b81c60_a2* target /* src: GUESS (medium) */) {
     char* unk00 = (char*)self->unk00;
     int unk08 = self->unk08;
@@ -112,44 +113,44 @@ extern "C" void sub_140b81c60(Struct_140b81c60_a1* self /* src: GUESS (medium) *
         int requestedCount = unk08 + target->unk08;
         int mergedCount = requestedCount;
         Buf buf;
-        char* v11;
+        char* outBuf;
         if (requestedCount == 0) {
-            v11 = 0;
+            outBuf = 0;
         } else {
             int requestedBytes = 0x18 * requestedCount;
-            v11 = (char*)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&requestedBytes);
+            outBuf = (char*)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&requestedBytes);
             requestedCount = requestedBytes / 0x18;
         }
         char* cursor = (char*)target->unk00;
-        unsigned v13 = 0x80000000u;
+        unsigned bufCap = 0x80000000u;
         if (requestedCount)
-            v13 = requestedCount;
+            bufCap = requestedCount;
         buf.n = mergedCount;
-        buf.p = v11;
-        buf.cap = v13;
+        buf.p = outBuf;
+        buf.cap = bufCap;
         char* targetEnd = (char*)&((Struct_140b81c60_cursor_el*)cursor)[(long long)target->unk08];
         if (unk00 < sourceEnd) {
             while (cursor < targetEnd) {
                 if (MKey(unk00) >= MKey(cursor)) {
-                    Cp24(v11, cursor);
+                    Cp24(outBuf, cursor);
                     cursor += 24;
                 } else {
-                    Cp24(v11, unk00);
+                    Cp24(outBuf, unk00);
                     unk00 += 32;
                 }
-                v11 += 24;
+                outBuf += 24;
                 if (unk00 >= sourceEnd)
                     goto LABEL_16;
             }
-            for (; unk00 < sourceEnd; v11 += 24) {
-                Cp24(v11, unk00);
+            for (; unk00 < sourceEnd; outBuf += 24) {
+                Cp24(outBuf, unk00);
                 unk00 += 32;
             }
         }
     LABEL_16:
         while (cursor < targetEnd) {
-            v11 += 24;
-            Cp24(v11 - 24, cursor);
+            outBuf += 24;
+            Cp24(outBuf - 24, cursor);
             cursor += 24;
         }
         sub_140b81e40((char*)target, (char*)&buf);

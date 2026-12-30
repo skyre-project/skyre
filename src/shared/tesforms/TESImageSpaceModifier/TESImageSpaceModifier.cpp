@@ -841,20 +841,20 @@ void TESImageSpaceModifier::Apply(float startTime /* src: GUESS (medium) */, flo
 
     float pair[2];
     *(uint64_t*)pair = *(uint64_t*)&this->data.radialBlurCenter.x;
-    float radialCenterX, p1;
+    float radialCenterX, radialCenterY;
     if (this->data.useTargetForRadialBlur != 0) {
         if (targetNode) {
             targetNode->UpdateWorldBound();
             ImageSpaceManager_GetRadialBlurCenterFromWorldBound((__int64)(&targetNode->worldBound), (__int64)pair);
             radialCenterX = pair[0];
-            p1 = pair[1];
+            radialCenterY = pair[1];
         } else {
-            p1 = kFloat_0p5_copy3;
-            radialCenterX = p1;
+            radialCenterY = kFloat_0p5_copy3;
+            radialCenterX = radialCenterY;
         }
     } else {
         radialCenterX = pair[0];
-        p1 = pair[1];
+        radialCenterY = pair[1];
     }
 
     modData.f[6] = radialBlurAmount * intensity;
@@ -863,7 +863,7 @@ void TESImageSpaceModifier::Apply(float startTime /* src: GUESS (medium) */, flo
     modData.f[9] = v56_0;
     modData.f[10] = v56_1;
     modData.f[11] = radialCenterX;
-    modData.f[12] = p1;
+    modData.f[12] = radialCenterY;
 
     float dofDistance = v57_0;
     float dofRange = v57_1;

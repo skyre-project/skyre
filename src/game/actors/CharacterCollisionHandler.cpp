@@ -136,8 +136,8 @@ void CharacterCollisionHandler::ProcessCollisionPair(bhkCharacterController* arF
                         allocated = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
                         postedMsgPtr = allocated;
                         if (allocated) {
-                            unsigned* v15u = ((Actor*)firstActor)->GetActorHandle(&actorHandleOut);
-                            collisionMsg = (Struct_1407931d0_v8*)MovementMessageActorCollision_ctor(allocated, (char*)v15u);
+                            unsigned* firstActorHandle = ((Actor*)firstActor)->GetActorHandle(&actorHandleOut);
+                            collisionMsg = (Struct_1407931d0_v8*)MovementMessageActorCollision_ctor(allocated, (char*)firstActorHandle);
                         }
                         postedMsgPtr = (char*)collisionMsg;
                         if (collisionMsg) _InterlockedIncrement((volatile long*)&collisionMsg->unk08);

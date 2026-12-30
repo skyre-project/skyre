@@ -53,52 +53,53 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_1419f5878[];
 
-extern "C" unsigned long long sub_140b6cb10(hkpWorld* self, hkpContactProcessEvent* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_140b6cb10(hkpWorld* self, hkpContactProcessEvent* evt /* src: GUESS (medium) */) {
     unsigned long long result;
-    a2->callbackFiredFrom = 0;
+    evt->callbackFiredFrom = 0;
     result = (unsigned int)(self->contactListeners.size - 1);
     for (long long i = (int)result; i >= 0; --i) {
         result = (unsigned long long)self->contactListeners.data;
         if (((unsigned long long*)result)[i]) {
             Struct_140b6cb10_Value* Value = (Struct_140b6cb10_Value*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6cb10_v7* v7 = (Struct_140b6cb10_v7*)Value->unk08;
-            if ((unsigned long long)v7 < Value->unk18) {
-                v7->unk00 = str_TtcpProcCb;
-                v7->unk08 = __rdtsc();
-                Value->unk08 = (unsigned long long)&v7->unk10;
+            Struct_140b6cb10_v7* recPtr = (Struct_140b6cb10_v7*)Value->unk08;
+            if ((unsigned long long)recPtr < Value->unk18) {
+                recPtr->unk00 = str_TtcpProcCb;
+                recPtr->unk08 = __rdtsc();
+                Value->unk08 = (unsigned long long)&recPtr->unk10;
             }
-            void* v9 = ((void**)self->contactListeners.data)[i];
-            (*(void (**)(void*, void*, void*))(*(char**)v9 + 0x30))(v9, a2, Value);
+            void* listener = ((void**)self->contactListeners.data)[i];
+            (*(void (**)(void*, void*, void*))(*(char**)listener + 0x30))(listener, evt, Value);
             Struct_140b6cb10_t* t = (Struct_140b6cb10_t*)TlsGetValue(hkMonitorStream_m_instance);
             result = (unsigned long long)t;
-            Struct_140b6cb10_v11* v11 = (Struct_140b6cb10_v11*)t->unk08;
-            if ((unsigned long long)v11 < t->unk18) {
-                v11->unk00 = str_Et;
+            Struct_140b6cb10_v11* endRec = (Struct_140b6cb10_v11*)t->unk08;
+            if ((unsigned long long)endRec < t->unk18) {
+                endRec->unk00 = str_Et;
                 result = __rdtsc();
-                v11->unk08 = result;
-                t->unk08 = (unsigned long long)&v11->unk10;
+                endRec->unk08 = result;
+                t->unk08 = (unsigned long long)&endRec->unk10;
             }
         }
     }
-    int v12 = self->contactListeners.size - 1;
-    for (long long j = v12; j >= 0; --j) {
+    int tailIdx = self->contactListeners.size - 1;
+    for (long long j = tailIdx; j >= 0; --j) {
         unsigned long long* arr = (unsigned long long*)self->contactListeners.data;
         unsigned long long* p = arr + j;
         result = (unsigned long long)p;
         if (*p == 0) {
             int cnt = --self->contactListeners.size;
-            int v16 = 8 * (cnt - v12);
-            if (v16 > 0) {
-                unsigned int v17 = ((unsigned int)(v16 - 1) >> 3) + 1;
+            int moveBytes = 8 * (cnt - tailIdx);
+            if (moveBytes > 0) {
+                unsigned int moveCount = ((unsigned int)(moveBytes - 1) >> 3) + 1;
                 do {
                     *p = p[1];
                     p += 1;
                     result = (unsigned long long)p;
-                    --v17;
-                } while (v17);
+                    --moveCount;
+                } while (moveCount);
             }
         }
-        --v12;
+        --tailIdx;
     }
     return result;
 }

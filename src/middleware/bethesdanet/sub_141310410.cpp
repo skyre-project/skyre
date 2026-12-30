@@ -9,23 +9,24 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Wallet_ServerlessCreditRequest_ctor_a2990(void* a, void* b, long long c, long long d, char* e, long long f);  // 1413a2990
 
-extern "C" long long sub_141310410(long long* a1, long long* a2, long long* a3, char* a4, long long a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141310410(long long* sharedSession /* src: GUESS (medium) */, long long* walletRef /* src: GUESS (medium) */, long long* amountRef /* src: GUESS (medium) */, char* flagSlot /* src: GUESS (medium) */, long long source /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    unsigned char flag = a4[1];
+    unsigned char flag = flagSlot[1];
     char ch;
     if (flag) {
-        ch = a4[0];
-        a4[1] = 0;
+        ch = flagSlot[0];
+        flagSlot[1] = 0;
     }
-    __m128i v14 = _mm_setzero_si128();
-    long long controlBlock = a1[1];
+    __m128i sessionPair = _mm_setzero_si128();
+    long long controlBlock = sharedSession[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a1[1];
+        controlBlock = sharedSession[1];
     }
-    long long amount = *a3;
-    long long wallet = *a2;
-    ((long long*)&v14)[0] = *a1;
-    ((long long*)&v14)[1] = controlBlock;
-    return bnet_Wallet_ServerlessCreditRequest_ctor_a2990(memory, &v14, wallet, amount, &ch, a5);
+    long long amount = *amountRef;
+    long long wallet = *walletRef;
+    ((long long*)&sessionPair)[0] = *sharedSession;
+    ((long long*)&sessionPair)[1] = controlBlock;
+    return bnet_Wallet_ServerlessCreditRequest_ctor_a2990(memory, &sessionPair, wallet, amount, &ch, source);
 }

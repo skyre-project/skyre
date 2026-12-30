@@ -22,20 +22,20 @@ extern "C" void* std_Tree_clear_ff980(void*);  // 1412ff980
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1412f9da0(Struct_1412f9da0_a1* a1) {
+extern "C" void* sub_1412f9da0(Struct_1412f9da0_a1* self /* src: GUESS (medium) */) {
     void* result;
     try {
-        result = std_Tree_clear_ff980(&a1->unk1878);
+        result = std_Tree_clear_ff980(&self->unk1878);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                result = ((void* (*)(void*))result)(a1->unk1878);
+                result = ((void* (*)(void*))result)(self->unk1878);
         }
-        a1->unk440 = 0;
-        if (a1->unk428)
-            a1->unk428 = 0;
-        if (a1->unk418)
-            a1->unk418 = 0;
+        self->unk440 = 0;
+        if (self->unk428)
+            self->unk428 = 0;
+        if (self->unk418)
+            self->unk418 = 0;
     } catch (...) {
         throw;
     }

@@ -69,51 +69,52 @@ struct alignas(16) Cinfo {
 static_assert(sizeof(Cinfo) == 0x100, "Cinfo");
 }
 
-extern "C" hkpWorld* sub_140ba1dc0(hkpPhysicsData* a1, char a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" hkpWorld* sub_140ba1dc0(hkpPhysicsData* physData /* src: GUESS (low) */, char agentFlag /* src: GUESS (low) */) {
     Cinfo c;
-    char v22;
-    char arg2 = a2;
-    hkpWorld* v8;
-    hkpWorldCinfo* v5;
+    char saveBuf;
+    char agentArg = agentFlag;
+    hkpWorld* worldOut;
+    hkpWorldCinfo* cinfoSrc;
     hkpWorldCinfo_ctor_4dfa0((char*)&c);
-    if (a1->worldCinfo) {
+    if (physData->worldCinfo) {
         Struct_140ba1dc0_tls* tls = (Struct_140ba1dc0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* obj = tls->unk58;
         Struct_140ba1dc0_p* p = (Struct_140ba1dc0_p*)((hkMemoryAllocator*)obj)->blockAlloc(0x430);
         p->unk08 = 0x430;
-        v5 = a1->worldCinfo;
-        v8 = (hkpWorld*)hkpWorld_ctor_531c0(p, v5, 0x132b468);
+        cinfoSrc = physData->worldCinfo;
+        worldOut = (hkpWorld*)hkpWorld_ctor_531c0(p, cinfoSrc, 0x132b468);
     } else {
         Struct_140ba1dc0_tls* tls = (Struct_140ba1dc0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* obj = tls->unk58;
         Struct_140ba1dc0_p* p = (Struct_140ba1dc0_p*)((hkMemoryAllocator*)obj)->blockAlloc(0x430);
         p->unk08 = 0x430;
-        v8 = (hkpWorld*)hkpWorld_ctor_531c0(p, &c, 0x132b468);
+        worldOut = (hkpWorld*)hkpWorld_ctor_531c0(p, &c, 0x132b468);
     }
-    if (arg2)
-        hkpAgentRegisterUtil_registerAllAgents_2e590(v8->collisionDispatcher);
-    int v9 = 0;
-    if (a1->systems.size > 0) {
+    if (agentArg)
+        hkpAgentRegisterUtil_registerAllAgents_2e590(worldOut->collisionDispatcher);
+    int sysIdx = 0;
+    if (physData->systems.size > 0) {
         long long off = 0;
         do {
-            hkpWorld_addPhysicsSystem(v8, *(void**)((char*)a1->systems.data + off));
-            void* elem = *(void**)((char*)a1->systems.data + off);
-            char* r = (*(char* (**)(void*, char*))(*(char**)elem + 0x20))(elem, &v22);
+            hkpWorld_addPhysicsSystem(worldOut, *(void**)((char*)physData->systems.data + off));
+            void* elem = *(void**)((char*)physData->systems.data + off);
+            char* r = (*(char* (**)(void*, char*))(*(char**)elem + 0x20))(elem, &saveBuf);
             if (*r) {
                 Ev e;
                 e.a = 0;
                 e.b = 0;
                 e.c = 0x101;
                 e.d = 0;
-                hkpSaveContactPointsUtil_loadContactPoints(&e, *(void**)((char*)a1->systems.data + off), v8);
+                hkpSaveContactPointsUtil_loadContactPoints(&e, *(void**)((char*)physData->systems.data + off), worldOut);
             }
-            ++v9;
+            ++sysIdx;
             off += 8;
-        } while (v9 < a1->systems.size);
+        } while (sysIdx < physData->systems.size);
     }
-    hkpWorldCinfo* v12 = a1->worldCinfo;
-    if (v12 && v12->collisionFilter)
-        hkpWorld_updateCollisionFilterOnWorld(v8, 0, 1);
+    hkpWorldCinfo* cinfoPtr = physData->worldCinfo;
+    if (cinfoPtr && cinfoPtr->collisionFilter)
+        hkpWorld_updateCollisionFilterOnWorld(worldOut, 0, 1);
     c.vt = hkpWorldCinfo_vftable;
     if (c.v21)
         hkReferencedObject_RemoveReference((RefObj*)c.v21);
@@ -123,5 +124,5 @@ extern "C" hkpWorld* sub_140ba1dc0(hkpPhysicsData* a1, char a2) {
     c.v20 = 0;
     if (c.v19)
         hkReferencedObject_RemoveReference((RefObj*)c.v19);
-    return v8;
+    return worldOut;
 }

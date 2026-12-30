@@ -30,7 +30,7 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" char ReadJsonString_ee180(void** context, char* name, void* out, char optional, char nullable);  // 1413ee180
 extern "C" char ReadJsonTime(void** context, const char* name, unsigned long long* out, char optional, char nullable);  // 141447fc0
-extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* str, long long* a3, char a4, char a5);  // 141448370
+extern "C" char bnet_Json_ReadNumberMember(void** context, const char* str, long long* a3, char optional, char nullable);  // 141448370
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 extern "C" unsigned int DAT_1420d5040;
@@ -88,7 +88,7 @@ static __forceinline void log_err_arg(const char* a4) {
 
 }  // namespace
 
-extern "C" void sub_14144bc80(const char* json /* src: GUESS (low) */, Struct_14144bc80_a2* a2, uint64_t* error /* src: GUESS (low) */, char* buf /* src: GUESS (medium) */) {
+extern "C" void sub_14144bc80(const char* json /* src: GUESS (low) */, Struct_14144bc80_a2* out /* src: GUESS (medium) */, uint64_t* error /* src: GUESS (low) */, char* buf /* src: GUESS (medium) */) {
     void* ctx1[4];
     void* ctx2[4];
     void* ctx3[4];
@@ -148,10 +148,10 @@ extern "C" void sub_14144bc80(const char* json /* src: GUESS (low) */, Struct_14
     }
 
     long long converted = (long long)((int)val * mult) * 0x861C46800LL;
-    a2->unk00 = converted;
+    out->unk00 = converted;
     if (converted < 0) {
         *error = 0x1000000010000ULL;
-        FixedText512_Format(buf, "ConvertVelocityLimitData: \"duration\" conversion to duration had invalid value %lld", a2->unk00);
+        FixedText512_Format(buf, "ConvertVelocityLimitData: \"duration\" conversion to duration had invalid value %lld", out->unk00);
         log_err_arg(buf);
         return;
     }
@@ -170,20 +170,20 @@ extern "C" void sub_14144bc80(const char* json /* src: GUESS (low) */, Struct_14
         return;
     }
 
-    a2->unk08 = val;
+    out->unk08 = val;
 
     if (bnet_Json_ReadNumberMember(ctx1, "user_remaining", &val, 1, 0)) {
-        bool was_zero = a2->unk24 == 0;
-        a2->unk20 = val;
+        bool was_zero = out->unk24 == 0;
+        out->unk20 = val;
         if (was_zero)
-            a2->unk24 = 1;
+            out->unk24 = 1;
     }
 
     unsigned long long seed = 0;
     if (ReadJsonTime(ctx3, "seed_time", &seed, 1, 1)) {
-        bool was_zero = a2->unk18 == 0;
-        a2->unk10 = seed;
+        bool was_zero = out->unk18 == 0;
+        out->unk10 = seed;
         if (was_zero)
-            a2->unk18 = 1;
+            out->unk18 = 1;
     }
 }

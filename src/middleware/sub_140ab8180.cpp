@@ -14,6 +14,7 @@ extern "C" char DAT_1419bfc1c[];
 extern "C" char DAT_1419bfc20[];
 extern "C" void* DAT_14325b9b0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140ab8180(hkDefaultError* self, void* what, int id, void* desc, void* file, int line, char stackTrace) {
     char trace[16];
     char traceBuffer[144];
@@ -25,14 +26,14 @@ extern "C" void* sub_140ab8180(hkDefaultError* self, void* what, int id, void* d
     Buffer[0x7FF] = 0;
     void* result = ((void* (*)(void*, void*))self->errorFunction)(Buffer, self->errorObject);
     if (stackTrace) {
-        void* v10 = hkSingleton_hkStackTracer_s_instance;
-        if (!v10) {
-            v10 = hkStackTracer_getSharedInstance();
+        void* stackTracer = hkSingleton_hkStackTracer_s_instance;
+        if (!stackTracer) {
+            stackTracer = hkStackTracer_getSharedInstance();
             if (hkSingleton_hkStackTracer_s_instance)
                 RefCountedObject_Release(hkSingleton_hkStackTracer_s_instance);
-            hkSingleton_hkStackTracer_s_instance = v10;
+            hkSingleton_hkStackTracer_s_instance = stackTracer;
         }
-        result = (void*)hkStackTracer_getStackTrace(v10, trace, 0x14);
+        result = (void*)hkStackTracer_getStackTrace(stackTracer, trace, 0x14);
         int savedResult = (int)(long long)result;
         if (savedResult > 2) {
             ((void* (*)(const char*, void*))self->errorFunction)(str_StackTraceIs, self->errorObject);

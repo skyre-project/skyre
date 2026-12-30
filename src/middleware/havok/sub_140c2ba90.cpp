@@ -11,6 +11,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkTagfileWriter__AddDataObjectListener* sub_140c2ba90(hkTagfileWriter__AddDataObjectListener* self, char flags) {
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -20,9 +21,9 @@ extern "C" hkTagfileWriter__AddDataObjectListener* sub_140c2ba90(hkTagfileWriter
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4 = (w == 0xFFFF) ? 0x10u : (unsigned int)w;
+    unsigned int blockSize = (w == 0xFFFF) ? 0x10u : (unsigned int)w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, blockSize);
     return self;
 }

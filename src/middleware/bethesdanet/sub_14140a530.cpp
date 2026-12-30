@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14140a530_a5) == 0x18, "Struct_14140a530_a5 layout")
 
 typedef unsigned long long u64;
 
-extern "C" int bnet_Json_CollectElements_256(char* root, char* path, long long* a3);  // 141408db0
+extern "C" int bnet_Json_CollectElements_256(char* root, char* path, long long* members);  // 141408db0
 extern "C" uint64_t bnet_StringLength(const char* str);  // 14128eb90
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
@@ -57,20 +57,20 @@ struct ArrayBuffer {
 };
 }
 
-extern "C" void sub_14140a530(char* root /* src: GUESS (medium) */, char* a2, void* a3, u64* a4, Struct_14140a530_a5* request /* src: GUESS (medium) */) {
+extern "C" void sub_14140a530(char* root /* src: GUESS (medium) */, char* memberName /* src: GUESS (medium) */, void* converter /* src: GUESS (medium) */, u64* error /* src: GUESS (medium) */, Struct_14140a530_a5* request /* src: GUESS (medium) */) {
     ArrayBuffer buf;
-    if (bnet_Json_CollectElements_256(root, a2, (long long*)&buf.begin) == 0) {
+    if (bnet_Json_CollectElements_256(root, memberName, (long long*)&buf.begin) == 0) {
         uint64_t count = buf.size;
-        uint64_t expected = (*(uint64_t (**)(void*))(*(char**)a3 + 0x40))(a3);
+        uint64_t expected = (*(uint64_t (**)(void*))(*(char**)converter + 0x40))(converter);
         if (count < expected) {
             request->unk08 = 0;
             request->unk10 = 0;
             uint64_t len1 = bnet_StringLength("Array at key \"");
             FixedString_Append_8baf0((char*)request, "Array at key \"", len1);
-            FixedString_Append_28a50((char*)request, a2);
+            FixedString_Append_28a50((char*)request, memberName);
             uint64_t len2 = bnet_StringLength("\" is smaller than the expected array");
             FixedString_Append_8baf0((char*)request, "\" is smaller than the expected array", len2);
-            *a4 = 0x1000000010002ULL;
+            *error = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->unk10);
@@ -80,7 +80,7 @@ extern "C" void sub_14140a530(char* root /* src: GUESS (medium) */, char* a2, vo
                 }
             }
         } else {
-            for (uint64_t i = 0; i < (*(uint64_t (**)(void*))(*(char**)a3 + 0x40))(a3); ++i) {
+            for (uint64_t i = 0; i < (*(uint64_t (**)(void*))(*(char**)converter + 0x40))(converter); ++i) {
                 void** elemPtr;
                 if (i < buf.size) {
                     if (buf.begin != buf.end) {
@@ -91,9 +91,9 @@ extern "C" void sub_14140a530(char* root /* src: GUESS (medium) */, char* a2, vo
                 } else {
                     elemPtr = buf.sso;
                 }
-                char* dstElem = (*(char* (**)(void*, uint64_t))(*(char**)a3 + 0x38))(a3, i);
-                bnet_CustomDataConverter_ReadValue(*elemPtr, &str_Empty_19, dstElem, a4, (char*)request);
-                if (*a4 != 0) {
+                char* dstElem = (*(char* (**)(void*, uint64_t))(*(char**)converter + 0x38))(converter, i);
+                bnet_CustomDataConverter_ReadValue(*elemPtr, &str_Empty_19, dstElem, error, (char*)request);
+                if (*error != 0) {
                     break;
                 }
             }

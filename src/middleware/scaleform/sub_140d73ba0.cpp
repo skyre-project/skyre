@@ -28,10 +28,10 @@ struct FactoryArgs {
 
 extern "C" char GMsgFormat_ReplaceFormatter(char* self, unsigned long long oldf, unsigned long long newf, unsigned char allocated);  // 140d74140
 
-extern "C" void sub_140d73ba0(GStrFormatter* a1, const StrView* a2) {
-    size_t len = a2->size;
+extern "C" void sub_140d73ba0(GStrFormatter* strFmt /* src: GUESS (medium) */, const StrView* specText /* src: GUESS (medium) */) {
+    size_t len = specText->size;
     size_t i = 0;
-    const char* str = a2->data;
+    const char* str = specText->data;
     if (len != 0) {
         do {
             char c = str[i];
@@ -43,7 +43,7 @@ extern "C" void sub_140d73ba0(GStrFormatter* a1, const StrView* a2) {
 
     StrView prefix;
     prefix.size = i;
-    Struct_140d73ba0_ctx* ctx = (Struct_140d73ba0_ctx*)a1->pParentFmt;
+    Struct_140d73ba0_ctx* ctx = (Struct_140d73ba0_ctx*)strFmt->pParentFmt;
     prefix.data = str;
 
     if (ctx) {
@@ -56,17 +56,17 @@ extern "C" void sub_140d73ba0(GStrFormatter* a1, const StrView* a2) {
             args.target = &suffix;
             void* obj = (*(void* (**)(void*, FactoryArgs*))(*(char**)factory + 8))(factory, &args);
             if (obj) {
-                size_t total = a2->size;
+                size_t total = specText->size;
                 size_t next = prefix.size + 1;
                 if (total < next)
                     next = total;
                 size_t rem = total - next;
-                suffix.data = a2->data + next;
+                suffix.data = specText->data + next;
                 suffix.size = rem;
                 if (rem != 0) {
                     (*(void (**)(void*, StrView*))(*(char**)obj + 0x10))(obj, &suffix);
                 }
-                GMsgFormat_ReplaceFormatter((char*)a1->pParentFmt, (unsigned long long)a1, (unsigned long long)obj, 1);
+                GMsgFormat_ReplaceFormatter((char*)strFmt->pParentFmt, (unsigned long long)strFmt, (unsigned long long)obj, 1);
             }
         }
     }

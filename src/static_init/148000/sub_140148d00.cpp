@@ -3,18 +3,18 @@
 #include <intrin.h>
 
 
-extern "C" long long sub_140148d00(TESFile* self, unsigned int* a2) {
+extern "C" long long sub_140148d00(TESFile* self, unsigned int* chunkHeader /* src: GUESS (medium) */) {
     long long result;
     if (*(char*)&self->isBigEndian && self->actualChunkSize < 0xCu) {
-        *a2 = _byteswap_ulong(*a2);
-        a2[1] = _byteswap_ulong(a2[1]);
-        a2[2] = _byteswap_ulong(a2[2]);
+        *chunkHeader = _byteswap_ulong(*chunkHeader);
+        chunkHeader[1] = _byteswap_ulong(chunkHeader[1]);
+        chunkHeader[2] = _byteswap_ulong(chunkHeader[2]);
     }
-    result = self->ReadData(a2, 0xCu);
+    result = self->ReadData(chunkHeader, 0xCu);
     if (*(char*)&self->isBigEndian) {
-        *a2 = _byteswap_ulong(*a2);
-        a2[1] = _byteswap_ulong(a2[1]);
-        a2[2] = _byteswap_ulong(a2[2]);
+        *chunkHeader = _byteswap_ulong(*chunkHeader);
+        chunkHeader[1] = _byteswap_ulong(chunkHeader[1]);
+        chunkHeader[2] = _byteswap_ulong(chunkHeader[2]);
     }
     return result;
 }

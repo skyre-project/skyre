@@ -3,7 +3,7 @@
 extern "C" void GFxTextStyleManager_dtor(void* p);  // 140e34760
 extern "C" __int64 GASObject_Finalize_GC(void* p);  // 140d125c0
 
-extern "C" __int64 sub_140e55d10(__int64* a1) {
-    GFxTextStyleManager_dtor(a1 + 0xD);
-    return GASObject_Finalize_GC(a1);
+extern "C" __int64 sub_140e55d10(__int64* objectBase /* src: GUESS (medium) */) {
+    GFxTextStyleManager_dtor(objectBase + 0xD);
+    return GASObject_Finalize_GC(objectBase);
 }

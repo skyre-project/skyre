@@ -81,7 +81,7 @@ extern "C" char DAT_141b0c750[];
 extern "C" char DAT_141b0c760[];
 extern "C" char DAT_141b0c788[];
 
-extern "C" void* sub_1413dc590(Struct_1413dc590_self* self, unsigned long long* a2, void* a3, void* a4, unsigned long long* a5) {
+extern "C" void* sub_1413dc590(Struct_1413dc590_self* self, unsigned long long* source /* src: GUESS (medium) */, void* a3, void* a4, unsigned long long* a5) {
     bnet_TaskList_ctor(self);
     self->unk00 = bnet_Composite_NonThreadSafe_vftable;
     self->unk18 = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
@@ -107,10 +107,10 @@ extern "C" void* sub_1413dc590(Struct_1413dc590_self* self, unsigned long long* 
     self->unk150 = 0;
     self->unk158 = 0;
     self->unk160 = 0;
-    *(unsigned long long*)&self->unk168 = a2[0];
-    self->unk170 = a2[1];
-    a2[0] = 0;
-    a2[1] = 0;
+    *(unsigned long long*)&self->unk168 = source[0];
+    self->unk170 = source[1];
+    source[0] = 0;
+    source[1] = 0;
     self->unk180 = a3;
     self->unk188 = a4;
     self->unk190 = 0;

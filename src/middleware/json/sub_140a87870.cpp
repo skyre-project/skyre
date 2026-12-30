@@ -37,9 +37,9 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_140a87870(uint64_t* a1, Struct_140a87870_a2* a2) {
+extern "C" void* sub_140a87870(uint64_t* holder /* src: GUESS (medium) */, Struct_140a87870_a2* result /* src: GUESS (medium) */) {
     Guard g;
-    Struct_140a87870_node* node = (Struct_140a87870_node*)*a1;
+    Struct_140a87870_node* node = (Struct_140a87870_node*)*holder;
     uint32_t flags = node->unk28;
     char* cstr;
     char* orig;
@@ -60,28 +60,28 @@ extern "C" void* sub_140a87870(uint64_t* a1, Struct_140a87870_a2* a2) {
     }
     uint32_t combined = ((storage ^ flags2) & 3) ^ flags2;
 
-    a2->unk10 = 0;
-    a2->unk18 = 0;
-    a2->unk20 = 0;
+    result->unk10 = 0;
+    result->unk18 = 0;
+    result->unk20 = 0;
 
     if (cstr) {
         int32_t s = (int32_t)(combined << 30) >> 30;
-        *(uint8_t*)&a2->unk08 = 4;
+        *(uint8_t*)&result->unk08 = 4;
         if (s == 0) {
-            a2->unk00 = cstr;
-            a2->unk08 &= ~0x100u;
-            return a2;
+            result->unk00 = cstr;
+            result->unk08 &= ~0x100u;
+            return result;
         }
-        a2->unk08 |= 0x100u;
-        *(unsigned int**)&a2->unk00 = Json_Value_duplicateAndPrefixStringValue(cstr, combined >> 2);
+        result->unk08 |= 0x100u;
+        *(unsigned int**)&result->unk00 = Json_Value_duplicateAndPrefixStringValue(cstr, combined >> 2);
         if (s == 1) {
             free(cstr);
         }
-        return a2;
+        return result;
     } else {
-        *(uint8_t*)&a2->unk08 = 2;
-        *(uint64_t*)&a2->unk00 = combined;
-        a2->unk08 &= ~0x100u;
-        return a2;
+        *(uint8_t*)&result->unk08 = 2;
+        *(uint64_t*)&result->unk00 = combined;
+        result->unk08 &= ~0x100u;
+        return result;
     }
 }

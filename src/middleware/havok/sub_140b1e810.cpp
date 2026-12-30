@@ -37,13 +37,14 @@ extern "C" float hkpWorld_getCurrentPsiTime(char* a);  // 140b5b3b0
 extern "C" void hkSweepTransformUtil_lerp2_AtOffset_0x60(char* a);  // 140b4f5a0
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b1e810(Struct_140afbaa0* handle /* src: GUESS (low) */, Struct_140b1e810_a2* worldFromHandle /* src: GUESS (low) */, float t) {
     if (handle->unk18 || handle->unk20) {
         __m128 v[4];
         __m128 w[4];
-        char* v6 = (char*)handle->unk10;
-        if (v6) {
-            hkLocalFrame_getTransformToRoot(v6, v);
+        char* frameRef = (char*)handle->unk10;
+        if (frameRef) {
+            hkLocalFrame_getTransformToRoot(frameRef, v);
         } else {
             v[0] = _mm_setzero_ps();
             v[1] = _mm_setzero_ps();
@@ -54,15 +55,15 @@ extern "C" void sub_140b1e810(Struct_140afbaa0* handle /* src: GUESS (low) */, S
             f[5] = 1.0f;
             f[10] = 1.0f;
         }
-        hkpRigidBody* v7 = (hkpRigidBody*)handle->unk18;
-        if (v7) {
+        hkpRigidBody* rigidBody = (hkpRigidBody*)handle->unk18;
+        if (rigidBody) {
             if (t <= 0.0f) {
-                w[0] = *(__m128*)&v7->motion.motionState.transform.rotation.col0.x;
-                w[1] = *(__m128*)&v7->motion.motionState.transform.rotation.col1.x;
-                w[2] = *(__m128*)&v7->motion.motionState.transform.rotation.col2.x;
-                w[3] = *(__m128*)&v7->motion.motionState.transform.translation.x;
+                w[0] = *(__m128*)&rigidBody->motion.motionState.transform.rotation.col0.x;
+                w[1] = *(__m128*)&rigidBody->motion.motionState.transform.rotation.col1.x;
+                w[2] = *(__m128*)&rigidBody->motion.motionState.transform.rotation.col2.x;
+                w[3] = *(__m128*)&rigidBody->motion.motionState.transform.translation.x;
             } else {
-                char* rb = (char*)v7->world;
+                char* rb = (char*)rigidBody->world;
                 hkpWorld_lock(rb);
                 float f = hkpWorld_getCurrentPsiTime(rb);
                 float s = f + t;

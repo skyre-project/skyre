@@ -53,23 +53,23 @@ struct Struct_140d69aa0_v {
 static_assert(sizeof(Struct_140d69aa0_v) == 0x20, "Struct_140d69aa0_v layout");
 }
 
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, long long p2);  // 140d10210
 extern "C" void GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(void* p, long long p2);  // 140d0b670
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* p, long long ctx);  // 140d15c20
 
-extern "C" void sub_140d69aa0(long long a1, long long a2) {
-    Struct_140d69770* p = (Struct_140d69770*)a1;
-    GRefCountCollector_323* ctx = (GRefCountCollector_323*)a2;
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(a1, a2);
+extern "C" void sub_140d69aa0(long long self /* src: GUESS (medium) */, long long collector /* src: GUESS (medium) */) {
+    Struct_140d69770* p = (Struct_140d69770*)self;
+    GRefCountCollector_323* ctx = (GRefCountCollector_323*)collector;
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(self, collector);
     unsigned long long n = p->unk78;
     unsigned long long i;
     for (i = 0; i < n; ++i) {
         char* v = ((char**)p->unk70)[i];
         if (v)
-            GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(v, a2);
+            GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(v, collector);
     }
-    GASFunctionRefBase_ForEachChild_GC_15c20(((Struct_140d69aa0_p*)p)->unkA0, a2);
-    GASFunctionRefBase_ForEachChild_GC_15c20(((Struct_140d69aa0_p*)p)->unkB8, a2);
+    GASFunctionRefBase_ForEachChild_GC_15c20(((Struct_140d69aa0_p*)p)->unkA0, collector);
+    GASFunctionRefBase_ForEachChild_GC_15c20(((Struct_140d69aa0_p*)p)->unkB8, collector);
     Struct_140d69aa0* r8 = (Struct_140d69aa0*)p->unkD0;
     if (r8) {
         unsigned long long cnt = r8->unk08;

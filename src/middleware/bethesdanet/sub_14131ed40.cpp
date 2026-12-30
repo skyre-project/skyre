@@ -15,15 +15,16 @@ struct Pair {
 };
 }
 
-extern "C" void* sub_14131ed40(void** a1, void* a2) {
-    void* v6 = g_bnet_ModDetails_dtor_pItem(0x23040);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14131ed40(void** sharedSession /* src: GUESS (medium) */, void* request /* src: GUESS (medium) */) {
+    void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
     Pair pair;
     pair.p = 0;
     pair.rc = 0;
-    if (a1[1]) {
-        _InterlockedIncrement((volatile long*)((char*)a1[1] + 8));
+    if (sharedSession[1]) {
+        _InterlockedIncrement((volatile long*)((char*)sharedSession[1] + 8));
     }
-    pair.rc = (volatile long*)a1[1];
-    pair.p = a1[0];
-    return bnet_Account_QueryByEmailRequest_ctor(v6, &pair, a2);
+    pair.rc = (volatile long*)sharedSession[1];
+    pair.p = sharedSession[0];
+    return bnet_Account_QueryByEmailRequest_ctor(requestMem, &pair, request);
 }

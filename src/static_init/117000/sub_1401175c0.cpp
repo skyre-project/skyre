@@ -4,23 +4,24 @@ extern "C" void ReleaseRecordBlockRange(void** first, void** last);  // 140117ce
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void _invalid_parameter_noinfo_noreturn();
 
-extern "C" long long sub_1401175c0(long long* a1) {
-    long long v3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1401175c0(long long* recordRange /* src: GUESS (medium) */) {
+    long long rangeBuffer;
     long long result = 0;
-    long long v2 = a1[0];
-    if (v2) {
-        ReleaseRecordBlockRange((void**)v2, (void**)a1[1]);
-        v3 = a1[0];
-        if ((((unsigned long long)(a1[2] - a1[0])) & ~15ULL) >= 0x1000) {
-            if ((unsigned long long)(v3 - *(long long*)(v3 - 8) - 8) > 0x1f)
+    long long rangeBegin = recordRange[0];
+    if (rangeBegin) {
+        ReleaseRecordBlockRange((void**)rangeBegin, (void**)recordRange[1]);
+        rangeBuffer = recordRange[0];
+        if ((((unsigned long long)(recordRange[2] - recordRange[0])) & ~15ULL) >= 0x1000) {
+            if ((unsigned long long)(rangeBuffer - *(long long*)(rangeBuffer - 8) - 8) > 0x1f)
                 _invalid_parameter_noinfo_noreturn();
-            v3 = *(long long*)(v3 - 8);
+            rangeBuffer = *(long long*)(rangeBuffer - 8);
         }
-        ((void (*)(void*, unsigned long long))operator_delete_sized)((void*)(v3), ((((unsigned long long)(a1[2] - a1[0])) & ~15ULL)) >= 0x1000 ? ((((unsigned long long)(a1[2] - a1[0])) & ~15ULL)) + 0x27 : ((((unsigned long long)(a1[2] - a1[0])) & ~15ULL)));  // retail frees (p, size); this was sub_1415a743c() with no arguments
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void*)(rangeBuffer), ((((unsigned long long)(recordRange[2] - recordRange[0])) & ~15ULL)) >= 0x1000 ? ((((unsigned long long)(recordRange[2] - recordRange[0])) & ~15ULL)) + 0x27 : ((((unsigned long long)(recordRange[2] - recordRange[0])) & ~15ULL)));  // retail frees (p, size); this was sub_1415a743c() with no arguments
         result = 0;
-        a1[0] = 0;
-        a1[1] = 0;
-        a1[2] = 0;
+        recordRange[0] = 0;
+        recordRange[1] = 0;
+        recordRange[2] = 0;
     }
     return result;
 }

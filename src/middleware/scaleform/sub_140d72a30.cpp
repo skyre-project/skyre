@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140d72a30_v10) == 0x10, "Struct_140d72a30_v10 layout
 }
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
-extern "C" void sub_140d72a30(GMsgFormat* self, char* a2, unsigned long long resultSize /* src: GUESS (medium) */) {
+extern "C" void sub_140d72a30(GMsgFormat* self, char* outBuf /* src: GUESS (medium) */, unsigned long long resultSize /* src: GUESS (medium) */) {
     if (!resultSize)
         return;
     unsigned long long recordCount = *(uint64_t*)self->Data;
@@ -57,9 +57,9 @@ extern "C" void sub_140d72a30(GMsgFormat* self, char* a2, unsigned long long res
         }
         if (remaining < unk08)
             unk08 = remaining;
-        crt_memcpy(a2, unk00, unk08);
+        crt_memcpy(outBuf, unk00, unk08);
         remaining -= unk08;
-        a2 += unk08;
+        outBuf += unk08;
     next:
         ++index;
         offset += 0x18;

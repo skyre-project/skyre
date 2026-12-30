@@ -7,8 +7,9 @@
 extern "C" void* SystemNotificationsRequest_ctor(void* a, void* b, void* c, void* d);  // 141415e60
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_141418e00(long long* a1, __m128i* a2, void* callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141418e00(long long* client /* src: GUESS (medium) */, __m128i* options /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* p = g_bnet_ModDetails_dtor_pItem(0x23040);
-    __m128i v9 = *a2;
-    return SystemNotificationsRequest_ctor(p, (void*)*a1, &v9, callback);
+    __m128i optionsCopy = *options;
+    return SystemNotificationsRequest_ctor(p, (void*)*client, &optionsCopy, callback);
 }

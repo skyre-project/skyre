@@ -55,8 +55,8 @@ static_assert(sizeof(Struct_1411581f0_v6) == 0x18, "Struct_1411581f0_v6 layout")
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1411581f0(Struct_1411581f0_p* a1) {
-    Struct_1411581f0_p* p = a1;
+extern "C" void sub_1411581f0(Struct_1411581f0_p* listRoot /* src: GUESS (medium) */) {
+    Struct_1411581f0_p* p = listRoot;
     while (p->unk08) {
         Struct_1411581f0_v2* unk08 = (Struct_1411581f0_v2*)p->unk08;
         Struct_1411581f0_v3* unk608 = (Struct_1411581f0_v3*)unk08->unk608;

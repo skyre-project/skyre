@@ -29,9 +29,10 @@ struct Struct_140d7c720_140d7c720 {
 extern "C" void GArrayDataBase_Reserve_36d40(unsigned long long* self, void* pheapAddr, unsigned long long newCapacity);  // 140d36d40
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 
-extern "C" uint64_t* sub_140d7c720(Struct_140d7c720* pheapAddr /* src: GUESS (medium) */, const Struct_140d7cb40* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint64_t* sub_140d7c720(Struct_140d7c720* pheapAddr /* src: GUESS (medium) */, const Struct_140d7cb40* srcArray /* src: GUESS (low) */) {
     uint64_t cap = pheapAddr->unk10;
-    uint64_t newSize = a2->unk08;
+    uint64_t newSize = srcArray->unk08;
     uint64_t oldSize = pheapAddr->unk08;
 
     if (newSize < oldSize) {
@@ -67,7 +68,7 @@ extern "C" uint64_t* sub_140d7c720(Struct_140d7c720* pheapAddr /* src: GUESS (me
     if (newSize != 0) {
         uint64_t off = 0;
         do {
-            const char* src = reinterpret_cast<const char*>((const uint64_t)a2->unk00);
+            const char* src = reinterpret_cast<const char*>((const uint64_t)srcArray->unk00);
             off += 0x9C;
             char* dst = reinterpret_cast<char*>(pheapAddr->unk00);
             ++i;
@@ -81,9 +82,9 @@ extern "C" uint64_t* sub_140d7c720(Struct_140d7c720* pheapAddr /* src: GUESS (me
             *reinterpret_cast<uint32_t*>(dst + off - 0x88) = *reinterpret_cast<const uint32_t*>(src + off - 0x88);
 
             float f80 = *reinterpret_cast<const float*>(src + off - 0x80);
-            uint32_t v84 = *reinterpret_cast<const uint32_t*>(src + off - 0x84);
+            uint32_t colorWord = *reinterpret_cast<const uint32_t*>(src + off - 0x84);
             *reinterpret_cast<float*>(dst + off - 0x80) = f80;
-            *reinterpret_cast<uint32_t*>(dst + off - 0x84) = v84;
+            *reinterpret_cast<uint32_t*>(dst + off - 0x84) = colorWord;
 
             *reinterpret_cast<uint32_t*>(dst + off - 0x7C) = *reinterpret_cast<const uint32_t*>(src + off - 0x7C);
             *reinterpret_cast<uint32_t*>(dst + off - 0x78) = *reinterpret_cast<const uint32_t*>(src + off - 0x78);

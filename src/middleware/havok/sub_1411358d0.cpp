@@ -14,12 +14,12 @@ struct Buf {
 };
 }
 
-extern "C" unsigned int sub_1411358d0(long long a1, int rootIdx /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_1411358d0(long long tree /* src: GUESS (medium) */, int rootIdx /* src: GUESS (medium) */) {
     Buf b;
     b.p = 0;
     b.n = 0;
     b.cap = 0x80000000u;
-    hkAabbTree_collectNodesInternal(a1, rootIdx, 0, &b);
+    hkAabbTree_collectNodesInternal(tree, rootIdx, 0, &b);
     unsigned int result = b.n;
     b.n = 0;
     if (b.cap >= 0) {

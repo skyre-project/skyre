@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140147ef0_a1) == 0x120, "Struct_140147ef0_a1 layout"
 extern "C" char DAT_1417e06b8[];
 extern "C" char DAT_1417e0638[];
 extern "C" char DAT_1417e0308[];
-extern "C" void BSTHashMap_Clear_49b10(char* param_1);  // 140149b10
+extern "C" void BSTHashMap_Clear_49b10(char* table);  // 140149b10
 extern "C" void NiTStringTemplateMap_dtor_49460(char* self);  // 140149460
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 

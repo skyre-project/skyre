@@ -368,6 +368,7 @@ void BSLight::CollectLitGeometry(void* root__p) {
 }
 
 // sub_141577a10  name: BSLight::FrustumFrustumIntersection  // src: LE_MAP (?FrustumFrustumIntersection@BSLight@@IAE_NPBVNiCamera@@PAV2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_141577a10: BSLight frustum-frustum overlap test (a2, a3 = NiCamera): the 5 corner points of each frustum
 // against the 6 planes of the other, then the 8 edges of each against the other's planes. a1 (this) is unused.
 bool BSLight::FrustumFrustumIntersection(float* cameraA /* src: GUESS (high) */, float* cameraB /* src: GUESS (high) */) {
@@ -544,13 +545,13 @@ bool BSLight::FrustumFrustumIntersection(float* cameraA /* src: GUESS (high) */,
             uint8_t idx0 = edges[2 * j];
             uint8_t idx1 = edges[2 * j + 1];
 
-            float p0x = curPts[idx0].x;
-            float p0y = curPts[idx0].y;
-            float p0z = curPts[idx0].z;
+            float edgeStartX = curPts[idx0].x;
+            float edgeStartY = curPts[idx0].y;
+            float edgeStartZ = curPts[idx0].z;
 
-            float p1x = curPts[idx1].x;
-            float p1y = curPts[idx1].y;
-            float p1z = curPts[idx1].z;
+            float edgeEndX = curPts[idx1].x;
+            float edgeEndY = curPts[idx1].y;
+            float edgeEndZ = curPts[idx1].z;
 
             for (int pl = 0; pl < 6; ++pl) {
                 float nx = curPlanes.planes[pl].x;
@@ -558,24 +559,24 @@ bool BSLight::FrustumFrustumIntersection(float* cameraA /* src: GUESS (high) */,
                 float nz = curPlanes.planes[pl].z;
                 float d = curPlanes.planes[pl].w;
 
-                float dist0 = (nx * p0x + ny * p0y + p0z * nz) - d;
+                float dist0 = (nx * edgeStartX + ny * edgeStartY + edgeStartZ * nz) - d;
                 int side0 = (dist0 >= 0.0f) ? (dist0 > 0.0f ? 1 : 0) : 2;  // retail: comiss; jnc -> seta, else 2 (NaN -> 2)
 
-                float dist1 = (ny * p1y + nx * p1x + p1z * nz) - d;
+                float dist1 = (ny * edgeEndY + nx * edgeEndX + edgeEndZ * nz) - d;
                 int side1 = (dist1 >= 0.0f) ? (dist1 > 0.0f ? 1 : 0) : 2;
 
                 if (side0 != side1) {
-                    float dx = p1x - p0x;
-                    float dy = p1y - p0y;
-                    float dz = p1z - p0z;
+                    float dx = edgeEndX - edgeStartX;
+                    float dy = edgeEndY - edgeStartY;
+                    float dz = edgeEndZ - edgeStartZ;
 
-                    float num = ((nx * d - p0x) * nx) + ((d * ny - p0y) * ny) + ((d * nz - p0z) * nz);
+                    float num = ((nx * d - edgeStartX) * nx) + ((d * ny - edgeStartY) * ny) + ((d * nz - edgeStartZ) * nz);
                     float den = (ny * dy + nx * dx) + nz * dz;
                     float t = num / den;
 
-                    float hitX = t * dx + p0x;
-                    float hitY = t * dy + p0y;
-                    float hitZ = t * dz + p0z;
+                    float hitX = t * dx + edgeStartX;
+                    float hitY = t * dy + edgeStartY;
+                    float hitZ = t * dz + edgeStartZ;
 
                     if (t >= 0.0f && t <= 1.0f) {
                         int k = 0;

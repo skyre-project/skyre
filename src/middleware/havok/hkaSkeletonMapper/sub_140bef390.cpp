@@ -101,34 +101,34 @@ extern "C" void hkArrayUtil_reserve(void* alloc, ArrData* arr, int count, int el
 
 extern "C" void** DAT_1420bce08;  // container heap allocator object (its vptr)
 
-extern "C" MapperData* sub_140bef390(MapperData* a1, const MapperData* a2) {
-    if (a2->p0)
-        hkReferencedObject_AddReference(a2->p0);
-    if (a1->p0)
-        hkReferencedObject_RemoveReference(a1->p0);
-    a1->p0 = a2->p0;
+extern "C" MapperData* sub_140bef390(MapperData* dest /* src: GUESS (high) */, const MapperData* source /* src: GUESS (high) */) {
+    if (source->p0)
+        hkReferencedObject_AddReference(source->p0);
+    if (dest->p0)
+        hkReferencedObject_RemoveReference(dest->p0);
+    dest->p0 = source->p0;
 
-    if (a2->p8)
-        hkReferencedObject_AddReference(a2->p8);
-    if (a1->p8)
-        hkReferencedObject_RemoveReference(a1->p8);
-    a1->p8 = a2->p8;
+    if (source->p8)
+        hkReferencedObject_AddReference(source->p8);
+    if (dest->p8)
+        hkReferencedObject_RemoveReference(dest->p8);
+    dest->p8 = source->p8;
 
     {
-        int newSize = a2->arr1.size;
+        int newSize = source->arr1.size;
         int overlap = newSize;
-        if (newSize > a1->arr1.size)
-            overlap = a1->arr1.size;
-        int cap = a1->arr1.capacityAndFlags & 0x3FFFFFFF;
+        if (newSize > dest->arr1.size)
+            overlap = dest->arr1.size;
+        int cap = dest->arr1.capacityAndFlags & 0x3FFFFFFF;
         if (cap < newSize) {
             int req = cap * 2;
             int count = newSize;
             if (newSize < req)
                 count = req;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &a1->arr1, count, 0x40);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &dest->arr1, count, 0x40);
         }
-        const Elem40* src = (const Elem40*)a2->arr1.data;
-        Elem40* dst = (Elem40*)a1->arr1.data;
+        const Elem40* src = (const Elem40*)source->arr1.data;
+        Elem40* dst = (Elem40*)dest->arr1.data;
         for (int i = 0; i < overlap; ++i)
             dst[i] = src[i];
         const Elem40* srcRem = src + overlap;
@@ -136,24 +136,24 @@ extern "C" MapperData* sub_140bef390(MapperData* a1, const MapperData* a2) {
         int rem = newSize - overlap;
         for (int i = 0; i < rem; ++i)
             new (&dstRem[i]) Elem40(srcRem[i]);
-        a1->arr1.size = newSize;
+        dest->arr1.size = newSize;
     }
 
     {
-        int newSize = a2->arr2.size;
+        int newSize = source->arr2.size;
         int overlap = newSize;
-        if (newSize > a1->arr2.size)
-            overlap = a1->arr2.size;
-        int cap = a1->arr2.capacityAndFlags & 0x3FFFFFFF;
+        if (newSize > dest->arr2.size)
+            overlap = dest->arr2.size;
+        int cap = dest->arr2.capacityAndFlags & 0x3FFFFFFF;
         if (cap < newSize) {
             int req = cap * 2;
             int count = newSize;
             if (newSize < req)
                 count = req;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &a1->arr2, count, 0x70);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &dest->arr2, count, 0x70);
         }
-        const Elem70* src = (const Elem70*)a2->arr2.data;
-        Elem70* dst = (Elem70*)a1->arr2.data;
+        const Elem70* src = (const Elem70*)source->arr2.data;
+        Elem70* dst = (Elem70*)dest->arr2.data;
         for (int i = 0; i < overlap; ++i)
             dst[i] = src[i];
         const Elem70* srcRem = src + overlap;
@@ -161,31 +161,31 @@ extern "C" MapperData* sub_140bef390(MapperData* a1, const MapperData* a2) {
         int rem = newSize - overlap;
         for (int i = 0; i < rem; ++i)
             new (&dstRem[i]) Elem70(srcRem[i]);
-        a1->arr2.size = newSize;
+        dest->arr2.size = newSize;
     }
 
     {
-        int capFlags = a1->arr3.capacityAndFlags;
+        int capFlags = dest->arr3.capacityAndFlags;
         int cap = capFlags & 0x3FFFFFFF;
-        if (cap < a2->arr3.size) {
+        if (cap < source->arr3.size) {
             if (capFlags >= 0)  // not DONT_DEALLOCATE: blockFree(data, cap * 2)
-                (*(void (**)(void*, void*, int))((Struct_140bef390_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, a1->arr3.data, cap * 2);
-            int bytes = a2->arr3.size * 2;  // bufAlloc(&bytes): may round the size up
-            a1->arr3.data = (*(void* (**)(void*, int*))((Struct_140bef390_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk18)(&hkContainerHeapAllocator_s_alloc, &bytes);
-            a1->arr3.capacityAndFlags = bytes / 2;
+                (*(void (**)(void*, void*, int))((Struct_140bef390_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, dest->arr3.data, cap * 2);
+            int bytes = source->arr3.size * 2;  // bufAlloc(&bytes): may round the size up
+            dest->arr3.data = (*(void* (**)(void*, int*))((Struct_140bef390_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk18)(&hkContainerHeapAllocator_s_alloc, &bytes);
+            dest->arr3.capacityAndFlags = bytes / 2;
         }
-        int count = a2->arr3.size;
-        uint16_t* dst = (uint16_t*)a1->arr3.data;
-        a1->arr3.size = count;
-        const uint16_t* src = (const uint16_t*)a2->arr3.data;
+        int count = source->arr3.size;
+        uint16_t* dst = (uint16_t*)dest->arr3.data;
+        dest->arr3.size = count;
+        const uint16_t* src = (const uint16_t*)source->arr3.data;
         for (int i = 0; i < count; ++i)
             dst[i] = src[i];
     }
 
-    a1->v40 = a2->v40;
-    a1->v50 = a2->v50;
-    a1->v60 = a2->v60;
-    a1->b70 = a2->b70;
-    a1->d74 = a2->d74;
-    return a1;
+    dest->v40 = source->v40;
+    dest->v50 = source->v50;
+    dest->v60 = source->v60;
+    dest->b70 = source->b70;
+    dest->d74 = source->d74;
+    return dest;
 }

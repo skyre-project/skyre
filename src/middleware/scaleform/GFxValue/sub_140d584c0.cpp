@@ -55,6 +55,7 @@ extern "C" void GFxMovieRoot_AddLoadQueueEntry(void* a, void* b, char* c, int d,
 extern "C" char DAT_141a2b3ac[];
 extern "C" char DAT_141a2b3b0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d584c0(GASFnCall* object /* src: GUESS (low) */) {
     long long ptarget = GFx_SpriteGetTarget((char*)object);
     if (ptarget) {
@@ -63,14 +64,14 @@ extern "C" void sub_140d584c0(GASFnCall* object /* src: GUESS (low) */) {
             int method = 0;
             if (unk38 > 1) {
                 long long unk30 = (long long)object->Env;
-                char* v6 = GASFnCall_Arg((char*)object, 1);
-                long long v20;
+                char* methodArgument = GASFnCall_Arg((char*)object, 1);
+                long long methodText;
                 Struct_140d584c0_v22_2* lowerCaseText;
-                GASValue_ToStringImpl(v6, &v20, unk30, -1, 0);
-                GASString_ToLower(&v20, (long long*)&lowerCaseText);
-                Struct_140d584c0_v7* v7 = (Struct_140d584c0_v7*)v20;
-                if (--v7->unk10 == 0)
-                    GASStringNode_ReleaseNode((struct Obj*)v7);
+                GASValue_ToStringImpl(methodArgument, &methodText, unk30, -1, 0);
+                GASString_ToLower(&methodText, (long long*)&lowerCaseText);
+                Struct_140d584c0_v7* rawMethodNode = (Struct_140d584c0_v7*)methodText;
+                if (--rawMethodNode->unk10 == 0)
+                    GASStringNode_ReleaseNode((struct Obj*)rawMethodNode);
                 Struct_140d584c0_v22* methodNode = (Struct_140d584c0_v22*)lowerCaseText;
                 long long index = 0;
                 char* unk00 = (char*)methodNode->unk00;
@@ -103,13 +104,13 @@ extern "C" void sub_140d584c0(GASFnCall* object /* src: GUESS (low) */) {
                 if (--lowerCaseText->unk10 == 0)
                     GASStringNode_ReleaseNode((struct Obj*)methodNode);
             }
-            long long v15 = (long long)object->Env;
+            long long environment = (long long)object->Env;
             char* urlArgument = GASFnCall_Arg((char*)object, 0);
             long long urlText;
-            GASValue_ToStringImpl(urlArgument, &urlText, v15, -1, 0);
+            GASValue_ToStringImpl(urlArgument, &urlText, environment, -1, 0);
             char* urlChars = *(char**)urlText;
-            long long v18 = (*(long long (**)(long long))(*(char**)ptarget + 0xa8))(ptarget);
-            GFxMovieRoot_AddLoadQueueEntry((void*)v18, (void*)ptarget, urlChars, method, 0);
+            long long movieRoot = (*(long long (**)(long long))(*(char**)ptarget + 0xa8))(ptarget);
+            GFxMovieRoot_AddLoadQueueEntry((void*)movieRoot, (void*)ptarget, urlChars, method, 0);
             Struct_140d584c0_v19* urlNode = (Struct_140d584c0_v19*)urlText;
             if (--urlNode->unk10 == 0)
                 GASStringNode_ReleaseNode((struct Obj*)urlNode);

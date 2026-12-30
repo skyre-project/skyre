@@ -46,16 +46,16 @@ struct Frame {
 };
 }
 
-// Sets up splitter context: free-list builds over two pools, vtable hooks on a4, TLS-backed scratch.
+// Sets up splitter context: free-list builds over two pools, vtable hooks on nodeAlloc, TLS-backed scratch.
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (medium) */, void* a2, void* a3, void** a4, Struct_1411298a0* a5, Struct_141129570_a6* object /* src: GUESS (low) */) {
-    splitter->unk10 = a5;
-    splitter->unk50 = a2;
-    splitter->unk40 = a3;
-    splitter->unk48 = a4;
+extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (medium) */, void* primSource /* src: GUESS (low) */, void* boundsIn /* src: GUESS (low) */, void** nodeAlloc /* src: GUESS (low) */, Struct_1411298a0* splitCfg /* src: GUESS (low) */, Struct_141129570_a6* object /* src: GUESS (low) */) {
+    splitter->unk10 = splitCfg;
+    splitter->unk50 = primSource;
+    splitter->unk40 = boundsIn;
+    splitter->unk48 = nodeAlloc;
 
-    unsigned numPrimitives = (*(unsigned (**)(void*))(*(char**)a2 + 0x20))(a2);
-    int unk04 = a5->unk04;
+    unsigned numPrimitives = (*(unsigned (**)(void*))(*(char**)primSource + 0x20))(primSource);
+    int unk04 = splitCfg->unk04;
     Frame f;
     f.v22 = numPrimitives;
     f.v23 = unk04;
@@ -103,8 +103,8 @@ extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (m
         } while (count);
     }
 
-    splitter->unk60 = (*(int (**)(void*, unsigned, unsigned))((char*)*a4 + 0x18))(a4, count, numPrimitives);
-    splitter->unk68 = (*(void* (**)(void*))((char*)*a4 + 0x20))(a4);
+    splitter->unk60 = (*(int (**)(void*, unsigned, unsigned))((char*)*nodeAlloc + 0x18))(nodeAlloc, count, numPrimitives);
+    splitter->unk68 = (*(void* (**)(void*))((char*)*nodeAlloc + 0x20))(nodeAlloc);
 
     int numSplitCosts = ((Struct_141129570_unk10*)splitter->unk10)->unk08 + 2;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -115,7 +115,7 @@ extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (m
     f.v26 = 0;
 
     Struct_1411297d0* result = hkpMoppDefaultSplitter_split(splitter, 0, &f.v21, 0, 0);
-    (*(void (**)(void*, void*, void*, unsigned))((char*)*a4 + 0x28))(a4, result, splitter, 2 * nodeCount);
+    (*(void (**)(void*, void*, void*, unsigned))((char*)*nodeAlloc + 0x28))(nodeAlloc, result, splitter, 2 * nodeCount);
 
     splitter->unk18 = 0;
     splitter->unk68 = 0;

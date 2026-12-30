@@ -15,8 +15,8 @@ extern "C" char* bnet_Url_ctor(char* self, void* text);  // 1413e5980
 extern "C" const char* GetPlatformName_18980(int platform);  // 141318980
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 
-extern "C" char* sub_141430a90(char* object /* src: GUESS (low) */, void* text /* src: GUESS (medium) */, Struct_141430a90_a3* a3) {
-    int code = a3->unk08;
+extern "C" char* sub_141430a90(char* object /* src: GUESS (low) */, void* text /* src: GUESS (medium) */, Struct_141430a90_a3* options /* src: GUESS (medium) */) {
+    int code = options->unk08;
     bnet_Url_ctor(object, text);
     const char* str = GetPlatformName_18980(code);
     bnet_Url_AppendPath(object, str);

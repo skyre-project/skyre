@@ -43,12 +43,12 @@ struct StrFree {
 };
 }
 
-extern "C" unsigned long long* sub_1413977f0(void* a1, unsigned long long* a2, void* a3, char* callback /* src: GUESS (low) */) {
+extern "C" unsigned long long* sub_1413977f0(void* a1, unsigned long long* proxyOut /* src: GUESS (medium) */, void* queueOwner /* src: GUESS (medium) */, char* callback /* src: GUESS (low) */) {
     (void)a1;
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(a2, 0x2000000000013LL);
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(proxyOut, 0x2000000000013LL);
     ReplyPtr reply;
     (*(void (**)(void*, ReplyPtr*))(*(char**)callback + 0x18))(callback, &reply);
-    reply.p->f[0xF] = a2[1];
+    reply.p->f[0xF] = proxyOut[1];
     reply.p->f[0x11] = 0x2000000000013LL;
     {
         SmallStr str;
@@ -65,6 +65,6 @@ extern "C" unsigned long long* sub_1413977f0(void* a1, unsigned long long* a2, v
     moved.del = reply.del;
     reply.p = 0;
     reply.del = 0;
-    bnet_JobQueueSet_Push_dd9e0(a3, &moved);
-    return a2;
+    bnet_JobQueueSet_Push_dd9e0(queueOwner, &moved);
+    return proxyOut;
 }

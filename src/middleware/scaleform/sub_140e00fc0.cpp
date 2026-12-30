@@ -30,11 +30,11 @@ extern "C" void GRefCountNTSImpl_Release(RefObj* p);  // 140cf3270
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
 extern "C" long long* GFxMovieRoot_GetFocusedCharacter(char* self, long long* outResult, unsigned int a3);  // 140e00f30
 
-extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2) {
-    if (a1->Imm32Dll_hImm32 == nullptr) {
-        uint32_t errCode = a1->Imm32Dll_ErrorCode;
+extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, Struct_140e00fc0_a2* imeEvent /* src: GUESS (medium) */) {
+    if (movieRoot->Imm32Dll_hImm32 == nullptr) {
+        uint32_t errCode = movieRoot->Imm32Dll_ErrorCode;
         if (errCode != 0) {
-            char* stateBag = (char*)&a1->unk10;
+            char* stateBag = (char*)&movieRoot->unk10;
             RefObj* log = (*reinterpret_cast<RefObj* (**)(char*, uint32_t)>(*reinterpret_cast<uintptr_t*>(stateBag) + 0x18))(stateBag, 4);
             if (log) {
                 RefCountImpl_Release(log);
@@ -43,25 +43,25 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2)
                     "Error: IMM32.DLL is not available, error code = 0x%X\n",
                     errCode);
             }
-            a1->Imm32Dll_ErrorCode = 0;
+            movieRoot->Imm32Dll_ErrorCode = 0;
         }
         return 0;
     }
 
-    if (a2->unk04 == 1)
+    if (imeEvent->unk04 == 1)
         return 0;
 
-    uint64_t hwnd = a2->unk20;
+    uint64_t hwnd = imeEvent->unk20;
     if (static_cast<uint16_t>(reinterpret_cast<uintptr_t>(GetKeyboardLayout(0))) != 0x0412)
         return 0;
 
-    uint32_t msg = a2->unk08;
+    uint32_t msg = imeEvent->unk08;
     RefObj* tf = nullptr;
 
     switch (msg) {
     case 0x10D: {
         RefObj* volatile ch = nullptr;
-        GFxMovieRoot_GetFocusedCharacter((char*)a1, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
+        GFxMovieRoot_GetFocusedCharacter((char*)movieRoot, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
         tf = ch;
         if (!tf)
             return 2;
@@ -84,7 +84,7 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2)
 
     case 0x10E: {
         RefObj* volatile ch = nullptr;
-        GFxMovieRoot_GetFocusedCharacter((char*)a1, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
+        GFxMovieRoot_GetFocusedCharacter((char*)movieRoot, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
         tf = ch;
         if (!tf)
             return 2;
@@ -103,7 +103,7 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2)
 
     case 0x10F: {
         RefObj* volatile ch = nullptr;
-        GFxMovieRoot_GetFocusedCharacter((char*)a1, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
+        GFxMovieRoot_GetFocusedCharacter((char*)movieRoot, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
         tf = ch;
         if (!tf)
             return 2;
@@ -111,21 +111,21 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2)
             ++tf->refCount;
             tf = ch;
             if ((*reinterpret_cast<uint8_t (**)(RefObj*)>(reinterpret_cast<uintptr_t>(tf->vtable) + 0x328))(tf)) {
-                uint64_t lParam = a2->unk18;
-                uint64_t wParam = a2->unk10;
+                uint64_t lParam = imeEvent->unk18;
+                uint64_t wParam = imeEvent->unk10;
                 if ((lParam & 0x800) != 0) {
                     typedef uint64_t (*ImmGetContextFn)(uint64_t);
                     typedef int32_t (*ImmGetCompositionStringWFn)(uint64_t, uint32_t, wchar_t*, uint32_t);
                     typedef void (*ImmReleaseContextFn)(uint64_t, uint64_t);
 
-                    ImmGetContextFn pImmGetContext = (ImmGetContextFn)a1->Imm32Dll_ImmGetContextPtr;
+                    ImmGetContextFn pImmGetContext = (ImmGetContextFn)movieRoot->Imm32Dll_ImmGetContextPtr;
                     uint64_t himc = pImmGetContext ? pImmGetContext(hwnd) : 0;
 
-                    ImmGetCompositionStringWFn pGetComp = (ImmGetCompositionStringWFn)a1->Imm32Dll_ImmGetCompositionStringWPtr;
+                    ImmGetCompositionStringWFn pGetComp = (ImmGetCompositionStringWFn)movieRoot->Imm32Dll_ImmGetCompositionStringWPtr;
                     uint32_t byteLen = 0;
                     if (pGetComp) {
                         byteLen = pGetComp(himc, 0x800, nullptr, 0);
-                        pGetComp = (ImmGetCompositionStringWFn)a1->Imm32Dll_ImmGetCompositionStringWPtr;
+                        pGetComp = (ImmGetCompositionStringWFn)movieRoot->Imm32Dll_ImmGetCompositionStringWPtr;
                     }
 
                     wchar_t compStr[20];
@@ -135,7 +135,7 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2)
                         (*reinterpret_cast<void (**)(RefObj*, bool)>(reinterpret_cast<uintptr_t>(tf->vtable) + 0x318))(tf, false);
                     }
 
-                    ImmReleaseContextFn pImmReleaseContext = (ImmReleaseContextFn)a1->Imm32Dll_ImmReleaseContextPtr;
+                    ImmReleaseContextFn pImmReleaseContext = (ImmReleaseContextFn)movieRoot->Imm32Dll_ImmReleaseContextPtr;
                     if (pImmReleaseContext)
                         pImmReleaseContext(hwnd, himc);
 

@@ -89,46 +89,47 @@ __forceinline static void relRef(long long p) {
     }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d12ea0(GASFnCall* fnCall) {
-    Val v20, v21;
+    Val converted, boxed;
     SPair sPair;
     Val value;
     if (fnCall->NArgs >= 1) {
         char* argument = GASFnCall_Arg((char*)fnCall, 0);
-        v20.type = 0;
+        converted.type = 0;
         unsigned char thisInterface = argument[0];
         if ((unsigned char)(thisInterface - 3) <= 1u) {
-            v21.u.d = GASValue_ToNumber(argument, fnCall->Env);
-            v21.type = 3;
-            GASValue_assign(&v20, &v21);
-            GASValue_dtor(&v21);
+            boxed.u.d = GASValue_ToNumber(argument, fnCall->Env);
+            boxed.type = 3;
+            GASValue_assign(&converted, &boxed);
+            GASValue_dtor(&boxed);
         } else if (thisInterface == 2) {
-            v21.u.b = GASValue_ToBool(argument, fnCall->Env);
-            v21.type = 2;
-            GASValue_assign(&v20, &v21);
-            GASValue_dtor(&v21);
+            boxed.u.b = GASValue_ToBool(argument, fnCall->Env);
+            boxed.type = 2;
+            GASValue_assign(&converted, &boxed);
+            GASValue_dtor(&boxed);
         } else if (thisInterface == 5) {
             Struct_140d12ea0_s* s;
             GASValue_ToStringImpl(argument, (long long*)&s, fnCall->Env, 0xffffffffu, 0);
-            v21.type = 5;
-            v21.u.p = (long long)s;
+            boxed.type = 5;
+            boxed.u.p = (long long)s;
             ++s->unk10;
-            GASValue_assign(&v20, &v21);
-            GASValue_dtor(&v21);
+            GASValue_assign(&converted, &boxed);
+            GASValue_dtor(&boxed);
             if (--s->unk10 == 0)
                 GASStringNode_ReleaseNode(s);
         } else if ((unsigned char)(thisInterface - 6) <= 1u) {
-            GASValue_assign(&v20, argument);
+            GASValue_assign(&converted, argument);
         } else {
             goto noval;
         }
-        if (v20.type && v20.type != 0xa) {
-            GASValue_assign(fnCall->Result, &v20);
-            GASValue_dtor(&v20);
+        if (converted.type && converted.type != 0xa) {
+            GASValue_assign(fnCall->Result, &converted);
+            GASValue_dtor(&converted);
             return;
         }
     noval:
-        GASValue_dtor(&v20);
+        GASValue_dtor(&converted);
     }
     {
         long long objectMemory = (long long)fnCall->ThisPtr;
@@ -148,10 +149,10 @@ extern "C" void sub_140d12ea0(GASFnCall* fnCall) {
         GASEnvironment_GetConstructor(fnCall->Env, &sPair, 1);
         GASEnvironment* environment = fnCall->Env;
         value.type = 3;
-        void* tmp = GASValue_ctor_0baa0(&v21, &sPair);
+        void* tmp = GASValue_ctor_0baa0(&boxed, &sPair);
         (void)tmp;
-        (*(MemberFn*)(object->unk20)->unk50)(&object->unk20, &environment->StringContext_pContext, ((Struct_140d12ea0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk288, &v21, &value);
-        GASValue_dtor(&v21);
+        (*(MemberFn*)(object->unk20)->unk50)(&object->unk20, &environment->StringContext_pContext, ((Struct_140d12ea0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk288, &boxed, &value);
+        GASValue_dtor(&boxed);
         GASValue_SetAsObject(fnCall->Result, object);
         unsigned char flags = sPair.flags;
         if (!(flags & 2)) {

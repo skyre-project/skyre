@@ -78,8 +78,9 @@ extern "C" void hkTjunctionDetector_detect(void* mesh, void* tree, long long Tju
 extern "C" float DAT_1420c2d38;
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14110c830(Struct_14110c830_a1_2* geometry /* src: GUESS (medium) */, long long weldingType /* src: GUESS (medium) */, long long weldOpenEdges /* src: GUESS (medium) */, float degenerateTolerance /* src: GUESS (medium) */, float weldTolerance /* src: GUESS (medium) */) {
-    Struct_14110c830_v11* v11 = 0;
+    Struct_14110c830_v11* meshShape = 0;
     char* shapeContainer = 0;
     int triangleIndex = 0;
     if ((((Struct_14110c830_a1_3*)geometry)->unk18) > 0) {
@@ -96,20 +97,20 @@ extern "C" void sub_14110c830(Struct_14110c830_a1_2* geometry /* src: GUESS (med
             if (++triangleIndex >= (((Struct_14110c830_a1_3*)geometry)->unk18)) return;
             i += 0x10;
         }
-        v11 = (Struct_14110c830_v11*)hkpSimpleMeshShape_CreateFromGeometry(geometry);
+        meshShape = (Struct_14110c830_v11*)hkpSimpleMeshShape_CreateFromGeometry(geometry);
         unsigned char req[0x30];
         hkpMoppCompilerInput_ctor(req);
         req[0x1E] = 1;
-        if (v11) shapeContainer = (char*)&v11->unk20;
+        if (meshShape) shapeContainer = (char*)&meshShape->unk20;
         hkpMoppCode* moppCode = hkpMoppUtility_buildCode(shapeContainer, req, 0);
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
         hkpMoppBvTreeShape* shapeMemory = (hkpMoppBvTreeShape*)obj->blockAlloc(0x70);
         shapeMemory->memSizeAndFlags = 0x70;
-        hkpMoppBvTreeShape* moppBvTreeShape = hkpMoppBvTreeShape_ctor_41320(shapeMemory, v11, moppCode);
+        hkpMoppBvTreeShape* moppBvTreeShape = hkpMoppBvTreeShape_ctor_41320(shapeMemory, meshShape, moppCode);
         hkReferencedObject_RemoveReference((RefObj*)moppCode);
-        hkReferencedObject_RemoveReference((RefObj*)v11);
-        hkTjunctionDetector_detect(v11, moppBvTreeShape, weldingType, weldOpenEdges, degenerateTolerance, weldTolerance);
+        hkReferencedObject_RemoveReference((RefObj*)meshShape);
+        hkTjunctionDetector_detect(meshShape, moppBvTreeShape, weldingType, weldOpenEdges, degenerateTolerance, weldTolerance);
         hkReferencedObject_RemoveReference((RefObj*)moppBvTreeShape);
     }
 }

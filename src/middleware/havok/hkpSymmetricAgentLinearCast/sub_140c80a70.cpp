@@ -11,32 +11,33 @@ extern "C" unsigned DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-extern "C" hkpBvTreeAgent* sub_140c80a70(hkpBvTreeAgent* a1, char a2) {
-    *(void**)a1 = hkpBvTreeAgent_vftable;
-    int v4 = a1->collisionPartners.capacityAndFlags;
-    a1->collisionPartners.size = 0;
-    if (v4 >= 0) {
-        unsigned n = ((unsigned)v4 & 0x3fffffffu) << 4;
-        void* p = a1->collisionPartners.data;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpBvTreeAgent* sub_140c80a70(hkpBvTreeAgent* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    *(void**)self = hkpBvTreeAgent_vftable;
+    int capacity = self->collisionPartners.capacityAndFlags;
+    self->collisionPartners.size = 0;
+    if (capacity >= 0) {
+        unsigned n = ((unsigned)capacity & 0x3fffffffu) << 4;
+        void* p = self->collisionPartners.data;
         (*(void (**)(void*, void*, unsigned))((char*)hkContainerHeapAllocator_s_alloc + 0x20))(&hkContainerHeapAllocator_s_alloc, p, n);
     }
-    a1->collisionPartners.data = 0;
-    a1->collisionPartners.capacityAndFlags = 0x80000000u;
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(char*, unsigned))crt_global_delete)((char*)a1, 0x50);
-        return a1;
+    self->collisionPartners.data = 0;
+    self->collisionPartners.capacityAndFlags = 0x80000000u;
+    *(void**)self = hkBaseObject_vftable;
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(char*, unsigned))crt_global_delete)((char*)self, 0x50);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned v6;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned allocSize;
     if (w == 0xFFFF)
-        v6 = 0x50;
+        allocSize = 0x50;
     else
-        v6 = w;
+        allocSize = w;
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

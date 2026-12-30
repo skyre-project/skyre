@@ -11,12 +11,13 @@ extern "C" char DAT_14183dd50[];
 extern "C" char DAT_141b5bf14[];
 extern "C" char DAT_141b5be28[];
 
-extern "C" char* sub_140b3af00(char* a1, float value /* src: GUESS (low) */, __m128* a3, __m128* a4) {
-    __m128 p0 = _mm_load_ps((const float*)a3);
-    __m128 p1 = _mm_load_ps((const float*)a3 + 4);
-    __m128 v4 = _mm_sub_ps(p1, p0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_140b3af00(char* hit /* src: GUESS (medium) */, float value /* src: GUESS (low) */, __m128* segment /* src: GUESS (medium) */, __m128* hitRec /* src: GUESS (medium) */) {
+    __m128 segStart = _mm_load_ps((const float*)segment);
+    __m128 segEnd = _mm_load_ps((const float*)segment + 4);
+    __m128 segDir = _mm_sub_ps(segEnd, segStart);
     float radiusSquared = value * value;
-    __m128 originProducts = _mm_mul_ps(p0, v4);
+    __m128 originProducts = _mm_mul_ps(segStart, segDir);
     float slot;
     slot = _mm_cvtss_f32(_mm_shuffle_ps(originProducts, originProducts, 0xAA)) +
            (_mm_cvtss_f32(_mm_shuffle_ps(originProducts, originProducts, 0x55)) + _mm_cvtss_f32(originProducts));
@@ -27,13 +28,13 @@ extern "C" char* sub_140b3af00(char* a1, float value /* src: GUESS (low) */, __m
     if (savedSlot >= 0.0f)
         goto L10;
     {
-        __m128 directionSquares = _mm_mul_ps(v4, v4);
+        __m128 directionSquares = _mm_mul_ps(segDir, segDir);
         slot = _mm_cvtss_f32(_mm_shuffle_ps(directionSquares, directionSquares, 0xAA)) +
                (_mm_cvtss_f32(_mm_shuffle_ps(directionSquares, directionSquares, 0x55)) + _mm_cvtss_f32(directionSquares));
         float directionLengthSquared = slot;
         if ((float)(savedSlot * savedSlot) <= (float)((float)(directionLengthSquared * radiusSquared) * *(float*)kFloat_100)) {
             startFraction = 0.0f;
-            startPoint = p0;
+            startPoint = segStart;
         } else {
             if (directionLengthSquared < radiusSquared)
                 goto L10;
@@ -42,8 +43,8 @@ extern "C" char* sub_140b3af00(char* a1, float value /* src: GUESS (low) */, __m
             startFraction = _mm_cvtss_f32(negatedProjection);
             originProjection = 0.0f;
             __m128 splatFraction = _mm_shuffle_ps(_mm_set_ss(q), _mm_set_ss(q), 0);
-            startPoint = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(*(__m128*)kVec4_1_copy2, splatFraction), p0),
-                                    _mm_mul_ps(p1, splatFraction));
+            startPoint = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(*(__m128*)kVec4_1_copy2, splatFraction), segStart),
+                                    _mm_mul_ps(segEnd, splatFraction));
         }
         __m128 startSquares = _mm_mul_ps(startPoint, startPoint);
         float discriminant = (originProjection * originProjection) -
@@ -54,22 +55,22 @@ extern "C" char* sub_140b3af00(char* a1, float value /* src: GUESS (low) */, __m
             goto L10;
         __m128 negatedStart = _mm_xor_ps(_mm_set_ss(originProjection), *(__m128*)kMask_AllS_copy3);
         float t = (_mm_cvtss_f32(negatedStart) - _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(discriminant)))) + startFraction;
-        if (t >= directionLengthSquared * a4[1].m128_f32[0] || t < 0.0f)
+        if (t >= directionLengthSquared * hitRec[1].m128_f32[0] || t < 0.0f)
             goto L10;
-        int collidableLevel = a4[4].m128_i32[0];
+        int collidableLevel = hitRec[4].m128_i32[0];
         t = t / directionLengthSquared;
-        *a1 = 1;
-        a4[1].m128_f32[0] = t;
+        *hit = 1;
+        hitRec[1].m128_f32[0] = t;
         __m128 splatHit = _mm_shuffle_ps(_mm_set_ss(t), _mm_set_ss(t), 0);
         float inverseRadius = *(float*)kFloat_1_copy10 / value;
-        *a4 = _mm_mul_ps(
-            _mm_add_ps(_mm_mul_ps(_mm_sub_ps(*(__m128*)kVec4_1_copy2, splatHit), p0),
-                       _mm_mul_ps(p1, splatHit)),
+        *hitRec = _mm_mul_ps(
+            _mm_add_ps(_mm_mul_ps(_mm_sub_ps(*(__m128*)kVec4_1_copy2, splatHit), segStart),
+                       _mm_mul_ps(segEnd, splatHit)),
             _mm_shuffle_ps(_mm_set_ss(inverseRadius), _mm_set_ss(inverseRadius), 0));
-        a4[2].m128_i32[collidableLevel] = 0xFFFFFFFF;
-        return a1;
+        hitRec[2].m128_i32[collidableLevel] = 0xFFFFFFFF;
+        return hit;
     }
 L10:
-    *a1 = 0;
-    return a1;
+    *hit = 0;
+    return hit;
 }

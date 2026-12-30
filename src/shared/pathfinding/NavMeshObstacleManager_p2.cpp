@@ -46,7 +46,7 @@ struct ScrapArray;
 }
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00
 extern "C" void* NavMeshObstacleManager_GetTaskForNavMesh(char* self, unsigned* keyPtr);  // 1404ce6f0
-extern "C" void sub_1404cf130(char* a1, void** a2);
+extern "C" void sub_1404cf130(char* obstacleManager, void** refObject);
 extern "C" char NavMeshObstacleManager_AddObstaclesFor3DRecursive(NiAVObject* a1, char** a2, unsigned char a3);  // 1404cf2c0
 extern "C" char* BSNavmeshReferenceObstacleArray_ctor(char* self);  // 1404d2980
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

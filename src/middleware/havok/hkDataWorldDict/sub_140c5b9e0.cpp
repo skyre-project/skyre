@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140c5b9e0_tracker) == 0x50, "Struct_140c5b9e0_tracke
 }
 extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 
-extern "C" char* sub_140c5b9e0(hkDataWorldDict* a1, char* a2) {
-    hkRefPtr_ctor(a2, ((Struct_140c5b9e0_tracker*)a1->tracker)->unk48);
-    return a2;
+extern "C" char* sub_140c5b9e0(hkDataWorldDict* self /* src: GUESS (high) */, char* refOut /* src: GUESS (high) */) {
+    hkRefPtr_ctor(refOut, ((Struct_140c5b9e0_tracker*)self->tracker)->unk48);
+    return refOut;
 }

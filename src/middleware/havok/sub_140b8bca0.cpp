@@ -56,30 +56,30 @@ struct ArrData {
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" unsigned int sub_140b8bca0(Struct_140b8bca0_a1* a1, unsigned char a2, float a3, float a4) {
-    Struct_140b8bca0_b* b = (Struct_140b8bca0_b*)a1->unk08;
+extern "C" unsigned int sub_140b8bca0(Struct_140b8bca0_a1* self /* src: GUESS (medium) */, unsigned char axisIdx /* src: GUESS (medium) */, float lowLim /* src: GUESS (medium) */, float highLim /* src: GUESS (medium) */) {
+    Struct_140b8bca0_b* b = (Struct_140b8bca0_b*)self->unk08;
     ArrData* d = (ArrData*)&b->unk20;
     if (d->count == (int)(d->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 4);
     ((unsigned int*)d->data)[d->count++] = 0x11;
 
-    b = (Struct_140b8bca0_b*)a1->unk08;
+    b = (Struct_140b8bca0_b*)self->unk08;
     d = (ArrData*)&b->unk20;
     if (d->count == (int)(d->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 4);
-    ((unsigned int*)d->data)[d->count++] = a2;
+    ((unsigned int*)d->data)[d->count++] = axisIdx;
 
-    Struct_140b8bca0_obj* obj = (Struct_140b8bca0_obj*)a1->unk08;
+    Struct_140b8bca0_obj* obj = (Struct_140b8bca0_obj*)self->unk08;
     ArrData* e = (ArrData*)&obj->unk10;
     __m128 v = _mm_unpacklo_ps(
-        _mm_unpacklo_ps(_mm_set_ss(a3), _mm_setzero_ps()),
-        _mm_unpacklo_ps(_mm_set_ss(a4), _mm_setzero_ps()));
+        _mm_unpacklo_ps(_mm_set_ss(lowLim), _mm_setzero_ps()),
+        _mm_unpacklo_ps(_mm_set_ss(highLim), _mm_setzero_ps()));
     unsigned int ret = e->count;
     if (e->count == (int)(e->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, e, 0x10);
     ((__m128*)e->data)[(long long)e->count++] = v;
 
-    Struct_140b8bca0_h* h = (Struct_140b8bca0_h*)a1->unk08;
+    Struct_140b8bca0_h* h = (Struct_140b8bca0_h*)self->unk08;
     h->unk04 += 0x30;
     ++h->unk08;
     ++h->unk0C;

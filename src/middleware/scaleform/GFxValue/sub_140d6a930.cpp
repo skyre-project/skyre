@@ -72,36 +72,37 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140d6a930(GASArrayCtorFunction* self, long long* stringContext /* src: GUESS (medium) */) {
     GASCFunctionObject_ctor_16080((void**)self, (void**)stringContext, (void*)GASArrayCtorFunction_GlobalCtor);
     ((void**)self)[0] = DAT_141a2c950;
     self->unk20 = DAT_141a2c9d8;
-    const char* v4 = *(const char**)GASArray_SortFlagTable;
-    if (v4) {
+    const char* flagName = *(const char**)GASArray_SortFlagTable;
+    if (flagName) {
         size_t i = 0;
         do {
-            alignas(8) unsigned char v12_ff[0x20];  // frame_fix: retail frame object v12 (v12), class 20
+            alignas(8) unsigned char v12_ff[0x20];  // frame_fix: retail frame object propertyBuffer (propertyBuffer), class 20
             typedef unsigned char v12_ff_t[16];
-            v12_ff_t& v12 = *reinterpret_cast<v12_ff_t*>(v12_ff + 0x0);
+            v12_ff_t& propertyBuffer = *reinterpret_cast<v12_ff_t*>(v12_ff + 0x0);
             Struct_140d6a930_e* e = (Struct_140d6a930_e*)&((Struct_140d6a930_DAT_141a2c480_el*)GASArray_SortFlagTable)[i];
-            ((Struct_140d6a930_v12*)v12)->unk08 = e->unk08;
+            ((Struct_140d6a930_v12*)propertyBuffer)->unk08 = e->unk08;
             Struct_140d6a930_v8* globalContext = (Struct_140d6a930_v8*)*(char**)stringContext;
             char propertyFlags = 3;
-            v12[0] = 4;
+            propertyBuffer[0] = 4;
             size_t n = -1;
             do {
                 ++n;
-            } while (v4[n]);
-            Struct_140d6a930_v15* constStringNode = (Struct_140d6a930_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, v4, n, 0);
+            } while (flagName[n]);
+            Struct_140d6a930_v15* constStringNode = (Struct_140d6a930_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, flagName, n, 0);
             ++constStringNode->unk10;
             (*(unsigned char (**)(char*, long long*, long long*, char*, unsigned char*))((Struct_140d6a930_unk20*)self->unk20)->unk50)(
-                (char*)&self->unk20, stringContext, (long long*)&constStringNode, (char*)v12, (unsigned char*)&propertyFlags);
+                (char*)&self->unk20, stringContext, (long long*)&constStringNode, (char*)propertyBuffer, (unsigned char*)&propertyFlags);
             if (--constStringNode->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)constStringNode);
-            GASValue_dtor((char*)v12);
+            GASValue_dtor((char*)propertyBuffer);
             ++i;
-            v4 = ((Struct_140d6a930_DAT_141a2c480_el*)GASArray_SortFlagTable)[i].unk00;
-        } while (v4);
+            flagName = ((Struct_140d6a930_DAT_141a2c480_el*)GASArray_SortFlagTable)[i].unk00;
+        } while (flagName);
     }
     return (unsigned long long*)self;
 }

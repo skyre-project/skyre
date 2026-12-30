@@ -63,7 +63,8 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* p, void* out, unsigned r9, int stk);  // 140db8f50
 
-extern "C" char* sub_140d88200(GASLoadVarsObject* self, GASEnvironment* environment, char** a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_140d88200(GASLoadVarsObject* self, GASEnvironment* environment, char** dataString /* src: GUESS (low) */) {
     *(long long*)(void**)&environment->Stack += 0x20;
     Struct_140d88200_v4* unk10 = (Struct_140d88200_v4*)(void*)environment->Stack;
     if ((unsigned long long)unk10 >= environment->Stack_pPageEnd) {
@@ -71,7 +72,7 @@ extern "C" char* sub_140d88200(GASLoadVarsObject* self, GASEnvironment* environm
         unk10 = (Struct_140d88200_v4*)(void*)environment->Stack;
     }
     unk10->unk00 = 5;
-    Struct_140d88200_v7* unk08 = (Struct_140d88200_v7*)*a3;
+    Struct_140d88200_v7* unk08 = (Struct_140d88200_v7*)*dataString;
     unk10->unk08 = unk08;
     ++unk08->unk10;
     int firstArgBottomIndex = (int)(((long long)(void*)environment->Stack - (long long)(int64_t)environment->Stack_pPageStart) >> 5) + (environment->Stack_Pages_Size << 5) - 0x20;
@@ -79,9 +80,9 @@ extern "C" char* sub_140d88200(GASLoadVarsObject* self, GASEnvironment* environm
     ++constStringNode->unk10;
     char* p = self ? (char*)&self->__vftable_GASObjectInterface : 0;
     GASAsBroadcaster_BroadcastMessage((char*)environment, p, &constStringNode, 1, firstArgBottomIndex);
-    Struct_140d88200_v10* v10 = (Struct_140d88200_v10*)constStringNode;
-    if (--v10->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v10);
+    Struct_140d88200_v10* nameNode = (Struct_140d88200_v10*)constStringNode;
+    if (--nameNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)nameNode);
     GASValue_dtor((char*)(void*)environment->Stack);
     *(long long*)(void**)&environment->Stack -= 0x20;
     char* result = (char*)(void*)environment->Stack;

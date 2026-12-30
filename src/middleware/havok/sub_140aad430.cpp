@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_140aad430_a1) == 0x18, "Struct_140aad430_a1 layout")
 }
 extern "C" hkStringBuf* hkStringBuf_assign(hkStringBuf* self, const char* p2);
 
-extern "C" hkStringBuf* sub_140aad430(hkStringBuf* a1, unsigned long long* s /* name src: FO4_PDB */) {
-    a1->string.size = 0;
-    a1->string.data = ((Struct_140aad430_a1*)a1)->unk10;
-    a1->string.capacityAndFlags = (int)0x80000080;
-    hkStringBuf_assign(a1, (const char*)(*s & 0xFFFFFFFFFFFFFFFEull));
-    return a1;
+extern "C" hkStringBuf* sub_140aad430(hkStringBuf* dest /* src: GUESS (high) */, unsigned long long* s /* name src: FO4_PDB */) {
+    dest->string.size = 0;
+    dest->string.data = ((Struct_140aad430_a1*)dest)->unk10;
+    dest->string.capacityAndFlags = (int)0x80000080;
+    hkStringBuf_assign(dest, (const char*)(*s & 0xFFFFFFFFFFFFFFFEull));
+    return dest;
 }

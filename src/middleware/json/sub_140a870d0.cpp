@@ -12,15 +12,15 @@ static_assert(sizeof(Struct_140a870d0_a1) == 0x10, "Struct_140a870d0_a1 layout")
 }
 extern "C" __declspec(dllimport) double modf(double, double*);
 
-extern "C" char sub_140a870d0(Struct_140a870d0_a1* a1) {
+extern "C" char sub_140a870d0(Struct_140a870d0_a1* self /* src: GUESS (high) */) {
     double Y;
-    switch (a1->unk08) {
+    switch (self->unk08) {
     case 1:
-        return (unsigned long long)(a1->unk00 + 0x80000000LL) <= 0xFFFFFFFFull;
+        return (unsigned long long)(self->unk00 + 0x80000000LL) <= 0xFFFFFFFFull;
     case 2:
-        return (unsigned long long)a1->unk00 <= 0x7FFFFFFFull;
+        return (unsigned long long)self->unk00 <= 0x7FFFFFFFull;
     case 3: {
-        double v = *(double*)a1;
+        double v = *(double*)self;
         if (v >= -2147483648.0 && v <= 2147483647.0 && modf(v, &Y) == 0.0)
             return 1;
         break;

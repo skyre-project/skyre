@@ -9,58 +9,59 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" void* crt_acrt_iob_func(unsigned int);  // 1415a9912
 extern "C" void longjmp_a982e(void* buf, int val);  // 1415a982e
 
-extern "C" int sub_1411a1190(void* Buf, char* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_1411a1190(void* Buf, char* message /* src: GUESS (low) */) {
     char buf[16];
-    int v4 = 0;
+    int errOffset = 0;
     int result;
-    if (*a2 == 0x23) {
-        v4 = 0;
-        ptrdiff_t v5 = (char*)(buf + 3) - a2;
-        ptrdiff_t v6 = (char*)(buf + 0) - a2;
-        ptrdiff_t v7 = (char*)(buf + 1) - a2;
-        ptrdiff_t v8 = (char*)(buf + 2) - a2;
-        ptrdiff_t v9 = (char*)(buf + 4) - a2;
+    if (*message == 0x23) {
+        errOffset = 0;
+        ptrdiff_t distThree = (char*)(buf + 3) - message;
+        ptrdiff_t distZero = (char*)(buf + 0) - message;
+        ptrdiff_t distOne = (char*)(buf + 1) - message;
+        ptrdiff_t distTwo = (char*)(buf + 2) - message;
+        ptrdiff_t distFour = (char*)(buf + 4) - message;
         for (ptrdiff_t i = 0; i < 0xF; i += 5) {
-            bool z = a2[i] == 0x20;
-            char c1 = a2[i + 1];
-            a2[i + v6] = c1;
+            bool z = message[i] == 0x20;
+            char c1 = message[i + 1];
+            message[i + distZero] = c1;
             if (z)
                 break;
-            char c2 = a2[i + 2];
-            a2[i + v7] = c2;
+            char c2 = message[i + 2];
+            message[i + distOne] = c2;
             if (c1 == 0x20) {
-                ++v4;
+                ++errOffset;
                 break;
             }
-            char c3 = a2[i + 3];
-            a2[i + v8] = c3;
+            char c3 = message[i + 3];
+            message[i + distTwo] = c3;
             if (c2 == 0x20) {
-                v4 += 2;
+                errOffset += 2;
                 break;
             }
-            char c4 = a2[i + 4];
-            a2[i + v5] = c4;
+            char c4 = message[i + 4];
+            message[i + distThree] = c4;
             if (c3 == 0x20) {
-                v4 += 3;
+                errOffset += 3;
                 break;
             }
-            a2[i + v9] = a2[i + 5];
+            message[i + distFour] = message[i + 5];
             if (c4 == 0x20) {
-                v4 += 4;
+                errOffset += 4;
                 break;
             }
-            v4 += 5;
+            errOffset += 5;
         }
-        if ((unsigned int)(v4 - 2) > 0xC) {
-            result = fprintf_0f160(crt_acrt_iob_func(2), "libpng error: %s, offset=%d\n", a2, v4);
+        if ((unsigned int)(errOffset - 2) > 0xC) {
+            result = fprintf_0f160(crt_acrt_iob_func(2), "libpng error: %s, offset=%d\n", message, errOffset);
         } else {
-            if ((unsigned long long)(v4 - 1) >= 0x10)
+            if ((unsigned long long)(errOffset - 1) >= 0x10)
                 crt_report_rangecheckfailure();
-            buf[v4 - 1] = 0;
-            result = fprintf_0f160(crt_acrt_iob_func(2), "libpng error no. %s: %s\n", buf, a2 + v4);
+            buf[errOffset - 1] = 0;
+            result = fprintf_0f160(crt_acrt_iob_func(2), "libpng error no. %s: %s\n", buf, message + errOffset);
         }
     } else {
-        result = fprintf_0f160(crt_acrt_iob_func(2), "libpng error: %s\n", a2);
+        result = fprintf_0f160(crt_acrt_iob_func(2), "libpng error: %s\n", message);
     }
     if (Buf)
         longjmp_a982e(Buf, 1);

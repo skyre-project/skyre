@@ -33,56 +33,57 @@ __forceinline int Write(char* o, void* p, unsigned int n, void* aux, int k) {
 }
 }
 
-extern "C" int sub_141085b30(hkPackedNiTriStripsData* a1, char* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_141085b30(hkPackedNiTriStripsData* triData /* src: GUESS (low) */, char* outStream /* src: GUESS (low) */) {
     Struct_141085b30_o* o;
     int r;
-    int v20;
-    bool v19;
+    int elemSize;
+    bool hasWide;
 
-    o = (Struct_141085b30_o*)Obj(a2);
-    v20 = 4;
-    r = Write((char*)o, &a1->unk10, 4, &v20, 1);
+    o = (Struct_141085b30_o*)Obj(outStream);
+    elemSize = 4;
+    r = Write((char*)o, &triData->unk10, 4, &elemSize, 1);
     o->unk08 += r;
 
-    o = (Struct_141085b30_o*)Obj(a2);
-    r = Write((char*)o, a1->unk20, 20 * a1->unk10, DAT_1420d2218, 7);
-    v20 = 4;
+    o = (Struct_141085b30_o*)Obj(outStream);
+    r = Write((char*)o, triData->unk20, 20 * triData->unk10, DAT_1420d2218, 7);
+    elemSize = 4;
     o->unk08 += r;
 
-    o = (Struct_141085b30_o*)Obj(a2);
-    r = Write((char*)o, &a1->unk14, 4, &v20, 1);
-    v20 = 1;
+    o = (Struct_141085b30_o*)Obj(outStream);
+    r = Write((char*)o, &triData->unk14, 4, &elemSize, 1);
+    elemSize = 1;
     o->unk08 += r;
 
-    o = (Struct_141085b30_o*)Obj(a2);
-    v19 = a1->unk30 != nullptr;
-    r = Write((char*)o, &v19, 1, &v20, 1);
+    o = (Struct_141085b30_o*)Obj(outStream);
+    hasWide = triData->unk30 != nullptr;
+    r = Write((char*)o, &hasWide, 1, &elemSize, 1);
     o->unk08 += r;
 
-    o = (Struct_141085b30_o*)Obj(a2);
-    unsigned int n = 3 * a1->unk14;
+    o = (Struct_141085b30_o*)Obj(outStream);
+    unsigned int n = 3 * triData->unk14;
     char* p;
     void* aux;
-    if (v19) {
-        p = (char*)a1->unk30;
-        aux = &v20;
-        v20 = 2;
+    if (hasWide) {
+        p = (char*)triData->unk30;
+        aux = &elemSize;
+        elemSize = 2;
         n = 2 * n;
     } else {
-        p = (char*)a1->unk28;
+        p = (char*)triData->unk28;
         aux = DAT_1420d2234;
         n = 4 * n;
     }
     r = Write((char*)o, p, n, aux, 1);
-    v20 = 2;
+    elemSize = 2;
     o->unk08 += r;
 
-    o = (Struct_141085b30_o*)Obj(a2);
-    r = Write((char*)o, &a1->unk18, 2, &v20, 1);
+    o = (Struct_141085b30_o*)Obj(outStream);
+    r = Write((char*)o, &triData->unk18, 2, &elemSize, 1);
     o->unk08 += r;
 
-    o = (Struct_141085b30_o*)Obj(a2);
-    r = Write((char*)o, a1->unk38, 12 * (unsigned int)a1->unk18, DAT_1420d2234, 1);
+    o = (Struct_141085b30_o*)Obj(outStream);
+    r = Write((char*)o, triData->unk38, 12 * (unsigned int)triData->unk18, DAT_1420d2234, 1);
     o->unk08 += r;
     return r;
 }

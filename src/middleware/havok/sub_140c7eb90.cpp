@@ -9,14 +9,14 @@ extern "C" char DAT_141a19b18[];
 struct Opaque_140c7eb90_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c7eb90_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c7eb90_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c7eb90(Opaque_140c7eb90_a1* a1, Opaque_140c7eb90_a2* bodyA, Opaque_140c7eb90_a3* input, void* a4) {
+extern "C" void* sub_140c7eb90(Opaque_140c7eb90_a1* bodyB /* src: GUESS (low) */, Opaque_140c7eb90_a2* bodyA, Opaque_140c7eb90_a3* input, void* collector /* src: GUESS (low) */) {
     struct Local {
         void* vt;
         unsigned char flag;
         void* p;
     } l;
-    l.p = a4;
+    l.p = collector;
     l.flag = 0;
     l.vt = hkpSymmetricAgentFlipBodyCollector_vftable;
-    return hkpBvTreeAgent_staticGetPenetrations(bodyA, a1, input, &l);
+    return hkpBvTreeAgent_staticGetPenetrations(bodyA, bodyB, input, &l);
 }

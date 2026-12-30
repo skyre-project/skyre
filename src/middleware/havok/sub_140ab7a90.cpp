@@ -3,7 +3,8 @@
 #include "types/hkOArchive.h"
 extern "C" __int64 hkOArchive_writeArrayGeneric(void* self, float* buffer, int sizeelem, int nelem);  // 140ab7c30
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140ab7a90(hkOArchive* self, float number /* src: GUESS (medium) */) {
-    float v3 = number;
-    return hkOArchive_writeArrayGeneric(self, &v3, 4, 1);
+    float copy = number;
+    return hkOArchive_writeArrayGeneric(self, &copy, 4, 1);
 }

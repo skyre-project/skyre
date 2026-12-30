@@ -2,15 +2,15 @@
 // sub_1413d8b50: if (a1[1]) { r = a1[1](*a1); *a1 = 0; return r; } *a1 = 0; return 0;
 typedef void* (*sub_1413d8b50_fn)(void*);
 
-extern "C" void* sub_1413d8b50(void** a1) {
+extern "C" void* sub_1413d8b50(void** self /* src: GUESS (medium) */) {
     try {
-        sub_1413d8b50_fn f = (sub_1413d8b50_fn)a1[1];
+        sub_1413d8b50_fn f = (sub_1413d8b50_fn)self[1];
         if (f) {
-            void* r = f(*a1);
-            *a1 = 0;
+            void* r = f(*self);
+            *self = 0;
             return r;
         }
-        *a1 = 0;
+        *self = 0;
         return 0;
     } catch (...) {
         throw;

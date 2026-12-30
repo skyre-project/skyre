@@ -18,14 +18,14 @@ struct Struct_140c7d5c0_b {
 static_assert(sizeof(Struct_140c7d5c0_b) == 0x10, "Struct_140c7d5c0_b layout");
 }
 
-extern "C" long long sub_140c7d5c0(hkpBvTreeAgent* self, long long a2) {
+extern "C" long long sub_140c7d5c0(hkpBvTreeAgent* self, long long flags /* src: GUESS (medium) */) {
     hkpBvTreeAgent* p = self;
     Struct_140c7d5c0_b* b = (Struct_140c7d5c0_b*)p->collisionPartners.data;
     char* e = (char*)&((Struct_140c7d5c0_140c7d5c0_el*)b)[(long long)p->collisionPartners.size];
     for (; (char*)b != e; ++b) {
         void* obj = b->unk08;
         if (obj)
-            (*(void (**)(void*, long long))(*(char**)obj + 0x38))(obj, a2);
+            (*(void (**)(void*, long long))(*(char**)obj + 0x38))(obj, flags);
     }
     return ((long long (*)(hkpBvTreeAgent*, int))(*(const hkpBvTreeAgent_vtbl**)self)->__vecDelDtor)(self, 1);
 }

@@ -79,6 +79,7 @@ extern "C" void hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(void* dst, void*
 extern "C" void hkQueue_hkJobQueue_JobQueueEntry_enqueue(void* dst, void* buf);  // 140bfa3f0
 extern "C" void hkJobQueue_checkQueueAndReleaseOneWaitingThread(void* cs, unsigned int idx, void* base);  // 140bf9e10
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned long long* sub_140bf9810(LPCRITICAL_SECTION cs, hkJobQueue__JobQueueEntry* oldJob /* name src: FO4_PDB */, int flag /* name src: FO4_PDB */) {
     int jobStatus[4];
     char job[256];
@@ -91,18 +92,18 @@ extern "C" unsigned long long* sub_140bf9810(LPCRITICAL_SECTION cs, hkJobQueue__
         queueData->unk08 = t;
         Value->unk08 = (unsigned long long)&queueData->unk10;
     }
-    char* v10 = (char*)hkJobQueue_lockQueue(cs, dynamicDataStorage);
-    if (!((unsigned int (*)(void*, void*, void*, int*))(((Struct_140bf9810_cs*)cs)->unk38))(cs, v10, oldJob, jobStatus)) {
+    char* lockedQueue = (char*)hkJobQueue_lockQueue(cs, dynamicDataStorage);
+    if (!((unsigned int (*)(void*, void*, void*, int*))(((Struct_140bf9810_cs*)cs)->unk38))(cs, lockedQueue, oldJob, jobStatus)) {
         unsigned int queueIndex = hkJobQueue_getQueueIndexForJob(cs, job);
         if (jobStatus[0])
-            hkQueue_hkJobQueue_JobQueueEntry_enqueue((char*)ARRAY_ELEMENT(Struct_140bf9810_v10_el, v10, ((int)queueIndex + 2 * ((int)queueIndex + 4))), job);
+            hkQueue_hkJobQueue_JobQueueEntry_enqueue((char*)ARRAY_ELEMENT(Struct_140bf9810_v10_el, lockedQueue, ((int)queueIndex + 2 * ((int)queueIndex + 4))), job);
         else
-            hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront((char*)ARRAY_ELEMENT(Struct_140bf9810_v10_el, v10, ((int)queueIndex + 2 * ((int)queueIndex + 4))), job);
-        hkJobQueue_checkQueueAndReleaseOneWaitingThread(cs, queueIndex, v10);
+            hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront((char*)ARRAY_ELEMENT(Struct_140bf9810_v10_el, lockedQueue, ((int)queueIndex + 2 * ((int)queueIndex + 4))), job);
+        hkJobQueue_checkQueueAndReleaseOneWaitingThread(cs, queueIndex, lockedQueue);
     }
     if (!flag)
-        --((unsigned short*)v10)[(unsigned char)(char)oldJob->jobType];
-    ((void (*)(void*, void*))hkJobQueue_unlockQueue)(cs, v10);
+        --((unsigned short*)lockedQueue)[(unsigned char)(char)oldJob->jobType];
+    ((void (*)(void*, void*))hkJobQueue_unlockQueue)(cs, lockedQueue);
     Struct_140bf9810_result* result = (Struct_140bf9810_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bf9810_result* savedResult = result;
     Struct_140bf9810_v15* unk08 = (Struct_140bf9810_v15*)result->unk08;

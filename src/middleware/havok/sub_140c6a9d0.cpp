@@ -16,28 +16,28 @@ extern "C" char DAT_1420bce00[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140c6a9d0(Struct_140c6a9d0_self* flags /* src: GUESS (low) */, int a2) {
+extern "C" void* sub_140c6a9d0(Struct_140c6a9d0_self* flags /* src: GUESS (low) */, int sizeIn /* src: GUESS (medium) */) {
     Struct_140c6a9d0_self* self = flags;
     self->unk0C = 0x80000000u;
     self->unk00 = 0;
     self->unk08 = 0;
-    int count = (a2 + 7) & ~7;
+    int count = (sizeIn + 7) & ~7;
     if (count > 0) {
         hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, (ArrData*)flags, count, 1);
     }
-    long long v6 = self->unk08;
-    int d = count - (int)v6;
+    long long oldSize = self->unk08;
+    int d = count - (int)oldSize;
     if (d > 0)
-        memset((char*)self->unk00 + v6, 0, d);
+        memset((char*)self->unk00 + oldSize, 0, d);
     self->unk08 = count;
     int cap = (int)self->unk0C & 0x3fffffff;
-    if (cap < a2) {
+    if (cap < sizeIn) {
         int c2 = cap * 2;
-        int cnt = a2;
-        if (a2 < c2)
+        int cnt = sizeIn;
+        if (sizeIn < c2)
             cnt = c2;
         hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, (ArrData*)flags, cnt, 1);
     }
-    self->unk08 = a2;
+    self->unk08 = sizeIn;
     return flags;
 }

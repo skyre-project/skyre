@@ -10,7 +10,7 @@ extern "C" void hkCpuKdTreeBuildFastDistributedJob();  // 141127960
 extern "C" unsigned int hkCpuKdTreeBuildFastDistributedSubJob(void* a1, char* oldJob);  // 141127d30
 extern "C" unsigned int hkCpuKdTreeBuildSetupJob(void* self, char* oldJob);  // 141127720
 extern "C" void hkCpuKdTreeBuildCoordinatorJob();  // 1411274f0
-extern "C" long long hkCpuAutoRayBundleJob(void* p, char* a2);  // 141127f70
+extern "C" long long hkCpuAutoRayBundleJob(void* p, char* bundleJob);  // 141127f70
 extern "C" void* DAT_14333adc0[];
 
 namespace {
@@ -28,12 +28,13 @@ struct Desc {
 }
 
 // Builds a 2-entry descriptor and fills the 8-slot dispatch table at DAT_14333adc0, then calls sub_140bf9680.
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_14110c760(__int64 queue /* src: GUESS (low) */) {
-    Desc v4;
-    v4.p = &hkpRayCastQueryJobQueueUtils_processFuncs[0];
-    v4.n = 8;
-    v4.f0 = (void*)&hkpRayCastQueryJobQueueUtils_popRayCastQueryJob;
-    v4.f1 = (void*)&hkpRayCastQueryJobQueueUtils_finishRayCastQueryJob;
+    Desc dispatchDesc;
+    dispatchDesc.p = &hkpRayCastQueryJobQueueUtils_processFuncs[0];
+    dispatchDesc.n = 8;
+    dispatchDesc.f0 = (void*)&hkpRayCastQueryJobQueueUtils_popRayCastQueryJob;
+    dispatchDesc.f1 = (void*)&hkpRayCastQueryJobQueueUtils_finishRayCastQueryJob;
     hkpRayCastQueryJobQueueUtils_processFuncs[0] = (void*)&hkCpuShapeRayCastJob;
     hkpRayCastQueryJobQueueUtils_processFuncs[1] = (void*)&hkCpuWorldRayCastJob;
     hkpRayCastQueryJobQueueUtils_processFuncs[2] = (void*)&hkCpuKdTreeBuildJobFast;
@@ -42,5 +43,5 @@ extern "C" __int64 sub_14110c760(__int64 queue /* src: GUESS (low) */) {
     hkpRayCastQueryJobQueueUtils_processFuncs[5] = (void*)&hkCpuKdTreeBuildSetupJob;
     hkpRayCastQueryJobQueueUtils_processFuncs[6] = (void*)&hkCpuKdTreeBuildCoordinatorJob;
     hkpRayCastQueryJobQueueUtils_processFuncs[7] = (void*)&hkCpuAutoRayBundleJob;
-    return hkJobQueue_registerJobHandler(queue, 3, &v4);
+    return hkJobQueue_registerJobHandler(queue, 3, &dispatchDesc);
 }

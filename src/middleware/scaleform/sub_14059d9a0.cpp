@@ -33,10 +33,10 @@ struct TagScope {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" Struct_14019a5f0* sub_14059d9a0(Struct_14019a5f0* a1, unsigned count /* src: GUESS (low) */) {
+extern "C" Struct_14019a5f0* sub_14059d9a0(Struct_14019a5f0* table /* src: GUESS (medium) */, unsigned count /* src: GUESS (low) */) {
     TagScope tag;
-    a1->unk10 = 0;
-    a1->unk00 = count;
+    table->unk10 = 0;
+    table->unk00 = count;
     unsigned long long size = (unsigned long long)count * 0x10ull;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -53,7 +53,7 @@ extern "C" Struct_14019a5f0* sub_14059d9a0(Struct_14019a5f0* a1, unsigned count 
     } else {
         p = 0;
     }
-    *(char**)&a1->unk08 = p;
-    a1->unk04 = TlsAlloc();
-    return a1;
+    *(char**)&table->unk08 = p;
+    table->unk04 = TlsAlloc();
+    return table;
 }

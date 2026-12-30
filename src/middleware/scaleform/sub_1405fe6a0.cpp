@@ -18,10 +18,10 @@ extern "C" unsigned int DAT_143211b10;
 extern "C" void* DAT_143211b00;
 extern "C" void* DAT_1431e0138;
 extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(char* a, char* b);  // 141257f70
-extern "C" void FileStreamRequests_Remove(void* a1);  // 1405fee70
+extern "C" void FileStreamRequests_Remove(void* requestHandle);  // 1405fee70
 extern "C" void std_Xbad_function_call();  // 1415a6bb3
 
-extern "C" bool sub_1405fe6a0(void* a1) {
+extern "C" bool sub_1405fe6a0(void* requestHandle /* src: GUESS (medium) */) {
     bool r = false;
     unsigned int i = 0;
     unsigned int n = g_FileStreamRequests_DestroyAll_BSTArrayBase;
@@ -30,17 +30,17 @@ extern "C" bool sub_1405fe6a0(void* a1) {
         Struct_1405fe6a0_e* e;
         do {
             e = (Struct_1405fe6a0_e*)arr[i];
-            if (e->unk00 == a1) {
-                BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)a1);
+            if (e->unk00 == requestHandle) {
+                BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)requestHandle);
                 char* f = (char*)e->unk50;
-                void* arg = a1;
+                void* arg = requestHandle;
                 int tag = 0x33;
                 if (!f) {
                     std_Xbad_function_call();
                     return false;
                 }
                 (*(void (**)(void*, int*, void**, void*))(*(char**)f + 0x10))(f, &tag, &arg, &e->unk70);
-                FileStreamRequests_Remove(a1);
+                FileStreamRequests_Remove(requestHandle);
                 r = true;
                 return r;
             }

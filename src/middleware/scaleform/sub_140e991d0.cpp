@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140e991d0_a1) == 0xF8, "Struct_140e991d0_a1 layout")
 extern "C" void GArrayPagedBase_allocatePage_9ac20(void* a, unsigned long long b);  // 140e9ac20
 extern "C" void GArrayPagedBase_allocatePage_9acc0(void* a, unsigned long long b);  // 140e9acc0
 
-extern "C" __int64 sub_140e991d0(Struct_140e991d0_a1* self, unsigned int a2, unsigned int a3, unsigned int a4, int style /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140e991d0(Struct_140e991d0_a1* self, unsigned int vertexA /* src: GUESS (medium) */, unsigned int vertexB /* src: GUESS (medium) */, unsigned int vertexC /* src: GUESS (medium) */, int style /* src: GUESS (medium) */) {
     unsigned int source[4];
     unsigned int triangle[4];
     unsigned char destination[24];
@@ -69,18 +69,18 @@ extern "C" __int64 sub_140e991d0(Struct_140e991d0_a1* self, unsigned int a2, uns
 
     triangle[2] = *(unsigned int*)&self->unk20;
     cnt = self->unk20;
-    source[0] = a2;
-    source[1] = a3;
-    source[2] = a4;
-    source[3] = a2;
-    triangle[0] = a3;
-    triangle[1] = a4;
+    source[0] = vertexA;
+    source[1] = vertexB;
+    source[2] = vertexC;
+    source[3] = vertexA;
+    triangle[0] = vertexB;
+    triangle[1] = vertexC;
     memset(destination, 0xFF, 0x14);
     triangle[3] = 0xFFFFFFFF;
     *(unsigned short*)&((Struct_140e991d0_destination*)destination)->unk15 = 0;
     destination[0x14] = 0;
     triangleOffset = 4 * *(int*)&self->unk40;
-    pr = ((unsigned long long)a2) | ((unsigned long long)a3 << 32);
+    pr = ((unsigned long long)vertexA) | ((unsigned long long)vertexB << 32);
 
     idx = cnt >> 10;
     if (idx >= self->unk28) {
@@ -102,7 +102,7 @@ extern "C" __int64 sub_140e991d0(Struct_140e991d0_a1* self, unsigned int a2, uns
     }
     p = 3 * (cnt & 0x3FF);  // swapfixA: 12-byte entries = 3 dwords (blk + 4*p)
     blk = ((__int64*)self->unk38)[idx];
-    pr = ((unsigned long long)a3) | ((unsigned long long)a4 << 32);
+    pr = ((unsigned long long)vertexB) | ((unsigned long long)vertexC << 32);
     ((Struct_140e991d0_blk*)(&((unsigned int*)blk)[p]))->unk00 = pr;
     ((Struct_140e991d0_blk*)(&((unsigned int*)blk)[p]))->unk08 = d;
     cnt = self->unk20 + 1;
@@ -115,7 +115,7 @@ extern "C" __int64 sub_140e991d0(Struct_140e991d0_a1* self, unsigned int a2, uns
     }
     p = 3 * (cnt & 0x3FF);  // swapfixA: 12-byte entries = 3 dwords (blk + 4*p)
     blk = ((__int64*)self->unk38)[idx];
-    pr = ((unsigned long long)a4) | ((unsigned long long)a2 << 32);
+    pr = ((unsigned long long)vertexC) | ((unsigned long long)vertexA << 32);
     ((Struct_140e991d0_blk*)(&((unsigned int*)blk)[p]))->unk00 = pr;
     ((Struct_140e991d0_blk*)(&((unsigned int*)blk)[p]))->unk08 = d + 1;
     ++self->unk20;

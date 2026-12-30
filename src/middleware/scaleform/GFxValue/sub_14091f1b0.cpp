@@ -80,13 +80,13 @@ extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 1
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" void* TESAudio_GetNoActivationSound(void);  // 1405e9ae0
-extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(CraftingSubMenus__EnchantConstructMenu* a1, char* a2, char a3);  // 140918960
+extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(CraftingSubMenus__EnchantConstructMenu* menu, char* entries, char refreshFlag);  // 140918960
 extern "C" void** BSTSmartPointer_IMessageBoxCallback_assign(void** self, void* other);  // 14091c770
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_ClearSelections(void* self);  // 14091f8e0
 extern "C" unsigned int CraftingEquipSlots_ToggleItem(void* a1, void* a2);  // 140925130
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_SetItemPreview(CraftingSubMenus__EnchantConstructMenu* self, char* newBuf, char* a3 = nullptr);  // 1409262d0
 extern "C" __int64 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(char* self);  // 1409272d0
-extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(CraftingSubMenus__EnchantConstructMenu* self, int filterFlags, char a3);  // 140927750
+extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(CraftingSubMenus__EnchantConstructMenu* self, int filterFlags, char refreshFlag);  // 140927750
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(CraftingSubMenus__EnchantConstructMenu* self);  // 1409280e0
 extern "C" bool CraftingSubMenus_EnchantConstructMenu_CanSelectEntry(CraftingSubMenus__EnchantConstructMenu* self, unsigned int index, bool showMessage);  // 140928d50
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
@@ -173,6 +173,7 @@ struct GFxVal {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     if (index >= self->listEntries.size)
         return;
@@ -212,16 +213,16 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
 
     self->enabledFilters = CraftingEquipSlots_ToggleItem(&self->selected, (char*)&((Struct_14091f1b0_listEntries_el*)(*listEntries))[index]);
     Struct_14091f1b0_v15* effectEntry = (Struct_14091f1b0_v15*)((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00;
-    char* v16 = nullptr;
+    char* previewEntry = nullptr;
     if (self->selected.item != nullptr) {
-        v16 = (char*)new InvEntry(((Struct_14091f1b0_item*)self->selected.item)->unk18);
-        InventoryEntryData_SetCountDelta(v16, 1);
-        if (ItemChange_GetWorn(v16)) {
-            ItemChange_SetWorn(v16, false, true, true);
-            ItemChange_SetWorn(v16, false, false, true);
+        previewEntry = (char*)new InvEntry(((Struct_14091f1b0_item*)self->selected.item)->unk18);
+        InventoryEntryData_SetCountDelta(previewEntry, 1);
+        if (ItemChange_GetWorn(previewEntry)) {
+            ItemChange_SetWorn(previewEntry, false, true, true);
+            ItemChange_SetWorn(previewEntry, false, false, true);
         }
     }
-    CraftingSubMenus_EnchantConstructMenu_SetItemPreview(self, v16);
+    CraftingSubMenus_EnchantConstructMenu_SetItemPreview(self, previewEntry);
     CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment((char*)self);
 
     if (((char*)effectEntry)[0x10]) {
@@ -252,7 +253,7 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
     if (((char*)effectEntry)[0x10] && effectEntry->unk0C == 0x10 && index < self->listEntries.size) {
         Struct_14091f1b0_v24* sliderEntry = (Struct_14091f1b0_v24*)((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00;
         if (sliderEntry->unk0C == 0x10) {
-            float v25 = 1.0f;
+            float sliderStep = 1.0f;
             if (sliderEntry->unk24 > 1.0f) {
                 self->sliderEnchantmentIndex = index;
                 self->UpdateInterface();
@@ -260,17 +261,17 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
                 self->sliderMaxMagnitude = unk20;
                 float unk24 = sliderEntry->unk24;
                 if (unk24 > fEnchantingRuleOfTen) {
-                    v25 = 10.0f;
+                    sliderStep = 10.0f;
                 } else if (unk24 > fEnchantingRuleOfFive) {
-                    v25 = 5.0f;
+                    sliderStep = 5.0f;
                 } else if (unk24 > fEnchantingRuleOfTwo) {
-                    v25 = 2.0f;
+                    sliderStep = 2.0f;
                 }
                 GFxVal args[4] = {
                     GFxVal((double)unk24),
                     GFxVal(1.0),
                     GFxVal((double)unk20),
-                    GFxVal((double)v25)};
+                    GFxVal((double)sliderStep)};
                 GFxValue_ObjectInterface_Invoke(
                     (void**)self->craftingMenu.objectInterface,
                     (char*)self->craftingMenu.value,

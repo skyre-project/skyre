@@ -36,7 +36,7 @@ extern "C" float* GMatrix2D_Append(float* self, float* next);  // 140d034f0
 extern "C" void GArrayDataBase_GRenderer_BlendType_Resize(void* rcx, unsigned long long rdx);  // 14118f960
 extern "C" char GPrimitiveBufferD3D1x_Initialize(long long* self);  // 141189850
 extern "C" long long GRendererD3D1xImpl_ApplyColor(GVClass_141ab7768* self, unsigned char* color);  // 141188340
-extern "C" long long GRendererD3D1xImpl_ApplyMatrix(char* a1, const float* a2);  // 1411884f0
+extern "C" long long GRendererD3D1xImpl_ApplyMatrix(char* renderState, const float* a2);  // 1411884f0
 extern "C" void* D3D1xRenderer_LockVertices(char* self, int count, int vertexSize);  // 14118d6b0
 extern "C" char DAT_141829440[];
 extern "C" char DAT_1420cce50[];
@@ -50,11 +50,11 @@ __forceinline F vslot(void* obj, int off) {
 }
 }
 
-extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */, unsigned char* source /* src: GUESS (low) */, int* a3, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, float value3 /* src: GUESS (low) */) {
+extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */, unsigned char* source /* src: GUESS (low) */, int* viewInfo /* src: GUESS (low) */, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, float value3 /* src: GUESS (low) */) {
     if (!self->unkC0)
         return;
     void* ctx = self->unk498;
-    self->unkC4 = a3[0xC] & 2;
+    self->unkC4 = viewInfo[0xC] & 2;
     float dx = value1 - value0;
     float dy = value3 - value2;
     float adx = dx < 0 ? -dx : dx;
@@ -63,9 +63,9 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
     self->unk4B4 = ady;
     vslot<void (*)(void*, int, char*, char*)>(ctx, 0x2C8)(ctx, 1, (char*)((Struct_141188870_a1*)self)->unkD8, (char*)&self->unkE0);
 
-    int R0 = a3[0], R1 = a3[1], R2 = a3[2], R3 = a3[3], R4 = a3[4], R5 = a3[5], R6 = a3[6], R7 = a3[7], R8 = a3[8],
-        R9 = a3[9];
-    int R12 = a3[0xC];
+    int R0 = viewInfo[0], R1 = viewInfo[1], R2 = viewInfo[2], R3 = viewInfo[3], R4 = viewInfo[4], R5 = viewInfo[5], R6 = viewInfo[6], R7 = viewInfo[7], R8 = viewInfo[8],
+        R9 = viewInfo[9];
+    int R12 = viewInfo[0xC];
     float worldWidth = (1.0f > dx) ? 1.0f : dx;  // MAXSS(1.0, dx)
     float worldHeight = (1.0f > dy) ? 1.0f : dy;
     float visibleLeft = value0;
@@ -87,8 +87,8 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
     S[7] = R7;
     S[8] = R8;
     S[9] = R9;
-    S[10] = a3[0xA];
-    S[11] = a3[0xB];
+    S[10] = viewInfo[0xA];
+    S[11] = viewInfo[0xB];
     float viewWidthF = R4;
     if (R2 < 0) {
         visibleLeft = value0 - ((float)R2 * worldWidth) / viewWidthF;

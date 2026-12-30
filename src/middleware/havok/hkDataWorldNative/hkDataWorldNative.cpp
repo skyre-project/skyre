@@ -104,79 +104,81 @@ extern "C" char DAT_141a18a80[];
 extern "C" void* hkDataObjectNative_ctor(void** self, void** a2, char* world);  // 140c64670
 
 // sub_140c64120  name: hkDataWorldNative::getContents  // src: HAVOK_SDK (vtable slot 0x7 of hkDataWorldNative, declared by hkDataWorld)
-// sub_140c64120: TLS-allocate 0x28-byte hkDataObjectNative, init from a1, pass to sub_140c5a8f0; returns buf.
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_140c64120: TLS-allocate 0x28-byte hkDataObjectNative, init from self, pass to sub_140c5a8f0; returns buf.
 char* hkDataWorldNative::getContents(char* buf /* src: GUESS (low) */) {
     SKD_FN(140c64120);
-    Struct_140c64120_a1* a1 = (Struct_140c64120_a1*)this;
+    Struct_140c64120_a1* self = (Struct_140c64120_a1*)this;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* f = (hkMemoryAllocator*)(char*)tls->heap;
-    Struct_140c64120_v5* v5 = (Struct_140c64120_v5*)(char*)f->blockAlloc(0x28);
-    v5->unk08 = 0xFFFF;
-    v5->unk00 = hkDataObjectNative_vftable;
-    sub_140ab05b0((char*)&v5->unk10, (char*)&a1->unk38);
-    v5->unk20 = (char*)a1;
-    hkRefPtr_ctor(buf, (char*)v5);
+    Struct_140c64120_v5* dataObj = (Struct_140c64120_v5*)(char*)f->blockAlloc(0x28);
+    dataObj->unk08 = 0xFFFF;
+    dataObj->unk00 = hkDataObjectNative_vftable;
+    sub_140ab05b0((char*)&dataObj->unk10, (char*)&self->unk38);
+    dataObj->unk20 = (char*)self;
+    hkRefPtr_ctor(buf, (char*)dataObj);
     return buf;
 }
 
 // sub_140c641a0  name: hkDataWorldNative::newObject  // src: HAVOK_SDK (vtable slot 0x4 of hkDataWorldNative, declared by hkDataWorld: hkDataObjectImpl* newObject(hkDataClass* klass))
 // sub_140c641a0: resolves an object via vtable dispatch, fetches TLS-held state, and conditionally invokes helpers before tail-returning sub_140c65980.
 // locals: src: GUESS (confidence: medium) (named from their use)
-long long hkDataWorldNative::newObject(char* a2) {
+long long hkDataWorldNative::newObject(char* dataClass /* src: GUESS (medium) */) {
     SKD_FN(140c641a0);
     Struct_140c641a0_a1* self = (Struct_140c641a0_a1*)this;
     char* unk10 = self->unk10;
     char* vtableRegistry = *(char**)unk10;
-    char* className = reinterpret_cast<char* (*)(char*)>(hkDataClass_getName)(a2);
-    char* v7 = (*(char* (**)(char*, char*))(vtableRegistry + 0x20))(unk10, className);
-    unsigned int idx = hkClass_getObjectSize(v7);
+    char* className = reinterpret_cast<char* (*)(char*)>(hkDataClass_getName)(dataClass);
+    char* nativeClass = (*(char* (**)(char*, char*))(vtableRegistry + 0x20))(unk10, className);
+    unsigned int idx = hkClass_getObjectSize(nativeClass);
     void** Value = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* v15[3];
-    v15[0] = ((hkMemoryAllocator*)(Value[0xB]))->blockAlloc(idx);
-    v15[1] = v7;
-    if (v15[0]) {
-        unsigned int v9 = hkClass_getObjectSize(v7);
-        hkString_memSet((char*)v15[0], nullptr, (char*)(size_t)v9);
+    void* nativeData[3];
+    nativeData[0] = ((hkMemoryAllocator*)(Value[0xB]))->blockAlloc(idx);
+    nativeData[1] = nativeClass;
+    if (nativeData[0]) {
+        unsigned int objSize = hkClass_getObjectSize(nativeClass);
+        hkString_memSet((char*)nativeData[0], nullptr, (char*)(size_t)objSize);
         void* g = hkSingleton_hkBuiltinTypeRegistry_s_instance;
         char* typeRegistry = (char*)(*(void* (**)(void*))(*(char**)g + 0x18))(g);
         char* registryVtable = *(char**)typeRegistry;
-        char* typeName = reinterpret_cast<char* (*)(char*)>(hkDataClass_getName)(a2);
-        void* v13 = (*(void* (**)(void*, void*))(registryVtable + 0x38))(typeRegistry, typeName);
-        if (v13)
-            hkTypeInfo_finishLoadedObject((char*)v13, (char*)v15[0], 0u);
+        char* typeName = reinterpret_cast<char* (*)(char*)>(hkDataClass_getName)(dataClass);
+        void* typeInfo = (*(void* (**)(void*, void*))(registryVtable + 0x38))(typeRegistry, typeName);
+        if (typeInfo)
+            hkTypeInfo_finishLoadedObject((char*)typeInfo, (char*)nativeData[0], 0u);
     }
-    return hkNativeDataObjectImplCreate((char*)v15, (char*)self);
+    return hkNativeDataObjectImplCreate((char*)nativeData, (char*)self);
 }
 
 // sub_140c642b0  name: hkDataWorldNative::findAllClasses  // src: HAVOK_SDK (vtable slot 0x8 of hkDataWorldNative, declared by hkDataWorld: void findAllClasses(void* classesOut))
-// Reconstructed sub_140c642b0: visits objects from a1[2] via vfunc, transforms each non-flagged entry through a1's vfunc +0x48 and appends results to a2 (growing via sub_140aa3780), then frees the temp buffer through a global's vfunc +0x20.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Reconstructed sub_140c642b0: visits objects from a1[2] via vfunc, transforms each non-flagged entry through a1's vfunc +0x48 and appends results to classesOut (growing via sub_140aa3780), then frees the temp buffer through a global's vfunc +0x20.
 void hkDataWorldNative::findAllClasses(void* a2__p) {
     SKD_FN(140c642b0);
     Struct_140c642b0_self* self = (Struct_140c642b0_self*)this;
-    ArrData* a2 = (ArrData*)a2__p;
-    void* v4 = self->unk10;
-    if (v4) {
+    ArrData* classesOut = (ArrData*)a2__p;
+    void* lister = self->unk10;
+    if (lister) {
         ArrData local;
         local.data = 0;
         local.size = 0;
         local.cap = 0x80000000;
-        (*(void (**)(void*, ArrData*))(*(char**)v4 + 0x28))(v4, &local);
-        int v5 = 0;
+        (*(void (**)(void*, ArrData*))(*(char**)lister + 0x28))(lister, &local);
+        int idx = 0;
         if (local.size > 0) {
             long long off = 0;
             do {
                 if ((*(unsigned char*)hkClass_GetFlagsAddress(*(char**)((char*)local.data + off)) & 1) == 0) {
                     char* vt = (char*)self->unk00;
-                    void* v8 = (void*)hkClass_getName(*(char**)((char*)local.data + off));
-                    void* v9 = (*(void* (**)(void*, void*))(vt + 0x48))(self, v8);
-                    if (a2->size == (int)(a2->cap & 0x3fffffff))
-                        hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, a2, 8);
-                    a2->data[a2->size] = v9;
-                    a2->size++;
+                    void* className = (void*)hkClass_getName(*(char**)((char*)local.data + off));
+                    void* wrappedClass = (*(void* (**)(void*, void*))(vt + 0x48))(self, className);
+                    if (classesOut->size == (int)(classesOut->cap & 0x3fffffff))
+                        hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, classesOut, 8);
+                    classesOut->data[classesOut->size] = wrappedClass;
+                    classesOut->size++;
                 }
-                ++v5;
+                ++idx;
                 off += 8;
-            } while (v5 < local.size);
+            } while (idx < local.size);
         }
         local.size = 0;
         if ((int)local.cap >= 0) {
@@ -189,37 +191,37 @@ void hkDataWorldNative::findAllClasses(void* a2__p) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* hkDataWorldNative::findClass(void* name /* name src: FO4_PDB */) {
     SKD_FN(140c643e0);
-    Struct_140c643e0_a1* a1 = (Struct_140c643e0_a1*)this;
-    void* v5;
+    Struct_140c643e0_a1* self = (Struct_140c643e0_a1*)this;
+    void* loadedClass;
     if (name) {
-        void* r = hkCachedHashMap_getWithDefault(&a1->unk20, name, 0);
+        void* r = hkCachedHashMap_getWithDefault(&self->unk20, name, 0);
         if (r)
             return r;
-        void* obj = a1->unk10;
-        v5 = (*(void* (**)(void*, void*))(*(char**)obj + 0x20))(obj, name);
+        void* obj = self->unk10;
+        loadedClass = (*(void* (**)(void*, void*))(*(char**)obj + 0x20))(obj, name);
     } else {
-        v5 = 0;
+        loadedClass = 0;
     }
     void** value = (void**)TlsGetValue((hkMemoryRouter_s_memoryRouter));
     void* alloc = value[0xB];
     Struct_140c643e0_v7* val = (Struct_140c643e0_v7*)(*(void* (**)(void*, int))(*(char**)alloc + 8))(alloc, 0x20);
     val->unk08 = (void*)0xFFFF;
     val->unk00 = hkDataClassNative_vftable;
-    val->unk10 = v5;
-    val->unk18 = a1;
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->unk20, (const char*)name, val);
+    val->unk10 = loadedClass;
+    val->unk18 = self;
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->unk20, (const char*)name, val);
     return val;
 }
 
 // sub_140c644a0  name: hkDataWorldNative::findObject  // src: HAVOK_SDK (vtable slot 0xa of hkDataWorldNative, declared by hkDataWorld)
-// sub_140c644a0: TLS-context allocate 0x28 object, init via sub_140c64670, store result into a2 via sub_140c5a8f0, return a2.
+// sub_140c644a0: TLS-context allocate 0x28 object, init via sub_140c64670, store result into refOut via sub_140c5a8f0, return refOut.
 // locals: src: GUESS (confidence: medium) (named from their use)
-char* hkDataWorldNative::findObject(char* a2, char* handle) {
+char* hkDataWorldNative::findObject(char* refOut /* src: GUESS (high) */, char* handle) {
     SKD_FN(140c644a0);
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140c644a0_v7* memory = (Struct_140c644a0_v7*)((hkMemoryAllocator*)(char*)Value->heap)->blockAlloc(0x28);
     memory->unk08 = 0x28;
     void* dataObjectNative = hkDataObjectNative_ctor((void**)memory, (void**)handle, (char*)this);
-    hkRefPtr_ctor(a2, (char*)dataObjectNative);
-    return a2;
+    hkRefPtr_ctor(refOut, (char*)dataObjectNative);
+    return refOut;
 }

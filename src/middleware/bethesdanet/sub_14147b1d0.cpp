@@ -3,8 +3,8 @@
 #include "global_names.h"  // global names
 extern "C" float DAT_141b5be28;
 
-extern "C" float sub_14147b1d0(void* a1) {
-    char* obj = (char*)a1 - 0x18;
+extern "C" float sub_14147b1d0(void* self /* src: GUESS (high) */) {
+    char* obj = (char*)self - 0x18;
     bool r = (*(bool (**)(void*))(*(char**)obj + 0x30))(obj);
     if (!r)
         return 0.0f;

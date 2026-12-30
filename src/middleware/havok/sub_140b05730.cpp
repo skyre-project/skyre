@@ -6,9 +6,9 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkbAttachmentModifier_detach(void* self, void*, long long);  // 140b05bb0
 
 struct Opaque_140b05730_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b05730(hkbAttachmentModifier* self, Opaque_140b05730_a2* a2) {
+extern "C" void sub_140b05730(hkbAttachmentModifier* self, Opaque_140b05730_a2* hostCtx /* src: GUESS (medium) */) {
     hkbAttachmentModifier* p = self;
-    hkbAttachmentModifier_detach(self, a2, 0);  // a3: unused by the callee (retail never reads r8)
+    hkbAttachmentModifier_detach(self, hostCtx, 0);  // a3: unused by the callee (retail never reads r8)
     RefObj* attacherHandle = (RefObj*)p->attacherHandle;
     if (attacherHandle) {
         hkReferencedObject_RemoveReference(attacherHandle);

@@ -14,14 +14,15 @@ extern "C" char DAT_141988af0[];
 extern "C" char* DAT_1421a05c0;
 extern "C" char* DAT_1421a05c8;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409a7610() {
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ModManagerData* v0 = (ModManagerData*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
-    if (v0) {
-        v0->unk08 = 0;
-        *(void**)v0 = ModManagerData_vftable;
-        v0->useTransparentBackground = 1;
+    ModManagerData* modData = (ModManagerData*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    if (modData) {
+        modData->unk08 = 0;
+        *(void**)modData = ModManagerData_vftable;
+        modData->useTransparentBackground = 1;
     }
-    ((UIMessageQueue*)g_pUIMessageQueue)->AddMessage(g_pInterfaceStrings + 0x190, 1, v0);
+    ((UIMessageQueue*)g_pUIMessageQueue)->AddMessage(g_pInterfaceStrings + 0x190, 1, modData);
 }

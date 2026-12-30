@@ -2,8 +2,9 @@
 // sub_140bb0370: zero-arg wrapper; calls sub_140bb84f0(buf, 0) and returns buf[0].
 extern "C" void BSIsActiveModifier_ctor_b84f0(void* out, unsigned int flags);  // 140bb84f0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140bb0370() {
-    long long v1[13];
-    BSIsActiveModifier_ctor_b84f0(v1, 0);
-    return v1[0];
+    long long modifier[13];
+    BSIsActiveModifier_ctor_b84f0(modifier, 0);
+    return modifier[0];
 }

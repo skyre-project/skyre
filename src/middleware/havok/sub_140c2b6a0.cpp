@@ -54,10 +54,11 @@ struct StrBuf {
 };
 }
 
-extern "C" void sub_140c2b6a0(hkBufferedStreamReader* self /* src: GUESS (medium) */, int* a2) {
-    *a2 = 0;
-    hkStringPtr_ctor_a77f0(a2 + 2, 0);
-    sub_140aaaa30(a2 + 4, 0, 4);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c2b6a0(hkBufferedStreamReader* self /* src: GUESS (medium) */, int* info /* src: GUESS (medium) */) {
+    *info = 0;
+    hkStringPtr_ctor_a77f0(info + 2, 0);
+    sub_140aaaa30(info + 4, 0, 4);
     char Str[128];
     memset(Str, 0, sizeof(Str));
     ((hkStreamReader*)self)->setMark(0x80);
@@ -69,63 +70,63 @@ extern "C" void sub_140c2b6a0(hkBufferedStreamReader* self /* src: GUESS (medium
     v17[1] = 0x10C0C010;
     ((Struct_140c2b6a0_v17*)v17)->unk28 = 0;
     ((Struct_140c2b6a0_v17*)v17)->unk38 = 0;
-    unsigned long long v23;
+    unsigned long long verStr;
     unsigned w0 = *(unsigned*)Str;
     unsigned w1 = ((Struct_140c2b6a0_Str*)Str)->unk04;
     if (numRead >= 8) {
         if (w0 == 0xCAB00D1E && w1 == 0xD011FACE) {
-            *a2 = 4;
+            *info = 4;
             return;
         }
-        ((unsigned char*)&v23)[3] = w0;
-        ((unsigned char*)&v23)[0] = w0 >> 24;
-        ((unsigned char*)&v23)[1] = w0 >> 16;
-        ((unsigned char*)&v23)[2] = w0 >> 8;
-        if ((unsigned)v23 == 0xCAB00D1E) {
-            ((unsigned char*)&v23)[3] = w1;
-            ((unsigned char*)&v23)[0] = w1 >> 24;
-            ((unsigned char*)&v23)[1] = w1 >> 16;
-            ((unsigned char*)&v23)[2] = w1 >> 8;
-            if ((unsigned)v23 == 0xD011FACE) {
-                *a2 = 4;
+        ((unsigned char*)&verStr)[3] = w0;
+        ((unsigned char*)&verStr)[0] = w0 >> 24;
+        ((unsigned char*)&verStr)[1] = w0 >> 16;
+        ((unsigned char*)&verStr)[2] = w0 >> 8;
+        if ((unsigned)verStr == 0xCAB00D1E) {
+            ((unsigned char*)&verStr)[3] = w1;
+            ((unsigned char*)&verStr)[0] = w1 >> 24;
+            ((unsigned char*)&verStr)[1] = w1 >> 16;
+            ((unsigned char*)&verStr)[2] = w1 >> 8;
+            if ((unsigned)verStr == 0xD011FACE) {
+                *info = 4;
                 return;
             }
         }
     }
     if (numRead >= 0x40 && w0 == 0x57E0E057 && w1 == 0x10C0C010) {
-        *a2 = 2;
-        hkStringPtr_ctor_a77f0(a2 + 2, (char*)&((Struct_140c2b6a0_Str*)Str)->unk28[0]);
-        hkMemUtil_memCpy(a2 + 4, (char*)&((Struct_140c2b6a0_Str*)Str)->unk10[0], 4);
+        *info = 2;
+        hkStringPtr_ctor_a77f0(info + 2, (char*)&((Struct_140c2b6a0_Str*)Str)->unk28[0]);
+        hkMemUtil_memCpy(info + 4, (char*)&((Struct_140c2b6a0_Str*)Str)->unk10[0], 4);
         return;
     }
     if (!hkString_strStr(Str, "<hkpackfile ") && !hkString_strStr(Str, "<hkpackfile>")) {
         if (hkString_strStr(Str, "<hktagfile ") || hkString_strStr(Str, "<hktagfile>"))
-            *a2 = 5;
+            *info = 5;
         return;
     }
-    *a2 = 3;
+    *info = 3;
     StrBuf strBuf;
-    char* v10 = hkString_strStr(Str, "<hkpackfile");
-    hkStringBuf_ctor_ad370(&strBuf, v10);
-    hkStringPtr_ctor_a76c0(&v23);
+    char* tagStart = hkString_strStr(Str, "<hkpackfile");
+    hkStringBuf_ctor_ad370(&strBuf, tagStart);
+    hkStringPtr_ctor_a76c0(&verStr);
     const char* ver;
-    if (!ReadXmlAttribute(strBuf.data, "classversion", &v23)) {
+    if (!ReadXmlAttribute(strBuf.data, "classversion", &verStr)) {
         ver = "Havok-3.0.0";
     } else {
-        int formatVersion = hkString_atoi((const char*)(v23 & 0xFFFFFFFFFFFFFFFEull), 0);
+        int formatVersion = hkString_atoi((const char*)(verStr & 0xFFFFFFFFFFFFFFFEull), 0);
         if (formatVersion == 1) {
             ver = "Havok-3.0.0";
         } else if ((unsigned)(formatVersion - 2) > 5) {
             ver = "error";
         } else {
-            if (ReadXmlAttribute(strBuf.data, "contentsversion", a2 + 2))
+            if (ReadXmlAttribute(strBuf.data, "contentsversion", info + 2))
                 goto done;
             ver = "Havok-3.1.0";
         }
     }
-    hkStringPtr_ctor_a77f0(a2 + 2, ver);
+    hkStringPtr_ctor_a77f0(info + 2, ver);
 done:
-    hkStringPtr_dtor(&v23);
+    hkStringPtr_dtor(&verStr);
     strBuf.size = 0;
     if (strBuf.capAndFlags >= 0)
         ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(strBuf.data, (unsigned)strBuf.capAndFlags & 0x3fffffff);

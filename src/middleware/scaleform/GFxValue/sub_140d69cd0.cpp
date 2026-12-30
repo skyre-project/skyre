@@ -19,14 +19,14 @@ struct Struct_140d69cd0_a1 {
 static_assert(sizeof(Struct_140d69cd0_a1) == 0x10, "Struct_140d69cd0_a1 layout");
 }
 extern "C" unsigned char G_QuickSortSlicedSafe(void* a, int z, void* b, void* c);  // 140d6a6a0
-extern "C" void* GASArraySortFunctor_ctor_6adf0(void* out, void* a2);  // 140d6adf0
+extern "C" void* GASArraySortFunctor_ctor_6adf0(void* out, void* source);  // 140d6adf0
 extern "C" void GArray_GASArraySortFunctor_dtor(void* p);  // 140d6b060
 
-extern "C" __int64 sub_140d69cd0(Struct_140d69cd0_a1* a1, Struct_140d69cd0_a2* a2) {
-    void* rbx = a1->unk08;
+extern "C" __int64 sub_140d69cd0(Struct_140d69cd0_a1* sortArray /* src: GUESS (medium) */, Struct_140d69cd0_a2* sortFunctor /* src: GUESS (medium) */) {
+    void* rbx = sortArray->unk08;
     unsigned char buf[72];
-    void* r = GASArraySortFunctor_ctor_6adf0(buf, a2);
-    unsigned char b = G_QuickSortSlicedSafe(a1, 0, rbx, r);
-    GArray_GASArraySortFunctor_dtor(&a2->unk20);
+    void* r = GASArraySortFunctor_ctor_6adf0(buf, sortFunctor);
+    unsigned char b = G_QuickSortSlicedSafe(sortArray, 0, rbx, r);
+    GArray_GASArraySortFunctor_dtor(&sortFunctor->unk20);
     return b;
 }

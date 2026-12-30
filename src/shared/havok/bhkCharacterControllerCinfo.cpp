@@ -51,7 +51,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*ctor)(void*), void (*dtor)(void*));  // 1415a7fc4
 extern "C" char* sub_141068be0(void* a);
 extern "C" long long SmartPointerRelease(char** objSlot);  // 141054e00
-extern "C" long long hkpCharacterStateManager_ctor(hkpCharacterStateManager* a1);  // 140b98450
+extern "C" long long hkpCharacterStateManager_ctor(hkpCharacterStateManager* managerRaw);  // 140b98450
 extern "C" char* bhkCharacterStateOnGround_ctor(char* a);  // 1410c82a0
 extern "C" char* bhkCharacterStateSwimming_ctor(char* a);  // 1410c8880
 extern "C" char* bhkCharacterStateJumping_ctor(char* a);  // 1410c8000
@@ -444,7 +444,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
         f.E[1] = longExtent;
         f.E[2] = longExtent;
         float shortExtent = scale;  // src: GUESS (low) xmm0 (E2)
-        float baseX, a1;  // src: GUESS (low)
+        float baseX, baseY;  // src: GUESS (low)
         bhkRefObject* ref = (bhkRefObject*)(f.sRef);  // src: GUESS (medium) r12
         BSFadeNode* obj = (BSFadeNode*)self->object;  // src: GUESS (medium) bound owner
         char* noSizeFlag = (char*)&self->unkA2;  // src: GUESS (medium) flag byte
@@ -469,7 +469,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 centerY = s * bb[7];
                 centerX = bb[6];
                 baseX = gf(NiPoint3_ZERO);
-                a1 = gf(g_HighProcessData_ctor_float);
+                baseY = gf(g_HighProcessData_ctor_float);
                 centerZ = gf(g_HighProcessData_ctor_float_2);
                 centerX = centerX * s;
             } else {
@@ -483,10 +483,10 @@ unsigned bhkCharacterControllerCinfo::Init() {
                     f.E[2] = shortExtent;
                 }
                 baseX = gf(NiPoint3_ZERO);
-                a1 = gf(g_HighProcessData_ctor_float);
+                baseY = gf(g_HighProcessData_ctor_float);
                 centerZ = gf(g_HighProcessData_ctor_float_2);
                 centerX = baseX;
-                centerY = a1;
+                centerY = baseY;
             }
         } else {
             if (*noSizeFlag) shortExtent = 1.0f;
@@ -497,10 +497,10 @@ unsigned bhkCharacterControllerCinfo::Init() {
             shortExtent = shortExtent * 64.0f;
             f.E[2] = shortExtent;
             baseX = centerX;
-            a1 = centerY;
+            baseY = centerY;
         }
         f.A[0] = baseX;
-        f.A[1] = a1;
+        f.A[1] = baseY;
         if (longExtent > shortExtent || midExtent > f.E[2])
             self->unk74 |= 1;
         else
@@ -549,10 +549,10 @@ unsigned bhkCharacterControllerCinfo::Init() {
                 ensureMM();
                 bhkCapsuleShape* capsuleTop = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (low) capsule alloc
                 bhkShape* topCapsule = capsuleTop ? capsuleTop->Construct_141088a70(f.A, f.B, mn) : 0;  // src: GUESS (low) capsule 1
-                float a1v = f.A[1] + -8.0f;  // src: GUESS (low)
-                f.A[1] = a1v;
+                float shiftedY = f.A[1] + -8.0f;  // src: GUESS (low)
+                f.A[1] = shiftedY;
                 f.C[0] = f.A[0];
-                f.C[1] = a1v;
+                f.C[1] = shiftedY;
                 float topCapOffset = d + 1.0f;  // src: GUESS (low)
                 f.A[2] = topCapOffset;
                 float bottomCapOffset = d - 1.0f;  // src: GUESS (low)
@@ -599,7 +599,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
             centerZ = centerZ + (heightExtent - radiusHalf);
             f.A[2] = centerZ;
             f.B[0] = baseX;
-            f.B[1] = a1;
+            f.B[1] = baseY;
             f.B[2] = -centerZ;
             float t = radiusHalf * 0.010715624317526817f;  // src: GUESS (low)
             if (t > self->stepHeight) self->stepHeight = t;

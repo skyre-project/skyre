@@ -10,18 +10,19 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
 // Clears/rebinds an object through its TLS-held dispatcher (sub_1410e54a0).
-extern "C" hkCpuJobThreadPool* sub_1410e54a0(hkCpuJobThreadPool* a1, char a2) {
-    hkCpuJobThreadPool_dtor_e4df0(a1, a2);
-    if ((a2 & 1) == 0)
-        return a1;
-    if (a2 & 4) {
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 0x340);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkCpuJobThreadPool* sub_1410e54a0(hkCpuJobThreadPool* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+    hkCpuJobThreadPool_dtor_e4df0(self, freeFlags);
+    if ((freeFlags & 1) == 0)
+        return self;
+    if (freeFlags & 4) {
+        ((void (*)(void*, unsigned))crt_global_delete)(self, 0x340);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned v5 = (w == 0xFFFF) ? 0x340u : (unsigned)w;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned allocSize = (w == 0xFFFF) ? 0x340u : (unsigned)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v5);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

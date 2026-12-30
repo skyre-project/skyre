@@ -35,7 +35,7 @@ struct CtlGuard {
 };
 }
 
-extern "C" unsigned sub_1412bdcf0(void** a1, Struct_1412bdcf0_a2* object /* src: GUESS (low) */) {
+extern "C" unsigned sub_1412bdcf0(void** owner /* src: GUESS (medium) */, Struct_1412bdcf0_a2* object /* src: GUESS (low) */) {
     char* unk00 = object->unk00;
     unsigned requestIndex = 0;
     if (unk00) {
@@ -51,7 +51,7 @@ extern "C" unsigned sub_1412bdcf0(void** a1, Struct_1412bdcf0_a2* object /* src:
         BSTArrayHeapAllocator_Deallocate((void**)object);
         object->unk10 = 0;
     }
-    if (!*a1 || !*((char*)*a1 + 0xa))
+    if (!*owner || !*((char*)*owner + 0xa))
         return 2;
     void* fn[9];
     fn[0] = std_Func_impl_no_alloc_lambda_85b754086fa1198379c27d253847d508_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
@@ -61,7 +61,7 @@ extern "C" unsigned sub_1412bdcf0(void** a1, Struct_1412bdcf0_a2* object /* src:
         char* p;
         volatile long* c;
     } r;
-    sub_1412c0450(a1, &r, fn);
+    sub_1412c0450(owner, &r, fn);
     Struct_1412bdab0* query = (Struct_1412bdab0*)r.p;
     if (query->unk70) {
         do {

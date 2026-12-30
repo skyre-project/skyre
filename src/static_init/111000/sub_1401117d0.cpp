@@ -49,14 +49,15 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" char DAT_141b58020[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1401117d0(Struct_1401117d0_a1* object /* src: GUESS (low) */, Struct_1401117d0_a2* newEntry /* src: GUESS (low) */) {
-    void* v9[6];
+    void* allocFunctor[6];
     unsigned index;
     try {
-        v9[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        v9[1] = object;
-        index = BSTArrayBase_AddUninitialized((unsigned*)&object->unk10, (IAllocatorFunctor*)v9, object->unk08, 0x28);
-        v9[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+        allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        allocFunctor[1] = object;
+        index = BSTArrayBase_AddUninitialized((unsigned*)&object->unk10, (IAllocatorFunctor*)allocFunctor, object->unk08, 0x28);
+        allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         Struct_1401117d0_elem* elem = (Struct_1401117d0_elem*)((char*)*(void**)object + 0x28LL * index);
         elem->unk00 = 0;
         elem->unk08 = 0;

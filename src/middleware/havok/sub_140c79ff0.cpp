@@ -116,7 +116,8 @@ static_assert(sizeof(Tail) == 0x60, "scratch at +0x100");
 static_assert(sizeof(BoxBoxCtx) == 0x150, "retail box-box context");
 }
 
-extern "C" void* sub_140c79ff0(__m128** a1, __m128** a2, Struct_140c79ff0_a3* a3, hkpCdBodyPairCollector* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c79ff0(__m128** boxA /* src: GUESS (medium) */, __m128** boxB /* src: GUESS (medium) */, Struct_140c79ff0_a3* settings /* src: GUESS (medium) */, hkpCdBodyPairCollector* pairCollector /* src: GUESS (medium) */) {
     Struct_140c79ff0_tls* tls = (Struct_140c79ff0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c79ff0_cur* cur = (Struct_140c79ff0_cur*)tls->unk08;
     if ((unsigned long long)cur < tls->unk18) {
@@ -126,16 +127,16 @@ extern "C" void* sub_140c79ff0(__m128** a1, __m128** a2, Struct_140c79ff0_a3* a3
         tls->unk08 = (unsigned long long)&cur->unk10;
     }
 
-    __m128 s2 = _mm_load_ss((float*)&((Struct_140c79ff0_a2*)(*a2))->unk20[0]);
-    __m128 v11 = _mm_add_ps(_mm_shuffle_ps(s2, s2, 0), *(__m128*)&((Struct_140c79ff0_a2*)(*a2))->unk30[0]);
-    __m128 s1 = _mm_load_ss((float*)&((Struct_140c79ff0_a1*)(*a1))->unk20[0]);
-    __m128 v12 = _mm_add_ps(_mm_shuffle_ps(s1, s1, 0), *(__m128*)&((Struct_140c79ff0_a1*)(*a1))->unk30[0]);
+    __m128 s2 = _mm_load_ss((float*)&((Struct_140c79ff0_a2*)(*boxB))->unk20[0]);
+    __m128 extentB = _mm_add_ps(_mm_shuffle_ps(s2, s2, 0), *(__m128*)&((Struct_140c79ff0_a2*)(*boxB))->unk30[0]);
+    __m128 s1 = _mm_load_ss((float*)&((Struct_140c79ff0_a1*)(*boxA))->unk20[0]);
+    __m128 extentA = _mm_add_ps(_mm_shuffle_ps(s1, s1, 0), *(__m128*)&((Struct_140c79ff0_a1*)(*boxA))->unk30[0]);
 
     __m128 out[4];
-    hkTransform_setMulInverseMul_a4460(out, a1[2], a2[2]);
+    hkTransform_setMulInverseMul_a4460(out, boxA[2], boxB[2]);
 
-    float fz = a3->unk10;
-    __m128 v13 = _mm_set_ss(fz);
+    float fz = settings->unk10;
+    __m128 tolVec = _mm_set_ss(fz);
 
     BoxBoxCtx bb;
     Ctx& c = bb.c;
@@ -144,30 +145,30 @@ extern "C" void* sub_140c79ff0(__m128** a1, __m128** a2, Struct_140c79ff0_a3* a3
     c.v27 = 0;
     t.v38 = 0x3C23D70A;
     t.v37 = *(int*)&fz;
-    t.v36[0] = _mm_shuffle_ps(v13, v13, 0);
+    t.v36[0] = _mm_shuffle_ps(tolVec, tolVec, 0);
     c.v30 = out[0];
     c.v31 = out[1];
     c.v33 = out[3];
     t.v39 = out[3];
-    c.v28 = a1[2];
-    t.v36[1] = _mm_add_ps(t.v36[0], v12);
-    __m128 v16 = _mm_unpacklo_ps(out[0], out[1]);
-    t.v36[2] = _mm_add_ps(t.v36[0], v11);
-    __m128 v17 = _mm_movelh_ps(v16, out[2]);
-    c.a[0] = a1;
-    c.a[1] = a2;
-    c.v29 = a2[2];
+    c.v28 = boxA[2];
+    t.v36[1] = _mm_add_ps(t.v36[0], extentA);
+    __m128 lowPair = _mm_unpacklo_ps(out[0], out[1]);
+    t.v36[2] = _mm_add_ps(t.v36[0], extentB);
+    __m128 packedCols = _mm_movelh_ps(lowPair, out[2]);
+    c.a[0] = boxA;
+    c.a[1] = boxB;
+    c.v29 = boxB[2];
     c.v32 = out[2];
-    c.v34 = v12;
-    c.v35 = v11;
+    c.v34 = extentA;
+    c.v35 = extentB;
     t.v40 = _mm_add_ps(
         _mm_add_ps(
-            _mm_mul_ps(_mm_shuffle_ps(_mm_movehl_ps(v17, v16), out[2], 0xD4), _mm_shuffle_ps(out[3], out[3], 0x55)),
-            _mm_mul_ps(_mm_shuffle_ps(out[3], out[3], 0), v17)),
+            _mm_mul_ps(_mm_shuffle_ps(_mm_movehl_ps(packedCols, lowPair), out[2], 0xD4), _mm_shuffle_ps(out[3], out[3], 0x55)),
+            _mm_mul_ps(_mm_shuffle_ps(out[3], out[3], 0), packedCols)),
         _mm_mul_ps(_mm_shuffle_ps(c.v33, c.v33, 0xAA), _mm_shuffle_ps(_mm_unpackhi_ps(out[0], out[1]), out[2], 0xE4)));
 
     if (!hkpBoxBoxCollisionDetection_checkIntersection_91a20(&c, &t))
-        a4->addCdBodyPair((hkpCdBody*)a1, (hkpCdBody*)a2);
+        pairCollector->addCdBodyPair((hkpCdBody*)boxA, (hkpCdBody*)boxB);
 
     Struct_140c79ff0_tls2* tls2 = (Struct_140c79ff0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c79ff0_cur2* cur2 = (Struct_140c79ff0_cur2*)tls2->unk08;

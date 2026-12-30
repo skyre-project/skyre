@@ -10,8 +10,8 @@ struct Struct_140e87250_out {
 };
 static_assert(sizeof(Struct_140e87250_out) == 0x8, "Struct_140e87250_out layout");
 }
-extern "C" void sub_140e87250(void* unusedArg /* src: GUESS (low) */, Struct_140e87250_out* out, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, unsigned a5) {
+extern "C" void sub_140e87250(void* unusedArg /* src: GUESS (low) */, Struct_140e87250_out* out, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, unsigned packedValue /* src: GUESS (medium) */) {
     out->unk00 = (short)(int)value0;
     out->unk02 = (short)(int)value1;
-    out->unk04 = a5;
+    out->unk04 = packedValue;
 }

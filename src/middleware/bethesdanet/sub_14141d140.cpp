@@ -39,9 +39,9 @@ struct TailFix {
 };
 }
 
-extern "C" void* sub_14141d140(void* self, void* a2) {
+extern "C" void* sub_14141d140(void* self, void* source /* src: GUESS (high) */) {
     Struct_14141d140_d* d = (Struct_14141d140_d*)self;
-    Struct_14141d140_s* s = (Struct_14141d140_s*)a2;
+    Struct_14141d140_s* s = (Struct_14141d140_s*)source;
     TailFix fix(((char*)s));
     d->unk00 = 0;
     d->unk08 = 0;
@@ -50,7 +50,7 @@ extern "C" void* sub_14141d140(void* self, void* a2) {
     d->unk20 = 0;
     d->unk08 = *(void* volatile*)&d->unk00;
     if ((((char*)s->unk10 - (char*)s->unk00) >> 1) != 0) {
-        if (self != a2) {
+        if (self != source) {
             d->unk00 = s->unk00;
             d->unk08 = s->unk08;
             d->unk10 = s->unk10;

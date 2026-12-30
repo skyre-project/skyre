@@ -129,7 +129,7 @@ static_assert(sizeof(SimplexOutput) == 0x30, "SimplexOutput");
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);  // 140aa3430
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" __int64 sub_140b9dbf0(char* self, bhkCharacterPointCollector* characterPointCollector);
 extern "C" __int64 hkpCharacterProxy_fireConstraintsProcessed(ahkpCharacterProxy* self, __int64 a2, __int64 a3);  // 140ba0990
 extern "C" char addMaxSlopePlane(float a1, __m128* a2, int a3, __int64* a4);  // 140ba1790

@@ -53,12 +53,12 @@ struct Wide {
 };
 }
 
-extern "C" void sub_141327ae0(void* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, int a3) {
+extern "C" void sub_141327ae0(void* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, int number /* src: GUESS (medium) */) {
     JsonWriter_BeginMember(object);
     JsonWriter_WriteKey(object, mid);
     Scratch s;
     {
-        Wide w(a3);
+        Wide w(number);
         FixedString_assign_Move_28600(&s, &w);
     }
     FixedString_Append_8b8d0(object, s.str());

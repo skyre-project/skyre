@@ -17,8 +17,8 @@ extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" long long GFxFillStyle_GetGradientFillTexture(unsigned char* self, long long* out, GFxDisplayContext* a2, float scaleMultiplier, void* s9gImgAdjust);  // 140e05020
 extern "C" long long GFxFillStyle_GetImageFillTexture(GFxFillStyle* self, long long* out, GFxDisplayContext* a2, float scaleMultiplier, void* s9gImgAdjust);
 
-extern "C" long long sub_140e03fe0(GFxFillStyle* self, GFxDisplayContext* a2, float scaleMultiplier, GMatrix2D* s9gImgAdjust) {
-    char* obj = ((Struct_140e03fe0_unk68*)(void*)a2->pRenderConfig)->unk18;
+extern "C" long long sub_140e03fe0(GFxFillStyle* self, GFxDisplayContext* renderContext /* src: GUESS (low) */, float scaleMultiplier, GMatrix2D* s9gImgAdjust) {
+    char* obj = ((Struct_140e03fe0_unk68*)(void*)renderContext->pRenderConfig)->unk18;
     if (!self->Type) {
         int unk08 = *(int32_t*)&self->RawColor;
         return (*(long long (**)(void*, int*))(*(char**)obj + 0x118))(obj, &unk08);
@@ -34,11 +34,11 @@ extern "C" long long sub_140e03fe0(GFxFillStyle* self, GFxDisplayContext* a2, fl
     long long result = self->Type;
     fillTex.tex = 0;
     if ((result & 0x10) != 0) {
-        result = GFxFillStyle_GetGradientFillTexture((unsigned char*)self, &fillTex.tex, a2, scaleMultiplier, s9gImgAdjust);
+        result = GFxFillStyle_GetGradientFillTexture((unsigned char*)self, &fillTex.tex, renderContext, scaleMultiplier, s9gImgAdjust);
     } else {
         if ((result & 0x40) == 0)
             return result;
-        result = GFxFillStyle_GetImageFillTexture(self, &fillTex.tex, a2, scaleMultiplier, s9gImgAdjust);
+        result = GFxFillStyle_GetImageFillTexture(self, &fillTex.tex, renderContext, scaleMultiplier, s9gImgAdjust);
     }
     if (fillTex.tex)
         return (*(long long (**)(void*, long long*))(*(char**)obj + 0x120))(obj, &fillTex.tex);

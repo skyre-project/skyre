@@ -8,12 +8,13 @@ extern "C" char DAT_141b04770[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413b7050(Struct_141328320* p) {
     if (p) {
         p->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
-        void (*v2)(void*) = *(void (**)(void*))(&p->unk23030);
-        if (v2)
-            v2(p->unk23028);
+        void (*releaseFn)(void*) = *(void (**)(void*))(&p->unk23030);
+        if (releaseFn)
+            releaseFn(p->unk23028);
         p->unk23028 = 0;
         bnet_TextBuffers_Clear((void**)&p->unk21FB8);
         bnet_Request_dtor_283c0((char*)p);

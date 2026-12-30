@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_140b3c460_a4) == 0x30, "Struct_140b3c460_a4 layout")
 }
 extern "C" void hkpGroupFilter_isCollisionEnabled_3c490(char* self, long long result, unsigned int infoA, unsigned int infoB);  // 140b3c490
 
-extern "C" long long sub_140b3c460(char* self, long long a2, Struct_140b3c460_a3* a3, Struct_140b3c460_a4* a4) {
-    unsigned int unk2C = a4->unk2C;
-    unsigned int unk24 = a3->unk24;
-    hkpGroupFilter_isCollisionEnabled_3c490(self - 0x28, a2, unk24, unk2C);
-    return a2;
+extern "C" long long sub_140b3c460(char* self, long long outRef /* src: GUESS (medium) */, Struct_140b3c460_a3* infoSrc /* src: GUESS (medium) */, Struct_140b3c460_a4* infoDst /* src: GUESS (medium) */) {
+    unsigned int unk2C = infoDst->unk2C;
+    unsigned int unk24 = infoSrc->unk24;
+    hkpGroupFilter_isCollisionEnabled_3c490(self - 0x28, outRef, unk24, unk2C);
+    return outRef;
 }

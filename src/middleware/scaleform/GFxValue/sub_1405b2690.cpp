@@ -9,7 +9,7 @@ extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* 
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" long long BNETRequester_StartRequest_f4380(long long self, unsigned requestCode, unsigned char* srcName, void* request);  // 1405f4380
-extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20(char* self, char* a2, char* a3);  // 141254e20
+extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20(char* self, char* a2, char* callbackHolder);  // 141254e20
 extern "C" long long DAT_1432049c0;
 
 namespace {
@@ -35,20 +35,20 @@ struct CRel {
 };
 }
 
-extern "C" long long sub_1405b2690(Ref* a1) {
+extern "C" long long sub_1405b2690(Ref* movieRef /* src: GUESS (medium) */) {
     Var A, B, C;
     B.a = 0;
     B.flags = 0;
     C.a = 0;
     C.flags = 0;
-    GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, "contentId", (char*)&B, (a1->flags & 0x8f) == 8);
-    GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, "subscribeSyncing", (char*)&C, (a1->flags & 0x8f) == 8);
+    GFxValue_ObjectInterface_GetMember(movieRef->ctx, movieRef->obj, "contentId", (char*)&B, (movieRef->flags & 0x8f) == 8);
+    GFxValue_ObjectInterface_GetMember(movieRef->ctx, movieRef->obj, "subscribeSyncing", (char*)&C, (movieRef->flags & 0x8f) == 8);
     CRel rel{&C};
     if ((B.flags & 0x8f) == 4 && ((C.flags & 0x8f) != 2 || !(char)(long long)C.b)) {
         A.a = 0;
         A.flags = 2;
         *(char*)&A.b = 1;
-        GFxValue_ObjectInterface_SetMember(a1->ctx, (char*)a1->obj, "subscribeSyncing", &A, (a1->flags & 0x8f) == 8);
+        GFxValue_ObjectInterface_SetMember(movieRef->ctx, (char*)movieRef->obj, "subscribeSyncing", &A, (movieRef->flags & 0x8f) == 8);
         if (A.flags & 0x40)
             GFxValue_ObjectInterface_ObjectRelease(A.a, (char*)&A, (int*)A.b);
         A.a = (void*)BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20;

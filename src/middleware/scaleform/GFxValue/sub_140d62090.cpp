@@ -69,7 +69,7 @@ struct Struct_140d62090_v14 {
 };
 static_assert(sizeof(Struct_140d62090_v14) == 0x14, "Struct_140d62090_v14 layout");
 }
-extern "C" unsigned char GFxASCharacter_GetStandardMember(char* self, int id, void* out, long long a4);  // 140d346e0
+extern "C" unsigned char GFxASCharacter_GetStandardMember(char* self, int id, void* out, long long logErrors);  // 140d346e0
 extern "C" void GASValue_SetInt(unsigned char* self, int v);  // 140d2e0d0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" char* GASRectangleObject_ctor(char* self, char* environment);  // 140da7eb0
@@ -79,29 +79,29 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_SetAsCharacterHandle(unsigned char* self, void* p);  // 140d0d620
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* out, long long a4) {
-    if (GFxASCharacter_GetStandardMember((char*)self, id, out, a4))
+extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* out, long long scriptEnv /* src: GUESS (medium) */) {
+    if (GFxASCharacter_GetStandardMember((char*)self, id, out, scriptEnv))
         return 1;
     unsigned char bl;
-    int v7;
+    int frameNumber;
     switch (id) {
     case 4:
-        v7 = (int)self->CurrentFrame + 1;
-        GASValue_SetInt(out, v7);
+        frameNumber = (int)self->CurrentFrame + 1;
+        GASValue_SetInt(out, frameNumber);
         return 1;
     case 5:
     case_5: {
         void* o = self->pDef;
-        v7 = ((int (*)(void*))(*(void***)o)[0xa])(o);
-        GASValue_SetInt(out, v7);
+        frameNumber = ((int (*)(void*))(*(void***)o)[0xa])(o);
+        GASValue_SetInt(out, frameNumber);
         return 1;
     }
     case 0xc: {
         Struct_140d62090_p* p = (Struct_140d62090_p*)self->pRootNode;
         if (!p || p->unk28)
             goto case_5;
-        v7 = p->unk20;
-        GASValue_SetInt(out, v7);
+        frameNumber = p->unk20;
+        GASValue_SetInt(out, frameNumber);
         return 1;
     }
     case 0x1c:
@@ -133,11 +133,11 @@ extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* o
         Struct_140d62090_v12* environment = (Struct_140d62090_v12*)getMovie((char*)self);
         char* heap = environment->unkF0->unk520;
         char* o = ((char* (*)(void*, long long, long long))(*(void***)heap)[0xa])(heap, 0x68, 0);
-        Struct_140d62090_v14* v14;
+        Struct_140d62090_v14* rectObject;
         if (o)
-            v14 = (Struct_140d62090_v14*)GASRectangleObject_ctor(o, (char*)environment);
+            rectObject = (Struct_140d62090_v14*)GASRectangleObject_ctor(o, (char*)environment);
         else
-            v14 = 0;
+            rectObject = 0;
         const float* f = (const float*)self->pScale9Grid;
         float y = f[1];
         double rect[4];
@@ -148,13 +148,13 @@ extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* o
         rect[2] = x1;
         rect[0] = x0;
         rect[1] = y / 20.0f;
-        GASRectangleObject_SetProperties_a9780((char*)v14, (char*)environment, rect);
-        GASValue_SetAsObject(out, (char*)v14);
-        if (v14) {
-            int c = v14->unk10;
+        GASRectangleObject_SetProperties_a9780((char*)rectObject, (char*)environment, rect);
+        GASValue_SetAsObject(out, (char*)rectObject);
+        if (rectObject) {
+            int c = rectObject->unk10;
             if (c & 0x3ffffff) {
-                v14->unk10 = c - 1;
-                GRefCountBaseGC_323_ReleaseInternal((char*)v14);
+                rectObject->unk10 = c - 1;
+                GRefCountBaseGC_323_ReleaseInternal((char*)rectObject);
             }
         }
         return 1;

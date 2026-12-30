@@ -12,17 +12,17 @@ static_assert(sizeof(Struct_14128d9f0_a1) == 0x18, "Struct_14128d9f0_a1 layout")
 }
 extern "C" void vswprintf_Thunk();  // 14128f180
 
-extern "C" long long sub_14128d9f0(Struct_14128d9f0_a1* a1, wchar_t* format /* src: GUESS (low) */, ...) {
+extern "C" long long sub_14128d9f0(Struct_14128d9f0_a1* dest /* src: GUESS (medium) */, wchar_t* format /* src: GUESS (low) */, ...) {
     char* ap = (char*)&format + 8;
     typedef int (*FmtFn)(wchar_t*, unsigned int, wchar_t*, char*);
     FmtFn f = (FmtFn)vswprintf_Thunk;
     if (f(nullptr, 0, format, ap) >= 0) {
-        int v = f((wchar_t*)&a1->unk10, 0x64u, format, ap);
+        int v = f((wchar_t*)&dest->unk10, 0x64u, format, ap);
         if (v >= 0 && (unsigned long long)(long long)v <= 0x63) {
-            a1->unk08 = v;
-            return (long long)a1;
+            dest->unk08 = v;
+            return (long long)dest;
         }
-        a1->unk08 = 0x63;
+        dest->unk08 = 0x63;
     }
-    return (long long)a1;
+    return (long long)dest;
 }

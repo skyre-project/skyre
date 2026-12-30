@@ -47,20 +47,21 @@ struct Struct_140ddd240_other {
 };
 static_assert(sizeof(Struct_140ddd240_other) == 0x60, "Struct_140ddd240_other layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, long long collector);  // 140d0fbb0
+extern "C" void GASObject_ForEachChild_GC(long long owner, long long collector);  // 140d0fbb0
 extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, long long ctx);  // 140d15850
 
 // Walks an array at +0x140 of refcounted nodes, dec-refs each, and relinks unreferenced ones into a list at collector+0x58.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ddd240(Struct_140ddd240* self, long long collector /* src: GUESS (medium) */) {
     Struct_140ddd240_other* other = (Struct_140ddd240_other*)collector;
     long long result;
     GASObject_ForEachChild_GC((long long)self, collector);
     GASFunctionRefBase_ForEachChild_GC_15850(&self->unk110, collector);
     result = GASFunctionRefBase_ForEachChild_GC_15850(&self->unk128, collector);
-    Struct_140ddd240_v5* v5 = (Struct_140ddd240_v5*)self->unk140;
-    if (v5) {
-        unsigned long long v6 = v5->unk08;
-        for (unsigned long long i = 0; i < v6; ++i) {
+    Struct_140ddd240_v5* childArray = (Struct_140ddd240_v5*)self->unk140;
+    if (childArray) {
+        unsigned long long childCount = childArray->unk08;
+        for (unsigned long long i = 0; i < childCount; ++i) {
             Struct_140ddd240_e* e = (Struct_140ddd240_e*)((char**)self->unk140)[i];
             result = (long long)e;
             if (e) {

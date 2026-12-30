@@ -51,6 +51,7 @@ struct Rel {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_14094a7b0(GetMagicItemDescriptionFunctor* self, Effect* effect) {
     GetMagicItemDescriptionFunctor* const self_ = self;
     EffectSetting* baseEffect = effect->baseEffect;
@@ -64,8 +65,8 @@ extern "C" __int64 sub_14094a7b0(GetMagicItemDescriptionFunctor* self, Effect* e
         f.rax = (long long)self_->beginTagFormat;
         f.rcx = (long long)self_->endTagFormat;
         f.rdx = *(__int64*)&self_->hitDescription;
-        char* v8 = SkipIDTagPrefix((char**)&baseEffect->magicItemDescription);
-        BSString_Set_0d710(&f.v13, v8, 0);
+        char* skippedName = SkipIDTagPrefix((char**)&baseEffect->magicItemDescription);
+        BSString_Set_0d710(&f.v13, skippedName, 0);
         ItemCard_ReplaceEffectTags(&f.v13, &f.v15);
         char* data = f.v13.data;
         {
@@ -81,9 +82,9 @@ extern "C" __int64 sub_14094a7b0(GetMagicItemDescriptionFunctor* self, Effect* e
             if ((unsigned int)length) {
                 if (*((char*)((Struct_14094a7b0_a1*)self)->unk30))
                     BSString_Append_497e0(self_->buffer, " ");
-                const char* v11 = str_Empty_19;
-                if (data) v11 = data;
-                BSString_Append_497e0(self_->buffer, v11);
+                const char* textStr = str_Empty_19;
+                if (data) textStr = data;
+                BSString_Append_497e0(self_->buffer, textStr);
                 *((char*)((Struct_14094a7b0_a1*)self)->unk30) = 1;
             }
         }

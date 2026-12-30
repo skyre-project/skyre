@@ -11,8 +11,8 @@ struct Struct_140d2b700_r {
 };
 static_assert(sizeof(Struct_140d2b700_r) == 0x25E8, "Struct_140d2b700_r layout");
 }
-extern "C" bool sub_140d2b700(Struct_140d2b700* a1) {
-    char* p = (char*)a1->unkE8;
+extern "C" bool sub_140d2b700(Struct_140d2b700* owner /* src: GUESS (high) */) {
+    char* p = (char*)owner->unkE8;
     Struct_140d2b700_r* r = (Struct_140d2b700_r*)(*(char* (**)(void*))(*(char**)p + 0xa8))(p);
     return ((r->unk25E0 >> 2) & 1) != 0;
 }

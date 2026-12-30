@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_141482cd0_a1) == 0x68, "Struct_141482cd0_a1 layout")
 }
 extern "C" void bnet_AsyncOperationProxy_Cancel(void* p);  // 1412ed610
 
-extern "C" void sub_141482cd0(Struct_141482cd0_a1* a1) {
-    (*(void (**)(void*, unsigned long long))(*(char**)((char*)a1 - 0x18) + 0x28))((char*)a1 - 0x18, 0x200000000000BULL);
-    bnet_AsyncOperationProxy_Cancel(&a1->unk60);
+extern "C" void sub_141482cd0(Struct_141482cd0_a1* self /* src: GUESS (high) */) {
+    (*(void (**)(void*, unsigned long long))(*(char**)((char*)self - 0x18) + 0x28))((char*)self - 0x18, 0x200000000000BULL);
+    bnet_AsyncOperationProxy_Cancel(&self->unk60);
 }

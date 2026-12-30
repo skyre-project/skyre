@@ -50,7 +50,7 @@ extern "C" unsigned int bnet_ParseCountry(const char* s);  // 1413161b0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" char ReadJsonString_ee180(void** context, char* name, void* out, char optional, char nullable);  // 1413ee180
-extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char optional, char nullable);  // 1413ee540
+extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* context, unsigned long long memberName, unsigned long long out, char optional, char nullable);  // 1413ee540
 extern "C" char ReadJsonString_ee900(const char** context, char* name, void* out, bool optional, bool nullable);  // 1413ee900
 extern "C" char ReadJsonString_2cb70(const char** context, char* name, void* out, char optional, char nullable);  // 14142cb70
 extern "C" long long bnet_ParseAgeGroup(char* p);  // 14142e620
@@ -100,12 +100,12 @@ struct Ctx {
 
 }  // namespace
 
-extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, char* buf /* src: GUESS (medium) */) {
-    *a3 = 0;
+extern "C" void sub_14142f3a0(char* root /* src: GUESS (medium) */, Struct_14142f3a0_a2* info /* src: GUESS (medium) */, uint64_t* error /* src: GUESS (medium) */, char* buf /* src: GUESS (medium) */) {
+    *error = 0;
 
-    Ctx ctx1 = {"ConvertInfoResult", a1, a3, buf};
-    Ctx ctx2 = {"ConvertInfoResult", a1, a3, buf};
-    Ctx ctx3 = {"ConvertInfoResult", a1, a3, buf};
+    Ctx ctx1 = {"ConvertInfoResult", root, error, buf};
+    Ctx ctx2 = {"ConvertInfoResult", root, error, buf};
+    Ctx ctx3 = {"ConvertInfoResult", root, error, buf};
 
     Struct_14142f3a0_auth_node* auth_node = nullptr;
     char* beth_node = nullptr;
@@ -113,41 +113,41 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
     fn_e6bd0 call_e6bd0 = (fn_e6bd0)(void*)&FindJsonMemberDefault;
     fn_stricmp call_stricmp = (fn_stricmp)(void*)&bnet_StrICmp;
 
-    if (call_e6bd0(a1, "authentications", &auth_node) == 0 &&
+    if (call_e6bd0(root, "authentications", &auth_node) == 0 &&
         auth_node->unk30 > 0 &&
         call_e6bd0(auth_node, "bethesda", &beth_node) == 0) {
-        Ctx beth_ctx = {"ConvertInfoResult", beth_node, a3, buf};
-        if (!(char)bnet_Json_ReadString_Required((unsigned long long*)&beth_ctx, (unsigned long long)"service_account_id", (unsigned long long)a2, 0, 0))
+        Ctx beth_ctx = {"ConvertInfoResult", beth_node, error, buf};
+        if (!(char)bnet_Json_ReadString_Required((unsigned long long*)&beth_ctx, (unsigned long long)"service_account_id", (unsigned long long)info, 0, 0))
             return;
-        if (!ReadJsonString_ee900((const char**)&beth_ctx, "service_username", &a2->unk48, false, false))
+        if (!ReadJsonString_ee900((const char**)&beth_ctx, "service_username", &info->unk48, false, false))
             return;
-        if (!ReadJsonString_2cb70((const char**)&beth_ctx, "service_email", &a2->unkA8, 0, 0))
+        if (!ReadJsonString_2cb70((const char**)&beth_ctx, "service_email", &info->unkA8, 0, 0))
             return;
     }
 
-    if (!(char)bnet_Json_ReadString_Required((unsigned long long*)&ctx1, (unsigned long long)"id", (unsigned long long)&a2->unk1C8, 0, 0))
+    if (!(char)bnet_Json_ReadString_Required((unsigned long long*)&ctx1, (unsigned long long)"id", (unsigned long long)&info->unk1C8, 0, 0))
         return;
-    if (!ReadJsonString_ee900((const char**)&ctx1, "username", &a2->unk210, false, false))
+    if (!ReadJsonString_ee900((const char**)&ctx1, "username", &info->unk210, false, false))
         return;
-    if (!ReadJsonString_ee900((const char**)&ctx1, "login_username", &a2->unk270, false, false))
+    if (!ReadJsonString_ee900((const char**)&ctx1, "login_username", &info->unk270, false, false))
         return;
-    if (!ReadJsonString_2cb70((const char**)&ctx1, "email_address", &a2->unk2D0, 0, 0))
+    if (!ReadJsonString_2cb70((const char**)&ctx1, "email_address", &info->unk2D0, 0, 0))
         return;
 
     {
         BNetStr s_country;
         if (!ReadJsonString_ee180((void**)&ctx1, "country", &s_country, 0, 0)) {
-            *a3 = 0x1000000010001ULL;
+            *error = 0x1000000010001ULL;
             FixedText512_Format(buf, "ConvertInfoResult: \"country\" not found");
             return;
         }
-        a2->unk3F8 = bnet_ParseCountry(s_country.c_str());
+        info->unk3F8 = bnet_ParseCountry(s_country.c_str());
     }
 
     {
         BNetStr s_state;
         if (!ReadJsonString_ee180((void**)&ctx1, "account_state", &s_state, 0, 0)) {
-            *a3 = 0x1000000010001ULL;
+            *error = 0x1000000010001ULL;
             FixedText512_Format(buf, "ConvertInfoResult: \"account_state\" not found");
             return;
         }
@@ -162,21 +162,21 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
         } else {
             state_val = (call_stricmp(str, "LINKED_ANONYMOUS") != 0) + 3;
         }
-        a2->unk3F0 = state_val;
+        info->unk3F0 = state_val;
     }
 
-    if (!ReadJsonBool((void**)&ctx2, "mfa_enabled", (char*)&a2->unk411, 0, 0))
+    if (!ReadJsonBool((void**)&ctx2, "mfa_enabled", (char*)&info->unk411, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&ctx2, "generated_username", (char*)&a2->unk412, 0, 0))
+    if (!ReadJsonBool((void**)&ctx2, "generated_username", (char*)&info->unk412, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&ctx2, "verified", (char*)&a2->unk413, 0, 0))
+    if (!ReadJsonBool((void**)&ctx2, "verified", (char*)&info->unk413, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&ctx2, "limited", (char*)&a2->unk414, 0, 0))
+    if (!ReadJsonBool((void**)&ctx2, "limited", (char*)&info->unk414, 0, 0))
         return;
 
     char* status_node = nullptr;
-    if (call_e6bd0(a1, "status", &status_node) != 0) {
-        *a3 = 0x1000000010001ULL;
+    if (call_e6bd0(root, "status", &status_node) != 0) {
+        *error = 0x1000000010001ULL;
         FixedText512_Format(buf, "ConvertAccountInfoResult: \"status\" not found");
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
@@ -189,13 +189,13 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
         return;
     }
 
-    if (!ReadJsonBool((void**)&ctx2, "status.missing_legal_documents", (char*)&a2->unk410, 0, 0))
+    if (!ReadJsonBool((void**)&ctx2, "status.missing_legal_documents", (char*)&info->unk410, 0, 0))
         return;
 
     {
         BNetStr s_type;
         if (!ReadJsonString_ee180((void**)&ctx1, "status.account_type", &s_type, 0, 0)) {
-            *a3 = 0x1000000010001ULL;
+            *error = 0x1000000010001ULL;
             FixedText512_Format(buf, "ConvertInfoResult: \"account_type\" not found");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
@@ -214,21 +214,21 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
         } else {
             type_val = (call_stricmp(str, "limited") != 0) + 1;
         }
-        a2->unk3F4 = type_val;
+        info->unk3F4 = type_val;
     }
 
-    if (!ReadJsonDate((void**)&ctx3, "created", (unsigned long long*)&a2->unk400, false))
+    if (!ReadJsonDate((void**)&ctx3, "created", (unsigned long long*)&info->unk400, false))
         return;
-    if (!ReadJsonDate((void**)&ctx3, "updated", (unsigned long long*)&a2->unk408, false))
+    if (!ReadJsonDate((void**)&ctx3, "updated", (unsigned long long*)&info->unk408, false))
         return;
 
     {
         BNetStr s_age;
         if (!ReadJsonString_ee180((void**)&ctx1, "age_group", &s_age, 0, 0)) {
-            *a3 = 0x1000000010001ULL;
+            *error = 0x1000000010001ULL;
             FixedText512_Format(buf, "ConvertInfoResult: \"age_group\" not found");
             return;
         }
-        a2->unk418 = bnet_ParseAgeGroup(s_age.c_str());
+        info->unk418 = bnet_ParseAgeGroup(s_age.c_str());
     }
 }

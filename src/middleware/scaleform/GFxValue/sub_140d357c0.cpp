@@ -25,14 +25,14 @@ static_assert(sizeof(Struct_140d357c0_a2) == 0x18, "Struct_140d357c0_a2 layout")
 
 extern "C" long long GRenderer_Cxform_Concatenate(void* dst, void* src);  // 140d6e3e0
 
-extern "C" long long sub_140d357c0(Struct_140d357c0_a1* self, Struct_140d357c0_a2* a2) {
+extern "C" long long sub_140d357c0(Struct_140d357c0_a1* self, Struct_140d357c0_a2* dest /* src: GUESS (high) */) {
     char* result = (char*)self->pParent;
     char* unk38 = (char*)&self->ColorTransform;
     if (result) {
-        sub_140d357c0((Struct_140d357c0_a1*)result, a2);
-        return GRenderer_Cxform_Concatenate(a2, unk38);
+        sub_140d357c0((Struct_140d357c0_a1*)result, dest);
+        return GRenderer_Cxform_Concatenate(dest, unk38);
     }
-    _mm_storeu_si128((__m128i*)a2, _mm_loadu_si128((const __m128i*)unk38));
-    _mm_storeu_si128((__m128i*)&a2->unk10, _mm_loadu_si128((const __m128i*)&self->unk48));
+    _mm_storeu_si128((__m128i*)dest, _mm_loadu_si128((const __m128i*)unk38));
+    _mm_storeu_si128((__m128i*)&dest->unk10, _mm_loadu_si128((const __m128i*)&self->unk48));
     return (long long)result;
 }

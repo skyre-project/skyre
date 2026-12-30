@@ -25,13 +25,13 @@ struct SharedLockGuard {
 };
 }
 
-extern "C" bool sub_141305c30(Struct_141305c30_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" bool sub_141305c30(Struct_141305c30_a1* self /* src: GUESS (medium) */, void* session /* src: GUESS (medium) */) {
     SharedLockGuard g;
     g.p = &self->unk08;
     if (g.p)
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(g.p);
     bool r = false;
-    if (a2 && self->unk10 == a2)
+    if (session && self->unk10 == session)
         r = true;
     return r;
 }

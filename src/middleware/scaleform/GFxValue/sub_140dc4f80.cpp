@@ -96,19 +96,20 @@ extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, vo
 extern "C" long long GASArrayObject_PushBack_6cd40(Struct_140cf42d0* self, char* value);  // 140d6cd40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dc4f80(GASFnCall* fnCall) {
-    Struct_140d18bb0* v1 = (Struct_140d18bb0*)(*(int64_t*)&fnCall->Result);
-    GASValue_DropRefs((unsigned char*)v1);
-    v1->unk00 = 1;
-    GASEnvironment* v3 = (GASEnvironment*)(*(void**)&fnCall->Env);
-    if (!v3)
+    Struct_140d18bb0* resultHolder = (Struct_140d18bb0*)(*(int64_t*)&fnCall->Result);
+    GASValue_DropRefs((unsigned char*)resultHolder);
+    resultHolder->unk00 = 1;
+    GASEnvironment* environment = (GASEnvironment*)(*(void**)&fnCall->Env);
+    if (!environment)
         return;
-    GASGlobalContext* f0 = v3->StringContext_pContext;
+    GASGlobalContext* f0 = environment->StringContext_pContext;
     if (*(uint8_t*)&f0->GFxExtensions != 1 || fnCall->NArgs < 1)
         return;
 
-    char* v4 = (char*)GASFnCall_Arg((char*)fnCall, 0);
-    GFxASCharacter* asCharacter = GASValue_ToASCharacter(v4, v3);
+    char* argumentSlot = (char*)GASFnCall_Arg((char*)fnCall, 0);
+    GFxASCharacter* asCharacter = GASValue_ToASCharacter(argumentSlot, environment);
     if (asCharacter)
         ++asCharacter->RefCount;
 

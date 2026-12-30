@@ -52,6 +52,7 @@ struct ArrGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14095cf10() {
     char fr[0x60];
     ArrGuard g((char*)&((Struct_14095cf10_fr*)fr)->unk28[0]);
@@ -61,8 +62,8 @@ extern "C" void sub_14095cf10() {
     ((Struct_14095cf10_fr*)fr)->unk18 = sConfirmContinue;
     ((Struct_14095cf10_fr*)fr)->unk58 = 2;
     if (((unsigned)((Struct_14095cf10_fr*)fr)->unk48 >> 6) & 1) {
-        int* p0 = (int*)((Struct_14095cf10_fr*)fr)->unk50;
-        GFxValue_ObjectInterface_ObjectRelease(((Struct_14095cf10_fr*)fr)->unk40, (char*)&((Struct_14095cf10_fr*)fr)->unk40, p0);
+        int* payloadRef = (int*)((Struct_14095cf10_fr*)fr)->unk50;
+        GFxValue_ObjectInterface_ObjectRelease(((Struct_14095cf10_fr*)fr)->unk40, (char*)&((Struct_14095cf10_fr*)fr)->unk40, payloadRef);
         ((Struct_14095cf10_fr*)fr)->unk40 = 0;
     }
     ((Struct_14095cf10_fr*)fr)->unk48 = ((Struct_14095cf10_fr*)fr)->unk10;
@@ -74,7 +75,7 @@ extern "C" void sub_14095cf10() {
     if (((unsigned)((Struct_14095cf10_fr*)fr)->unk10 >> 6) & 1) {
         GFxValue_ObjectInterface_ObjectRelease(((Struct_14095cf10_fr*)fr)->unk08, (char*)&((Struct_14095cf10_fr*)fr)->unk08, (int*)((Struct_14095cf10_fr*)fr)->unk18);
     }
-    void* v0;
+    void* unusedTag;
     // DAT_143258220 holds the pointer: one load, then +0x10 (retail: mov rax,[DAT_143258220]; mov rcx,[rax+0x10])
-    FxValue_AssignAndInvokeCall(((Struct_14095cf10_DAT_143258220*)pMainMenu_G)->unk10, str_ConfirmContinue, (Provider*)&((Struct_14095cf10_fr*)fr)->unk20, v0);
+    FxValue_AssignAndInvokeCall(((Struct_14095cf10_DAT_143258220*)pMainMenu_G)->unk10, str_ConfirmContinue, (Provider*)&((Struct_14095cf10_fr*)fr)->unk20, unusedTag);
 }

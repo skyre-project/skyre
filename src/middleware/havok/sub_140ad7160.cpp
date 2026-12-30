@@ -5,9 +5,9 @@ extern "C" char DAT_141b5be60[];
 extern "C" char DAT_141b5be14[];
 extern "C" char DAT_141864da0[];
 
-// normalize xyz of *a1 (rsqrt + one Newton step, zero stays zero); flip all lanes when w < 0
-extern "C" int sub_140ad7160(const __m128* a1, __m128* axis /* src: GUESS (low) */) {
-    __m128 v = *a1;
+// normalize xyz of *vec (rsqrt + one Newton step, zero stays zero); flip all lanes when w < 0
+extern "C" int sub_140ad7160(const __m128* vec /* src: GUESS (high) */, __m128* axis /* src: GUESS (low) */) {
+    __m128 v = *vec;
     __m128 sq = _mm_mul_ps(v, v);
     __m128 s = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
     __m128 sum = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xaa), s);

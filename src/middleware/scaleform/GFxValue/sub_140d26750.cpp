@@ -38,7 +38,7 @@ __forceinline void rel(char* p) {
 }
 }
 
-extern "C" unsigned char sub_140d26750(char* object /* src: GUESS (low) */, unsigned char* out /* src: GUESS (medium) */, long long target /* src: GUESS (low) */, long long environment /* src: GUESS (medium) */, int a5, int stackTop /* src: GUESS (low) */, long long methodName /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_140d26750(char* object /* src: GUESS (low) */, unsigned char* out /* src: GUESS (medium) */, long long target /* src: GUESS (low) */, long long environment /* src: GUESS (medium) */, int argBase /* src: GUESS (medium) */, int stackTop /* src: GUESS (low) */, long long methodName /* src: GUESS (medium) */) {
     Out o;
     unsigned char r = 0;
     GASValue_ToFunction(object, (long long*)&o, environment);
@@ -48,7 +48,7 @@ extern "C" unsigned char sub_140d26750(char* object /* src: GUESS (low) */, unsi
     }
     if (o.a) {
         Obj obj;
-        obj.i1 = a5;
+        obj.i1 = argBase;
         obj.i2 = stackTop;
         obj.p1 = (char*)out;
         obj.p2 = target;

@@ -15,10 +15,10 @@ extern "C" void GStringLH_ctor_fd1b0(void*);  // 140cfd1b0
 extern "C" void GFxResource_AddRef_077d0(void*);  // 140d077d0
 extern "C" int GString_CompareNoCase(void*, void*);  // 140cfe2f0
 extern "C" void BSFixedString_Set(void*, void*);  // 140cfd440
-extern "C" void* sub_140d5a280(GFxFontHandle* t, Struct_140dfb620* p2, Struct_140d5a280_p3* resource /* src: GUESS (low) */, void* str /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, char* movie /* src: GUESS (low) */) {
+extern "C" void* sub_140d5a280(GFxFontHandle* t, Struct_140dfb620* fontManager /* src: GUESS (medium) */, Struct_140d5a280_p3* resource /* src: GUESS (low) */, void* str /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, char* movie /* src: GUESS (low) */) {
     ((unsigned*)t)[4] = flags;
     ((unsigned*)t)[0] = 1;
-    *(void**)&t->pFontManager = p2;
+    *(void**)&t->pFontManager = fontManager;
     GStringLH_ctor_fd1b0((unsigned*)t + 6);
     ((unsigned*)t)[8] = 0x3f800000;
     if (resource) GFxResource_AddRef_077d0(resource);

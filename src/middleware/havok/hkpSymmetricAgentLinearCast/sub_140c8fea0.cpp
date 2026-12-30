@@ -29,39 +29,40 @@ static_assert(sizeof(Struct_140c8fea0_p) == 0x38, "Struct_140c8fea0_p layout");
 extern "C" unsigned char hkpMultiSphereAgent_processCollision(long long, void*, void*, long long, void*);  // 140c8e8f0
 extern "C" __declspec(align(16)) unsigned char DAT_1418ea790[];
 
-extern "C" char sub_140c8fea0(long long a1, hkpCdBody* a2, hkpCdBody* a3, long long a4, Struct_140c83db0* a5) {
-    Struct_140c8fea0_v5* v5 = (Struct_140c8fea0_v5*)a5->unk00;
-    float v6 = a5->unk3030;
-    unsigned char r = hkpMultiSphereAgent_processCollision(a1, a3, a2, a4, a5);
-    if ((uintptr_t)v5 < (uintptr_t)a5->unk00) {
-        __m128* p = (__m128*)&v5->unk10;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140c8fea0(long long a1, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, long long collisionInput /* src: GUESS (medium) */, Struct_140c83db0* collisionOutput /* src: GUESS (medium) */) {
+    Struct_140c8fea0_v5* oldEnd = (Struct_140c8fea0_v5*)collisionOutput->unk00;
+    float v6 = collisionOutput->unk3030;
+    unsigned char r = hkpMultiSphereAgent_processCollision(a1, bodyA, bodyB, collisionInput, collisionOutput);
+    if ((uintptr_t)oldEnd < (uintptr_t)collisionOutput->unk00) {
+        __m128* p = (__m128*)&oldEnd->unk10;
         do {
             __m128 x = *p;
             p[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x, x, 0xFF), x), p[-1]);
             *p = _mm_xor_ps(*p, *(__m128*)kMask_SSS0);
             p = (__m128*)((Struct_140c8fea0_p*)p)->unk30;
             r = (unsigned char)(uintptr_t)((char*)p - 0x10);
-        } while ((uintptr_t)((char*)p - 0x10) < (uintptr_t)a5->unk00);
+        } while ((uintptr_t)((char*)p - 0x10) < (uintptr_t)collisionOutput->unk00);
     }
-    if (v6 != a5->unk3030) {
-        *(__m128*)&a5->unk3020 = _mm_xor_ps(*(__m128*)&a5->unk3020, *(__m128*)kMask_SSS0);
-        unsigned char b48 = ((char*)a5)[0x3048];
-        unsigned char b49 = ((char*)a5)[0x3049];
-        unsigned char c = ((char*)a5)[0x304a];
-        ((char*)a5)[0x304a] = ((c & 0xF) << 4) | (c >> 4);
-        ((char*)a5)[0x3049] = b48;
-        ((char*)a5)[0x3048] = b49;
-        unsigned short t = a5->unk3040;
+    if (v6 != collisionOutput->unk3030) {
+        *(__m128*)&collisionOutput->unk3020 = _mm_xor_ps(*(__m128*)&collisionOutput->unk3020, *(__m128*)kMask_SSS0);
+        unsigned char b48 = ((char*)collisionOutput)[0x3048];
+        unsigned char b49 = ((char*)collisionOutput)[0x3049];
+        unsigned char c = ((char*)collisionOutput)[0x304a];
+        ((char*)collisionOutput)[0x304a] = ((c & 0xF) << 4) | (c >> 4);
+        ((char*)collisionOutput)[0x3049] = b48;
+        ((char*)collisionOutput)[0x3048] = b49;
+        unsigned short t = collisionOutput->unk3040;
         int idx = (int)b48 + (int)b49 - 1;
-        unsigned short* w = &a5->unk3040;
+        unsigned short* w = &collisionOutput->unk3040;
         w[0] = w[idx];
         w[idx] = t;
-        r = (unsigned char)((char*)a5)[0x3048] & (unsigned char)((char*)a5)[0x3049];
+        r = (unsigned char)((char*)collisionOutput)[0x3048] & (unsigned char)((char*)collisionOutput)[0x3049];
         if (r == 2) {
-            unsigned short t1 = a5->unk3042;
-            unsigned short t2 = a5->unk3044;
-            a5->unk3042 = t2;
-            a5->unk3044 = t1;
+            unsigned short t1 = collisionOutput->unk3042;
+            unsigned short t2 = collisionOutput->unk3044;
+            collisionOutput->unk3042 = t2;
+            collisionOutput->unk3044 = t1;
             r = t2;
         }
     }

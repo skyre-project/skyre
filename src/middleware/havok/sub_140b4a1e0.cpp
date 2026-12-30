@@ -3,11 +3,11 @@
 #include "types/hkpTriSampledHeightFieldBvTreeShape.h"
 #include "types/hkpShape.h"
 struct hkpShapeSpuInput;  // src: HAVOK_SDK (name, hkpShape::calcSizeForSpu input; layout not recovered)
-extern "C" int sub_140b4a1e0(hkpTriSampledHeightFieldBvTreeShape* a1, hkpShapeSpuInput* a2) {
-    hkpShape* child = a1->childContainer.childShape;
-    unsigned v = child->calcSizeForSpu(a2, 0x100);
+extern "C" int sub_140b4a1e0(hkpTriSampledHeightFieldBvTreeShape* self /* src: GUESS (high) */, hkpShapeSpuInput* spuIn /* src: GUESS (high) */) {
+    hkpShape* child = self->childContainer.childShape;
+    unsigned v = child->calcSizeForSpu(spuIn, 0x100);
     if (v > 0x100)
         return -1;
-    a1->childSize = v;
+    self->childSize = v;
     return 0x50;
 }

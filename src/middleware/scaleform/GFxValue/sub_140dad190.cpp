@@ -37,6 +37,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
 // Sets "width" and "height" fields via a vtable dispatch on a1+0x20 with pool from a2+0xf0.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dad190(GASBitmapData* self, GASEnvironment* environment) {
     char buffer[40];
     char propertyFlags;
@@ -52,14 +53,14 @@ extern "C" void sub_140dad190(GASBitmapData* self, GASEnvironment* environment) 
     ++constStringNode->unk10;
     (*(void (**)(void*, void*, unsigned long long**, char*, char*))(*(char**)objectInterface + 0x50))(
         objectInterface, &environment->StringContext_pContext, (unsigned long long**)&constStringNode, buffer, &propertyFlags);
-    Struct_140dad190_v8* v8 = (Struct_140dad190_v8*)constStringNode;
-    if (--v8->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v8);
+    Struct_140dad190_v8* widthNode = (Struct_140dad190_v8*)constStringNode;
+    if (--widthNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)widthNode);
     GASValue_dtor(buffer);
-    Struct_140da29b0* v10 = (Struct_140da29b0*)(*(int64_t*)&environment->StringContext_pContext);
+    Struct_140da29b0* globalCtx = (Struct_140da29b0*)(*(int64_t*)&environment->StringContext_pContext);
     propertyFlags = 4;
     buffer[0] = 0xA;
-    constStringNode = (Struct_140dad190_v15*)GASStringManager_CreateConstStringNode((char*)v10->unk4F8, "height", 6, 0);
+    constStringNode = (Struct_140dad190_v15*)GASStringManager_CreateConstStringNode((char*)globalCtx->unk4F8, "height", 6, 0);
     ++constStringNode->unk10;
     (*(void (**)(void*, void*, unsigned long long**, char*, char*))(*(char**)objectInterface + 0x50))(
         objectInterface, &environment->StringContext_pContext, (unsigned long long**)&constStringNode, buffer, &propertyFlags);

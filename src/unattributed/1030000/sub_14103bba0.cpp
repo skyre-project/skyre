@@ -21,18 +21,18 @@ extern "C" float sub_14103bba0(Opaque_14103b290_self* ctx /* src: GUESS (low) */
     if (!pointCount)
         return 0.0f;
 
-    float p0x = palette[0][0];  // src: GUESS (medium)
-    float p0y = palette[0][1];  // src: GUESS (medium)
-    float p0z = palette[0][2];  // src: GUESS (medium)
+    float paletteX = palette[0][0];  // src: GUESS (medium)
+    float paletteY = palette[0][1];  // src: GUESS (medium)
+    float paletteZ = palette[0][2];  // src: GUESS (medium)
 
     do {
         float x = points[0];  // src: GUESS (medium)
         float y = points[1];  // src: GUESS (medium)
         float z = points[2];  // src: GUESS (medium)
 
-        float firstDiffX = x - p0x;  // src: GUESS (medium)
-        float firstDiffY = y - p0y;  // src: GUESS (medium)
-        float firstDiffZ = z - p0z;  // src: GUESS (medium)
+        float firstDiffX = x - paletteX;  // src: GUESS (medium)
+        float firstDiffY = y - paletteY;  // src: GUESS (medium)
+        float firstDiffZ = z - paletteZ;  // src: GUESS (medium)
         float best = (firstDiffY * firstDiffY + firstDiffX * firstDiffX) + firstDiffZ * firstDiffZ;  // src: GUESS (medium) running minimum distance
 
         size_t n = paletteCount;  // src: GUESS (medium)

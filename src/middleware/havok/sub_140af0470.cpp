@@ -78,8 +78,8 @@ extern "C" void hkMapBase_dtor(void* m);  // 140aa6510
 extern "C" int64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* p, int64_t idx, int64_t defVal);  // 140aa6960
 extern "C" void hkbEventQueue_Reserve(RingBuf* b, int want);  // 140acb130
 
-extern "C" void sub_140af0470(RingBuf* a1) {
-    int count = a1->count;
+extern "C" void sub_140af0470(RingBuf* ring /* src: GUESS (medium) */) {
+    int count = ring->count;
     int mapBytes = hkMapBase_getSizeInBytesFor(count);
 
     hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -114,18 +114,18 @@ extern "C" void sub_140af0470(RingBuf* a1) {
         int64_t seenCount = 0;
         int64_t rem = count;
         do {
-            int head = a1->head;
-            Entry e = a1->data[head];
+            int head = ring->head;
+            Entry e = ring->data[head];
             int nextHead = head + 1;
-            if (nextHead == a1->capacity)
+            if (nextHead == ring->capacity)
                 nextHead = 0;
-            --a1->count;
-            a1->head = nextHead;
+            --ring->count;
+            ring->head = nextHead;
 
-            Struct_140af0470_remap* remap = (Struct_140af0470_remap*)a1->remap;
+            Struct_140af0470_remap* remap = (Struct_140af0470_remap*)ring->remap;
             int id;
             if (remap) {
-                if (!a1->flag20) {
+                if (!ring->flag20) {
                     id = e.id;
                     if (id >= 0) {
                         id = ((int*)remap->unk10)[(int64_t)id];
@@ -173,12 +173,12 @@ extern "C" void sub_140af0470(RingBuf* a1) {
                 }
 
                 if (keep) {
-                    Struct_140af0470_remap2* remap2 = (Struct_140af0470_remap2*)a1->remap;
+                    Struct_140af0470_remap2* remap2 = (Struct_140af0470_remap2*)ring->remap;
                     Entry outE;
                     outE.ptr = ptr;
                     outE.extra = e.extra;
                     if (remap2) {
-                        if (a1->flag20) {
+                        if (ring->flag20) {
                             id = ((int*)remap2->unk10)[id64];
                         } else {
                             id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&remap2->unk20, id + 1, -1);
@@ -187,17 +187,17 @@ extern "C" void sub_140af0470(RingBuf* a1) {
                     outE.id = id;
                     outE.pad4 = e.pad4;
 
-                    int cap = a1->capacity;
-                    if (a1->count >= cap) {
+                    int cap = ring->capacity;
+                    if (ring->count >= cap) {
                         int want = cap ? (cap * 2) : 8;
-                        hkbEventQueue_Reserve(a1, want);
+                        hkbEventQueue_Reserve(ring, want);
                     }
-                    if (a1->tail == a1->capacity)
-                        a1->tail = 0;
+                    if (ring->tail == ring->capacity)
+                        ring->tail = 0;
 
-                    a1->data[a1->tail] = outE;
-                    ++a1->tail;
-                    ++a1->count;
+                    ring->data[ring->tail] = outE;
+                    ++ring->tail;
+                    ++ring->count;
 
                     if (ptr) {
                         ++seenCount;

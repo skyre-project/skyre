@@ -164,7 +164,7 @@ struct FullObj {
 }  // namespace
 
 // sub_1409413c0  name: InventoryListUtils::ItemChangeComparator::ItemChangeComparator  // src: GUESS (confidence: high) (collects worn items' damage, value and slots; the item card builds one to compare items with)
-extern "C" void* sub_1409413c0(Opaque_1409413c0_a1* a1) {
-    __assume(a1 != nullptr);
-    return new ((void*)a1) FullObj();
+extern "C" void* sub_1409413c0(Opaque_1409413c0_a1* storage /* src: GUESS (high) */) {
+    __assume(storage != nullptr);
+    return new ((void*)storage) FullObj();
 }

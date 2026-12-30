@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140d2d4c0_v10) == 0x18, "Struct_140d2d4c0_v10 layout
 typedef unsigned long long u64;
 
 extern "C" void GASString_ResolveLowercase_Impl(u64* self);  // 140d0aa20
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" long long GHashSet_FindIndexByResolvedKey(void* self, void* key);  // 140d1be50
 extern "C" long long GHashSetBase_GASString_findIndex_CaseCheck(void* self, void* key);  // 140d1c030
 extern "C" void GHashSetBase_GHashNode_GASString_GASFunctionRef_Add(void* a, void* b, void* c, unsigned long long);  // 140d1b860
@@ -62,37 +62,38 @@ struct P2 {
 };
 }
 
-extern "C" char sub_140d2d4c0(Struct_140d2d4c0_a1* self /* src: GUESS (medium) */, char* a2, long long* a3, long long orig) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140d2d4c0(Struct_140d2d4c0_a1* self /* src: GUESS (medium) */, char* keyVal /* src: GUESS (medium) */, long long* nameRef /* src: GUESS (medium) */, long long orig) {
     long long* unk508 = &self->unk508;
     P2 registration;
-    registration.a = (long long)a3;
+    registration.a = (long long)nameRef;
     registration.b = orig;
     long long entryIndex;
-    if ((unsigned char)a2[8] <= 6) {
-        Struct_140d2d4c0_v10* nameNode = (Struct_140d2d4c0_v10*)*a3;
-        long long* v12 = a3;
+    if ((unsigned char)keyVal[8] <= 6) {
+        Struct_140d2d4c0_v10* nameNode = (Struct_140d2d4c0_v10*)*nameRef;
+        long long* nameSlot = nameRef;
         if (!nameNode->unk08)
             GASString_ResolveLowercase_Impl((u64*)nameNode);
-        entryIndex = GHashSet_FindIndexByResolvedKey(unk508, &v12);
+        entryIndex = GHashSet_FindIndexByResolvedKey(unk508, &nameSlot);
     } else {
-        entryIndex = GHashSetBase_GASString_findIndex_CaseCheck(unk508, a3);
+        entryIndex = GHashSetBase_GASString_findIndex_CaseCheck(unk508, nameRef);
     }
-    P2 v11;
+    P2 found;
     if (entryIndex < 0) {
-        v11.a = 0;
-        v11.b = 0;
+        found.a = 0;
+        found.b = 0;
     } else {
-        v11.a = (long long)unk508;
-        v11.b = entryIndex;
+        found.a = (long long)unk508;
+        found.b = entryIndex;
     }
     Struct_140d2d4c0_v8* tableData;
-    if (v11.a && (tableData = (Struct_140d2d4c0_v8*)*(long long*)v11.a) != 0 && v11.b <= tableData->unk08) {
-        GASFunctionRefBase_Assign((long long*)&((Struct_140d2d4c0_tableData_el*)tableData)[v11.b].unk20[0], (long long*)orig);
+    if (found.a && (tableData = (Struct_140d2d4c0_v8*)*(long long*)found.a) != 0 && found.b <= tableData->unk08) {
+        GASFunctionRefBase_Assign((long long*)&((Struct_140d2d4c0_tableData_el*)tableData)[found.b].unk20[0], (long long*)orig);
         return 1;
     } else {
-        Struct_140d2d4c0_v10_2* storedNode = (Struct_140d2d4c0_v10_2*)*a3;
-        v11 = registration;
-        GHashSetBase_GHashNode_GASString_GASFunctionRef_Add(unk508, unk508, &v11, storedNode->unk14);
+        Struct_140d2d4c0_v10_2* storedNode = (Struct_140d2d4c0_v10_2*)*nameRef;
+        found = registration;
+        GHashSetBase_GHashNode_GASString_GASFunctionRef_Add(unk508, unk508, &found, storedNode->unk14);
         return 1;
     }
 }

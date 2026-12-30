@@ -50,8 +50,8 @@ extern "C" void std_shared_ptr_ctor_80eb0(void* out, void* p);  // 141280eb0
 
 // Builds a shared-pointer result from a functor-holder chain, then releases the old holder state.
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141281400(void* a1p, Struct_141281400_a2* a2, Struct_141281400_a3* object /* src: GUESS (low) */) {
-    unsigned long long* platform = (unsigned long long*)a1p;
+extern "C" void* sub_141281400(void* platformHandle /* src: GUESS (low) */, Struct_141281400_a2* requestInfo /* src: GUESS (low) */, Struct_141281400_a3* object /* src: GUESS (low) */) {
+    unsigned long long* platform = (unsigned long long*)platformHandle;
     unsigned long long callbackPair[2];
     // retail: each functor holder is ONE 0x40-byte object (std::function-like: 0x38 inline storage + impl* at
     // +0x38) -- v21/v22 at rbp-0x59/rbp-0x21 and v24/v25 at rbp-0x9/rbp+0x2f. sub_141285900 swaps whole holders
@@ -66,14 +66,14 @@ extern "C" void* sub_141281400(void* a1p, Struct_141281400_a2* a2, Struct_141281
     h2.impl = 0;
     char* copy;
     char* reloadedImpl;
-    char* v5 = (char*)(platform + 4);
+    char* inlineSlot = (char*)(platform + 4);
     void** vt;
 
     platform[0] = 0;
     platform[1] = 0;
     platform[11] = 0;
     platform[2] = 0;
-    platform[3] = a2->unk958;
+    platform[3] = requestInfo->unk958;
     h1.impl = 0;
     vt = (void**)object->unk38;
     copy = 0;
@@ -83,7 +83,7 @@ extern "C" void* sub_141281400(void* a1p, Struct_141281400_a2* a2, Struct_141281
     }
     if (copy != h1.s) {
         reloadedImpl = (char*)platform[11];
-        if (reloadedImpl != v5) {
+        if (reloadedImpl != inlineSlot) {
             h1.impl = reloadedImpl;
             platform[11] = (unsigned long long)copy;
             goto LABEL_15;
@@ -103,8 +103,8 @@ extern "C" void* sub_141281400(void* a1p, Struct_141281400_a2* a2, Struct_141281
             h1.impl = 0;
         }
     }
-    std_function_Reset_move_85900(&h1, v5);
-    std_function_Reset_move_85900(v5, &h2);
+    std_function_Reset_move_85900(&h1, inlineSlot);
+    std_function_Reset_move_85900(inlineSlot, &h2);
     if (h2.impl) {
         bool f = (h2.impl != h2.s);
         ((void (*)(void*, bool))((*(void***)h2.impl)[4]))(h2.impl, f);
@@ -120,12 +120,12 @@ LABEL_15:
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         {
-            void* v13 = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+            void* allocBlock = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
             Struct_141281400_v15* newBlock;
             volatile long* useCount;
             callbackPair[0] = 0;
             callbackPair[1] = 0;
-            std_shared_ptr_ctor_80eb0(callbackPair, v13);
+            std_shared_ptr_ctor_80eb0(callbackPair, allocBlock);
             newBlock = (Struct_141281400_v15*)callbackPair[1];
             if (newBlock) {
                 _InterlockedIncrement((volatile long*)&newBlock->unk08);
@@ -158,5 +158,5 @@ LABEL_15:
         ((void (*)(void*, bool))((*(void***)vt)[4]))(vt, f);
         object->unk38 = 0;
     }
-    return a1p;
+    return platformHandle;
 }

@@ -18,7 +18,7 @@ extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char** ButtonEvent_Init(char* self, int a2, int a3, float a4, float a5);  // 140cfb060
+extern "C" char** ButtonEvent_Init(char* self, int deviceType, int buttonCode, float a4, float a5);  // 140cfb060
 extern "C" float BSFixedString_Release(void);  // 140eb1100
 extern "C" long long FxDelegateArgs_Respond(long long self, long long* fxResponseArgs);  // 14117a8a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -128,8 +128,8 @@ struct FxResponseArgs2 {
 
 }  // namespace
 
-extern "C" void sub_140944d50(InventoryMenu* a1) {
-    double d = *reinterpret_cast<double*>((char*)((Struct_140944d50_fxDelegate*)a1->fxDelegate)->unk10);
+extern "C" void sub_140944d50(InventoryMenu* menu /* src: GUESS (medium) */) {
+    double d = *reinterpret_cast<double*>((char*)((Struct_140944d50_fxDelegate*)menu->fxDelegate)->unk10);
     ButtonEvent ev(static_cast<int>(d));
     ControlMap_MapEvents(ControlMap_pInstance, &ev);
 
@@ -177,6 +177,6 @@ extern "C" void sub_140944d50(InventoryMenu* a1) {
             tmp.CleanTemp();
         }
 
-        FxDelegateArgs_Respond(reinterpret_cast<long long>(a1), reinterpret_cast<long long*>(&args));
+        FxDelegateArgs_Respond(reinterpret_cast<long long>(menu), reinterpret_cast<long long*>(&args));
     }
 }

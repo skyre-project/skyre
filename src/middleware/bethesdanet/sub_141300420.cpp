@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_141300420_p) == 0x28, "Struct_141300420_p layout");
 extern "C" unsigned long long bnet_StringLength(const char*);  // 14128eb90
 extern "C" void FixedString_Append_008e0(void*, const char*, unsigned long long);  // 1413008e0
 
-extern "C" void* sub_141300420(void* a1, bool a2) {
-    Struct_141300420_p* p = (Struct_141300420_p*)a1;
+extern "C" void* sub_141300420(void* self /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) {
+    Struct_141300420_p* p = (Struct_141300420_p*)self;
     try {
         p->unk00 = 0;
         p->unk08 = 0;
@@ -30,16 +30,16 @@ extern "C" void* sub_141300420(void* a1, bool a2) {
         p->unk08 = p->unk00;
         const char* s;
         unsigned long long n;
-        if (a2) {
+        if (flag) {
             n = bnet_StringLength("true");
             s = "true";
         } else {
             n = bnet_StringLength("false");
             s = "false";
         }
-        FixedString_Append_008e0(a1, s, n);
+        FixedString_Append_008e0(self, s, n);
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

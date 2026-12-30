@@ -18,9 +18,9 @@ struct Struct_141281ae0_p {
 };
 static_assert(sizeof(Struct_141281ae0_p) == 0x10, "Struct_141281ae0_p layout");
 }
-extern "C" void* sub_141281ae0(void* a1) {
+extern "C" void* sub_141281ae0(void* holder /* src: GUESS (medium) */) {
     try {
-        Struct_141281ae0_p* p = (Struct_141281ae0_p*)a1;
+        Struct_141281ae0_p* p = (Struct_141281ae0_p*)holder;
         void* (*fn)(void*) = *(void* (**)(void*))((Struct_141281ae0_p_2*)p)->unk10;
         if (fn) {
             void* r = fn(p->unk08);

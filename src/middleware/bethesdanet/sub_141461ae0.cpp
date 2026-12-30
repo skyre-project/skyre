@@ -4,10 +4,10 @@
 extern "C" long long bnet_Subscription_Cancel(void* p);  // 141465bf0
 extern "C" char DAT_141b1c8d8[];
 
-extern "C" long long sub_141461ae0(void* a1) {
+extern "C" long long sub_141461ae0(void* self /* src: GUESS (high) */) {
     try {
-        *(void**)a1 = bnet_WebSocketJob_Interface_vftable;
-        return bnet_Subscription_Cancel(a1);
+        *(void**)self = bnet_WebSocketJob_Interface_vftable;
+        return bnet_Subscription_Cancel(self);
     } catch (...) {
         throw;
     }

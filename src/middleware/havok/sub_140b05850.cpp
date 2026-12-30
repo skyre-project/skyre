@@ -102,12 +102,12 @@ static_assert(sizeof(Struct_140b05850_a1) == 0xC8, "Struct_140b05850_a1 layout")
 
 extern "C" char vtbl_1419dd4b8[];
 
-extern "C" void hkbRagdollDriver_addAttachedRigidBody(char* a1, unsigned long long a2);  // 140ac8f70
+extern "C" void hkbRagdollDriver_addAttachedRigidBody(char* driver, unsigned long long rigidBody);  // 140ac8f70
 extern "C" void* hkbContext_getWorld(void* self);  // 140acae70
 extern "C" void* sub_140acaec0(void* self);
-extern "C" void hkbSharedEventQueue_Enqueue(char* a1, int* a2, char* sender, char* eventIdMap);  // 140acaf90
+extern "C" void hkbSharedEventQueue_Enqueue(char* a1, int* event, char* sender, char* eventIdMap);  // 140acaf90
 extern "C" Struct_140afc150* hkbAttachmentManager_attach(void* self, void* world, void* setup, char* targets);
-extern "C" __int64 hkpRigidBody_setMotionType(char* entity, int newMotionType, int a3, int a4);  // 140b4d3f0
+extern "C" __int64 hkpRigidBody_setMotionType(char* entity, int newMotionType, int extraFlag, int a4);  // 140b4d3f0
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* self, char* obj, int p3, int flag);  // 140b56fd0
 extern "C" __int64 hkpWorld_lock(__int64 self);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
@@ -146,12 +146,13 @@ struct EventInfo {
 
 }  // namespace
 
-extern "C" void sub_140b05850(Struct_140b05850_a1* a1, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
-    HkbHandle* hA = (HkbHandle*)a1->attacherHandle;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (medium) */, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+    HkbHandle* hA = (HkbHandle*)modifier->attacherHandle;
     if (!hA)
         return;
 
-    HkbHandle* hB = (HkbHandle*)a1->attacheeHandle;
+    HkbHandle* hB = (HkbHandle*)modifier->attacheeHandle;
     if (!hB)
         return;
 
@@ -161,7 +162,7 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* a1, hkbContext* context /* sr
     if (!hB->rigidBody && !hB->character)
         return;
 
-    Struct_140b05850_data* data = (Struct_140b05850_data*)a1->attachmentSetup;
+    Struct_140b05850_data* data = (Struct_140b05850_data*)modifier->attachmentSetup;
     uint8_t type = data->unk2C;
     if ((uint8_t)(type - 1) <= 1u) {
         if (!hA->rigidBody || !hB->rigidBody)
@@ -173,11 +174,11 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* a1, hkbContext* context /* sr
     }
 
     Struct_140b05850_rbB* rbB = (Struct_140b05850_rbB*)hB->rigidBody;
-    a1->attacheeRB = rbB;
+    modifier->attacheeRB = rbB;
     if (rbB) {
         __int64 rbBInner = rbB->unk10;
         if (!rbBInner) {
-            a1->attacheeRB = nullptr;
+            modifier->attacheeRB = nullptr;
             return;
         }
         Struct_140b05850_rbA* rbA = (Struct_140b05850_rbA*)hA->rigidBody;
@@ -186,18 +187,18 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* a1, hkbContext* context /* sr
 
         hkpWorld_lock(rbBInner);
 
-        if (((Struct_140b05850_unk90*)a1->attachmentSetup)->unk2C == 0) {
-            Struct_140b05850_body* body = (Struct_140b05850_body*)a1->attacheeRB;
+        if (((Struct_140b05850_unk90*)modifier->attachmentSetup)->unk2C == 0) {
+            Struct_140b05850_body* body = (Struct_140b05850_body*)modifier->attacheeRB;
             char motionType = body->unk160;
             if (motionType != 4 || body->unk4A != 1) {
-                a1->oldMotionType = motionType;
+                modifier->oldMotionType = motionType;
                 hkpRigidBody_setMotionType((char*)body, 4, 1, 0);
                 body->unk4A = 1;
             }
         }
 
-        HkbHandle* hB2 = (HkbHandle*)a1->attacheeHandle;
-        Struct_140b05850_body* body = (Struct_140b05850_body*)a1->attacheeRB;
+        HkbHandle* hB2 = (HkbHandle*)modifier->attacheeHandle;
+        Struct_140b05850_body* body = (Struct_140b05850_body*)modifier->attacheeRB;
         Struct_140b05850_chB* chB = hB2->character;
         if (chB) {
             char* driver = chB->unk30;
@@ -205,11 +206,11 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* a1, hkbContext* context /* sr
                 hkbRagdollDriver_addAttachedRigidBody(driver, (unsigned long long)body);
         }
 
-        uint32_t filterInfo = a1->attacheeLayer;
+        uint32_t filterInfo = modifier->attacheeLayer;
         uint32_t oldFilter = body->unk4C;
-        a1->oldFilterInfo = oldFilter;
+        modifier->oldFilterInfo = oldFilter;
         if (filterInfo == 0xFFFFFFFF) {
-            HkbHandle* hA2 = (HkbHandle*)a1->attacherHandle;
+            HkbHandle* hA2 = (HkbHandle*)modifier->attacherHandle;
             hkpEntity* rbA2 = (hkpEntity*)hA2->rigidBody;
             if (rbA2) {
                 uint32_t aFilter = rbA2->collidable.broadPhaseHandle.collisionFilterInfo;
@@ -224,28 +225,28 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* a1, hkbContext* context /* sr
 
         char* world = (char*)hkbContext_getWorld(context);
         hkpWorld_updateCollisionFilterOnEntity(world, (char*)body, 0, 1);
-        hkpWorld_unlock(((Struct_140b05850_unkB0*)a1->attacheeRB)->unk10);
+        hkpWorld_unlock(((Struct_140b05850_unkB0*)modifier->attacheeRB)->unk10);
     }
 
-    HkbHandle* srcA = (HkbHandle*)a1->attacherHandle;
-    void* cData = a1->attachmentSetup;
+    HkbHandle* srcA = (HkbHandle*)modifier->attacherHandle;
+    void* cData = modifier->attachmentSetup;
     HkbHandle handles[2];
     handles[0].copyFrom(srcA);
-    HkbHandle* srcB = (HkbHandle*)a1->attacheeHandle;
+    HkbHandle* srcB = (HkbHandle*)modifier->attacheeHandle;
     handles[1].copyFrom(srcB);
 
-    void* arg2 = hkbContext_getWorld(context);
-    void* arg1 = sub_140acaec0(context);
-    Struct_140afc150* inst = hkbAttachmentManager_attach(arg1, arg2, cData, (char*)handles);
-    a1->attachment = inst;
+    void* worldPtr = hkbContext_getWorld(context);
+    void* attachMgr = sub_140acaec0(context);
+    Struct_140afc150* inst = hkbAttachmentManager_attach(attachMgr, worldPtr, cData, (char*)handles);
+    modifier->attachment = inst;
 
     hkbBehaviorGraph* ctxSub = context->behavior;
     char* ptr58 = (char*)inst->unk58;
     char* symTab = (char*)ctxSub->eventIDMap.unk00;
 
-    int evId1 = a1->unk60;
+    int evId1 = modifier->unk60;
     if (evId1 != -1 && ptr58) {
-        void* payload1 = a1->unk68;
+        void* payload1 = modifier->unk68;
         EventInfo ev;
         ev.id = evId1;
         ev.payload = payload1;
@@ -253,10 +254,10 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* a1, hkbContext* context /* sr
         hkbSharedEventQueue_Enqueue((char*)context, &ev.id, ptr58, symTab);
     }
 
-    int evId2 = a1->unk50;
+    int evId2 = modifier->unk50;
     char* ptr28 = (char*)inst->unk28;
     if (evId2 != -1 && ptr28) {
-        void* payload2 = a1->unk58;
+        void* payload2 = modifier->unk58;
         EventInfo ev;
         ev.id = evId2;
         ev.payload = payload2;

@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140abefa0_v) == 0x2C8, "Struct_140abefa0_v layout");
 
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" long long sub_140abefa0(unsigned int a1) {
+extern "C" long long sub_140abefa0(unsigned int size /* src: GUESS (high) */) {
     Struct_140abefa0_v* v = (Struct_140abefa0_v*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     char* obj = v->unk2C0;
-    return (*(long long (**)(void*, unsigned int))(*(char**)obj + 8))(obj, a1);
+    return (*(long long (**)(void*, unsigned int))(*(char**)obj + 8))(obj, size);
 }

@@ -10,20 +10,20 @@ extern "C" char DAT_141867d68[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140408b50(hkpCdBodyPairCollector* a1, char a2) {
+extern "C" void* sub_140408b50(hkpCdBodyPairCollector* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
     try {
-        *(char**)a1 = hkpCdBodyPairCollector_vftable;
-        if (a2 & 1) {
-            if (!(a2 & 4)) {
+        *(char**)self = hkpCdBodyPairCollector_vftable;
+        if (deleteFlags & 1) {
+            if (!(deleteFlags & 4)) {
                 hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 hkMemoryAllocator* o = v->heap;
-                o->blockFree(a1, 0x10);
+                o->blockFree(self, 0x10);
             } else {
-                ((void (*)(void*, int))crt_global_delete)(a1, 0x10);
+                ((void (*)(void*, int))crt_global_delete)(self, 0x10);
             }
         }
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

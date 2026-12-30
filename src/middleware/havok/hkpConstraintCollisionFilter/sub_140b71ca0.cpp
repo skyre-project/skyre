@@ -6,8 +6,8 @@
 extern "C" void hkpWorld_queueOperation(char* a);  // 140b5c280
 extern "C" __int64 hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(char* a, void* b, int c);  // 140b71d00
 
-extern "C" __int64 sub_140b71ca0(char* a1, hkpConstraintRepairedEvent* a2) {
-    if (a2->world->criticalOperationsLockCount != 0) {
+extern "C" __int64 sub_140b71ca0(char* subobject /* src: GUESS (medium) */, hkpConstraintRepairedEvent* event /* src: GUESS (medium) */) {
+    if (event->world->criticalOperationsLockCount != 0) {
         struct Msg {
             char tag;
             char pad[7];
@@ -16,10 +16,10 @@ extern "C" __int64 sub_140b71ca0(char* a1, hkpConstraintRepairedEvent* a2) {
             char flag;
         } m;
         m.tag = 0x24;
-        m.self = a1 - 0x60;
-        m.data = a2->constraintInstance;
+        m.self = subobject - 0x60;
+        m.data = event->constraintInstance;
         m.flag = 0;
-        return ((__int64 (*)(char*, void*))hkpWorld_queueOperation)((char*)a2->world, &m);
+        return ((__int64 (*)(char*, void*))hkpWorld_queueOperation)((char*)event->world, &m);
     }
-    return hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(a1 - 0x60, a2->constraintInstance, 0);
+    return hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(subobject - 0x60, event->constraintInstance, 0);
 }

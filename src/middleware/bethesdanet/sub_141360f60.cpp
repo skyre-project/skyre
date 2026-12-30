@@ -8,16 +8,17 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" char DAT_141af6960[];
 
-extern "C" void sub_141360f60(Struct_14134b620* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141360f60(Struct_14134b620* self /* src: GUESS (medium) */) {
     try {
-        a1->unk00 = bnet_Mods_DownloadCollectionRequest_Base_vftable;
-        void (*v2)(void*) = *(void (**)(void*))(&a1->unk23030);
-        if (v2)
-            v2(a1->unk23028);
-        a1->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&a1->unk21FB8);
+        self->unk00 = bnet_Mods_DownloadCollectionRequest_Base_vftable;
+        void (*releaseFn)(void*) = *(void (**)(void*))(&self->unk23030);
+        if (releaseFn)
+            releaseFn(self->unk23028);
+        self->unk23028 = 0;
+        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
     } catch (...) {
         throw;
     }
-    bnet_Request_dtor_283c0((char*)a1);
+    bnet_Request_dtor_283c0((char*)self);
 }

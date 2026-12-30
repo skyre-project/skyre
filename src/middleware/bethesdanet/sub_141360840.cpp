@@ -18,23 +18,23 @@ extern "C" void sub_141361000(void*);
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141360840(Struct_141360840_a1* a1) {
+extern "C" void* sub_141360840(Struct_141360840_a1* self /* src: GUESS (medium) */) {
     try {
         void* result = 0;
-        if (!a1)
+        if (!self)
             return 0;
-        sub_141361000(&a1->unk48);
-        if (((void**)a1)[0]) {
+        sub_141361000(&self->unk48);
+        if (((void**)self)[0]) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                ((hook_fn)g_bnet_ModDetails_dtor_ptr)(((void**)a1)[0]);
+                ((hook_fn)g_bnet_ModDetails_dtor_ptr)(((void**)self)[0]);
             result = 0;
-            ((void**)a1)[0] = 0;
-            ((void**)a1)[1] = 0;
-            ((void**)a1)[2] = 0;
+            ((void**)self)[0] = 0;
+            ((void**)self)[1] = 0;
+            ((void**)self)[2] = 0;
         }
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                return ((hook_fn)g_bnet_ModDetails_dtor_ptr)(a1);
+                return ((hook_fn)g_bnet_ModDetails_dtor_ptr)(self);
         }
         return result;
     } catch (...) {

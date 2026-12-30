@@ -41,43 +41,44 @@ extern "C" char DAT_141a27a18[];
 extern "C" char DAT_141a27a38[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d06990(GFxResourceLib* self, bool a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140d06990(GFxResourceLib* self, bool debugFlag /* src: GUESS (medium) */) {
     *(void* volatile*)self = GRefCountImplCore_vftable;
     self->RefCount = 1;
     *(void**)self = GFxResourceLib_vftable;
     self->PinSet = 0;
-    ((char*)self)[0x20] = a2;
+    ((char*)self)[0x20] = debugFlag;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
-    Struct_140d06990_v4* v4 = (Struct_140d06990_v4*)mm->vtbl->Alloc_A(mm, 0x50, 0);
-    if (v4) {
-        v4->unk00 = GRefCountImplCore_vftable;
-        v4->unk08 = 1;
-        v4->unk00 = GFxResourceWeakLib_vftable;
-        GLock_ctor(&v4->unk18, 0);
-        v4->unk40 = 0;
-        v4->unk48 = 0;
-        v4->unk10 = self;
-        unsigned v5 = 0x1004;
+    Struct_140d06990_v4* weakLibNode = (Struct_140d06990_v4*)mm->vtbl->Alloc_A(mm, 0x50, 0);
+    if (weakLibNode) {
+        weakLibNode->unk00 = GRefCountImplCore_vftable;
+        weakLibNode->unk08 = 1;
+        weakLibNode->unk00 = GFxResourceWeakLib_vftable;
+        GLock_ctor(&weakLibNode->unk18, 0);
+        weakLibNode->unk40 = 0;
+        weakLibNode->unk48 = 0;
+        weakLibNode->unk10 = self;
+        unsigned imageFlags = 0x1004;
         if (((char*)self)[0x20] == 0)
-            v5 = 4;
+            imageFlags = 4;
         struct Args {
             unsigned v;
             unsigned long long r[7];
         } args;
         args.r[6] = 0;
         args.r[0] = 0x40;
-        args.v = v5;
+        args.v = imageFlags;
         args.r[1] = 0x1000;
         args.r[2] = 0;
         args.r[3] = -1;
         args.r[4] = 0;
         args.r[5] = 7;
         void* img = GMemory_pGlobalHeap->vtbl->CreateHeap(GMemory_pGlobalHeap, str_ResourceLibImages, &args);
-        void* old = v4->unk48;
+        void* old = weakLibNode->unk48;
         if (old)
             (*(void (**)(void*))(*(char**)old + 0x40))(old);
-        v4->unk48 = img;
-        self->pWeakLib = (GFxResourceWeakLib*)v4;
+        weakLibNode->unk48 = img;
+        self->pWeakLib = (GFxResourceWeakLib*)weakLibNode;
     } else {
         self->pWeakLib = 0;
     }

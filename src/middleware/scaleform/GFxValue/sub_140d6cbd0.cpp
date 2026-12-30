@@ -17,14 +17,15 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" unsigned long long GArrayData_Resize_6d620(void* a, long long idx);  // 140d6d620
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned __int64 sub_140d6cbd0(Struct_140d6cbd0_a1* self) {
     unsigned long long result = self->unk78;
     if (result) {
         void** unk70 = (void**)self->unk70;
-        void* v4 = unk70[0];
-        if (v4) {
-            GASValue_dtor((char*)v4);
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v4);
+        void* firstElement = unk70[0];
+        if (firstElement) {
+            GASValue_dtor((char*)firstElement);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, firstElement);
             result = self->unk78;
             unk70 = (void**)self->unk70;
         }

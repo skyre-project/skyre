@@ -77,17 +77,17 @@ extern "C" void sub_1410196f0(unsigned triangleCount /* src: GUESS (high) */,
         float tz = ((secondPosition[2] - firstPosition[2]) * deltaVThird) - ((thirdPosition[2] - firstPosition[2]) * deltaVSecond);  // src: GUESS (medium) (triangle tangent z)
         tz = tz * r;
         float* firstAccum = acc + 3 * firstVertex;  // src: GUESS (medium) (accumulator for corner 0)
-        float* a1p = acc + 3 * i1;  // src: GUESS (medium) (accumulator for corner 1)
-        float* a2p = acc + 3 * thirdVertex;  // src: GUESS (medium) (accumulator for corner 2)
+        float* secondAccum = acc + 3 * i1;  // src: GUESS (medium) (accumulator for corner 1)
+        float* thirdAccum = acc + 3 * thirdVertex;  // src: GUESS (medium) (accumulator for corner 2)
         firstAccum[0] = tx + firstAccum[0];
         firstAccum[1] = ty + firstAccum[1];
         firstAccum[2] = tz + firstAccum[2];
-        a1p[0] = tx + a1p[0];
-        a1p[1] = ty + a1p[1];
-        a1p[2] = tz + a1p[2];
-        a2p[0] = tx + a2p[0];
-        a2p[1] = ty + a2p[1];
-        a2p[2] = tz + a2p[2];
+        secondAccum[0] = tx + secondAccum[0];
+        secondAccum[1] = ty + secondAccum[1];
+        secondAccum[2] = tz + secondAccum[2];
+        thirdAccum[0] = tx + thirdAccum[0];
+        thirdAccum[1] = ty + thirdAccum[1];
+        thirdAccum[2] = tz + thirdAccum[2];
     }
 
     if (vertexCount) {

@@ -33,11 +33,11 @@ static_assert(sizeof(Struct_140ba5a40_a2) == 0x38, "Struct_140ba5a40_a2 layout")
 extern "C" void* hkAgentNnMachine_FindAgent(char* a, char* b);  // 140c07010
 extern "C" void hkpWorldAgentUtil_removeAgentAndItsToiEvents(char* self);  // 140b7eff0
 
-extern "C" long long sub_140ba5a40(void* a1, Struct_140ba5a40_a2* a2) {
-    char* obj = (char*)a2->unk18;
+extern "C" long long sub_140ba5a40(void* a1, Struct_140ba5a40_a2* pairRec /* src: GUESS (medium) */) {
+    char* obj = (char*)pairRec->unk18;
     int r = (*(int (**)(void*))(*(char**)obj + 0x58))(obj);
     if (r != 0xB) {
-        void* p = hkAgentNnMachine_FindAgent((char*)&a2->unk28->unk20, (char*)&a2->unk30->unk20);
+        void* p = hkAgentNnMachine_FindAgent((char*)&pairRec->unk28->unk20, (char*)&pairRec->unk30->unk20);
         if (p)
             return ((long long (*)(void*))hkpWorldAgentUtil_removeAgentAndItsToiEvents)(p);
         return 0;

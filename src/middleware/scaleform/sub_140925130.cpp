@@ -48,9 +48,9 @@ __forceinline void ReleaseItem(Item* p) {
 }
 }  // namespace
 
-extern "C" unsigned int sub_140925130(EquipSlots* a1, Item** a2) {
+extern "C" unsigned int sub_140925130(EquipSlots* equipSlots /* src: GUESS (low) */, Item** itemRef /* src: GUESS (low) */) {
     unsigned int result = 0x40;
-    Item* item = *a2;
+    Item* item = *itemRef;
     if (!item) {
         return result;
     }
@@ -61,7 +61,7 @@ extern "C" unsigned int sub_140925130(EquipSlots* a1, Item** a2) {
     }
 
     if (itemType == 0x10 || itemType == 0x20) {
-        EquipArray* arr = &a1->arr;
+        EquipArray* arr = &equipSlots->arr;
         unsigned int foundIdx = 0xFFFFFFFF;
         unsigned int count = arr->size;
         unsigned int j = 0;
@@ -84,7 +84,7 @@ extern "C" unsigned int sub_140925130(EquipSlots* a1, Item** a2) {
                 ReleaseItem(arr->data[foundIdx]);
                 BSTArrayBase_MoveItems(&arr->size, (char*)arr->data, foundIdx, arr->size - moveCount, moveCount, 8);
                 arr->size += 0xFFFFFFFF;
-                (*a2)->equipped = 0;
+                (*itemRef)->equipped = 0;
                 goto COMPUTE_MASK;
             }
         }
@@ -98,18 +98,18 @@ extern "C" unsigned int sub_140925130(EquipSlots* a1, Item** a2) {
                 if (t != itemType)
                     break;
             }
-            if (sameType || a1->mainSlot) {
-                unsigned int curSize = a1->arr.size;
-                if (curSize && curSize >= a1->maxArr) {
+            if (sameType || equipSlots->mainSlot) {
+                unsigned int curSize = equipSlots->arr.size;
+                if (curSize && curSize >= equipSlots->maxArr) {
                     arr->data[count - 1]->equipped = 0;
                     ReleaseItem(arr->data[arr->size - 1]);
                     --arr->size;
                 }
             } else {
-                ClearList((char*)a1);
+                ClearList((char*)equipSlots);
             }
 
-            Item* toAdd = *a2;
+            Item* toAdd = *itemRef;
             {
                 IAllocatorFunctor functor;
                 functor.vtbl = vtbl_1417e16e8;
@@ -122,48 +122,48 @@ extern "C" unsigned int sub_140925130(EquipSlots* a1, Item** a2) {
                     }
                 }
             }
-            (*a2)->equipped = 1;
+            (*itemRef)->equipped = 1;
         }
         goto COMPUTE_MASK;
     }
 
     if (itemType == 0x40) {
-        Item* curAmmo = a1->ammoSlot;
+        Item* curAmmo = equipSlots->ammoSlot;
         if (curAmmo) {
             curAmmo->equipped = 0;
-            item = *a2;
-            curAmmo = a1->ammoSlot;
+            item = *itemRef;
+            curAmmo = equipSlots->ammoSlot;
         }
         Item* nextAmmo = (item != curAmmo) ? item : nullptr;
-        BSTSmartPointer_MenuItemData_Set((void**)&a1->ammoSlot, nextAmmo);
-        if (a1->ammoSlot) {
-            a1->ammoSlot->equipped = 1;
+        BSTSmartPointer_MenuItemData_Set((void**)&equipSlots->ammoSlot, nextAmmo);
+        if (equipSlots->ammoSlot) {
+            equipSlots->ammoSlot->equipped = 1;
         }
     } else {
     SET_MAIN_SLOT:
-        Item* curMain = a1->mainSlot;
+        Item* curMain = equipSlots->mainSlot;
         if (curMain) {
             curMain->equipped = 0;
-            item = *a2;
-            curMain = a1->mainSlot;
+            item = *itemRef;
+            curMain = equipSlots->mainSlot;
         }
         Item* nextMain = (item != curMain) ? item : nullptr;
         if (nextMain != curMain) {
             if (nextMain) {
                 _InterlockedIncrement(&nextMain->refCount);
             }
-            a1->mainSlot = nextMain;
+            equipSlots->mainSlot = nextMain;
             ReleaseItem(curMain);
         }
-        if (!a1->mainSlot) {
+        if (!equipSlots->mainSlot) {
             goto CHECK_ARR;
         }
-        a1->mainSlot->equipped = 1;
+        equipSlots->mainSlot->equipped = 1;
     }
 
 COMPUTE_MASK:
-    if (a1->mainSlot) {
-        unsigned int mainType = a1->mainSlot->type;
+    if (equipSlots->mainSlot) {
+        unsigned int mainType = equipSlots->mainSlot->type;
         if (mainType == 1) {
             result = 0x51;
         } else if (mainType == 4) {
@@ -172,9 +172,9 @@ COMPUTE_MASK:
     }
 
 CHECK_ARR:
-    unsigned int arrSize = a1->arr.size;
+    unsigned int arrSize = equipSlots->arr.size;
     if (arrSize) {
-        unsigned int firstType = a1->arr.data[0]->type;
+        unsigned int firstType = equipSlots->arr.data[0]->type;
         if (firstType == 0x10) {
             result |= 0x11;
         } else if (firstType == 0x20) {
@@ -183,7 +183,7 @@ CHECK_ARR:
     }
 
     unsigned int prevResult = result;
-    if (a1->mainSlot) {
+    if (equipSlots->mainSlot) {
         result |= 0x5;
         if (arrSize) {
             result = prevResult;

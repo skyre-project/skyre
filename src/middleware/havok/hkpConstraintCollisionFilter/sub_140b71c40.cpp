@@ -31,15 +31,15 @@ struct Msg {
     unsigned char f;
 };
 }
-extern "C" __int64 sub_140b71c40(char* a1, hkpConstraintBrokenEvent* a2, __int64 a3) {
-    hkpWorld* obj = a2->world;
+extern "C" __int64 sub_140b71c40(char* subobject /* src: GUESS (medium) */, hkpConstraintBrokenEvent* event /* src: GUESS (medium) */, __int64 a3) {
+    hkpWorld* obj = event->world;
     if (obj->criticalOperationsLockCount != 0) {
         Msg m;
         m.tag = 0x24;
-        m.p = a1 - 0x60;
-        m.v = (long long)a2->constraintInstance;
+        m.p = subobject - 0x60;
+        m.v = (long long)event->constraintInstance;
         m.f = 1;
         return ((__int64 (*)(char*, void*))hkpWorld_queueOperation)((char*)obj, &m);
     }
-    return hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(a1 - 0x60, (long long)a2->constraintInstance, true);
+    return hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(subobject - 0x60, (long long)event->constraintInstance, true);
 }

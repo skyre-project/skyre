@@ -39,6 +39,7 @@ __forceinline void traceRec(void* name) {
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140b6b650(hkpWorld* self, hkStepInfo* arg) {
     for (long long i = self->worldPostIntegrateListeners.size - 1; i >= 0; --i) {
         if (((void**)self->worldPostIntegrateListeners.data)[i]) {
@@ -48,20 +49,20 @@ extern "C" void sub_140b6b650(hkpWorld* self, hkStepInfo* arg) {
             traceRec(str_Et);
         }
     }
-    int v12 = self->worldPostIntegrateListeners.size - 1;
-    for (long long j = v12; j >= 0; --j) {
+    int tailIdx = self->worldPostIntegrateListeners.size - 1;
+    for (long long j = tailIdx; j >= 0; --j) {
         void** p = (void**)(self->worldPostIntegrateListeners.data) + j;
         if (*p == 0) {
-            int v16 = 8 * (--self->worldPostIntegrateListeners.size - v12);
-            if (v16 > 0) {
-                unsigned long long v17 = ((unsigned)(v16 - 1) >> 3) + 1;
+            int moveBytes = 8 * (--self->worldPostIntegrateListeners.size - tailIdx);
+            if (moveBytes > 0) {
+                unsigned long long moveCount = ((unsigned)(moveBytes - 1) >> 3) + 1;
                 do {
                     *p = p[1];
                     p++;
-                    --v17;
-                } while (v17);
+                    --moveCount;
+                } while (moveCount);
             }
         }
-        --v12;
+        --tailIdx;
     }
 }

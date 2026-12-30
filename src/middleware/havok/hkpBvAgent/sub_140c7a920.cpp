@@ -151,6 +151,7 @@ struct alignas(16) Coll {
 static_assert(sizeof(Coll) == 0x40, "hkpSimpleClosestContactCollector");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140c7a920(Struct_140c7a920_a1* bodyA, void** bodyB, void** input, void* collector, void* startCollector) {
     Struct_140c7a920_value* value = (Struct_140c7a920_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7a920_v10* unk08 = (Struct_140c7a920_v10*)value->unk08;
@@ -204,13 +205,13 @@ extern "C" void** sub_140c7a920(Struct_140c7a920_a1* bodyA, void** bodyB, void**
         f2(&unk20, bodyB, input, collector, startCollector);
     }
     Struct_140c7a920_result* result = (Struct_140c7a920_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c7a920_result* v22 = result;
+    Struct_140c7a920_result* resultPtr = result;
     Struct_140c7a920_v23* object = (Struct_140c7a920_v23*)result->unk08;
     if ((unsigned long long)object < result->unk18) {
         object->unk00 = str_lt;
         result = (Struct_140c7a920_result*)__rdtsc();
         object->unk08 = (unsigned int)(unsigned long long)result;
-        v22->unk08 = (unsigned long long)&object->unk10;
+        resultPtr->unk08 = (unsigned long long)&object->unk10;
     }
     return (void**)result;
 }

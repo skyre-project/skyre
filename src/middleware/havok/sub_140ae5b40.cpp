@@ -16,14 +16,15 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140ae5b40() {
     volatile Tmp t;
-    char v1[48];
+    char scratch[48];
     t.b = 0x80000000u;
     t.q = 0;
     t.a = 0;
     t.c = 0;
     t.vt = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0(v1);
+    hkStringPtr_ctor_a77c0(scratch);
     return (void**)hkbAttributeModifier_vftable;
 }

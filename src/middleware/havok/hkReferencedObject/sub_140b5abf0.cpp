@@ -14,10 +14,11 @@ static_assert(sizeof(Struct_140b5abf0_self) == 0x298, "Struct_140b5abf0_self lay
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140b5abf0(hkpWorld* self, hkpBroadPhaseBorder* val) {
-    hkpBroadPhaseBorder* v4 = self->broadPhaseBorder;
-    if (v4) {
-        v4->deactivate();
+    hkpBroadPhaseBorder* oldBorder = self->broadPhaseBorder;
+    if (oldBorder) {
+        oldBorder->deactivate();
         hkReferencedObject_RemoveReference((RefObj*)self->broadPhaseBorder);
     }
     self->broadPhaseBorder = val;

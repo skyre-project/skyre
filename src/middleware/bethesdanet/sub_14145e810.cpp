@@ -4,9 +4,9 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141b1d878[];
 
-extern "C" void** sub_14145e810(void** a1) {
+extern "C" void** sub_14145e810(void** callback /* src: GUESS (medium) */) {
     void** r = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     r[0] = bnet_std_Functional_IsFrameHeaderComplete_vftable;
-    r[1] = *a1;
+    r[1] = *callback;
     return r;
 }

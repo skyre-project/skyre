@@ -82,9 +82,9 @@ struct hkpCompressedMeshShape : public hkpShapeCollection {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* ctor(int bitsPerIndex, float radius); // sub_1410e55b0
-    SKD_METHOD unsigned int GetNextKey(unsigned int a2); // sub_1410e5720
+    SKD_METHOD unsigned int GetNextKey(unsigned int fromKey /* src: GUESS (high) */); // sub_1410e5720
     SKD_METHOD void* GetChildShape(unsigned int key, void* buffer); // sub_1410e5950
-    SKD_METHOD unsigned int GetCollisionFilterInfo(long long a2); // sub_1410e5f50
+    SKD_METHOD unsigned int GetCollisionFilterInfo(long long key /* src: GUESS (high) */); // sub_1410e5f50
 };
 
 static_assert(sizeof(hkpCompressedMeshShape) == 0x130, "hkpCompressedMeshShape layout");

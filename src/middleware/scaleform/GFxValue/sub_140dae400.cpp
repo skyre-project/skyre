@@ -42,12 +42,13 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" char DAT_143276690[];
 extern "C" char DAT_1432766b0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dae400(GASFnCall* fnCall) {
     char* r = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
-    char* v2 = (*(char* (**)(char*, int))(*(char**)r + 0x50))(r, 0x68);
+    char* pointMemory = (*(char* (**)(char*, int))(*(char**)r + 0x50))(r, 0x68);
     GVClass_141a327d8* pointObject;
-    if (v2)
-        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(v2, (char*)fnCall->Env);
+    if (pointMemory)
+        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
     else
         pointObject = 0;
 
@@ -73,20 +74,20 @@ extern "C" void sub_140dae400(GASFnCall* fnCall) {
             &propertyFlags);
     } else {
         char buffer[32];
-        char v16[32];
-        double v15[2];
-        char* v4 = GASFnCall_Arg((char*)fnCall, 0);
-        GASValue_ctor_0b700(buffer, v4);
+        char angleValue[32];
+        double polarCoordinates[2];
+        char* lengthArg = GASFnCall_Arg((char*)fnCall, 0);
+        GASValue_ctor_0b700(buffer, lengthArg);
         char* angleArgument = GASFnCall_Arg((char*)fnCall, 1);
-        GASValue_ctor_0b700(v16, angleArgument);
+        GASValue_ctor_0b700(angleValue, angleArgument);
         double length = GASValue_ToNumber((Val*)buffer, (char*)fnCall->Env);
-        double angle = GASValue_ToNumber((Val*)v16, (char*)fnCall->Env);
-        v15[0] = cos(angle) * length;
+        double angle = GASValue_ToNumber((Val*)angleValue, (char*)fnCall->Env);
+        polarCoordinates[0] = cos(angle) * length;
         double sine = sin(angle);
         char* environment = (char*)fnCall->Env;
-        v15[1] = sine * length;
-        GASPointObject_SetProperties_af960((char*)pointObject, environment, v15);
-        GASValue_dtor(v16);
+        polarCoordinates[1] = sine * length;
+        GASPointObject_SetProperties_af960((char*)pointObject, environment, polarCoordinates);
+        GASValue_dtor(angleValue);
         GASValue_dtor(buffer);
     }
 

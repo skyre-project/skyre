@@ -15,20 +15,21 @@ static_assert(sizeof(Struct_140afc0d0_a1) == 0x10, "Struct_140afc0d0_a1 layout")
 extern "C" long long hkbAttachmentManager_detach(void* self, void*, void* item);  // 140afc2a0
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140afc0d0(Struct_140afc0d0_a1* a1) {
-    long long result = (unsigned int)(a1->unk08 - 1);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140afc0d0(Struct_140afc0d0_a1* self /* src: GUESS (high) */) {
+    long long result = (unsigned int)(self->unk08 - 1);
     long long i = (int)result;
     while (i >= 0) {
-        result = hkbAttachmentManager_detach(a1, 0, ((void**)a1->attachments)[i]);
+        result = hkbAttachmentManager_detach(self, 0, ((void**)self->attachments)[i]);
         i--;
     }
-    int v4 = a1->unk0C;
-    a1->unk08 = 0;
-    if (v4 >= 0) {
+    int capacity = self->unk0C;
+    self->unk08 = 0;
+    if (capacity >= 0) {
         hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)(obj, a1->attachments, (v4 & 0x3fffffff) << 3);
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)(obj, self->attachments, (capacity & 0x3fffffff) << 3);
     }
-    a1->unk0C = 0x80000000u;
-    a1->attachments = 0;
+    self->unk0C = 0x80000000u;
+    self->attachments = 0;
     return result;
 }

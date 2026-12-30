@@ -8,16 +8,16 @@ extern "C" char DAT_141a98bc8[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" void** sub_14112b650(hkpMoppDefaultAssembler* a1) {
-    (*(void**)a1) = hkpMoppDefaultAssembler_vftable;
-    int v = a1->unk6C;
-    a1->unk68 = 0;
+extern "C" void** sub_14112b650(hkpMoppDefaultAssembler* self /* src: GUESS (high) */) {
+    (*(void**)self) = hkpMoppDefaultAssembler_vftable;
+    int v = self->unk6C;
+    self->unk68 = 0;
     if (v >= 0) {
         unsigned n = (unsigned)(v & 0x3fffffff) << 5;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk60, n);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk60, n);
     }
-    a1->unk60 = 0;
-    a1->unk6C = 0x80000000u;
-    (*(void**)a1) = hkBaseObject_vftable;
+    self->unk60 = 0;
+    self->unk6C = 0x80000000u;
+    (*(void**)self) = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

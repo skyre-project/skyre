@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140113c00_v7) == 0x30, "Struct_140113c00_v7 layout")
 }
 extern "C" char* DAT_14369ad38;
 extern "C" char* StringInternMap_CreateNode(void* a, void* b, long long** c);  // 140116010
-extern "C" void** MapU64_InsertHint(void* a1, void** out, char* where, unsigned long long* key, char* nn);  // 140116050
+extern "C" void** MapU64_InsertHint(void* treeRoot, void** out, char* where, unsigned long long* key, char* nn);  // 140116050
 extern "C" char* sub_140113c00(void* map /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */) {
     Struct_140113c00_v2* object = (Struct_140113c00_v2*)g_pNode_3;
     Struct_140113c00_v3* unk08 = (Struct_140113c00_v3*)object->unk08;

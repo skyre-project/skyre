@@ -37,11 +37,11 @@ struct Struct_140ac10e0_a1 {
 };
 static_assert(sizeof(Struct_140ac10e0_a1) == 0x10, "Struct_140ac10e0_a1 layout");
 }
-extern "C" long long sub_140ac10e0(Struct_140ac10e0_a1* a1) {
+extern "C" long long sub_140ac10e0(Struct_140ac10e0_a1* pairs /* src: GUESS (medium) */) {
     long long r8 = 0, r10 = 0, rdi = 0, rcx = 0;
-    long long r11 = a1->unk08;
+    long long r11 = pairs->unk08;
     if (r11 >= 2) {
-        void** rdx = (void**)a1->unk00;
+        void** rdx = (void**)pairs->unk00;
         unsigned long long r9 = ((unsigned long long)(r11 - 2) >> 1) + 1;
         rcx = 2 * r9;
         do {
@@ -54,6 +54,6 @@ extern "C" long long sub_140ac10e0(Struct_140ac10e0_a1* a1) {
         } while (r9);
     }
     if (rcx < r11)
-        rdi = ((Struct_140ac10e0_rcx*)(((char**)a1->unk00)[rcx]))->unk08;
+        rdi = ((Struct_140ac10e0_rcx*)(((char**)pairs->unk00)[rcx]))->unk08;
     return rdi + r10 + r8;
 }

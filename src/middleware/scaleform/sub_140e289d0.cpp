@@ -66,42 +66,43 @@ struct Block56 {
 };
 }
 
-extern "C" void* sub_140e289d0(GVClass_141a3e7f0* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140e289d0(GVClass_141a3e7f0* shape /* src: GUESS (medium) */) {
     int stat = 2;
     GMemoryHeap* heap = GMemory_pGlobalHeap;
-    Struct_140e289d0_v2* v2 = (Struct_140e289d0_v2*)(char*)heap->vtbl->AllocAutoHeap_E(heap, a1, 0x98, &stat);
-    if (!v2)
+    Struct_140e289d0_v2* edgesIter = (Struct_140e289d0_v2*)(char*)heap->vtbl->AllocAutoHeap_E(heap, shape, 0x98, &stat);
+    if (!edgesIter)
         return 0;
 
-    v2->unk00 = vtbl_1418ef390;
-    v2->unk00 = DAT_141a3eb88;
-    v2->unk08 = 1;
-    v2->unk10 = a1;
-    v2->unk18 = a1->unk58;
-    (*(Block24*)&v2->unk20) = *(const Block24*)&a1->unk58;
-    v2->unk38 = 0;
-    v2->unk3C = a1->unk60;
+    edgesIter->unk00 = vtbl_1418ef390;
+    edgesIter->unk00 = DAT_141a3eb88;
+    edgesIter->unk08 = 1;
+    edgesIter->unk10 = shape;
+    edgesIter->unk18 = shape->unk58;
+    (*(Block24*)&edgesIter->unk20) = *(const Block24*)&shape->unk58;
+    edgesIter->unk38 = 0;
+    edgesIter->unk3C = shape->unk60;
 
     float s;
-    if ((a1->unk38 & 2) != 0)
+    if ((shape->unk38 & 2) != 0)
         s = kFloat_0p05;
     else
         s = kFloat_1_copy10;
-    v2->unk40 = s;
+    edgesIter->unk40 = s;
 
-    v2->unk48 = 0;
-    v2->unk54 = 0;
+    edgesIter->unk48 = 0;
+    edgesIter->unk54 = 0;
 
-    if (v2->unk38 < v2->unk3C) {
-        v2->unk80 = 0;
-        sub_140e28f50(&v2->unk10, &v2->unk8C, &v2->unk90, &v2->unk94);
+    if (edgesIter->unk38 < edgesIter->unk3C) {
+        edgesIter->unk80 = 0;
+        sub_140e28f50(&edgesIter->unk10, &edgesIter->unk8C, &edgesIter->unk90, &edgesIter->unk94);
         Block56 tmp;
-        GFxPathData_EdgesIterator_ctor(&tmp, &v2->unk10);
-        *(Block56*)((Struct_140e289d0_v2_2*)v2)->unk48 = tmp;
-        v2->unk84 = (float)v2->unk58 * v2->unk78;
-        v2->unk88 = (float)v2->unk5C * v2->unk78;
+        GFxPathData_EdgesIterator_ctor(&tmp, &edgesIter->unk10);
+        *(Block56*)((Struct_140e289d0_v2_2*)edgesIter)->unk48 = tmp;
+        edgesIter->unk84 = (float)edgesIter->unk58 * edgesIter->unk78;
+        edgesIter->unk88 = (float)edgesIter->unk5C * edgesIter->unk78;
     } else {
-        v2->unk80 = 4;
+        edgesIter->unk80 = 4;
     }
-    return v2;
+    return edgesIter;
 }

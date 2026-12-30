@@ -39,25 +39,26 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" __int64 sub_140d120c0(__int64* a1) {
-    Struct_140d120c0_result* result = (Struct_140d120c0_result*)(*a1);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140d120c0(__int64* tableRef /* src: GUESS (high) */) {
+    Struct_140d120c0_result* result = (Struct_140d120c0_result*)(*tableRef);
     if (result) {
         char* cursor = nullptr;
         __int64 remaining = result->unk08 + 1;
         do {
-            __int64 entries = *a1;
+            __int64 entries = *tableRef;
             if (*(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->unk10 != (__int64)0xFFFFFFFFFFFFFFFEull) {
                 GASValue_dtor(cursor + entries + 0x20);
-                Struct_140d120c0_v6* v6 = (Struct_140d120c0_v6*)(*(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->unk18);
-                if ((v6->unk10)-- == 1)
-                    GASStringNode_ReleaseNode((Obj*)v6);
+                Struct_140d120c0_v6* valueNode = (Struct_140d120c0_v6*)(*(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->unk18);
+                if ((valueNode->unk10)-- == 1)
+                    GASStringNode_ReleaseNode((Obj*)valueNode);
                 *(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->unk10 = 0xFFFFFFFFFFFFFFFEull;
             }
             cursor += 0x30;
             --remaining;
         } while (remaining);
-        result = (Struct_140d120c0_result*)(((__int64 (*)(void*, __int64))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1));
-        *a1 = 0;
+        result = (Struct_140d120c0_result*)(((__int64 (*)(void*, __int64))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableRef));
+        *tableRef = 0;
     }
     return (__int64)result;
 }

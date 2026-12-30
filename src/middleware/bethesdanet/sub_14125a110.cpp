@@ -22,16 +22,17 @@ extern "C" void FixedString_WarnUnless_5a520(void* a, bool b, const char* msg); 
 extern "C" void crt_memcpy_s_5ab80(void* dst, size_t n0, const void* src, size_t n1);  // 14125ab80
 extern "C" unsigned int DAT_1420d5024;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14125a110(void* object /* src: GUESS (low) */, const char* from /* src: GUESS (medium) */, size_t len /* src: GUESS (medium) */) {
     Struct_14125a110_self* self = (Struct_14125a110_self*)object;
     if (from) {
         if (len) {
             FixedString_WarnUnless_5a520(object, true, "Source is bigger than available space on buffer");
-            size_t v6 = 0xC7 - *(size_t*)&self->unk08;
-            if (len < v6)
-                v6 = len;
-            crt_memcpy_s_5ab80((char*)self + *(size_t*)&self->unk08 + 0x10, v6, from, v6);
-            *(size_t*)&self->unk08 += v6;
+            size_t freeSpace = 0xC7 - *(size_t*)&self->unk08;
+            if (len < freeSpace)
+                freeSpace = len;
+            crt_memcpy_s_5ab80((char*)self + *(size_t*)&self->unk08 + 0x10, freeSpace, from, freeSpace);
+            *(size_t*)&self->unk08 += freeSpace;
             ((char*)self)[*(size_t*)&self->unk08 + 0x10] = 0;
         }
     } else if (len && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {

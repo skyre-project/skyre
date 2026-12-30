@@ -105,7 +105,7 @@ extern "C" char* crt_strrchr_a5c00(const char* str, int c);  // 140aa5c00
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad370
 extern "C" hkStringBuf* hkStringBuf_assign(char* self, const char* p2);
 extern "C" void hkStringBuf_lowerCase(char* self);  // 140aaeb10
-extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* startClass);  // 140ab1720
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out, unsigned int a2);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
@@ -127,7 +127,7 @@ extern "C" char DAT_14326ff10[];
 
 struct Opaque_140b2bee0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140b2bee0(
-    Struct_140b2bee0* a1,
+    Struct_140b2bee0* animTable /* src: GUESS (medium) */,
     Opaque_140b2bee0_a2* set /* src: GUESS (medium) */,
     char* loader /* src: GUESS (medium) */,
     Struct_140b2bee0_a4* graph /* src: GUESS (medium) */,
@@ -140,24 +140,24 @@ extern "C" void sub_140b2bee0(
     HkArray144 arr;
     HkStringBuf strBuf;
 
-    hkbBehaviorLinkingUtils_loadAnimations(a1, set, loader, rootPath, eventOfText, skeleton);
+    hkbBehaviorLinkingUtils_loadAnimations(animTable, set, loader, rootPath, eventOfText, skeleton);
     hkCachedHashMap_ctor_b5560((void**)&map1, tagByte);
     hkCachedHashMap_ctor_b5560((void**)&map2, tagByte);
 
-    if (a1) {
+    if (animTable) {
         int idx = 0;
         int64_t i = 0;
-        int64_t count = a1->unk38;
+        int64_t count = animTable->unk38;
         if (count > 0) {
-            int64_t altCount = a1->unk48;
+            int64_t altCount = animTable->unk48;
             do {
-                uintptr_t rawName = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)a1->unk30)[i].unk00 & ~(uintptr_t)1;
+                uintptr_t rawName = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)animTable->unk30)[i].unk00 & ~(uintptr_t)1;
                 char* normName = BSConvertStringData((char*)rawName);
                 hkCachedHashMap_insert_b5b10(&map2, normName, (void*)(intptr_t)idx);
 
                 uintptr_t val = 0;
-                if (i >= altCount || (val = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)a1->unk40)[i].unk00 & ~(uintptr_t)1) == 0) {
-                    val = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)a1->unk30)[i].unk00 & ~(uintptr_t)1;
+                if (i >= altCount || (val = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)animTable->unk40)[i].unk00 & ~(uintptr_t)1) == 0) {
+                    val = *(uintptr_t*)((Struct_140b2bee0_unk30_el*)animTable->unk30)[i].unk00 & ~(uintptr_t)1;
                 }
                 hkCachedHashMap_insert_b5b10(&map1, normName, (void*)val);
                 ++idx;

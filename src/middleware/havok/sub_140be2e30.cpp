@@ -14,9 +14,9 @@ struct MemberGuard {
 };
 }
 
-extern "C" hkbStringEventPayload* sub_140be2e30(hkbStringEventPayload* a1) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1FFFF;
-    *(void**)a1 = hkbStringEventPayload_vftable;
-    MemberGuard g(((char*)&a1->data));
-    return a1;
+extern "C" hkbStringEventPayload* sub_140be2e30(hkbStringEventPayload* self /* src: GUESS (high) */) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
+    *(void**)self = hkbStringEventPayload_vftable;
+    MemberGuard g(((char*)&self->data));
+    return self;
 }

@@ -77,23 +77,23 @@ __forceinline void push(char* r, const Ent& e) {
 }
 }
 
-extern "C" void sub_140afdba0(Struct_140afdba0_a1* a1, Struct_140afdba0_a2* a2, long long /*unused: retail never reads r8*/) {
-    int n = a2->unk14;
+extern "C" void sub_140afdba0(Struct_140afdba0_a1* dest /* src: GUESS (high) */, Struct_140afdba0_a2* source /* src: GUESS (high) */, long long /*unused: retail never reads r8*/) {
+    int n = source->unk14;
     if (n <= 0)
         return;
     for (unsigned long long left = (unsigned)n; left; --left) {
-        int head = a2->unk0C;
-        Ent e = ((Ent*)a2->unk00)[head];
+        int head = source->unk0C;
+        Ent e = ((Ent*)source->unk00)[head];
         int next = head + 1;
-        if (next == a2->unk08)
+        if (next == source->unk08)
             next = 0;
-        --a2->unk14;
-        a2->unk0C = next;
+        --source->unk14;
+        source->unk0C = next;
 
-        char* m2 = (char*)a2->unk18;
+        char* m2 = (char*)source->unk18;
         int id = e.id;
         if (m2) {
-            if (a2->unk20) {
+            if (source->unk20) {
                 if (id >= 0)
                     id = viaHash(m2, id);
             } else {
@@ -102,10 +102,10 @@ extern "C" void sub_140afdba0(Struct_140afdba0_a1* a1, Struct_140afdba0_a2* a2, 
             }
         }
 
-        char* m1 = (char*)a1->idMap;
+        char* m1 = (char*)dest->idMap;
         int id1 = id;
         if (m1) {
-            if (a1->toExternal) {
+            if (dest->toExternal) {
                 if (id >= 0)
                     id1 = viaArray(m1, id);
             } else {
@@ -115,12 +115,12 @@ extern "C" void sub_140afdba0(Struct_140afdba0_a1* a1, Struct_140afdba0_a2* a2, 
         }
         Ent d = e;
         d.id = id1;
-        push((char*)a1, d);
+        push((char*)dest, d);
 
-        char* m3 = (char*)a2->unk18;
+        char* m3 = (char*)source->unk18;
         int id2 = id;
         if (m3) {
-            if (a2->unk20) {
+            if (source->unk20) {
                 if (id >= 0)
                     id2 = viaArray(m3, id);
             } else {
@@ -130,6 +130,6 @@ extern "C" void sub_140afdba0(Struct_140afdba0_a1* a1, Struct_140afdba0_a2* a2, 
         }
         d = e;
         d.id = id2;
-        push((char*)a2, d);
+        push((char*)source, d);
     }
 }

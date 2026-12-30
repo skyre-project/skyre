@@ -17,19 +17,20 @@ static_assert(sizeof(Struct_140c8b930_v5) == 0x18, "Struct_140c8b930_v5 layout")
 extern "C" char hkpListAgent_processCollision(__int64, __int64, __int64*, __int64, void*);  // 140c8b090
 extern "C" char DAT_1418ea790[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140c8b930(__int64 a1, __int64* bodyB /* src: GUESS (medium) */, __int64 bodyA /* src: GUESS (medium) */, __int64 input /* src: GUESS (medium) */, __m128* output /* src: GUESS (medium) */) {
     Struct_140c83db0* rbx = (Struct_140c83db0*)output;
-    Struct_140c8b930_v5* v5 = (Struct_140c8b930_v5*)rbx->unk00;
+    Struct_140c8b930_v5* oldEnd = (Struct_140c8b930_v5*)rbx->unk00;
     float v6 = rbx->unk3030;
-    unsigned int v7 = (unsigned char)hkpListAgent_processCollision(a1, bodyA, bodyB, input, output);
-    if ((uintptr_t)v5 < (uintptr_t)rbx->unk00) {
-        __m128* v8 = (__m128*)&v5->unk10;
+    unsigned int status = (unsigned char)hkpListAgent_processCollision(a1, bodyA, bodyB, input, output);
+    if ((uintptr_t)oldEnd < (uintptr_t)rbx->unk00) {
+        __m128* cursor = (__m128*)&oldEnd->unk10;
         do {
-            v8[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*v8, *v8, 0xFF), *v8), v8[-1]);
-            *v8 = _mm_xor_ps(*v8, *(__m128*)kMask_SSS0);
-            v8 += 3;
-            v7 = (unsigned char)(uintptr_t)((char*)v8 - 0x10);
-        } while ((uintptr_t)((char*)v8 - 0x10) < (uintptr_t)rbx->unk00);
+            cursor[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*cursor, *cursor, 0xFF), *cursor), cursor[-1]);
+            *cursor = _mm_xor_ps(*cursor, *(__m128*)kMask_SSS0);
+            cursor += 3;
+            status = (unsigned char)(uintptr_t)((char*)cursor - 0x10);
+        } while ((uintptr_t)((char*)cursor - 0x10) < (uintptr_t)rbx->unk00);
     }
     if (v6 != rbx->unk3030) {
         *(__m128*)&rbx->unk3020 = _mm_xor_ps(*(__m128*)&rbx->unk3020, *(__m128*)kMask_SSS0);
@@ -44,14 +45,14 @@ extern "C" char sub_140c8b930(__int64 a1, __int64* bodyB /* src: GUESS (medium) 
         unsigned short w = ((unsigned short*)(&rbx->unk3040))[idx];
         rbx->unk3040 = w;
         ((unsigned short*)(&rbx->unk3040))[idx] = r8w;
-        v7 = (unsigned char)(((char*)rbx)[0x3048] & ((char*)rbx)[0x3049]);
-        if ((unsigned char)v7 == 2) {
+        status = (unsigned char)(((char*)rbx)[0x3048] & ((char*)rbx)[0x3049]);
+        if ((unsigned char)status == 2) {
             unsigned short w1 = rbx->unk3042;
             unsigned short w2 = rbx->unk3044;
             rbx->unk3042 = w2;
             rbx->unk3044 = w1;
-            v7 = w2;
+            status = w2;
         }
     }
-    return v7;
+    return status;
 }

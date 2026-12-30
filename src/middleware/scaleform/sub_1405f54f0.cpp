@@ -30,7 +30,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1431e0138;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405869a0* key /* src: GUESS (low) */, long long a4) {
+extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405869a0* key /* src: GUESS (low) */, long long purchaseArgs /* src: GUESS (low) */) {
     unsigned char* t = (unsigned char*)key->unk18;
     unsigned char* srcName = t ? t : (unsigned char*)str_Empty_19;
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
@@ -38,7 +38,7 @@ extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GU
         callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         callbackStorage[1] = (void*)BNETRequester_OnRequestDone;
         callbackStorage[7] = callbackStorage;
-        long long result = BSPlatform_BSBethesdaPlatform_Mods_Purchase(g_pBSPlatform_BSBethesdaPlatform, key, (void*)a4, callbackStorage);
+        long long result = BSPlatform_BSBethesdaPlatform_Mods_Purchase(g_pBSPlatform_BSBethesdaPlatform, key, (void*)purchaseArgs, callbackStorage);
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {

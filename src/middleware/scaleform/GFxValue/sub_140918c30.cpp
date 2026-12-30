@@ -4,7 +4,7 @@
 
 extern "C" bool BGSConstructibleObject_PlayerHasRequiredItems(char* self);  // 14025e420
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** rootHandle, void* arrayObj, int index, void* tag);  // 140cf5820
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -70,18 +70,18 @@ struct ItemArray {
 
 }  // namespace
 
-extern "C" void sub_140918c30(ItemListView* a1, ItemArray* a2, bool a3) {
+extern "C" void sub_140918c30(ItemListView* a1, ItemArray* entries /* src: GUESS (medium) */, bool refreshFlag /* src: GUESS (medium) */) {
     if (((a1->root.Type & 0x8F) - 6) <= 2 && (unsigned char)(a1->list.Type & 0x8F) == 7) {
         for (unsigned int i = 0; i < a1->list.GetArraySize(); ++i) {
-            if (i >= a2->size)
+            if (i >= entries->size)
                 break;
             GFxValue elem;
             a1->list.GetElement(i, &elem);
-            bool enabled = BGSConstructibleObject_PlayerHasRequiredItems(a2->data[i * 2]);
+            bool enabled = BGSConstructibleObject_PlayerHasRequiredItems(entries->data[i * 2]);
             elem.SetMember("enabled", GFxValue(enabled));
             elem.SetMember("equipState", GFxValue(0.0));
         }
     }
-    GFxValue arg(a3);
+    GFxValue arg(refreshFlag);
     a1->view.Invoke("UpdateItemList", 0, &arg, 1);
 }

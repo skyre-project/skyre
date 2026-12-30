@@ -43,9 +43,9 @@ struct Ctx {
 };
 }  // namespace
 
-extern "C" void sub_140e98d50(long long* indices /* src: GUESS (low) */, long long lo, long long hi, char* a4) {
+extern "C" void sub_140e98d50(long long* indices /* src: GUESS (low) */, long long lo, long long hi, char* keyBase /* src: GUESS (medium) */) {
     if ((unsigned long long)(hi - lo) < 2) return;
-    Ctx c = {a4};
+    Ctx c = {keyBase};
 
     long long stack[80];
     long long* sp = stack;

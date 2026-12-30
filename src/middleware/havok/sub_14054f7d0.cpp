@@ -51,7 +51,7 @@ struct Lock {
 };
 }
 
-extern "C" void sub_14054f7d0(Struct_14054f7d0_self* self, long long* out, unsigned a3) {
+extern "C" void sub_14054f7d0(Struct_14054f7d0_self* self, long long* out, unsigned numCharacters /* src: GUESS (medium) */) {
     Lock lk((char*)&self->unk20);
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -60,12 +60,12 @@ extern "C" void sub_14054f7d0(Struct_14054f7d0_self* self, long long* out, unsig
     o->unk08 = 0x1FFFF;
     *(void**)o = vtbl_1418ea810;
     BSReadWriteLock_ctor(&o->characterALock);
-    o->numCharactersInScene = a3;
+    o->numCharactersInScene = numCharacters;
     o->charactersCapacity = 0x80000000;
     BSTArrayBase_ctor(&o->unk60.size);
     {
         Functor f(vtbl_1418eaa78, (char*)&o->charactersCapacity);
-        BSTArrayBase_InitialReserve(&o->unk60.size, &f, a3, 0x18);
+        BSTArrayBase_InitialReserve(&o->unk60.size, &f, numCharacters, 0x18);
     }
     o->characterHandlesCapacity = 0x80000000;
     BSTArrayBase_ctor(&o->allSceneCharactersSize);

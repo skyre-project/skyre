@@ -28,9 +28,9 @@ extern "C" unsigned int GThread_Win32StartFn(char* self);  // 140e14190
 extern "C" __declspec(dllimport) BOOL CloseHandle(HANDLE);
 extern "C" uintptr_t crt_beginthreadex(void*, unsigned, void*, void*, unsigned, unsigned*);  // 1415a9b16
 
-extern "C" char sub_140e14c00(GThread* self, int a2) {
+extern "C" char sub_140e14c00(GThread* self, int startMode /* src: GUESS (medium) */) {
     Struct_140e14c00_p* p = (Struct_140e14c00_p*)self;
-    if (!a2)
+    if (!startMode)
         return 0;
     if ((p->unk34 > 0 || ((unsigned int)p->unk30 & 1) != 0) && !GWaitable_Wait(self, -1))
         return 0;
@@ -44,7 +44,7 @@ extern "C" char sub_140e14c00(GThread* self, int a2) {
     p->unk50 = 0;
     p->unk34 = 0;
     int v = 8;
-    if (a2 == 1)
+    if (startMode == 1)
         v = 0;
     p->unk30 = v;
     uintptr_t t = crt_beginthreadex(nullptr, p->unk38, (void*)&GThread_Win32StartFn, self, 0, nullptr);

@@ -302,7 +302,7 @@ extern "C" void hkbCharacter_setAnimationBindingSet(char* obj, void* p);  // 140
 extern "C" void CollectIndexedNames(NameMap* m, void* a, void* b, char* c);  // 140bdeeb0
 extern "C" void BShkbUtils_FillNameToIndexMap(NameMap* m, void* a, char* b);  // 140bdf060
 extern "C" void* BShkbUtils_CloneRootGraph(char* obj, void* proj);  // 140bdedd0
-extern "C" unsigned BShkbUtils_LoadCharacterAsset(const char* name, char* obj, bool a3, char* p, void* q);  // 140bdec20
+extern "C" unsigned BShkbUtils_LoadCharacterAsset(const char* name, char* obj, bool useLoader, char* p, void* q);  // 140bdec20
 extern "C" void BSTArray_SetSize_dc160(void* a, unsigned b);  // 140bdc160
 extern "C" void BShkbUtils_SetResourceIDs(const char* name, char* obj, void* p);  // 140bdf110
 extern "C" void BShkbVisitor_SetTarget(ClipVisitor* v, char* obj);  // 140bdc870
@@ -724,7 +724,8 @@ __forceinline void BuildRig(char* a1, LoadInfo& info) {
 
 }  // namespace
 
-extern "C" bool sub_140bcd240(BShkbAnimationGraph* a1, const char* path /* src: GUESS (medium) */, bool a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, bool fullLoad /* src: GUESS (medium) */) {
     bool result = false;
     unsigned savedTag = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x3A;
@@ -735,18 +736,18 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* a1, const char* path /* src: 
         SplitPathAtLastSeparator(path, &dir.s, &file.s);
         RefGuard proj;
         proj.p = 0;
-        proj.p = sub_140bde550(CStr(dir.s), CStr(file.s), (char*)&a1->characterInstance, (char*)&a1->projectHandle, (char*)&a1->projectName, &scrap.a);
+        proj.p = sub_140bde550(CStr(dir.s), CStr(file.s), (char*)&self->characterInstance, (char*)&self->projectHandle, (char*)&self->projectName, &scrap.a);
         if (proj.p) {
-            void* gm = ((Struct_140bcd240_unk1F8*)a1->projectHandle)->unk28;
-            a1->projectDBData = (BShkbHkxDB__ProjectDBData*)((char* (*)(void*))(*(void***)gm)[11])(gm);
+            void* gm = ((Struct_140bcd240_unk1F8*)self->projectHandle)->unk28;
+            self->projectDBData = (BShkbHkxDB__ProjectDBData*)((char* (*)(void*))(*(void***)gm)[11])(gm);
             bool notLoaded = true;
             LoadInfo info;
-            if (BShkbHkxDB_ProjectDBData_BeginInit((char*)a1->projectDBData, &info)) {
+            if (BShkbHkxDB_ProjectDBData_BeginInit((char*)self->projectDBData, &info)) {
                 NameMapGuard mB;
                 NameMapGuard mA;
                 {
                     BehGraphGuard g;
-                    void* rig = a1->characterInstance.unk50;
+                    void* rig = self->characterInstance.unk50;
                     if (rig) hkReferencedObject_AddReference(rig);
                     void** slot = (void**)(g.g.raw + 0x50);
                     if (*slot) hkReferencedObject_RemoveReference(*slot);
@@ -755,8 +756,8 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* a1, const char* path /* src: 
                     void* r = sub_140bde7b0(proj.p, &scrap.a, CStr(dir.s), &g.g, &mA.m, &mB.m);
                     ReleaseAssign((void**)info.p[11], r);
                 }
-                CollectIndexedNames(&mA.m, info.p[4], info.p[5], (char*)&a1->projectName);
-                BShkbUtils_FillNameToIndexMap(&mB.m, info.p[3], (char*)&a1->projectName);
+                CollectIndexedNames(&mA.m, info.p[4], info.p[5], (char*)&self->projectName);
+                BShkbUtils_FillNameToIndexMap(&mB.m, info.p[3], (char*)&self->projectName);
 
                 hkbAnimationBindingSet* bs = (hkbAnimationBindingSet*)HeapAlloc(0x20);
                 ((Struct_140bcd240_bs*)bs)->unk0C = 0;
@@ -767,34 +768,34 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* a1, const char* path /* src: 
                 bs->bindings.size = 0;
                 *(unsigned int*)&bs->bindings.capacityAndFlags = 0x80000000u;
                 ReleaseAssign((void**)info.p[10], bs);
-                hkbCharacter_setAnimationBindingSet((char*)&a1->characterInstance, *(void**)info.p[10]);
-                ReleaseAssign((void**)&a1->behaviorGraph, BShkbUtils_CloneRootGraph((char*)&a1->characterInstance, proj.p));
+                hkbCharacter_setAnimationBindingSet((char*)&self->characterInstance, *(void**)info.p[10]);
+                ReleaseAssign((void**)&self->behaviorGraph, BShkbUtils_CloneRootGraph((char*)&self->characterInstance, proj.p));
                 notLoaded = false;
 
-                unsigned base = BShkbUtils_LoadCharacterAsset(CStr(dir.s), (char*)&a1->characterInstance, a3, (char*)&a1->projectDBData->nameToEventID[0], info.p[0]);
-                if (!a3 && *(void**)&a1->projectDBData->animationBindingSet) {
+                unsigned base = BShkbUtils_LoadCharacterAsset(CStr(dir.s), (char*)&self->characterInstance, fullLoad, (char*)&self->projectDBData->nameToEventID[0], info.p[0]);
+                if (!fullLoad && *(void**)&self->projectDBData->animationBindingSet) {
                     BSTArray_SetSize_dc160(info.p[1], base);
-                    BShkbUtils_SetResourceIDs(CStr(dir.s), (char*)&a1->characterInstance, info.p[1]);
+                    BShkbUtils_SetResourceIDs(CStr(dir.s), (char*)&self->characterInstance, info.p[1]);
 
                     Struct_140bcd240_bf* bf = (Struct_140bcd240_bf*)info.p[2];
-                    unsigned words = (*(unsigned*)&a1->projectDBData->animationSlots.size + 0x1F) >> 5;
+                    unsigned words = (*(unsigned*)&self->projectDBData->animationSlots.size + 0x1F) >> 5;
                     if (words > *(unsigned*)&bf->unk10) {
                         if (words > 1) {
                             if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                            unsigned* p1 = (unsigned*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, (unsigned long long)words * 4, 0, 0);
-                            *(void**)bf = p1;
+                            unsigned* newBits = (unsigned*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, (unsigned long long)words * 4, 0, 0);
+                            *(void**)bf = newBits;
                             unsigned old = *(unsigned*)&bf->unk10;
                             if (old == 1) {
                                 unsigned w = *(unsigned*)&bf->unk08;
-                                *(void**)&bf->unk08 = p1;
-                                *p1 = w;
+                                *(void**)&bf->unk08 = newBits;
+                                *newBits = w;
                             } else {
                                 if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                void* p2 = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, (unsigned long long)words * 4, 0, 0);
-                                *(void**)bf = p2;
-                                crt_memcpy_s_0c240(p2, old * 4, p1, old * 4);
+                                void* grownBits = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, (unsigned long long)words * 4, 0, 0);
+                                *(void**)bf = grownBits;
+                                crt_memcpy_s_0c240(grownBits, old * 4, newBits, old * 4);
                                 if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p1, 0);
+                                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(newBits, 0);
                                 *(void**)&bf->unk08 = *(void**)bf;
                             }
                         }
@@ -804,7 +805,7 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* a1, const char* path /* src: 
                     unsigned cnt = *(unsigned*)&bf->unk10;
                     memset(cnt <= 1 ? (void*)&bf->unk08 : *(void**)&bf->unk08, 0, cnt * 4);
 
-                    unsigned d = *(unsigned*)&((hkbAnimationBindingSet*)(*(char**)&a1->projectDBData->animationBindingSet))->bindings.size - base;
+                    unsigned d = *(unsigned*)&((hkbAnimationBindingSet*)(*(char**)&self->projectDBData->animationBindingSet))->bindings.size - base;
                     if (d) {
                         Struct_140bcd240_arr* arr = (Struct_140bcd240_arr*)info.p[8];
                         unsigned sz = arr->unk10;
@@ -829,44 +830,44 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* a1, const char* path /* src: 
                 vis.v.i10 = 0;
                 vis.v.vtbl = vtbl_141a07df0;
                 vis.v.p18 = info.p[7];
-                BShkbVisitor_SetTarget(&vis.v, (char*)&a1->characterInstance);
-                BShkbVisitor_VisitChildren((char*)a1->behaviorGraph, &vis.v);
-                BShkbUtils_CreateStateArrayFromVariables(a1->behaviorGraph, info.p[3], info.p[6]);
-                if (!a3 && g_pBSSpeedSamplerDBManager) BSSpeedSamplerDBManager_LoadSampleData(g_pBSSpeedSamplerDBManager, (char*)&a1->projectName, info.p[9]);
+                BShkbVisitor_SetTarget(&vis.v, (char*)&self->characterInstance);
+                BShkbVisitor_VisitChildren((char*)self->behaviorGraph, &vis.v);
+                BShkbUtils_CreateStateArrayFromVariables(self->behaviorGraph, info.p[3], info.p[6]);
+                if (!fullLoad && g_pBSSpeedSamplerDBManager) BSSpeedSamplerDBManager_LoadSampleData(g_pBSSpeedSamplerDBManager, (char*)&self->projectName, info.p[9]);
 
-                if (a1->characterInstance.unk50 && (char*)a1->characterInstance.unk30 && hkbRagdollDriver_getRagdoll((char*)a1->characterInstance.unk30) &&
-                    *(void**)&((Struct_140bcd240_ret*)(GetSub((char*)a1)))->unk40) {
+                if (self->characterInstance.unk50 && (char*)self->characterInstance.unk30 && hkbRagdollDriver_getRagdoll((char*)self->characterInstance.unk30) &&
+                    *(void**)&((Struct_140bcd240_ret*)(GetSub((char*)self)))->unk40) {
                     bool found = false;
                     long long off = 0x10;
                     for (int i = 1;; ++i, off += 0x10) {
-                        if (i >= ((Struct_140bcd240_x40*)(((Struct_140bcd240_a1*)(GetSub((char*)a1)))->unk40))->unk30) break;
+                        if (i >= ((Struct_140bcd240_x40*)(((Struct_140bcd240_a1*)(GetSub((char*)self)))->unk40))->unk30) break;
                         if (found) break;
-                        found = *(char*)&((Struct_140bcd240_x28*)((char*)(((Struct_140bcd240_x40_b*)(((Struct_140bcd240_a1_b*)(GetSub((char*)a1)))->unk40))->unk28) + off))->unk08 == 0;
+                        found = *(char*)&((Struct_140bcd240_x28*)((char*)(((Struct_140bcd240_x40_b*)(((Struct_140bcd240_a1_b*)(GetSub((char*)self)))->unk40))->unk28) + off))->unk08 == 0;
                     }
-                    if (found) BuildRig((char*)a1, info);
+                    if (found) BuildRig((char*)self, info);
                 }
             }
-            BShkbHkxDB_ProjectDBData_EndInit((char*)a1->projectDBData);
-            hkbCharacterSetup_setCharacterPropertyIdMap((char*)a1->characterInstance.unk50, a1->projectDBData->characterPropertyIdMap);
+            BShkbHkxDB_ProjectDBData_EndInit((char*)self->projectDBData);
+            hkbCharacterSetup_setCharacterPropertyIdMap((char*)self->characterInstance.unk50, self->projectDBData->characterPropertyIdMap);
             hkbBehaviorGraph* gs;
             if (notLoaded) {
-                hkbCharacter_setAnimationBindingSet((char*)&a1->characterInstance, *(void**)&a1->projectDBData->animationBindingSet);
-                gs = (hkbBehaviorGraph*)BShkbUtils_CloneRootGraph((char*)&a1->characterInstance, proj.p);
-                ReleaseAssign((void**)&a1->behaviorGraph, gs);
+                hkbCharacter_setAnimationBindingSet((char*)&self->characterInstance, *(void**)&self->projectDBData->animationBindingSet);
+                gs = (hkbBehaviorGraph*)BShkbUtils_CloneRootGraph((char*)&self->characterInstance, proj.p);
+                ReleaseAssign((void**)&self->behaviorGraph, gs);
             } else {
-                gs = a1->behaviorGraph;
+                gs = self->behaviorGraph;
             }
-            *(char**)&gs->userData = (char*)a1;
-            if (!bDriveRagdollWithGraph_Animation) hkbRagdollDriver_setRagdoll((char*)a1->characterInstance.unk30, 0);
-            BShkbAnimationGraph_DestroyGeneratorOutputs(a1);
+            *(char**)&gs->userData = (char*)self;
+            if (!bDriveRagdollWithGraph_Animation) hkbRagdollDriver_setRagdoll((char*)self->characterInstance.unk30, 0);
+            BShkbAnimationGraph_DestroyGeneratorOutputs(self);
             result = true;
         } else {
-            if (a1->characterInstance.unk60) hkReferencedObject_RemoveReference(a1->characterInstance.unk60);
-            a1->characterInstance.unk60 = 0;
-            hkbCharacter_setBehavior((char*)&a1->characterInstance, 0);
-            hkbRagdollDriver_setRagdoll((char*)a1->characterInstance.unk30, 0);
-            if ((void*)a1->behaviorGraph) hkReferencedObject_RemoveReference((void*)a1->behaviorGraph);
-            a1->behaviorGraph = 0;
+            if (self->characterInstance.unk60) hkReferencedObject_RemoveReference(self->characterInstance.unk60);
+            self->characterInstance.unk60 = 0;
+            hkbCharacter_setBehavior((char*)&self->characterInstance, 0);
+            hkbRagdollDriver_setRagdoll((char*)self->characterInstance.unk30, 0);
+            if ((void*)self->behaviorGraph) hkReferencedObject_RemoveReference((void*)self->behaviorGraph);
+            self->behaviorGraph = 0;
         }
     }
     core1_tlsAllocTag = savedTag;

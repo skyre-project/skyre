@@ -21,14 +21,14 @@ extern "C" void sub_140c00760(void* a, char* b);
 extern "C" unsigned __int64 hkaQuantizedAnimationBuilder_align_005d0(void* a, int b);  // 140c005d0
 
 struct Opaque_140c00b30_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned __int64 sub_140c00b30(Opaque_140c00b30_a1* a1, Struct_140c00b30_data* data /* name src: FO4_PDB */) {
-    unsigned __int64 result = hkaQuantizedAnimationBuilder_align_005d0(a1, 4);
+extern "C" unsigned __int64 sub_140c00b30(Opaque_140c00b30_a1* builder /* src: GUESS (medium) */, Struct_140c00b30_data* data /* name src: FO4_PDB */) {
+    unsigned __int64 result = hkaQuantizedAnimationBuilder_align_005d0(builder, 4);
     int i = 0;
     if (data->unk08 > 0) {
         __int64 off = 0;
         do {
             float v = ((Struct_140c00b30_data_b*)((char*)(*(char**)data) + off))->unk04 * 0.000015259022f;
-            sub_140c00760(a1, (char*)&v);
+            sub_140c00760(builder, (char*)&v);
             ++i;
             off += 0xC;
         } while (i < data->unk08);

@@ -25,42 +25,42 @@ struct Vec4 {
 extern "C" float sub_140cb7f20(
     int lastPoint /* src: GUESS (medium) */,
     int degree /* src: GUESS (medium) */,
-    __int64* a3,
+    __int64* knotBox /* src: GUESS (low) */,
     __int64* controlPoints /* src: GUESS (medium) */,
     float* rhsVec /* src: GUESS (medium) */,
-    int a6,
-    int a7,
-    float a8,
-    float a9) {
-    float* knots = (float*)*a3;
+    int stepCount /* src: GUESS (low) */,
+    int maxIters /* src: GUESS (low) */,
+    float distTol /* src: GUESS (low) */,
+    float cosTol /* src: GUESS (low) */) {
+    float* knots = (float*)*knotBox;
     int endIdx = lastPoint + 1 + degree;
     unsigned int maxBits = 0x7F7FFFEE;
     float bestDist = *(float*)&maxBits;
     float tMin = *knots;
     float bestT = tMin;
 
-    if (a6 >= 0) {
-        float invSteps = 1.0f / (float)a6;
+    if (stepCount >= 0) {
+        float invSteps = 1.0f / (float)stepCount;
         float span = knots[endIdx] - tMin;
-        for (int i = 0; i <= a6; ++i) {
+        for (int i = 0; i <= stepCount; ++i) {
             float pt[4];
             float t = ((float)i * invSteps) * span + tMin;
-            hkaNURBS_CurvePoint_b3070(pt, lastPoint, degree, a3, (char**)controlPoints, t);
+            hkaNURBS_CurvePoint_b3070(pt, lastPoint, degree, knotBox, (char**)controlPoints, t);
             float d = hkaNURBS_ControlPoint_Dist(pt, rhsVec);
             if (d < bestDist) {
                 bestDist = d;
                 bestT = t;
             }
         }
-        knots = (float*)*a3;
+        knots = (float*)*knotBox;
     }
 
-    for (int iter = 0; iter < a7; ++iter) {
+    for (int iter = 0; iter < maxIters; ++iter) {
         Vec4 derivs[3];
-        hkaNURBS_CurveDerivs(lastPoint, degree, a3, controlPoints, bestT, 2, (char*)derivs);
+        hkaNURBS_CurveDerivs(lastPoint, degree, knotBox, controlPoints, bestT, 2, (char*)derivs);
         hkaNURBS_ControlPoint_subtract(&derivs[0], rhsVec);
-        bool cond1 = a8 >= hkaNURBS_ControlPoint_length((char*)&derivs[0]);
-        bool cond2 = a9 >= hkaNURBS_ControlPoint_Cos(&derivs[1], &derivs[0]);
+        bool cond1 = distTol >= hkaNURBS_ControlPoint_length((char*)&derivs[0]);
+        bool cond2 = cosTol >= hkaNURBS_ControlPoint_Cos(&derivs[1], &derivs[0]);
         if (cond1 && cond2)
             break;
 
@@ -79,7 +79,7 @@ extern "C" float sub_140cb7f20(
         if (cond1 || cond2)
             break;
 
-        if (hkaNURBS_ControlPoint_length((char*)&derivs[1]) * fabsf(bestT - prevT) <= a8)
+        if (hkaNURBS_ControlPoint_length((char*)&derivs[1]) * fabsf(bestT - prevT) <= distTol)
             break;
     }
 

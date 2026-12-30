@@ -56,7 +56,7 @@ extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" long long crt_Query_perf_counter();  // 1415a6ee4
 extern "C" long long crt_Query_perf_frequency();  // 1415a6eea
-extern "C" void* bnet_Telemetry_SendEventType4(void* out, void* self, unsigned int a3, unsigned long long a4, void* cb);  // 1412f7100
+extern "C" void* bnet_Telemetry_SendEventType4(void* out, void* self, unsigned int payloadText, unsigned long long a4, void* cb);  // 1412f7100
 
 extern "C" void* vtbl_141addbf8;
 extern "C" unsigned long long DAT_1420d5e40;
@@ -99,14 +99,15 @@ struct CallbackFrame {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1413062e0(Struct_1413062e0_a1* session /* src: GUESS (medium) */) {
     Struct_1413062e0_base* base = (Struct_1413062e0_base*)bnet_GetGlobalContext();
-    Struct_1413062e0_v3* v3 = (Struct_1413062e0_v3*)base->unk1A70;
-    if (!v3)
+    Struct_1413062e0_v3* telemetry = (Struct_1413062e0_v3*)base->unk1A70;
+    if (!telemetry)
         return (unsigned long long)base;
-    if (!v3->unkB958)
+    if (!telemetry->unkB958)
         return (unsigned long long)base;
-    if (v3->unkB959)
+    if (telemetry->unkB959)
         return (unsigned long long)base;
 
     long long freq = crt_Query_perf_frequency();
@@ -118,18 +119,18 @@ extern "C" long long sub_1413062e0(Struct_1413062e0_a1* session /* src: GUESS (m
         return ns_rem;
 
     base = (Struct_1413062e0_base*)bnet_GetGlobalContext();
-    Struct_1413062e0_v7* v7 = (Struct_1413062e0_v7*)base->unk1A70;
-    if (!v7)
+    Struct_1413062e0_v7* gameState = (Struct_1413062e0_v7*)base->unk1A70;
+    if (!gameState)
         return (unsigned long long)base;
-    unsigned char b1 = v7->unkDA20;
+    unsigned char b1 = gameState->unkDA20;
     if (b1)
         return b1;
 
     base = (Struct_1413062e0_base*)bnet_GetGlobalContext();
-    Struct_1413062e0_v8* v8 = (Struct_1413062e0_v8*)base->unk1A70;
-    if (!v8)
+    Struct_1413062e0_v8* sessionState = (Struct_1413062e0_v8*)base->unk1A70;
+    if (!sessionState)
         return (unsigned long long)base;
-    unsigned char b2 = v8->unkDA21;
+    unsigned char b2 = sessionState->unkDA21;
     if (b2)
         return b2;
 

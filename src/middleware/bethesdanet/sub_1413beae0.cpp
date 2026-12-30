@@ -3,8 +3,8 @@
 #include "global_names.h"  // global names
 extern "C" void* DAT_143356368;
 
-extern "C" char* sub_1413beae0(char* a1) {
+extern "C" char* sub_1413beae0(char* source /* src: GUESS (medium) */) {
     char* r = (char*)((void* (*)(int))g_bnet_ModDetails_dtor_pItem)(1);
-    *r = *a1;
+    *r = *source;
     return r;
 }

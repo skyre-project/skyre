@@ -50,30 +50,30 @@ extern "C" void sub_140590510(Struct_140590510_self* self, Struct_140590510_a2* 
         long long a;
         long long b;
         long long c;
-    } v7;
+    } contentList;
     void* content;
     const char* unk20 = str_Empty_19;
     if (self->unk20)
         unk20 = (const char*)self->unk20;
     (*(void (**)(void*))(*(char**)self + 0x38))(self);
-    content = &v7;
-    v7.a = 0;
-    *(unsigned*)&v7.b = 0;
-    BSString_Set_0d710(&v7, unk20, 0);
-    MarketplaceContentCollection_ctor(record.d, &v7);
+    content = &contentList;
+    contentList.a = 0;
+    *(unsigned*)&contentList.b = 0;
+    BSString_Set_0d710(&contentList, unk20, 0);
+    MarketplaceContentCollection_ctor(record.d, &contentList);
     if (MarketplaceContentCollection_TryActivateContent((MarketplaceContentCollection*)record.d)) {
         BSPlatform_BSUserContentCollection_FillRecord(object, record.d);
-        v7.a = 0;
-        v7.b = 0;
-        v7.c = 0;
+        contentList.a = 0;
+        contentList.b = 0;
+        contentList.c = 0;
         content = record.d;
-        vector_void_ptr_Emplace_reallocate(&v7, nullptr, &content);
-        BSPlatform_DispatchListenerEvent(0x3B, &v7, 0);
-        long long buffer = v7.a;
-        if (v7.a) {
-            if ((unsigned long long)(8 * ((v7.c - v7.a) >> 3)) >= 0x1000) {
-                buffer = *(long long*)(v7.a - 8);
-                if ((unsigned long long)(v7.a - buffer - 8) > 0x1F)
+        vector_void_ptr_Emplace_reallocate(&contentList, nullptr, &content);
+        BSPlatform_DispatchListenerEvent(0x3B, &contentList, 0);
+        long long buffer = contentList.a;
+        if (contentList.a) {
+            if ((unsigned long long)(8 * ((contentList.c - contentList.a) >> 3)) >= 0x1000) {
+                buffer = *(long long*)(contentList.a - 8);
+                if ((unsigned long long)(contentList.a - buffer - 8) > 0x1F)
                     _invalid_parameter_noinfo_noreturn();
             }
             ((void (*)(long long))operator_delete_sized)(buffer);

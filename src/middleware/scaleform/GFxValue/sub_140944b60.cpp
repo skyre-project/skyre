@@ -100,10 +100,11 @@ struct Provider {
         : vftable(vtbl_14196f560), values(), index(1) {}
 };
 
-extern "C" void sub_140944b60(InventoryMenu* a1) {
-    uintptr_t v1 = *(unsigned long long*)&a1->depthPriority;
-    double arg0 = ((Struct_140944b60_unk28*)(unsigned long long)a1->fxDelegate)->unk10;
-    GFxValue val(arg0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140944b60(InventoryMenu* menu /* src: GUESS (medium) */) {
+    uintptr_t movieOwner = *(unsigned long long*)&menu->depthPriority;
+    double delegateArg = ((Struct_140944b60_unk28*)(unsigned long long)menu->fxDelegate)->unk10;
+    GFxValue val(delegateArg);
 
     if ((val == GFxValue(-1.0) &&
          g_pInventory3DManager->f150 == 0.0f &&
@@ -115,7 +116,7 @@ extern "C" void sub_140944b60(InventoryMenu* a1) {
          Inventory3DManager_ToggleItemZoom(g_pInventory3DManager))) {
         Provider response;
         FxValue_AssignAndInvokeCall(
-            ((Struct_140944b60_unk18*)v1)->unk10,
+            ((Struct_140944b60_unk18*)movieOwner)->unk10,
             "ToggleMenuFade",
             &response,
             nullptr);

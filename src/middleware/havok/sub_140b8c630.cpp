@@ -28,8 +28,8 @@ struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-// Appends 0x18, a2 and a3 to the growable arrays held at a1+8; returns int-array data pointer.
-extern "C" __int64 sub_140b8c630(Struct_140b8c630_a1* self, __int64 a2, int userData) {
+// Appends 0x18, modPtr and a3 to the growable arrays held at a1+8; returns int-array data pointer.
+extern "C" __int64 sub_140b8c630(Struct_140b8c630_a1* self, __int64 modPtr /* src: GUESS (medium) */, int userData) {
     Struct_140b8c630_v3* unk08 = (Struct_140b8c630_v3*)self->unk08;
     if ((unsigned int)unk08->unk28 == (unk08->unk2C & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk08->unk20, 4);
@@ -39,7 +39,7 @@ extern "C" __int64 sub_140b8c630(Struct_140b8c630_a1* self, __int64 a2, int user
     Struct_140b8c630_v3* modifierScheme = (Struct_140b8c630_v3*)self->unk08;
     if ((unsigned int)modifierScheme->unk38 == (modifierScheme->unk3C & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&modifierScheme->unk30, 8);
-    ((__int64*)modifierScheme->unk30)[(__int64)(modifierScheme->unk38)] = a2;
+    ((__int64*)modifierScheme->unk30)[(__int64)(modifierScheme->unk38)] = modPtr;
     (modifierScheme->unk38)++;
 
     Struct_140b8c630_v3* commandScheme = (Struct_140b8c630_v3*)self->unk08;

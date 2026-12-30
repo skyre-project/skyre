@@ -65,7 +65,7 @@ extern "C" char AddLanguageHeader(void* request, long long* session);
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);
 extern "C" void bnet_Url_AppendQuery(void* a1, char* text, long long* list);
 extern "C" long long ListWriter_EndList(char* self);
-extern "C" void bnet_QueryArray_Open(void* a1);
+extern "C" void bnet_QueryArray_Open(void* self);
 extern "C" void bnet_Url_AppendListItem(void* target, void* text);
 extern "C" void* vtbl_141af5fe0[];
 extern "C" void* vtbl_141af6200[];

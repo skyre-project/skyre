@@ -37,9 +37,9 @@ __forceinline void hook_free(void* v) {
 }
 }
 
-extern "C" void sub_14137b9c0(void* a1) {
-    if (!a1) return;
-    Struct_14137b9c0_p* p = (Struct_14137b9c0_p*)a1;
+extern "C" void sub_14137b9c0(void* self /* src: GUESS (medium) */) {
+    if (!self) return;
+    Struct_14137b9c0_p* p = (Struct_14137b9c0_p*)self;
     SmallVector_clear_7d000(&p->unk110);
     if (p->unkB8) {
         hook_free(p->unkB8);
@@ -61,6 +61,6 @@ extern "C" void sub_14137b9c0(void* a1) {
     }
     if (g_bnet_ModDetails_dtor_pItem) {
         void (*f)(void*) = (void (*)(void*))g_bnet_ModDetails_dtor_ptr;
-        if (f) f(a1);
+        if (f) f(self);
     }
 }

@@ -23,11 +23,11 @@ struct PagedBuffer {
 };
 }
 
-extern "C" void sub_140e7f370(Struct_140e7f370_a1* a1, int16_t a2) {
-    uint32_t pos = a1->unkD8;
-    PagedBuffer* buf = (PagedBuffer*)a1->unk10;
-    buf->pages[pos >> 12][pos & 0xFFF] = a2;
+extern "C" void sub_140e7f370(Struct_140e7f370_a1* writer /* src: GUESS (medium) */, int16_t codeWord /* src: GUESS (medium) */) {
+    uint32_t pos = writer->unkD8;
+    PagedBuffer* buf = (PagedBuffer*)writer->unk10;
+    buf->pages[pos >> 12][pos & 0xFFF] = codeWord;
     uint32_t next = pos + 1;
-    buf = (PagedBuffer*)a1->unk10;
-    buf->pages[next >> 12][next & 0xFFF] = a2 >> 8;
+    buf = (PagedBuffer*)writer->unk10;
+    buf->pages[next >> 12][next & 0xFFF] = codeWord >> 8;
 }

@@ -41,12 +41,12 @@ struct Struct_141308520_v8 {
 static_assert(sizeof(Struct_141308520_v8) == 0x10, "Struct_141308520_v8 layout");
 }
 
-extern "C" void** bnet_Session_Make(void** a1, void* a2);  // 141307a70
+extern "C" void** bnet_Session_Make(void** out, void* payload);  // 141307a70
 extern "C" void bnet_CriticalSection_Lock(void* cs);  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
-extern "C" long long sub_1412fae90(long long self, long long a2, void** a3);
+extern "C" long long sub_1412fae90(long long self, long long a2, void** sharedRef);
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" long long sub_141309010(void** a1);
+extern "C" long long sub_141309010(void** self);
 
 namespace {
 struct Holder {
@@ -58,6 +58,7 @@ struct Holder {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141308520(void** object /* src: GUESS (low) */, void* a2) {
     bnet_Session_Make(object, &a2);
     unsigned long long copy[2];
@@ -73,20 +74,20 @@ extern "C" void** sub_141308520(void** object /* src: GUESS (low) */, void* a2) 
     Struct_141308520_c* c = (Struct_141308520_c*)bnet_GetGlobalContext();
     Holder h;
     Holder* holder = (Holder*)sub_1412fae90(c->unk1A70, (long long)&h, (void**)copy);
-    void** v5 = (void**)((char*)object[0] + 0x48);
-    sub_141309010(v5);
+    void** sessionSlot = (void**)((char*)object[0] + 0x48);
+    sub_141309010(sessionSlot);
     Struct_141308520_v6* ctrl = (Struct_141308520_v6*)holder->ctrl;
     void* reloadedCtrl = ctrl;
     if (ctrl) {
         bnet_CriticalSection_Lock(&ctrl->unk10);
         reloadedCtrl = holder->ctrl;
     }
-    v5[1] = reloadedCtrl;
+    sessionSlot[1] = reloadedCtrl;
     Struct_141308520_v8* operationState = (Struct_141308520_v8*)holder->a;
-    v5[0] = operationState;
-    v5[2] = holder->c;
+    sessionSlot[0] = operationState;
+    sessionSlot[2] = holder->c;
     if (operationState)
-        operationState->unk08 = v5;
+        operationState->unk08 = sessionSlot;
     holder->c = 0;
     holder->a = 0;
     holder->ctrl = 0;

@@ -37,25 +37,26 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140575e30(Struct_140575e30_p* self, bool flag) {
     Struct_140575e30_p* p = self;
     Struct_140575e30_base* base = (Struct_140575e30_base*)p->unk00;
     if (base) {
         unsigned n = p->unk10;
         if (n) {
-            Struct_140575e30_v5* v5 = (Struct_140575e30_v5*)&base->unk28;
+            Struct_140575e30_v5* entryCursor = (Struct_140575e30_v5*)&base->unk28;
             unsigned i = n;
             do {
-                void* v7 = v5->unk10;
-                if (v7) {
+                void* entryBuffer = entryCursor->unk10;
+                if (entryBuffer) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v7, false);
+                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(entryBuffer, false);
                 }
-                FreeBlockAndNull((void**)v5);
-                FreeBlockAndNull((void**)((char*)v5 - 0x10));
-                FreeBlockAndNull((void**)((char*)v5 - 0x20));
-                ++v5;
+                FreeBlockAndNull((void**)entryCursor);
+                FreeBlockAndNull((void**)((char*)entryCursor - 0x10));
+                FreeBlockAndNull((void**)((char*)entryCursor - 0x20));
+                ++entryCursor;
                 --i;
             } while (i);
         }

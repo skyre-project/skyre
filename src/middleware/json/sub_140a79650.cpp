@@ -17,14 +17,14 @@ struct Vec8 {
 };
 }  // namespace
 
-extern "C" uint64_t* sub_140a79650(Vec8* a1, uint64_t* a2, uint64_t* a3) {
-    uint64_t* first = a1->first;
-    int64_t off = a2 - first;
-    int64_t old_size = a1->last - first;
+extern "C" uint64_t* sub_140a79650(Vec8* elemVec /* src: GUESS (medium) */, uint64_t* insertPos /* src: GUESS (medium) */, uint64_t* newValue /* src: GUESS (medium) */) {
+    uint64_t* first = elemVec->first;
+    int64_t off = insertPos - first;
+    int64_t old_size = elemVec->last - first;
     if (old_size == 0x1FFFFFFFFFFFFFFFLL)
         std_vector_Xlen_7f9c0();
     uint64_t new_size = (uint64_t)old_size + 1;
-    uint64_t old_cap = a1->end - first;
+    uint64_t old_cap = elemVec->end - first;
     uint64_t half = old_cap >> 1;
     uint64_t new_cap;
     if (old_cap > 0x1FFFFFFFFFFFFFFFULL - half) {
@@ -57,28 +57,28 @@ extern "C" uint64_t* sub_140a79650(Vec8* a1, uint64_t* a2, uint64_t* a3) {
     }
 
     try {
-        new_vec[off] = *a3;
-        uint64_t* last = a1->last;
-        uint64_t* src = a1->first;
+        new_vec[off] = *newValue;
+        uint64_t* last = elemVec->last;
+        uint64_t* src = elemVec->first;
         uint64_t* dst = new_vec;
         size_t count;
-        if (a2 == last) {
+        if (insertPos == last) {
             count = (char*)last - (char*)src;
         } else {
-            memmove(dst, src, (char*)a2 - (char*)src);
+            memmove(dst, src, (char*)insertPos - (char*)src);
             dst = new_vec + off + 1;
-            count = (char*)a1->last - (char*)a2;
-            src = a2;
+            count = (char*)elemVec->last - (char*)insertPos;
+            src = insertPos;
         }
         memmove(dst, src, count);
     } catch (...) {
-        std_allocator_T_deallocate_81ab0(a1, (char*)new_vec, new_cap);
+        std_allocator_T_deallocate_81ab0(elemVec, (char*)new_vec, new_cap);
         throw;
     }
 
-    uint64_t* old_first = a1->first;
+    uint64_t* old_first = elemVec->first;
     if (old_first) {
-        uint64_t old_bytes = ((uintptr_t)a1->end - (uintptr_t)old_first) & ~(uintptr_t)7;
+        uint64_t old_bytes = ((uintptr_t)elemVec->end - (uintptr_t)old_first) & ~(uintptr_t)7;
         char* p = (char*)old_first;
         if (old_bytes >= 0x1000) {
             char* raw = *(char**)(p - 8);
@@ -89,8 +89,8 @@ extern "C" uint64_t* sub_140a79650(Vec8* a1, uint64_t* a2, uint64_t* a3) {
         operator_delete_sized((__int64)p);
     }
 
-    a1->first = new_vec;
-    a1->last = new_vec + new_size;
-    a1->end = (uint64_t*)((char*)new_vec + byte_cap);
-    return a1->first + off;
+    elemVec->first = new_vec;
+    elemVec->last = new_vec + new_size;
+    elemVec->end = (uint64_t*)((char*)new_vec + byte_cap);
+    return elemVec->first + off;
 }

@@ -39,19 +39,19 @@ struct Rel4 {
 };
 }
 
-extern "C" void* sub_1412e2d70(char* a1, void* a2, char* a3) {
-    bool ok = bnet_Library_IsRunning(a1);
+extern "C" void* sub_1412e2d70(char* self /* src: GUESS (medium) */, void* releaseKey /* src: GUESS (medium) */, char* factory /* src: GUESS (medium) */) {
+    bool ok = bnet_Library_IsRunning(self);
     if (!ok) {
         Rel2 g1;
-        (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &g1);
-        void* r = a1;
-        bnet_MakeOperation_AndQueueCallback_da970(a1, 0x1000000000006ULL, r);
-        return a1;
+        (*(void* (**)(void*, void*))(*(char**)factory + 0x18))(factory, &g1);
+        void* r = self;
+        bnet_MakeOperation_AndQueueCallback_da970(self, 0x1000000000006ULL, r);
+        return self;
     } else {
         Rel4 g2;
-        (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &g2);
+        (*(void* (**)(void*, void*))(*(char**)factory + 0x18))(factory, &g2);
         void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
-        void* res = bnet_Mods_GetReleaseNotesRequest_ctor_5b2b0(obj, a2, &g2);
+        void* res = bnet_Mods_GetReleaseNotesRequest_ctor_5b2b0(obj, releaseKey, &g2);
         {
             Rel2 g1;
             g1.v = (long long)res;
@@ -59,8 +59,8 @@ extern "C" void* sub_1412e2d70(char* a1, void* a2, char* a3) {
             g2.x = 0;
             g2.y = 0;
             Struct_1412e2d70_p* p = (Struct_1412e2d70_p*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(p->unk1A70, a1, &g1);
+            bnet_Network_StartRequest(p->unk1A70, self, &g1);
         }
-        return a1;
+        return self;
     }
 }

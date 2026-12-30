@@ -88,6 +88,7 @@ extern "C" void GArray_GASValue_assign(void* a, void* b);  // 140d5afc0
 extern "C" long long GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* p);  // 140d3f180
 extern "C" void sub_140dd5a40(char* self);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140dd46f0(GFxIMEManager* self, char* string) {
     Struct_140dd3dc0* impl = (Struct_140dd3dc0*)self->pImpl;
     Buf buf;
@@ -103,7 +104,7 @@ extern "C" long long sub_140dd46f0(GFxIMEManager* self, char* string) {
         tmp_ff_t& tmp = *reinterpret_cast<tmp_ff_t*>(tmp_ff + 0x0);
         tmp[0] = 5;
         ((Struct_140dd46f0_tmp*)tmp)->unk08 = (char*)stringNode;
-        Struct_140dd46f0_v6* v6 = (Struct_140dd46f0_v6*)stringNode;
+        Struct_140dd46f0_v6* stringRef = (Struct_140dd46f0_v6*)stringNode;
         stringNode->unk10 += 2;
         GArrayDataBase_GASValue_ResizeNoConstruct(&buf, &buf, 1);
         GASValue_ctor_0b700((buf.p - 0x20) + (buf.n << 5), tmp);
@@ -123,8 +124,8 @@ extern "C" long long sub_140dd46f0(GFxIMEManager* self, char* string) {
         actionEntry->unk18 = 0;
         actionEntry->unk48 = (void*)sub_140dd5a40;
         GArray_GASValue_assign(&actionEntry->unk50, &buf);
-        if ((v6->unk10)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v6);
+        if ((stringRef->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)stringRef);
     }
     return GArray_GASValue_2_GArrayDefaultPolicy_dtor(&buf);
 }

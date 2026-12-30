@@ -32,31 +32,32 @@ extern "C" char DAT_1418ea790[];
 
 // sub_140c874d0: vector fixup pass over obj range, then flag-gated table rotate/swap.
 struct Opaque_140c874d0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char sub_140c874d0(Opaque_140c874d0_a1* agent /* src: GUESS (medium) */, hkpCdBody* a2, hkpCdBody* a3, __int64 input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140c874d0(Opaque_140c874d0_a1* agent /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, __int64 input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     hkpProcessCollisionOutput* p = output;
-    Struct_140c874d0_v5* v5 = (Struct_140c874d0_v5*)p->firstFreeContactPoint;
-    float v6 = p->toi.time;
-    char v7 = hkpSphereBoxAgent_processCollision(agent, a3, a2, input, output);
-    if ((uintptr_t)v5 < (uintptr_t)p->firstFreeContactPoint) {
-        __m128* v8 = (__m128*)&v5->unk10;
+    Struct_140c874d0_v5* oldEnd = (Struct_140c874d0_v5*)p->firstFreeContactPoint;
+    float oldToiTime = p->toi.time;
+    char status = hkpSphereBoxAgent_processCollision(agent, bodyA, bodyB, input, output);
+    if ((uintptr_t)oldEnd < (uintptr_t)p->firstFreeContactPoint) {
+        __m128* cursor = (__m128*)&oldEnd->unk10;
         do {
-            v8[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*v8, *v8, 0xFF), *v8), v8[-1]);
-            *v8 = _mm_xor_ps(*v8, *(const __m128*)kMask_SSS0);
-            v8 += 3;
-        } while ((uintptr_t)(v8 - 1) < (uintptr_t)p->firstFreeContactPoint);
+            cursor[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*cursor, *cursor, 0xFF), *cursor), cursor[-1]);
+            *cursor = _mm_xor_ps(*cursor, *(const __m128*)kMask_SSS0);
+            cursor += 3;
+        } while ((uintptr_t)(cursor - 1) < (uintptr_t)p->firstFreeContactPoint);
     }
-    if (v6 != p->toi.time) {
+    if (oldToiTime != p->toi.time) {
         __m128* f = (__m128*)((Struct_140c874d0_p*)p)->unk3020;
         *f = _mm_xor_ps(*f, *(const __m128*)kMask_SSS0);
-        unsigned char v9 = p->toi.gskCache.dimA;
+        unsigned char dimSwap = p->toi.gskCache.dimA;
         unsigned char c = p->toi.gskCache.unk0A;
-        v7 = p->toi.gskCache.dimB;
+        status = p->toi.gskCache.dimB;
         p->toi.gskCache.unk0A = (c >> 4) | ((c & 0xf) << 4);
-        p->toi.gskCache.dimB = v9;
-        p->toi.gskCache.dimA = v7;
+        p->toi.gskCache.dimB = dimSwap;
+        p->toi.gskCache.dimA = status;
         unsigned short* w = (unsigned short*)&p->toi.gskCache.vertices[0];
         unsigned short r8w = w[0];
-        long long idx = (long long)(int)(v9 + (unsigned char)(v7 - 1));
+        long long idx = (long long)(int)(dimSwap + (unsigned char)(status - 1));
         unsigned short ax = w[idx];
         w[0] = ax;
         w[idx] = r8w;
@@ -67,5 +68,5 @@ extern "C" char sub_140c874d0(Opaque_140c874d0_a1* agent /* src: GUESS (medium) 
             w[2] = cx;
         }
     }
-    return v7;
+    return status;
 }

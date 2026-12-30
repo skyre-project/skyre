@@ -16,11 +16,12 @@ struct Struct_140e15b00_rbx {
 };
 static_assert(sizeof(Struct_140e15b00_rbx) == 0x38, "Struct_140e15b00_rbx layout");
 }
-extern "C" void sub_140e15b00(GBufferedFile* a1) {
-    GBufferedFile* rbx = a1;
-    int v2 = rbx->BufferMode - 1;
-    if (v2) {
-        if (v2 == 1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e15b00(GBufferedFile* bufferedFile /* src: GUESS (medium) */) {
+    GBufferedFile* rbx = bufferedFile;
+    int modeIndex = rbx->BufferMode - 1;
+    if (modeIndex) {
+        if (modeIndex == 1) {
             void* rcx = rbx->pFile;
             unsigned int r8 = (unsigned int)(int)rbx->Pos;
             long long rdx = (long long)rbx->pBuffer;

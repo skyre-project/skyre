@@ -25,12 +25,12 @@ struct ClipTimeCmd {
 };
 }
 
-extern "C" void sub_141104d50(Struct_141104d50_a1* self, char* a2, short a3, float value /* src: GUESS (low) */) {
+extern "C" void sub_141104d50(Struct_141104d50_a1* self, char* clipTarget /* src: GUESS (medium) */, short clipId /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     ClipTimeCmd c;
-    c.target = a2;
+    c.target = clipTarget;
     c.vt = (void**)hkbSetLocalTimeOfClipGeneratorCommand_vftable;
     c.flags = 0x1ffff;
     c.t = value;
-    c.id = a3;
+    c.id = clipId;
     CallFunctionPointer_At8((char*)&self->unk10, (char*)&c);
 }

@@ -30,25 +30,26 @@ struct MeshData {
 };
 }  // namespace
 
-extern "C" void sub_141086a70(__m128* a1, __m128* mat /* src: GUESS (medium) */, float a3, __m128* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141086a70(__m128* boxState /* src: GUESS (low) */, __m128* mat /* src: GUESS (medium) */, float padIn /* src: GUESS (low) */, __m128* boundsOut /* src: GUESS (low) */) {
     __m128 minB;
     __m128 maxB;
-    __m128 v70 = a1[7];
-    float x0 = _mm_cvtss_f32(_mm_shuffle_ps(v70, v70, 0));
+    __m128 minVec = boxState[7];
+    float x0 = _mm_cvtss_f32(_mm_shuffle_ps(minVec, minVec, 0));
     if (x0 != kFloat_3p40282e38 &&
-        *hkTransform_isApproximatelyEqual(a1 + 3, (bool*)&x0, mat, kFloat_0p001) &&
-        _mm_cvtss_f32(_mm_shuffle_ps(a1[10], a1[10], 0)) == *(float*)&a1[9]) {
-        minB = a1[7];
-        *a4 = minB;
-        maxB = a1[8];
-        a4[1] = maxB;
+        *hkTransform_isApproximatelyEqual(boxState + 3, (bool*)&x0, mat, kFloat_0p001) &&
+        _mm_cvtss_f32(_mm_shuffle_ps(boxState[10], boxState[10], 0)) == *(float*)&boxState[9]) {
+        minB = boxState[7];
+        *boundsOut = minB;
+        maxB = boxState[8];
+        boundsOut[1] = maxB;
     } else {
         minB = kVec4_3p40282e38_3p40282e38_3p40282e38_0;
         maxB = kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0;
-        *a4 = minB;
-        a4[1] = maxB;
-        MeshData* mesh = (MeshData*)((Struct_141086a70_a1*)a1)->unk98;
-        for (uint32_t i = 0; i < mesh->numVerts; mesh = (MeshData*)((Struct_141086a70_a1*)a1)->unk98) {
+        *boundsOut = minB;
+        boundsOut[1] = maxB;
+        MeshData* mesh = (MeshData*)((Struct_141086a70_a1*)boxState)->unk98;
+        for (uint32_t i = 0; i < mesh->numVerts; mesh = (MeshData*)((Struct_141086a70_a1*)boxState)->unk98) {
             float* v = mesh->verts + i * 3;
             __m128 pt;
             pt.m128_f32[0] = v[0];
@@ -57,19 +58,19 @@ extern "C" void sub_141086a70(__m128* a1, __m128* mat /* src: GUESS (medium) */,
             pt.m128_i32[3] = 0;
             __m128 tmp = _mm_shuffle_ps(pt, pt, 0xD2);
             tmp = _mm_move_ss(tmp, _mm_set_ss(z));
-            pt = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), a1[10]);
+            pt = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), boxState[10]);
             __m128 xformed;
             hkVector4_setTransformedPos_a71c0(&xformed, mat, &pt);
             ++i;
-            minB = _mm_min_ps(*a4, xformed);
-            maxB = _mm_max_ps(a4[1], xformed);
-            *a4 = minB;
-            a4[1] = maxB;
+            minB = _mm_min_ps(*boundsOut, xformed);
+            maxB = _mm_max_ps(boundsOut[1], xformed);
+            *boundsOut = minB;
+            boundsOut[1] = maxB;
         }
     }
-    float pad = a3 + *(float*)&a1[11];
+    float pad = padIn + *(float*)&boxState[11];
     __m128 vpad = _mm_set_ss(pad);
     vpad = _mm_shuffle_ps(vpad, vpad, 0);
-    *a4 = _mm_sub_ps(minB, vpad);
-    a4[1] = _mm_add_ps(vpad, maxB);
+    *boundsOut = _mm_sub_ps(minB, vpad);
+    boundsOut[1] = _mm_add_ps(vpad, maxB);
 }

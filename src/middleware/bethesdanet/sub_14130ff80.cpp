@@ -14,24 +14,25 @@ static_assert(sizeof(Struct_14130ff80_c) == 0xC, "Struct_14130ff80_c layout");
 extern "C" void* DAT_143356368;
 extern "C" long long bnet_Wallet_BalanceRequest_ctor_9d300(void*, void*, long long, void*, long long);  // 14139d300
 
-extern "C" long long sub_14130ff80(long long* a1, long long* a2, char* a3, long long a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14130ff80(long long* sharedSession /* src: GUESS (medium) */, long long* key /* src: GUESS (medium) */, char* flag /* src: GUESS (medium) */, long long contentType /* src: GUESS (medium) */) {
     void* obj = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
     char buf[2];
-    unsigned char f = a3[1];
+    unsigned char f = flag[1];
     buf[1] = f;
     if (f) {
-        buf[0] = a3[0];
-        a3[1] = 0;
+        buf[0] = flag[0];
+        flag[1] = 0;
     }
-    long long v13[2] = {0, 0};
-    Struct_14130ff80_c* c = (Struct_14130ff80_c*)a1[1];
+    long long sessionPair[2] = {0, 0};
+    Struct_14130ff80_c* c = (Struct_14130ff80_c*)sharedSession[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_14130ff80_c*)a1[1];
+        c = (Struct_14130ff80_c*)sharedSession[1];
     }
-    long long p = *a1;
-    long long q = *a2;
-    v13[1] = (long long)c;
-    v13[0] = p;
-    return bnet_Wallet_BalanceRequest_ctor_9d300(obj, v13, q, buf, a4);
+    long long p = *sharedSession;
+    long long q = *key;
+    sessionPair[1] = (long long)c;
+    sessionPair[0] = p;
+    return bnet_Wallet_BalanceRequest_ctor_9d300(obj, sessionPair, q, buf, contentType);
 }

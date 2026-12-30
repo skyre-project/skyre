@@ -18,29 +18,30 @@ static_assert(sizeof(Struct_1402422f0_obj) == 0x19E, "Struct_1402422f0_obj layou
 extern "C" void* TESForm_GetBipedModel(void* p);  // 1401d21c0
 extern "C" int DAT_14207b1b0[];
 
-extern "C" __int64 sub_1402422f0(InventoryUtils___A0x3f954fdf__GetWornMaskVisitor* self, char** a2) {
-    Struct_1402422f0_obj* obj = (Struct_1402422f0_obj*)*a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1402422f0(InventoryUtils___A0x3f954fdf__GetWornMaskVisitor* self, char** itemRef /* src: GUESS (medium) */) {
+    Struct_1402422f0_obj* obj = (Struct_1402422f0_obj*)*itemRef;
     if (obj) {
         char c = obj->unk1A;
         if (c != 0x1f && (unsigned char)(c - 0x29) > 1) {
-            int v6 = 0;
+            int wornMask = 0;
             BGSBipedObjectForm* r = (BGSBipedObjectForm*)TESForm_GetBipedModel(obj);
             if (r) {
-                v6 = r->bipedModelData.bipedObjectSlots;
+                wornMask = r->bipedModelData.bipedObjectSlots;
             } else {
-                obj = (Struct_1402422f0_obj*)*a2;
+                obj = (Struct_1402422f0_obj*)*itemRef;
                 if (obj && obj->unk1A != 0x1f) {
                     if (obj->unk1A == 0x29) {
                         int idx = obj->unk19D;
-                        v6 = -1;
+                        wornMask = -1;
                         if (idx != -1 && idx < 10)
-                            v6 = weaponToBipedObject[idx];
+                            wornMask = weaponToBipedObject[idx];
                     } else if (obj->unk1A == 0x2a) {
-                        v6 = 0x29;
+                        wornMask = 0x29;
                     }
                 }
             }
-            self->unk08 |= v6;
+            self->unk08 |= wornMask;
         }
     }
     return 1;

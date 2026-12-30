@@ -16,13 +16,13 @@ static_assert(sizeof(Struct_140d12570_a1) == 0xA8, "Struct_140d12570_a1 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long GASObject_Finalize_GC(void* self);  // 140d125c0
 
-extern "C" long long sub_140d12570(Struct_140d12570_a1* a1) {
-    void** p = (void**)a1->unkA0;
+extern "C" long long sub_140d12570(Struct_140d12570_a1* owner /* src: GUESS (high) */) {
+    void** p = (void**)owner->unkA0;
     if (p) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         obj->vtbl->Free(obj, *p);
         obj = GMemory_pGlobalHeap;
-        obj->vtbl->Free(obj, a1->unkA0);
+        obj->vtbl->Free(obj, owner->unkA0);
     }
-    return GASObject_Finalize_GC(a1);
+    return GASObject_Finalize_GC(owner);
 }

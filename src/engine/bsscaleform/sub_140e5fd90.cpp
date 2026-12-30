@@ -2,7 +2,7 @@
 #include "skd_ints.h"
 // sub_140e5fd90: vector resize (shrink releases tail entries; grow/realloc via sub_140deb260); stores new size.
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" void GArrayDataBase_Reserve_8_eb260(void* self, void* a2, unsigned long long n);  // 140deb260
+extern "C" void GArrayDataBase_Reserve_8_eb260(void* self, void* heapOwner, unsigned long long n);  // 140deb260
 
 namespace {
 struct Vec140e5fd90 {

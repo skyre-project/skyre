@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140d4b180_env) == 0x40, "Struct_140d4b180_env layout
 extern "C" char* GFxCharacterHandle_ResolveCharacter(void* handle, void* root);  // 140d37030
 extern "C" void GASValue_ctor_0baa0(void* dst, void* src);  // 140d0baa0
 extern "C" void GASValue_dtor(void* p);  // 140d0be30
-extern "C" bool GAS_Invoke_26750(void* fn, void* out, char* target, char* env, int a5, int stackTop, void* methodName);  // 140d26750
+extern "C" bool GAS_Invoke_26750(void* fn, void* out, char* target, char* env, int argBase, int stackTop, void* methodName);  // 140d26750
 extern "C" void GRefCountNTSImpl_Release(char* character);  // 140cf3270
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* obj);  // 140cf6c80
 
@@ -87,7 +87,7 @@ struct Tmp {
 };
 }
 
-extern "C" bool sub_140d4b180(GFxMovieRoot* self, void* methodName /* src: GUESS (medium) */, GFxMovieRoot__InvokeAliasInfo* value, GASValue* a4, int a5) {
+extern "C" bool sub_140d4b180(GFxMovieRoot* self, void* methodName /* src: GUESS (medium) */, GFxMovieRoot__InvokeAliasInfo* value, GASValue* outValue /* src: GUESS (medium) */, int argCount /* src: GUESS (medium) */) {
     if ((void*)self->pLevel0Movie) {
         Struct_140d4b180* obj = (Struct_140d4b180*)value->ThisObject;
         if (obj) {
@@ -108,7 +108,7 @@ extern "C" bool sub_140d4b180(GFxMovieRoot* self, void* methodName /* src: GUESS
         Tmp tmp;
         GASValue_ctor_0baa0(&tmp, (char**)value + 2);
         int top = (int)((env->unk10 - env->unk18) >> 5) + (env->unk38 * 0x20 - 0x20);
-        bool r = GAS_Invoke_26750(&tmp, a4, target, (char*)env, a5, top, methodName);
+        bool r = GAS_Invoke_26750(&tmp, outValue, target, (char*)env, argCount, top, methodName);
         GASValue_dtor(&tmp);
         if (ch) GRefCountNTSImpl_Release((char*)ch);
         if (obj) {

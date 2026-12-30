@@ -10,16 +10,17 @@ struct Struct_141281f20_a1 {
 static_assert(sizeof(Struct_141281f20_a1) == 0x10, "Struct_141281f20_a1 layout");
 }
 
-extern "C" long long sub_141281f20(Struct_141281f20_a1* a1) {
-    volatile long* v1 = (volatile long*)a1->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141281f20(Struct_141281f20_a1* holder /* src: GUESS (medium) */) {
+    volatile long* refBlock = (volatile long*)holder->unk08;
     long long result = 0;
-    if (v1) {
+    if (refBlock) {
         long dec = -1;
-        result = (unsigned int)_InterlockedExchangeAdd(v1 + 2, dec);
+        result = (unsigned int)_InterlockedExchangeAdd(refBlock + 2, dec);
         if ((unsigned int)result == 1) {
-            result = (*(long long (**)(void*))(*(char**)v1 + 0x0))(const_cast<long*>(v1));
-            if (_InterlockedExchangeAdd(v1 + 3, dec) == 1)
-                return (*(long long (**)(void*))(*(char**)v1 + 0x8))(const_cast<long*>(v1));
+            result = (*(long long (**)(void*))(*(char**)refBlock + 0x0))(const_cast<long*>(refBlock));
+            if (_InterlockedExchangeAdd(refBlock + 3, dec) == 1)
+                return (*(long long (**)(void*))(*(char**)refBlock + 0x8))(const_cast<long*>(refBlock));
         }
     }
     return result;

@@ -18,15 +18,15 @@ struct Struct_141336680_a1 {
 };
 static_assert(sizeof(Struct_141336680_a1) == 0x10, "Struct_141336680_a1 layout");
 }
-extern "C" void* sub_141336680(Struct_141336680_a1* a1) {
+extern "C" void* sub_141336680(Struct_141336680_a1* self /* src: GUESS (high) */) {
     try {
-        void* (*f)(void*) = *(void* (**)(void*))((Struct_141336680_a1_2*)a1)->unk10;
+        void* (*f)(void*) = *(void* (**)(void*))((Struct_141336680_a1_2*)self)->unk10;
         if (f) {
-            void* r = f(a1->unk08);
-            a1->unk08 = 0;
+            void* r = f(self->unk08);
+            self->unk08 = 0;
             return r;
         }
-        a1->unk08 = 0;
+        self->unk08 = 0;
         return 0;
     } catch (...) {
         throw;

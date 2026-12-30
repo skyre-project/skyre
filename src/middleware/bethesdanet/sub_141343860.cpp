@@ -20,15 +20,16 @@ extern "C" long long bnet_ErrorFromLastWindowsError();  // 1413e2fc0
 extern "C" __declspec(dllimport) int __stdcall WinHttpSendRequest(void* hRequest, const wchar_t* headers, unsigned hdrLen, void* optional, unsigned optLen, unsigned totalLen, unsigned long long context);
 
 // fwdwidth fix: retail forwards rdx untouched (no 32-bit op) into sub_1413de1f0 (mov r13,rdx; movzx eax,byte [rdx+0x10]), which uses it as a 64-bit pointer -- widened from int.
-extern "C" long long sub_141343860(unsigned long long dwContext, char* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141343860(unsigned long long dwContext, char* pathText /* src: GUESS (medium) */) {
     Struct_141343860_ctx* ctx = (Struct_141343860_ctx*)dwContext;
-    void* v2 = ctx->unk168;
-    unsigned long long v6 = 0;
-    long long result = bnet_WinHttp_OpenRequest(v2, a2, (void*)bnet_WinHttpStatusCallback, 0, &v6);
+    void* connection = ctx->unk168;
+    unsigned long long requestHandle = 0;
+    long long result = bnet_WinHttp_OpenRequest(connection, pathText, (void*)bnet_WinHttpStatusCallback, 0, &requestHandle);
     if (result)
         return result;
-    ctx->unk3190 = v6;
-    unsigned dwTotalLength = (*(unsigned (**)(void*))(*(char**)v2 + 0x50))(v2);
+    ctx->unk3190 = requestHandle;
+    unsigned dwTotalLength = (*(unsigned (**)(void*))(*(char**)connection + 0x50))(connection);
     if (WinHttpSendRequest((void*)ctx->unk3190, nullptr, 0, nullptr, 0, dwTotalLength, dwContext)) {
         _InterlockedExchange8((char*)&ctx->unk31A1, 1);
         return 0;

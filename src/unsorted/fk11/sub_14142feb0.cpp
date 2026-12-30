@@ -48,7 +48,7 @@ extern "C" int bnet_ParseLanguage(const char* s);  // 141301ba0
 extern "C" void UnescapeJsonText_bf730(char* a1, Buf* a2, __int64 aw3, __int64 aw4);  // 1413bf730
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
 extern "C" char ReadJsonString_ee180(void** context, char* name, void* out, char optional, char nullable);  // 1413ee180
-extern "C" bool bnet_Json_ReadString_Required(char** p1, void* p2, void* p3, bool optional, bool nullable);  // 1413ee540
+extern "C" bool bnet_Json_ReadString_Required(char** context, void* memberName, void* out, bool optional, bool nullable);  // 1413ee540
 extern "C" char ReadJsonString_ee900(const char** context, char* name, void* out, bool optional, bool nullable);  // 1413ee900
 extern "C" void UnescapeJsonText_eff90(char** a1, unsigned long long* a2, void* a3, void* a4);  // 1413eff90
 extern "C" bool ReadJsonObject_2c680(char** context, const char* name, void (*convert)(long long, long long, const char*, const char*), long long out);  // 14142c680

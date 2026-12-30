@@ -1047,7 +1047,7 @@ L59:
 
     // L98
     {
-        char v49c = 1;
+        char noNewPath = 1;
         bool gotoL113 = false;
         if (this->procedure == 3 && stateCode == 3) {
             int hv = this->currentTargetObjectHandle;
@@ -1081,12 +1081,12 @@ L59:
                     process->StopCurrentIdle(actor, 0);
                     this->state = 1;
                     *(unsigned int*)&this->nextTimeToScanWorld = 0xFF7FFFFFu;
-                    v49c = 0;
+                    noNewPath = 0;
                     core1_tlsAllocTag = oldTag;
                 }
                 if (nextSpot)
                     rel(nextSpot);
-                if (!v49c)
+                if (!noNewPath)
                     goto L156;
                 gotoL113 = true;
             }

@@ -28,10 +28,10 @@ extern "C" void* hkStringPtr_assign_a7820(void* self, unsigned long long* p);  /
 extern "C" void hkArrayBase_hkxAttribute_insertAt(void* a, void* b, unsigned int c, void* d, int e);  // 140cc71f0
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_140cc6610(hkxAttributeGroup* a1, hkxAttributeGroup* other /* name src: FO4_PDB */) {
-    hkxAttributeGroup* self = a1;
+extern "C" void* sub_140cc6610(hkxAttributeGroup* destGroup /* src: GUESS (medium) */, hkxAttributeGroup* other /* name src: FO4_PDB */) {
+    hkxAttributeGroup* self = destGroup;
     hkxAttributeGroup* src = other;
-    hkStringPtr_assign_a7820(a1, (unsigned long long*)other);
+    hkStringPtr_assign_a7820(destGroup, (unsigned long long*)other);
     long long i = (long long)self->attributes.size - 1;
     if (i >= 0) {
         do {
@@ -58,5 +58,5 @@ extern "C" void* sub_140cc6610(hkxAttributeGroup* a1, hkxAttributeGroup* other /
     self->attributes.size = 0;
     if (src->attributes.size)
         hkArrayBase_hkxAttribute_insertAt((Struct_140cc6610_unk08_el**)&self->attributes.data, hkContainerHeapAllocator_s_alloc, 0u, src->attributes.data, src->attributes.size);
-    return a1;
+    return destGroup;
 }

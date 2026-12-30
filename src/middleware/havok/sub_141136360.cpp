@@ -51,24 +51,24 @@ struct Struct_141136360_self {
 static_assert(sizeof(Struct_141136360_self) == 0x20, "Struct_141136360_self layout");
 }
 
-extern "C" void hkAabbTreeNodeManager_reserve_37fa0(void* self, unsigned short n, unsigned long long a2, void* a3);  // 141137fa0
+extern "C" void hkAabbTreeNodeManager_reserve_37fa0(void* self, unsigned short n, unsigned long long slotOut, void* idxIn);  // 141137fa0
 
 // sub_141136360: pop index from stack at +0x10 (refilling via sub_141137fa0 if empty), copy 0x30-byte record from a4 into slot.
 struct Opaque_141136360_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned short sub_141136360(Struct_141136360_self* nodeManager /* src: GUESS (medium) */, unsigned long long rootNode /* src: GUESS (medium) */, Opaque_141136360_a3* a3, Struct_141136360_a4* a4) {
+extern "C" unsigned short sub_141136360(Struct_141136360_self* nodeManager /* src: GUESS (medium) */, unsigned long long rootNode /* src: GUESS (medium) */, Opaque_141136360_a3* nodeData /* src: GUESS (medium) */, Struct_141136360_a4* srcNode /* src: GUESS (medium) */) {
     Struct_141136360_self* self = nodeManager;
     if (!self->unk18) {
         unsigned short n = self->unk08 + 0x80;
-        hkAabbTreeNodeManager_reserve_37fa0(nodeManager, n, rootNode, a3);
+        hkAabbTreeNodeManager_reserve_37fa0(nodeManager, n, rootNode, nodeData);
     }
     unsigned short result = ((unsigned short*)self->unk10)[self->unk18 - 1];
     (self->unk18)--;
     Struct_141136360_v8* unk00 = (Struct_141136360_v8*)(self->unk00)[(unsigned long long)result].unk00;
-    _mm_store_ps((float*)unk00, _mm_load_ps((const float*)a4));
-    _mm_store_ps((float*)&unk00->unk10, _mm_load_ps(&a4->unk10));
-    unk00->unk20 = a4->unk20;
-    *(unsigned long long*)&unk00->unk20 = *(unsigned long long*)&a4->unk20;
-    unk00->unk28 = a4->unk28;
-    unk00->unk2A = a4->unk2A;
+    _mm_store_ps((float*)unk00, _mm_load_ps((const float*)srcNode));
+    _mm_store_ps((float*)&unk00->unk10, _mm_load_ps(&srcNode->unk10));
+    unk00->unk20 = srcNode->unk20;
+    *(unsigned long long*)&unk00->unk20 = *(unsigned long long*)&srcNode->unk20;
+    unk00->unk28 = srcNode->unk28;
+    unk00->unk2A = srcNode->unk2A;
     return result;
 }

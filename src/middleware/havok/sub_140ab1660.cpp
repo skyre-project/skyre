@@ -23,13 +23,13 @@ struct Struct_140ab1660_self {
 };
 static_assert(sizeof(Struct_140ab1660_self) == 0x50, "Struct_140ab1660_self layout");
 }
-extern "C" char* sub_140ab1660(Struct_140ab1660_self* self, void* a2, void* a3, int size /* src: GUESS (medium) */, int unusedArg /* src: GUESS (low) */, int a6, void* a7, int a8, void* a9,
-                               int a10, void* a11, void* a12, int a13, int a14) {
+extern "C" char* sub_140ab1660(Struct_140ab1660_self* self, void* a2, void* a3, int size /* src: GUESS (medium) */, int unusedArg /* src: GUESS (low) */, int numInterfaces /* src: GUESS (high) */, void* enums /* src: GUESS (high) */, int a8, void* members /* src: GUESS (high) */,
+                               int a10, void* a11, void* a12, int a13, int version /* src: GUESS (high) */) {
     (void)unusedArg;
-    self->numImplementedInterfaces = a6;
-    self->declaredEnums = a7;
+    self->numImplementedInterfaces = numInterfaces;
+    self->declaredEnums = enums;
     self->unk20 = a8;
-    self->declaredMembers = a9;
+    self->declaredMembers = members;
     self->unk30 = a10;
     self->defaults = a11;
     self->attributes = a12;
@@ -37,6 +37,6 @@ extern "C" char* sub_140ab1660(Struct_140ab1660_self* self, void* a2, void* a3, 
     self->parent = a3;
     self->objectSize = size;
     self->flags = a13;
-    self->describedVersion = a14;
+    self->describedVersion = version;
     return (char*)self;
 }

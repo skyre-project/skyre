@@ -14,8 +14,8 @@ struct Struct_140123d30_v4 {
 static_assert(sizeof(Struct_140123d30_v4) == 0xC, "Struct_140123d30_v4 layout");
 }
 
-extern "C" volatile long* sub_140123d30(void* a1, void* typeKey /* src: GUESS (medium) */) {
-    void* obj = (*(void* (**)(void*))(*(char**)a1 + 0x10))(a1);
+extern "C" volatile long* sub_140123d30(void* source /* src: GUESS (medium) */, void* typeKey /* src: GUESS (medium) */) {
+    void* obj = (*(void* (**)(void*))(*(char**)source + 0x10))(source);
     volatile Struct_140123d30_v4* curObj = (Struct_140123d30_v4*)obj;
     volatile long* savedObj = (volatile long*)obj;
     volatile long* unk08;

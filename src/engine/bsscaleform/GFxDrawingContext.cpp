@@ -75,7 +75,7 @@ struct M128IU {
 };
 }
 extern "C" void sub_140e291b0(char* subObj /* src: GUESS (low) */, char* screenX /* src: GUESS (low) */, char* screenY /* src: GUESS (low) */);
-extern "C" void GFxPathPacker_SetMoveTo(void* path, int a2, int a3, unsigned int flags);  // 140e2b620
+extern "C" void GFxPathPacker_SetMoveTo(void* path, int deltaX, int deltaY, unsigned int flags);  // 140e2b620
 namespace {
 // Struct_140e074e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e074e0_a1 {

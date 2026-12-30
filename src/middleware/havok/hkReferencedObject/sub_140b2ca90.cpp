@@ -13,12 +13,12 @@ extern "C" char DAT_1420bce08[];
 
 struct Opaque_140b2ca90_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b2ca90_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b2ca90(Opaque_140b2ca90_a1* copier /* src: GUESS (medium) */, Opaque_140b2ca90_a2* a2) {
+extern "C" void sub_140b2ca90(Opaque_140b2ca90_a1* copier /* src: GUESS (medium) */, Opaque_140b2ca90_a2* source /* src: GUESS (medium) */) {
     Rec140b2ca90 r;
     r.v4 = 0xFFFFFFFFu;
     r.v2 = 0;
     r.v3 = 0;
-    hkDeepCopier_CopyObjectRecursive(copier, a2, &r.v2);
+    hkDeepCopier_CopyObjectRecursive(copier, source, &r.v2);
     hkMapBase_clearAndDeallocate_a66b0(&r.v2, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor();
 }

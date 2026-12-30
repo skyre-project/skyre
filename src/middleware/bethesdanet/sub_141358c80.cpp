@@ -5,14 +5,14 @@ extern "C" void* bnet_Mods_GetCuratedListResponse_dtor(void*);  // 141359ff0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141358c80(void* a1) {
+extern "C" void* sub_141358c80(void* self /* src: GUESS (medium) */) {
     void* result = nullptr;
-    if (a1) {
-        result = bnet_Mods_GetCuratedListResponse_dtor(a1);
+    if (self) {
+        result = bnet_Mods_GetCuratedListResponse_dtor(self);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                return ((void* (*)(void*))result)(a1);
+                return ((void* (*)(void*))result)(self);
         }
     }
     return result;

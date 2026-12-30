@@ -62,7 +62,7 @@ extern "C" char ReadJsonObject_ec9a0(void* ctx, const char* name, void* fn, void
 extern "C" int FindJsonMemberDefault(const void* a, const char* b, void* c);  // 1413e6bd0
 extern "C" void FixedString_Append_fb060(void* s, const char* p, unsigned long long n);  // 1412fb060
 extern "C" void* PlatformFromText(void* result, const char* name);  // 141400120
-extern "C" bool bnet_Mods_ConvertStatsData(void* a1, char* stats, long long* out, void* a4);  // 141401980
+extern "C" bool bnet_Mods_ConvertStatsData(void* json, char* stats, long long* out, void* request);  // 141401980
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
@@ -105,20 +105,21 @@ __forceinline void free_str(BnetStr& s) {
 }
 }
 
-extern "C" void sub_1414016b0(long long a1, Struct_1414016b0_a2_2* object /* src: GUESS (low) */, long long* a3, long long buf /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1414016b0(long long json /* src: GUESS (medium) */, Struct_1414016b0_a2_2* object /* src: GUESS (low) */, long long* error /* src: GUESS (medium) */, long long buf /* src: GUESS (medium) */) {
     Slot u;
-    Struct_1414016b0_v12* v12;
+    Struct_1414016b0_v12* platformsNode;
     long long totalsHolder[2];
     u.c.name = "ConvertStats";
-    u.c.a1 = a1;
-    u.c.err = a3;
+    u.c.a1 = json;
+    u.c.err = error;
     u.c.a4 = buf;
     if (!ReadJsonObject_ec9a0(&u, "totals", (void*)bnet_Mods_ConvertStatsData, &(*(unsigned char(*)[8])((Struct_1414016b0_a2_3*)object)->unk2D8)))
         return;
-    if (FindJsonMemberDefault((const void*)a1, "platforms", &v12))
+    if (FindJsonMemberDefault((const void*)json, "platforms", &platformsNode))
         return;
-    Struct_1414016b0_v8* unk38 = (Struct_1414016b0_v8*)v12->unk38;
-    char* recordsEnd = (char*)unk38 + 0x48 * v12->unk30;
+    Struct_1414016b0_v8* unk38 = (Struct_1414016b0_v8*)platformsNode->unk38;
+    char* recordsEnd = (char*)unk38 + 0x48 * platformsNode->unk30;
     if ((char*)unk38 == recordsEnd)
         return;
     for (;;) {
@@ -145,7 +146,7 @@ extern "C" void sub_1414016b0(long long a1, Struct_1414016b0_a2_2* object /* src
         }
         if (FindJsonMemberDefault(unk38, str_Empty_19, totalsHolder)) {
             FixedText512_Format((char*)buf, "%s: \"%s\" not found in JSON", "ConvertStats", str_Empty_19);
-            *a3 = 0x1000000010001LL;
+            *error = 0x1000000010001LL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned)g_bnet_LogCategory_BdkInternal) <= 1)
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", "ConvertStats", str_Empty_19);
@@ -155,8 +156,8 @@ extern "C" void sub_1414016b0(long long a1, Struct_1414016b0_a2_2* object /* src
             free_str(s);
             return;
         }
-        bnet_Mods_ConvertStatsData((void*)totalsHolder[0], (char*)&(*(unsigned char(*)[56])((Struct_1414016b0_a2_3*)object)->unk2A0), a3, (void*)buf);
-        if (*a3) {
+        bnet_Mods_ConvertStatsData((void*)totalsHolder[0], (char*)&(*(unsigned char(*)[56])((Struct_1414016b0_a2_3*)object)->unk2A0), error, (void*)buf);
+        if (*error) {
             free_str(s);
             return;
         }

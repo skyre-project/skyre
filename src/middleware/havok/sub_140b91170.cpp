@@ -37,36 +37,37 @@ struct LocalCtx {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_140b91170(
-    Struct_140b91060* a1,
-    uint64_t a2,
+    Struct_140b91060* rayCtx /* src: GUESS (low) */,
+    uint64_t treeOut /* src: GUESS (low) */,
     __m128* blk /* src: GUESS (low) */,
-    __m128* a4,
-    uint64_t a5,
-    Struct_140b91170_a6* a6) {
+    __m128* rayIn /* src: GUESS (low) */,
+    uint64_t userPtr /* src: GUESS (low) */,
+    Struct_140b91170_a6* cfgIn /* src: GUESS (low) */) {
     LocalCtx ctx;
     __m128 bounds[2];
 
-    *(uint64_t*)&a1->unk78 = a5;
-    *(uint8_t**)&a1->unk70 = (uint8_t*)a6;
-    *(uint64_t*)&a1->unk80 = a2;
-    *(uint64_t*)&a1->unk68 = 0;
-    *(uint32_t*)&a1->unk64 = a6->unk08;
-    a1->unk18 = blk;
+    *(uint64_t*)&rayCtx->unk78 = userPtr;
+    *(uint8_t**)&rayCtx->unk70 = (uint8_t*)cfgIn;
+    *(uint64_t*)&rayCtx->unk80 = treeOut;
+    *(uint64_t*)&rayCtx->unk68 = 0;
+    *(uint32_t*)&rayCtx->unk64 = cfgIn->unk08;
+    rayCtx->unk18 = blk;
 
-    uint8_t* v6 = (uint8_t*)blk[2].m128_u64[0];
+    uint8_t* codeBase = (uint8_t*)blk[2].m128_u64[0];
     ctx.v0 = _mm_setzero_ps();
-    a1->unk20 = kFloat_1_copy10 / blk[1].m128_f32[3];
+    rayCtx->unk20 = kFloat_1_copy10 / blk[1].m128_f32[3];
 
     float scale = blk[1].m128_f32[3] * kFloat_1p525879em5;
     __m128 origin = blk[1];
-    __m128 p0 = a4[0];
-    __m128 p1 = a4[1];
+    __m128 rayStart = rayIn[0];
+    __m128 rayEnd = rayIn[1];
 
-    __m128 d0 = _mm_sub_ps(p0, origin);
+    __m128 d0 = _mm_sub_ps(rayStart, origin);
     ctx.v18 = 0;
-    *(__m128*)&((Struct_140b91060_a0*)a1)->unk30[0] = p0;
-    __m128 d1 = _mm_sub_ps(p1, origin);
+    *(__m128*)&((Struct_140b91060_a0*)rayCtx)->unk30[0] = rayStart;
+    __m128 d1 = _mm_sub_ps(rayEnd, origin);
     ctx.v10 = 0;
     ctx.v14 = scale;
 
@@ -75,13 +76,13 @@ extern "C" __int64 sub_140b91170(
     bounds[0] = _mm_mul_ps(d0, v_scale);
     bounds[1] = _mm_mul_ps(d1, v_scale);
 
-    *(__m128*)&((Struct_140b91060_a0*)a1)->unk40[0] = a4[1];
-    a1->unk50 = a4[2].m128_u32[0];
-    *(uint64_t*)&a1->unk58 = a4[2].m128_u64[1];
-    ((uint8_t*)a1)[0x60] = 0;
+    *(__m128*)&((Struct_140b91060_a0*)rayCtx)->unk40[0] = rayIn[1];
+    rayCtx->unk50 = rayIn[2].m128_u32[0];
+    *(uint64_t*)&rayCtx->unk58 = rayIn[2].m128_u64[1];
+    ((uint8_t*)rayCtx)[0x60] = 0;
 
-    int32_t flag = (*v6 != 0xD) ? 1 : 0;
-    a1->unk88 = flag - 1;
+    int32_t flag = (*codeBase != 0xD) ? 1 : 0;
+    rayCtx->unk88 = flag - 1;
 
-    return hkpMoppLongRayVirtualMachine_queryRayOnTree(a1, &ctx, v6, bounds, 0);
+    return hkpMoppLongRayVirtualMachine_queryRayOnTree(rayCtx, &ctx, codeBase, bounds, 0);
 }

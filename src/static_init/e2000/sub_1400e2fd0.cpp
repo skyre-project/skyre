@@ -1,7 +1,7 @@
 // name: InitTypeInfoRecord  // src: GUESS (confidence: low) (fills name, "!"-name, two fn-ptrs, size 0x28 into a global record; owner class unknown)
 #include "global_names.h"  // global names
 extern "C" long long hkxTextureFile_getVtable(void);  // 140c498d0
-extern "C" char* hkxTextureFile_finishLoadedObject(char* a1, int flag);  // 140c474a0
+extern "C" char* hkxTextureFile_finishLoadedObject(char* texFile, int flag);  // 140c474a0
 extern "C" void sub_140c474f0(char* a);
 extern "C" char DAT_141a157b0[];
 extern "C" char DAT_141a157c0[];

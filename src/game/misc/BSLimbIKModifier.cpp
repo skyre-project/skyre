@@ -449,10 +449,10 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
         int cnt = (int)(short)this->endBoneIndex - (int)(short)this->startBoneIndex + 1;
         float h = gain * this->castOffset;
         float vs = gain * this->boneRadius + h;
-        Arr16 a1w, a2w, a3w;  // world bone position / +height (ray start) / -velocity (ray end)
-        a1w.Init(cnt);
-        a2w.Init(cnt);
-        a3w.Init(cnt);
+        Arr16 bonePos, rayStart, rayEnd;  // world bone position / +height (ray start) / -velocity (ray end)
+        bonePos.Init(cnt);
+        rayStart.Init(cnt);
+        rayEnd.Init(cnt);
         alignas(16) __m128 bmin = Ld(kVec4_3p40282e38_3p40282e38_3p40282e38_0);
         alignas(16) __m128 bmax = Ld(kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0);
         {
@@ -461,15 +461,15 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
             for (short i = this->startBoneIndex; i <= (short)this->endBoneIndex; ++i, ++j) {
                 __m128* mx = ModelXf(&pose, i);
                 long long o = j;
-                a1w.data[o] = SetXYZ(mx[0], a1w.data[o]);
-                hkVector4_setTransformedPos_a7390(&a1w.data[o], (char*)*out + ((Struct_140bb8930_out*)(*out))->unk14, &a1w.data[o]);
-                a2w.data[o] = SetXYZ(a1w.data[o], a2w.data[o]);
-                a2w.data[o].m128_f32[2] = h + a2w.data[o].m128_f32[2];
-                a3w.data[o] = SetXYZ(a2w.data[o], a3w.data[o]);
+                bonePos.data[o] = SetXYZ(mx[0], bonePos.data[o]);
+                hkVector4_setTransformedPos_a7390(&bonePos.data[o], (char*)*out + ((Struct_140bb8930_out*)(*out))->unk14, &bonePos.data[o]);
+                rayStart.data[o] = SetXYZ(bonePos.data[o], rayStart.data[o]);
+                rayStart.data[o].m128_f32[2] = h + rayStart.data[o].m128_f32[2];
+                rayEnd.data[o] = SetXYZ(rayStart.data[o], rayEnd.data[o]);
                 __m128* vel = hkbContext_getWorldUpWS(ctx);
-                a3w.data[o] = _mm_sub_ps(a3w.data[o], _mm_mul_ps(*vel, vsv));
-                bmax = _mm_max_ps(bmax, a2w.data[o]);
-                bmin = _mm_min_ps(bmin, a3w.data[o]);
+                rayEnd.data[o] = _mm_sub_ps(rayEnd.data[o], _mm_mul_ps(*vel, vsv));
+                bmax = _mm_max_ps(bmax, rayStart.data[o]);
+                bmin = _mm_min_ps(bmin, rayEnd.data[o]);
             }
         }
         void* handle = 0;
@@ -488,14 +488,14 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
                         if (BSILimbIKModifierSingleton_pInstanceS) {
                             bool castStatus;
                             alignas(16) __m128 hitOut;
-                            if (*((bool* (*)(char*, bool*, void*, __m128*, __m128*, float*, __m128*))(*(const BSILimbIKModifierSingleton_vtbl**)BSILimbIKModifierSingleton_pInstanceS)->CastRayImpl)(BSILimbIKModifierSingleton_pInstanceS, &castStatus, handle, &a2w.data[o], &a3w.data[o], &frac, &hitOut)) {
-                                float hz = a2w.data[o].m128_f32[2] - frac * vs;
-                                float pen = hz - a3w.data[o].m128_f32[2];
+                            if (*((bool* (*)(char*, bool*, void*, __m128*, __m128*, float*, __m128*))(*(const BSILimbIKModifierSingleton_vtbl**)BSILimbIKModifierSingleton_pInstanceS)->CastRayImpl)(BSILimbIKModifierSingleton_pInstanceS, &castStatus, handle, &rayStart.data[o], &rayEnd.data[o], &frac, &hitOut)) {
+                                float hz = rayStart.data[o].m128_f32[2] - frac * vs;
+                                float pen = hz - rayEnd.data[o].m128_f32[2];
                                 if (pen > best) {
-                                    bestTo = a3w.data[o];
+                                    bestTo = rayEnd.data[o];
                                     bestBone = i;
                                     best = pen;
-                                    bestHit = _mm_set_ps(0.0f, hz, a1w.data[o].m128_f32[1], a1w.data[o].m128_f32[0]);
+                                    bestHit = _mm_set_ps(0.0f, hz, bonePos.data[o].m128_f32[1], bonePos.data[o].m128_f32[0]);
                                 }
                             }
                         }
@@ -641,9 +641,9 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
             if (handle)
                 ((PolymorphicObject*)handle)->DeletingDtor(1);
         }
-        a3w.Free();
-        a2w.Free();
-        a1w.Free();
+        rayEnd.Free();
+        rayStart.Free();
+        bonePos.Free();
         hkaPose_dtor(&pose);
         LifoFree(pmem, psz);
     }

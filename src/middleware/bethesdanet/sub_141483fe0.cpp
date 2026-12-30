@@ -33,20 +33,21 @@ struct HolderGuard {
 };
 }
 
-extern "C" void sub_141483fe0(char* a1) {
-    if (((Struct_141483fe0_a1*)a1)->unk11) {
-        if (!(uint8_t)bnet_AsyncOperationProxy_IsPending(a1 + 0x78)) {
-            if (((Struct_141483fe0_a1*)a1)->unk68) {
-                long long v3;
-                if (((Struct_141483fe0_a1*)a1)->unk08)
-                    v3 = ((Struct_141483fe0_a1*)a1)->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141483fe0(char* self /* src: GUESS (medium) */) {
+    if (((Struct_141483fe0_a1*)self)->unk11) {
+        if (!(uint8_t)bnet_AsyncOperationProxy_IsPending(self + 0x78)) {
+            if (((Struct_141483fe0_a1*)self)->unk68) {
+                long long result;
+                if (((Struct_141483fe0_a1*)self)->unk08)
+                    result = ((Struct_141483fe0_a1*)self)->unk08;
                 else
-                    v3 = bnet_AsyncOperationProxy_GetResult((long long*)(a1 + 0x78));
-                ((Struct_141483fe0_a1*)a1)->unk38 = v3;
-                HolderGuard hg{*(long long*)&((Struct_141483fe0_a1*)a1)->unk68, *(void (**)(long long))(a1 + 0x70)};
-                ((Struct_141483fe0_a1*)a1)->unk68 = 0;
-                ((Struct_141483fe0_a1*)a1)->unk70 = 0;
-                bnet_JobQueueSet_Push_dd9e0((char**)(a1 + 0x60), &hg.p);
+                    result = bnet_AsyncOperationProxy_GetResult((long long*)(self + 0x78));
+                ((Struct_141483fe0_a1*)self)->unk38 = result;
+                HolderGuard hg{*(long long*)&((Struct_141483fe0_a1*)self)->unk68, *(void (**)(long long))(self + 0x70)};
+                ((Struct_141483fe0_a1*)self)->unk68 = 0;
+                ((Struct_141483fe0_a1*)self)->unk70 = 0;
+                bnet_JobQueueSet_Push_dd9e0((char**)(self + 0x60), &hg.p);
             }
         }
     }

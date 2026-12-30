@@ -155,101 +155,102 @@ inline void InitTail(char* r) {
 }
 }  // namespace
 
-extern "C" void sub_140d77680(GASFnCall* a1, unsigned char a2) {
-    GASValue* rv = a1->Result;
-    unsigned char v5 = 0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140d77680(GASFnCall* fnCall /* src: GUESS (low) */, unsigned char timerFlags /* src: GUESS (low) */) {
+    GASValue* rv = fnCall->Result;
+    unsigned char ownership = 0;
     GASValue_DropRefs((unsigned char*)rv);
     rv->T = 0;
-    if (a1->NArgs < 2) return;
+    if (fnCall->NArgs < 2) return;
 
-    int v7 = 1;
-    GMemoryHeap* heap = (GMemoryHeap*)(*(char**)&a1->Env->StringContext_pContext->pHeap);
-    Struct_140d41ae0* v10;
-    unsigned char t = *(unsigned char*)GASFnCall_Arg((char*)a1, 0);
+    int argStart = 1;
+    GMemoryHeap* heap = (GMemoryHeap*)(*(char**)&fnCall->Env->StringContext_pContext->pHeap);
+    Struct_140d41ae0* intervalTimer;
+    unsigned char t = *(unsigned char*)GASFnCall_Arg((char*)fnCall, 0);
     if (t == 8 || t == 0xb) {
-        v10 = (Struct_140d41ae0*)(char*)heap->vtbl->Alloc_A(heap, 0x70, 0);
-        RefPair v43;
-        if (v10) {
-            Struct_140d77680_env* env = (Struct_140d77680_env*)a1->Env;
-            long long* r = GASValue_ToFunction(GASFnCall_Arg((char*)a1, 0), &v43.first, (long long)env);
-            v10->unk10 = 0;
+        intervalTimer = (Struct_140d41ae0*)(char*)heap->vtbl->Alloc_A(heap, 0x70, 0);
+        RefPair funcRef;
+        if (intervalTimer) {
+            Struct_140d77680_env* env = (Struct_140d77680_env*)fnCall->Env;
+            long long* r = GASValue_ToFunction(GASFnCall_Arg((char*)fnCall, 0), &funcRef.first, (long long)env);
+            intervalTimer->unk10 = 0;
             Struct_140d77680_first* first = (Struct_140d77680_first*)r[0];
-            v10->unk00 = first;
+            intervalTimer->unk00 = first;
             if (first) first->unk10 = (first->unk10 + 1) & 0x8fffffff;
-            v10->unk08 = 0;
+            intervalTimer->unk08 = 0;
             long long second = r[1];
-            if (second) GASFunctionRefBase_SetLocalFrame((char*)v10, (char*)second, ((Struct_140d77680_140d77680*)r)->unk10 & 1);
-            v10->unk18 = 0;
-            v5 = 1;
-            v10->unk20 = 0;
+            if (second) GASFunctionRefBase_SetLocalFrame((char*)intervalTimer, (char*)second, ((Struct_140d77680_140d77680*)r)->unk10 & 1);
+            intervalTimer->unk18 = 0;
+            ownership = 1;
+            intervalTimer->unk20 = 0;
             Struct_140d77680_str* str = (Struct_140d77680_str*)*(char**)&((GASGlobalContext*)env->unkF0)->Builtins;
-            v10->unk28 = str;
+            intervalTimer->unk28 = str;
             ++str->unk10;
-            InitTail((char*)v10);
+            InitTail((char*)intervalTimer);
         } else {
-            v10 = 0;
+            intervalTimer = 0;
         }
-        if (v5 & 1) {
-            if ((v43.flags & 2) == 0) ReleaseMasked(v43.first);
-            v43.first = 0;
-            if ((v43.flags & 1) == 0) ReleaseMasked(v43.second);
-            v43.second = 0;
+        if (ownership & 1) {
+            if ((funcRef.flags & 2) == 0) ReleaseMasked(funcRef.first);
+            funcRef.first = 0;
+            if ((funcRef.flags & 1) == 0) ReleaseMasked(funcRef.second);
+            funcRef.second = 0;
         }
-    } else if (*(unsigned char*)GASFnCall_Arg((char*)a1, 0) == 6) {
-        v10 = (Struct_140d41ae0*)(char*)heap->vtbl->Alloc_A(heap, 0x70, 0);
-        v7 = 2;
-        Struct_140d77680_v46* v46;
-        if (v10) {
-            char* env = (char*)a1->Env;
-            GASValue_ToStringImpl(GASFnCall_Arg((char*)a1, 1), (long long*)&v46, (long long)env, -1, 0);
-            Struct_140d77680_obj* obj = (Struct_140d77680_obj*)GASValue_ToObject(GASFnCall_Arg((char*)a1, 0), (long long*)a1->Env);
-            v10->unk10 = 0;
-            v10->unk00 = 0;
-            v10->unk08 = 0;
+    } else if (*(unsigned char*)GASFnCall_Arg((char*)fnCall, 0) == 6) {
+        intervalTimer = (Struct_140d41ae0*)(char*)heap->vtbl->Alloc_A(heap, 0x70, 0);
+        argStart = 2;
+        Struct_140d77680_v46* methodName;
+        if (intervalTimer) {
+            char* env = (char*)fnCall->Env;
+            GASValue_ToStringImpl(GASFnCall_Arg((char*)fnCall, 1), (long long*)&methodName, (long long)env, -1, 0);
+            Struct_140d77680_obj* obj = (Struct_140d77680_obj*)GASValue_ToObject(GASFnCall_Arg((char*)fnCall, 0), (long long*)fnCall->Env);
+            intervalTimer->unk10 = 0;
+            intervalTimer->unk00 = 0;
+            intervalTimer->unk08 = 0;
             if (obj) obj->unk10 = (obj->unk10 + 1) & 0x8fffffff;
-            v10->unk18 = obj;
-            v5 = 2;
-            v10->unk20 = 0;
-            v10->unk28 = v46;
-            ++v46->unk10;
-            InitTail((char*)v10);
+            intervalTimer->unk18 = obj;
+            ownership = 2;
+            intervalTimer->unk20 = 0;
+            intervalTimer->unk28 = methodName;
+            ++methodName->unk10;
+            InitTail((char*)intervalTimer);
         } else {
-            v10 = 0;
+            intervalTimer = 0;
         }
-        if (v5 & 2) DecStr((long long)v46);
+        if (ownership & 2) DecStr((long long)methodName);
     } else {
-        if (*(unsigned char*)GASFnCall_Arg((char*)a1, 0) != 7) return;
-        v10 = (Struct_140d41ae0*)(char*)heap->vtbl->Alloc_A(heap, 0x70, 0);
-        Struct_140d77680_v47* v47;
-        if (v10) {
-            char* env = (char*)a1->Env;
-            GASValue_ToStringImpl(GASFnCall_Arg((char*)a1, v7), (long long*)&v47, (long long)env, -1, 0);
-            GFxASCharacter* o = GASValue_ToASCharacter(GASFnCall_Arg((char*)a1, 0), a1->Env);
-            v10->unk10 = 0;
-            v10->unk00 = 0;
-            v10->unk08 = 0;
-            v10->unk18 = 0;
+        if (*(unsigned char*)GASFnCall_Arg((char*)fnCall, 0) != 7) return;
+        intervalTimer = (Struct_140d41ae0*)(char*)heap->vtbl->Alloc_A(heap, 0x70, 0);
+        Struct_140d77680_v47* targetName;
+        if (intervalTimer) {
+            char* env = (char*)fnCall->Env;
+            GASValue_ToStringImpl(GASFnCall_Arg((char*)fnCall, argStart), (long long*)&targetName, (long long)env, -1, 0);
+            GFxASCharacter* o = GASValue_ToASCharacter(GASFnCall_Arg((char*)fnCall, 0), fnCall->Env);
+            intervalTimer->unk10 = 0;
+            intervalTimer->unk00 = 0;
+            intervalTimer->unk08 = 0;
+            intervalTimer->unk18 = 0;
             void* mapped = o ? GRefCountWeakSupportImpl_CreateWeakProxy((char*)o) : 0;
-            v10->unk20 = mapped;
-            v5 = 4;
-            v10->unk28 = v47;
-            ++v47->unk10;
-            InitTail((char*)v10);
+            intervalTimer->unk20 = mapped;
+            ownership = 4;
+            intervalTimer->unk28 = targetName;
+            ++targetName->unk10;
+            InitTail((char*)intervalTimer);
         } else {
-            v10 = 0;
+            intervalTimer = 0;
         }
-        if (v5 & 4) DecStr((long long)v47);
-        v7 = 2;
+        if (ownership & 4) DecStr((long long)targetName);
+        argStart = 2;
     }
 
-    if (a1->NArgs > v7) {
-        Struct_140d77680_env* env = (Struct_140d77680_env*)a1->Env;
+    if (fnCall->NArgs > argStart) {
+        Struct_140d77680_env* env = (Struct_140d77680_env*)fnCall->Env;
         GFxASCharacter* owner = (GFxASCharacter*)env->unkE8;
         if (owner) {
             char* r = ((char* (*)(GFxASCharacter*, int))(*(const GFxASCharacter_vtbl**)owner)->vf1A)(owner, 0);
             int* cnt = ((Struct_140d77680_140d77680*)r)->unkD0;
             if (cnt || (cnt = (int*)GFxASCharacter_CreateCharacterHandle((long long*)r)) != 0) ++*cnt;
-            int* old = (int*)v10->unk60;
+            int* old = (int*)intervalTimer->unk60;
             if (old) {
                 --*old;
                 if (*old <= 0) {
@@ -258,25 +259,25 @@ extern "C" void sub_140d77680(GASFnCall* a1, unsigned char a2) {
                     h->vtbl->Free(h, old);
                 }
             }
-            v10->unk60 = cnt;
+            intervalTimer->unk60 = cnt;
         }
-        double d = GASValue_ToNumber(GASFnCall_Arg((char*)a1, v7), (char*)a1->Env);
-        int idx = v7 + 1;
-        v10->unk69 = a2;
-        v10->unk48 = d;
-        for (; idx < a1->NArgs; ++idx) {
-            char* arg = GASFnCall_Arg((char*)a1, idx);
-            GArrayDataBase_GASValue_ResizeNoConstruct((long long*)&v10->unk30, (long long)&v10->unk30, v10->unk38 + 1);
-            GASValue_ctor_0b700((char*)(v10->unk30 + (v10->unk38 << 5) - 0x20), arg);
+        double d = GASValue_ToNumber(GASFnCall_Arg((char*)fnCall, argStart), (char*)fnCall->Env);
+        int idx = argStart + 1;
+        intervalTimer->unk69 = timerFlags;
+        intervalTimer->unk48 = d;
+        for (; idx < fnCall->NArgs; ++idx) {
+            char* arg = GASFnCall_Arg((char*)fnCall, idx);
+            GArrayDataBase_GASValue_ResizeNoConstruct((long long*)&intervalTimer->unk30, (long long)&intervalTimer->unk30, intervalTimer->unk38 + 1);
+            GASValue_ctor_0b700((char*)(intervalTimer->unk30 + (intervalTimer->unk38 << 5) - 0x20), arg);
         }
-        GFxMovieRoot* root = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)a1->Env);
-        int id = GFxMovieRoot_AddIntervalTimer(root, v10);
-        GASValue* rv2 = a1->Result;
+        GFxMovieRoot* root = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)fnCall->Env);
+        int id = GFxMovieRoot_AddIntervalTimer(root, intervalTimer);
+        GASValue* rv2 = fnCall->Result;
         if (rv2->T >= 5) GASValue_DropRefs((unsigned char*)rv2);
         rv2->T = 3;
         *(double*)&rv2->unk08 = id;
-        v10->unk50 = (unsigned long long)(unsigned int)v10->unk48 + root->TimeElapsed;
-    } else if (v10) {
-        GASIntervalTimer_delete(v10, 1);
+        intervalTimer->unk50 = (unsigned long long)(unsigned int)intervalTimer->unk48 + root->TimeElapsed;
+    } else if (intervalTimer) {
+        GASIntervalTimer_delete(intervalTimer, 1);
     }
 }

@@ -49,7 +49,7 @@ extern "C" unsigned char ReadJsonList_e9450(char** context, const char* name, vo
 extern "C" unsigned char ReadJsonEnum_ed6a0(char* context, const char* name, unsigned char* (*convert)(const char**, unsigned char*), unsigned long long* out, unsigned char optional);  // 1413ed6a0
 extern "C" bool ReadJsonString_edc60(const void* context, const char* name, void* out, bool optional, bool nullable);  // 1413edc60
 extern "C" bool ReadJsonString_ee180(const void* context, const char* name, void* out, bool optional, bool nullable);  // 1413ee180
-extern "C" bool bnet_Json_ReadString_Required(const void* p1, const void* p2, void* p3, bool optional, bool nullable);  // 1413ee540
+extern "C" bool bnet_Json_ReadString_Required(const void* context, const void* memberName, void* out, bool optional, bool nullable);  // 1413ee540
 extern "C" bool ReadJsonString_ee900(const void* context, const char* name, void* out, bool optional, bool nullable);  // 1413ee900
 extern "C" void UnescapeJsonText_f07a0(const void* a1, void* textOut, long long a3, long long a4);  // 1413f07a0
 extern "C" bool ConvertHardwarePlatforms(void* json, void* platforms, void* error, void* request);  // 141400330

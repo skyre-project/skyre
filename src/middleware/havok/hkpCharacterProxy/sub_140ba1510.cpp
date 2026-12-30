@@ -28,13 +28,13 @@ struct EntryList {
 }
 
 struct Opaque_140ba1510_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140ba1510(ahkpCharacterProxy* self, PtrList* ptrArr /* src: GUESS (low) */, EntryList* entryArr /* src: GUESS (low) */, Opaque_140ba1510_a4* trigArr /* src: GUESS (low) */, float a5) {
+extern "C" void sub_140ba1510(ahkpCharacterProxy* self, PtrList* ptrArr /* src: GUESS (low) */, EntryList* entryArr /* src: GUESS (low) */, Opaque_140ba1510_a4* trigArr /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) */) {
     int64_t count = entryArr->size;
     int64_t i = 0;
     if (count > 0) {
         int64_t offset = 0;
         do {
-            if (a5 > ((Struct_140ba1510_offset*)((char*)(entryArr->data) + offset))->unk1C) {
+            if (tolerance > ((Struct_140ba1510_offset*)((char*)(entryArr->data) + offset))->unk1C) {
                 hkpCharacterProxy_triggerVolumeTouched(self, ptrArr->data[i], trigArr);
             }
             ++i;

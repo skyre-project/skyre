@@ -24,17 +24,17 @@ static_assert(sizeof(Struct_14092e280_p) == 0x10, "Struct_14092e280_p layout");
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 
-extern "C" unsigned sub_14092e280(Struct_14092e280_a1* a1, void* a2, void* a3) {
+extern "C" unsigned sub_14092e280(Struct_14092e280_a1* entries /* src: GUESS (medium) */, void* form /* src: GUESS (medium) */, void* extraList /* src: GUESS (medium) */) {
     try {
         void* v[4];
         v[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        v[1] = a1;
-        unsigned result = BSTArrayBase_AddUninitialized(&a1->unk10, v,
-                                                        a1->unk08, 0x10);
+        v[1] = entries;
+        unsigned result = BSTArrayBase_AddUninitialized(&entries->unk10, v,
+                                                        entries->unk08, 0x10);
         if (result != 0xFFFFFFFFu) {
-            Struct_14092e280_p* p = &((Struct_14092e280_p*)(*(char**)a1))[(size_t)result];
-            p->unk00 = a2;
-            p->unk08 = a3;
+            Struct_14092e280_p* p = &((Struct_14092e280_p*)(*(char**)entries))[(size_t)result];
+            p->unk00 = form;
+            p->unk08 = extraList;
         }
         return result;
     } catch (...) {

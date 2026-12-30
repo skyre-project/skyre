@@ -11,7 +11,7 @@ extern "C" void (*DAT_143356370)(void*);
 extern "C" char vtbl_141afe2d0[];
 extern "C" char vtbl_141ae7b00[];
 
-extern "C" bool bnet_Session_IsNotificationConnected(char* a1);  // 141308ef0
+extern "C" bool bnet_Session_IsNotificationConnected(char* self);  // 141308ef0
 extern "C" unsigned long long bnet_Session_GetNotifications(char* a);  // 141308a40
 extern "C" long long* sub_141395c10(unsigned long long self, void* out);
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
@@ -74,11 +74,11 @@ struct FrameBlock {
 };
 }  // namespace
 
-extern "C" void sub_1413880c0(volatile char* a1, SharedPtr* session /* src: GUESS (low) */, long long now /* src: GUESS (low) */) {
+extern "C" void sub_1413880c0(volatile char* heartbeatFlag /* src: GUESS (medium) */, SharedPtr* session /* src: GUESS (low) */, long long now /* src: GUESS (low) */) {
     SharedPtrGuard guard{session};
 
     if (bnet_Session_IsNotificationConnected(session->ptr)) {
-        if (*a1 == 0) {
+        if (*heartbeatFlag == 0) {
             unsigned long long h = bnet_Session_GetNotifications(session->ptr);
             long long tmpTime;
             long long* t = sub_141395c10(h, &tmpTime);
@@ -93,7 +93,7 @@ extern "C" void sub_1413880c0(volatile char* a1, SharedPtr* session /* src: GUES
                 }
 
                 FrameBlock fb;
-                fb.flagPtr = a1;
+                fb.flagPtr = heartbeatFlag;
                 fb.cbVtbl = vtbl_141afe2d0;
                 fb.cbTarget = &fb.cbVtbl;
                 fb.cbDtor = &DestroyObject_88500;
@@ -121,7 +121,7 @@ extern "C" void sub_1413880c0(volatile char* a1, SharedPtr* session /* src: GUES
                 char resultBuf[0x30];
                 char* res = sub_14138a500(resultBuf, spCopy, (char*)(intptr_t)-3, (char*)&zeroArg, (char*)&fb);
                 bool ok = bnet_AsyncResult_IsSet(res);
-                _InterlockedExchange8(a1, ok);
+                _InterlockedExchange8(heartbeatFlag, ok);
                 std_shared_ptr_dtor_84e80((void**)(resultBuf + 0x10));
 
                 if (fb.allocPtr) {

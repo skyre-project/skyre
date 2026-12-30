@@ -13,7 +13,7 @@ extern "C" int DAT_1432580d0;
 extern "C" char DAT_14197a960[];
 extern "C" char DAT_1417e1408[];
 
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** rootHandle, void* arrayObj, int index, void* tag);  // 140cf5820
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -57,12 +57,12 @@ extern "C" long long sub_1409534e0(FxDelegateArgs* self) {
             innerIndex = copy + 1;
             GFxValue_ObjectInterface_GetElement((void**)*(void**)self->_args, *(void**)&self->_args->Value, innerIndex, &out);
             saved = out.d;
-            void* v9[2];
-            v9[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
-            v9[1] = &g_MagicMenu_data;
+            void* allocFunctor[2];
+            allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
+            allocFunctor[1] = &g_MagicMenu_data;
             unsigned auiAllocSize = (unsigned)g_MagicMenu_data & 0x7FFFFFFFu;
-            slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&g_MagicMenu_SaveIndices_BSTArrayBase, (IAllocatorFunctor*)v9, auiAllocSize, 4);
-            v9[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+            slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&g_MagicMenu_SaveIndices_BSTArrayBase, (IAllocatorFunctor*)allocFunctor, auiAllocSize, 4);
+            allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             indexData = (int*)&g_MagicMenu_data_2;
             if (g_MagicMenu_data >= 0)
                 indexData = (int*)g_MagicMenu_data_2;

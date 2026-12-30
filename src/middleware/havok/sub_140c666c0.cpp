@@ -14,12 +14,12 @@ static_assert(sizeof(Struct_140c666c0_a1) == 0x10, "Struct_140c666c0_a1 layout")
 }
 extern "C" void BSTHashMap_Clear_665c0(void*);  // 140c665c0
 
-extern "C" long long sub_140c666c0(Struct_140c666c0_a1* a1, hkContainerHeapAllocator__Allocator* a2) {
-    BSTHashMap_Clear_665c0(a1);
-    if (a1->unk08 >= 0)
-        a2->blockFree(a1->unk00, (unsigned int)(0x28 * (a1->good + 1)));
-    a1->good = -1;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
+extern "C" long long sub_140c666c0(Struct_140c666c0_a1* table /* src: GUESS (medium) */, hkContainerHeapAllocator__Allocator* alloc /* src: GUESS (medium) */) {
+    BSTHashMap_Clear_665c0(table);
+    if (table->unk08 >= 0)
+        alloc->blockFree(table->unk00, (unsigned int)(0x28 * (table->good + 1)));
+    table->good = -1;
+    table->unk00 = 0;
+    table->unk08 = 0;
     return 0;
 }

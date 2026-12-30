@@ -236,7 +236,8 @@ __forceinline void prof_log2(const char* tag1, const char* tag2) {
 }
 }  // namespace
 
-extern "C" void sub_140acf480(hkbBehaviorGraph* a1, Struct_140acf480_a2* data /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140acf480(hkbBehaviorGraph* graph /* src: GUESS (medium) */, Struct_140acf480_a2* data /* name src: FO4_PDB */) {
     prof_log("Ttexpand output pool");
 
     int rawSize = **(int**)data->unk50;
@@ -256,17 +257,17 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* a1, Struct_140acf480_a2* data /*
     int64_t count = src[1];
     int loops = (((int)count + 1) << 4) >> 4;
     do {
-        int v1 = src[1];
+        int wordB = src[1];
         dst += 4;
-        int v2 = src[2];
+        int wordC = src[2];
         --loops;
-        int v3 = src[3];
-        int v0 = src[0];
+        int wordD = src[3];
+        int wordA = src[0];
         src += 4;
-        dst[-6] = v0;
-        dst[-5] = v1;
-        dst[-4] = v2;
-        dst[-3] = v3;
+        dst[-6] = wordA;
+        dst[-5] = wordB;
+        dst[-4] = wordC;
+        dst[-3] = wordD;
     } while (loops > 0);
 
     if ((int)count > 0) {
@@ -335,7 +336,7 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* a1, Struct_140acf480_a2* data /*
                     if (numChildren == 1) {
                         bool canReuse = (*(bool (**)(char*))(*(uint64_t*)nodeObj + 0xC0))(nodeObj);
                         if (canReuse) {
-                            int* idxTable = *(int**)a1->activeNodesChildrenIndices.unk00;
+                            int* idxTable = *(int**)graph->activeNodesChildrenIndices.unk00;
                             int64_t childIdx = idxTable[nodeEntry->unk74];
                             if (((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[childIdx].unk6C == 1) {
                                 reusedOutput = true;
@@ -369,7 +370,7 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* a1, Struct_140acf480_a2* data /*
                             CopyRecordDataPlanes(data->unk50, outTarget);
                         }
                     } else if (!outTarget) {
-                        sub_140acf480(a1, data);
+                        sub_140acf480(graph, data);
                         break;
                     }
                 }
@@ -384,7 +385,7 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* a1, Struct_140acf480_a2* data /*
                 if (numChildren > 0) {
                     void** writePtr = childOutputs;
                     do {
-                        int* idxTable = *(int**)a1->activeNodesChildrenIndices.unk00;
+                        int* idxTable = *(int**)graph->activeNodesChildrenIndices.unk00;
                         int64_t mappedIdx = idxTable[nodeEntry->unk74 + cIdx];
                         if (*(uint8_t*)&((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[mappedIdx].unk85 != 0) {
                             *writePtr++ = ((void**)data->unk20)[mappedIdx];
@@ -420,7 +421,7 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* a1, Struct_140acf480_a2* data /*
                 int rIdx = 0;
                 if (numChildren > 0) {
                     do {
-                        int* idxTable = *(int**)a1->activeNodesChildrenIndices.unk00;
+                        int* idxTable = *(int**)graph->activeNodesChildrenIndices.unk00;
                         int64_t mappedIdx = idxTable[nodeEntry->unk74 + rIdx];
                         Struct_140acf480_childEntry* childEntry = (Struct_140acf480_childEntry*)&((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[mappedIdx];
                         if (childEntry->unk85 != 0) {
@@ -428,7 +429,7 @@ extern "C" void sub_140acf480(hkbBehaviorGraph* a1, Struct_140acf480_a2* data /*
                             if (childEntry->unk6C == newCount) {
                                 childEntry->unk80 = 0;
                                 if (!reusedOutput) {
-                                    int* idxTable2 = *(int**)a1->activeNodesChildrenIndices.unk00;
+                                    int* idxTable2 = *(int**)graph->activeNodesChildrenIndices.unk00;
                                     int64_t mappedIdx2 = idxTable2[nodeEntry->unk74 + rIdx];
                                     void* childOut = ((void**)data->unk20)[mappedIdx2];
                                     if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {

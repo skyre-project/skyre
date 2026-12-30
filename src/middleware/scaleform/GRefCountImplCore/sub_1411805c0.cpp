@@ -32,9 +32,10 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_1411805c0(Struct_14117f8a0* a1) {
-    Struct_14117f8a0* self = a1;
-    void* v1 = 0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_1411805c0(Struct_14117f8a0* ampInfo /* src: GUESS (low) */) {
+    Struct_14117f8a0* self = ampInfo;
+    void* viewStats = 0;
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
@@ -63,11 +64,11 @@ extern "C" void* sub_1411805c0(Struct_14117f8a0* a1) {
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     void* r = obj->vtbl->Alloc_A(obj, 0x100, 0);
     if (r)
-        v1 = GFxAmpViewStats_ctor(r);
-    void* v4 = self->unk328;
-    if (v4)
-        RefCountImpl_Release(v4);
-    self->unk328 = v1;
-    self->unk110 = v1;
-    return a1;
+        viewStats = GFxAmpViewStats_ctor(r);
+    void* oldStats = self->unk328;
+    if (oldStats)
+        RefCountImpl_Release(oldStats);
+    self->unk328 = viewStats;
+    self->unk110 = viewStats;
+    return ampInfo;
 }

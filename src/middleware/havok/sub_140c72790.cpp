@@ -20,7 +20,7 @@ extern "C" void hkOstream_printf(void* self, const char* fmt, ...);  // 140aaf36
 extern "C" long long hkFloatParseUtil_calcFloatTextWithPoint(float a1, char* buffer);  // 140cc1ba0
 
 struct Opaque_140c72790_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140c72790(const char* a1, Opaque_140c72790_a2* stream /* src: GUESS (medium) */, const float* reals /* src: GUESS (medium) */, int numReals /* src: GUESS (medium) */) {
+extern "C" void sub_140c72790(const char* options /* src: GUESS (medium) */, Opaque_140c72790_a2* stream /* src: GUESS (medium) */, const float* reals /* src: GUESS (medium) */, int numReals /* src: GUESS (medium) */) {
     if (numReals <= 0)
         return;
 
@@ -42,9 +42,9 @@ extern "C" void sub_140c72790(const char* a1, Opaque_140c72790_a2* stream /* src
         s1.size = 1;
         s1.buf[0] = 0;
 
-        if (a1[0x78] != 0) {
+        if (options[0x78] != 0) {
             hkStringBuf_printf((char*)&s1, "x%08x", uval.u);
-            if (a1[0x79] != 0) {
+            if (options[0x79] != 0) {
                 StrBuf s2;
                 s2.capAndFlags = 0x80000080;
                 s2.data = s2.buf;

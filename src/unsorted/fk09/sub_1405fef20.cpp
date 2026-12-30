@@ -5,7 +5,7 @@ struct Opaque_1405fef20_a2;
 struct Opaque_1405fef20_a4;
 struct Opaque_1405fef20_a5;
 
-extern "C" void FileStreamRequests_Remove(void* a1);  // 1405fee70
+extern "C" void FileStreamRequests_Remove(void* requestHandle);  // 1405fee70
 extern "C" void BSPlatform_ModDownload_ReceiveData(void* self, const char* data, void* size);  // 1405ff9e0
 #include "types/_nested.h"
 #include "global_names.h"  // global names

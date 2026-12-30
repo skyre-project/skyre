@@ -4,14 +4,14 @@ extern "C" unsigned long long crt_wcslen(const void* s);  // 140cfc570
 extern "C" char GFxWStringBuffer_Resize(void** obj, unsigned long long n);  // 140e2e6d0
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
-extern "C" char sub_140e2e800(void** self, const void* a2, unsigned long long length) {
+extern "C" char sub_140e2e800(void** self, const void* srcChars /* src: GUESS (medium) */, unsigned long long length) {
     unsigned long long n = length;
     if (length == (unsigned long long)-1)
-        n = crt_wcslen(a2);
+        n = crt_wcslen(srcChars);
     char result = GFxWStringBuffer_Resize(self, n);
     if (result) {
         if (n)
-            return (char)(unsigned long long)crt_memcpy(*self, a2, n * 2 + 2);
+            return (char)(unsigned long long)crt_memcpy(*self, srcChars, n * 2 + 2);
     }
     return result;
 }

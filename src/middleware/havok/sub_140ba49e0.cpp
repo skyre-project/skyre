@@ -20,6 +20,7 @@ extern "C" char DAT_1419fa3b8[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140ba49e0(hkpPoweredChainMapper* self) {
     *(void**)self = hkpPoweredChainMapper_vftable;
     int index = 0;
@@ -35,11 +36,11 @@ extern "C" void** sub_140ba49e0(hkpPoweredChainMapper* self) {
     }
     int chainIndex = 0;
     if (self->chains.size > 0) {
-        long long v6 = 0;
+        long long chainOffset = 0;
         do {
-            hkReferencedObject_RemoveReference(*(RefObj**)((char*)self->chains.data + v6));
+            hkReferencedObject_RemoveReference(*(RefObj**)((char*)self->chains.data + chainOffset));
             ++chainIndex;
-            v6 += 8;
+            chainOffset += 8;
         } while (chainIndex < self->chains.size);
     }
     int capacityAndFlags = self->chains.capacityAndFlags;

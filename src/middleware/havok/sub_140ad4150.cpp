@@ -9,4 +9,4 @@ struct Struct_140ad4150_a1 {
 };
 static_assert(sizeof(Struct_140ad4150_a1) == 0x38, "Struct_140ad4150_a1 layout");
 }
-extern "C" void sub_140ad4150(Struct_140ad4150_a1* a1, __m128* a2) { *a2 = *(const __m128*)&a1->unk30; }
+extern "C" void sub_140ad4150(Struct_140ad4150_a1* source /* src: GUESS (high) */, __m128* dest /* src: GUESS (high) */) { *dest = *(const __m128*)&source->unk30; }

@@ -6,7 +6,7 @@
 extern "C" char DAT_141ad3dd0[];
 extern "C" char DAT_141ad3d28[];
 
-extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* a1);  // 141293b10
+extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* self);  // 141293b10
 extern "C" void sub_141294f80(void*** p, __int64 a);
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void BSPlatform_BSBNETFile_download_Clear(void*** p);  // 141292e50

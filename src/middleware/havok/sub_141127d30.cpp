@@ -78,6 +78,7 @@ extern "C" int BuildKDTreeNode(void* a, void* b, void* c, void* d, void* e);  //
 extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, unsigned);  // 140bf9980
 
 struct Opaque_141127d30_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_141127d30(Opaque_141127d30_a1* object /* src: GUESS (low) */, Struct_141127d30_a2* oldJob) {
     Struct_141127d30_tls* tls = (Struct_141127d30_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141127d30_v6* unk08 = (Struct_141127d30_v6*)tls->unk08;
@@ -107,9 +108,9 @@ extern "C" unsigned int sub_141127d30(Opaque_141127d30_a1* object /* src: GUESS 
     using slf_v18_t4 = int;
     slf_v18_t4& unk5C = *reinterpret_cast<slf_v18_t4*>(slf_v18 + 0x0 + 0x14);
     static_assert(sizeof(slf_v18_t4) <= 0x4, "splitlocal_fix: v22 overruns its retail slot");
-    // recneighbour: v23 / v24 / v26 [rsp+0x60/0x70/0x90] = record +0x20/+0x30/+0x50 (retail; sub_14115e4e0 reads 0x60 bytes
+    // recneighbour: rayVec / v24 / v26 [rsp+0x60/0x70/0x90] = record +0x20/+0x30/+0x50 (retail; sub_14115e4e0 reads 0x60 bytes
     // through &v18); they were stand-alone __m128 locals, so the callee read stack garbage for the ray vectors
-    __m128& v23 = *reinterpret_cast<__m128*>(slf_v18 + 0x20);
+    __m128& rayVec = *reinterpret_cast<__m128*>(slf_v18 + 0x20);
     __m128& splitCost = *reinterpret_cast<__m128*>(slf_v18 + 0x30);
     __m128& boundsExtents = *reinterpret_cast<__m128*>(slf_v18 + 0x50);
     // slf_extend: v25 [rsp+0x80] = record slf_v18 + 0x40 (retail); was a stand-alone local outside the record
@@ -127,7 +128,7 @@ extern "C" unsigned int sub_141127d30(Opaque_141127d30_a1* object /* src: GUESS 
     unk58 = oldJob->unk58;
     unk5C = oldJob->unk5C;
     boundsExtents = *(__m128*)g_InitMovemaskLaneMaskTable_vector;
-    v23 = *(__m128*)((Struct_141127d30_a2_2*)oldJob)->unk60;
+    rayVec = *(__m128*)((Struct_141127d30_a2_2*)oldJob)->unk60;
     unk88 = oldJob->unk88;
     splitCost = bestSplitCost;
 

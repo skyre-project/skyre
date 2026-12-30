@@ -23,20 +23,21 @@ extern "C" unsigned long long GString_BernsteinHashFunctionCIS(unsigned long lon
 
 typedef unsigned long long u64;
 
-extern "C" u64 sub_140d85180(long long* table /* src: GUESS (medium) */, u64* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" u64 sub_140d85180(long long* table /* src: GUESS (medium) */, u64* keyRef /* src: GUESS (medium) */) {
     if (!*table)
         return 0xFFFFFFFFFFFFFFFFull;
-    u64 h = GString_BernsteinHashFunctionCIS((*a2 & ~3ull) + 0xC, *(u64*)(*a2 & ~3ull) & 0x7FFFFFFFFFFFFFFFull, 0x1505);
-    Struct_140d85180_v6* v6 = (Struct_140d85180_v6*)(*table);
-    u64 v7 = h & (u64)v6->unk08;
-    u64 v8 = v7;
-    long long* v9 = (long long*)&((Struct_140d85180_unk10_el*)(&v6->unk10))[v7];
-    if (*v9 == (long long)0xFFFFFFFFFFFFFFFEull || (u64)v9[1] != v7)
+    u64 h = GString_BernsteinHashFunctionCIS((*keyRef & ~3ull) + 0xC, *(u64*)(*keyRef & ~3ull) & 0x7FFFFFFFFFFFFFFFull, 0x1505);
+    Struct_140d85180_v6* bucketTable = (Struct_140d85180_v6*)(*table);
+    u64 bucketIndex = h & (u64)bucketTable->unk08;
+    u64 nextIndex = bucketIndex;
+    long long* bucketSlot = (long long*)&((Struct_140d85180_unk10_el*)(&bucketTable->unk10))[bucketIndex];
+    if (*bucketSlot == (long long)0xFFFFFFFFFFFFFFFEull || (u64)bucketSlot[1] != bucketIndex)
         return 0xFFFFFFFFFFFFFFFFull;
     while (1) {
-        if ((u64)v9[1] == v7) {
-            const unsigned char* key = (const unsigned char*)((GString__DataDesc*)(*a2 & ~3ull))->Data;
-            const unsigned char* ent = (const unsigned char*)((GString__DataDesc*)(v9[2] & ~3ll))->Data;
+        if ((u64)bucketSlot[1] == bucketIndex) {
+            const unsigned char* key = (const unsigned char*)((GString__DataDesc*)(*keyRef & ~3ull))->Data;
+            const unsigned char* ent = (const unsigned char*)((GString__DataDesc*)(bucketSlot[2] & ~3ll))->Data;
             long long d = key - ent;
             int c, diff;
             do {
@@ -49,10 +50,10 @@ extern "C" u64 sub_140d85180(long long* table /* src: GUESS (medium) */, u64* a2
             if (!diff)
                 break;
         }
-        v8 = *v9;
-        if (v8 == 0xFFFFFFFFFFFFFFFFull)
+        nextIndex = *bucketSlot;
+        if (nextIndex == 0xFFFFFFFFFFFFFFFFull)
             return 0xFFFFFFFFFFFFFFFFull;
-        v9 = (long long*)&((Struct_140d85180_unk10_el*)(&v6->unk10))[v8];
+        bucketSlot = (long long*)&((Struct_140d85180_unk10_el*)(&bucketTable->unk10))[nextIndex];
     }
-    return v8;
+    return nextIndex;
 }

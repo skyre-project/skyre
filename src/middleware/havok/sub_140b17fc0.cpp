@@ -92,12 +92,12 @@ struct Struct_140b17fc0_p2 {
 static_assert(sizeof(Struct_140b17fc0_p2) == 0x38, "Struct_140b17fc0_p2 layout");
 }
 
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
 extern "C" char* hkbContext_getWorld(void* self);  // 140acae70
-extern "C" void hkbSenseHandleModifier_filterCandidates(void* a1, void* a2, unsigned infoA, void* results);  // 140b18c60
+extern "C" void hkbSenseHandleModifier_filterCandidates(void* a1, void* candidates, unsigned infoA, void* results);  // 140b18c60
 extern "C" void hkbClosestLocalFrameCollector_ctor(void* self, const char* frameName);  // 140b279a0
 extern "C" void hkbClosestLocalFrameCollector_setRigidBody(void* self, void* a2);  // 140b27b50
 extern "C" void hkbClosestLocalFrameCollector_setMinimumDistance(char* a, float b);  // 140b27b90
@@ -132,10 +132,11 @@ struct PropEntry {
 };
 }  // namespace
 
-extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, float a3, float a4, void** a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b17fc0(hkbSenseHandleModifier* modifier /* src: GUESS (medium) */, const __m128* sensorPos /* src: GUESS (medium) */, float minDist /* src: GUESS (medium) */, float maxDist /* src: GUESS (medium) */, void** context /* src: GUESS (medium) */) {
     int count = 0;
     void** list = nullptr;
-    int mode = (signed char)a1->sensingMode;
+    int mode = (signed char)modifier->sensingMode;
 
     ArrayBuf arr;
     arr.data = nullptr;
@@ -144,46 +145,46 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
 
     switch (mode) {
     case 0: {
-        void* obj = *a5;
+        void* obj = *context;
         Struct_140b17fc0_vtbl* vtbl = (Struct_140b17fc0_vtbl*)*(void**)obj;
-        char* ctx = hkbContext_getWorld(a5);
+        char* ctx = hkbContext_getWorld(context);
         (*(void(__fastcall**)(void*, const __m128*, float, char*, ArrayBuf*, unsigned int, bool, bool))vtbl->unk18)(
-            obj, a2, a4, ctx, &arr, a1->collisionFilterInfo, false, false);
+            obj, sensorPos, maxDist, ctx, &arr, modifier->collisionFilterInfo, false, false);
         list = arr.data;
         count = arr.size;
         break;
     }
     case 1: {
-        void* obj = *a5;
+        void* obj = *context;
         Struct_140b17fc0_vtbl* vtbl = (Struct_140b17fc0_vtbl*)*(void**)obj;
-        char* ctx = hkbContext_getWorld(a5);
+        char* ctx = hkbContext_getWorld(context);
         (*(void(__fastcall**)(void*, const __m128*, float, char*, ArrayBuf*, unsigned int, bool, bool))vtbl->unk18)(
-            obj, a2, a4, ctx, &arr, a1->collisionFilterInfo, true, false);
+            obj, sensorPos, maxDist, ctx, &arr, modifier->collisionFilterInfo, true, false);
         list = arr.data;
         count = arr.size;
         break;
     }
     case 2: {
-        void* obj = *a5;
+        void* obj = *context;
         Struct_140b17fc0_vtbl* vtbl = (Struct_140b17fc0_vtbl*)*(void**)obj;
-        char* ctx = hkbContext_getWorld(a5);
+        char* ctx = hkbContext_getWorld(context);
         (*(void(__fastcall**)(void*, const __m128*, float, char*, ArrayBuf*, unsigned int, bool, bool))vtbl->unk18)(
-            obj, a2, a4, ctx, &arr, a1->collisionFilterInfo, true, true);
+            obj, sensorPos, maxDist, ctx, &arr, modifier->collisionFilterInfo, true, true);
         list = arr.data;
         count = arr.size;
         break;
     }
     case 3: {
-        char* p = *((char**)*a5 + 6);
+        char* p = *((char**)*context + 6);
         if (!p)
             break;
         Struct_140b17fc0_res* res = (Struct_140b17fc0_res*)hkbRagdollDriver_getRagdoll(p);
         if (!res)
             break;
-        if (*(void**)&((hkpWorld*)(hkbContext_getWorld(a5)))->collisionFilter != nullptr &&
-            ((Struct_140b17fc0_xD0*)(((Struct_140b17fc0_a5*)(hkbContext_getWorld(a5)))->unkD0))->unk38 == 2) {
-            Struct_140b17fc0_ctx* ctx = (Struct_140b17fc0_ctx*)hkbContext_getWorld(a5);
-            hkbSenseHandleModifier_filterCandidates(ctx->unkD0, res, a1->collisionFilterInfo, &arr);
+        if (*(void**)&((hkpWorld*)(hkbContext_getWorld(context)))->collisionFilter != nullptr &&
+            ((Struct_140b17fc0_xD0*)(((Struct_140b17fc0_a5*)(hkbContext_getWorld(context)))->unkD0))->unk38 == 2) {
+            Struct_140b17fc0_ctx* ctx = (Struct_140b17fc0_ctx*)hkbContext_getWorld(context);
+            hkbSenseHandleModifier_filterCandidates(ctx->unkD0, res, modifier->collisionFilterInfo, &arr);
             list = arr.data;
             count = arr.size;
         } else {
@@ -193,22 +194,22 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
         break;
     }
     case 4: {
-        Struct_140b17fc0_p1* p1 = (Struct_140b17fc0_p1*)a1->handleIn;
-        if (!p1)
+        Struct_140b17fc0_p1* handleRec = (Struct_140b17fc0_p1*)modifier->handleIn;
+        if (!handleRec)
             break;
-        Struct_140b17fc0_p2* p2 = (Struct_140b17fc0_p2*)p1->unk20;
-        if (!p2)
+        Struct_140b17fc0_p2* handleSub = (Struct_140b17fc0_p2*)handleRec->unk20;
+        if (!handleSub)
             break;
-        char* p3 = p2->unk30;
-        if (!p3)
+        char* ragdollRef = handleSub->unk30;
+        if (!ragdollRef)
             break;
-        Struct_140b17fc0_res* res = (Struct_140b17fc0_res*)hkbRagdollDriver_getRagdoll(p3);
+        Struct_140b17fc0_res* res = (Struct_140b17fc0_res*)hkbRagdollDriver_getRagdoll(ragdollRef);
         if (!res)
             break;
-        if (*(void**)&((hkpWorld*)(hkbContext_getWorld(a5)))->collisionFilter != nullptr &&
-            ((Struct_140b17fc0_xD0*)(((Struct_140b17fc0_a5*)(hkbContext_getWorld(a5)))->unkD0))->unk38 == 2) {
-            Struct_140b17fc0_ctx* ctx = (Struct_140b17fc0_ctx*)hkbContext_getWorld(a5);
-            hkbSenseHandleModifier_filterCandidates(ctx->unkD0, res, a1->collisionFilterInfo, &arr);
+        if (*(void**)&((hkpWorld*)(hkbContext_getWorld(context)))->collisionFilter != nullptr &&
+            ((Struct_140b17fc0_xD0*)(((Struct_140b17fc0_a5*)(hkbContext_getWorld(context)))->unkD0))->unk38 == 2) {
+            Struct_140b17fc0_ctx* ctx = (Struct_140b17fc0_ctx*)hkbContext_getWorld(context);
+            hkbSenseHandleModifier_filterCandidates(ctx->unkD0, res, modifier->collisionFilterInfo, &arr);
             list = arr.data;
             count = arr.size;
         } else {
@@ -218,9 +219,9 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
         break;
     }
     case 5: {
-        Struct_140b17fc0_p1* p1 = (Struct_140b17fc0_p1*)a1->handleIn;
-        if (p1 && p1->unk18 != nullptr) {
-            list = &p1->unk18;
+        Struct_140b17fc0_p1* handleRec = (Struct_140b17fc0_p1*)modifier->handleIn;
+        if (handleRec && handleRec->unk18 != nullptr) {
+            list = &handleRec->unk18;
             count = 1;
         }
         break;
@@ -230,37 +231,37 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
     }
 
     intptr_t n = count;
-    const char* strPtr = (const char*)((uintptr_t)a1->localFrameName._data & ~1ULL);
+    const char* strPtr = (const char*)((uintptr_t)modifier->localFrameName._data & ~1ULL);
     if (strPtr && (int)hkString_strLen(strPtr) > 0) {
         QueryStruct q;
-        hkbClosestLocalFrameCollector_ctor(&q, (const char*)((uintptr_t)a1->localFrameName._data & ~1ULL));
-        hkbClosestLocalFrameCollector_setMinimumDistance((char*)&q, a3);
+        hkbClosestLocalFrameCollector_ctor(&q, (const char*)((uintptr_t)modifier->localFrameName._data & ~1ULL));
+        hkbClosestLocalFrameCollector_setMinimumDistance((char*)&q, minDist);
         for (intptr_t i = 0; i < n; ++i) {
             Struct_140b17fc0_item* item = (Struct_140b17fc0_item*)list[i];
             __m128 localVec;
-            hkVector4_setTransformedInversePos(&localVec, (const __m128*)((Struct_140b17fc0_item_2*)item)->unk170, a2);
+            hkVector4_setTransformedInversePos(&localVec, (const __m128*)((Struct_140b17fc0_item_2*)item)->unk170, sensorPos);
             void* subObj = item->unk2B0;
             if (subObj) {
                 hkbClosestLocalFrameCollector_setRigidBody(&q, item);
                 Struct_140b17fc0_vtbl* vtbl = (Struct_140b17fc0_vtbl*)*(void**)subObj;
                 (*(void(__fastcall**)(void*, __m128*, float, QueryStruct*))vtbl->unk30)(
-                    subObj, &localVec, a4, &q);
+                    subObj, &localVec, maxDist, &q);
             }
         }
         if (q.f20) {
             float f = q.f40;
-            *(void**)&a1->handle.frame = q.f20;
-            *(void**)&a1->handle.rigidBody = q.f28;
-            *(void**)&a1->handle.character = q.f30;
-            a1->handle.animationBoneIndex = q.f38;
-            a1->distanceOut = f;
+            *(void**)&modifier->handle.frame = q.f20;
+            *(void**)&modifier->handle.rigidBody = q.f28;
+            *(void**)&modifier->handle.character = q.f30;
+            modifier->handle.animationBoneIndex = q.f38;
+            modifier->distanceOut = f;
         }
     } else {
         float bestDist = kFloat_3p40282e38;
         void* bestItem = nullptr;
         intptr_t idx = 0;
         if (count > 0) {
-            __m128 targetPos = *a2;
+            __m128 targetPos = *sensorPos;
             do {
                 Struct_140b17fc0_item* item = (Struct_140b17fc0_item*)list[idx];
                 __m128 diff = _mm_sub_ps(targetPos, *(__m128*)item->unk1A0);
@@ -273,23 +274,23 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
                 float dist = _mm_cvtss_f32(_mm_sqrt_ss(splat));
                 volatile float distSpill = dist;
                 float d = distSpill;
-                if (d < a4 && d < bestDist) {
+                if (d < maxDist && d < bestDist) {
                     bestDist = d;
                     bestItem = item;
                 }
                 ++idx;
             } while (idx < n);
             if (bestItem) {
-                a1->distanceOut = bestDist;
-                *(void**)&a1->handle.rigidBody = bestItem;
+                modifier->distanceOut = bestDist;
+                *(void**)&modifier->handle.rigidBody = bestItem;
             }
         }
     }
 
-    if (a1->handle.rigidBody != nullptr) {
-        char* ctx1 = hkbContext_getWorld(a5);
+    if (modifier->handle.rigidBody != nullptr) {
+        char* ctx1 = hkbContext_getWorld(context);
         hkpWorld_lock((__int64)ctx1);
-        hkpRigidBody* chosen = a1->handle.rigidBody;
+        hkpRigidBody* chosen = modifier->handle.rigidBody;
         int idx2 = 0;
         intptr_t propCount = chosen->properties.size;
         void* foundVal = nullptr;
@@ -307,9 +308,9 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
             foundVal = props[idx2].val;
         }
     not_found:
-        char* ctx2 = hkbContext_getWorld(a5);
+        char* ctx2 = hkbContext_getWorld(context);
         hkpWorld_unlock(ctx2);
-        *(void**)&a1->handle.character = foundVal;
+        *(void**)&modifier->handle.character = foundVal;
     }
 
     int cap = arr.capAndFlags;

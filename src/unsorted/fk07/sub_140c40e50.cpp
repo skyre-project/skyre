@@ -30,7 +30,7 @@ struct Struct_140c40e50_a1 {
 };
 static_assert(sizeof(Struct_140c40e50_a1) == 0x48, "Struct_140c40e50_a1 layout");
 }
-extern "C" void hkpEaseConstraintsAction_restoreLimits(void* a1, void* a2);  // 140c41140
+extern "C" void hkpEaseConstraintsAction_restoreLimits(void* pairs, void* indexBuf);  // 140c41140
 
 extern "C" void sub_140c40e50(Struct_140c40e50_a1_2* actionObj /* src: GUESS (low) */, float easeValue /* src: GUESS (low) */) {
     (((Struct_140c40e50_a1_3*)actionObj)->unk40) = easeValue;

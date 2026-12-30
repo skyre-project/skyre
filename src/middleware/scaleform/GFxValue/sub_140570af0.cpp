@@ -59,7 +59,7 @@ struct VObj;
 
 extern "C" long long ContentMenu_SetImageLoadState_740e0(char* menu, unsigned char loadState, long long a3, char* pargs);  // 1405740e0
 extern "C" void sub_140576420(char* a);
-extern "C" char* ImageLoader_FindSlotByName(char* a1, const char* a2);  // 140576d30
+extern "C" char* ImageLoader_FindSlotByName(char* list, const char* wantedName);  // 140576d30
 extern "C" void* sub_140576f50(char* a1, void* a2, const char* a3, const char* a4, unsigned int a5, void* a6, char* a7);
 extern "C" unsigned __int64 BNETRequester_StartRequest_f6070(long long self, unsigned requestCode, unsigned char* srcName, long long src, void* fileRequest, long long* a6, unsigned a7);  // 1405f6070
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
@@ -139,23 +139,24 @@ struct FuncBuf {
 
 }  // namespace
 
-extern "C" void sub_140570af0(Struct_140570af0_a1* a1, char* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140570af0(Struct_140570af0_a1* menu /* src: GUESS (medium) */, char* movie /* src: GUESS (medium) */) {
     GFxVal texName;
-    if (texName.GetMember(a2, "imageTextureName")) {
-        char* found = ImageLoader_FindSlotByName((char*)&a1->unk160, texName.GetString());
+    if (texName.GetMember(movie, "imageTextureName")) {
+        char* found = ImageLoader_FindSlotByName((char*)&menu->unk160, texName.GetString());
         if (found) {
             sub_140576420(found);
             GFxVal state(kDouble_2);
-            state.SetMember(a2, "imageLoadState");
+            state.SetMember(movie, "imageLoadState");
             return;
         }
     }
 
     GFxVal contentId;
     GFxVal imageIndex;
-    if (contentId.GetMember(a2, "contentId") && imageIndex.GetMember(a2, "imageIndex")) {
+    if (contentId.GetMember(movie, "contentId") && imageIndex.GetMember(movie, "imageIndex")) {
         unsigned int idx = imageIndex.NValue;
-        char* arr = a1->unkE0;
+        char* arr = menu->unkE0;
         RefBlock* rep = *(RefBlock**)&ARRAY_ELEMENT(Struct_140570af0_arr_el, arr, idx)->unk08;
         if (rep) {
             _InterlockedIncrement(&rep->uses);
@@ -166,9 +167,9 @@ extern "C" void sub_140570af0(Struct_140570af0_a1* a1, char* a2) {
         sp.ptr = ptr;
         sp.rep = rep;
 
-        unsigned int v12 = ptr->unk08;
+        unsigned int dataSize = ptr->unk08;
         unsigned char ok = (**(unsigned char (***)(char*))ptr)((char*)ptr);
-        if (ok && v12) {
+        if (ok && dataSize) {
             FuncBuf fn;
             fn.slots[0] = vtbl_1418eef70;
             fn.slots[1] = (void*)ContentMenu_SetImageLoadState_740e0;
@@ -177,7 +178,7 @@ extern "C" void sub_140570af0(Struct_140570af0_a1* a1, char* a2) {
             const char* sTex = texName.GetString();
             const char* sCid = contentId.GetString();
             SharedPtr res;
-            sub_140576f50((char*)&a1->unk160, &res, sCid, sTex, v12, &fn, (char*)a1);
+            sub_140576f50((char*)&menu->unk160, &res, sCid, sTex, dataSize, &fn, (char*)menu);
 
             Raw128 copy;
             copy.v = _mm_setzero_si128();
@@ -189,15 +190,15 @@ extern "C" void sub_140570af0(Struct_140570af0_a1* a1, char* a2) {
 
             const char* sTex2 = texName.GetString();
             const char* sCid2 = contentId.GetString();
-            BNETRequester_StartRequest_f6070(g_pRequester, 0x6B, (unsigned char*)sCid2, (long long)sTex2, ptr, (long long*)&copy, v12);
+            BNETRequester_StartRequest_f6070(g_pRequester, 0x6B, (unsigned char*)sCid2, (long long)sTex2, ptr, (long long*)&copy, dataSize);
 
             GFxVal state(kDouble_1);
-            state.SetMember(a2, "imageLoadState");
+            state.SetMember(movie, "imageLoadState");
         } else {
             GFxVal state(0.0);
-            state.SetMember(a2, "imageLoadState");
+            state.SetMember(movie, "imageLoadState");
         }
-    } else if (contentId.GetMember(a2, "contentId")) {
-        imageIndex.GetMember(a2, "imageIndex");
+    } else if (contentId.GetMember(movie, "contentId")) {
+        imageIndex.GetMember(movie, "imageIndex");
     }
 }

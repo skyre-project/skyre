@@ -6245,9 +6245,9 @@ int Actor::GetActorDetectedTarget(Actor* defender /* src: GUESS (low) */, float 
         tierScale = FLT(14209ee40);
     }
 
-    float v45f /* src: GUESS (low) */ = *(float*)&scaleBits;
+    float scaleFactor /* src: GUESS (low) */ = *(float*)&scaleBits;
     float rawCost /* src: GUESS (low) */ = (((float)count * curveValue) * mulFactor)
-              * ((float)scalar * v45f + FLT(14209ecc0));
+              * ((float)scalar * scaleFactor + FLT(14209ecc0));
     rawCost = rawCost * levelScale;
     rawCost = rawCost * (FLT(14209ee10) * tierScale);
     float costOut /* src: GUESS (low) */ = (rawCost > 0.0f) ? rawCost : 0.0f;
@@ -7787,24 +7787,24 @@ char Actor::GetIgnoreCrime(int filterKind /* src: GUESS (low) */, long long volu
   TESForm* filterForm = 0;
   if (filterRef != 0 && (char)((TESForm*)filterRef)->formType == '>') filterForm = (TESForm*)filterRef;  // src: GUESS (confidence: medium) (read off the code: member TESForm)
 
-  // ONE 0x410 small array (retail rsp0-0x438): header local_438, inline storage local_430 (+0x8), size block
-  // local_30 (+0x408, rsp0-0x30); sub_1401dc3e0 / sub_1401dc190 write it to +0x40c
+  // ONE 0x410 small array (retail rsp0-0x438): header arrHeader, inline storage inlineStorage (+0x8), size block
+  // sizeBlock (+0x408, rsp0-0x30); sub_1401dc3e0 / sub_1401dc190 write it to +0x40c
   struct { unsigned h[2]; long long* d[128]; unsigned sz[2]; } arr;
   static_assert(sizeof(arr) == 0x410, "retail size");
-  unsigned (&local_438)[2] = arr.h;
-  long long* (&local_430)[128] = arr.d;
-  unsigned (&local_30)[2] = arr.sz;
-  local_438[0] = 0x80000000;
-  BSTArrayBase_ctor((char*)local_30);
+  unsigned (&arrHeader)[2] = arr.h;
+  long long* (&inlineStorage)[128] = arr.d;
+  unsigned (&sizeBlock)[2] = arr.sz;
+  arrHeader[0] = 0x80000000;
+  BSTArrayBase_ctor((char*)sizeBlock);
   Struct_140676930_lVar7* baseObject = (Struct_140676930_lVar7*)(long long)this->data.objectReference;
   Struct_140676930_lVar4* changesExtra = (Struct_140676930_lVar4*)ExtraDataList_GetFactionChangesExtra((long long*)&this->extraList);
   if (changesExtra == 0) FactionUtil_CopyFactionArray((unsigned*)&arr, (clib::BSTArray<void>*)&baseObject->unk70);
   else FactionUtil_IntegrateFactionArrays((unsigned*)&arr, (long long*)&baseObject->unk70, (long long*)&changesExtra->unk10);
 
-  u64 entryCount = local_30[0];
+  u64 entryCount = sizeBlock[0];
   long long** begin;
-  if (local_30[0] == 0) { begin = 0; isScanning = false; }
-  else { begin = local_430; if ((int)local_438[0] >= 0) begin = (long long**)local_430[0]; }
+  if (sizeBlock[0] == 0) { begin = 0; isScanning = false; }
+  else { begin = inlineStorage; if ((int)arrHeader[0] >= 0) begin = (long long**)inlineStorage[0]; }
   long long** cur = begin;
 
   for (;;) {
@@ -7814,8 +7814,8 @@ char Actor::GetIgnoreCrime(int filterKind /* src: GUESS (low) */, long long volu
       long long** end;
       if ((int)entryCount == 0) end = 0;
       else {
-        end = local_430;
-        if ((local_438[0] & 0x80000000) == 0) end = (long long**)local_430[0];
+        end = inlineStorage;
+        if ((arrHeader[0] & 0x80000000) == 0) end = (long long**)inlineStorage[0];
         end = end + entryCount;
       }
       hasNext = (end != cur);
@@ -7832,11 +7832,11 @@ char Actor::GetIgnoreCrime(int filterKind /* src: GUESS (low) */, long long volu
            (filterForm == 0 ||
             (isHit = ((Actor*)filterForm)->IsInFaction(node)) == 0))) {  // class: GUESS (confidence: medium) (read, not recorded)
         isHit = 1;
-        entryCount = local_30[0];
+        entryCount = sizeBlock[0];
         cur = cur + 1;
         continue;
       }
-      entryCount = local_30[0];
+      entryCount = sizeBlock[0];
     }
     isHit = 0;
     cur = cur + 1;
@@ -7878,11 +7878,11 @@ char Actor::GetIgnoreCrime(int filterKind /* src: GUESS (low) */, long long volu
     }
   }
 done:
-  if ((int)local_438[0] < 0 || local_430[0] != 0) {
+  if ((int)arrHeader[0] < 0 || inlineStorage[0] != 0) {
     BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&arr);
-    local_30[0] = 0;
+    sizeBlock[0] = 0;
   }
-  BSTArrayBase_dtor_e0ca0(local_30);
+  BSTArrayBase_dtor_e0ca0(sizeBlock);
   return isHit;
 }
 
@@ -8712,14 +8712,14 @@ char Actor::StealAlarm(TESObjectREFR* stolenRef /* src: GUESS (medium) */, TESOb
   Opaque_140681de0_v74* criminalObj = 0;
   Opaque_140681de0_v75* victimHolder = 0;
   Scrap scrap = {0, 0, 0, 0, 0, 0};
-  unsigned stolenValue = 0, v12 = 0, v34 = 0, v59u = 0;
-  unsigned knownHandle = 0, v63 = 0, v64 = 0, v65 = 0, v66 = 0, v67 = 0, v68 = 0, v69 = 0;
-  unsigned yearBits = 0, v41 = 0, v47 = 0;
-  unsigned thiefHandle[1], v80[1], v81[1], v82[1], v83[4];
+  unsigned stolenValue = 0, totalValue = 0, witnessHandle = 0, witnessHandleOut = 0;
+  unsigned knownHandle = 0, criminalHandleCopy = 0, criminalHandleDup = 0, criminalObjHandle = 0, victimHandleCopy = 0, victimRefHandle = 0, bystanderHandle = 0, knownActorHandle = 0;
+  unsigned yearBits = 0, packedDate = 0, i = 0;
+  unsigned thiefHandle[1], targetHandleOut[1], altThiefHandle[1], stolenHandleOut[1], ownerHandleOut[4];
   long long v84[3];
   int lastStamp = 0;
-  char isWarnPending = 0, v38 = 0, v88 = 0;
-  bool isDetected = false, v31 = false, v35 = true, v42 = false, isWitnessed = false;
+  char isWarnPending = 0, issueWarning = 0, warnCandidate = 0;
+  bool isDetected = false, witnessHighProcess = false, stampValid = true, alertWitnesses = false, isWitnessed = false;
   unsigned tmp_init = 0;
   (void)tmp_init;
 
@@ -8735,15 +8735,15 @@ char Actor::StealAlarm(TESObjectREFR* stolenRef /* src: GUESS (medium) */, TESOb
   }
   if ((char*)stealingActor != ((char*)TESObjectREFR_pPlayerRefr)) return result;
 
-  v88 = 0;
+  warnCandidate = 0;
   if (stolenRef && ((char*)stolenRef)[0x1A] == 0x3E) ownerActor = (char*)stolenRef;
-  v12 = itemCount * TESValueForm::GetFormValue(weapon);
-  stolenValue = v12;
-  if (!v12) {
-    v12 = fallbackValue ? (unsigned)fallbackValue : 1u;
-    stolenValue = v12;
+  totalValue = itemCount * TESValueForm::GetFormValue(weapon);
+  stolenValue = totalValue;
+  if (!totalValue) {
+    totalValue = fallbackValue ? (unsigned)fallbackValue : 1u;
+    stolenValue = totalValue;
   }
-  if (ownerActor && !Actor_IsHorse((Actor*)ownerActor) && Actor_GetIgnoreCrime(ownerActor, 0, (char*)stealingActor, (char*)stolenRef, v12)) {
+  if (ownerActor && !Actor_IsHorse((Actor*)ownerActor) && Actor_GetIgnoreCrime(ownerActor, 0, (char*)stealingActor, (char*)stolenRef, totalValue)) {
     Actor_SayCrimeDialogue(ownerActor, 0, (char*)stealingActor, stolenRef, 0x2F);
     return result;
   }
@@ -8758,8 +8758,8 @@ char Actor::StealAlarm(TESObjectREFR* stolenRef /* src: GUESS (medium) */, TESOb
     victimRef = (char*)newCrime;
     if (weapon == 0) {
       if (newCrime) {
-        unsigned* thiefAltSlot = ((Actor*)((TESObjectREFR*)stealingActor))->GetActorHandle(v81);
-        unsigned* refSlot = BSPointerHandleManagerInterface_GetHandle(v82, stolenRef);
+        unsigned* thiefAltSlot = ((Actor*)((TESObjectREFR*)stealingActor))->GetActorHandle(altThiefHandle);
+        unsigned* refSlot = BSPointerHandleManagerInterface_GetHandle(stolenHandleOut, stolenRef);
         crimeRecord = (ActorCrimeRecord*)Crime_ctor_b6d60((unsigned*)newCrime, 0, refSlot, thiefAltSlot, 0, fallbackValue, owner);
         owningFaction = (char*)criminalRef;
       } else {
@@ -8767,7 +8767,7 @@ char Actor::StealAlarm(TESObjectREFR* stolenRef /* src: GUESS (medium) */, TESOb
       }
     } else if (newCrime) {
       unsigned* thiefSlot = ((Actor*)((TESObjectREFR*)stealingActor))->GetActorHandle(thiefHandle);
-      unsigned* targetSlot = BSPointerHandleManagerInterface_GetHandle(v80, stolenRef);
+      unsigned* targetSlot = BSPointerHandleManagerInterface_GetHandle(targetHandleOut, stolenRef);
       crimeRecord = (ActorCrimeRecord*)Crime_ctor_b6d60((unsigned*)newCrime, 0, targetSlot, thiefSlot, weapon, itemCount, owner);
       owningFaction = (char*)criminalRef;
     } else {
@@ -8781,7 +8781,7 @@ char Actor::StealAlarm(TESObjectREFR* stolenRef /* src: GUESS (medium) */, TESOb
   ProcessLists_AddtoGlobalCrimeList((char*)ProcessLists_pInstance, (char*)crimeRecord);
   if (ownerForm && ownerForm[0x1A] == 0xB) owningFaction = ownerForm;
   else npcBase = (Struct_140681de0_v14*)ownerForm;
-  ownerHandle = ProcessLists_pInstance->GetOwnerIfStealingIsCrime(v83, (TESFaction*)owningFaction, (char*)npcBase, crimeRecord, (char*)stealingActor == (char*)g_pPlayer);
+  ownerHandle = ProcessLists_pInstance->GetOwnerIfStealingIsCrime(ownerHandleOut, (TESFaction*)owningFaction, (char*)npcBase, crimeRecord, (char*)stealingActor == (char*)g_pPlayer);
   resolvedOwner = 0;
   result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(ownerHandle, (char**)&resolvedOwner);
   witnessActor = resolvedOwner;
@@ -8826,16 +8826,16 @@ L50:
     isWitnessed = isDetected;
   }
   crimeRecord->crimeFaction = witnessActor->GetCrimeTrackingFaction();
-  v31 = false;
+  witnessHighProcess = false;
   witnessProcess = witnessActor->currentProcess;
-  if (witnessProcess) v31 = (witnessProcess->processLevel == 0);
-  if (!isDetected || !v31 ||
+  if (witnessProcess) witnessHighProcess = (witnessProcess->processLevel == 0);
+  if (!isDetected || !witnessHighProcess ||
       (*(long long (**)(void*))(*(char**)stealingActor + 0x250))(stealingActor) ||
       !isWarningAllowed ||
       g_pPlayer->numberofStealWarnings >= iStealWarnings)
     goto L64;
   if ((char*)stealingActor == ((char*)TESObjectREFR_pPlayerRefr)) {
-    if (!weapon || ((char*)weapon)[0x1A] != 0x2B) v88 = 1;
+    if (!weapon || ((char*)weapon)[0x1A] != 0x2B) warnCandidate = 1;
 L64:
     if ((char*)stealingActor == ((char*)TESObjectREFR_pPlayerRefr)) {
       g_pPlayer->crimeCounts[0] += (unsigned)itemCount;
@@ -8849,93 +8849,93 @@ L64:
   }
   if (!owner && ownerActor) ((TESObjectREFR*)ownerActor)->GetOwner();
 
-  if (v31 && isDetected) {
+  if (witnessHighProcess && isDetected) {
     if (witnessActor->_refCount & 0x3FF) {
-      BSPointerHandleManager_GetHandle(&v59u, witnessActor);
-      v34 = v59u;
+      BSPointerHandleManager_GetHandle(&witnessHandleOut, witnessActor);
+      witnessHandle = witnessHandleOut;
     } else {
-      v34 = (BSUntypedPointerHandle_16_10_hNull);
-      v59u = v34;
+      witnessHandle = (BSUntypedPointerHandle_16_10_hNull);
+      witnessHandleOut = witnessHandle;
     }
     witnessActor->ForceDetectEvent((Actor*)stealingActor);
-    knownHandle = v34;
+    knownHandle = witnessHandle;
     Crime_AddtoActorKnowList((char*)crimeRecord, &knownHandle);
     ExtraDataList_AddToPlayerCrimeList((char*)&witnessActor->extraList, crimeRecord, Calendar_GetHour((const Struct_140645ef0*)(*(char**)&Calendar_pInstance)));
   }
 
   if (stealingActor->boolBits & 0x8000) {
-    v35 = true;
+    stampValid = true;
     lastStamp = stealingActor->thiefCrimeStamp;
     if (lastStamp > 0 && (lastStamp & 0x1FF) != (int)Calendar_GetDay(((char*)Calendar_pInstance))) {
-      v35 = false;
+      stampValid = false;
       stealingActor->boolBits &= ~0x8000u;
     }
     isWarnPending = 0;
-    if (!v35) isWarnPending = v88;
-    v38 = isWarnPending;
+    if (!stampValid) isWarnPending = warnCandidate;
+    issueWarning = isWarnPending;
   } else {
     if (!PlayerCharacter_IsActionInList((char*)g_pPlayer, (char*)4)) {
       stealingActor->boolBits |= 0x8000u;
       Struct_140645ef0* calendar = (Struct_140645ef0*)(*(char**)&Calendar_pInstance);
       yearBits = 0x10u * (unsigned)Calendar_GetYear((char*)calendar);
-      v41 = (yearBits | Calendar_GetMonth(calendar)) << 9;
-      stealingActor->thiefCrimeStamp = v41 | (unsigned)(int)Calendar_GetDay((char*)calendar);
+      packedDate = (yearBits | Calendar_GetMonth(calendar)) << 9;
+      stealingActor->thiefCrimeStamp = packedDate | (unsigned)(int)Calendar_GetDay((char*)calendar);
       witnessActor = resolvedActor;
     }
-    v38 = v88;
+    issueWarning = warnCandidate;
   }
 
-  if (v38) {
+  if (issueWarning) {
     result = Actor_InitiateStealWarning((char*)witnessActor, owner);
   } else {
-    v63 = crimeRecord->criminalHandle;
+    criminalHandleCopy = crimeRecord->criminalHandle;
     criminalRef = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&v63, (char**)&criminalRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&criminalHandleCopy, (char**)&criminalRef);
     Actor_AddFactionMinorCrime((char*)witnessActor, 1);
     Actor_SayCrimeDialogue((char*)stealingActor, crimeRecord->crimeType, (char*)criminalRef, stolenRef, 0x26);
-    if (v31 && isWitnessed) witnessActor->InitiateAlarm((long long)crimeRecord, 0, 1, 0);
-    v42 = false;
+    if (witnessHighProcess && isWitnessed) witnessActor->InitiateAlarm((long long)crimeRecord, 0, 1, 0);
+    alertWitnesses = false;
     if (crimeRecord->crimeFaction) {
-      v64 = crimeRecord->criminalHandle;
+      criminalHandleDup = crimeRecord->criminalHandle;
       criminalActor = 0;
-      BSPointerHandleManagerInterface_GetSmartPointer_676c0(&v64, (char**)&criminalActor);
+      BSPointerHandleManagerInterface_GetSmartPointer_676c0(&criminalHandleDup, (char**)&criminalActor);
       ((unsigned*)&eventData)[1] = 1;
-      if (IsActorUnsetOrAlive((long long*)&criminalActor)) v42 = true;
+      if (IsActorUnsetOrAlive((long long*)&criminalActor)) alertWitnesses = true;
     }
     if (((unsigned*)&eventData)[1]) {
       if (criminalActor) {
-        BSHandleRefObject* v43b = &static_cast<BSHandleRefObject&>(*criminalActor);
+        BSHandleRefObject* criminalRefObj = &static_cast<BSHandleRefObject&>(*criminalActor);
         if ((_InterlockedDecrement((volatile long*)&criminalActor->_refCount) & 0x3FF) == 0)
-          v43b->DeleteThis();
+          criminalRefObj->DeleteThis();
       }
     }
-    if (v42) {
+    if (alertWitnesses) {
       scrap.lo = 0; scrap.hi = 0; scrap.d30 = 0;
       BSTArrayBase_ctor((char*)&scrap.cnt);
-      Opaque_140681de0_v73* v73p = (Opaque_140681de0_v73*)&scrap;
-      witnessContext = v73p;
-      v65 = crimeRecord->criminalHandle;
+      Opaque_140681de0_v73* scrapView = (Opaque_140681de0_v73*)&scrap;
+      witnessContext = scrapView;
+      criminalObjHandle = crimeRecord->criminalHandle;
       criminalObj = 0;
-      BSPointerHandleManagerInterface_GetSmartPointer_676c0(&v65, (char**)&criminalObj);
-      v66 = crimeRecord->victimHandle;
+      BSPointerHandleManagerInterface_GetSmartPointer_676c0(&criminalObjHandle, (char**)&criminalObj);
+      victimHandleCopy = crimeRecord->victimHandle;
       victimHolder = 0;
-      BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&v66, &victimHolder);
+      BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&victimHandleCopy, &victimHolder);
       ProcessLists_AlertWitnesses((char*)ProcessLists_pInstance, (Ctx*)&witnessContext);
-      v67 = crimeRecord->victimHandle;
+      victimRefHandle = crimeRecord->victimHandle;
       victimRef = 0;
-      BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&v67, &victimRef);
+      BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&victimRefHandle, &victimRef);
       witnessFaction = witnessActor->GetCrimeTrackingFaction();
       activeFaction = witnessFaction;
       if ((char*)stealingActor == ((char*)TESObjectREFR_pPlayerRefr) && witnessFaction) g_pPlayer->AdjustStolenItemValue((unsigned long long)witnessFaction, stolenValue);
-      v88 = 0;
+      warnCandidate = 0;
       pendingFaction = 0;
-      v47 = 0;
+      i = 0;
       if (scrap.cnt) {
         do {
           unsigned* arr = (unsigned*)scrap.hi;
-          v68 = arr[v47];
+          bystanderHandle = arr[i];
           listedActor = 0;
-          BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&v68, (long long*)&listedActor);
+          BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&bystanderHandle, (long long*)&listedActor);
           bystander = listedActor;
           if (bystander && bystander != (char*)stolenRef) {
             candidateFaction = Actor_GetCrimeTrackingFaction(bystander);
@@ -8944,24 +8944,24 @@ L64:
               if (((Struct_140681de0_v48*)bystander)->unkE8 & 0x40000000) {
                 activeFaction = Actor_GetCrimeTrackingFaction(bystander);
                 crimeRecord->crimeFaction = activeFaction;
-                v88 = 1;
+                warnCandidate = 1;
               } else {
                 pendingFaction = Actor_GetCrimeTrackingFaction(bystander);
               }
             }
             if (!isWitnessed && (int)Actor_RequestDetectionLevel(bystander, stealingActor, 3) > 0)
               isWitnessed = Actor_HasFactionThatCaresAboutCrime(bystander, activeFaction) != 0;
-            v69 = ((unsigned*)scrap.hi)[v47];
-            Crime_AddtoActorKnowList((char*)crimeRecord, &v69);
+            knownActorHandle = ((unsigned*)scrap.hi)[i];
+            Crime_AddtoActorKnowList((char*)crimeRecord, &knownActorHandle);
             AIProcess_SetCrimeReaction(((Struct_140681de0_v48*)bystander)->unkF8, (char*)crimeRecord);
           }
           if (bystander && (_InterlockedDecrement((volatile long*)(bystander + 0x28)) & 0x3FF) == 0) {
             char* bystanderObject = bystander + 0x20;
             ((NiRefObject*)bystanderObject)->DeleteThis();
           }
-          ++v47;
-        } while (v47 < scrap.cnt);
-        if (pendingFaction && !v88) crimeRecord->crimeFaction = pendingFaction;
+          ++i;
+        } while (i < scrap.cnt);
+        if (pendingFaction && !warnCandidate) crimeRecord->crimeFaction = pendingFaction;
       }
       if (victimRef) {
         if ((_InterlockedDecrement((volatile long*)(victimRef + 0x28)) & 0x3FF) == 0) {

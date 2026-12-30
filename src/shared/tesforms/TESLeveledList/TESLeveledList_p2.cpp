@@ -611,7 +611,7 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
             clampedLevel = maxCount;
     }
 
-    // ONE 0x20 BSScrapArray (retail rsp0-0x58): {alloc, buf, cap} + its size block local_40 at +0x18 (rsp0-0x40);
+    // ONE 0x20 BSScrapArray (retail rsp0-0x58): {alloc, buf, cap} + its size block sizeBlock at +0x18 (rsp0-0x40);
     // the recursive call / sub_1401e98e0 read and grow the size at +0x18
     struct {
         long long f58;
@@ -624,15 +624,15 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
     anchor.f58 = 0;
     anchor.buf = 0;
     anchor.f48 = 0;
-    unsigned(&local_40)[2] = anchor.sz;
+    unsigned(&sizeBlock)[2] = anchor.sz;
     void* functor[2];
     unsigned short savedCount = count;  // restored after calls that clobber param_3 (src: GUESS (low))
     long long savedOut = outList;
 
-    BSTArrayBase_ctor((char*)local_40);
+    BSTArrayBase_ctor((char*)sizeBlock);
     functor[0] = vtbl_1417efb40;
     functor[1] = &anchor;
-    BSTArrayBase_InitialReserve(local_40, functor, 0x10, 0x28);
+    BSTArrayBase_InitialReserve(sizeBlock, functor, 0x10, 0x28);
     functor[0] = vtbl_1417e1408;
 
     char result = ((VF)(*(const TESLeveledList_vtbl**)((long long*)this))->GetMultCalc)((long long*)this);  // class: RECORDED (receiver seen in the original game)
@@ -685,14 +685,14 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
             }
         }
         unsigned long long i = 0;
-        if (local_40[0] != 0) {
+        if (sizeBlock[0] != 0) {
             unsigned ni;
             do {
                 Struct_1401e90f0_e* e = (Struct_1401e90f0_e*)&((Struct_1401e90f0_buf_el*)anchor.buf)[i];
                 e->unk08 = (int)e->unk08 * (unsigned)count;
                 ni = (int)i + 1;
                 i = ni;
-            } while (ni < local_40[0]);
+            } while (ni < sizeBlock[0]);
         }
     } else if (count != 0) {
         unsigned long long cnt = count;
@@ -717,20 +717,20 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short reqLevel /* src: GU
     }
 
     unsigned long long i = 0;
-    if (local_40[0] != 0) {
+    if (sizeBlock[0] != 0) {
         unsigned ni;
         do {
             TESLeveledList_AddCalcedObject((void*)savedOut, *(long long**)&((Struct_1401e90f0_buf_el*)anchor.buf)[i].unk00,
                                            *(unsigned*)&((Struct_1401e90f0_buf_el*)anchor.buf)[i].unk08, anchor.buf + 0x10 + i * 0x28);
             ni = (int)i + 1;
             i = ni;
-        } while (ni < local_40[0]);
+        } while (ni < sizeBlock[0]);
     }
     if (anchor.buf != 0) {
         BSScrapArrayAllocator_Deallocate(&anchor);
-        local_40[0] = 0;
+        sizeBlock[0] = 0;
     }
-    BSTArrayBase_dtor_e0ca0(local_40);
+    BSTArrayBase_dtor_e0ca0(sizeBlock);
 }
 
 // sub_1401e9610  name: TESLeveledList::RemoveArrayIndices  // src: FO4_PDB (order: between 1401e9530 and 1401e98e0; position, no other candidate close, 1 direct neighbour paired; FO4 size 434, here 465)

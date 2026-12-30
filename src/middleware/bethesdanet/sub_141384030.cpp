@@ -42,7 +42,7 @@ struct Elem448Copy {
 };
 }
 
-extern "C" void* sub_141384030(void* a1, const void* a2) {
-    __assume(a1 != nullptr);
-    return new (a1) Elem448Copy(*(const Elem448Copy*)a2);
+extern "C" void* sub_141384030(void* dest /* src: GUESS (medium) */, const void* source /* src: GUESS (medium) */) {
+    __assume(dest != nullptr);
+    return new (dest) Elem448Copy(*(const Elem448Copy*)source);
 }

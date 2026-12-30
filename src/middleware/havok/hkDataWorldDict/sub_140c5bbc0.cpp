@@ -20,21 +20,22 @@ static_assert(sizeof(Struct_140c5bbc0_a3) == 0x28, "Struct_140c5bbc0_a3 layout")
 }
 extern "C" void* hkDataArrayDict_create(void*, unsigned int, void*, int, int);  // 140c612a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c5bbc0(hkDataWorldDict* self, void** object, Struct_140c5bbc0_a3* minfo) {
     unsigned int unk10 = minfo->unk10;
-    unsigned int v7;
+    unsigned int arrayFlags;
     int unk20;
     unsigned int tupleSize;
     if (unk10 & 0x10) {
         unk20 = minfo->unk20;
-        v7 = unk10 & 0xFFFFFFEFu;
+        arrayFlags = unk10 & 0xFFFFFFEFu;
         tupleSize = 0;
     } else {
         tupleSize = minfo->unk20;
-        v7 = unk10 & 0xFFFFFFDFu;
+        arrayFlags = unk10 & 0xFFFFFFDFu;
         unk20 = 0;
     }
-    void* result = hkDataArrayDict_create(self->allocator, v7, minfo->unk18, unk20, 0);
+    void* result = hkDataArrayDict_create(self->allocator, arrayFlags, minfo->unk18, unk20, 0);
     ((hkDataArrayImpl*)result)->setSize(tupleSize);
     ((hkDataObjectImpl*)(*object))->assign_16((const char*)minfo->unk00, (hkDataArrayImpl*)result);
     return (hkDataArrayImpl*)result;

@@ -49,39 +49,40 @@ struct Struct_14125e360_obj {
 };
 static_assert(sizeof(Struct_14125e360_obj) == 0x80, "Struct_14125e360_obj layout");
 }
-// sub_14125e360: scan entry array at a1+0x228 (count a1+0x238), copy out shared-ptr entry into a2 (refcounted).
-extern "C" void* sub_14125e360(Struct_14125e360_a1* a1, void** a2) {
-    void** v5;
-    long long v4 = 0;
-    a2[0] = 0;
-    a2[1] = 0;
-    if (a1->unk238)
-        v5 = (void**)a1->unk228;
+// sub_14125e360: scan entry array at self+0x228 (count self+0x238), copy out shared-ptr entry into outHandle (refcounted).
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14125e360(Struct_14125e360_a1* self /* src: GUESS (medium) */, void** outHandle /* src: GUESS (medium) */) {
+    void** cursor;
+    long long bestRank = 0;
+    outHandle[0] = 0;
+    outHandle[1] = 0;
+    if (self->unk238)
+        cursor = (void**)self->unk228;
     else
-        v5 = 0;
+        cursor = 0;
     for (;;) {
-        unsigned long long n = a1->unk238;
-        void** end = n ? (void**)(a1->unk228)[n].unk00 : 0;
-        if (v5 == end)
+        unsigned long long n = self->unk238;
+        void** end = n ? (void**)(self->unk228)[n].unk00 : 0;
+        if (cursor == end)
             break;
-        Struct_14125e360_obj* obj = (Struct_14125e360_obj*)v5[0];
-        if (v4 < obj->unk78) {
-            Struct_14125e360_ctrl* ctrl = (Struct_14125e360_ctrl*)v5[1];
+        Struct_14125e360_obj* obj = (Struct_14125e360_obj*)cursor[0];
+        if (bestRank < obj->unk78) {
+            Struct_14125e360_ctrl* ctrl = (Struct_14125e360_ctrl*)cursor[1];
             if (ctrl)
                 _InterlockedIncrement((volatile long*)&ctrl->unk08);
-            obj = (Struct_14125e360_obj*)v5[0];
-            ctrl = (Struct_14125e360_ctrl*)v5[1];
-            a2[0] = obj;
-            Struct_14125e360_old* old = (Struct_14125e360_old*)a2[1];
-            a2[1] = ctrl;
+            obj = (Struct_14125e360_obj*)cursor[0];
+            ctrl = (Struct_14125e360_ctrl*)cursor[1];
+            outHandle[0] = obj;
+            Struct_14125e360_old* old = (Struct_14125e360_old*)outHandle[1];
+            outHandle[1] = ctrl;
             if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1) {
                 (*(void (**)(void*))(old->unk00))(old);
                 if (_InterlockedExchangeAdd((volatile long*)&old->unk0C, -1) == 1)
                     (*(void (**)(void*))(old->unk00 + 8))(old);
             }
-            v4 = *(long long*)((char*)a2[0] + 0x78);
+            bestRank = *(long long*)((char*)outHandle[0] + 0x78);
         }
-        v5 += 2;
+        cursor += 2;
     }
-    return a2;
+    return outHandle;
 }

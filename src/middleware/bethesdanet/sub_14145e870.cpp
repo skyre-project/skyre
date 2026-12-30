@@ -44,17 +44,18 @@ struct Frame14145e870 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_14145e870(
-    uint64_t* a1,
-    uint64_t* a2,
+    uint64_t* config /* src: GUESS (low) */,
+    uint64_t* session /* src: GUESS (low) */,
     void** a3,
-    uint16_t* a4,
-    void** a5,
-    __m128* a6,
-    uint64_t* a7,
-    uint64_t* a8) {
+    uint16_t* port /* src: GUESS (low) */,
+    void** host /* src: GUESS (low) */,
+    __m128* flags /* src: GUESS (low) */,
+    uint64_t* callbacks /* src: GUESS (low) */,
+    uint64_t* options /* src: GUESS (low) */) {
     char* mem = (char*)g_bnet_ModDetails_dtor_pItem(0xFF8);
-    uint64_t timeout = *a8;
+    uint64_t timeout = *options;
 
     Frame14145e870 frame;
     frame.v23[1] = (void*)timeout;
@@ -72,26 +73,26 @@ extern "C" void* sub_14145e870(
     frame.v28 = 0;
     frame.vtbl_ae7b00 = &off_141AE7B00;
 
-    __m128 v19 = _mm_loadu_ps((const float*)a6);
-    uint64_t v16[2] = {0, 0};
+    __m128 flagsCopy = _mm_loadu_ps((const float*)flags);
+    uint64_t sessionRef[2] = {0, 0};
 
-    uint64_t rc = a2[1];
+    uint64_t rc = session[1];
     if (rc) {
         _InterlockedIncrement((volatile long*)(rc + 8));
-        rc = a2[1];
+        rc = session[1];
     }
-    v16[0] = a2[0];
-    v16[1] = rc;
+    sessionRef[0] = session[0];
+    sessionRef[1] = rc;
 
     void* res = bnet_WebSocketJob_ctor(
         mem,
-        *a1,
-        v16,
+        *config,
+        sessionRef,
         *a3,
-        *a4,
-        *a5,
-        (uint64_t*)&v19,
-        a7,
+        *port,
+        *host,
+        (uint64_t*)&flagsCopy,
+        callbacks,
         &frame.vtbl_ae7b00);
 
     return res;

@@ -4,10 +4,10 @@
 extern "C" char DAT_141afdf70[];
 extern "C" long long sub_1413875b0(void* self);
 
-extern "C" long long sub_1413868a0(void* a1) {
+extern "C" long long sub_1413868a0(void* self /* src: GUESS (medium) */) {
     try {
-        *(void**)a1 = bnet_UserTimers_Base_vftable;
-        return sub_1413875b0(a1);
+        *(void**)self = bnet_UserTimers_Base_vftable;
+        return sub_1413875b0(self);
     } catch (...) {
         throw;
     }

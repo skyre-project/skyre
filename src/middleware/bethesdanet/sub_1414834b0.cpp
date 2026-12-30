@@ -12,9 +12,9 @@ struct Holder {
 };
 }
 
-extern "C" unsigned long long* sub_1414834b0(unsigned long long* a1, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_1414834b0(unsigned long long* source /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Holder h;
-    unsigned long long tmp = a1[1];
+    unsigned long long tmp = source[1];
     unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_7ef20(&h, &tmp, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];

@@ -23,23 +23,24 @@ struct Struct_1412beae0_a2 {
 static_assert(sizeof(Struct_1412beae0_a2) == 0x40, "Struct_1412beae0_a2 layout");
 }
 
-extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* a1, Struct_1412beae0_a2* buf /* src: GUESS (low) */) {
-    __int64 v3 = -1;
-    alignas(8) unsigned char v8_ff[0x40];  // frame_fix: retail frame object v8 (v8,v9), class 25
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* owner /* src: GUESS (medium) */, Struct_1412beae0_a2* buf /* src: GUESS (low) */) {
+    __int64 result = -1;
+    alignas(8) unsigned char v8_ff[0x40];  // frame_fix: retail frame object buffer (buffer,copy), class 25
     typedef char v8_ff_t[56];
-    v8_ff_t& v8 = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);
+    v8_ff_t& buffer = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);
     typedef volatile __int64 v9_ff_t;
-    v9_ff_t& v9 = *reinterpret_cast<v9_ff_t*>(v8_ff + 0x38);
-    if (a1->unk00) {
-        if ((a1->unk00)[0xA]) {
-            if (a1->unk18 != 0) {
-                char* v4 = *(char**)a1->unk08;
-                if (v4) {
-                    v9 = 0;
+    v9_ff_t& copy = *reinterpret_cast<v9_ff_t*>(v8_ff + 0x38);
+    if (owner->unk00) {
+        if ((owner->unk00)[0xA]) {
+            if (owner->unk18 != 0) {
+                char* target = *(char**)owner->unk08;
+                if (target) {
+                    copy = 0;
                     void* obj = buf->unk38;
                     if (obj)
-                        v9 = (*(__int64 (**)(void*, char*))(*(char**)obj + 0))(obj, v8);
-                    v3 = (*(__int64 (**)(void*, char*))(*(char**)v4 + 0x68))(v4, v8);
+                        copy = (*(__int64 (**)(void*, char*))(*(char**)obj + 0))(obj, buffer);
+                    result = (*(__int64 (**)(void*, char*))(*(char**)target + 0x68))(target, buffer);
                 }
             }
         }
@@ -50,5 +51,5 @@ extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* a1, Struct_1412beae0_a2* b
         (*(void (**)(void*, bool))(*(char**)obj2 + 0x20))(obj2, notSelf);
         buf->unk38 = 0;
     }
-    return v3;
+    return result;
 }

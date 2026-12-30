@@ -72,7 +72,7 @@ struct NotifyKey {
 };
 }
 
-extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0_a2* a2, long long context) {
+extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0_a2* hostCtx /* src: GUESS (medium) */, long long context) {
     Struct_140b05bb0_result* result = (Struct_140b05bb0_result*)self->attachment;
     if (result) {
         hkpEntity* entity = (hkpEntity*)self->attacheeRB;
@@ -97,8 +97,8 @@ extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0
                 }
                 char* reloadedWorld = (char*)entity->world;
                 entity->collidable.broadPhaseHandle.collisionFilterInfo = self->oldFilterInfo;
-                if (reloadedWorld == hkbContext_getWorld((char*)a2)) {
-                    char* attacheeWorld = hkbContext_getWorld((char*)a2);
+                if (reloadedWorld == hkbContext_getWorld((char*)hostCtx)) {
+                    char* attacheeWorld = hkbContext_getWorld((char*)hostCtx);
                     hkpWorld_updateCollisionFilterOnEntity(attacheeWorld, entity, 0, 1);
                 }
                 hkpWorld_unlock((char*)entity->world);
@@ -106,14 +106,14 @@ extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0
             self->attacheeRB = 0;
         }
         Struct_140b05bb0_v13* attachment = (Struct_140b05bb0_v13*)self->attachment;
-        char* unkB8 = a2->behavior->eventIDMap;
+        char* unkB8 = hostCtx->behavior->eventIDMap;
         char* attacheeContext = (char*)attachment->unk58;
         if (self->sendToAttacheeOnDetach.id != -1 && attacheeContext) {
             NotifyKey k;
             k.id = self->sendToAttacheeOnDetach.id;
             k.p = (char*)self->sendToAttacheeOnDetach.payload;
             k.q = 0;
-            hkbSharedEventQueue_Enqueue((char*)a2, &k, attacheeContext, unkB8);
+            hkbSharedEventQueue_Enqueue((char*)hostCtx, &k, attacheeContext, unkB8);
         }
         char* unk28 = (char*)attachment->unk28;
         if (self->sendToAttacherOnDetach.id != -1) {
@@ -122,11 +122,11 @@ extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0
                 k.id = self->sendToAttacherOnDetach.id;
                 k.p = (char*)self->sendToAttacherOnDetach.payload;
                 k.q = 0;
-                hkbSharedEventQueue_Enqueue((char*)a2, &k, unk28, unkB8);
+                hkbSharedEventQueue_Enqueue((char*)hostCtx, &k, unk28, unkB8);
             }
         }
-        char* attacherNode = hkbContext_getWorld((char*)a2);
-        char* attacherContext = sub_140acaec0((char*)a2);
+        char* attacherNode = hkbContext_getWorld((char*)hostCtx);
+        char* attacherContext = sub_140acaec0((char*)hostCtx);
         result = (Struct_140b05bb0_result*)hkbAttachmentManager_detach(attacherContext, attacherNode, (char*)self->attachment);
         self->attachment = 0;
     }

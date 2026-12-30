@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140e736a0_old) == 0x1E, "Struct_140e736a0_old layout
 }
 
 extern "C" long long GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_Clear(long long* self);  // 140e6e980
-extern "C" void GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_CheckExpand(long long** pp, long long a2);  // 140e6e410
+extern "C" void GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_CheckExpand(long long** pp, long long heapOwner);  // 140e6e410
 extern "C" float crt_logf(float x);  // 1415a993c: logf
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -46,30 +46,31 @@ struct Ent {
 };
 }  // namespace
 
-extern "C" long long* sub_140e736a0(Struct_140e6e410* a1, long long a2, unsigned long long a3) {
-    if (!a3) return (long long*)GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_Clear((long long*)a1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_140e736a0(Struct_140e6e410* table /* src: GUESS (medium) */, long long heapOwner /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */) {
+    if (!count) return (long long*)GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_Clear((long long*)table);
     unsigned long long cap;
-    if (a3 >= 8) {
-        float v7 = (float)(long long)(a3 - 1);
-        if ((long long)(a3 - 1) < 0) v7 = v7 + 1.8446744073709552e+19f;
-        cap = 1ULL << (int)((crt_logf(v7) / 0.69314718f) + 1.0f);
+    if (count >= 8) {
+        float logArg = (float)(long long)(count - 1);
+        if ((long long)(count - 1) < 0) logArg = logArg + 1.8446744073709552e+19f;
+        cap = 1ULL << (int)((crt_logf(logArg) / 0.69314718f) + 1.0f);
     } else {
         cap = 8;
     }
     int flags = 0xC4;
     typedef long long* (*PageAlloc)(void* self, long long heap, unsigned long long size, int* f);
-    Struct_140e6e980* v22 = (Struct_140e6e980*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, a2, 0x28 * cap + 0x10, &flags);
-    v22->unk00 = 0;
-    v22->unk08 = cap - 1;
+    Struct_140e6e980* newTable = (Struct_140e6e980*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, heapOwner, 0x28 * cap + 0x10, &flags);
+    newTable->unk00 = 0;
+    newTable->unk08 = cap - 1;
     {
-        Ent* ents = (Ent*)((Struct_140e736a0_v22*)v22)->unk10;
+        Ent* ents = (Ent*)((Struct_140e736a0_v22*)newTable)->unk10;
         for (unsigned long long i = 0; i < cap; ++i) ents[i].next = -2;
     }
-    if (a1->unk00) {
-        long long cnt = *(long long*)&((Struct_140e6e980*)a1->unk00)->unk08 + 1;
+    if (table->unk00) {
+        long long cnt = *(long long*)&((Struct_140e6e980*)table->unk00)->unk08 + 1;
         unsigned long long off = 0;
         do {
-            Ent* old = (Ent*)((long long)a1->unk00 + 0x10 + off);
+            Ent* old = (Ent*)((long long)table->unk00 + 0x10 + off);
             if (old->next != -2) {
                 unsigned long long key = old->k0;
                 unsigned long long h = (unsigned long long)((Struct_140e736a0_old*)old)->unk1C ^ ((Struct_140e736a0_old*)old)->unk1B;
@@ -77,10 +78,10 @@ extern "C" long long* sub_140e736a0(Struct_140e6e410* a1, long long a2, unsigned
                 h ^= ((Struct_140e736a0_old*)old)->unk18;
                 h ^= key >> 6;
                 h ^= key;
-                GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_CheckExpand((long long**)&v22, a2);
-                unsigned long long idx = h & (unsigned long long)v22->unk08;
-                ++*(unsigned long long*)&v22->unk00;
-                Ent* ents = (Ent*)((Struct_140e736a0_v22*)v22)->unk10;
+                GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_CheckExpand((long long**)&newTable, heapOwner);
+                unsigned long long idx = h & (unsigned long long)newTable->unk08;
+                ++*(unsigned long long*)&newTable->unk00;
+                Ent* ents = (Ent*)((Struct_140e736a0_v22*)newTable)->unk10;
                 Ent* e = &ents[idx];
                 long long occNext = e->next;
                 if (occNext == -2) {
@@ -89,7 +90,7 @@ extern "C" long long* sub_140e736a0(Struct_140e6e410* a1, long long a2, unsigned
                     e->k1 = old->k1;
                     e->v = old->v;
                 } else {
-                    unsigned long long mask = v22->unk08;
+                    unsigned long long mask = newTable->unk08;
                     unsigned long long fr = idx;
                     do {
                         fr = (fr + 1) & mask;
@@ -126,8 +127,8 @@ extern "C" long long* sub_140e736a0(Struct_140e6e410* a1, long long a2, unsigned
             off += 0x28;
             --cnt;
         } while (cnt);
-        ((void (*)(void*, long long))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, (long long)a1->unk00);
+        ((void (*)(void*, long long))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, (long long)table->unk00);
     }
-    a1->unk00 = v22;
-    return (long long*)v22;
+    table->unk00 = newTable;
+    return (long long*)newTable;
 }

@@ -23,35 +23,36 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, int c, int d);  // 140d0dd80
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" long long GFxObject_GetRectangleProperties(char* environment, char* a2, char* a3);  // 140da8620
+extern "C" long long GFxObject_GetRectangleProperties(char* environment, char* targetObject, char* a3);  // 140da8620
 extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, double* out);  // 140da8cf0
 
 }  // namespace
-extern "C" void sub_140da6ba0(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(reinterpret_cast<void**>(a1), 0x11)) {
-        GASFnCall_ThisPtrError((char*)a1, "Rectangle", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140da6ba0(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(reinterpret_cast<void**>(fnCall), 0x11)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Rectangle", 0, 0);
         return;
     }
 
-    char* obj = (char*)a1->ThisPtr;
+    char* obj = (char*)fnCall->ThisPtr;
     bool intersects = false;
     char* selfRect = obj ? (obj - 0x20) : nullptr;
 
-    if (a1->NArgs > 0) {
-        char* arg0 = GASFnCall_Arg(a1, 0);
-        long long otherObj = GASValue_ToObject(arg0, (long long*)a1->Env);
+    if (fnCall->NArgs > 0) {
+        char* otherArg = GASFnCall_Arg(fnCall, 0);
+        long long otherObj = GASValue_ToObject(otherArg, (long long*)fnCall->Env);
         if (otherObj) {
-            char* env = (char*)a1->Env;
+            char* env = (char*)fnCall->Env;
             double r1[4] = {0.0, 0.0, 0.0, 0.0};
             Val vals[4];
 
             GASRectangleObject_GetProperties_a8cf0(selfRect, env, r1);
-            GFxObject_GetRectangleProperties((char*)a1->Env, reinterpret_cast<char*>(otherObj), reinterpret_cast<char*>(vals));
+            GFxObject_GetRectangleProperties((char*)fnCall->Env, reinterpret_cast<char*>(otherObj), reinterpret_cast<char*>(vals));
 
-            double h2 = GASValue_ToNumber(&vals[3], (char*)a1->Env);
-            double w2 = GASValue_ToNumber(&vals[2], (char*)a1->Env);
-            double y2 = GASValue_ToNumber(&vals[1], (char*)a1->Env);
-            double x2 = GASValue_ToNumber(&vals[0], (char*)a1->Env);
+            double h2 = GASValue_ToNumber(&vals[3], (char*)fnCall->Env);
+            double w2 = GASValue_ToNumber(&vals[2], (char*)fnCall->Env);
+            double y2 = GASValue_ToNumber(&vals[1], (char*)fnCall->Env);
+            double x2 = GASValue_ToNumber(&vals[0], (char*)fnCall->Env);
 
             double right2 = w2 + x2;
             double bottom2 = h2 + y2;
@@ -75,7 +76,7 @@ extern "C" void sub_140da6ba0(GASFnCall* a1) {
         }
     }
 
-    unsigned char* res = (unsigned char*)a1->Result;
+    unsigned char* res = (unsigned char*)fnCall->Result;
     GASValue_DropRefs(res);
     res[8] = intersects;
     res[0] = 2;

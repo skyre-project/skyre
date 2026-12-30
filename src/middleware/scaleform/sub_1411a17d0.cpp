@@ -8,11 +8,11 @@ extern "C" void sub_1411a1750(char* a);
 extern "C" char DAT_141ab8d78[];
 extern "C" char DAT_141ab8db0[];
 
-extern "C" void sub_1411a17d0(void* readContext /* src: GUESS (medium) */, void* a2, void* writeDataFn /* src: GUESS (medium) */, void* outputFlushFn /* src: GUESS (medium) */) {
+extern "C" void sub_1411a17d0(void* readContext /* src: GUESS (medium) */, void* ioState /* src: GUESS (medium) */, void* writeDataFn /* src: GUESS (medium) */, void* outputFlushFn /* src: GUESS (medium) */) {
     if (!readContext)
         return;
     Struct_14119ad00* p = (Struct_14119ad00*)readContext;
-    p->unk128 = a2;
+    p->unk128 = ioState;
     void* rw = (void*)png_default_write_data;
     if (writeDataFn)
         rw = writeDataFn;

@@ -4,13 +4,13 @@
 #include "skd_ints.h"
 extern "C" void GASPrototype_ForEachChild_GC_b2b40(long long self, long long prcc);  // 140db2b40
 extern "C" void GASPrototype_ForEachChild_GC_b2a80(long long self, long long collector);  // 140db2a80
-extern "C" void GASPrototype_ForEachChild_GC_b2c50(long long a1, long long prcc);  // 140db2c50
+extern "C" void GASPrototype_ForEachChild_GC_b2c50(long long objectBase, long long prcc);  // 140db2c50
 
-extern "C" void sub_140db3440(s64 a1, s64 prcc, int op) {
+extern "C" void sub_140db3440(s64 childObj /* src: GUESS (medium) */, s64 prcc, int op) {
     switch (op) {
-    case 0: GASPrototype_ForEachChild_GC_b2b40(a1, prcc); return;
-    case 1: GASPrototype_ForEachChild_GC_b2a80(a1, prcc); return;
-    case 2: GASPrototype_ForEachChild_GC_b2c50(a1, prcc); return;
+    case 0: GASPrototype_ForEachChild_GC_b2b40(childObj, prcc); return;
+    case 1: GASPrototype_ForEachChild_GC_b2a80(childObj, prcc); return;
+    case 2: GASPrototype_ForEachChild_GC_b2c50(childObj, prcc); return;
     default: return;
     }
 }

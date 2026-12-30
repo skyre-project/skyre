@@ -38,16 +38,16 @@ struct Var {
 };
 }
 
-extern "C" __int64 sub_140905290(ItemList* a1) {
-    if (a1->updatePending)
+extern "C" __int64 sub_140905290(ItemList* itemList /* src: GUESS (high) */) {
+    if (itemList->updatePending)
         return 0;
     Var v;
     v.v = 0;
     v.f = 0;
-    bool flag = (((int)a1->root.type) & 0x8f) == 8;
-    GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, str_selectedIndex, (char*)&v, flag);
-    if ((v.f & 0x8f) != 3 || v.d < 0.0 || v.d >= (double)a1->items.size)
+    bool flag = (((int)itemList->root.type) & 0x8f) == 8;
+    GFxValue_ObjectInterface_GetMember((void**)itemList->root.objectInterface, (VObj*)itemList->root.value, str_selectedIndex, (char*)&v, flag);
+    if ((v.f & 0x8f) != 3 || v.d < 0.0 || v.d >= (double)itemList->items.size)
         return 0;
-    __int64 r = ((__int64*)a1->items.data)[(unsigned int)(__int64)v.d];
+    __int64 r = ((__int64*)itemList->items.data)[(unsigned int)(__int64)v.d];
     return r;
 }

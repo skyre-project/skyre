@@ -67,15 +67,15 @@ extern "C" void* DAT_143356370;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 
-extern "C" unsigned long long sub_1412a5760(char* a1, Struct_1412a5760_v2* object) {
+extern "C" unsigned long long sub_1412a5760(char* owner /* src: GUESS (medium) */, Struct_1412a5760_v2* object) {
     unsigned char F[0x4d0];
     Struct_1412a5760_rbp* rbp = (Struct_1412a5760_rbp*)((Struct_1412a5760_F*)F)->unk60;
     unsigned long long result = ~0ULL;
     unsigned long long destination[8];
     unsigned long long o[3];
 
-    if (*(char**)a1 && (*(char**)a1)[0xa] && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
-        *(char**)((char*)rbp - 0x40) = a1;
+    if (*(char**)owner && (*(char**)owner)[0xa] && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
+        *(char**)((char*)rbp - 0x40) = owner;
         *(void**)((char*)rbp - 0x48) = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_35;
         *(void**)((char*)rbp - 0x58) = (char*)rbp - 0x48;
         *(void**)((char*)rbp - 0x50) = (void*)DestroyObject_b11d0;

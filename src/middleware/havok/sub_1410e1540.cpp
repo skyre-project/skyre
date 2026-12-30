@@ -28,28 +28,29 @@ struct Struct_1410e1540_rbx {
 };
 static_assert(sizeof(Struct_1410e1540_rbx) == 0x28, "Struct_1410e1540_rbx layout");
 }
-extern "C" long long sub_1410e1540(hkThreadMemory* a1, int a2) {
-    unsigned int v3 = ((unsigned int*)&a1->row_to_size_lut[0])[(long long)a2];
-    long long result = 2LL * a2;
-    int edi = ((Struct_1410e1540_a1_el*)((Struct_1410e1540_a1_hh*)a1)->unk20)[result].unk00;
-    Struct_1410e1540_rbx* rbx = (Struct_1410e1540_rbx*)(&((unsigned long long*)a1)[result]);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1410e1540(hkThreadMemory* threadMem /* src: GUESS (medium) */, int rowIdx /* src: GUESS (medium) */) {
+    unsigned int rowSize = ((unsigned int*)&threadMem->row_to_size_lut[0])[(long long)rowIdx];
+    long long result = 2LL * rowIdx;
+    int edi = ((Struct_1410e1540_a1_el*)((Struct_1410e1540_a1_hh*)threadMem)->unk20)[result].unk00;
+    Struct_1410e1540_rbx* rbx = (Struct_1410e1540_rbx*)(&((unsigned long long*)threadMem)[result]);
     if (edi > 0) {
         do {
             int r10 = edi;
             if (r10 > 4)
                 r10 = 4;
-            void* v10[4];
+            void* freeBatch[4];
             for (long long j = 0; j < r10; j++) {
-                void* v9 = rbx->unk18;
-                if (v9) {
+                void* elemPtr = rbx->unk18;
+                if (elemPtr) {
                     --rbx->unk20;
-                    rbx->unk18 = *(void**)v9;
+                    rbx->unk18 = *(void**)elemPtr;
                 }
-                v10[j] = v9;
+                freeBatch[j] = elemPtr;
             }
             edi -= r10;
-            hkMemoryAllocator* obj = a1->memory;
-            result = ((long long (*)(void*, void**, int, unsigned int))(*(hkMemoryAllocator_vtbl**)obj)->blockFreeBatch)(obj, v10, r10, v3);
+            hkMemoryAllocator* obj = threadMem->memory;
+            result = ((long long (*)(void*, void**, int, unsigned int))(*(hkMemoryAllocator_vtbl**)obj)->blockFreeBatch)(obj, freeBatch, r10, rowSize);
         } while (edi > 0);
     }
     return result;

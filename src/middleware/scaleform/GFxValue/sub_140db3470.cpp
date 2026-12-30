@@ -27,8 +27,8 @@ extern "C" void GASObject_Finalize_GC(void* self);  // 140d125c0
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140db3470(Struct_140db3470_self* a1) {
-    Struct_140db3470_self* self = a1;
+extern "C" void sub_140db3470(Struct_140db3470_self* finalizedObject /* src: GUESS (high) */) {
+    Struct_140db3470_self* self = finalizedObject;
     void* p = self->unkA8;
     if (p) {
         GMemoryHeap* s = GMemory_pGlobalHeap;

@@ -26,8 +26,8 @@ extern "C" void std_vector_dtor_fbdf0(void*);  // 1413fbdf0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1413f43f0(void* a1, void* a2) {
-    if (a1 == a2) return;
+extern "C" void sub_1413f43f0(void* a1, void* last /* src: GUESS (high) */) {
+    if (a1 == last) return;
     Struct_1413f43f0_v3* cursor = (Struct_1413f43f0_v3*)a1;
     do {
         if (cursor) {
@@ -43,5 +43,5 @@ extern "C" void sub_1413f43f0(void* a1, void* a2) {
             }
         }
         ++cursor;
-    } while (cursor != a2);
+    } while (cursor != last);
 }

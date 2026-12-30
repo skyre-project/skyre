@@ -119,7 +119,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14325a844[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14369ac98[];
-extern "C" bool LoadedAreaBound_ComputeWorldBounds(void* a1, TESObjectCELL* a2, GridArray* a3, __m128* a4);
+extern "C" bool LoadedAreaBound_ComputeWorldBounds(void* a1, TESObjectCELL* targetCell, GridArray* grid, __m128* outBounds);
 extern "C" unsigned sub_140400e30(LoadedAreaBound* self, TESObjectCELL* refr, float* queryBox);
 extern "C" void* LoadedAreaBound_ResetObjectsInBounds(LoadedAreaBound* self);
 extern "C" void EmptyFunction_03550(char* entry, char* value);

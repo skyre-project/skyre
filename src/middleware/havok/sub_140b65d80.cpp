@@ -9,9 +9,9 @@ extern "C" char vtbl_1419f45e8[];
 extern "C" void hkpWorldObject_ctor_5db20(hkpWorldObject*, void*, int);  // 140b5db20
 extern "C" void hkQuaternion_set(void*, void*);  // 140aa4730
 extern "C" void hkMotionState_initMotionState_02360(void*, void*, void*);  // 140c02360
-extern "C" hkpShapePhantom* sub_140b65d80(hkpShapePhantom* self, hkpShape* p2, const clib::hkTransformf* transform) {
+extern "C" hkpShapePhantom* sub_140b65d80(hkpShapePhantom* self, hkpShape* shape /* src: GUESS (high) */, const clib::hkTransformf* transform) {
     char tmp[16];
-    hkpWorldObject_ctor_5db20(self, p2, 2);
+    hkpWorldObject_ctor_5db20(self, shape, 2);
     self->overlapListeners.capacityAndFlags = 0x80000000;
     self->overlapListeners.data = 0;
     self->overlapListeners.size = 0;

@@ -71,7 +71,7 @@ extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
 extern "C" void GFxSprite_CalculatePTTestMask(GFxSprite* a1, void* a2, float* a3, char a4);  // 140d5d2c0
 extern "C" char GFxSprite_ActsAsButton(GFxSprite* self);  // 140d5b700
 extern "C" long long GFxDrawingContext_DefPointTestLocal(void* self, long long point, unsigned char testShape, long long pinst);  // 140e06ec0
-extern "C" void** GFxSprite_GetHitArea(GFxSprite* a1);  // 140d61170
+extern "C" void** GFxSprite_GetHitArea(GFxSprite* sprite);  // 140d61170
 extern "C" void NiMatrix4_SetIdentity(void* p);  // 140d02350
 extern "C" void GFxMatrix2D_SetIdentity(void* m);  // 140d03aa0
 extern "C" void GMatrix2D_SetInverse(void* a, void* b);  // 140d03ac0
@@ -103,7 +103,7 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* point /* src: G
     float matrix[6];
     float mat34[6];
     unsigned char buffer[64];
-    Arr v34;
+    Arr maskArray;
 
     if ((self->unkE8 >> 11 & 1) != 0)
         return nullptr;
@@ -172,13 +172,13 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* point /* src: G
     }
 
     long long hitAreaHolder = 0;
-    v34.cap = 0;
-    v34.data = 0;
-    v34.size = 0;
-    GFxSprite_CalculatePTTestMask(self, &v34, localPoint, 1);
+    maskArray.cap = 0;
+    maskArray.data = 0;
+    maskArray.size = 0;
+    GFxSprite_CalculatePTTestMask(self, &maskArray, localPoint, 1);
     long long remaining = unk130 - 1;
-    unsigned char* data = v34.data;
-    long long size = v34.size;
+    unsigned char* data = maskArray.data;
+    long long size = maskArray.size;
     if (remaining >= 0) {
         while (true) {
             Struct_140d62470_v21* childCharacter = (Struct_140d62470_v21*)((char**)self->DisplayList_DisplayObjectArray)[remaining];

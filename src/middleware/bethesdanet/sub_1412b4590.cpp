@@ -32,12 +32,12 @@ struct Fn {
 };
 }
 
-extern "C" long long sub_1412b4590(int a1, Struct_1412b4590_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_1412b4590(int variant /* src: GUESS (medium) */, Struct_1412b4590_a2* object /* src: GUESS (low) */) {
     if (object->unk00) {
         BSTArrayHeapAllocator_Deallocate((void**)object);
         object->unk10 = 0;
     }
-    unsigned fromFirst = a1 - 1;
+    unsigned fromFirst = variant - 1;
     Fn f(((long long)object));
     long long result;
     long long i;

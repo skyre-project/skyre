@@ -42,6 +42,7 @@ struct LockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_141484080(Struct_141484080_self* self) {
     if ((*(unsigned char (**)(char*))(*(char**)self + 0x38))((char*)self) && !*(char*)&self->unk18) {
         char* lk = (char*)&self->unk38;
@@ -49,18 +50,18 @@ extern "C" long long sub_141484080(Struct_141484080_self* self) {
             ((void (*)(void*))bnet_SharedMutex_lock)(lk);
         {
             LockGuard g{lk};
-            Struct_141484080_p5* p5 = (Struct_141484080_p5*)self->unk28;
-            if (p5) {
-                char* p1 = self->unk08;
-                if (p1 && !(*(long long (**)(char*))(*(char**)p5 + 0x10))((char*)p5))
-                    p5->unk88 = p1;
-                long long v3 = (long long)p5;
-                void (*v4)(long long) = (void (*)(long long))self->unk30;
+            Struct_141484080_p5* pendingItem = (Struct_141484080_p5*)self->unk28;
+            if (pendingItem) {
+                char* pendingPtr = self->unk08;
+                if (pendingPtr && !(*(long long (**)(char*))(*(char**)pendingItem + 0x10))((char*)pendingItem))
+                    pendingItem->unk88 = pendingPtr;
+                long long itemRef = (long long)pendingItem;
+                void (*deleter)(long long) = (void (*)(long long))self->unk30;
                 self->unk28 = 0;
                 self->unk30 = 0;
-                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk20, &v3);
-                if (v4)
-                    v4(v3);
+                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk20, &itemRef);
+                if (deleter)
+                    deleter(itemRef);
             }
             _InterlockedExchange8((char*)&self->unk18, 1);
         }

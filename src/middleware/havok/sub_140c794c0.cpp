@@ -143,7 +143,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" float DAT_141b5be14;
 
 extern "C" void hkSweptTransformUtil_lerp2(__m128* swept, float time, __m128* transform);  // 140c023c0
-extern "C" long long hkpGsk_exitAndExportCacheImpl(int* a1, char* a2);  // 140c980d0
+extern "C" long long hkpGsk_exitAndExportCacheImpl(int* keyCounts, char* a2);  // 140c980d0
 extern "C" void hkGskManifold_cleanup(unsigned char* a1, void** contactMgr, long long a3);  // 140c9a310
 extern "C" __m128* sub_140cc2fe0(long long* bodyA, long long* bodyB, float input, void* cache, __m128* plane);
 extern "C" __int64 hkpGskfAgent_processCollisionNoTim(__m128* self, __int64 bodyA, __int64 bodyB, __int64 input, int explicitlyAllowNewPoint, __int64 result);  // 140cc3750
@@ -176,13 +176,13 @@ struct alignas(16) BigBuf {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
+extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     Struct_140c794c0_tls1* tls1 = (Struct_140c794c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c794c0_p1* p1 = (Struct_140c794c0_p1*)tls1->unk08;
-    if ((uint64_t)p1 < tls1->unk18) {
-        p1->unk00 = str_TtGsk;
-        p1->unk08 = __rdtsc();
-        tls1->unk08 = (uint64_t)&p1->unk10;
+    Struct_140c794c0_p1* startRec = (Struct_140c794c0_p1*)tls1->unk08;
+    if ((uint64_t)startRec < tls1->unk18) {
+        startRec->unk00 = str_TtGsk;
+        startRec->unk08 = __rdtsc();
+        tls1->unk08 = (uint64_t)&startRec->unk10;
     }
 
     Buf32 b40;
@@ -192,12 +192,12 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* bodyA /* src: GUESS (medium
     __m128 transform[4];
 
     float time = input->stepInfo.startTime;
-    int v14 = 0;
+    int pointCount = 0;
 
-    if (time != a1[2].m128_f32[1]) {
+    if (time != agent[2].m128_f32[1]) {
         if (*(uint32_t*)&input->collisionQualityInfo->useContinuousPhysics == 0) {
-            a1[2].m128_i32[1] = *(int*)&input->stepInfo.endTime;
-            hkpGskfAgent_processCollisionNoTim(a1, (__int64)bodyA, (__int64)bodyB, (__int64)input, v14, (__int64)output);
+            agent[2].m128_i32[1] = *(int*)&input->stepInfo.endTime;
+            hkpGskfAgent_processCollisionNoTim(agent, (__int64)bodyA, (__int64)bodyB, (__int64)input, pointCount, (__int64)output);
             goto epilogue;
         }
 
@@ -213,52 +213,52 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* bodyA /* src: GUESS (medium
         hkSweptTransformUtil_lerp2((__m128*)((uint64_t)bodyA->motion + 0x40), time, v78);
         hkSweptTransformUtil_lerp2((__m128*)((uint64_t)bodyB->motion + 0x40), input->stepInfo.startTime, transform);
 
-        uint32_t v16 = a1[2].m128_u8[2];
-        hkpShape* v17 = bodyA->shape;
-        uint32_t v18 = a1[2].m128_u8[0];
-        hkpShape* v19 = bodyB->shape;
+        uint32_t packedInfoA = agent[2].m128_u8[2];
+        hkpShape* shapeA = bodyA->shape;
+        uint32_t keyIndexA = agent[2].m128_u8[0];
+        hkpShape* shapeB = bodyB->shape;
 
-        big.i32[1] = a1[2].m128_u8[1];
-        big.i32[3] = v16 >> 4;
-        big.i32[2] = v16 & 0xF;
+        big.i32[1] = agent[2].m128_u8[1];
+        big.i32[3] = packedInfoA >> 4;
+        big.i32[2] = packedInfoA & 0xF;
         big.i64[2] = 0;
-        big.i32[0] = v18;
+        big.i32[0] = keyIndexA;
 
-        (*(void(__fastcall**)(void*, void*, uint64_t, void*))(*(uint64_t*)v17 + 0x78))(
-            v17, ((Struct_140c794c0_a1*)a1)->unk18, v18, &big.bytes[0x20]);
+        (*(void(__fastcall**)(void*, void*, uint64_t, void*))(*(uint64_t*)shapeA + 0x78))(
+            shapeA, ((Struct_140c794c0_a1*)agent)->unk18, keyIndexA, &big.bytes[0x20]);
 
-        (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)v19 + 0x78))(
-            v19, (char*)&((Struct_140c794c0_unk18_el*)(((Struct_140c794c0_a1*)a1)->unk18))[(int64_t)big.i32[0]], big.i32[1], &big.bytes[0xE0]);
+        (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)shapeB + 0x78))(
+            shapeB, (char*)&((Struct_140c794c0_unk18_el*)(((Struct_140c794c0_a1*)agent)->unk18))[(int64_t)big.i32[0]], big.i32[1], &big.bytes[0xE0]);
 
         float tol = *(float*)input->collisionQualityInfo;
-        sub_140cc2fe0((long long*)&b60, (long long*)&b40, tol, &big, &a1[3]);
+        sub_140cc2fe0((long long*)&b60, (long long*)&b40, tol, &big, &agent[3]);
 
         if (big.i32[5] != 0) {
-            hkpGsk_exitAndExportCacheImpl(&big.i32[0], (char*)((Struct_140c794c0_a1*)a1)->unk18);
+            hkpGsk_exitAndExportCacheImpl(&big.i32[0], (char*)((Struct_140c794c0_a1*)agent)->unk18);
         }
     }
 
     {
-        a1[2].m128_i32[1] = *(int*)&input->stepInfo.endTime;
-        __m128* v22 = (__m128*)bodyA->motion;
-        __m128* v23 = (__m128*)bodyB->motion;
+        agent[2].m128_i32[1] = *(int*)&input->stepInfo.endTime;
+        __m128* motionA = (__m128*)bodyA->motion;
+        __m128* motionB = (__m128*)bodyB->motion;
         float f68 = input->stepInfo.deltaTime;
-        float v25 = a1[3].m128_f32[3];
+        float prevSep = agent[3].m128_f32[3];
 
-        float s1 = f68 * v22[5].m128_f32[3];
-        float s2 = f68 * v23[5].m128_f32[3];
+        float s1 = f68 * motionA[5].m128_f32[3];
+        float s2 = f68 * motionB[5].m128_f32[3];
 
-        __m128 d1 = _mm_sub_ps(v22[4], v22[5]);
-        float w1 = (s1 * v22[9].m128_f32[3]) * v22[10].m128_f32[0];
+        __m128 d1 = _mm_sub_ps(motionA[4], motionA[5]);
+        float w1 = (s1 * motionA[9].m128_f32[3]) * motionA[10].m128_f32[0];
 
-        __m128 d2 = _mm_sub_ps(v23[5], v23[4]);
-        hkpCollisionQualityInfo* v29 = input->collisionQualityInfo;
+        __m128 d2 = _mm_sub_ps(motionB[5], motionB[4]);
+        hkpCollisionQualityInfo* qualityInfo = input->collisionQualityInfo;
 
         __m128 v_s1 = _mm_set_ss(s1);
         v_s1 = _mm_shuffle_ps(v_s1, v_s1, 0);
         __m128 p1_vec = _mm_mul_ps(d1, v_s1);
 
-        float w2 = (s2 * v23[9].m128_f32[3]) * v23[10].m128_f32[0];
+        float w2 = (s2 * motionB[9].m128_f32[3]) * motionB[10].m128_f32[0];
         __m128 v_s2 = _mm_set_ss(s2);
         v_s2 = _mm_shuffle_ps(v_s2, v_s2, 0);
         __m128 p2_vec = _mm_mul_ps(d2, v_s2);
@@ -269,131 +269,131 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* bodyA /* src: GUESS (medium
         b40.m[0] = sum_vec;
         b40.m[0].m128_f32[3] = sum_w;
 
-        __m128 v30 = b40.m[0];
-        __m128 prod = _mm_mul_ps(v30, a1[3]);
+        __m128 contactVec = b40.m[0];
+        __m128 prod = _mm_mul_ps(contactVec, agent[3]);
         __m128 shuf1 = _mm_shuffle_ps(prod, prod, 0x55);
         __m128 add1 = _mm_add_ss(shuf1, prod);
         __m128 shuf2 = _mm_shuffle_ps(prod, prod, 0xAA);
         float dot = _mm_cvtss_f32(_mm_add_ss(shuf2, add1));
 
-        float v32 = (v25 - dot) - sum_w;
+        float separation = (prevSep - dot) - sum_w;
 
-        if (v32 <= v29->keepContact || v32 <= a1[2].m128_f32[2] * kFloat_0p5_copy3) {
-            if ((unsigned int)v29->useContinuousPhysics != 0) {
-                float allowedPenetration = a1[2].m128_f32[2];
-                uint64_t v34 = a1[1].m128_u64[0];
-                big.m[8] = v30;
-                big.f32[28] = v32;
+        if (separation <= qualityInfo->keepContact || separation <= agent[2].m128_f32[2] * kFloat_0p5_copy3) {
+            if ((unsigned int)qualityInfo->useContinuousPhysics != 0) {
+                float allowedPenetration = agent[2].m128_f32[2];
+                uint64_t contactMgr = agent[1].m128_u64[0];
+                big.m[8] = contactVec;
+                big.f32[28] = separation;
                 big.i64[2] = 0;
                 big.i64[0] = (__int64)bodyA;
                 big.i64[1] = (__int64)bodyB;
                 big.i64[3] = (__int64)input;
-                big.i64[4] = v34;
+                big.i64[4] = contactMgr;
 
                 float lim1 = _mm_cvtss_f32(_mm_min_ss(
-                    _mm_set_ss(allowedPenetration * v29->minExtraSeparation + v25),
-                    _mm_set_ss(allowedPenetration * v29->minSeparation)));
+                    _mm_set_ss(allowedPenetration * qualityInfo->minExtraSeparation + prevSep),
+                    _mm_set_ss(allowedPenetration * qualityInfo->minSeparation)));
 
-                if (v32 < lim1) {
+                if (separation < lim1) {
                     float lim2 = _mm_cvtss_f32(_mm_min_ss(
-                        _mm_set_ss(allowedPenetration * v29->toiExtraSeparation + v25),
-                        _mm_set_ss(allowedPenetration * v29->toiSeparation)));
-                    havok_processToi(&big, allowedPenetration, lim1, lim2, ((Struct_140c794c0_a1*)a1)->unk18, &a1[3], output);
-                    hkpGskfAgent_processCollisionNoTim(a1, (__int64)bodyA, (__int64)bodyB, (__int64)input, v14, (__int64)output);
+                        _mm_set_ss(allowedPenetration * qualityInfo->toiExtraSeparation + prevSep),
+                        _mm_set_ss(allowedPenetration * qualityInfo->toiSeparation)));
+                    havok_processToi(&big, allowedPenetration, lim1, lim2, ((Struct_140c794c0_a1*)agent)->unk18, &agent[3], output);
+                    hkpGskfAgent_processCollisionNoTim(agent, (__int64)bodyA, (__int64)bodyB, (__int64)input, pointCount, (__int64)output);
                     goto epilogue;
                 }
             }
 
-            if (v32 <= v29->manifoldTimDistance) {
-                hkpGskfAgent_processCollisionNoTim(a1, (__int64)bodyA, (__int64)bodyB, (__int64)input, v14, (__int64)output);
+            if (separation <= qualityInfo->manifoldTimDistance) {
+                hkpGskfAgent_processCollisionNoTim(agent, (__int64)bodyA, (__int64)bodyB, (__int64)input, pointCount, (__int64)output);
                 goto epilogue;
             }
 
-            a1[3].m128_f32[3] = v32;
-            Struct_140c794c0_v35* v35 = (Struct_140c794c0_v35*)bodyB->shape;
-            Struct_140c794c0_v36* v36 = (Struct_140c794c0_v36*)bodyA->shape;
+            agent[3].m128_f32[3] = separation;
+            Struct_140c794c0_v35* shapeBRec = (Struct_140c794c0_v35*)bodyB->shape;
+            Struct_140c794c0_v36* shapeARec = (Struct_140c794c0_v36*)bodyA->shape;
             float v76 = input->tolerance;
-            float v74 = v36->unk20;
-            float v37 = v35->unk20;
-            uint8_t v38 = a1[4].m128_u8[2];
+            float radiusA = shapeARec->unk20;
+            float radiusB = shapeBRec->unk20;
+            uint8_t cachedCountA = agent[4].m128_u8[2];
 
             big.f32[70] = v76;
-            big.f32[68] = v74;
-            big.f32[69] = v37;
-            big.m[16] = a1[3];
-            float sum_r = (v74 + v76) + v37;
+            big.f32[68] = radiusA;
+            big.f32[69] = radiusB;
+            big.m[16] = agent[3];
+            float sum_r = (radiusA + v76) + radiusB;
             big.f32[71] = sum_r * sum_r;
 
-            if (v38 != 0) {
-                char* v81 = (char*)&((Struct_140c794c0_unk44_el*)(((Struct_140c794c0_a1*)a1)->unk44))[(uint64_t)v38];
-                (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)v36 + 0x78))(
-                    v36, v81, a1[4].m128_u8[0], &big);
+            if (cachedCountA != 0) {
+                char* contactSlot = (char*)&((Struct_140c794c0_unk44_el*)(((Struct_140c794c0_a1*)agent)->unk44))[(uint64_t)cachedCountA];
+                (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)shapeARec + 0x78))(
+                    shapeARec, contactSlot, agent[4].m128_u8[0], &big);
 
-                __m128* v39 = (__m128*)bodyA->motion;
-                uint32_t v40 = a1[4].m128_u8[0];
-                __m128 m0 = v39[0];
-                __m128 m1 = v39[1];
-                __m128 m2 = v39[2];
-                __m128 m3 = v39[3];
-                int64_t v45 = (int)v40 - 1;
-                __m128* v46 = &big.m[v45];
+                __m128* rowsA = (__m128*)bodyA->motion;
+                uint32_t pointCountA = agent[4].m128_u8[0];
+                __m128 m0 = rowsA[0];
+                __m128 m1 = rowsA[1];
+                __m128 m2 = rowsA[2];
+                __m128 m3 = rowsA[3];
+                int64_t lastIdxA = (int)pointCountA - 1;
+                __m128* cursorA = &big.m[lastIdxA];
                 do {
-                    __m128 v = *v46;
-                    *v46 = _mm_add_ps(
+                    __m128 v = *cursorA;
+                    *cursorA = _mm_add_ps(
                         _mm_add_ps(
                             _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), m1),
                             _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), m0)),
                         _mm_add_ps(
                             _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), m2),
                             m3));
-                    --v46;
-                    --v45;
-                } while (v45 >= 0);
+                    --cursorA;
+                    --lastIdxA;
+                } while (lastIdxA >= 0);
 
-                __m128* v47 = &big.m[v40];
-                (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)v35 + 0x78))(
-                    v35, (char*)ARRAY_ELEMENT(Struct_140c794c0_v81_el, v81, v40), a1[4].m128_u8[1], v47);
+                __m128* pointsB = &big.m[pointCountA];
+                (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)shapeBRec + 0x78))(
+                    shapeBRec, (char*)ARRAY_ELEMENT(Struct_140c794c0_v81_el, contactSlot, pointCountA), agent[4].m128_u8[1], pointsB);
 
-                __m128* v48 = (__m128*)bodyB->motion;
-                __m128 n0 = v48[0];
-                __m128 n1 = v48[1];
-                __m128 n2 = v48[2];
-                __m128 n3 = v48[3];
-                int64_t v53 = (int)a1[4].m128_u8[1] - 1;
-                __m128* v54 = &v47[v53];
+                __m128* rowsB = (__m128*)bodyB->motion;
+                __m128 n0 = rowsB[0];
+                __m128 n1 = rowsB[1];
+                __m128 n2 = rowsB[2];
+                __m128 n3 = rowsB[3];
+                int64_t lastIdxB = (int)agent[4].m128_u8[1] - 1;
+                __m128* cursorB = &pointsB[lastIdxB];
                 do {
-                    __m128 v = *v54;
-                    *v54 = _mm_add_ps(
+                    __m128 v = *cursorB;
+                    *cursorB = _mm_add_ps(
                         _mm_add_ps(
                             _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), n1),
                             _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), n0)),
                         _mm_add_ps(
                             _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), n2),
                             n3));
-                    --v54;
-                    --v53;
-                } while (v53 >= 0);
+                    --cursorB;
+                    --lastIdxB;
+                } while (lastIdxB >= 0);
             }
 
-            v14 = hkGskManifold_verifyAndGetPoints(((Struct_140c794c0_a1*)a1)->unk40, &big, 0, output, a1[1].m128_i64[0]);
-            if (v14 != 0 && a1[2].m128_i8[3] < 0) {
-                *(uint64_t*)&output->firstFreeContactPoint += (uint64_t)((int64_t)a1[4].m128_u8[2] * -0x30);
-                hkpGskfAgent_processCollisionNoTim(a1, (__int64)bodyA, (__int64)bodyB, (__int64)input, v14, (__int64)output);
+            pointCount = hkGskManifold_verifyAndGetPoints(((Struct_140c794c0_a1*)agent)->unk40, &big, 0, output, agent[1].m128_i64[0]);
+            if (pointCount != 0 && agent[2].m128_i8[3] < 0) {
+                *(uint64_t*)&output->firstFreeContactPoint += (uint64_t)((int64_t)agent[4].m128_u8[2] * -0x30);
+                hkpGskfAgent_processCollisionNoTim(agent, (__int64)bodyA, (__int64)bodyB, (__int64)input, pointCount, (__int64)output);
             }
         } else {
-            a1[3].m128_f32[3] = v32;
-            if (a1[4].m128_u8[2] != 0) {
-                hkGskManifold_cleanup((unsigned char*)&a1[4], (void**)a1[1].m128_u64[0], (uint64_t)output->constraintOwner);
+            agent[3].m128_f32[3] = separation;
+            if (agent[4].m128_u8[2] != 0) {
+                hkGskManifold_cleanup((unsigned char*)&agent[4], (void**)agent[1].m128_u64[0], (uint64_t)output->constraintOwner);
             }
         }
     }
 
 epilogue:
     Struct_140c794c0_tls2* tls2 = (Struct_140c794c0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c794c0_p2* p2 = (Struct_140c794c0_p2*)tls2->unk08;
-    if ((uint64_t)p2 < tls2->unk18) {
-        p2->unk00 = str_Et;
-        p2->unk08 = __rdtsc();
-        tls2->unk08 = (uint64_t)&p2->unk10;
+    Struct_140c794c0_p2* endRec = (Struct_140c794c0_p2*)tls2->unk08;
+    if ((uint64_t)endRec < tls2->unk18) {
+        endRec->unk00 = str_Et;
+        endRec->unk08 = __rdtsc();
+        tls2->unk08 = (uint64_t)&endRec->unk10;
     }
 }

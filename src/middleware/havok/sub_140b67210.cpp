@@ -202,6 +202,7 @@ __forceinline __m128 xform(__m128 v, const char* m) {  // (y*r1 + x*r0) + (z*r2 
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int count) {
     timerMark(str_TtentityBatchRecalcAabb);
     float half = info->tolerance * *(float*)kFloat_0p5_copy3;
@@ -263,12 +264,12 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
                 Struct_140b67210_motion* motion = (Struct_140b67210_motion*)*(char**)f.interp;
                 __m128 m80 = *(__m128*)motion->unk80;
                 __m128 c = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(L(kVec4_1_copy2), k13), mx), _mm_mul_ps(mn, k13));
-                __m128 p1 = xform(c, f.interp + 0x160);
-                __m128 p0 = xform(p1, f.interp + 0x120);
-                __m128 lo = _mm_min_ps(c, p0);
-                __m128 hi = _mm_max_ps(c, p0);
+                __m128 midPt = xform(c, f.interp + 0x160);
+                __m128 basePt = xform(midPt, f.interp + 0x120);
+                __m128 lo = _mm_min_ps(c, basePt);
+                __m128 hi = _mm_max_ps(c, basePt);
                 if (steps > 0) {
-                    __m128 dp = _mm_sub_ps(p1, m80);
+                    __m128 dp = _mm_sub_ps(midPt, m80);
                     const Struct_140b67210_m* m = (Struct_140b67210_m*)(f.interp + 0x10);
                     for (long long i = steps; i; --i) {
                         __m128 r3 = *(const __m128*)m->unk30;

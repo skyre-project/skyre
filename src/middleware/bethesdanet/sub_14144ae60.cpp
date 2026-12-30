@@ -6,23 +6,23 @@ extern "C" void std_Destroy_range_64ee0(void* first, void* last, void* self);  /
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_14144ae60(void** a1) {
-    if (a1[0] == a1[1]) {
-        bnet_FixedVector_Destroy_Inline_4b070(a1);
+extern "C" void sub_14144ae60(void** items /* src: GUESS (medium) */) {
+    if (items[0] == items[1]) {
+        bnet_FixedVector_Destroy_Inline_4b070(items);
     } else {
-        std_Destroy_range_64ee0(a1[0], a1[1], a1);
-        a1[1] = a1[0];
+        std_Destroy_range_64ee0(items[0], items[1], items);
+        items[1] = items[0];
     }
-    a1[3] = 0;
-    if (a1[0]) {
-        std_Destroy_range_64ee0(a1[0], a1[1], a1);
+    items[3] = 0;
+    if (items[0]) {
+        std_Destroy_range_64ee0(items[0], items[1], items);
         if (g_bnet_ModDetails_dtor_pItem) {
             void (*f)(void*) = g_bnet_ModDetails_dtor_ptr;
             if (f)
-                f(a1[0]);
+                f(items[0]);
         }
-        a1[0] = 0;
-        a1[1] = 0;
-        a1[2] = 0;
+        items[0] = 0;
+        items[1] = 0;
+        items[2] = 0;
     }
 }

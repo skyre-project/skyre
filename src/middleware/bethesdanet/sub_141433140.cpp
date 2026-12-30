@@ -113,6 +113,7 @@ struct ScopedTaskPtr {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) */) {
     {
         SRWLockGuard guard((void*)&self->unk190);
@@ -128,22 +129,22 @@ extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) *
 
     ((LockFn)bnet_TaskList_TakeNewTasks_Thunk)(self);
 
-    uintptr_t* v4 = (uintptr_t*)self->unk20;
+    uintptr_t* firstStep = (uintptr_t*)self->unk20;
     uintptr_t* currentStep = (uintptr_t*)self->unk28;
-    uintptr_t* firstSlot = v4;
+    uintptr_t* firstSlot = firstStep;
     uintptr_t* lastSlot;
-    if (v4 == currentStep) {
+    if (firstStep == currentStep) {
         firstSlot = (uintptr_t*)&self->unk40;
         lastSlot = (uintptr_t*)((uintptr_t)self + ((*(uintptr_t*)&self->unk38 + 4) << 4));
     } else {
-        lastSlot = (uintptr_t*)((char*)v4 + (*(uintptr_t*)&self->unk38 << 4));
+        lastSlot = (uintptr_t*)((char*)firstStep + (*(uintptr_t*)&self->unk38 << 4));
     }
 
     if (firstSlot != lastSlot) {
-        if (v4 == currentStep) {
-            v4 = (uintptr_t*)&self->unk40;
+        if (firstStep == currentStep) {
+            firstStep = (uintptr_t*)&self->unk40;
         }
-        Struct_141433140_v8* step = (Struct_141433140_v8*)*v4;
+        Struct_141433140_v8* step = (Struct_141433140_v8*)*firstStep;
         if (!(*(uint8_t (**)(uintptr_t))(*(uintptr_t*)step + 0x30))((uintptr_t)step)) {
             if (step->unk10 == 0) {
                 (*(void (**)(uintptr_t))(*(uintptr_t*)step + 0x10))((uintptr_t)step);
@@ -183,10 +184,10 @@ extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) *
 
         uintptr_t obj198 = *(uintptr_t*)((uintptr_t)self + 0x198);
         *(uintptr_t*)((uintptr_t)self + 0x140) = (*(uintptr_t (**)(uintptr_t))(*(uintptr_t*)obj198 + 0x10))(obj198);
-        uintptr_t v14 = *(uintptr_t*)((uintptr_t)self + 0x198);
+        uintptr_t pendingTask = *(uintptr_t*)((uintptr_t)self + 0x198);
         *(uintptr_t*)((uintptr_t)self + 0x198) = 0;
 
-        ScopedTaskPtr task(v14, &bnet_DeleteObject_09e30);
+        ScopedTaskPtr task(pendingTask, &bnet_DeleteObject_09e30);
         Struct_1412dd9e0* stateTable = (Struct_1412dd9e0*)*(uintptr_t*)&self->unk1A8;
         if (stateTable) {
             void* cs1 = &(*(unsigned char*)&stateTable->unk10);

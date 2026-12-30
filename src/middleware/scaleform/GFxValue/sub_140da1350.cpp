@@ -17,30 +17,30 @@ extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, int c, int d);  /
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void GASMatrixObject_SetMatrix(char* self, char* environment, float* matrix);  // 140da38b0
 
-extern "C" void sub_140da1350(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0xF)) {
-        GASFnCall_ThisPtrError((char*)a1, "Matrix", 0, 0);
+extern "C" void sub_140da1350(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0xF)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Matrix", 0, 0);
         return;
     }
 
-    char* p = (char*)a1->ThisPtr;
+    char* p = (char*)fnCall->ThisPtr;
     char* self = p ? (p - 0x20) : nullptr;
-    if (self && a1->NArgs > 1) {
+    if (self && fnCall->NArgs > 1) {
         float mat[6];
         GFxMatrix2D_SetIdentity((unsigned long long*)mat);
 
-        float w = GASValue_ToNumber(GASFnCall_Arg(a1, 0), (char*)a1->Env);
-        float h = GASValue_ToNumber(GASFnCall_Arg(a1, 1), (char*)a1->Env);
+        float w = GASValue_ToNumber(GASFnCall_Arg(fnCall, 0), (char*)fnCall->Env);
+        float h = GASValue_ToNumber(GASFnCall_Arg(fnCall, 1), (char*)fnCall->Env);
         float tx = w * 0.5f;
         float r = 0.0f;
         float ty = h * 0.5f;
 
-        if (a1->NArgs > 2) {
-            r = GASValue_ToNumber(GASFnCall_Arg(a1, 2), (char*)a1->Env);
-            if (a1->NArgs > 3) {
-                tx += (float)GASValue_ToNumber(GASFnCall_Arg(a1, 3), (char*)a1->Env);
-                if (a1->NArgs > 4) {
-                    ty += (float)GASValue_ToNumber(GASFnCall_Arg(a1, 4), (char*)a1->Env);
+        if (fnCall->NArgs > 2) {
+            r = GASValue_ToNumber(GASFnCall_Arg(fnCall, 2), (char*)fnCall->Env);
+            if (fnCall->NArgs > 3) {
+                tx += (float)GASValue_ToNumber(GASFnCall_Arg(fnCall, 3), (char*)fnCall->Env);
+                if (fnCall->NArgs > 4) {
+                    ty += (float)GASValue_ToNumber(GASFnCall_Arg(fnCall, 4), (char*)fnCall->Env);
                 }
             }
         }
@@ -60,7 +60,7 @@ extern "C" void sub_140da1350(GASFnCall* a1) {
 
         GMatrix2D_Append(mat, rot);
 
-        char* env = (char*)a1->Env;
+        char* env = (char*)fnCall->Env;
         mat[0] *= sx;
         mat[1] *= sx;
         mat[3] *= sy;

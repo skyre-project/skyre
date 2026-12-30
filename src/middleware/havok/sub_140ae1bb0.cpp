@@ -13,6 +13,7 @@ extern "C" void hkbBehaviorGraphStringData_dtor_e0370(void*, long long, void*, v
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140ae1bb0(hkbBehaviorGraphStringData* self, long long flags, hkReferencedObject* referencedObject, hkpSimulationIsland* simulationIsland) {
     char savedFlags = flags;
     hkbBehaviorGraphStringData_dtor_e0370(self, flags, referencedObject, simulationIsland);
@@ -23,9 +24,9 @@ extern "C" void* sub_140ae1bb0(hkbBehaviorGraphStringData* self, long long flags
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v7 = (memSizeAndFlags == 0xFFFF) ? 0x50u : (unsigned int)memSizeAndFlags;
+    unsigned int allocSize = (memSizeAndFlags == 0xFFFF) ? 0x50u : (unsigned int)memSizeAndFlags;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v7);
+    obj->blockFree(self, allocSize);
     return self;
 }

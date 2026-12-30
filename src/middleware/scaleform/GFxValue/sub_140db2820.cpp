@@ -24,6 +24,7 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b);  // 140d0dd80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140db2820(GASFnCall* self) {
     if (!GASFnCall_CheckThisPtr(self, 8))
         return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)self, "String");
@@ -33,8 +34,8 @@ extern "C" long long sub_140db2820(GASFnCall* self) {
         GASValue_DropRefs(rbx);
     rbx->T = 5;
     char* p = rdi ? (char*)&rdi->unk48 : (char*)0x68;
-    Struct_140db2820_v5* v5 = (Struct_140db2820_v5*)*(long long*)p;
-    rbx->unk08 = v5;
-    ++v5->unk10;
+    Struct_140db2820_v5* stringNode = (Struct_140db2820_v5*)*(long long*)p;
+    rbx->unk08 = stringNode;
+    ++stringNode->unk10;
     return (long long)p;
 }

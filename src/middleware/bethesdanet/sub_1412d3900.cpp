@@ -58,22 +58,22 @@ struct Cb {
 };
 }
 
-extern "C" long long sub_1412d3900(unsigned long long a1, int a2, Struct_1412d3900_a3* a3) {
-    long long result = (long long)BSPlatform_BSAsyncRequestMap_Find(a1);
+extern "C" long long sub_1412d3900(unsigned long long requestId /* src: GUESS (medium) */, int status /* src: GUESS (medium) */, Struct_1412d3900_a3* uploadTask /* src: GUESS (medium) */) {
+    long long result = (long long)BSPlatform_BSAsyncRequestMap_Find(requestId);
     if (result) {
         Struct_1412d3900_p* p = (Struct_1412d3900_p*)__RTDynamicCast((void*)result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
         if (p) {
             char* obj = p->unk80;
             if (obj) {
-                unsigned long long key = a1;
-                int code = a2;
+                unsigned long long key = requestId;
+                int code = status;
                 (*(void (**)(void*, int*, unsigned long long*))(*(char**)obj + 0x10))(obj, &code, &key);
             }
         }
-        BSPlatform_BSAsyncRequestMap_Remove(a1);
+        BSPlatform_BSAsyncRequestMap_Remove(requestId);
     }
-    if (a2) {
-        char* b = a3->unk08;
+    if (status) {
+        char* b = uploadTask->unk08;
         if (b) {
             Inner in;
             Cb cb;
@@ -97,7 +97,7 @@ extern "C" long long sub_1412d3900(unsigned long long a1, int a2, Struct_1412d39
                 cb.fn(cb.obj);
         }
     }
-    if (a3)
-        return (long long)sub_1412d2400((char*)a3, 1);
+    if (uploadTask)
+        return (long long)sub_1412d2400((char*)uploadTask, 1);
     return result;
 }

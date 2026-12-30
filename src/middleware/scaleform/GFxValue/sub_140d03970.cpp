@@ -5,8 +5,8 @@
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_1417ed6a8;
 
-extern "C" bool sub_140d03970(const float* a1) {
+extern "C" bool sub_140d03970(const float* matrix /* src: GUESS (high) */) {
     float minVal = kFloat_NegMax;
     float maxVal = kFloat_Max;
-    return a1[0] >= minVal && a1[0] <= maxVal && a1[1] >= minVal && a1[1] <= maxVal && a1[2] >= minVal && a1[2] <= maxVal && a1[3] >= minVal && a1[3] <= maxVal && a1[4] >= minVal && a1[4] <= maxVal && a1[5] >= minVal && a1[5] <= maxVal;
+    return matrix[0] >= minVal && matrix[0] <= maxVal && matrix[1] >= minVal && matrix[1] <= maxVal && matrix[2] >= minVal && matrix[2] <= maxVal && matrix[3] >= minVal && matrix[3] <= maxVal && matrix[4] >= minVal && matrix[4] <= maxVal && matrix[5] >= minVal && matrix[5] <= maxVal;
 }

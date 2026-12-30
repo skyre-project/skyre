@@ -24,13 +24,13 @@ extern "C" __declspec(dllimport) void DeleteCriticalSection(void* cs);
 extern "C" void* DAT_14325bb10;
 extern "C" char DAT_1419c0310[];
 
-extern "C" void** sub_140abef20(hkMemoryTracker* a1) {
-    DeleteCriticalSection(((Struct_140abef20_a1*)a1)->unkD0);
-    hkCachedHashMap_dtor_beef0(((Struct_140abef20_a1*)a1)->unkB0);
-    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140abef20_a1*)a1)->unkA0, (Alloc140aa66b0*)hkDefaultMemoryTrackerAllocator_s_allocator);
-    hkFreeList_freeAllMemory(((Struct_140abef20_a1*)a1)->unk30);
-    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140abef20_a1*)a1)->unk20, (Alloc140aa66b0*)hkDefaultMemoryTrackerAllocator_s_allocator);
-    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140abef20_a1*)a1)->unk10, (Alloc140aa66b0*)hkDefaultMemoryTrackerAllocator_s_allocator);
-    *(void**)a1 = hkMemoryTracker_vftable;
+extern "C" void** sub_140abef20(hkMemoryTracker* self /* src: GUESS (high) */) {
+    DeleteCriticalSection(((Struct_140abef20_a1*)self)->unkD0);
+    hkCachedHashMap_dtor_beef0(((Struct_140abef20_a1*)self)->unkB0);
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140abef20_a1*)self)->unkA0, (Alloc140aa66b0*)hkDefaultMemoryTrackerAllocator_s_allocator);
+    hkFreeList_freeAllMemory(((Struct_140abef20_a1*)self)->unk30);
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140abef20_a1*)self)->unk20, (Alloc140aa66b0*)hkDefaultMemoryTrackerAllocator_s_allocator);
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140abef20_a1*)self)->unk10, (Alloc140aa66b0*)hkDefaultMemoryTrackerAllocator_s_allocator);
+    *(void**)self = hkMemoryTracker_vftable;
     return (void**)hkMemoryTracker_vftable;
 }

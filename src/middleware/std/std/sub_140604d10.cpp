@@ -53,6 +53,7 @@ static_assert(sizeof(Struct_140604d10_s) == 0x40, "Struct_140604d10_s layout");
 struct Rec;
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" char DAT_141904bb0[];
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140604d10(Struct_140604d10_self* self, Struct_140604d10_src* src) {
     self->unk00 = std_Func_impl_no_alloc_lambda_ff9fd72b76d084838a2f7283e5859cbe_void_BSPlatform_BNetResult_unsigned_int64_BSPla;
     Struct_140604d10_dst* dst = (Struct_140604d10_dst*)&self->unk08;
@@ -61,16 +62,16 @@ extern "C" void* sub_140604d10(Struct_140604d10_self* self, Struct_140604d10_src
     Struct_140604d10_d* d = (Struct_140604d10_d*)&dst->unk30;
     d->unk38 = 0;
     Struct_140604d10_s* s = (Struct_140604d10_s*)&src->unk30;
-    void* v7 = s->unk38;
-    if (v7) {
-        if (v7 != (void*)s) {
-            d->unk38 = v7;
+    void* heldFn = s->unk38;
+    if (heldFn) {
+        if (heldFn != (void*)s) {
+            d->unk38 = heldFn;
             goto done;
         }
-        d->unk38 = (*(void* (**)(void*, void*))(*(char**)v7 + 8))(v7, d);
-        void* v9 = s->unk38;
-        if (v9) {
-            (*(void (**)(void*, bool))(*(char**)v9 + 0x20))(v9, v9 != (void*)s);
+        d->unk38 = (*(void* (**)(void*, void*))(*(char**)heldFn + 8))(heldFn, d);
+        void* releaseRef = s->unk38;
+        if (releaseRef) {
+            (*(void (**)(void*, bool))(*(char**)releaseRef + 0x20))(releaseRef, releaseRef != (void*)s);
         done:
             s->unk38 = 0;
         }

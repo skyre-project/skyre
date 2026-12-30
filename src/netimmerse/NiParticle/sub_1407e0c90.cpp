@@ -165,11 +165,11 @@ extern "C" int sub_1407e0c90(float* scale /* src: GUESS (high) */, Struct_1407e0
     }
     if (cross) {
         // cross product of the other two columns (retail order)
-        float a3 = obj->unk54, a6 = obj->unk60, a0 = obj->unk48;  // src: GUESS (low)
+        float a3 = obj->unk54, a6 = obj->unk60, firstX = obj->unk48;  // src: GUESS (low)
         float a5 = obj->unk5C, a2f = obj->unk50, a8 = obj->unk68;  // src: GUESS (low)
         x = a6 * a5 - a3 * a8;
-        z = a3 * a2f - a0 * a5;
-        y = a0 * a8 - a6 * a2f;
+        z = a3 * a2f - firstX * a5;
+        y = firstX * a8 - a6 * a2f;
     }
     float s = *scale;  // src: GUESS (medium)
     obj->unkF4 |= 0x2000u;

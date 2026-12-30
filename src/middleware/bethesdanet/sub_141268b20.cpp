@@ -15,12 +15,12 @@ struct BlockGuard {
 };
 }
 
-extern "C" void* sub_141268b20(void* a1, char* i, char* end, void* a4) {
+extern "C" void* sub_141268b20(void* owner /* src: GUESS (low) */, char* i, char* end, void* destBegin /* src: GUESS (low) */) {
     BlockGuard g;
-    g.a = a4;
-    g.b = a4;
-    g.c = a1;
-    char* dst = (char*)a4;
+    g.a = destBegin;
+    g.b = destBegin;
+    g.c = owner;
+    char* dst = (char*)destBegin;
     if (i != end) {
         do {
             FullObj_ctor(dst, i);

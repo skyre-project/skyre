@@ -30,7 +30,7 @@ extern "C" GFxScale9GridInfo* GFxCharacter_CreateScale9Grid(char* self, float pi
 extern "C" void GFxScale9GridInfo_Compute(void* self);  // 140dedb80
 extern "C" float* GFxScale9GridInfo_AdjustBounds(void* self, float* result, float* rect);  // 140deda30
 extern "C" bool sub_140d313e0(char* self, float a2, float a3);
-extern "C" bool GFxShapeBase_PointInShape_GFxPathData(char* a1, void* a2, void* a3, float a4, float a5);  // 140e22050
+extern "C" bool GFxShapeBase_PointInShape_GFxPathData(char* shape, void* pathsIterator, void* transform, float pointX, float pointY);  // 140e22050
 extern "C" void sub_140d37710(char* a, float b, float c, char* d);
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 
@@ -46,26 +46,27 @@ struct HitTestCtx {
 };
 }
 
-extern "C" bool sub_140e21180(Struct_140e21180_a1* a1, float* a2, bool a3, char* a4) {
-    GFxScale9GridInfo* v4 = nullptr;
-    if (a4 && (a4[0x96] & 1) != 0) {
-        v4 = GFxCharacter_CreateScale9Grid(a4, kFloat_1_copy10);
-        if (v4)
-            GFxScale9GridInfo_Compute(v4);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140e21180(Struct_140e21180_a1* shape /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, bool testShape /* src: GUESS (medium) */, char* instance /* src: GUESS (medium) */) {
+    GFxScale9GridInfo* gridRect = nullptr;
+    if (instance && (instance[0x96] & 1) != 0) {
+        gridRect = GFxCharacter_CreateScale9Grid(instance, kFloat_1_copy10);
+        if (gridRect)
+            GFxScale9GridInfo_Compute(gridRect);
     }
 
     float bounds[4];
-    float x1 = a1->unk08;
-    float y1 = a1->unk0C;
-    float x2 = a1->unk10;
-    float y2 = a1->unk14;
+    float x1 = shape->unk08;
+    float y1 = shape->unk0C;
+    float x2 = shape->unk10;
+    float y2 = shape->unk14;
     bounds[0] = x1;
     bounds[1] = y1;
     bounds[2] = x2;
     bounds[3] = y2;
 
-    if ((((char*)a1)[0x38] & 0x10) == 0) {
-        (*(void (**)(char*, float*))(*(char**)a1 + 0x28))((char*)a1, bounds);
+    if ((((char*)shape)[0x38] & 0x10) == 0) {
+        (*(void (**)(char*, float*))(*(char**)shape + 0x28))((char*)shape, bounds);
         y2 = bounds[3];
         x2 = bounds[2];
         y1 = bounds[1];
@@ -73,8 +74,8 @@ extern "C" bool sub_140e21180(Struct_140e21180_a1* a1, float* a2, bool a3, char*
     }
 
     float tmp[4];
-    if (v4) {
-        float* r = GFxScale9GridInfo_AdjustBounds(v4, tmp, bounds);
+    if (gridRect) {
+        float* r = GFxScale9GridInfo_AdjustBounds(gridRect, tmp, bounds);
         y2 = r[3];
         x2 = r[2];
         y1 = r[1];
@@ -86,25 +87,25 @@ extern "C" bool sub_140e21180(Struct_140e21180_a1* a1, float* a2, bool a3, char*
     }
 
     bool res;
-    float px = a2[0];
+    float px = point[0];
     float py;
-    if (x2 < px || px < x1 || (py = a2[1], y2 < py) || py < y1) {
+    if (x2 < px || px < x1 || (py = point[1], y2 < py) || py < y1) {
         res = false;
-    } else if (!a3) {
+    } else if (!testShape) {
         res = true;
-    } else if (a4 && !v4 && sub_140d313e0(a4, px, py)) {
-        res = ((unsigned char)a4[0x96] >> 3) & 1;
+    } else if (instance && !gridRect && sub_140d313e0(instance, px, py)) {
+        res = ((unsigned char)instance[0x96] >> 3) & 1;
     } else {
         HitTestCtx ctx;
-        bool hasFlag2 = (((char*)a1)[0x38] & 2) != 0;
-        uint64_t q58 = a1->unk58;
-        __m128i o58 = _mm_loadu_si128((const __m128i*)&a1->unk58);
+        bool hasFlag2 = (((char*)shape)[0x38] & 2) != 0;
+        uint64_t q58 = shape->unk58;
+        __m128i o58 = _mm_loadu_si128((const __m128i*)&shape->unk58);
         ctx.f08 = q58;
-        double d68 = a1->unk68;
-        int i60 = a1->unk60;
+        double d68 = shape->unk68;
+        int i60 = shape->unk60;
         _mm_storeu_si128(&ctx.f10, o58);
         ctx.f2c = i60;
-        ctx.self = a1;
+        ctx.self = shape;
         ctx.f20 = d68;
         ctx.f28 = 0;
         if (hasFlag2)
@@ -112,13 +113,13 @@ extern "C" bool sub_140e21180(Struct_140e21180_a1* a1, float* a2, bool a3, char*
         else
             ctx.f30 = 1.0f;
 
-        bool hit = GFxShapeBase_PointInShape_GFxPathData((char*)a1, &ctx, v4, a2[0], a2[1]);
+        bool hit = GFxShapeBase_PointInShape_GFxPathData((char*)shape, &ctx, gridRect, point[0], point[1]);
         res = hit;
-        if (a4)
-            sub_140d37710(a4, a2[0], a2[1], (char*)(uintptr_t)hit);
+        if (instance)
+            sub_140d37710(instance, point[0], point[1], (char*)(uintptr_t)hit);
     }
 
-    if (v4)
-        GRefCountNTSImpl_Release(v4);
+    if (gridRect)
+        GRefCountNTSImpl_Release(gridRect);
     return res;
 }

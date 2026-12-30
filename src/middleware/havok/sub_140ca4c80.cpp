@@ -22,14 +22,14 @@ static_assert(sizeof(Struct_140ca4c80_a1) == 0x30, "Struct_140ca4c80_a1 layout")
 extern "C" long long hkxNode_findDescendantByName(void* a, void* b);  // 140ca2cb0
 extern "C" unsigned int hkString_strCasecmp(void* a, void* b);  // 140aa5930
 
-extern "C" long long sub_140ca4c80(Struct_140ca4c80_a1* self /* src: GUESS (medium) */, void* a2) {
-    if (!a2)
+extern "C" long long sub_140ca4c80(Struct_140ca4c80_a1* self /* src: GUESS (medium) */, void* nameKey /* src: GUESS (medium) */) {
+    if (!nameKey)
         return 0;
     Struct_140ca4c80_v4* unk28 = (Struct_140ca4c80_v4*)self->unk28;
     if (!unk28)
         return 0;
     unsigned long long rootName = unk28->unk20 & ~1ULL;
-    if (!rootName || hkString_strCasecmp((void*)rootName, a2))
-        return hkxNode_findDescendantByName(self->unk28, a2);
+    if (!rootName || hkString_strCasecmp((void*)rootName, nameKey))
+        return hkxNode_findDescendantByName(self->unk28, nameKey);
     return (long long)self->unk28;
 }

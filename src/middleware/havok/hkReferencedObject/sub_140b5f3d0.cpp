@@ -289,20 +289,20 @@ extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkArrayUtil_reduce(void** al, long long* arr, int es, void* buf, unsigned cap);  // 140aa3820
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" void sub_140b58be0(char* a);
 extern "C" void sub_140b58c20(char* a);
 extern "C" int sub_140b621e0(void* a, unsigned int b);
 extern "C" void sub_140b62200(char* a, char* b);
 extern "C" void sub_140b62230(char* a, char* b);
-extern "C" char* hkpSimulationIsland_ctor(hkpSimulationIsland* a1, char* world);  // 140b7ba70
-extern "C" bool hkpSimulationIsland_isFullyConnected_7be60(hkpSimulationIsland* self, char* a2);  // 140b7be60
+extern "C" char* hkpSimulationIsland_ctor(hkpSimulationIsland* self, char* world);  // 140b7ba70
+extern "C" bool hkpSimulationIsland_isFullyConnected_7be60(hkpSimulationIsland* self, char* unionFind);  // 140b7be60
 extern "C" void hkAgentNnMachine_InternalDeallocateEntry(void* a, uint64_t b);  // 140c06de0
 extern "C" Struct_140c056d0* hkAgentNnMachine_CopyAndRelinkAgentEntry(char* a, char* b);  // 140c06f60
 extern "C" void hkUnionFind_ctor(void* a, void* b, unsigned int c);  // 140c12570
 extern "C" void hkUnionFind_assignGroups(long long** a, long long* out);  // 140c126f0
-extern "C" void hkUnionFind_reindex(char* p1, long long* p2, int n, long long* p4);  // 140c12900
+extern "C" void hkUnionFind_reindex(char* indexList, long long* permMap, int n, long long* outArr);  // 140c12900
 extern "C" int hkUnionFind_moveBiggestGroupToIndexZero(void* a, void* b);  // 140c12aa0
 
 namespace {

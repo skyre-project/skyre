@@ -18,19 +18,20 @@ struct Struct_1411607f0_output_el {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411607f0(void* mediator /* src: GUESS (medium) */, int startIdx /* src: GUESS (medium) */, int endIdx /* src: GUESS (medium) */, char* output /* src: GUESS (medium) */) {
     int position = startIdx;
     char* i = (char*)&((Struct_1411607f0_output_el_b*)output)[(long long)startIdx];
     while (position < endIdx) {
         _mm_prefetch((char*)&((Struct_1411607f0_output_el*)i)->unk80[0], 0);
         unsigned long long primitiveId = (*(unsigned long long (**)(void*, int))(*(char**)mediator + 0x20))(mediator, position);
-        __m128i v9;
+        __m128i primBounds;
         __m128i maxCorner;
-        (*(void (**)(void*, unsigned long long, __m128i*))(*(char**)mediator + 0x28))(mediator, primitiveId, &v9);
-        ((unsigned*)&v9)[2] = primitiveId;
+        (*(void (**)(void*, unsigned long long, __m128i*))(*(char**)mediator + 0x28))(mediator, primitiveId, &primBounds);
+        ((unsigned*)&primBounds)[2] = primitiveId;
         i += 0x20;
         ++position;
-        _mm_store_si128((__m128i*)(i - 0x20), v9);
+        _mm_store_si128((__m128i*)(i - 0x20), primBounds);
         ((unsigned*)&maxCorner)[1] = primitiveId >> 32;
         _mm_store_si128((__m128i*)(i - 0x10), maxCorner);
     }

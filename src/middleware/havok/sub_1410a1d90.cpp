@@ -58,17 +58,17 @@ struct Scratch {
 static_assert(offsetof(Scratch, arr) == 0x28 && offsetof(Scratch, count) == 0x44 && sizeof(Scratch) == 0x50, "Scratch");
 }
 
-extern "C" __int64 sub_1410a1d90(Struct_1410a1d90_a1* a1, unsigned int* a2) {
+extern "C" __int64 sub_1410a1d90(Struct_1410a1d90_a1* jobSetup /* src: GUESS (low) */, unsigned int* threadIdIn /* src: GUESS (low) */) {
     TagScope tag(0x2f);
     Scratch s;
-    a1->unk20 = *a2;
+    jobSetup->unk20 = *threadIdIn;
     HavokWorkerThreadInfo_ctor(s.arr);
-    s.arr[0] = a1->unk10;
+    s.arr[0] = jobSetup->unk10;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkCpuJobThreadPool* m = (hkCpuJobThreadPool*)obj->blockAlloc(0x340);
     m->memSizeAndFlags = 0x340;
-    a1->unk30 = m->ctor((char*)s.arr);
+    jobSetup->unk30 = m->ctor((char*)s.arr);
     hkJobQueueHwSetup_ctor(&s.a);
     s.c = 0x14;
     s.a = 1;
@@ -78,9 +78,9 @@ extern "C" __int64 sub_1410a1d90(Struct_1410a1d90_a1* a1, unsigned int* a2) {
     void* n = obj->blockAlloc(0x420);
     if (n)
         n = hkJobQueue_ctor(n, &s.a);
-    a1->unk28 = n;
+    jobSetup->unk28 = n;
     RegisterPhysicsJobs(n);
-    hkbBehaviorJobQueueUtils_registerWithJobQueue(a1->unk28);
+    hkbBehaviorJobQueueUtils_registerWithJobQueue(jobSetup->unk28);
     __int64 result = hkJobQueueHwSetup_dtor(&s.a);
     s.zero = 0;
     if (s.count >= 0) {

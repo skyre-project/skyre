@@ -46,34 +46,35 @@ extern "C" char DAT_141af6e30[];
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void* sub_1413627d0(void* self, void* a2, void* mediaIds /* src: GUESS (medium) */, const wchar_t* src /* src: GUESS (medium) */) {
-    void* v17[506];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413627d0(void* self, void* sharedSession /* src: GUESS (medium) */, void* mediaIds /* src: GUESS (medium) */, const wchar_t* src /* src: GUESS (medium) */) {
+    void* urlBuffer[506];
     void* urlStorage[5];
     unsigned long long copy[2];
     volatile int st;
-    void** A2 = (void**)a2;
+    void** A2 = (void**)sharedSession;
     Struct_1413627d0_A3* A3 = (Struct_1413627d0_A3*)mediaIds;
 
     st = 0;
     urlStorage[2] = (void*)0xFFFFFFFFFFFFFFFEull;
     urlStorage[3] = self;
-    urlStorage[4] = a2;
+    urlStorage[4] = sharedSession;
     void* rbx = ((void**)mediaIds)[0];
-    char* r15 = bnet_Url_ctor((char*)v17, str_ugcmodsV2Collection_4);
+    char* r15 = bnet_Url_ctor((char*)urlBuffer, str_ugcmodsV2Collection_4);
     st = 1;
-    bnet_Url_AppendPath((char*)v17, (const char*)rbx);
-    bnet_Url_AppendPath((char*)v17, str_mediaOrder);
+    bnet_Url_AppendPath((char*)urlBuffer, (const char*)rbx);
+    bnet_Url_AppendPath((char*)urlBuffer, str_mediaOrder);
     Struct_1413627d0_R15* R15 = (Struct_1413627d0_R15*)r15;
     void* r8 = ((void**)R15)[0];
     if (((void**)R15)[2] == ((void**)R15)[0])
         r8 = &R15->unk20;
     bnet_Mods_SetOrderRequest_SetOrderRequest_Base(self, 10, r8, 2, src, false, false);
-    if (v17[0]) {
+    if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            g_bnet_ModDetails_dtor_ptr(v17[0]);
-        v17[0] = 0;
-        v17[1] = 0;
-        v17[2] = 0;
+            g_bnet_ModDetails_dtor_ptr(urlBuffer[0]);
+        urlBuffer[0] = 0;
+        urlBuffer[1] = 0;
+        urlBuffer[2] = 0;
     }
     *(char**)self = DAT_141af6e30;
     bnet_Request_AddStandardHeaders(self);
@@ -88,18 +89,18 @@ extern "C" void* sub_1413627d0(void* self, void* a2, void* mediaIds /* src: GUES
     copy[1] = (unsigned long long)rc;
     bnet_Request_AddSessionToken(self, copy, false);
     void* pathEnd = ((void**)A3)[4];
-    void* v12 = ((void**)A3)[1];
-    if (v12 == ((void**)A3)[2])
-        v12 = &A3->unk28;
-    urlStorage[0] = v12;
+    void* mediaBegin = ((void**)A3)[1];
+    if (mediaBegin == ((void**)A3)[2])
+        mediaBegin = &A3->unk28;
+    urlStorage[0] = mediaBegin;
     urlStorage[1] = pathEnd;
     bnet_SetMediaOrderRequest_WriteBody(self, urlStorage);
-    volatile long* v13 = (volatile long*)A2[1];
-    if (v13) {
-        if (_InterlockedExchangeAdd(v13 + 2, -1) == 1) {
-            (*(void (**)(void*))(*(char**)v13))((void*)v13);
-            if (_InterlockedExchangeAdd(v13 + 3, -1) == 1)
-                (*(void (**)(void*))(*(char**)v13 + 8))((void*)v13);
+    volatile long* controlBlock = (volatile long*)A2[1];
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
+            (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);
+            if (_InterlockedExchangeAdd(controlBlock + 3, -1) == 1)
+                (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
         }
     }
     return self;

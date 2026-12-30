@@ -16,14 +16,14 @@ __forceinline float mins_(float a, float b) { return a < b ? a : b; }
 __forceinline float maxs_(float a, float b) { return a < b ? b : a; }
 }
 
-extern "C" float* sub_140d60840(GFxSprite* self, float* a2, float* transform) {
+extern "C" float* sub_140d60840(GFxSprite* self, float* bounds /* src: GUESS (medium) */, float* transform) {
     float rect[4];
     float destination[4];
     float childMatrix[6];
     unsigned long long index = 0;
     unsigned long long unk130 = self->DisplayList_DisplayObjectArray_Size;
-    *(unsigned long long*)a2 = 0;
-    *((unsigned long long*)a2 + 1) = 0;
+    *(unsigned long long*)bounds = 0;
+    *((unsigned long long*)bounds + 1) = 0;
     memset(rect, 0, sizeof(rect));
     GFxMatrix2D_SetIdentity(childMatrix);
     if (unk130) {
@@ -47,19 +47,19 @@ extern "C" float* sub_140d60840(GFxSprite* self, float* a2, float* transform) {
                 rect[2] = childRight;
                 rect[3] = childBottom;
                 if (rect[0] < childRight && childTop < childBottom) {
-                    float boundsRight = a2[2];
-                    if (a2[0] >= boundsRight || a2[1] >= a2[3]) {
-                        a2[2] = childRight;
-                        a2[3] = childBottom;
+                    float boundsRight = bounds[2];
+                    if (bounds[0] >= boundsRight || bounds[1] >= bounds[3]) {
+                        bounds[2] = childRight;
+                        bounds[3] = childBottom;
                     } else {
-                        childTop = mins_(childTop, a2[1]);
-                        float newBottom = maxs_(a2[3], childBottom);
-                        childLeft = mins_(rect[0], a2[0]);
-                        a2[2] = maxs_(boundsRight, childRight);
-                        a2[3] = newBottom;
+                        childTop = mins_(childTop, bounds[1]);
+                        float newBottom = maxs_(bounds[3], childBottom);
+                        childLeft = mins_(rect[0], bounds[0]);
+                        bounds[2] = maxs_(boundsRight, childRight);
+                        bounds[3] = newBottom;
                     }
-                    a2[1] = childTop;
-                    a2[0] = childLeft;
+                    bounds[1] = childTop;
+                    bounds[0] = childLeft;
                 }
             }
             ++index;
@@ -67,26 +67,26 @@ extern "C" float* sub_140d60840(GFxSprite* self, float* a2, float* transform) {
     }
     char* drawingAPI = (char*)self->pDrawingAPI;
     if (!drawingAPI)
-        return a2;
+        return bounds;
     GFxDrawingContext_ComputeBound(drawingAPI, rect);
     if (rect[0] >= rect[2] || rect[1] >= rect[3])
-        return a2;
+        return bounds;
     memset(destination, 0, sizeof(destination));
     GMatrix2D_EncloseTransform(transform, destination, rect);
-    float currentRight = a2[2];
-    if (a2[0] < currentRight && a2[1] < a2[3]) {
-        float drawnBottom = maxs_(a2[3], destination[3]);
-        float drawnLeft = mins_(destination[0], a2[0]);
-        float drawnTop = mins_(destination[1], a2[1]);
-        a2[2] = maxs_(currentRight, destination[2]);
-        a2[3] = drawnBottom;
-        a2[0] = drawnLeft;
-        a2[1] = drawnTop;
+    float currentRight = bounds[2];
+    if (bounds[0] < currentRight && bounds[1] < bounds[3]) {
+        float drawnBottom = maxs_(bounds[3], destination[3]);
+        float drawnLeft = mins_(destination[0], bounds[0]);
+        float drawnTop = mins_(destination[1], bounds[1]);
+        bounds[2] = maxs_(currentRight, destination[2]);
+        bounds[3] = drawnBottom;
+        bounds[0] = drawnLeft;
+        bounds[1] = drawnTop;
     } else {
-        a2[0] = destination[0];
-        a2[1] = destination[1];
-        a2[2] = destination[2];
-        a2[3] = destination[3];
+        bounds[0] = destination[0];
+        bounds[1] = destination[1];
+        bounds[2] = destination[2];
+        bounds[3] = destination[3];
     }
-    return a2;
+    return bounds;
 }

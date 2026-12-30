@@ -2,7 +2,7 @@
 // sub_140b00f20: returns callee success && out-float != 0.0f (obj at +0x18)
 #include "types/hkbContext.h"
 #include "types/hkbExpressionCondition.h"
-extern "C" bool hkbCompiledExpressionSet_evaluateExpression(void* obj, void* a2, int zero, float* out);  // 140b206b0
+extern "C" bool hkbCompiledExpressionSet_evaluateExpression(void* obj, void* context, int zero, float* out);  // 140b206b0
 
 extern "C" bool sub_140b00f20(hkbExpressionCondition* self, hkbContext* context /* src: FO4_PDB */) {
     void* compiledExpressionSet = self->compiledExpressionSet;

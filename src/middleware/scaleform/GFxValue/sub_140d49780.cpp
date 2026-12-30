@@ -67,19 +67,20 @@ extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b
 extern "C" char* GASStringManager_CreateStringNode_09c80(char* a, long long b);  // 140d09c80
 extern "C" unsigned char GASEnvironment_GetVariable(char* o, char** pp, char* out, void* pwithStack, void* ppnewTarget, void* powner, unsigned int excludeFlags);  // 140d27e80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140d49780(GFxMovieRoot* self, long long ppathToVar) {
     GFxSprite* obj = self->pLevel0Movie;
     if (!obj)
         return 0;
-    Struct_140d49780_v5* v5 = (Struct_140d49780_v5*)((char* (*)(char*))obj->vtbl->vf1C)((char*)obj);
-    Struct_140d49780_v13* varname = (Struct_140d49780_v13*)GASStringManager_CreateStringNode_09c80(v5->StringContext_pContext->StringManager, ppathToVar);
+    Struct_140d49780_v5* baseEnv = (Struct_140d49780_v5*)((char* (*)(char*))obj->vtbl->vf1C)((char*)obj);
+    Struct_140d49780_v13* varname = (Struct_140d49780_v13*)GASStringManager_CreateStringNode_09c80(baseEnv->StringContext_pContext->StringManager, ppathToVar);
     unsigned int unk78 = 0;
     ++varname->unk10;
     char presult[0x20];
     presult[0] = 0;
-    if (GASEnvironment_GetVariable((char*)v5, (char**)&varname, presult, nullptr, nullptr, nullptr, 0u)) {
+    if (GASEnvironment_GetVariable((char*)baseEnv, (char**)&varname, presult, nullptr, nullptr, nullptr, 0u)) {
         if (presult[0] == 6) {
-            long long foundObject = GASValue_ToObject(presult, (long long*)v5);
+            long long foundObject = GASValue_ToObject(presult, (long long*)baseEnv);
             Struct_140d49780_v9* arrayObject = (Struct_140d49780_v9*)foundObject;
             if (arrayObject) {
                 if ((*(int (**)(char*))(arrayObject->unk20)->unk10)((char*)&arrayObject->unk20) == 7)
@@ -88,8 +89,8 @@ extern "C" unsigned int sub_140d49780(GFxMovieRoot* self, long long ppathToVar) 
         }
     }
     GASValue_dtor(presult);
-    Struct_140d49780_v10* v10 = (Struct_140d49780_v10*)varname;
-    if (--v10->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v10);
+    Struct_140d49780_v10* releaseNode = (Struct_140d49780_v10*)varname;
+    if (--releaseNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)releaseNode);
     return unk78;
 }

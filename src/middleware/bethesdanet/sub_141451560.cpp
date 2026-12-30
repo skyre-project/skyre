@@ -8,7 +8,7 @@ extern "C" void* (*DAT_143356368)(size_t);
 
 extern "C" void* bnet_Catalog_BundleItem_BundleItem_Copy(void* self, void* a2);  // 14144fbd0
 extern "C" void* std_Uninitialized_copy_51e10(void* first, void* last, void* to, void* allocator);  // 141451e10
-extern "C" long long std_vector_0x900_Change_array(long long* a1, long long newBuffer, long long a3, long long a4);  // 1414556a0
+extern "C" long long std_vector_0x900_Change_array(long long* items, long long newBuffer, long long count, long long capacity);  // 1414556a0
 extern "C" __declspec(noreturn) void std_vector_Xlen_564a0();
 
 namespace {
@@ -23,7 +23,7 @@ struct Vec900 {
 };
 }
 
-extern "C" Elem900* sub_141451560(Vec900* allocator /* src: GUESS (medium) */, Elem900* place /* src: GUESS (low) */, void* a3) {
+extern "C" Elem900* sub_141451560(Vec900* allocator /* src: GUESS (medium) */, Elem900* place /* src: GUESS (low) */, void* source /* src: GUESS (medium) */) {
     intptr_t idx = place - allocator->first;
     intptr_t old_size = allocator->last - allocator->first;
     if (old_size == 0x1C71C71C71C71CLL)
@@ -42,7 +42,7 @@ extern "C" Elem900* sub_141451560(Vec900* allocator /* src: GUESS (medium) */, E
     Elem900* new_vec = (Elem900*)g_bnet_ModDetails_dtor_pItem(new_cap * sizeof(Elem900));
     Elem900* ins_ptr = new_vec + idx;
     Elem900* volatile next_ptr = ins_ptr + 1;
-    bnet_Catalog_BundleItem_BundleItem_Copy(ins_ptr, a3);
+    bnet_Catalog_BundleItem_BundleItem_Copy(ins_ptr, source);
 
     Elem900* volatile destroy_start = ins_ptr;
     try {

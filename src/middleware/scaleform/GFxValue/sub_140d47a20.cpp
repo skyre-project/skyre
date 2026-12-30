@@ -69,6 +69,7 @@ extern "C" void G_QuickSort_GArray_GPtr_GFxASCharacter_FillTabableArray_XY(void*
 extern "C" char DAT_1432765e7[];
 extern "C" char DAT_1432765e8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d47a20(GFxMovieRoot* self, GFxMovieRoot__ProcessFocusKeyInfo* pfocusInfo) {
     GFxMovieRoot__FocusGroupDescr* focusGroup = pfocusInfo->pFocusGroup;
     if (pfocusInfo->InclFocusEnabled && (focusGroup->TabableArrayStatus & 3) == 1)
@@ -91,8 +92,8 @@ extern "C" void sub_140d47a20(GFxMovieRoot* self, GFxMovieRoot__ProcessFocusKeyI
             if (unk48 > 0) {
                 long long position = 0x10 * unk48 - 0x10;
                 do {
-                    void* v11 = ((Struct_140d47a20_unk40*)((char*)self->MovieLevels + position))->unk08;
-                    (*(void (**)(void*, ArgBlk*))(*(char**)v11 + 0x1c8))(v11, &arg);
+                    void* childChar = ((Struct_140d47a20_unk40*)((char*)self->MovieLevels + position))->unk08;
+                    (*(void (**)(void*, ArgBlk*))(*(char**)childChar + 0x1c8))(childChar, &arg);
                     --unk48;
                     position -= 0x10;
                 } while (unk48 > 0);

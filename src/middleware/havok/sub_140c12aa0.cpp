@@ -31,7 +31,7 @@ struct IntArray {
 };
 }  // namespace
 
-extern "C" int sub_140c12aa0(IntArray** a1, IntArray* elementsPerGroup /* name src: FO4_PDB */) {
+extern "C" int sub_140c12aa0(IntArray** indices /* src: GUESS (medium) */, IntArray* elementsPerGroup /* name src: FO4_PDB */) {
     long long count = elementsPerGroup->size;
     int maxIdx = 0;
     int* d = elementsPerGroup->data;
@@ -60,8 +60,8 @@ extern "C" int sub_140c12aa0(IntArray** a1, IntArray* elementsPerGroup /* name s
     int t = elementsPerGroup->data[maxIdx];
     elementsPerGroup->data[maxIdx] = elementsPerGroup->data[0];
     elementsPerGroup->data[0] = t;
-    for (int k = 0; k < ((Struct_140c12aa0_a1*)a1)->unk08; ++k) {
-        int* p = (*(IntArray**)a1)->data;
+    for (int k = 0; k < ((Struct_140c12aa0_a1*)indices)->unk08; ++k) {
+        int* p = (*(IntArray**)indices)->data;
         p[k] = remap[p[k]];
     }
     if (capFlags >= 0) {

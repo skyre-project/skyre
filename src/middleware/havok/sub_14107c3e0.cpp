@@ -28,26 +28,26 @@ struct StrTmp {
 };
 }
 
-extern "C" bhkCollisionFilter* sub_14107c3e0(bhkCollisionFilter* a1) {
-    hkpCollisionFilter_ctor((char*)a1);
-    char* t = (char*)&a1->unk48;
+extern "C" bhkCollisionFilter* sub_14107c3e0(bhkCollisionFilter* filter /* src: GUESS (medium) */) {
+    hkpCollisionFilter_ctor((char*)filter);
+    char* t = (char*)&filter->unk48;
     if (t == 0)
         bhkCollisionFilter_pInstance = 0;
     else
         bhkCollisionFilter_pInstance = t - 0x48;
 
-    *(char**)a1 = bhkCollisionFilter_vftable;
-    (*(void**)&static_cast<hkpCollidableCollidableFilter&>(*(a1))) = bhkCollisionFilter_vftable_10;
-    (*(void**)&static_cast<hkpShapeCollectionFilter&>(*(a1))) = bhkCollisionFilter_vftable_18;
-    (*(void**)&static_cast<hkpRayShapeCollectionFilter&>(*(a1))) = bhkCollisionFilter_vftable_20;
-    (*(void**)&static_cast<hkpRayCollidableFilter&>(*(a1))) = bhkCollisionFilter_vftable_28;
-    a1->nextSystemGroup = 0xA;
-    *(void**)&a1->triggerField = 0;
-    *(void**)&a1->sensorField = 0;
+    *(char**)filter = bhkCollisionFilter_vftable;
+    (*(void**)&static_cast<hkpCollidableCollidableFilter&>(*(filter))) = bhkCollisionFilter_vftable_10;
+    (*(void**)&static_cast<hkpShapeCollectionFilter&>(*(filter))) = bhkCollisionFilter_vftable_18;
+    (*(void**)&static_cast<hkpRayShapeCollectionFilter&>(*(filter))) = bhkCollisionFilter_vftable_20;
+    (*(void**)&static_cast<hkpRayCollidableFilter&>(*(filter))) = bhkCollisionFilter_vftable_28;
+    filter->nextSystemGroup = 0xA;
+    *(void**)&filter->triggerField = 0;
+    *(void**)&filter->sensorField = 0;
 
-    char** dst = (char**)&a1->collisionLayerNames[0];
+    char** dst = (char**)&filter->collisionLayerNames[0];
     EHVectorConstructorIterator(dst, 8, 0x40, (void(__cdecl*)(void*))BSFixedString_ctor_9a7d0, (void(__cdecl*)(void*))BSFixedString_Release);
-    char** dst2 = (char**)&a1->collisionBoneNames[0];
+    char** dst2 = (char**)&filter->collisionBoneNames[0];
     EHVectorConstructorIterator(dst2, 8, 0x20, (void(__cdecl*)(void*))BSFixedString_ctor_9a7d0, (void(__cdecl*)(void*))BSFixedString_Release);
 
     char** src = (char**)DAT_1420d1f80;
@@ -76,6 +76,6 @@ extern "C" bhkCollisionFilter* sub_14107c3e0(bhkCollisionFilter* a1) {
         --m;
     } while (m);
 
-    bhkCollisionFilter_InitLayerDefaults(a1);
-    return a1;
+    bhkCollisionFilter_InitLayerDefaults(filter);
+    return filter;
 }

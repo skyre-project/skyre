@@ -11,12 +11,12 @@ static_assert(sizeof(Struct_141467750_a1) == 0x58, "Struct_141467750_a1 layout")
 }
 extern "C" float bnet_AsyncOperationProxy_GetProgress(char* self);  // 1412ed7e0
 
-extern "C" float sub_141467750(Struct_141467750_a1* a1) {
-    if (*(unsigned char*)((char*)a1 - 8)) {
-        char* obj = (char*)a1 - 0x18;
+extern "C" float sub_141467750(Struct_141467750_a1* self /* src: GUESS (high) */) {
+    if (*(unsigned char*)((char*)self - 8)) {
+        char* obj = (char*)self - 0x18;
         if ((*(unsigned char (**)(void*))(*(char**)obj + 0x30))(obj))
             return 1.0f;
-        return bnet_AsyncOperationProxy_GetProgress((char*)&a1->unk50);
+        return bnet_AsyncOperationProxy_GetProgress((char*)&self->unk50);
     }
     return 0.0f;
 }

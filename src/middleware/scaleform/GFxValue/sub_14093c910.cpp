@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_14093c910_e) == 0x18, "Struct_14093c910_e layout");
 
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 
-extern "C" __int64 sub_14093c910(__int64* a1, unsigned int start /* src: GUESS (medium) */, unsigned int numElements /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14093c910(__int64* elements /* src: GUESS (medium) */, unsigned int start /* src: GUESS (medium) */, unsigned int numElements /* src: GUESS (medium) */) {
     unsigned int r = 0;
     if (numElements) {
         try {
-            Struct_14093c910_e* e = (Struct_14093c910_e*)&((GFxValue*)(*a1))[(unsigned __int64)start];
+            Struct_14093c910_e* e = (Struct_14093c910_e*)&((GFxValue*)(*elements))[(unsigned __int64)start];
             unsigned int n = numElements;
             do {
                 r = e->unk08 >> 6;

@@ -32,19 +32,20 @@ struct Buf {
 static_assert(sizeof(Buf) == 0x1fc0, "inline-buffer string is 0x1fc0 bytes");
 }
 
-extern "C" void* sub_1413d32b0(Struct_1413d32b0_a1* self /* src: GUESS (medium) */, long long* a2, long long* a3) {
-    unsigned long long v9[16];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413d32b0(Struct_1413d32b0_a1* self /* src: GUESS (medium) */, long long* headerKey /* src: GUESS (medium) */, long long* valueRef /* src: GUESS (medium) */) {
+    unsigned long long keyString[16];
     Buf b;
-    FixedString_33_ctor(v9, *a2);
-    long long v5 = *a3;
+    FixedString_33_ctor(keyString, *headerKey);
+    long long headerValue = *valueRef;
     b.p = 0;
     b.c = 0;
     b.d = 0;
     b.s[0] = 0;
     b.n = 0;
-    unsigned long long stringLength = bnet_StringLength(v5);
-    FixedString_Assign_e6e40(&b, v5, stringLength + 1);
-    bnet_FixedVector_push_back_ea460(&self->unk1378, v9);
+    unsigned long long stringLength = bnet_StringLength(headerValue);
+    FixedString_Assign_e6e40(&b, headerValue, stringLength + 1);
+    bnet_FixedVector_push_back_ea460(&self->unk1378, keyString);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (b.p) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
@@ -55,9 +56,9 @@ extern "C" void* sub_1413d32b0(Struct_1413d32b0_a1* self /* src: GUESS (medium) 
         b.n = 0;
         b.c = 0;
     }
-    if (v9[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (keyString[0] && g_bnet_ModDetails_dtor_pItem) {
         if (result)
-            return ((void* (*)(unsigned long long))result)(v9[0]);
+            return ((void* (*)(unsigned long long))result)(keyString[0]);
     }
     return result;
 }

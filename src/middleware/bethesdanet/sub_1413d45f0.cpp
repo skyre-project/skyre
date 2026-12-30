@@ -63,7 +63,7 @@ static_assert(sizeof(Str32) == 0x30, "Str32 size");
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1413d45f0(Struct_1413d45f0_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void sub_1413d45f0(Struct_1413d45f0_a1* self /* src: GUESS (medium) */, void* rawValue /* src: GUESS (medium) */) {
     Str s;
     Str32 text;
     unsigned long long stringLength, length, logIndex;
@@ -75,7 +75,7 @@ extern "C" void sub_1413d45f0(Struct_1413d45f0_a1* self /* src: GUESS (medium) *
     s.n = 0;
     stringLength = bnet_StringLength(str_DoubleQuote);
     FixedString_Append_d4d20((unsigned long long*)&s, str_DoubleQuote, stringLength);
-    FixedString_Append_d4c70(&s, a2);
+    FixedString_Append_d4c70(&s, rawValue);
     length = bnet_StringLength(str_DoubleQuote);
     FixedString_Append_d4d20((unsigned long long*)&s, str_DoubleQuote, length);
     sso = s.sso;

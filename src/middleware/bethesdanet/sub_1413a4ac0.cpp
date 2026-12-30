@@ -12,9 +12,9 @@ extern "C" void* bnet_DeleteObject_a8ea0(void* p);  // 1412a8ea0
 extern "C" void bnet_TaskList_AddTask(char* thisAdj, Holder* h);  // 141382d60
 extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" void* bnet_DeleteObject_a41f0(void* request);  // 1413a41f0
-extern "C" void* bnet_StepsOperation_ctor(void* a1);  // 1413a4710
+extern "C" void* bnet_StepsOperation_ctor(void* self);  // 1413a4710
 extern "C" void** bnet_MakeHttpTask(void** out, char** target, void* arg);  // 1413e55a0
-extern "C" void* bnet_Legal_ListDocumentsRequest_ctor_24430(void** self, unsigned int a2, int country, char* a4, const wchar_t* a5);  // 141424430
+extern "C" void* bnet_Legal_ListDocumentsRequest_ctor_24430(void** self, unsigned int language, int country, char* a4, const wchar_t* urlText);  // 141424430
 
 extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_a5c10(void* self);  // 1413a5c10
 extern "C" void bnet_StepsOperation_dtor(void* self);  // 14130a2e0
@@ -118,8 +118,8 @@ struct ReqObj : Base0 {
 }  // namespace
 
 // sub_1413a4ac0  name: bnet::Legal::ListUnacceptedLegalDocumentsRequest::ListUnacceptedLegalDocumentsRequest  // src: GUESS (confidence: medium) (sets the same vtable 141b02548 and members, without a session; an overload of the constructor 1413a47b0)
-extern "C" char* sub_1413a4ac0(char* a1, unsigned int a2, int a3, char* a4, char a5, void** a6, void** a7) {
-    __assume(a1 != 0);
-    new (a1) ReqObj(a2, a3, a4, a5, a6, a7);
-    return a1;
+extern "C" char* sub_1413a4ac0(char* storage /* src: GUESS (low) */, unsigned int a2, int a3, char* a4, char a5, void** callbackRef /* src: GUESS (low) */, void** a7) {
+    __assume(storage != 0);
+    new (storage) ReqObj(a2, a3, a4, a5, callbackRef, a7);
+    return storage;
 }

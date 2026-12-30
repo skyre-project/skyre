@@ -84,10 +84,11 @@ struct ScopedPtr {
 };
 }
 
-extern "C" void** sub_141480100(char** a1, void** proxyOut /* src: GUESS (medium) */, __m128i* bufferPtr /* src: GUESS (medium) */, char** jobQueue /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */, void** a6) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void** sub_141480100(char** socketRef /* src: GUESS (low) */, void** proxyOut /* src: GUESS (medium) */, __m128i* bufferPtr /* src: GUESS (medium) */, char** jobQueue /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */, void** extraRef /* src: GUESS (low) */) {
     int state = 0;
     (void)state;
-    Struct_141480100_v10* socket = (Struct_141480100_v10*)*a1;
+    Struct_141480100_v10* socket = (Struct_141480100_v10*)*socketRef;
     if (!socket || socket->unk1250 || bnet_SocketHolder_IsClosed(&socket->unk1A0)) {
         Proxy proxy;
         bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(&proxy, (void*)0x2000000000013ULL);
@@ -99,10 +100,10 @@ extern "C" void** sub_141480100(char** a1, void** proxyOut /* src: GUESS (medium
         ((Struct_141480100_ptr*)scopedPtr.ptr)->unk90 = 0x2000000000013ULL;
 
         {
-            ScopedPtr v20 = {scopedPtr.ptr, scopedPtr.del};
+            ScopedPtr scopedCopy = {scopedPtr.ptr, scopedPtr.del};
             scopedPtr.ptr = nullptr;
             scopedPtr.del = nullptr;
-            bnet_JobQueueSet_Push_dd9e0(jobQueue, (long long*)&v20);
+            bnet_JobQueueSet_Push_dd9e0(jobQueue, (long long*)&scopedCopy);
         }
 
         bnet_AsyncOperationProxy_ctor_b3440(proxyOut, (void**)&proxy);
@@ -112,7 +113,7 @@ extern "C" void** sub_141480100(char** a1, void** proxyOut /* src: GUESS (medium
         scopedPtr.del = nullptr;
         std_shared_ptr_dtor_84e80(proxy.tail);
     } else {
-        Struct_141480100_v11* openSocket = (Struct_141480100_v11*)*a1;
+        Struct_141480100_v11* openSocket = (Struct_141480100_v11*)*socketRef;
         volatile uint8_t dummy = openSocket->unk1268;
         (void)dummy;
         void* unk1B0 = openSocket->unk1B0;
@@ -128,7 +129,7 @@ extern "C" void** sub_141480100(char** a1, void** proxyOut /* src: GUESS (medium
             &bufferCopy,
             (void**)jobQueue,
             onDone,
-            a6);
+            extraRef);
 
         ScopedPtr scopedPtr = {(char*)sendTask, (void (*)(void*))bnet_DeleteObject_7e2c0};
         Op* operation = sendTask ? (Op*)&sendTask->unk120 : nullptr;

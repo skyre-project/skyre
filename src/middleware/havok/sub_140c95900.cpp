@@ -60,12 +60,13 @@ struct Out {
 };
 }
 
-extern "C" int sub_140c95900(Struct_140c95900_a1_2* a1, long long* shapeA /* src: GUESS (medium) */, __m128* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_140c95900(Struct_140c95900_a1_2* resultRec /* src: GUESS (low) */, long long* shapeA /* src: GUESS (medium) */, __m128* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */) {
     if (*((char*)((Struct_140c95900_a3*)shapeB)->unk2B))
-        return hkpGskCache_init(a1, shapeA, shapeB, bToA);
+        return hkpGskCache_init(resultRec, shapeA, shapeB, bToA);
 
-    *(unsigned int*)a1->unk02 = 0x10000;
-    (((Struct_140c95900_a1_3*)a1)->unk06) = 2;
+    *(unsigned int*)resultRec->unk02 = 0x10000;
+    (((Struct_140c95900_a1_3*)resultRec)->unk06) = 2;
     __m128 m0 = bToA[0];
     __m128 m1 = bToA[1];
     __m128 m2 = bToA[2];
@@ -86,7 +87,7 @@ extern "C" int sub_140c95900(Struct_140c95900_a1_2* a1, long long* shapeA /* src
         _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xD2), _mm_shuffle_ps(d1, d1, 0xC9)),
         _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xC9), _mm_shuffle_ps(d1, d1, 0xD2)));
     __m128 ref;
-    (*(void (**)(long long*, char*, int, __m128*))(*shapeA + 0x78))(shapeA, (char*)a1->unk02, 1, &ref);
+    (*(void (**)(long long*, char*, int, __m128*))(*shapeA + 0x78))(shapeA, (char*)resultRec->unk02, 1, &ref);
     __m128 t = _mm_mul_ps(_mm_sub_ps(ref, pts[0]), n);
     float s = _mm_cvtss_f32(_mm_shuffle_ps(t, t, 0x55)) + _mm_cvtss_f32(t);
     __m128 z = _mm_shuffle_ps(t, t, 0xAA);
@@ -95,13 +96,13 @@ extern "C" int sub_140c95900(Struct_140c95900_a1_2* a1, long long* shapeA /* src
     Out out;
     (*(void (**)(long long*, __m128*, Out*))(*shapeA + 0x70))(shapeA, &n, &out);
 
-    (*(short*)a1) = out.s;
-    (((Struct_140c95900_a1_3*)a1)->unk08) = 0x301;
+    (*(short*)resultRec) = out.s;
+    (((Struct_140c95900_a1_3*)resultRec)->unk08) = 0x301;
     int result = (*(int (**)(long long*))(*shapeA + 0x58))(shapeA);
-    int v20 = 0xF;
-    (((Struct_140c95900_a1_3*)a1)->unk0B) = 0;
+    int statusBits = 0xF;
+    (((Struct_140c95900_a1_3*)resultRec)->unk0B) = 0;
     if (result <= 3)
-        v20 = (unsigned char)result;
-    (((Struct_140c95900_a1_3*)a1)->unk0A) = (v20 & 0xF) | 0x30;
+        statusBits = (unsigned char)result;
+    (((Struct_140c95900_a1_3*)resultRec)->unk0A) = (statusBits & 0xF) | 0x30;
     return result;
 }

@@ -57,7 +57,7 @@ struct GVal {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) */, unsigned char a2) {
+extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) */, unsigned char hotkey /* src: GUESS (medium) */) {
     if (!self->isVampire) {
         unsigned int index = 0;
         GVal gv;
@@ -67,7 +67,7 @@ extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) *
         (*(void (**)(void*, const char*, void*, int, int))(*(char**)obj + 0xb8))(obj, str_rootGetSelectedIndex, &gv, 0, 0);
         int valueType = gv.t;
         if ((gv.t & 0x8f) == 3 && gv.n != kDouble_Neg1) {
-            sub_1409513b0((char*)g_pMagicFavorites, (char*)(size_t)a2);
+            sub_1409513b0((char*)g_pMagicFavorites, (char*)(size_t)hotkey);
             if (index < self->unk68) {
                 do {
                     char** arr = (char**)self->favorites;
@@ -75,13 +75,13 @@ extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) *
                     unsigned char unk1A = formKey->unk1A;
                     if (unk1A == 0x16 || unk1A == 0x77) {
                         if ((int)index == (int)(long long)gv.n)
-                            FavoritesManager_AssignHotkey((char*)g_pMagicFavorites, (char*)formKey, a2);
+                            FavoritesManager_AssignHotkey((char*)g_pMagicFavorites, (char*)formKey, hotkey);
                     } else {
                         char* favoriteExtraList = (char*)InventoryEntryData_GetFavoriteExtraList(arr[2 * index + 1]);
-                        if (ExtraDataList_GetHotkeyIndex(favoriteExtraList) == a2)
+                        if (ExtraDataList_GetHotkeyIndex(favoriteExtraList) == hotkey)
                             ExtraDataList_SetHotkey(favoriteExtraList, 0xFF);
                         if ((int)index == (int)(long long)gv.n)
-                            ExtraDataList_SetHotkey(favoriteExtraList, a2);
+                            ExtraDataList_SetHotkey(favoriteExtraList, hotkey);
                     }
                     ++index;
                 } while (index < self->unk68);

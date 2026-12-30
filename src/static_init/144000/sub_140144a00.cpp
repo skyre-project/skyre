@@ -5,16 +5,16 @@
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" long long* sub_140144a00(long long* a1) {
+extern "C" long long* sub_140144a00(long long* slotHandle /* src: GUESS (medium) */) {
     try {
-        long long p = *a1;
+        long long p = *slotHandle;
         if (p) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate((void*)p, false);
-            *a1 = 0;
+            *slotHandle = 0;
         }
-        return a1;
+        return slotHandle;
     } catch (...) {
         throw;
     }

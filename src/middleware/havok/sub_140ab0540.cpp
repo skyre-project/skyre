@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140ab0540_a1) == 0x10, "Struct_140ab0540_a1 layout")
 extern "C" long long hkClass_getMemberByName(hkClass* a, void* b);  // 140ab1a50
 
 struct Opaque_140ab0540_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140ab0540(hkClassMemberAccessor* self, long long a2, hkClass* object /* src: GUESS (low) */, Opaque_140ab0540_a4* a4) {
+extern "C" long long sub_140ab0540(hkClassMemberAccessor* self, long long a2, hkClass* object /* src: GUESS (low) */, Opaque_140ab0540_a4* memberName /* src: GUESS (high) */) {
     self->address = 0;
-    Struct_140ab0540_r* r = (Struct_140ab0540_r*)hkClass_getMemberByName(object, a4);
+    Struct_140ab0540_r* r = (Struct_140ab0540_r*)hkClass_getMemberByName(object, memberName);
     *(long long*)&self->member = (long long)r;
     if (r) {
         r = (Struct_140ab0540_r*)(a2 + r->unk1E);

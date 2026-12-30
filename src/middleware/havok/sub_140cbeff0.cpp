@@ -7,10 +7,10 @@
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void sub_140cbeff0(void* a1) {
-    if (a1) {
+extern "C" void sub_140cbeff0(void* memBlock /* src: GUESS (high) */) {
+    if (memBlock) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        obj->blockFree(a1, 0x10);
+        obj->blockFree(memBlock, 0x10);
     }
 }

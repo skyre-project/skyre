@@ -54,31 +54,32 @@ extern "C" void* GetGlobal_deb60();  // 140adeb60
 extern "C" void* GetGlobal_b00e0();  // 140bb00e0
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* a, char* b, int c);  // 140aa6960
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b03f00(hkbModifierGenerator* self, char** contextPtr /* src: GUESS (medium) */, Struct_140b03f00_a3* nodeInfo /* src: GUESS (medium) */) {
-    char* v3 = (char*)nodeInfo;
+    char* dstInfo = (char*)nodeInfo;
     Struct_140b03f00_v6* behaviorGraph = (Struct_140b03f00_v6*)((Struct_140b03f00_contextPtr*)(*contextPtr))->unk58;
     if (((char*)nodeInfo)[0x89])
-        v3 = (char*)ARRAY_ELEMENT(Struct_140b03f00_nodeInfos_el, (*(char**)(behaviorGraph->unk98)), nodeInfo->unk68);
+        dstInfo = (char*)ARRAY_ELEMENT(Struct_140b03f00_nodeInfos_el, (*(char**)(behaviorGraph->unk98)), nodeInfo->unk68);
     char* generator = (char*)self->generator;
     if (generator[0x42] == 2)
         generator = hkbBehaviorGraph_getNodeClone_ce660((char*)behaviorGraph, (char*)self->generator);
     int generatorIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)behaviorGraph->unkA0, generator, 0);
     char* nodeInfos = *(char**)(behaviorGraph->unk98);
-    Struct_140b03f00_v10* v10 = (Struct_140b03f00_v10*)ARRAY_ELEMENT(Struct_140b03f00_nodeInfos_el, nodeInfos, generatorIndex);
-    if (((char*)v10)[0x89])
-        v10 = (Struct_140b03f00_v10*)ARRAY_ELEMENT(Struct_140b03f00_nodeInfos_el, nodeInfos, v10->unk68);
-    hkString_memCpy(v3, (char*)v10, (char*)0x50);
-    v3[0x4e] = 0;
+    Struct_140b03f00_v10* srcInfo = (Struct_140b03f00_v10*)ARRAY_ELEMENT(Struct_140b03f00_nodeInfos_el, nodeInfos, generatorIndex);
+    if (((char*)srcInfo)[0x89])
+        srcInfo = (Struct_140b03f00_v10*)ARRAY_ELEMENT(Struct_140b03f00_nodeInfos_el, nodeInfos, srcInfo->unk68);
+    hkString_memCpy(dstInfo, (char*)srcInfo, (char*)0x50);
+    dstInfo[0x4e] = 0;
     hkbModifier* modifier = self->modifier;
     void* result = 0;
     if (modifier && modifier->enable) {
-        void* v13 = modifier->getClassType();
+        void* modClass = modifier->getClassType();
         void* modifierClass;
-        if (v13 == GetGlobal_deb60() || (modifierClass = self->modifier->getClassType(),
+        if (modClass == GetGlobal_deb60() || (modifierClass = self->modifier->getClassType(),
                                          result = GetGlobal_b00e0(),
                                          modifierClass == result)) {
             char* modifierClone = (char*)hkbBehaviorGraph_getNodeClone_ce3b0(((Struct_140b03f00_contextPtr*)(*contextPtr))->unk58, (char*)self->modifier);
-            return (*(void* (**)(void*, void*, void*))(*(char**)modifierClone + 0xc0))(modifierClone, contextPtr, v3);
+            return (*(void* (**)(void*, void*, void*))(*(char**)modifierClone + 0xc0))(modifierClone, contextPtr, dstInfo);
         }
     }
     return result;

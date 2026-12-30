@@ -59,17 +59,18 @@ struct Obj;
 extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASStringManager_CreateStringNode_09c80(long long self, char* str);  // 140d09c80
-extern "C" long long GFxLogBase_GASEnvironment_LogError(long long a1, const char* a2, ...);  // 140d2b860
+extern "C" long long GFxLogBase_GASEnvironment_LogError(long long owner, const char* format, ...);  // 140d2b860
 
-extern "C" GFxASCharacter* sub_140d24cb0(GASEnvironment* self, char*** a2, char a3, long long unusedArg /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFxASCharacter* sub_140d24cb0(GASEnvironment* self, char*** pathRef /* src: GUESS (medium) */, char quiet /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */) {
     (void)unusedArg;
-    if (!((Struct_140d24cb0_a2*)(*a2))->unk18) {
+    if (!((Struct_140d24cb0_a2*)(*pathRef))->unk18) {
         if (self->unk186 & 2)
             return nullptr;
         return (GFxASCharacter*)(*(void**)&self->Target);
     }
     {
-        char* cursor = **a2;
+        char* cursor = **pathRef;
         void* result = self->Target;
         Struct_140d24cb0_v18* unk10 = ((Struct_140d24cb0_unkF0*)(*(int64_t*)&self->StringContext_pContext))->unk10;
         ++*(int*)&unk10->unk10;
@@ -100,25 +101,25 @@ extern "C" GFxASCharacter* sub_140d24cb0(GASEnvironment* self, char*** a2, char 
             else
                 stringNode = (Struct_140d24cb0_v13*)GASStringManager_CreateStringNode_09c80(unk4F8, cursor);
             stringNode->unk10 += 2;
-            Struct_140d24cb0_v14* v14 = (Struct_140d24cb0_v14*)stringNode;
+            Struct_140d24cb0_v14* pathNode = (Struct_140d24cb0_v14*)stringNode;
             Struct_140d24cb0_v18* heldNode = unk10;
             if (--unk10->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)heldNode);
-            unk10 = (Struct_140d24cb0_v18*)v14;
-            if (--v14->unk10 == 0)
-                GASStringNode_ReleaseNode((Obj*)v14);
+            unk10 = (Struct_140d24cb0_v18*)pathNode;
+            if (--pathNode->unk10 == 0)
+                GASStringNode_ReleaseNode((Obj*)pathNode);
             if (unk10->unk18)
                 result = (*(void* (**)(void*, void*, unsigned char))(*(char**)result + 0x218))(result, &unk10, i);
             if (!result || !j)
                 goto LABEL_30;
             cursor = j + 1;
         }
-        if ((a3 & 4) == 0)
-            GFxLogBase_GASEnvironment_LogError((long long)self, "Error: invalid path '%s'\n", **a2);
+        if ((quiet & 4) == 0)
+            GFxLogBase_GASEnvironment_LogError((long long)self, "Error: invalid path '%s'\n", **pathRef);
     LABEL_30: {
-        Struct_140d24cb0_v18* v17 = unk10;
+        Struct_140d24cb0_v18* lastRef = unk10;
         if (--unk10->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v17);
+            GASStringNode_ReleaseNode((Obj*)lastRef);
     }
         return (GFxASCharacter*)result;
     }

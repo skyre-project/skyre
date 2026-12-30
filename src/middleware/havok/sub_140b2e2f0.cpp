@@ -10,7 +10,7 @@ struct ArrOut {
     int count;
     int flags;
 };
-extern "C" __int64 sub_140b2e2f0(hkDynamicClassNameRegistry* a1, hkClassNameRegistry* mergeFrom /* name src: FO4_PDB */ /* src: LE_MAP */) {
+extern "C" __int64 sub_140b2e2f0(hkDynamicClassNameRegistry* self /* src: GUESS (high) */, hkClassNameRegistry* mergeFrom /* name src: FO4_PDB */ /* src: LE_MAP */) {
     ArrOut v;
     v.data = 0;
     v.count = 0;
@@ -20,8 +20,8 @@ extern "C" __int64 sub_140b2e2f0(hkDynamicClassNameRegistry* a1, hkClassNameRegi
     if (v.count > 0) {
         size_t off = 0;
         do {
-            result = ((__int64 (*)(void*, void*, int))(*(hkDynamicClassNameRegistry_vtbl**)a1)->registerClass)(
-                a1, *(void**)((char*)v.data + off), 0);
+            result = ((__int64 (*)(void*, void*, int))(*(hkDynamicClassNameRegistry_vtbl**)self)->registerClass)(
+                self, *(void**)((char*)v.data + off), 0);
             ++i;
             off += 8;
         } while (i < v.count);

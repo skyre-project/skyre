@@ -56,6 +56,7 @@ static_assert(sizeof(Struct_140e9f7c0_a1) == 0x578, "Struct_140e9f7c0_a1 layout"
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e9f7c0(Struct_140e9f7c0_a1* self, void* ren /* src: GUESS (medium) */) {
     unsigned int i;
     for (i = 0; i < ((unsigned int*)self)[2]; ++i) {
@@ -78,9 +79,9 @@ extern "C" void sub_140e9f7c0(Struct_140e9f7c0_a1* self, void* ren /* src: GUESS
                 unsigned long long unk48 = ((unsigned int*)texture)[0x1E];
                 if (unk48 > self->unk50) {
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk40);
-                    int v20 = 0xC3;
+                    int statId = 0xC3;
                     self->unk50 = unk48 + 0x20;
-                    self->unk40 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, &self->unk40, 0x18 * (unk48 + 0x20), &v20);
+                    self->unk40 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, &self->unk40, 0x18 * (unk48 + 0x20), &statId);
                 }
                 self->unk48 = unk48;
                 unsigned int j = 0;

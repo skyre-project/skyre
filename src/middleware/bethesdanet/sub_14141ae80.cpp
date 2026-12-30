@@ -12,15 +12,15 @@ static_assert(sizeof(Struct_14141ae80_a1) == 0x20, "Struct_14141ae80_a1 layout")
 }
 typedef void* (*sub_14141ae80_fn)(void*);
 
-extern "C" void* sub_14141ae80(Struct_14141ae80_a1* a1) {
+extern "C" void* sub_14141ae80(Struct_14141ae80_a1* self /* src: GUESS (high) */) {
     void* result;
     try {
-        sub_14141ae80_fn f = *(sub_14141ae80_fn*)&a1->unk18;
+        sub_14141ae80_fn f = *(sub_14141ae80_fn*)&self->unk18;
         if (f) {
-            result = f(a1->unk10);
-            a1->unk10 = 0;
+            result = f(self->unk10);
+            self->unk10 = 0;
         } else {
-            a1->unk10 = 0;
+            self->unk10 = 0;
             result = f;
         }
     } catch (...) {

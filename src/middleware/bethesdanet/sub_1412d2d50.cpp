@@ -43,11 +43,11 @@ struct Slot {
 };
 }
 
-extern "C" long long* sub_1412d2d50(long long* a1, long long* out /* src: GUESS (medium) */) {
+extern "C" long long* sub_1412d2d50(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_1412d2d50_v4* newCallback = (Struct_1412d2d50_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_std_shared_ptr_bnet_ChunkUploadedResult_bnet_HttpResponseInfo_vftable;
     void** slot8 = (void**)&newCallback->unk08;
-    char* callable = (char*)a1[1];
+    char* callable = (char*)source[1];
     Slot s10;
     Slot s12;
     Slot* slot;
@@ -84,8 +84,8 @@ extern "C" long long* sub_1412d2d50(long long* a1, long long* out /* src: GUESS 
     newCallback->unk2C0 = 0;
     newCallback->unk4C0 = 0;
     newCallback->unk4C8 = 0;
-    newCallback->unk78 = a1[0xF];
-    newCallback->unk4C0 = a1[0x98];
+    newCallback->unk78 = source[0xF];
+    newCallback->unk4C0 = source[0x98];
     newCallback->unk00 = bnet_Callback_std_shared_ptr_bnet_ChunkUploadedResult_bnet_HttpResponseInfo_vftable;
     *out = (long long)newCallback;
     out[1] = (long long)(void*)bnet_DeleteObject_d0600;

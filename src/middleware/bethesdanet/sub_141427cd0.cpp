@@ -30,9 +30,9 @@ struct Backout {
 };
 }  // namespace
 
-extern "C" Elem* sub_141427cd0(__int64 a1, Elem* a2, Elem* a3, Elem* a4) {
-    Backout guard{a4, a4, a1};
-    for (; a2 != a3; ++a2) {
+extern "C" Elem* sub_141427cd0(__int64 allocator /* src: GUESS (medium) */, Elem* a2, Elem* last /* src: GUESS (medium) */, Elem* dest /* src: GUESS (medium) */) {
+    Backout guard{dest, dest, allocator};
+    for (; a2 != last; ++a2) {
         Pair* src = a2->ptr;
         Pair* dst = (Pair*)g_bnet_ModDetails_dtor_pItem(0x10);
         *dst = *src;

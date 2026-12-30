@@ -51,6 +51,7 @@ __forceinline void FreeElements(MatrixNm& m) {
 }
 
 struct Opaque_140ad6220_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140ad6220(Opaque_140ad6220_a1* character /* src: GUESS (medium) */, const __m128* points, int count, __m128* refNormal, __m128* outNormal) {
     alignas(16) __m128 tmp = kVec4_Zero_copy2;  // rsp+0x30, later the centroid
     __m128 n = *refNormal;
@@ -110,11 +111,11 @@ extern "C" bool sub_140ad6220(Opaque_140ad6220_a1* character /* src: GUESS (medi
 
     __m128 nn = *refNormal;
     __m128 cn = _mm_mul_ps(_mm_set1_ps(C), nn);
-    __m128 p1 = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(_mm_set1_ps(C + A), nn), t2), cn);
-    __m128 p2 = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(_mm_set1_ps(C + B), nn), t1), cn);
-    p1 = Normalize3(p1);
-    p2 = Normalize3(p2);
-    __m128 r = Normalize3(CrossC9(p2, p1));
+    __m128 tangentA = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(_mm_set1_ps(C + A), nn), t2), cn);
+    __m128 tangentB = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(_mm_set1_ps(C + B), nn), t1), cn);
+    tangentA = Normalize3(tangentA);
+    tangentB = Normalize3(tangentB);
+    __m128 r = Normalize3(CrossC9(tangentB, tangentA));
     *outNormal = r;
     if (!(Dot3(*refNormal, r) >= 0.0f))
         *outNormal = _mm_mul_ps(kVec4_Neg1, r);

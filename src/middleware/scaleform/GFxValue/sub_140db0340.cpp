@@ -39,13 +39,14 @@ extern "C" void GASObject_dtor(GASObject* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140db0340(Struct_140db0340_p* self, char flags /* src: GUESS (medium) */) {
     GASObject* p = (GASObject*)self;
     p->__vftable = GASPrototype_GASStageObject_GASEnvironment_vftable;
     p->objectInterfaceVtable = GASPrototype_GASStageObject_GASEnvironment_vftable_20;
-    Struct_140db0340_v4* v4 = (Struct_140db0340_v4*)((Struct_140db0340_p_2*)p)->unk68;
-    v4->unk00 = GASPrototype_GASStageObject_GASEnvironment_vftable_68;
-    GASPrototypeBase_dtor((Rec*)v4);
+    Struct_140db0340_v4* prototypeBase = (Struct_140db0340_v4*)((Struct_140db0340_p_2*)p)->unk68;
+    prototypeBase->unk00 = GASPrototype_GASStageObject_GASEnvironment_vftable_68;
+    GASPrototypeBase_dtor((Rec*)prototypeBase);
     GASObject_dtor(p);
     if (flags & 1) {
         if (!(flags & 4)) {

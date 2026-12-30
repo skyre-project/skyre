@@ -23,12 +23,12 @@ struct AllocFunctorLocal {
 };
 }
 
-extern "C" unsigned sub_14127a7f0(Struct_14127a7f0_a1* a1) {
+extern "C" unsigned sub_14127a7f0(Struct_14127a7f0_a1* self /* src: GUESS (medium) */) {
     try {
         AllocFunctorLocal f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = a1;
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f, a1->unk08, 0x20);
+        f.owner = self;
+        return BSTArrayBase_AddUninitialized((unsigned*)&self->unk10, (IAllocatorFunctor*)&f, self->unk08, 0x20);
     } catch (...) {
         throw;
     }

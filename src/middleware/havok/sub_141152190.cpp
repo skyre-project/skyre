@@ -58,9 +58,9 @@ struct Struct_141152190_v2 {
 static_assert(sizeof(Struct_141152190_v2) == 0x620, "Struct_141152190_v2 layout");
 }
 extern "C" void* hkGeometryProcessing_PoolAllocator_allocateNewPool_52490(void* self);  // 141152490
-extern "C" void* sub_141152190(Struct_141152190_self* object /* src: GUESS (low) */, void* a2) {
+extern "C" void* sub_141152190(Struct_141152190_self* object /* src: GUESS (low) */, void* srcInfo /* src: GUESS (medium) */) {
     Struct_141152190_self* self = object;
-    Struct_141152190_a* a = (Struct_141152190_a*)a2;
+    Struct_141152190_a* a = (Struct_141152190_a*)srcInfo;
     Struct_141152190_v2* unk00 = (Struct_141152190_v2*)(char*)self->unk00;
     if (!unk00 || !unk00->unk600)
         unk00 = (Struct_141152190_v2*)hkGeometryProcessing_PoolAllocator_allocateNewPool_52490(object);

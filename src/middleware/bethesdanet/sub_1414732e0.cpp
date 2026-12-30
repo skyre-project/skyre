@@ -17,25 +17,25 @@ extern "C" char DAT_141a3f060[];
 extern "C" char DAT_1418c0ba8[];
 extern "C" char DAT_141817284[];
 extern "C" void bnet_StrICmp();  // 14128eb20
-extern "C" void* sub_1414732e0(void* a1, const char* a2) {
+extern "C" void* sub_1414732e0(void* self /* src: GUESS (medium) */, const char* a2) {
     typedef int (*StriCmpFn)(const char*, const char*);
     StriCmpFn cmp = (StriCmpFn)bnet_StrICmp;
-    Struct_1414732e0_p* p = (Struct_1414732e0_p*)a1;
+    Struct_1414732e0_p* p = (Struct_1414732e0_p*)self;
     if (!cmp(DAT_141a3f060, a2)) {
         p->unk04 = 1;
         p->unk00 = 0;
-        return a1;
+        return self;
     }
     if (!cmp(DAT_1418c0ba8, a2)) {
         p->unk04 = 1;
         p->unk00 = 1;
-        return a1;
+        return self;
     }
     if (!cmp(str_All, a2)) {
         p->unk04 = 1;
         p->unk00 = 2;
-        return a1;
+        return self;
     }
     p->unk04 = 0;
-    return a1;
+    return self;
 }

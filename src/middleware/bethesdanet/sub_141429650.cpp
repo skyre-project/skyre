@@ -82,9 +82,9 @@ struct SmallVec {
 
 }  // namespace
 
-extern "C" unsigned int sub_141429650(void** a1, void* path /* src: GUESS (medium) */, SmallVec* a3) {
+extern "C" unsigned int sub_141429650(void** context /* src: GUESS (medium) */, void* path /* src: GUESS (medium) */, SmallVec* out /* src: GUESS (medium) */) {
     SmallVec tmp;
-    int err = bnet_JsonReader_ReadStrings(*a1, path, &tmp);
+    int err = bnet_JsonReader_ReadStrings(*context, path, &tmp);
     unsigned int res;
     if (err == 0) {
         res = 0;
@@ -112,34 +112,34 @@ extern "C" unsigned int sub_141429650(void** a1, void* path /* src: GUESS (mediu
         }
     }
 
-    if (a3) {
-        FixedVector_clear_2b920(a3);
+    if (out) {
+        FixedVector_clear_2b920(out);
         if (tmp.begin == tmp.end) {
             size_t i = 0;
             size_t n = tmp.inline_count;
             if (n) {
                 do {
-                    a3->inline_buf[i].ptr = tmp.inline_buf[i].ptr;
-                    a3->inline_buf[i].del = tmp.inline_buf[i].del;
+                    out->inline_buf[i].ptr = tmp.inline_buf[i].ptr;
+                    out->inline_buf[i].del = tmp.inline_buf[i].del;
                     tmp.inline_buf[i].ptr = nullptr;
                     tmp.inline_buf[i].del = nullptr;
                     ++i;
                     n = tmp.inline_count;
                 } while (i < n);
             }
-            a3->inline_count = n;
+            out->inline_count = n;
             FixedVector_clear_2b920(&tmp);
         } else {
-            if (a3 != &tmp) {
-                std_vector_dtor_2b770((void**)a3);
-                a3->begin = tmp.begin;
-                a3->end = tmp.end;
-                a3->cap = tmp.cap;
+            if (out != &tmp) {
+                std_vector_dtor_2b770((void**)out);
+                out->begin = tmp.begin;
+                out->end = tmp.end;
+                out->cap = tmp.cap;
                 tmp.begin = nullptr;
                 tmp.end = nullptr;
                 tmp.cap = nullptr;
             }
-            a3->inline_count = tmp.inline_count;
+            out->inline_count = tmp.inline_count;
             tmp.inline_count = 0;
         }
     }

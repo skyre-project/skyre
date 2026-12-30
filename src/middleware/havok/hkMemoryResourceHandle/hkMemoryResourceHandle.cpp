@@ -32,21 +32,22 @@ extern "C" void* hkOstream_write_char_const(char* self, const char* a2);
 extern "C" __m128i* hkClassMemberAccessor_ctor_b0140(char* a1, char* a2, char* a3);
 extern "C" const hkClass* hkClassMember_getClass(hkClassMember* a);
 extern "C" const hkClassMember* hkClass_getMemberByName(hkClass* self, const char* name);
-extern "C" void* hkaInterleavedUncompressedAnimation_dtor_fab20(void* a1);
+extern "C" void* hkaInterleavedUncompressedAnimation_dtor_fab20(void* instance);
 
 // sub_140b32e80  name: hkMemoryResourceHandle::getExternalLinks  // src: LE_MAP (?getExternalLinks@hkMemoryResourceHandle@@UAEXAAV?$hkArray@ULink@hkResourceHandle@@UhkContainerHeapAllocator@@@@@Z, matched by vtable slot 0xb of hkMemoryResourceHandle)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b32e80: resolves dotted member paths on a reflected object into an hkArray of 32-byte entries
 void hkMemoryResourceHandle::getExternalLinks_140b32e80(void* a2__p) {
     SKD_FN(140b32e80);
-    ArrData* a2 = (ArrData*)a2__p;
-    a2->size = 0;
-    int cap = a2->capAndFlags & 0x3FFFFFFF;
+    ArrData* links = (ArrData*)a2__p;
+    links->size = 0;
+    int cap = links->capAndFlags & 0x3FFFFFFF;
     int needed = this->references.size;
     if (cap < needed) {
         int doubled = cap * 2;
         if (needed < doubled)
             needed = doubled;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, a2, needed, 0x20);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, links, needed, 0x20);
     }
 
     int i = 0;
@@ -54,9 +55,9 @@ void hkMemoryResourceHandle::getExternalLinks_140b32e80(void* a2__p) {
         void** refPtr = (void**)&this->variant;
         intptr_t offset = 0;
         do {
-            int idx = a2->size;
-            OutEntry* entry = (OutEntry*)(a2->data + ((intptr_t)idx << 5));
-            a2->size = idx + 1;
+            int idx = links->size;
+            OutEntry* entry = (OutEntry*)(links->data + ((intptr_t)idx << 5));
+            links->size = idx + 1;
 
             char* obj = (char*)*refPtr;
             const char* memberPath = (const char*)(*(uintptr_t*)((char*)this->references.data + offset) & ~(uintptr_t)1);
@@ -102,7 +103,7 @@ void hkMemoryResourceHandle::getExternalLinks_140b32e80(void* a2__p) {
             }
 
         not_found:
-            a2->size--;
+            links->size--;
             hkErrStream_ctor(stream, assertBuf, 0x200);
             {
                 char* s = (char*)hkOstream_write_char_const((char*)stream, "Cannot find member : ");

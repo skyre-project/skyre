@@ -58,12 +58,13 @@ struct V11Guard {
 };
 }
 
-extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacyId /* src: GUESS (medium) */, void** a3) {
-    void* v9[3];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacyId /* src: GUESS (medium) */, void** callbackRef /* src: GUESS (medium) */) {
+    void* acceptType[3];
     char numberStorage[48];
     unsigned long long urlStorage[506];
-    v9[1] = (void*)-2;
-    v9[2] = self;
+    acceptType[1] = (void*)-2;
+    acceptType[2] = self;
     Struct_1413569e0_v6* url;
     {
         V11Guard g{urlStorage};
@@ -77,14 +78,14 @@ extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacy
         bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
         self->unk00 = bnet_Mods_LookupContentRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
-        self->unk23028 = a3[0];
-        self->unk23030 = a3[1];
-        a3[0] = 0;
-        a3[1] = 0;
+        self->unk23028 = callbackRef[0];
+        self->unk23030 = callbackRef[1];
+        callbackRef[0] = 0;
+        callbackRef[1] = 0;
         self->unk23038 = 0;
         bnet_Request_AddAgentHeader_56d20(self);
-        v9[0] = wstr_ApplicationJson;
-        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, v9);
+        acceptType[0] = wstr_ApplicationJson;
+        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, acceptType);
     }
     self->unk00 = DAT_141af4900;
     bnet_Request_AddStandardHeaders(self);

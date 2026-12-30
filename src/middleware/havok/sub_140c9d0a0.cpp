@@ -76,25 +76,25 @@ extern "C" void hkSweptTransformUtil_lerp2(void* p, float f, __m128* out);  // 1
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140c9d0a0(Struct_140c9d0a0_a1* input /* src: GUESS (medium) */, __m128* a2, Struct_140c9d0a0_a3* bodiesOut /* src: GUESS (medium) */) {
-    __m128* transform = a2 + 4;
+extern "C" void sub_140c9d0a0(Struct_140c9d0a0_a1* input /* src: GUESS (medium) */, __m128* outXf /* src: GUESS (medium) */, Struct_140c9d0a0_a3* bodiesOut /* src: GUESS (medium) */) {
+    __m128* transform = outXf + 4;
     hkSweptTransformUtil_lerp2((char*)(input->unk00->unk10) + 0x40,
                                input->unk18->unk60, transform);
     hkSweptTransformUtil_lerp2((char*)(input->unk08->unk10) + 0x40,
-                               input->unk18->unk60, a2 + 8);
-    bodiesOut->unk00 = a2;
-    bodiesOut->unk08 = a2 + 2;
+                               input->unk18->unk60, outXf + 8);
+    bodiesOut->unk00 = outXf;
+    bodiesOut->unk08 = outXf + 2;
     bodiesOut->unk20 = input->unk20;
     bodiesOut->unk18 = input->unk18;
     unsigned unk08 = input->unk00->unk08;
-    *(void**)a2 = *(void**)input->unk00;
-    ((Struct_140c9d0a0_a2*)a2)->unk08 = unk08;
-    ((Struct_140c9d0a0_a2*)a2)->unk18 = input->unk00;
-    ((Struct_140c9d0a0_a2*)a2)->unk10 = transform;
-    void* r9 = ((Struct_140c9d0a0_a2*)a2)->unk20;
+    *(void**)outXf = *(void**)input->unk00;
+    ((Struct_140c9d0a0_a2*)outXf)->unk08 = unk08;
+    ((Struct_140c9d0a0_a2*)outXf)->unk18 = input->unk00;
+    ((Struct_140c9d0a0_a2*)outXf)->unk10 = transform;
+    void* r9 = ((Struct_140c9d0a0_a2*)outXf)->unk20;
     if (r9) {
-        ((Struct_140c9d0a0_a2*)a2)->unk38 = input->unk08;
-        ((Struct_140c9d0a0_a2*)a2)->unk30 = a2 + 8;
+        ((Struct_140c9d0a0_a2*)outXf)->unk38 = input->unk08;
+        ((Struct_140c9d0a0_a2*)outXf)->unk30 = outXf + 8;
     }
-    hkTransform_setMulInverseMul_a4460((__m128*)&bodiesOut->unk30, transform, a2 + 8);
+    hkTransform_setMulInverseMul_a4460((__m128*)&bodiesOut->unk30, transform, outXf + 8);
 }

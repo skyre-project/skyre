@@ -30,15 +30,16 @@ __forceinline char* chunk_elem(long long* a1, unsigned long long i) {
 }
 }
 
-extern "C" void sub_140e8bc90(long long* a1, unsigned char (*a2)(void*, void*)) {
-    long long v2 = a1[0];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e8bc90(long long* table /* src: GUESS (medium) */, unsigned char (*lessFn /* src: GUESS (medium) */)(void*, void*)) {
+    long long count = table[0];
     long long v3 = 0;
-    for (long long i = 1; i < v2; ++i) {
-        if (a2(chunk_elem(a1, v3 + 1), chunk_elem(a1, v3))) {
+    for (long long i = 1; i < count; ++i) {
+        if (lessFn(chunk_elem(table, v3 + 1), chunk_elem(table, v3))) {
             do {
-                unsigned long long v10 = v3;
-                Struct_140e8bc90_lo* lo = (Struct_140e8bc90_lo*)chunk_elem(a1, v3);
-                Struct_140e8bc90_hi* hi = (Struct_140e8bc90_hi*)chunk_elem(a1, v3 + 1);
+                unsigned long long savedSlot = v3;
+                Struct_140e8bc90_lo* lo = (Struct_140e8bc90_lo*)chunk_elem(table, v3);
+                Struct_140e8bc90_hi* hi = (Struct_140e8bc90_hi*)chunk_elem(table, v3 + 1);
                 double kd = hi->unk00;
                 int kt = hi->unk08;
                 hi->unk00 = lo->unk00;
@@ -48,8 +49,8 @@ extern "C" void sub_140e8bc90(long long* a1, unsigned char (*a2)(void*, void*)) 
                 if (v3 <= 0)
                     break;
                 --v3;
-                (void)v10;
-            } while (a2(chunk_elem(a1, v3 + 1), chunk_elem(a1, v3)));
+                (void)savedSlot;
+            } while (lessFn(chunk_elem(table, v3 + 1), chunk_elem(table, v3)));
         }
         v3 = i;
     }

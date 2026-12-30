@@ -91,6 +91,7 @@ __forceinline void DropRef(void* p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname, GASValue* presult, void* pwithStack, void* ppnewTarget, GASValue* powner, int excludeFlags) {
     Args args;
     args.a[0] = varname;
@@ -109,7 +110,7 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
         req.p2 = pwithStack;
         tmp[0] = 0;
         req.v52 = 0;
-        long long v12 = 0;
+        long long thisAddr = 0;
         req.v51a = 0;
         req.v51b = 0;
         Struct_140d27e80_v14* unkE8;
@@ -120,18 +121,18 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
             } else {
                 long long ownerObject = GASValue_ToObject(tmp, (char*)self);
                 if (ownerObject)
-                    v12 = ownerObject + 0x20;
+                    thisAddr = ownerObject + 0x20;
             }
             if (unkE8)
-                v12 = (long long)unkE8 + 0x98;
+                thisAddr = (long long)unkE8 + 0x98;
         } else {
             unkE8 = (Struct_140d27e80_v14*)self->Target;
             if (unkE8) {
                 ++unkE8->unk08;
-                v12 = (long long)unkE8 + 0x98;
+                thisAddr = (long long)unkE8 + 0x98;
             }
         }
-        GASValue_GetPropertyValue(presult, (char*)self, v12, presult);
+        GASValue_GetPropertyValue(presult, (char*)self, thisAddr, presult);
         GASValue_dtor(tmp);
         if (unkE8)
             GRefCountNTSImpl_Release((long long)unkE8);
@@ -160,8 +161,8 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
             ++object->unk08;
     }
 
-    Val v37;
-    GASValue_ToResolveHandler(presult, &v37);
+    Val resolved;
+    GASValue_ToResolveHandler(presult, &resolved);
     *(unsigned long long*)&self->Stack += 0x20;
     GFxValueTagPayload* unk10 = (GFxValueTagPayload*)(void*)self->Stack;
     if ((unsigned long long)unk10 >= self->Stack_pPageEnd) {
@@ -173,7 +174,7 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
     unk10->payload = node;
     ++node->RefCount;
     GASValue_DropRefs(presult);
-    void* ctx = v37.ctx;
+    void* ctx = resolved.ctx;
     presult->T = 0;
     int index = (int)(((long long)(void*)self->Stack - (long long)(uint64_t)self->Stack_pPageStart) >> 5) + 0x20 * self->Stack_Pages_Size - 0x20;
 
@@ -187,7 +188,7 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
     cb.env = (char*)self;
     cb.one = 1;
     cb.idx = index;
-    (*(void (**)(void*, void*, void*, int))(*(char**)v37.obj + 0x50))(v37.obj, &cb, ctx, 0);
+    (*(void (**)(void*, void*, void*, int))(*(char**)resolved.obj + 0x50))(resolved.obj, &cb, ctx, 0);
 
     unsigned char fl = cb.flags;
     cb.vt = GASFnCall_vftable;
@@ -206,17 +207,17 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
     if ((unsigned long long)(void*)self->Stack < (uint64_t)self->Stack_pPageStart)
         GASPagedStack_GASValue_32_PopPage((void**)&self->Stack);
 
-    unsigned char f2 = v37.flags;
+    unsigned char f2 = resolved.flags;
     if (!(f2 & 2)) {
-        if (v37.obj) {
-            DropRef(v37.obj);
-            f2 = v37.flags;
+        if (resolved.obj) {
+            DropRef(resolved.obj);
+            f2 = resolved.flags;
         }
     }
-    v37.obj = 0;
+    resolved.obj = 0;
     if (!(f2 & 1))
-        DropRef(v37.ctx);
-    v37.ctx = 0;
+        DropRef(resolved.ctx);
+    resolved.ctx = 0;
 
     GASValue_dtor(tmp2);
     if (object)

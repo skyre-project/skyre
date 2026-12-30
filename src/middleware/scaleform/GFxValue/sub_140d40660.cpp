@@ -34,11 +34,11 @@ static_assert(sizeof(Struct_140d40660_p) == 0x50, "Struct_140d40660_p layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d40660(Struct_140d40660_p* a1) {
-    Struct_140d40660_p* p = a1;
+extern "C" void* sub_140d40660(Struct_140d40660_p* focusMgr /* src: GUESS (medium) */) {
+    Struct_140d40660_p* p = focusMgr;
     p->TabableArrayStatus = 0;
     GMemoryHeap* obj = GMemory_pGlobalHeap;
-    void* r = obj->vtbl->GetAllocHeap(obj, a1);
+    void* r = obj->vtbl->GetAllocHeap(obj, focusMgr);
     p->unk08 = 0;
     p->unk10 = 0;
     p->unk18 = 0;

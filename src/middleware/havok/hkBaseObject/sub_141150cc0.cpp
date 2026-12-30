@@ -16,12 +16,12 @@ struct Obj_sub_141150cc0 {
     unsigned char unk28;
 };
 }
-extern "C" void** sub_141150cc0(Obj_sub_141150cc0* a1) {
-    a1->__vftable = hkgpAbstractMesh_0_Triangle_hkContainerHeapAllocator_vftable;
-    hkgpAbstractMeshDefinitions_List_reset_57fb0(&a1->unk28);
-    hkGeometryProcessing_PoolAllocator_dtor_50ab0(&a1->unk28);
-    hkgpAbstractMeshDefinitions_List_reset_580d0(&a1->unk10);
-    hkGeometryProcessing_PoolAllocator_dtor_50b90(&a1->unk10);
-    a1->__vftable = hkBaseObject_vftable;
+extern "C" void** sub_141150cc0(Obj_sub_141150cc0* self /* src: GUESS (high) */) {
+    self->__vftable = hkgpAbstractMesh_0_Triangle_hkContainerHeapAllocator_vftable;
+    hkgpAbstractMeshDefinitions_List_reset_57fb0(&self->unk28);
+    hkGeometryProcessing_PoolAllocator_dtor_50ab0(&self->unk28);
+    hkgpAbstractMeshDefinitions_List_reset_580d0(&self->unk10);
+    hkGeometryProcessing_PoolAllocator_dtor_50b90(&self->unk10);
+    self->__vftable = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

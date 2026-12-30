@@ -28,8 +28,8 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a70
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" hkpMoppCode* sub_14112b0e0(Struct_14112b0e0_a1* a1) {
-    int count = a1->unk14;
+extern "C" hkpMoppCode* sub_14112b0e0(Struct_14112b0e0_a1* codeBuf /* src: GUESS (medium) */) {
+    int count = codeBuf->unk14;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkpMoppCode* p = (hkpMoppCode*)obj->blockAlloc(0x40u);
@@ -42,24 +42,24 @@ extern "C" hkpMoppCode* sub_14112b0e0(Struct_14112b0e0_a1* a1) {
     p->buildType = 2;
     if ((p->data.capacityAndFlags & 0x3fffffff) < count)
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&p->data, count, 1);
-    int v5 = p->data.capacityAndFlags & 0x3fffffff;
-    if (v5 < count) {
-        int v6 = 2 * v5;
-        int v7 = count;
-        if (count < v6)
-            v7 = v6;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&p->data, v7, 1);
+    int bufCap = p->data.capacityAndFlags & 0x3fffffff;
+    if (bufCap < count) {
+        int doubledCap = 2 * bufCap;
+        int reqCap = count;
+        if (count < doubledCap)
+            reqCap = doubledCap;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&p->data, reqCap, 1);
     }
     p->data.size = count;
-    int d = a1->unk10 - a1->unk14;
+    int d = codeBuf->unk10 - codeBuf->unk14;
     hkString_memCpy((char*)p->data.data,
-                    (char*)a1->unk18 + (long long)d,
+                    (char*)codeBuf->unk18 + (long long)d,
                     (char*)(unsigned long long)(unsigned)count);
-    char* text = (char*)a1->unk18;
+    char* text = (char*)codeBuf->unk18;
     hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator_SizedHeaderFree((void*)tls2->heap, text);
-    a1->unk18 = 0;
-    a1->unk14 = 0;
-    a1->unk10 = count;
+    codeBuf->unk18 = 0;
+    codeBuf->unk14 = 0;
+    codeBuf->unk10 = count;
     return p;
 }

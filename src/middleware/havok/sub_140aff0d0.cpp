@@ -10,23 +10,24 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140aff0d0(hkbAttachmentFixupSceneModifier* a1, char a2) {
-    hkbAttachmentFixupSceneModifier* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140aff0d0(hkbAttachmentFixupSceneModifier* node /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkbAttachmentFixupSceneModifier* self = node;
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x18);
-        return a1;
+    if ((deleteFlags & 1) == 0)
+        return node;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(node, 0x18);
+        return node;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v4 = 0x18;
+        allocSize = 0x18;
     else
-        v4 = w;
+        allocSize = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v4);
-    return a1;
+    obj->blockFree(node, allocSize);
+    return node;
 }

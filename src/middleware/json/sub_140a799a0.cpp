@@ -26,15 +26,15 @@ struct Pair {
 };
 }
 
-extern "C" Pair* sub_140a799a0(TreeNode** a1, Pair* a2, const CZString* a3) {
-    TreeNode* head = *a1;
+extern "C" Pair* sub_140a799a0(TreeNode** rootSlot /* src: GUESS (low) */, Pair* resultPair /* src: GUESS (low) */, const CZString* keyIn /* src: GUESS (low) */) {
+    TreeNode* head = *rootSlot;
     TreeNode* node = head->parent;
     TreeNode** parentPtr = &head->parent;
     TreeNode* lo = head;
     TreeNode* hi = head;
 
     if (!node->isNil) {
-        unsigned int a3_idx = a3->index;
+        unsigned int a3_idx = keyIn->index;
         for (;;) {
             const char* n_cstr = node->key.cstr;
             unsigned int n_idx = node->key.index;
@@ -45,7 +45,7 @@ extern "C" Pair* sub_140a799a0(TreeNode** a1, Pair* a2, const CZString* a3) {
                 unsigned int n_len = n_idx >> 2;
                 unsigned int a3_len = a3_idx >> 2;
                 size_t cmp_len = a3_len < n_len ? a3_len : n_len;
-                int cmp = memcmp(n_cstr, a3->cstr, cmp_len);
+                int cmp = memcmp(n_cstr, keyIn->cstr, cmp_len);
                 if (cmp < 0) {
                     node = node->right;
                     goto next_iter;
@@ -62,14 +62,14 @@ extern "C" Pair* sub_140a799a0(TreeNode** a1, Pair* a2, const CZString* a3) {
             }
 
             if (hi->isNil) {
-                if (!a3->cstr) {
+                if (!keyIn->cstr) {
                     if (a3_idx < n_idx)
                         hi = node;
                 } else {
                     unsigned int n_len = n_idx >> 2;
                     unsigned int a3_len = a3_idx >> 2;
                     size_t cmp_len = n_len < a3_len ? n_len : a3_len;
-                    int cmp = memcmp(a3->cstr, n_cstr, cmp_len);
+                    int cmp = memcmp(keyIn->cstr, n_cstr, cmp_len);
                     if (cmp < 0) {
                         hi = node;
                     } else if (cmp <= 0 && a3_len < n_len) {
@@ -88,8 +88,8 @@ extern "C" Pair* sub_140a799a0(TreeNode** a1, Pair* a2, const CZString* a3) {
 
     TreeNode* cur = hi->isNil ? *parentPtr : hi->left;
     if (!cur->isNil) {
-        const char* a3_cstr = a3->cstr;
-        unsigned int a3_idx = a3->index;
+        const char* a3_cstr = keyIn->cstr;
+        unsigned int a3_idx = keyIn->index;
         for (;;) {
             unsigned int c_idx = cur->key.index;
             bool less2;
@@ -123,7 +123,7 @@ extern "C" Pair* sub_140a799a0(TreeNode** a1, Pair* a2, const CZString* a3) {
         }
     }
 
-    a2->first = lo;
-    a2->second = hi;
-    return a2;
+    resultPair->first = lo;
+    resultPair->second = hi;
+    return resultPair;
 }

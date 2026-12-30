@@ -45,98 +45,98 @@ namespace {
 struct Val;
 }
 
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" unsigned int GASValue_ToInt32(Val* a1, char* env);  // 140d0dfc0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
-extern "C" char GASObject_SetMember(char* a1, char* environment, long long* a3, char* a4, char* a5);  // 140d13d30
+extern "C" char GASObject_SetMember(char* owner, char* environment, long long* a3, char* newVal, char* propFlags);  // 140d13d30
 
-extern "C" char sub_140ddfc30(Struct_140ddfc30_a1* a1, GASEnvironment* env /* src: GUESS (medium) */, GASString* a3, GASValue* a4, GASPropFlags* a5) {
-    const char* name = *(const char**)a3->pNode;
+extern "C" char sub_140ddfc30(Struct_140ddfc30_a1* filterBase /* src: GUESS (medium) */, GASEnvironment* env /* src: GUESS (medium) */, GASString* propName /* src: GUESS (medium) */, GASValue* valueArg /* src: GUESS (medium) */, GASPropFlags* propFlags /* src: GUESS (medium) */) {
+    const char* name = *(const char**)propName->pNode;
 
     if (strcmp(name, "alpha") == 0) {
-        float v = GASValue_ToNumber((Val*)a4, (char*)env);
-        ((Struct_140ddfc30_a1_2*)a1)->unk6B = (uint8_t)(int)(v * 255.0f);
+        float v = GASValue_ToNumber((Val*)valueArg, (char*)env);
+        ((Struct_140ddfc30_a1_2*)filterBase)->unk6B = (uint8_t)(int)(v * 255.0f);
         return 1;
     }
     if (strcmp(name, "angle") == 0) {
-        a1->unk4A = (int16_t)(10 * GASValue_ToInt32((Val*)a4, (char*)env));
-        float dist = (float)(int16_t)a1->unk4C;
-        float rad = ((float)(int16_t)a1->unk4A * 3.1415927f) / 1800.0f;
+        filterBase->unk4A = (int16_t)(10 * GASValue_ToInt32((Val*)valueArg, (char*)env));
+        float dist = (float)(int16_t)filterBase->unk4C;
+        float rad = ((float)(int16_t)filterBase->unk4A * 3.1415927f) / 1800.0f;
         float c = cosf(rad);
         float s = sinf(rad);
-        a1->unk60 = (c * dist) * 0.05f;
-        a1->unk64 = (s * dist) * 0.05f;
+        filterBase->unk60 = (c * dist) * 0.05f;
+        filterBase->unk64 = (s * dist) * 0.05f;
         return 1;
     }
     if (strcmp(name, "blurX") == 0) {
-        a1->unk54 = GASValue_ToNumber((Val*)a4, (char*)env);
+        filterBase->unk54 = GASValue_ToNumber((Val*)valueArg, (char*)env);
         return 1;
     }
     if (strcmp(name, "blurY") == 0) {
-        a1->unk58 = GASValue_ToNumber((Val*)a4, (char*)env);
+        filterBase->unk58 = GASValue_ToNumber((Val*)valueArg, (char*)env);
         return 1;
     }
     if (strcmp(name, "color") == 0) {
-        uint32_t col = GASValue_ToUInt32((char*)a4, (char*)env);
-        uint8_t oldAlpha = ((Struct_140ddfc30_a1_2*)a1)->unk6B;
-        a1->unk68 = col;
-        ((Struct_140ddfc30_a1_2*)a1)->unk6B = oldAlpha;
+        uint32_t col = GASValue_ToUInt32((char*)valueArg, (char*)env);
+        uint8_t oldAlpha = ((Struct_140ddfc30_a1_2*)filterBase)->unk6B;
+        filterBase->unk68 = col;
+        ((Struct_140ddfc30_a1_2*)filterBase)->unk6B = oldAlpha;
         return 1;
     }
     if (strcmp(name, "distance") == 0) {
-        a1->unk4C = (int16_t)(20 * GASValue_ToInt32((Val*)a4, (char*)env));
-        float dist = (float)(int16_t)a1->unk4C;
-        float rad = ((float)(int16_t)a1->unk4A * 3.1415927f) / 1800.0f;
+        filterBase->unk4C = (int16_t)(20 * GASValue_ToInt32((Val*)valueArg, (char*)env));
+        float dist = (float)(int16_t)filterBase->unk4C;
+        float rad = ((float)(int16_t)filterBase->unk4A * 3.1415927f) / 1800.0f;
         float c = cosf(rad);
         float s = sinf(rad);
-        a1->unk60 = (c * dist) * 0.05f;
-        a1->unk64 = (s * dist) * 0.05f;
+        filterBase->unk60 = (c * dist) * 0.05f;
+        filterBase->unk64 = (s * dist) * 0.05f;
         return 1;
     }
     if (strcmp(name, "hideObject") == 0) {
-        bool b = GASValue_ToBool((char*)a4, (long long)env);
-        uint8_t f48 = a1->unk48;
-        uint32_t f50 = a1->unk50;
+        bool b = GASValue_ToBool((char*)valueArg, (long long)env);
+        uint8_t f48 = filterBase->unk48;
+        uint32_t f50 = filterBase->unk50;
         if (b) {
-            a1->unk50 = f50 | 0x400u;
-            a1->unk48 = f48 | 0x40u;
+            filterBase->unk50 = f50 | 0x400u;
+            filterBase->unk48 = f48 | 0x40u;
         } else {
-            a1->unk50 = f50 & ~0x400u;
-            a1->unk48 = f48 & ~0x40u;
+            filterBase->unk50 = f50 & ~0x400u;
+            filterBase->unk48 = f48 & ~0x40u;
         }
         return 1;
     }
     if (strcmp(name, "inner") == 0) {
-        bool b = GASValue_ToBool((char*)a4, (long long)env);
-        uint32_t f50 = a1->unk50;
+        bool b = GASValue_ToBool((char*)valueArg, (long long)env);
+        uint32_t f50 = filterBase->unk50;
         if (b)
             f50 |= 0x200u;
         else
             f50 &= ~0x200u;
-        a1->unk50 = f50;
+        filterBase->unk50 = f50;
         return 1;
     }
     if (strcmp(name, "knockout") == 0) {
-        bool b = GASValue_ToBool((char*)a4, (long long)env);
-        uint8_t f48 = a1->unk48;
-        uint32_t f50 = a1->unk50;
+        bool b = GASValue_ToBool((char*)valueArg, (long long)env);
+        uint8_t f48 = filterBase->unk48;
+        uint32_t f50 = filterBase->unk50;
         if (b) {
-            a1->unk50 = f50 | 0x100u;
-            a1->unk48 = f48 | 0x20u;
+            filterBase->unk50 = f50 | 0x100u;
+            filterBase->unk48 = f48 | 0x20u;
         } else {
-            a1->unk50 = f50 & ~0x100u;
-            a1->unk48 = f48 & ~0x20u;
+            filterBase->unk50 = f50 & ~0x100u;
+            filterBase->unk48 = f48 & ~0x20u;
         }
         return 1;
     }
     if (strcmp(name, "quality") == 0) {
-        a1->unk5C = (uint32_t)(int64_t)GASValue_ToNumber((Val*)a4, (char*)env);
+        filterBase->unk5C = (uint32_t)(int64_t)GASValue_ToNumber((Val*)valueArg, (char*)env);
         return 1;
     }
     if (strcmp(name, "strength") == 0) {
-        a1->unk70 = GASValue_ToNumber((Val*)a4, (char*)env);
+        filterBase->unk70 = GASValue_ToNumber((Val*)valueArg, (char*)env);
         return 1;
     }
-    return GASObject_SetMember((char*)a1, (char*)env, (long long*)a3, (char*)a4, (char*)a5);
+    return GASObject_SetMember((char*)filterBase, (char*)env, (long long*)propName, (char*)valueArg, (char*)propFlags);
 }

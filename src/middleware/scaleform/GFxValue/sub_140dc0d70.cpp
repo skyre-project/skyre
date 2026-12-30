@@ -81,29 +81,30 @@ __forceinline char* call_get_state(char* a) {
 }
 }
 
-extern "C" int sub_140dc0d70(int* a1, GASEnvironment* environment /* src: GUESS (medium) */, unsigned int a3, int a4, GFxASCharacter* a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_140dc0d70(int* mouseState /* src: GUESS (low) */, GASEnvironment* environment /* src: GUESS (medium) */, unsigned int mouseIndex /* src: GUESS (low) */, int extraArg /* src: GUESS (low) */, GFxASCharacter* targetCharacter /* src: GUESS (low) */) {
     bool isDbl = false;
-    uint64_t idx = a3;
+    uint64_t idx = mouseIndex;
 
     if (((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&environment->StringContext_pContext))->unk558 == 1) {
         uint64_t ticks = GTimer_GetTicks() / 1000ULL;
         char* state = call_get_state((char*)environment);
-        Struct_140dc0d70_posPtr* posPtr = (Struct_140dc0d70_posPtr*)((a3 < 4) ? ((char*)&((Struct_140dc0d70_state_el*)((Struct_140dc0d70_state_h*)state)->unk9C8)[idx]) : (char*)0x20);
+        Struct_140dc0d70_posPtr* posPtr = (Struct_140dc0d70_posPtr*)((mouseIndex < 4) ? ((char*)&((Struct_140dc0d70_state_el*)((Struct_140dc0d70_state_h*)state)->unk9C8)[idx]) : (char*)0x20);
         int x = posPtr->unk00 / kFloat_20;
         int y = posPtr->unk04 / kFloat_20;
-        if ((uint32_t)ticks <= (uint32_t)(a1[6] + 300) && a1[4] == x && a1[5] == y) {
+        if ((uint32_t)ticks <= (uint32_t)(mouseState[6] + 300) && mouseState[4] == x && mouseState[5] == y) {
             isDbl = true;
         }
-        a1[6] = ticks;
-        a1[4] = x;
-        a1[5] = y;
+        mouseState[6] = ticks;
+        mouseState[4] = x;
+        mouseState[5] = y;
     }
 
     EventPayload ev;
-    if (a5) {
-        Struct_140dc0d70_sub* sub = (Struct_140dc0d70_sub*)a5->pNameHandle;
+    if (targetCharacter) {
+        Struct_140dc0d70_sub* sub = (Struct_140dc0d70_sub*)targetCharacter->pNameHandle;
         if (!sub) {
-            sub = (Struct_140dc0d70_sub*)GFxASCharacter_CreateCharacterHandle(a5);
+            sub = (Struct_140dc0d70_sub*)GFxASCharacter_CreateCharacterHandle(targetCharacter);
         }
         Obj* obj = (Obj*)sub->unk18;
         ev.vtbl = GASMouseCtorFunction_LocalInvokeCallback_vftable;
@@ -111,31 +112,31 @@ extern "C" int sub_140dc0d70(int* a1, GASEnvironment* environment /* src: GUESS 
         ev.objPtr = &held;
         ++obj->refCount;
 
-        char* base = (char*)a1 - 0x70;
+        char* base = (char*)mouseState - 0x70;
         long long target = (long long)(*(int64_t*)&environment->StringContext_pContext) + 0x348;
         ev.zero = 0;
         ev.idx = idx;
         ev.eventId = 0x67;
-        long long* arg2 = base ? (long long*)(base + 0x20) : nullptr;
-        ev.arg4 = a4;
+        long long* eventTarget = base ? (long long*)(base + 0x20) : nullptr;
+        ev.arg4 = extraArg;
         ev.isDoubleClick = isDbl;
 
-        char res = GASAsBroadcaster_BroadcastMessageWithCallback(environment, arg2, target, (long long)&ev);
+        char res = GASAsBroadcaster_BroadcastMessageWithCallback(environment, eventTarget, target, (long long)&ev);
         if (--held->refCount == 0) {
             GASStringNode_ReleaseNode(held);
         }
         return res;
     } else {
         long long target = (long long)(*(int64_t*)&environment->StringContext_pContext) + 0x348;
-        char* base = (char*)a1 - 0x70;
+        char* base = (char*)mouseState - 0x70;
         ev.idx = idx;
         ev.vtbl = GASMouseCtorFunction_LocalInvokeCallback_vftable;
-        long long* arg2 = base ? (long long*)(base + 0x20) : nullptr;
+        long long* eventTarget = base ? (long long*)(base + 0x20) : nullptr;
         ev.eventId = 0x67;
         ev.objPtr = nullptr;
         ev.zero = 0;
-        ev.arg4 = a4;
+        ev.arg4 = extraArg;
         ev.isDoubleClick = isDbl;
-        return GASAsBroadcaster_BroadcastMessageWithCallback(environment, arg2, target, (long long)&ev);
+        return GASAsBroadcaster_BroadcastMessageWithCallback(environment, eventTarget, target, (long long)&ev);
     }
 }

@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_1401236d0_p) == 0xC, "Struct_1401236d0_p layout");
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void* DAT_14369ade0;
 
-extern "C" void** sub_1401236d0(void* a1, void** a2) {
-    Struct_1401236d0_p* p = (Struct_1401236d0_p*)*a2;
+extern "C" void** sub_1401236d0(void* a1, void** source /* src: GUESS (medium) */) {
+    Struct_1401236d0_p* p = (Struct_1401236d0_p*)*source;
     if (p) {
         int v = p->unk08;
         ++v;
@@ -24,6 +24,6 @@ extern "C" void** sub_1401236d0(void* a1, void** a2) {
     }
     if (g_pGFxDrawTextManager)
         GRefCountNTSImpl_Release(g_pGFxDrawTextManager);
-    g_pGFxDrawTextManager = *a2;
+    g_pGFxDrawTextManager = *source;
     return &g_pGFxDrawTextManager;
 }

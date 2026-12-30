@@ -59,9 +59,9 @@ extern "C" void GArrayUnsafeBase_Reserve_8e020(void** self, unsigned long long c
 extern "C" void GArrayUnsafeBase_Reserve_8df70(unsigned long long* self, unsigned long long capacity, unsigned long long extraTail);  // 140e8df70
 extern "C" void GPodBVector_ReserveAndClear(long long* self, unsigned long long count, long long extraCount);  // 140e8e0d0
 extern "C" unsigned long long GTessellator_perceiveStyles(Struct_140e8db10* self, unsigned long long* edges);  // 140e92260
-extern "C" void GTessellator_optimizeDirection(Struct_140e8db10* a1);  // 140e91e80
+extern "C" void GTessellator_optimizeDirection(Struct_140e8db10* tessellator);  // 140e91e80
 extern "C" void GTessellator_prepareChainsAndScanbeams(Struct_140e8db10* self);  // 140e92360
-extern "C" int sub_140e91620(char* a1, float y0, float y1, unsigned start, unsigned count);
+extern "C" int sub_140e91620(char* tessellator, float y0, float y1, unsigned start, unsigned count);
 extern "C" void GTessellator_processInterior(Struct_140e8db10* self, float y0, float y1, unsigned flags);  // 140e925f0
 extern "C" void GTessellator_sweepScanbeam(char* self, void* arr, float y);  // 140e93170
 
@@ -74,6 +74,7 @@ inline float vertY(char* a1, unsigned idx) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e8db10(Struct_140e8db10* self) {
     if (!self->unkF0) return;
 
@@ -113,7 +114,7 @@ extern "C" void sub_140e8db10(Struct_140e8db10* self) {
             ++innerIndex;
             if ((unsigned long long)innerIndex < count) yTop = vertY((char*)self, innerIndex);
             unsigned long long unkE0 = self->unkE0;
-            unsigned v20 = edgeIndex;
+            unsigned firstEdge = edgeIndex;
             if (curEdgeIndex < unkE0) {
                 char* ev = (char*)self->unkD8;
                 do {
@@ -122,7 +123,7 @@ extern "C" void sub_140e8db10(Struct_140e8db10* self) {
                     curEdgeIndex = edgeIndex;
                 } while ((unsigned long long)edgeIndex < unkE0);
             }
-            unsigned perceiveFlag = sub_140e91620((char*)self, curYTop, yTop, v20, edgeIndex - v20);
+            unsigned perceiveFlag = sub_140e91620((char*)self, curYTop, yTop, firstEdge, edgeIndex - firstEdge);
             if (self->unk170) {
                 GTessellator_processInterior(self, curYTop, yTop, perceiveFlag);
             } else {

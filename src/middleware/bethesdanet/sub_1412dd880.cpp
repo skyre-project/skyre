@@ -2,15 +2,15 @@
 // Calls fn(*a1) if a1[1] is non-null, zeroes *a1, and returns the call result (or null).
 typedef void* (*sub_1412dd880_fn)(void*);
 
-extern "C" void* sub_1412dd880(void** a1) {
+extern "C" void* sub_1412dd880(void** self /* src: GUESS (medium) */) {
     try {
-        sub_1412dd880_fn f = (sub_1412dd880_fn)a1[1];
+        sub_1412dd880_fn f = (sub_1412dd880_fn)self[1];
         if (f) {
-            void* r = f(*a1);
-            *a1 = 0;
+            void* r = f(*self);
+            *self = 0;
             return r;
         }
-        *a1 = 0;
+        *self = 0;
         return (void*)f;
     } catch (...) {
         throw;

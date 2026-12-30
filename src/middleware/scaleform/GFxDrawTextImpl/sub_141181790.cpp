@@ -116,9 +116,9 @@ struct Cxform {
 }
 extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 extern "C" __int64 GFxLogBase_GFxLog_LogWarning(__int64 self, const char* format, ...);  // 140d816c0
-extern "C" void** GFxMeshCacheManager_GetEventHandler(char* a1);  // 140df1d60
+extern "C" void** GFxMeshCacheManager_GetEventHandler(char* manager);  // 140df1d60
 extern "C" void GFx_RecalculateRectToFit16Bit(void* matrix, void* bounds, void* a3);  // 140e33070
-extern "C" char GFxTextDocView_Display(void* a1p, void* a2, void* a3, void* a4, char nextFrame);  // 140e48d20
+extern "C" char GFxTextDocView_Display(void* docView, void* a2, void* a3, void* a4, char nextFrame);  // 140e48d20
 extern "C" long long GFxTextDocView_GetViewRect(long long self);  // 140e4df10
 extern "C" char DAT_141a9cc48[];
 extern "C" char DAT_1420cce10[];

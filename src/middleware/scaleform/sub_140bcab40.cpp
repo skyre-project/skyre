@@ -87,14 +87,14 @@ typedef unsigned long long u64;
 
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, void* text);  // 140aa3a70
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
-extern "C" void sub_140ac8b80(void* a1, void* inOut, void* a3);
+extern "C" void sub_140ac8b80(void* a1, void* inOut, void* animHolder);
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
 extern "C" void CopyRecordDataPlanes_Thunk(void* a1, void* a2);  // 140aeca70
-extern "C" void BShkbAnimationGraph_SetWorldFromModel(BShkbAnimationGraph* self, void* a2);  // 140bcb640
+extern "C" void BShkbAnimationGraph_SetWorldFromModel(BShkbAnimationGraph* self, void* source);  // 140bcb640
 extern "C" void BShkbAnimationGraph_InterpPose(char* self, unsigned short interpolates);  // 140bcc7e0
-extern "C" unsigned short BShkbAnimationGraph_BlendPoses(BShkbAnimationGraph* self, float a2, void* a3, unsigned int a4);  // 140bccd60
-extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* a4);  // 140bd72c0
+extern "C" unsigned short BShkbAnimationGraph_BlendPoses(BShkbAnimationGraph* self, float blendWeight, void* outPoseRef, unsigned int maxBones);  // 140bccd60
+extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* outputBuf);  // 140bd72c0
 extern "C" long long SetBoneNodeTransforms(char* pose, char* nodes, int numBones);  // 140bdfa20
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
@@ -143,75 +143,75 @@ struct StackPoseGuard {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bcab40(BShkbAnimationGraph* self /* src: GUESS (medium) */, char* buf /* src: GUESS (low) */) {
-    char** p220 = (char**)self->generatorOutputs[0];
-    if (!p220) {
+    char** firstOutput = (char**)self->generatorOutputs[0];
+    if (!firstOutput) {
         return;
     }
-    Struct_140bcab40* v5 = (Struct_140bcab40*)*p220;
-    int count = v5->unk04;
+    Struct_140bcab40* graphHeader = (Struct_140bcab40*)*firstOutput;
+    int count = graphHeader->unk04;
     if (count <= 2) {
         return;
     }
-    if (v5->unk38 <= 0.0f) {
+    if (graphHeader->unk38 <= 0.0f) {
         return;
     }
 
-    unsigned short v6 = (count > 2) ? v5->unk32 : 0;
+    unsigned short boneCount = (count > 2) ? graphHeader->unk32 : 0;
     char* r15;
 
     if (self->physicsWorld != nullptr) {
         r15 = (char*)&self->characterInstance;
-        PoseGuard v25(r15, (unsigned long long)self->behaviorGraph, buf);
-        Struct_140bcab40_v9* v9 = v25.ptr;
-        StackPoseGuard v23(((char*)v9));
+        PoseGuard poseScope(r15, (unsigned long long)self->behaviorGraph, buf);
+        Struct_140bcab40_v9* poseBuf = poseScope.ptr;
+        StackPoseGuard stackPose(((char*)poseBuf));
 
-        char** p228 = (char**)self->generatorOutputs[1];
-        if (p228 && ((Struct_140bcab40_p228*)(*p228))->unk04 > 2 && !(((Struct_140bcab40_p228*)(*p228))->unk38 <= 0.0f)) {
-            v6 = BShkbAnimationGraph_BlendPoses(self, self->interpolationAmounts[0], &v23, 0xFFFF);
-        } else if (v6) {
-            CopyRecordDataPlanes_Thunk(self->generatorOutputs[0], &v23);
+        char** secondOutput = (char**)self->generatorOutputs[1];
+        if (secondOutput && ((Struct_140bcab40_p228*)(*secondOutput))->unk04 > 2 && !(((Struct_140bcab40_p228*)(*secondOutput))->unk38 <= 0.0f)) {
+            boneCount = BShkbAnimationGraph_BlendPoses(self, self->interpolationAmounts[0], &stackPose, 0xFFFF);
+        } else if (boneCount) {
+            CopyRecordDataPlanes_Thunk(self->generatorOutputs[0], &stackPose);
         } else {
             __m128* src = (__m128*)self->characterInstance.unk88;
-            intptr_t off = v9->unk14;
-            _mm_storeu_ps((float*)((char*)v9 + off), _mm_loadu_ps((const float*)&src[0]));
-            _mm_storeu_ps((float*)&((Struct_140bcab40_v9_b*)((char*)v9 + off))->unk10[0], _mm_loadu_ps((const float*)&src[1]));
-            _mm_storeu_ps((float*)&((Struct_140bcab40_v9_b*)((char*)v9 + off))->unk20[0], _mm_loadu_ps((const float*)&src[2]));
-            ((Struct_140bcab40_ptr*)v23.ptr)->unk32 = 0;
+            intptr_t off = poseBuf->unk14;
+            _mm_storeu_ps((float*)((char*)poseBuf + off), _mm_loadu_ps((const float*)&src[0]));
+            _mm_storeu_ps((float*)&((Struct_140bcab40_v9_b*)((char*)poseBuf + off))->unk10[0], _mm_loadu_ps((const float*)&src[1]));
+            _mm_storeu_ps((float*)&((Struct_140bcab40_v9_b*)((char*)poseBuf + off))->unk20[0], _mm_loadu_ps((const float*)&src[2]));
+            ((Struct_140bcab40_ptr*)stackPose.ptr)->unk32 = 0;
         }
 
         bhkSerializable* obj238 = (bhkSerializable*)self->physicsWorld;
-        char* v14 = (char*)obj238->GetWorld2();
+        char* worldPtr = (char*)obj238->GetWorld2();
 
         char inOut[96];
-        hkbContext_ctor(inOut, r15, v14, 0, 0);
+        hkbContext_ctor(inOut, r15, worldPtr, 0, 0);
 
         Struct_140bcab40_src148* src148 = (Struct_140bcab40_src148*)self->characterInstance.unk88;
-        Struct_140bcab40_cur23* cur23 = (Struct_140bcab40_cur23*)v23.ptr;
+        Struct_140bcab40_cur23* cur23 = (Struct_140bcab40_cur23*)stackPose.ptr;
         intptr_t off2 = cur23->unk14;
         _mm_storeu_ps((float*)&((Struct_140bcab40_cur23_b*)((char*)cur23 + off2))->unk20[0], _mm_loadu_ps(&src148->unk20));
 
-        sub_140ac8b80(self->characterInstance.unk30, inOut, &v23);
+        sub_140ac8b80(self->characterInstance.unk30, inOut, &stackPose);
 
-        cur23 = (Struct_140bcab40_cur23*)v23.ptr;
-        char* v15 = (char*)cur23 + cur23->unk34;
-        unsigned int byteSize = (unsigned int)v6 * 0x30;
-        void* v16 = hkbCharacter_accessPoseLocal(r15);
-        hkString_memCpy((char*)v16, v15, (char*)(uintptr_t)byteSize);
+        cur23 = (Struct_140bcab40_cur23*)stackPose.ptr;
+        char* poseDst = (char*)cur23 + cur23->unk34;
+        unsigned int byteSize = (unsigned int)boneCount * 0x30;
+        void* localPose = hkbCharacter_accessPoseLocal(r15);
+        hkString_memCpy((char*)localPose, poseDst, (char*)(uintptr_t)byteSize);
 
-        cur23 = (Struct_140bcab40_cur23*)v23.ptr;
+        cur23 = (Struct_140bcab40_cur23*)stackPose.ptr;
         intptr_t off3 = cur23->unk14;
-        __m128 v28[3];
-        v28[0] = _mm_loadu_ps((const float*)((char*)cur23 + off3));
-        v28[1] = _mm_loadu_ps((const float*)&((Struct_140bcab40_cur23_c*)((char*)cur23 + off3))->unk10[0]);
-        v28[2] = _mm_loadu_ps((const float*)&((Struct_140bcab40_cur23_c*)((char*)cur23 + off3))->unk20[0]);
-        BShkbAnimationGraph_SetWorldFromModel(self, v28);
+        __m128 worldMatrices[3];
+        worldMatrices[0] = _mm_loadu_ps((const float*)((char*)cur23 + off3));
+        worldMatrices[1] = _mm_loadu_ps((const float*)&((Struct_140bcab40_cur23_c*)((char*)cur23 + off3))->unk10[0]);
+        worldMatrices[2] = _mm_loadu_ps((const float*)&((Struct_140bcab40_cur23_c*)((char*)cur23 + off3))->unk20[0]);
+        BShkbAnimationGraph_SetWorldFromModel(self, worldMatrices);
     } else {
-        BShkbAnimationGraph_InterpPose((char*)self, v6);
+        BShkbAnimationGraph_InterpPose((char*)self, boneCount);
         r15 = (char*)&self->characterInstance;
     }
 
-    if (v6) {
+    if (boneCount) {
         void* pose = hkbCharacter_accessPoseLocal(r15);
-        SetBoneNodeTransforms((char*)pose, (char*)&self->boneNodes, v6);
+        SetBoneNodeTransforms((char*)pose, (char*)&self->boneNodes, boneCount);
     }
 }

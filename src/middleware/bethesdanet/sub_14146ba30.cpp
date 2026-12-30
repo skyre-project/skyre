@@ -12,8 +12,9 @@ static_assert(sizeof(Struct_14146ba30_a1) == 0x18, "Struct_14146ba30_a1 layout")
 
 extern "C" void sub_14147bb00(void* self, __int64 result, void* values, long long a4, __int64 a5, __int64 a6);
 
-extern "C" __int64 sub_14146ba30(Struct_14146ba30_a1* a1, __int64 a2, const float* a3, long long a4, __int64 a5, __int64 a6) {
-    __m128 v8 = _mm_loadu_ps(a3);
-    sub_14147bb00(&a1->unk10, a2, &v8, a4, a5, a6);
-    return a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_14146ba30(Struct_14146ba30_a1* self /* src: GUESS (medium) */, __int64 out /* src: GUESS (medium) */, const float* a3, long long extraA /* src: GUESS (medium) */, __int64 extraB /* src: GUESS (medium) */, __int64 extraC /* src: GUESS (medium) */) {
+    __m128 valuesCopy = _mm_loadu_ps(a3);
+    sub_14147bb00(&self->unk10, out, &valuesCopy, extraA, extraB, extraC);
+    return out;
 }

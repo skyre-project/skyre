@@ -21,17 +21,17 @@ struct Struct_140d857b0_p {
 };
 static_assert(sizeof(Struct_140d857b0_p) == 0x10, "Struct_140d857b0_p layout");
 }
-extern "C" long long GHashSetBase_setRawCapacity_86680(void* a1, unsigned long long a2, unsigned long long a3);  // 140d86680
+extern "C" long long GHashSetBase_setRawCapacity_86680(void* tableRef, unsigned long long heapOwner, unsigned long long requestedSize);  // 140d86680
 
-extern "C" long long sub_140d857b0(Struct_140d857b0_a1* table /* src: GUESS (medium) */, unsigned long long a2) {
+extern "C" long long sub_140d857b0(Struct_140d857b0_a1* table /* src: GUESS (medium) */, unsigned long long heapOwner /* src: GUESS (medium) */) {
     Struct_140d857b0_p* p = table->unk00;
     if (!p)
-        return GHashSetBase_setRawCapacity_86680(table, a2, 8);
+        return GHashSetBase_setRawCapacity_86680(table, heapOwner, 8);
 
     unsigned long long mask = p->unk08;
     unsigned long long count = p->unk00;
     if (5 * count > 4 * mask + 4)
-        return GHashSetBase_setRawCapacity_86680(table, a2, 2 * mask + 2);
+        return GHashSetBase_setRawCapacity_86680(table, heapOwner, 2 * mask + 2);
 
     return count;
 }

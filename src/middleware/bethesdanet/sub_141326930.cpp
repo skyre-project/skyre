@@ -18,10 +18,10 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" bool sub_141326930(Struct_141326930_a1* a1) {
-    a1->unk10 = 3;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    BSString_Set_0d710((BSStr*)&a1->unk18, str_Empty_19, 0);
-    return BSString_Set_0d710((BSStr*)&a1->unk28, str_Empty_19, 0);
+extern "C" bool sub_141326930(Struct_141326930_a1* self /* src: GUESS (high) */) {
+    self->unk10 = 3;
+    self->unk00 = 0;
+    self->unk08 = 0;
+    BSString_Set_0d710((BSStr*)&self->unk18, str_Empty_19, 0);
+    return BSString_Set_0d710((BSStr*)&self->unk28, str_Empty_19, 0);
 }

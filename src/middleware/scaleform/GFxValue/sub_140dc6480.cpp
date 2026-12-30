@@ -32,20 +32,21 @@ extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" char* GASFnCall_Arg(char* a, int b);  // 140d0c7f0
 extern "C" char GFxAmpViewStats_AddMarker(long long a, long long b);  // 140de7f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc6480(GASFnCall* object /* src: GUESS (low) */) {
     unsigned char* unk08 = (unsigned char*)object->Result;
     char result = ((char (*)(unsigned char*))GASValue_DropRefs)(unk08);
     *unk08 = 1;
     long long unk30 = (long long)object->Env;
     if (unk30 && object->NArgs) {
-        char* v5 = GASFnCall_Arg((char*)object, 0);
-        Struct_140dc6480_v10* v10;
-        GASValue_ToStringImpl(v5, (long long*)&v10, unk30, -1, 0);
-        long long markerType = v10->unk00;
+        char* argumentSlot = GASFnCall_Arg((char*)object, 0);
+        Struct_140dc6480_v10* markerNode;
+        GASValue_ToStringImpl(argumentSlot, (long long*)&markerNode, unk30, -1, 0);
+        long long markerType = markerNode->unk00;
         Struct_140dc6480_v7* movieRoot = (Struct_140dc6480_v7*)((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)object->Env);
         result = GFxAmpViewStats_AddMarker(movieRoot->unk2BE0, markerType);
-        if ((v10->unk10)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v10);
+        if ((markerNode->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)markerNode);
     }
     return result;
 }

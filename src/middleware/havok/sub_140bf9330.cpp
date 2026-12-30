@@ -38,11 +38,11 @@ extern "C" char DAT_1419c09c0[];
         } \
     }
 
-extern "C" unsigned sub_140bf9330(char* a1) {
+extern "C" unsigned sub_140bf9330(char* queue /* src: GUESS (medium) */) {
     unsigned long long* Value = (unsigned long long*)TlsGetValue(hkMonitorStream_m_instance);
     unsigned unitResult;
     unsigned char job[2];
-    unsigned result = hkJobQueue_getNextJob(a1, job, 0);
+    unsigned result = hkJobQueue_getNextJob(queue, job, 0);
     if (result)
         return result;
     do {
@@ -101,8 +101,8 @@ extern "C" unsigned sub_140bf9330(char* a1) {
             break;
         }
         typedef unsigned (*Handler)(void*, unsigned char*, unsigned);
-        Handler* table = *(Handler**)&((Struct_140bf9330_a1_el*)((Struct_140bf9330_a1_h*)a1)->unk168)[job[1]].unk00;
-        unitResult = table[job[0]](a1, job, job[0]);
+        Handler* table = *(Handler**)&((Struct_140bf9330_a1_el*)((Struct_140bf9330_a1_h*)queue)->unk168)[job[1]].unk00;
+        unitResult = table[job[0]](queue, job, job[0]);
         TIMER_BEGIN(str_Et);
     } while (!unitResult);
     return unitResult;

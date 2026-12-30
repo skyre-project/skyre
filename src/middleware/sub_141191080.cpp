@@ -10,8 +10,8 @@ static_assert(sizeof(Struct_141191080_a1) == 0x10, "Struct_141191080_a1 layout")
 }
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 
-extern "C" void* sub_141191080(Struct_141191080_a1* a1) {
-    a1->unk00 = 0;
-    crt_memset(&a1->unk08, 0, 0x200);
-    return a1;
+extern "C" void* sub_141191080(Struct_141191080_a1* bin /* src: GUESS (low) */) {
+    bin->unk00 = 0;
+    crt_memset(&bin->unk08, 0, 0x200);
+    return bin;
 }

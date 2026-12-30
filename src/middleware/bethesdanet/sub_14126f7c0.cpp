@@ -20,26 +20,27 @@ struct Elem800 {
 };
 }
 
-extern "C" __int64* sub_14126f7c0(__int64* object /* src: GUESS (low) */, __int64* a2) {
-    if (object != a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64* sub_14126f7c0(__int64* object /* src: GUESS (low) */, __int64* source /* src: GUESS (medium) */) {
+    if (object != source) {
         Elem800* element = (Elem800*)object[0];
-        Elem800* v4 = (Elem800*)a2[1];
+        Elem800* sourceEnd = (Elem800*)source[1];
         Elem800* oldEnd = (Elem800*)object[1];
-        Elem800* v6 = (Elem800*)a2[0];
-        unsigned __int64 v7 = v4 - v6;
+        Elem800* sourceBegin = (Elem800*)source[0];
+        unsigned __int64 neededCount = sourceEnd - sourceBegin;
         unsigned __int64 oldSize = oldEnd - element;
         unsigned __int64 oldCapacity = (Elem800*)object[2] - element;
-        if (v7 > oldCapacity) {
-            if (v7 > 0x1FFFFFFFFFFFFFULL) {
+        if (neededCount > oldCapacity) {
+            if (neededCount > 0x1FFFFFFFFFFFFFULL) {
                 std_vector_Xlen_74260();
             }
             unsigned __int64 half = oldCapacity >> 1;
             if (oldCapacity <= 0x1FFFFFFFFFFFFFULL - half) {
                 unsigned __int64 copy = half + oldCapacity;
-                if (copy < v7) {
-                    copy = v7;
+                if (copy < neededCount) {
+                    copy = neededCount;
                 }
-                v7 = copy;
+                neededCount = copy;
             }
             if (element) {
                 if (element != oldEnd) {
@@ -55,15 +56,15 @@ extern "C" __int64* sub_14126f7c0(__int64* object /* src: GUESS (low) */, __int6
                     g_bnet_ModDetails_dtor_ptr(element);
                 }
             }
-            std_vector_Buy_73610(object, v7);
-            object[1] = (__int64)std_Uninitialized_copy_0x800(object, v6, v4, (void*)object[0]);
-        } else if (v7 > oldSize) {
-            Elem800* mid = v6 + oldSize;
-            std_copy_64be0(v6, mid, element);
-            object[1] = (__int64)std_Uninitialized_copy_0x800(object, mid, v4, (void*)object[1]);
+            std_vector_Buy_73610(object, neededCount);
+            object[1] = (__int64)std_Uninitialized_copy_0x800(object, sourceBegin, sourceEnd, (void*)object[0]);
+        } else if (neededCount > oldSize) {
+            Elem800* mid = sourceBegin + oldSize;
+            std_copy_64be0(sourceBegin, mid, element);
+            object[1] = (__int64)std_Uninitialized_copy_0x800(object, mid, sourceEnd, (void*)object[1]);
         } else {
-            Elem800* newEnd = element + v7;
-            std_copy_64be0(v6, v4, element);
+            Elem800* newEnd = element + neededCount;
+            std_copy_64be0(sourceBegin, sourceEnd, element);
             Elem800* end = (Elem800*)object[1];
             for (Elem800* p = newEnd; p != end; ++p) {
                 if (p) {

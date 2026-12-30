@@ -122,7 +122,7 @@ struct AabbQuery;
 
 extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* oldJob, void* jobOut, int waitStatus);  // 140bf9980
 extern "C" long long hkAabbTree_queryAabb_3b970(__m128* self, __m128* aabb, long long collector);  // 14113b970
-extern "C" void* sub_14115ab20(AabbQuery* a1, void* box, void* collector);
+extern "C" void* sub_14115ab20(AabbQuery* query, void* box, void* collector);
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" float DAT_141829400;
@@ -184,7 +184,7 @@ struct JobEntry {
 }  // namespace
 
 struct Opaque_1411250b0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCriticalSection, Struct_1411250b0_a2* a2) {
+extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCriticalSection, Struct_1411250b0_a2* queryJob /* src: GUESS (medium) */) {
     Struct_1411250b0_tls* tls = (Struct_1411250b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1411250b0_cur* cur = (Struct_1411250b0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -194,10 +194,10 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    Struct_1411250b0_input* input = (Struct_1411250b0_input*)a2->unk20;
-    void* broadphase0 = a2->unk30;
+    Struct_1411250b0_input* input = (Struct_1411250b0_input*)queryJob->unk20;
+    void* broadphase0 = queryJob->unk30;
     int idx = 0;
-    __m128* broadphase1 = (__m128*)a2->unk38;
+    __m128* broadphase1 = (__m128*)queryJob->unk38;
 
     FixedBufferCollector fixedCol;
     __m128 aabb[2];
@@ -229,12 +229,12 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
     collector.transform2 = *(__m128*)&input->unk50[0];
     collector.fieldC8 = input->unk90;
 
-    AabbQuery* aabbQuery = (AabbQuery*)a2->unk40;
+    AabbQuery* aabbQuery = (AabbQuery*)queryJob->unk40;
 
-    if (a2->unk58 > 0) {
+    if (queryJob->unk58 > 0) {
         float scale = kFloat_0p5_copy3;
         do {
-            JobEntry* entries = (JobEntry*)a2->unk50;
+            JobEntry* entries = (JobEntry*)queryJob->unk50;
             JobEntry* entry = &entries[idx];
 
             fixedCol.pointsBase = entry->results;
@@ -246,13 +246,13 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
             Struct_1411250b0_col* col = (Struct_1411250b0_col*)entry->collidable;
             Struct_1411250b0_shape* shape = (Struct_1411250b0_shape*)col->unk00;
             void* motion = col->unk10;
-            float tolerance = a2->unk48 - (((Struct_1411250b0_unk20*)a2->unk20)->unk10 * scale);
+            float tolerance = queryJob->unk48 - (((Struct_1411250b0_unk20*)queryJob->unk20)->unk10 * scale);
 
             (*(void (**)(void*, void*, float, __m128*))(shape->unk00 + 0x38))(
                 shape, motion, tolerance, aabb);
 
             collector.rootCollidable = entry->collidable;
-            collector.maxDistance = a2->unk48;
+            collector.maxDistance = queryJob->unk48;
             collector.collisionFilterInfo = shape->unk18;
 
             if (broadphase0) {
@@ -268,7 +268,7 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
 
             entry->numResults = fixedCol.numPoints;
             ++idx;
-        } while (idx < a2->unk58);
+        } while (idx < queryJob->unk58);
     }
 
     Struct_1411250b0_tls2* tls2 = (Struct_1411250b0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
@@ -280,5 +280,5 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
         tls2->unk08 = (uint64_t)&cur2->unk10;
     }
 
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)a2, a2, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)queryJob, queryJob, 0);
 }

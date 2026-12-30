@@ -29,7 +29,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" long long ContentMenu_ShowSpinner(char* a1, long long a2);  // 140570330
+extern "C" long long ContentMenu_ShowSpinner(char* menu, long long payload);  // 140570330
 extern "C" void ContentMenu_OnLoginError(char* a1, unsigned code);  // 1405727a0
 extern "C" long long sub_1405f6870(char* self, unsigned requestId, unsigned char* name, void* argument);
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
@@ -73,35 +73,35 @@ struct GFxVal {
 };
 }
 
-extern "C" bool sub_140572570(Struct_140572570_a1* a1, const char* a2, const char* argument /* src: GUESS (medium) */) {
-    if (!a2 || !*a2 || !argument || !*argument)
+extern "C" bool sub_140572570(Struct_140572570_a1* menu /* src: GUESS (medium) */, const char* userName /* src: GUESS (medium) */, const char* argument /* src: GUESS (medium) */) {
+    if (!userName || !*userName || !argument || !*argument)
         return false;
 
-    long long res = sub_1405f6870(g_pRequester, 0x65, (unsigned char*)a2, (void*)argument);
+    long long res = sub_1405f6870(g_pRequester, 0x65, (unsigned char*)userName, (void*)argument);
 
     {
-        TempBSStr t1(a2);
+        TempBSStr t1(userName);
         const char* src1 = t1.s.data ? t1.s.data : &str_Empty_19;
-        BSString_Set_0d710((BSStr*)&a1->unk128, src1, 0);
+        BSString_Set_0d710((BSStr*)&menu->unk128, src1, 0);
     }
 
     {
         TempBSStr t2(argument);
         const char* src2 = t2.s.data ? t2.s.data : &str_Empty_19;
-        BSString_Set_0d710((BSStr*)&a1->unk138, src2, 0);
+        BSString_Set_0d710((BSStr*)&menu->unk138, src2, 0);
     }
 
     if (res != -1) {
-        ContentMenu_ShowSpinner((char*)a1, (long long)"$Logging you in...");
+        ContentMenu_ShowSpinner((char*)menu, (long long)"$Logging you in...");
         return true;
     }
 
-    if (a1->unk120 != 0) {
+    if (menu->unk120 != 0) {
         GFxVal arg("BNET_UNKNOWN_ERROR");
-        bool resolve = (a1->unk70 & 0x8F) == 8;
-        GFxValue_ObjectInterface_Invoke((void**)a1->unk68, a1->unk78, 0, "ShowLoginScreen_AfterFailure", (char*)&arg, 1, resolve);
+        bool resolve = (menu->unk70 & 0x8F) == 8;
+        GFxValue_ObjectInterface_Invoke((void**)menu->unk68, menu->unk78, 0, "ShowLoginScreen_AfterFailure", (char*)&arg, 1, resolve);
     } else {
-        ContentMenu_OnLoginError((char*)a1, 0x1E);
+        ContentMenu_OnLoginError((char*)menu, 0x1E);
     }
 
     return false;

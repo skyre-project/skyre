@@ -27,12 +27,12 @@ struct AllocFunctorHome {
 };
 }
 
-extern "C" unsigned sub_14014c870(Struct_14014c870_a1* a1) {
+extern "C" unsigned sub_14014c870(Struct_14014c870_a1* entryArray /* src: GUESS (medium) */) {
     AllocFunctorHome f;
     f.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.self = (char*)a1;
+    f.self = (char*)entryArray;
     try {
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f, a1->unk08, 0x10);
+        return BSTArrayBase_AddUninitialized((unsigned*)&entryArray->unk10, (IAllocatorFunctor*)&f, entryArray->unk08, 0x10);
     } catch (...) {
         throw;
     }

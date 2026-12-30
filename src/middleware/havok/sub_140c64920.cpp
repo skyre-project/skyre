@@ -48,17 +48,18 @@ extern "C" int GetDataObjectType(int type, int subtype, void* itemClass, int tup
 extern "C" char DAT_141a18ae8[];
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* self /* src: GUESS (medium) */, int index /* name src: FO4_PDB */) {
     char* unk18 = (char*)self->unk18 + (long long)(index * self->unk24);
     Struct_140c64920_v7* result;
     int unk38;
     if (self->unk3C != 0) {
         unsigned int unk28 = self->unk28;
-        int v5;
+        int elemSize;
         if (unk28 == 0x19)
-            v5 = hkClass_getObjectSize((char*)self->unk30);
+            elemSize = hkClass_getObjectSize((char*)self->unk30);
         else
-            v5 = ((Struct_140c64920_ret*)(hkClassMember_getClassMemberTypeProperties((char*)(unsigned long long)unk28)))->unk10;
+            elemSize = ((Struct_140c64920_ret*)(hkClassMember_getClassMemberTypeProperties((char*)(unsigned long long)unk28)))->unk10;
         Struct_140c64920_tls* tls = (Struct_140c64920_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* mm = tls->unk58;
         result = (Struct_140c64920_v7*)(char*)((hkMemoryAllocator*)mm)->blockAlloc(0x40);
@@ -66,17 +67,17 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         int unk3C = self->unk3C;
         char* unk10 = (char*)self->unk10;
         char* unk30 = (char*)self->unk30;
-        unsigned int v11 = self->unk28;
+        unsigned int memberType = self->unk28;
         result->unk08 = 0xFFFF;
         result->unk10 = unk10;
         result->unk20 = unk3C;
         result->unk00 = hkDataArrayNative_vftable;
         result->unk18 = unk18;
-        result->unk24 = v5;
-        result->unk28 = v11;
+        result->unk24 = elemSize;
+        result->unk28 = memberType;
         result->unk30 = unk30;
         result->unk3C = 0;
-        int dataObjectType = GetDataObjectType(0x16, v11, unk30, 0);
+        int dataObjectType = GetDataObjectType(0x16, memberType, unk30, 0);
         if (dataObjectType <= 0x10)
             unk38 = 0x10;
         else

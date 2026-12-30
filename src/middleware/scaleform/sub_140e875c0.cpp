@@ -4,8 +4,8 @@
 
 extern "C" double crt_sqrt(double);  // 1415a9a9e
 
-extern "C" void GStrokePath_ClosePolygon(void* self, char a2);  // 140e823a0
-extern "C" unsigned long long GArrayPagedBase_GStrokeVertexType_allocatePage(unsigned long long* a1, unsigned long long a2);  // 140e82700
+extern "C" void GStrokePath_ClosePolygon(void* self, char closing);  // 140e823a0
+extern "C" unsigned long long GArrayPagedBase_GStrokeVertexType_allocatePage(unsigned long long* container, unsigned long long page);  // 140e82700
 extern "C" void GStrokerAA_tessellate(void* self);  // 140e8b1c0
 
 namespace {
@@ -106,14 +106,14 @@ struct PathBuilder {
 
 }  // namespace
 
-extern "C" void sub_140e875c0(PathBuilder* self /* src: GUESS (medium) */, SegmentList* a2, int a3) {
+extern "C" void sub_140e875c0(PathBuilder* self /* src: GUESS (medium) */, SegmentList* segments /* src: GUESS (medium) */, int segType /* src: GUESS (medium) */) {
     self->path.Clear();
     self->unk58 = 0;
     self->unk78 = 0;
 
-    for (uint32_t i = 0; i < a2->count; ++i) {
-        Segment& seg = a2->pages[i >> 6][i & 0x3F];
-        if (a3 >= 0 && seg.type != a3) {
+    for (uint32_t i = 0; i < segments->count; ++i) {
+        Segment& seg = segments->pages[i >> 6][i & 0x3F];
+        if (segType >= 0 && seg.type != segType) {
             continue;
         }
         uint32_t vcount = seg.count;

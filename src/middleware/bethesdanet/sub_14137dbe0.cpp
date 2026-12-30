@@ -35,7 +35,7 @@ extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned lon
 extern "C" void bnet_Messages_DeleteMessageNode_7b9c0(void* p);  // 14137b9c0
 extern "C" void* bnet_Messages_NewListResponse();  // 14137bab0
 extern "C" void* bnet_Callback_SetAnswer_7bd10(char* self, void** answer);  // 14137bd10
-extern "C" void bnet_Messages_ListRequest_StoreErrorMessage(void* a1, void* a2);  // 14137e3a0
+extern "C" void bnet_Messages_ListRequest_StoreErrorMessage(void* self, void* response);  // 14137e3a0
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
@@ -73,6 +73,7 @@ struct ErrorBuffer {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
     bnet_Messages_ListRequest_StoreErrorMessage(self, object);
     long long unk1E30 = bnet_ResultFromCoreError(object->unk0C, object->unk10, object->unk1E30);
@@ -90,13 +91,13 @@ extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium)
     } else {
         void* listResponse = bnet_Messages_NewListResponse();
         ResponseGuard g(listResponse, &bnet_Messages_DeleteMessageNode_7b9c0);
-        long long v14 = 0;
+        long long errorCode = 0;
         ErrorBuffer err;
         err.unk8 = 0;
         err.msg[0] = 0;
-        char* v15 = nullptr;
+        char* responseText = nullptr;
         char* json = bnet_HttpResponse_GetJson((char*)object);
-        int res = ((int (*)(char*, const char*, char**))&FindJsonMemberDefault)(json, "platform.response", &v15);
+        int res = ((int (*)(char*, const char*, char**))&FindJsonMemberDefault)(json, "platform.response", &responseText);
         if (res != 0) {
             g.deleter = nullptr;
             DirectGuard dg(listResponse);
@@ -111,12 +112,12 @@ extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium)
             }
             (*(void (**)(char*, void**, long long))(*(char**)self + 0x20))((char*)self, out, 0x1000000010001LL);
         } else {
-            ConvertMultiMessage(v15, (char*)listResponse, (char*)&v14, (const char*)&err);
-            if (v14 != 0) {
+            ConvertMultiMessage(responseText, (char*)listResponse, (char*)&errorCode, (const char*)&err);
+            if (errorCode != 0) {
                 g.deleter = nullptr;
                 DirectGuard dg(listResponse);
                 (*(void (**)(char*, char*))(*(char**)self + 0x30))((char*)self, err.msg);
-                (*(void (**)(char*, void**, long long))(*(char**)self + 0x20))((char*)self, out, v14);
+                (*(void (**)(char*, void**, long long))(*(char**)self + 0x20))((char*)self, out, errorCode);
             } else {
                 Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->unk23028;
                 p->unk90 = unk1E30;

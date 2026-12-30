@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" __declspec(noreturn) void std_vector_Xlen_74140();
-extern "C" char* std_vector_0x48_Reallocate(void* a1, long long a2);  // 141402d40
+extern "C" char* std_vector_0x48_Reallocate(void* items, long long capacity);  // 141402d40
 
 namespace {
 struct Elem48 {

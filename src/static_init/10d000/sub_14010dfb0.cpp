@@ -43,7 +43,7 @@ struct ScrapFunctor {
 };
 }
 
-extern "C" unsigned sub_14010dfb0(Struct_14010dfb0_self* self, char** a2) {
+extern "C" unsigned sub_14010dfb0(Struct_14010dfb0_self* self, char** source /* src: GUESS (medium) */) {
     ScrapFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     f.owner = self;
@@ -56,7 +56,7 @@ extern "C" unsigned sub_14010dfb0(Struct_14010dfb0_self* self, char** a2) {
         e->unk00 = 0;
         e->unk08 = 0;
         char* src = str_Empty_19;
-        char* p = *a2;
+        char* p = *source;
         if (p)
             src = p;
         BSString_Set_0d710((BSStr*)e, src, 0);

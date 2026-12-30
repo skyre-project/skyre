@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140e9e970_v21) == 0x68, "Struct_140e9e970_v21 layout
 
 extern "C" long long GFxGlyphSlotQueue_releaseSlot(char* self, Struct_140ea0ae0* slot);  // 140ea2440
 
-extern "C" long long sub_140e9e970(Struct_140e9e970_a1* glyphCache /* src: GUESS (medium) */, unsigned int textureIndex /* src: GUESS (medium) */, bool a3) {
+extern "C" long long sub_140e9e970(Struct_140e9e970_a1* glyphCache /* src: GUESS (medium) */, unsigned int textureIndex /* src: GUESS (medium) */, bool releaseTexture /* src: GUESS (medium) */) {
     Struct_140e9e970_v4* unkAD0 = (Struct_140e9e970_v4*)&glyphCache->unkAD0;
     Struct_140ea0ae0* slot = (Struct_140ea0ae0*)glyphCache->unkAD8;
     char* unk08;
@@ -129,7 +129,7 @@ extern "C" long long sub_140e9e970(Struct_140e9e970_a1* glyphCache /* src: GUESS
 
     long long result = 5ull * textureIndex;
     ((Struct_140e9e970_unk78_el*)(&glyphCache->unk78))[textureIndex].unk00 = 0;
-    if (a3) {
+    if (releaseTexture) {
         Struct_140e9e970_v21* unk00 = (Struct_140e9e970_v21*)((Struct_140e9e970_a1_el*)glyphCache)[textureIndex].unk00;
         Struct_140e9e970_obj* obj = (Struct_140e9e970_obj*)unk00->unk58;
         (*(void (**)(void*, void*))(obj->unk00 + 0x58))(obj, &unk00->unk60);

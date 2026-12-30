@@ -54,9 +54,9 @@ extern "C" void BSTArrayBase_Resize_5fbb0(void* a, void* b, unsigned long long n
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 
 extern "C" GFxAmpMemItem* sub_140e5abb0(Struct_140e5abb0_owner* owner /* src: GUESS (medium) */, int tag /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */, int value /* src: GUESS (low) */) {
-    int allocFlags = 2;  // passed by pointer to the allocator (src: GUESS (low))
+    int statId = 2;  // passed by pointer to the allocator (src: GUESS (low))
     GMemoryHeap* obj = GMemory_pGlobalHeap;
-    Struct_140e5abb0_record* record = (Struct_140e5abb0_record*)obj->vtbl->AllocAutoHeap_E(obj, owner, 0x48, &allocFlags);  // src: GUESS (low)
+    Struct_140e5abb0_record* record = (Struct_140e5abb0_record*)obj->vtbl->AllocAutoHeap_E(obj, owner, 0x48, &statId);  // src: GUESS (low)
     if (record) {
         record->unk00 = GRefCountImplCore_vftable;
         record->unk08 = 1;

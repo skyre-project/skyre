@@ -11,7 +11,7 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" void bnet_SetThreadNameForDebugger(int a1, ULONG_PTR a2);  // 141385c80
+extern "C" void bnet_SetThreadNameForDebugger(int threadNumber, ULONG_PTR threadName);  // 141385c80
 extern "C" long long bnet_Thread_ThreadProc(void** lpThreadParameter);  // 141385d30
 extern "C" long long bnet_ErrorFromLastWindowsError(void);  // 1413e2fc0
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90

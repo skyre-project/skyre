@@ -13,7 +13,8 @@ static_assert(sizeof(Struct_140d456d0_a1) == 0x58, "Struct_140d456d0_a1 layout")
 }
 extern "C" int GFxStream_GetTagEndPosition(void* p);  // 140d78120
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d456d0(Struct_140d456d0_a1* stream /* src: GUESS (medium) */) {
-    int v1 = stream->unk54 - stream->unk50 + stream->unk4C;
-    return (long long)(GFxStream_GetTagEndPosition(stream) - v1);
+    int tagAdjust = stream->unk54 - stream->unk50 + stream->unk4C;
+    return (long long)(GFxStream_GetTagEndPosition(stream) - tagAdjust);
 }

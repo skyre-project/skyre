@@ -65,7 +65,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(Map* m, Alloc140aa66b0* alloc, int count);  // 140aa6d10
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
+extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* dest);  // 140c03870
 extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
 extern "C" RefObj* hkpSerializedAgentNnEntry_ctor(void* mem);  // 140baae60
 extern "C" int hkpSaveContactPointsUtil_serializeCollisionEntry(void* a1, unsigned long long a2, unsigned long long a3, RefObj* a4);  // 140ba9a60
@@ -76,9 +76,9 @@ extern "C" void hkMapBase_dtor(void* m);  // 140aa6510
 
 struct Opaque_140ba9670_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ba9670_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** a2, int a3, Opaque_140ba9670_a4* a4) {
-    long long count = a3;
-    Struct_140ba9670_first_elem* first_elem = (Struct_140ba9670_first_elem*)a2[0];
+extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** bodyPtrs /* src: GUESS (low) */, int bodyCount /* src: GUESS (low) */, Opaque_140ba9670_a4* outSys /* src: GUESS (low) */) {
+    long long count = bodyCount;
+    Struct_140ba9670_first_elem* first_elem = (Struct_140ba9670_first_elem*)bodyPtrs[0];
     Struct_140ba9670_ctx_10* ctx_10 = first_elem->unk10;
 
     Map map;
@@ -86,7 +86,7 @@ extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** a2, int a3, Opaque
     map.count = 0;
     map.cap_mask = -1;
 
-    if (a3) {
+    if (bodyCount) {
         hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&map, &hkContainerHeapAllocator_s_alloc, count);
     }
 
@@ -94,13 +94,13 @@ extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** a2, int a3, Opaque
     long long n = count;
     if ((int)count > 0) {
         do {
-            hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, (unsigned long long)(a2[i] + 0x20), 0);
+            hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, (unsigned long long)(bodyPtrs[i] + 0x20), 0);
 
             Arr16 arr;
             arr.data = nullptr;
             arr.size = 0;
             arr.cap = 0x80000000;
-            hkpLinkedCollidable_getCollisionEntriesSorted(a2[i] + 0x20, &arr);
+            hkpLinkedCollidable_getCollisionEntriesSorted(bodyPtrs[i] + 0x20, &arr);
 
             int j = 0;
             if (arr.size > 0) {
@@ -115,7 +115,7 @@ extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** a2, int a3, Opaque
                         mem->memSizeAndFlags = 0x170;
                         RefObj* obj = hkpSerializedAgentNnEntry_ctor(mem);
                         if (!hkpSaveContactPointsUtil_serializeCollisionEntry(a1, *(unsigned long long*)(base + offset), ctx_10->unkC8, obj)) {
-                            hkpPhysicsSystemWithContacts_addContact(a4, (char*)obj);
+                            hkpPhysicsSystemWithContacts_addContact(outSys, (char*)obj);
                         }
                         hkReferencedObject_RemoveReference(obj);
                     }

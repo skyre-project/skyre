@@ -21,10 +21,11 @@ struct Guard2 {
 }
 
 // move-out of a (ptr,ptr) pair via callee-filled guard, then run guard release
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_141465850(Struct_141465850_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard2 g;
-    void* v9 = self->unk08;
-    unsigned long long* v = bnet_std_Functional_ctor_5d800(&g, &v9, buffer, room);
+    void* handler = self->unk08;
+    unsigned long long* v = bnet_std_Functional_ctor_5d800(&g, &handler, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

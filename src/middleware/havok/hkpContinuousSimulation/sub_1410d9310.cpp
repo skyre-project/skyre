@@ -97,35 +97,35 @@ struct ArrData {
 extern "C" void* DAT_1420bce08[];
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" int hkSolveGetToiViolatingConstraintVelocity(uint64_t a1, uint64_t constraint, uint64_t bodies, int maxVelocities, void* velocities);  // 141106e90
-extern "C" int sub_1410d8a10(float scale, void* a2, void* a3, int count, void* a5);
+extern "C" int sub_1410d8a10(float scale, void* bodyInfo, void* velocities, int count, void* tableRef);
 
 }  // namespace
-extern "C" char* sub_1410d9310(char* a1, Struct_140b89660* a2, Struct_1410d9310_a3* a3, hkpProcessCollisionInput* a4, ArrData* a5) {
+extern "C" char* sub_1410d9310(char* outFlag /* src: GUESS (medium) */, Struct_140b89660* worldCtx /* src: GUESS (medium) */, Struct_1410d9310_a3* pairs /* src: GUESS (medium) */, hkpProcessCollisionInput* collisionInput /* src: GUESS (medium) */, ArrData* hits /* src: GUESS (medium) */) {
     char res = 1;
     int i = 0;
     char buf[1024];
 
-    if (a3->unk08 > 0) {
+    if (pairs->unk08 > 0) {
         int64_t offset = 0;
         do {
-            Struct_140b89660* elem = (Struct_140b89660*)(*(char**)a3 + offset);
+            Struct_140b89660* elem = (Struct_140b89660*)(*(char**)pairs + offset);
             Struct_1410d9310_obj* obj = (Struct_1410d9310_obj*)elem->unk00;
             if (obj->unk38 == 5) {
-                int count = hkSolveGetToiViolatingConstraintVelocity((uint64_t)a2->unk08, (unsigned long long)elem->unk08, (uint64_t)a2->unk18, 0x100, buf);
-                float f = ((Struct_140b89660_unk00*)a2->unk00)->unk08;
-                int idx = sub_1410d8a10(f, elem, buf, count, a4);
+                int count = hkSolveGetToiViolatingConstraintVelocity((uint64_t)worldCtx->unk08, (unsigned long long)elem->unk08, (uint64_t)worldCtx->unk18, 0x100, buf);
+                float f = ((Struct_140b89660_unk00*)worldCtx->unk00)->unk08;
+                int idx = sub_1410d8a10(f, elem, buf, count, collisionInput);
                 if (idx >= 0) {
-                    if (!a5) {
-                        *a1 = 0;
-                        return a1;
+                    if (!hits) {
+                        *outFlag = 0;
+                        return outFlag;
                     }
                     res = 0;
-                    if (a5->size == (int)(a5->capAndFlags & 0x3FFFFFFFu)) {
-                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a5, 0x18);
+                    if (hits->size == (int)(hits->capAndFlags & 0x3FFFFFFFu)) {
+                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, hits, 0x18);
                     }
-                    int64_t curIdx = a5->size;
-                    uint64_t* data = (uint64_t*)a5->data;
-                    a5->size = (int)curIdx + 1;
+                    int64_t curIdx = hits->size;
+                    uint64_t* data = (uint64_t*)hits->data;
+                    hits->size = (int)curIdx + 1;
                     int64_t slot = curIdx * 3;
                     data[slot] = (uint64_t)elem->unk00;
 
@@ -147,8 +147,8 @@ extern "C" char* sub_1410d9310(char* a1, Struct_140b89660* a2, Struct_1410d9310_
             }
             ++i;
             offset += 0x18;
-        } while (i < a3->unk08);
+        } while (i < pairs->unk08);
     }
-    *a1 = res;
-    return a1;
+    *outFlag = res;
+    return outFlag;
 }

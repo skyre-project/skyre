@@ -260,10 +260,10 @@ void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
     Struct_1409666f0_node* node;  // src: GUESS (low)
     Struct_140965490* ctrlHandle;  // src: GUESS (low)
     SplitA oa;
-    unsigned(&v17)[5] = oa.v17;
-    float(&v18)[4] = oa.v18;
+    unsigned(&rotMatrix)[5] = oa.v17;
+    float(&homogeneousRow)[4] = oa.v18;
     SplitB ob;
-    float(&v19)[8] = ob.v19;
+    float(&nodeRows)[8] = ob.v19;
     int& savedTag = ob.v20;
     unsigned char tmpBuf[48];  // src: GUESS (low)
     s64 callbackArg;  // src: GUESS (low)
@@ -291,19 +291,19 @@ void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
         rot = sincosf_a8050(delta);
         rotScalar = _mm_cvtss_f32(rot);
         cameraHandle = (Struct_140965490*)*(char**)&this->loadScreenModelHandle.entry;
-        v17[1] = *(unsigned*)&rotScalar;
+        rotMatrix[1] = *(unsigned*)&rotScalar;
         node = (Struct_1409666f0_node*)cameraHandle->unk28;
         negRot = -rotScalar;
-        v17[3] = *(unsigned*)&negRot;
+        rotMatrix[3] = *(unsigned*)&negRot;
         cosComponent = _mm_cvtss_f32(_mm_shuffle_ps(rot, rot, 1));
-        v17[0] = *(unsigned*)&cosComponent;
-        v17[2] = 0;
-        _mm_storeu_ps(v18, _mm_load_ps((float*)kVec4_0_0_0_1));
-        v17[4] = v17[0];
+        rotMatrix[0] = *(unsigned*)&cosComponent;
+        rotMatrix[2] = 0;
+        _mm_storeu_ps(homogeneousRow, _mm_load_ps((float*)kVec4_0_0_0_1));
+        rotMatrix[4] = rotMatrix[0];
         savedTag = node->unk68;
-        _mm_storeu_ps(v19 + 4, _mm_loadu_ps((float*)&node->unk58));
-        _mm_storeu_ps(v19, _mm_loadu_ps((float*)&node->unk48));
-        outXform = (Struct_1409666f0_outXform*)NiMatrix3_times((const float*)v17, (float*)tmpBuf, v19);
+        _mm_storeu_ps(nodeRows + 4, _mm_loadu_ps((float*)&node->unk58));
+        _mm_storeu_ps(nodeRows, _mm_loadu_ps((float*)&node->unk48));
+        outXform = (Struct_1409666f0_outXform*)NiMatrix3_times((const float*)rotMatrix, (float*)tmpBuf, nodeRows);
         _mm_storeu_ps((float*)&node->unk48, _mm_loadu_ps((float*)outXform));
         _mm_storeu_ps((float*)&node->unk58, _mm_loadu_ps((float*)outXform + 4));
         node->unk68 = outXform->unk20;

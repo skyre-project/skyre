@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1405a9bb0_holder) == 0x10, "Struct_1405a9bb0_holder 
 extern "C" bool BSPlatform_IsErrorResult(int id);  // 140591b80
 extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* self);  // 140586cf0
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
-extern "C" void* NamedEntry_SetBundleContents(void* a1, void* a2);  // 140589170
+extern "C" void* NamedEntry_SetBundleContents(void* contentRef, void* bundleArg);  // 140589170
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" char DAT_141b58020[];
 

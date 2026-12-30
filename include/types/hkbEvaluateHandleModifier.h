@@ -77,7 +77,7 @@ struct hkbEvaluateHandleModifier : public hkbModifier {
 
     // ---- class methods ----
     SKD_METHOD void Activate_140b095a0();               // sub_140b095a0
-    SKD_METHOD void modify_140b09690(unsigned long long* a2, void* a3__p); // sub_140b09690
+    SKD_METHOD void modify_140b09690(unsigned long long* characterRef /* src: GUESS (medium) */, void* a3__p); // sub_140b09690
 };
 
 static_assert(sizeof(hkbEvaluateHandleModifier) == 0xF0, "hkbEvaluateHandleModifier layout");

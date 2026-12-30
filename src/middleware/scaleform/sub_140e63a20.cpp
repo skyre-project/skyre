@@ -10,7 +10,7 @@ struct Struct_140e63a20_a1 {
 static_assert(sizeof(Struct_140e63a20_a1) == 0x10, "Struct_140e63a20_a1 layout");
 }
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
-extern "C" void* sub_140e63a20(Struct_140e63a20_a1* a1) {
-    GFxMatrix2D_SetIdentity(&a1->unk08);
-    return a1;
+extern "C" void* sub_140e63a20(Struct_140e63a20_a1* wrapper /* src: GUESS (medium) */) {
+    GFxMatrix2D_SetIdentity(&wrapper->unk08);
+    return wrapper;
 }

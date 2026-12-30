@@ -26,9 +26,9 @@ struct RaiseEventCmd {
 };
 }
 
-extern "C" void sub_1411048e0(Struct_1411048e0_a1* display /* src: GUESS (medium) */, void* a2, int* eventId /* src: GUESS (medium) */) {
+extern "C" void sub_1411048e0(Struct_1411048e0_a1* display /* src: GUESS (medium) */, void* eventArg /* src: GUESS (medium) */, int* eventId /* src: GUESS (medium) */) {
     RaiseEventCmd cmd;
-    cmd.payload = a2;
+    cmd.payload = eventArg;
     cmd.vt = hkbRaiseEventCommand_vftable;
     cmd.value = *eventId;
     cmd.id = 0x1FFFF;

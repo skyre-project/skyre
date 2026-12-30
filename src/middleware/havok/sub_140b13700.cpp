@@ -6,11 +6,11 @@ extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 extern "C" char DAT_1419e49d8[];
 
 struct Opaque_140b13700_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char sub_140b13700(hkbModifierList* a1, Opaque_140b13700_a2* a2) {
-    int n = a1->modifiers.size;
+extern "C" char sub_140b13700(hkbModifierList* list /* src: GUESS (high) */, Opaque_140b13700_a2* a2) {
+    int n = list->modifiers.size;
     if (n <= 0)
         return 1;
-    void** p = (void**)a1->modifiers.data;
+    void** p = (void**)list->modifiers.data;
     int i = 0;
     while (*p) {
         ++i;

@@ -141,7 +141,7 @@ extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" bool IsVersionNewer(char* a, char* b);  // 140ce8260
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" void sub_14125d8d0(char* a1, void* a2);
+extern "C" void sub_14125d8d0(char* source, void* dest);
 extern "C" void CopyPlatformEntries_AtOffset_0x240(char* a1, void* a2);  // 14125df30
 extern "C" void operator_delete_sized(void* p, uint64_t sz);  // 1415a743c
 extern "C" void sub_1415bcd00(char* self);

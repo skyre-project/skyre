@@ -126,7 +126,7 @@ extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" bool sub_141257a00(char* a, const char* b);
 extern "C" void* BSPlatform_BSUserContent_GetImage(char* self, unsigned long long* out, unsigned int idx);  // 14125dfb0
-extern "C" void* sub_14125e360(char* a1, void** a2);
+extern "C" void* sub_14125e360(char* self, void** outHandle);
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];

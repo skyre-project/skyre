@@ -16,9 +16,9 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
-extern "C" void sub_140d0cbf0(GASValue* self /* src: GUESS (medium) */, GASEnvironment* a2) {
+extern "C" void sub_140d0cbf0(GASValue* self /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (high) */) {
     long long slot;
-    GASValue_ToStringImpl((char*)self, &slot, (long long)a2, -1, 0);
+    GASValue_ToStringImpl((char*)self, &slot, (long long)environment, -1, 0);
     GASValue_DropRefs(self);
     Struct_140d0cbf0_o* o = (Struct_140d0cbf0_o*)slot;
     self->T = 5;

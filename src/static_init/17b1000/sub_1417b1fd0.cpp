@@ -8,13 +8,14 @@ extern "C" void dtor_140f131d0(void*);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void** sub_1417b1fd0() {
   void** result = (void**)(void*)NiTArray_NiTNewInterface_NiPointer_NiMetricsOutputModule_vftable;
   g_NiTObjectArray_NiPointer_NiMetricsOutputModule = (void*)NiTArray_NiTNewInterface_NiPointer_NiMetricsOutputModule_vftable;
   if (g_ResetGlobalRefArray_pRefObj) {
-    char* v1 = (char*)g_ResetGlobalRefArray_pRefObj - 8;
-    CRT_EHVectorDestructorIterator(g_ResetGlobalRefArray_pRefObj, 8, *(unsigned long long*)v1, dtor_140f131d0);
-    return (void**)((void* (*)(void*, unsigned long long))operator_delete_array_sized)(v1, 8 * *(unsigned long long*)v1 + 8);
+    char* headerBytes = (char*)g_ResetGlobalRefArray_pRefObj - 8;
+    CRT_EHVectorDestructorIterator(g_ResetGlobalRefArray_pRefObj, 8, *(unsigned long long*)headerBytes, dtor_140f131d0);
+    return (void**)((void* (*)(void*, unsigned long long))operator_delete_array_sized)(headerBytes, 8 * *(unsigned long long*)headerBytes + 8);
   }
   return result;
 }

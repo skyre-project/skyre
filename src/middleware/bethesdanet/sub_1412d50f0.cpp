@@ -5,6 +5,6 @@
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" unsigned int DAT_1420d5040;
 
-extern "C" bool sub_1412d50f0(int a1) {
-    return a1 >= (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal);
+extern "C" bool sub_1412d50f0(int level /* src: GUESS (high) */) {
+    return level >= (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal);
 }

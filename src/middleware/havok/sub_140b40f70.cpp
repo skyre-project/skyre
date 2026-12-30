@@ -24,17 +24,18 @@ struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-// Grow-if-full then append a dword slot holding (a2 << 8) in its upper bits; returns new count.
-extern "C" unsigned int sub_140b40f70(Struct_140b40f70_self* self, int a2) {
-    Struct_140b40f70_v2* v2 = (Struct_140b40f70_v2*)&self->unk08;
+// Grow-if-full then append a dword slot holding (tagBits << 8) in its upper bits; returns new count.
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140b40f70(Struct_140b40f70_self* self, int tagBits /* src: GUESS (medium) */) {
+    Struct_140b40f70_v2* arr = (Struct_140b40f70_v2*)&self->unk08;
     if (self->unk10 == (self->unk14 & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)v2, 4);
-    int idx = v2->unk08;
-    unsigned int* p = &((unsigned int*)(*(char**)v2))[(long long)idx];
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 4);
+    int idx = arr->unk08;
+    unsigned int* p = &((unsigned int*)(*(char**)arr))[(long long)idx];
     unsigned int r = idx + 1;
-    v2->unk08 = r;
+    arr->unk08 = r;
     *(unsigned char*)p = 0;
     *p &= 0xff;
-    *p |= (unsigned int)a2 << 8;
+    *p |= (unsigned int)tagBits << 8;
     return r;
 }

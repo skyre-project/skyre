@@ -21,13 +21,14 @@ struct TagScope {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #pragma optimize("s", on)  // this source file of the original was built for size
 extern "C" int sub_140105630() throw(...) {
-    void* v3;
+    void* settings;
     {
         TagScope t(0x66);
-        v3 = SettingT_INISettingCollection_InitCollection();
-        (*(void (**)(void*, void*))(*(char**)v3 + 8))(v3, fDOFMaxDepthParticipation_Display_Setting);
+        settings = SettingT_INISettingCollection_InitCollection();
+        (*(void (**)(void*, void*))(*(char**)settings + 8))(settings, fDOFMaxDepthParticipation_Display_Setting);
     }
     return crt_atexit(dtor_1417c4840);
 }

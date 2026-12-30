@@ -46,41 +46,41 @@ extern "C" __int64 sub_140e0cee0(GFxLoadProcess* object /* src: GUESS (low) */, 
         unk4C = unk3E8->unk4C;
     }
     unsigned char* buf = (unsigned char*)unk3E8->unk60;
-    int v5 = buf[unk4C] | (buf[unk4C + 1] << 8);
+    int imageId = buf[unk4C] | (buf[unk4C + 1] << 8);
     unk3E8->unk4C = unk4C + 2;
     unsigned short format = GFxLoadProcess_ReadU16((char*)object);
     unsigned short targetWidth = GFxLoadProcess_ReadU16((char*)object);
     unsigned short targetHeight = GFxLoadProcess_ReadU16((char*)object);
-    // splitlocal_fix: retail stack record rsp+0xa8..0xb8 {v13 +0x0, v14 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0xa8..0xb8 {fileString +0x0, exportString +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x8 + 0x10];
     using slf_v13_t0 = unsigned __int64;
-    slf_v13_t0& v13 = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v13_t0) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
+    slf_v13_t0& fileString = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v13_t0) <= 0x8, "splitlocal_fix: fileString overruns its retail slot");
     using slf_v13_t1 = unsigned __int64;
-    slf_v13_t1& v14 = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v13_t1) <= 0x8, "splitlocal_fix: v14 overruns its retail slot");
-    // splitlocal_fix: retail stack record rsp+0x50..0x60 {v10 +0x0, v11 +0x8} as ONE object (were separate locals)
+    slf_v13_t1& exportString = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v13_t1) <= 0x8, "splitlocal_fix: exportString overruns its retail slot");
+    // splitlocal_fix: retail stack record rsp+0x50..0x60 {addOk +0x0, addedResource +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x0 + 0x10];
     using slf_v10_t0 = int;
-    slf_v10_t0& v10 = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v10_t0) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
+    slf_v10_t0& addOk = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v10_t0) <= 0x8, "splitlocal_fix: addOk overruns its retail slot");
     using slf_v10_t1 = __int64;
-    slf_v10_t1& v11 = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v10_t1) <= 0x8, "splitlocal_fix: v11 overruns its retail slot");
-    int v12;
-    GString_ctor_fc9d0(&v14);
-    GString_ctor_fc9d0(&v13);
-    GFxStream_ReadStringWithLength_79810(unk3E8, &v14);
-    GFxStream_ReadStringWithLength_79810(unk3E8, &v13);
-    GFxLogBase_LogParse_634c0((char*)unk3E8, "  DefineExternalImage: tagInfo.TagType = %d, id = 0x%X, fmt = %d, name = '%s', exp = '%s', w = %d, h = %d\n", *tagInfo, v5, format, (v13 & ~3ULL) + 0xc, (v14 & ~3ULL) + 0xc, targetWidth, targetHeight);
-    v12 = v5;
-    GFx_AddImageFileResource(&v10, (char*)object, &v12, (v13 & ~3ULL) + 0xc, (v14 & ~3ULL) + 0xc, format, targetWidth, targetHeight, true);
-    if (!v10 && v11)
-        GFxResource_Release_07fb0((void**)v11);
-    __int64 result = (unsigned)_InterlockedExchangeAdd(&((GString__DataDesc*)(v13 & ~3ULL))->RefCount, -1);
+    slf_v10_t1& addedResource = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v10_t1) <= 0x8, "splitlocal_fix: addedResource overruns its retail slot");
+    int resourceId;
+    GString_ctor_fc9d0(&exportString);
+    GString_ctor_fc9d0(&fileString);
+    GFxStream_ReadStringWithLength_79810(unk3E8, &exportString);
+    GFxStream_ReadStringWithLength_79810(unk3E8, &fileString);
+    GFxLogBase_LogParse_634c0((char*)unk3E8, "  DefineExternalImage: tagInfo.TagType = %d, id = 0x%X, fmt = %d, name = '%s', exp = '%s', w = %d, h = %d\n", *tagInfo, imageId, format, (fileString & ~3ULL) + 0xc, (exportString & ~3ULL) + 0xc, targetWidth, targetHeight);
+    resourceId = imageId;
+    GFx_AddImageFileResource(&addOk, (char*)object, &resourceId, (fileString & ~3ULL) + 0xc, (exportString & ~3ULL) + 0xc, format, targetWidth, targetHeight, true);
+    if (!addOk && addedResource)
+        GFxResource_Release_07fb0((void**)addedResource);
+    __int64 result = (unsigned)_InterlockedExchangeAdd(&((GString__DataDesc*)(fileString & ~3ULL))->RefCount, -1);
     if ((int)result == 1)
-        result = ((__int64 (*)(GMemoryHeap*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(v13 & ~3ULL));
-    if (_InterlockedExchangeAdd(&((GString__DataDesc*)(v14 & ~3ULL))->RefCount, -1) == 1)
-        return ((__int64 (*)(GMemoryHeap*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(v14 & ~3ULL));
+        result = ((__int64 (*)(GMemoryHeap*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(fileString & ~3ULL));
+    if (_InterlockedExchangeAdd(&((GString__DataDesc*)(exportString & ~3ULL))->RefCount, -1) == 1)
+        return ((__int64 (*)(GMemoryHeap*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(exportString & ~3ULL));
     return result;
 }

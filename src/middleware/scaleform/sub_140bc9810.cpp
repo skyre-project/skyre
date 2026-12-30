@@ -19,6 +19,7 @@ struct LockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bc9810(_A0xfa78e63f__GraphPhysicsStepListener* self, float f1, float f2) {
     __declspec(align(16)) char buf[0x8030];
     if (self->unk10) {
@@ -27,17 +28,17 @@ extern "C" void sub_140bc9810(_A0xfa78e63f__GraphPhysicsStepListener* self, floa
         BSReadWriteLock_LockForRead((unsigned*)self->unk08);
         uint64_t off = 0;
         for (unsigned i = 0; i < self->unk10; ++i) {
-            void* v7 = *ARRAY_ELEMENT(void*, &self->unk18, i);
-            if (v7)
-                BShkbAnimationGraph_DriveRagdollPreStep(v7, f1, f2, buf);
+            void* listedBody = *ARRAY_ELEMENT(void*, &self->unk18, i);
+            if (listedBody)
+                BShkbAnimationGraph_DriveRagdollPreStep(listedBody, f1, f2, buf);
         }
-        unsigned v8 = self->unk118;
-        if (v8) {
-            unsigned cnt = v8;
+        unsigned trailingCount = self->unk118;
+        if (trailingCount) {
+            unsigned cnt = trailingCount;
             do {
-                void* v10 = *(void**)(off + (uint64_t)self->unk108);
-                if (v10)
-                    BShkbAnimationGraph_DriveRagdollPreStep(v10, f1, f2, buf);
+                void* trailingBody = *(void**)(off + (uint64_t)self->unk108);
+                if (trailingBody)
+                    BShkbAnimationGraph_DriveRagdollPreStep(trailingBody, f1, f2, buf);
                 off += 8;
                 --cnt;
             } while (cnt);

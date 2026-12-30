@@ -153,13 +153,13 @@ struct ReadOut {
 };
 }
 
-extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
+extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* manager /* src: GUESS (medium) */) {
     unsigned char flags = 0;
-    BSScaleformManager_pInstance = (char*)a1;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    a1->unk30 = 0;
+    BSScaleformManager_pInstance = (char*)manager;
+    manager->unk18 = 0;
+    manager->unk20 = 0;
+    manager->unk28 = 0;
+    manager->unk30 = 0;
     TagScope tag(0x46);
 
     char* mapper = g_pBSScaleformAllocatorPaged;
@@ -216,7 +216,7 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
     } else {
         loader = 0;
     }
-    a1->unk08 = loader;
+    manager->unk08 = loader;
     if (flags & 2) {
         flags &= ~2u;
         if (stateB)
@@ -228,7 +228,7 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
     // loader's file opener helper (+0x10)
     {
         void* m = heapAlloc(8);
-        *(void**)&a1->unk10 = m ? sub_14117bc50(m, a1->unk08) : 0;
+        *(void**)&manager->unk10 = m ? sub_14117bc50(m, manager->unk08) : 0;
     }
     // image creator (+0x20, loader state 5)
     u64 imageCreator = 0;
@@ -237,10 +237,10 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
         if (o)
             imageCreator = BSScaleformImageLoader_ctor(o);
     }
-    if (a1->unk20)
-        RefCountImpl_Release(a1->unk20);
-    a1->unk20 = imageCreator;
-    setState((char*)a1->unk08, 5, imageCreator);
+    if (manager->unk20)
+        RefCountImpl_Release(manager->unk20);
+    manager->unk20 = imageCreator;
+    setState((char*)manager->unk08, 5, imageCreator);
 
     // logger (state 4)
     Struct_14116f630_logger* logger = (Struct_14116f630_logger*)mmAlloc(0x20);
@@ -253,7 +253,7 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
     } else {
         logger = 0;
     }
-    setState((char*)a1->unk08, 4, (u64)logger);
+    setState((char*)manager->unk08, 4, (u64)logger);
 
     // two more helpers (states 0x13 / 0x15)
     u64 h13 = 0;
@@ -268,9 +268,9 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
         if (o)
             h15 = GFxFontMap_ctor(o);
     }
-    setState((char*)a1->unk08, 0x13, h13);
-    setState((char*)a1->unk08, 0x15, h15);
-    BSScaleformManager_ParseFontConfig(a1);
+    setState((char*)manager->unk08, 0x13, h13);
+    setState((char*)manager->unk08, 0x15, h15);
+    BSScaleformManager_ParseFontConfig(manager);
 
     // translator (state 3)
     Struct_14116f630_tr* tr = (Struct_14116f630_tr*)mmAlloc(0x50);
@@ -317,8 +317,8 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
         tb.size = (unsigned)ro.b;
     }
     BSScaleformTranslator_AddTranslations((u64)tr, &tb);
-    setState((char*)a1->unk08, 3, (u64)tr);
-    a1->unk38 = (u64)tr;
+    setState((char*)manager->unk08, 3, (u64)tr);
+    manager->unk38 = (u64)tr;
     if (tb.stream)
         (**(void (***)(void*, int))tb.stream)(tb.stream, 1);
     tb.stream = 0;
@@ -327,5 +327,5 @@ extern "C" Struct_14116f630* sub_14116f630(Struct_14116f630* a1) {
     if (h13) RefCountImpl_Release(h13);
     if (logger) RefCountImpl_Release((u64)logger);
     if (opener) RefCountImpl_Release(opener);
-    return a1;
+    return manager;
 }

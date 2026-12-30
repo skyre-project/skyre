@@ -49,37 +49,37 @@ struct TempStr {
 };
 }
 
-extern "C" void sub_141476900(long long a1, Struct_141476900_a2* a2) {
-    long long secs = a1 / 10000000LL;
-    long long usecs = (a1 % 10000000LL) / 10LL;
+extern "C" void sub_141476900(long long ticks /* src: GUESS (medium) */, Struct_141476900_a2* output /* src: GUESS (medium) */) {
+    long long secs = ticks / 10000000LL;
+    long long usecs = (ticks % 10000000LL) / 10LL;
     long long t = secs;
     MyTm tm_val;
     memset(&tm_val, 0, sizeof(tm_val));
     _gmtime64_s(&tm_val, &t);
 
-    if (((unsigned long long*)a2)[2] != ((unsigned long long*)a2)[0]) {
-        FixedString_resize_68070((unsigned long long*)a2, 0x24);
+    if (((unsigned long long*)output)[2] != ((unsigned long long*)output)[0]) {
+        FixedString_resize_68070((unsigned long long*)output, 0x24);
     } else {
-        unsigned long long cur_len = ((unsigned long long*)a2)[3];
+        unsigned long long cur_len = ((unsigned long long*)output)[3];
         if (cur_len < 0x23) {
-            memset((char*)&a2->unk20 + cur_len, 0, 0x24 - cur_len);
+            memset((char*)&output->unk20 + cur_len, 0, 0x24 - cur_len);
         } else {
-            *(char*)&a2->unk43 = 0;
+            *(char*)&output->unk43 = 0;
         }
     }
 
-    ((unsigned long long*)a2)[3] = 0x23;
-    char* buf = (char*)((unsigned long long*)a2)[0];
-    unsigned long long cap = ((unsigned long long*)a2)[2] - (unsigned long long)buf;
+    ((unsigned long long*)output)[3] = 0x23;
+    char* buf = (char*)((unsigned long long*)output)[0];
+    unsigned long long cap = ((unsigned long long*)output)[2] - (unsigned long long)buf;
     size_t maxsize = 0x23;
     if (cap != 0) {
         maxsize = cap - 1;
     } else {
-        buf = (char*)&a2->unk20;
+        buf = (char*)&output->unk20;
     }
 
     size_t written = strftime(buf, maxsize, "%Y-%m-%dT%H:%M:%S.", &tm_val);
-    FixedString_resize_76d10((unsigned long long*)a2, written);
+    FixedString_resize_76d10((unsigned long long*)output, written);
     if (written != 0) {
         TempStr tmp;
         FixedString_FixedString_Format_76ce0((long long)&tmp, "%06lluZ", usecs);
@@ -88,7 +88,7 @@ extern "C" void sub_141476900(long long a1, Struct_141476900_a2* a2) {
             if (tmp.p2 != tmp.p0) {
                 src = tmp.p0;
             }
-            FixedString_Append_7d9d0((unsigned long long*)a2, src, tmp.len);
+            FixedString_Append_7d9d0((unsigned long long*)output, src, tmp.len);
         }
     }
 }

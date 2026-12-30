@@ -43,18 +43,19 @@ void hkaSkeletonMapperUtils__ExtractedMotionParams::computeExtractedMotionTransf
 }
 
 // sub_1410caca0  name: hkaSkeletonMapperUtils::ExtractedMotionParams::getPoseMinMax  // src: FO4_PDB (order: between 1410caaa0 and 1410cacf0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 67, here 66)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410caca0: computes SIMD min/max bounds over a 0x30-strided array
 // static
 void hkaSkeletonMapperUtils__ExtractedMotionParams::getPoseMinMax(void* a1__p, int count /* src: GUESS (low) */, void* a3__p, void* maxOut__p) {
     SKD_FN(1410caca0);
-    const __m128* a1 = (const __m128*)a1__p;
-    __m128* a3 = (__m128*)a3__p;
+    const __m128* poses = (const __m128*)a1__p;
+    __m128* minOut = (__m128*)a3__p;
     __m128* maxOut /* src: GUESS (medium) */ = (__m128*)maxOut__p;
-    *a3 = kVec4_3p40282e38;
+    *minOut = kVec4_3p40282e38;
     *maxOut = kVec4_Neg3p40282e38;
     for (int i = 0; i < count; ++i) {
-        *a3 = _mm_min_ps(*a3, *a1);
-        *maxOut = _mm_max_ps(*maxOut, *a1);
-        a1 += 3;
+        *minOut = _mm_min_ps(*minOut, *poses);
+        *maxOut = _mm_max_ps(*maxOut, *poses);
+        poses += 3;
     }
 }

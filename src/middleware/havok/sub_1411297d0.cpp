@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1411297d0_a3) == 0x10, "Struct_1411297d0_a3 layout")
 struct hkpMoppTreeInternalNode;  // src: HAVOK_SDK (no layout known, the code only passes it on)
 extern "C" void hkpMoppDefaultSplitter_calculateMaxMinId(hkpMoppDefaultSplitter* a, void* b, void* c);  // 14112abc0
 
-extern "C" Struct_1411297d0* sub_1411297d0(hkpMoppDefaultSplitter* self /* src: GUESS (medium) */, hkpMoppTreeInternalNode* a2, Struct_1411297d0_a3* extents /* src: GUESS (medium) */) {
+extern "C" Struct_1411297d0* sub_1411297d0(hkpMoppDefaultSplitter* self /* src: GUESS (medium) */, hkpMoppTreeInternalNode* parentNode /* src: GUESS (medium) */, Struct_1411297d0_a3* extents /* src: GUESS (medium) */) {
     Struct_1411297d0* unk30 = (Struct_1411297d0*)self->unk30;
     char* unk00 = (char*)unk30->unk00;
     --self->unk38;
@@ -35,7 +35,7 @@ extern "C" Struct_1411297d0* sub_1411297d0(hkpMoppDefaultSplitter* self /* src: 
     unk30->unk44 = -1;
     unk30->unk60 = -1;
     unk30->unk08 = 1;
-    unk30->unk00 = a2;
+    unk30->unk00 = parentNode;
     unk30->unk68 = extents->unk00;
     hkpMoppDefaultSplitter_calculateMaxMinId(self, extents, unk30);
     int i = 0;

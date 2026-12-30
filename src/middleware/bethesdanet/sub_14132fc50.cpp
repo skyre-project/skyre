@@ -51,26 +51,27 @@ extern "C" void std_Xbad_function_call();  // 1415a6bb3
 
 typedef void (*Fn3Args)(void*, void*, void*);
 
-extern "C" void* sub_14132fc50(void** a1, void** a2) {
-    ((Fn3Args)BSPlatform_LogOperationResult_Stripped)(a2[0], a2[3], &a2[4]);
-    if (a2[3]) {
-        int r = BSPlatform_GetBNetResultFromError(a2[3]);
-        Struct_14132fc50_o* o = (Struct_14132fc50_o*)*a1;
-        void* v15 = o->unk6E0;
-        int v19 = r;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14132fc50(void** self /* src: GUESS (medium) */, void** entry /* src: GUESS (medium) */) {
+    ((Fn3Args)BSPlatform_LogOperationResult_Stripped)(entry[0], entry[3], &entry[4]);
+    if (entry[3]) {
+        int r = BSPlatform_GetBNetResultFromError(entry[3]);
+        Struct_14132fc50_o* o = (Struct_14132fc50_o*)*self;
+        void* requestState = o->unk6E0;
+        int bnetStatus = r;
         void* fn = o->unk40;
         if (!fn) std_Xbad_function_call();
-        (*(void (**)(void*, int*, void**, void*))(*(char**)fn + 0x10))(fn, &v19, &v15, ((Struct_14132fc50_o_2*)o)->unk6C8);
-    } else if (sub_14133cfc0(*a1, a2[1])) {
-        Struct_14132fc50_o* o = (Struct_14132fc50_o*)*a1;
-        void* v14 = o->unk6E0;
-        int v18 = 0;
+        (*(void (**)(void*, int*, void**, void*))(*(char**)fn + 0x10))(fn, &bnetStatus, &requestState, ((Struct_14132fc50_o_2*)o)->unk6C8);
+    } else if (sub_14133cfc0(*self, entry[1])) {
+        Struct_14132fc50_o* o = (Struct_14132fc50_o*)*self;
+        void* successState = o->unk6E0;
+        int okStatus = 0;
         void* fn = o->unk40;
         if (!fn) std_Xbad_function_call();
-        (*(void (**)(void*, int*, void**, void*))(*(char**)fn + 0x10))(fn, &v18, &v14, ((Struct_14132fc50_o_2*)o)->unk6C8);
+        (*(void (**)(void*, int*, void**, void*))(*(char**)fn + 0x10))(fn, &okStatus, &successState, ((Struct_14132fc50_o_2*)o)->unk6C8);
     } else {
-        ++*(unsigned long long*)((char*)*a1 + 0x6e8);
-        Struct_14132fc50_s* s = (Struct_14132fc50_s*)*a1;
+        ++*(unsigned long long*)((char*)*self + 0x6e8);
+        Struct_14132fc50_s* s = (Struct_14132fc50_s*)*self;
         if (s->unk70) {
             void* p = bnet_Optional_Get_Checked(&s->unk68);
             *(void**)p = s->unk6E8;
@@ -81,18 +82,18 @@ extern "C" void* sub_14132fc50(void** a1, void** a2) {
         struct Pair {
             void* a;
             void* b;
-        } v17;
-        v17.a = 0;
-        v17.b = 0;
-        Struct_14132fc50_c* c = (Struct_14132fc50_c*)a1[1];
+        } sessionPair;
+        sessionPair.a = 0;
+        sessionPair.b = 0;
+        Struct_14132fc50_c* c = (Struct_14132fc50_c*)self[1];
         if (c) _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_14132fc50_c*)a1[1];
-        v17.a = *a1;
-        v17.b = c;
-        BSPlatform_pagedPlayerContentSearch_Start(&v17);
+        c = (Struct_14132fc50_c*)self[1];
+        sessionPair.a = *self;
+        sessionPair.b = c;
+        BSPlatform_pagedPlayerContentSearch_Start(&sessionPair);
     }
-    void* result = a2[2];
-    if (result) result = ((void* (*)(void*))result)(a2[1]);
-    a2[1] = 0;
+    void* result = entry[2];
+    if (result) result = ((void* (*)(void*))result)(entry[1]);
+    entry[1] = 0;
     return result;
 }

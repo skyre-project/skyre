@@ -35,35 +35,36 @@ struct hkArrayTemp {
 extern "C" unsigned long long hkCachedHashMap_findKey_b5750(char** t, const char* key);  // 140ab5750
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
-extern "C" long long hkbUtils_collectNodesByClass(void* linker, void* a2, void* graph, unsigned flags, void* a5);  // 140aefb90
+extern "C" long long hkbUtils_collectNodesByClass(void* linker, void* a2, void* graph, unsigned flags, void* outNodes);  // 140aefb90
 
 extern "C" void* DAT_1420bce08;
 extern "C" char DAT_14325bc70[];
 extern "C" char DAT_14325cbc0[];
 
-extern "C" void sub_140b2c940(Struct_140b2c940_a1* val /* src: GUESS (medium) */, void* a2, const char* key /* src: GUESS (medium) */, void* a4, char** a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140b2c940(Struct_140b2c940_a1* val /* src: GUESS (medium) */, void* loadCtx /* src: GUESS (low) */, const char* key /* src: GUESS (medium) */, void* loader /* src: GUESS (low) */, char** cacheTbl /* src: GUESS (low) */) {
     hkArrayTemp arr;
 
-    char** tbl = a5;
-    unsigned long long idx = hkCachedHashMap_findKey_b5750(a5, key);
-    hkCachedHashMap_isValid((char*)tbl, (char*)&a5, (char*)idx);
-    if (!(char)(uintptr_t)a5) {
-        (*(void (**)(void*, char*, void*, const char*, void*))(*(char**)a4 + 0x18))(
-            a4, (char*)val, a2, key, hkbBehaviorGraphClass);
+    char** tbl = cacheTbl;
+    unsigned long long idx = hkCachedHashMap_findKey_b5750(cacheTbl, key);
+    hkCachedHashMap_isValid((char*)tbl, (char*)&cacheTbl, (char*)idx);
+    if (!(char)(uintptr_t)cacheTbl) {
+        (*(void (**)(void*, char*, void*, const char*, void*))(*(char**)loader + 0x18))(
+            loader, (char*)val, loadCtx, key, hkbBehaviorGraphClass);
         hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tbl, key, val);
-        void* v11 = val->unk80;
+        void* subRoot = val->unk80;
         int i = 0;
         arr.capacityAndFlags = 0x80000000;
         arr.data = 0;
         arr.size = 0;
-        hkbUtils_collectNodesByClass(hkbBehaviorReferenceGeneratorClass, v11, 0, 6, &arr);
+        hkbUtils_collectNodesByClass(hkbBehaviorReferenceGeneratorClass, subRoot, 0, 6, &arr);
         if (arr.size > 0) {
             uintptr_t offset = 0;
             do {
                 Struct_140b2c940_item* item = (Struct_140b2c940_item*)*(char**)((char*)arr.data + offset);
                 uintptr_t childKey = (uintptr_t)item->unk48 & ~(uintptr_t)1;
                 char* childObj = (char*)item->unk50;
-                sub_140b2c940((Struct_140b2c940_a1*)childObj, a2, (const char*)childKey, a4, tbl);
+                sub_140b2c940((Struct_140b2c940_a1*)childObj, loadCtx, (const char*)childKey, loader, tbl);
                 ++i;
                 offset += 8;
             } while (i < arr.size);

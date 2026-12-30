@@ -6,10 +6,11 @@ struct Val;
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d0cbb0(GASValue* self, char* env) {
-    double v3 = GASValue_ToNumber((Val*)self, env);
+    double asNumber = GASValue_ToNumber((Val*)self, env);
     if (*(unsigned char*)self >= 5u)
         GASValue_DropRefs((unsigned char*)self);
-    *(double*)&self->unk08 = v3;
+    *(double*)&self->unk08 = asNumber;
     *(unsigned char*)self = 3;
 }

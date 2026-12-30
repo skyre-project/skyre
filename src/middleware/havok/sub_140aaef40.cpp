@@ -6,9 +6,9 @@ extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  /
 extern "C" char DAT_1419bf17c[];
 
 struct Opaque_140aaef40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" Struct_140aaf000* sub_140aaef40(Struct_140aaf000* a1, Opaque_140aaef40_a2* p /* name src: FO4_PDB */) {
+extern "C" Struct_140aaf000* sub_140aaef40(Struct_140aaf000* ostream /* src: GUESS (medium) */, Opaque_140aaef40_a2* p /* name src: FO4_PDB */) {
     char buf[10024];
     hkString_snprintf(buf, sizeof(buf), DAT_1419bf17c, p);
-    hkOstream_write_hkStringBuf_const((void**)a1->unk10, buf);
-    return a1;
+    hkOstream_write_hkStringBuf_const((void**)ostream->unk10, buf);
+    return ostream;
 }

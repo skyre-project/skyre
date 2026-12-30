@@ -51,7 +51,7 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
     R.q = 0;
     R.w = 0;
     R.d = 0;
-    float hitX = 0.0f, v16 = 0.0f, v18 = 0.0f;
+    float hitX = 0.0f, hitY = 0.0f, hitZ = 0.0f;
     R.x = 0.0f;
     R.y = 0.0f;
     R.z = 0.0f;
@@ -80,15 +80,15 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
                 P = (float*)dirVec + 2;
                 Qv = (float*)dirVec;
             }
-            float pointY = P[1], p0 = P[0];
+            float pointY = P[1], pivotX = P[0];
             float otherY = Qv[1], otherX = Qv[0];
-            float crossPQ = p0 * otherY - pointY * otherX;
-            float crossPDir = p0 * dirY - pointY * dirX;
+            float crossPQ = pivotX * otherY - pointY * otherX;
+            float crossPDir = pivotX * dirY - pointY * dirX;
             int quadrantP = 3;
             if (crossPDir >= 0.0f)
                 quadrantP = 0;
-            float dotPQ = p0 * otherX + pointY * otherY;
-            float dot = p0 * dirX + pointY * dirY;
+            float dotPQ = pivotX * otherX + pointY * otherY;
+            float dot = pivotX * dirX + pointY * dirY;
             int sideP = quadrantP ^ 1;
             if (dot >= 0.0f)
                 sideP = quadrantP;
@@ -118,8 +118,8 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
             L.d = 0xFFFFFFFFu;
             char ok = cb(&L, to, &R, ctx);
             hitX = R.x;
-            v16 = R.y;
-            v18 = R.z;
+            hitY = R.y;
+            hitZ = R.z;
             if (!ok) {
                 n = 0x18;
                 ctx = R.w;
@@ -127,13 +127,13 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
                 outLoc->w = R.w;
                 outLoc->d = R.d;
                 outLoc->x = hitX;
-                outLoc->y = v16;
-                outLoc->z = v18;
+                outLoc->y = hitY;
+                outLoc->z = hitZ;
                 continue;
             }
             float ex = to[0] - hitX;
-            float ey = to[1] - v16;
-            float ez = to[2] - v18;
+            float ey = to[1] - hitY;
+            float ez = to[2] - hitZ;
             if ((ey * ey + ex * ex) > thr2) {
                 curX += ex;
                 curY += ey;
@@ -145,8 +145,8 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
             L.w = R.w;
             L.d = R.d;
             L.x = hitX;
-            L.y = v16;
-            L.z = v18;
+            L.y = hitY;
+            L.z = hitZ;
             {
                 float nx = dirX * cosA - dirY * sinA;
                 float ny = dirX * sinA + dirY * cosA;
@@ -167,8 +167,8 @@ exitLoop:
         L.d = 0xFFFFFFFFu;
         res = cb(&L, finalTarget, &R, ctx);
         hitX = R.x;
-        v16 = R.y;
-        v18 = R.z;
+        hitY = R.y;
+        hitZ = R.z;
         outLoc->q = R.q;
         outLoc->w = R.w;
         outLoc->d = R.d;
@@ -182,7 +182,7 @@ limit:
     outLoc->d = R.d;
 finish:
     outLoc->x = hitX;
-    outLoc->y = v16;
-    outLoc->z = v18;
+    outLoc->y = hitY;
+    outLoc->z = hitZ;
     return res;
 }

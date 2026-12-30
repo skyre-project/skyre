@@ -36,6 +36,7 @@ extern "C" void* GHeapAllocEngine_Alloc_93770(Struct_141193720*, unsigned long l
 extern "C" void GHeapAllocEngine_Free(Struct_141193720*, void*, const void*);  // 141193bd0
 extern "C" long long GHeapAllocEngine_reallocSysDirect(Struct_141193720*, void*, unsigned long long, unsigned long long);  // 1411955e0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned long long sub_141194210(Struct_141193720* self, unsigned long long oldPtr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
     unsigned long long Size = 0;
     unsigned long long curNewSize = 0x20;
@@ -48,37 +49,37 @@ extern "C" unsigned long long sub_141194210(Struct_141193720* self, unsigned lon
     unsigned long long Q1 = *(unsigned long long*)(P2 + 8 * rootIndex);
     unsigned long long Q2 = *(unsigned long long*)(Q1 + 8 * middleIndex);
     Struct_141194210_v11* segment = (Struct_141194210_v11*)*(unsigned long long*)(Q2 + 8 * (unsigned char)pageNumber);
-    unsigned long long v12 = ~self->unk20 & (self->unk20 + curNewSize);
+    unsigned long long alignedNewSize = ~self->unk20 & (self->unk20 + curNewSize);
     unsigned int unk18 = segment->unk18;
     long long result = 0;
     if (unk18 > 7) {
         if (unk18 == 0xA) {
-            result = GHeapAllocBitSet2_ReallocInPlace(&self->unk28, segment, oldPtr, v12, &Size);
+            result = GHeapAllocBitSet2_ReallocInPlace(&self->unk28, segment, oldPtr, alignedNewSize, &Size);
             if (!result) {
                 char alignShift = GHeapAllocBitSet2_GetAlignShift(&self->unk28, segment, oldPtr, Size);
                 unsigned long long savedSize = Size;
-                void* memory = GHeapAllocEngine_Alloc_93770(self, v12, 1ULL << (unsigned char)alignShift);
+                void* memory = GHeapAllocEngine_Alloc_93770(self, alignedNewSize, 1ULL << (unsigned char)alignShift);
                 void* newMemory = memory;
                 if (memory) {
-                    if (savedSize < v12) v12 = savedSize;
-                    crt_memcpy(memory, (const void*)oldPtr, v12);
+                    if (savedSize < alignedNewSize) alignedNewSize = savedSize;
+                    crt_memcpy(memory, (const void*)oldPtr, alignedNewSize);
                     GHeapAllocEngine_Free(self, segment, (const void*)oldPtr);
                 }
                 return (unsigned long long)newMemory;
             }
         } else {
-            return GHeapAllocEngine_reallocSysDirect(self, segment, oldPtr, v12);
+            return GHeapAllocEngine_reallocSysDirect(self, segment, oldPtr, alignedNewSize);
         }
     } else {
         unsigned long long minAlignShift = self->unk18;
         unsigned int blockSize = (unk18 + 1) << (unsigned char)minAlignShift;
         Size = blockSize;
-        if (v12 > blockSize) {
-            void* memory = GHeapAllocEngine_Alloc_93770(self, v12, 1ULL << (unsigned char)((unsigned char)minAlignShift + (unsigned char)((const int*)kGHeapTinyAlignSizeIndex)[unk18]));
+        if (alignedNewSize > blockSize) {
+            void* memory = GHeapAllocEngine_Alloc_93770(self, alignedNewSize, 1ULL << (unsigned char)((unsigned char)minAlignShift + (unsigned char)((const int*)kGHeapTinyAlignSizeIndex)[unk18]));
             void* resizedMemory = memory;
             if (memory) {
-                if (blockSize < v12) v12 = blockSize;
-                crt_memcpy(memory, (const void*)oldPtr, v12);
+                if (blockSize < alignedNewSize) alignedNewSize = blockSize;
+                crt_memcpy(memory, (const void*)oldPtr, alignedNewSize);
                 GHeapAllocEngine_Free(self, segment, (const void*)oldPtr);
             }
             return (unsigned long long)resizedMemory;

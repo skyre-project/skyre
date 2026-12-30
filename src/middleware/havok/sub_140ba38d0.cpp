@@ -30,7 +30,7 @@ extern "C" void hkpEntity_addEntityListener(hkpRigidBody* self, void* p);  // 14
 extern "C" void hkpWorldObject_SetProperty(hkpWorldObject* self, int key, void* val);  // 140b5d6d0
 extern "C" void BShkbAnimationGraph_SetGraphVariableFloat_a4310(char* obj, char* world);  // 140ba4310
 
-extern "C" hkpTriggerVolume* sub_140ba38d0(hkpTriggerVolume* val /* src: GUESS (medium) */, hkpRigidBody* a2) {
+extern "C" hkpTriggerVolume* sub_140ba38d0(hkpTriggerVolume* val /* src: GUESS (medium) */, hkpRigidBody* body /* src: GUESS (high) */) {
     *(unsigned int*)&val->memSizeAndFlags = 0x1ffff;
     (*(void**)val) = hkpTriggerVolume_vftable;
     ((Struct_140ba38d0_a1*)val)->unk10 = hkpTriggerVolume_vftable_10;
@@ -42,14 +42,14 @@ extern "C" hkpTriggerVolume* sub_140ba38d0(hkpTriggerVolume* val /* src: GUESS (
     val->eventQueue.data = 0;
     val->eventQueue.size = 0;
     val->eventQueue.capacityAndFlags = 0x80000000;
-    val->triggerBody = a2;
+    val->triggerBody = body;
     val->sequenceNumber = 0;
-    a2->AddContactListener(&((Struct_140ba38d0_a1*)val)->unk10);
-    hkpEntity_addEntityListener(a2, &((Struct_140ba38d0_a1*)val)->unk20);
-    hkpWorldObject_SetProperty(a2, 0x1310, val);
-    hkpWorldObject_SetProperty(a2, 0x1130, (void*)(intptr_t)DAT_1432664f4);
-    if (a2->world)
-        BShkbAnimationGraph_SetGraphVariableFloat_a4310((char*)val, (char*)a2->world);
+    body->AddContactListener(&((Struct_140ba38d0_a1*)val)->unk10);
+    hkpEntity_addEntityListener(body, &((Struct_140ba38d0_a1*)val)->unk20);
+    hkpWorldObject_SetProperty(body, 0x1310, val);
+    hkpWorldObject_SetProperty(body, 0x1130, (void*)(intptr_t)DAT_1432664f4);
+    if (body->world)
+        BShkbAnimationGraph_SetGraphVariableFloat_a4310((char*)val, (char*)body->world);
     val->AddReference();
     return val;
 }

@@ -72,9 +72,9 @@ extern "C" char* std_vector_ctor_09fe0(char* a);  // 141309fe0
 extern "C" void std_vector_dtor_0a340();  // 14130a340
 extern "C" void* bnet_TaskList_ctor(void* self);  // 141382570
 extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
-extern "C" unsigned long long* FixedString_60_FixedString_Move(unsigned long long* a1, unsigned long long* other);  // 1414603d0
+extern "C" unsigned long long* FixedString_60_FixedString_Move(unsigned long long* dest, unsigned long long* other);  // 1414603d0
 extern "C" void* FixedString_ctor_605e0(void* self, void* text);  // 1414605e0
-extern "C" void* FixedString_Assign_Wide_6c3c0(void* a1, uint64_t a2, uint64_t a3);  // 14146c3c0
+extern "C" void* FixedString_Assign_Wide_6c3c0(void* dest, uint64_t source, uint64_t wideCount);  // 14146c3c0
 extern "C" unsigned long long FixedVector_push_back_6e250(long long* self, void* item);  // 14146e250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 
@@ -108,14 +108,14 @@ struct PairBuf {
 
 extern "C" void* sub_141460900(
     Struct_141460900_a1* self,
-    uint64_t a2,
-    uint64_t* a3,
+    uint64_t timeout /* src: GUESS (low) */,
+    uint64_t* shared /* src: GUESS (low) */,
     void* text /* src: GUESS (medium) */,
-    uint16_t a5,
+    uint16_t port /* src: GUESS (low) */,
     void* urlText /* src: GUESS (medium) */,
     uint64_t* a7,
-    uint64_t* a8,
-    void* a9) {
+    uint64_t* options /* src: GUESS (low) */,
+    void* callbacks /* src: GUESS (low) */) {
     bnet_TaskList_ctor(self);
     self->unk00 = vtbl_141ae8860;
     self->unk18 = vtbl_141ae88b0;
@@ -129,24 +129,24 @@ extern "C" void* sub_141460900(
     self->unk18 = vtbl_141b1cc08;
     self->unk120 = vtbl_141b1cc18;
     self->unk148 = 0;
-    self->unk150 = a2;
+    self->unk150 = timeout;
     self->unk158 = 0;
     self->unk160 = 0;
 
-    uint64_t ctrl = a3[1];
+    uint64_t ctrl = shared[1];
     if (ctrl) {
         _InterlockedIncrement((volatile long*)(ctrl + 8));
     }
-    self->unk158 = a3[0];
-    self->unk160 = a3[1];
+    self->unk158 = shared[0];
+    self->unk160 = shared[1];
 
-    (*(void (**)(void*, void*))(*(char**)a9 + 0x18))(a9, &self->unk168);
-    self->unk178 = *a8;
+    (*(void (**)(void*, void*))(*(char**)callbacks + 0x18))(callbacks, &self->unk168);
+    self->unk178 = *options;
 
     FixedString_ctor_605e0(&self->unk180, text);
     FixedString_ctor_605e0(&self->unk2A0, urlText);
 
-    self->unk3C0 = a5;
+    self->unk3C0 = port;
     self->unk3C8 = 0;
     self->unk3D0 = 0;
     self->unk3D8 = 0;
@@ -226,7 +226,7 @@ extern "C" void* sub_141460900(
         } while (cur != end);
     }
 
-    Struct_141460900_ref* ref = (Struct_141460900_ref*)a3[1];
+    Struct_141460900_ref* ref = (Struct_141460900_ref*)shared[1];
     if (ref) {
         if (_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1) {
             (*(void (**)(void*))(*(char**)ref + 0x00))(ref);

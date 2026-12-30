@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" unsigned __int64 GTessellator_perceiveStyles(Struct_140e8db10* self, unsigned __int64* edges);  // 140e92260
-extern "C" void sub_140e930b0(Struct_140e8db10* a1, unsigned int a2, unsigned int a3);
+extern "C" void sub_140e930b0(Struct_140e8db10* tessellator, unsigned int fromIdx, unsigned int toIdx);
 extern "C" void GTessellator_sweepScanbeam(void* self, void* chains, float a3);  // 140e93170
 
 namespace {
@@ -15,17 +15,17 @@ struct SwapEntry {
 };
 }  // namespace
 
-extern "C" void sub_140e925f0(Struct_140e8db10* self /* src: GUESS (medium) */, float a2, float a3, int flags /* src: GUESS (low) */) {
+extern "C" void sub_140e925f0(Struct_140e8db10* self /* src: GUESS (medium) */, float scanStart /* src: GUESS (medium) */, float scanEnd /* src: GUESS (medium) */, int flags /* src: GUESS (low) */) {
     uint64_t count = self->unk170;
     uint32_t idx = 0;
-    float cur = a2;
-    float prev = a2;
+    float cur = scanStart;
+    float prev = scanStart;
 
     if (count != 0) {
         SwapEntry** pages = (SwapEntry**)self->unk188;
         do {
             cur = pages[(uint64_t)idx >> 6][idx & 0x3F].time;
-            if (cur > a2)
+            if (cur > scanStart)
                 break;
             ++idx;
             flags = 1;
@@ -82,7 +82,7 @@ extern "C" void sub_140e925f0(Struct_140e8db10* self /* src: GUESS (medium) */, 
     }
 
     GTessellator_perceiveStyles(self, (unsigned __int64*)&self->unk110);
-    if (a3 > cur) {
+    if (scanEnd > cur) {
         GTessellator_sweepScanbeam(self, &self->unk110, cur);
     }
 }

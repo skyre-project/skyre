@@ -8,12 +8,13 @@ extern "C" char DAT_14369ae78[];
 extern "C" char DAT_14369ae88[];
 extern "C" unsigned DAT_14369ae80;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_14012ae80() {
-    void* v1[4];
-    v1[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    v1[1] = g_pEntry_3;
+    void* allocFunctor[4];
+    allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor[1] = g_pEntry_3;
     try {
-        return BSTArrayBase_AddUninitialized((unsigned*)g_TESFileContainer_KillAll_BSTArrayBase, (IAllocatorFunctor*)v1, DAT_14369ae80, 8);
+        return BSTArrayBase_AddUninitialized((unsigned*)g_TESFileContainer_KillAll_BSTArrayBase, (IAllocatorFunctor*)allocFunctor, DAT_14369ae80, 8);
     } catch (...) {
         throw;
     }

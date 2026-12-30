@@ -81,7 +81,7 @@ extern "C" char* hkpTriangleUtil_isDegenerate(char* result, __m128* a2, __m128* 
 extern "C" unsigned short PackFiveBitSlot(unsigned short packedWord, unsigned long long slotIndex, unsigned int fiveBitValue);  // 140b388b0: uses edx only
 extern "C" unsigned int hkpMeshWeldingUtility_calcEdgeAngleBitcode_388e0(float a1);  // 140b388e0
 extern "C" void hkpMeshWeldingUtility_calcAntiClockwiseTriangleNormal(const __m128* vertex0, const __m128* vertex1, const __m128* vertex2, __m128* normal);  // 140b38940
-extern "C" float hkpMeshWeldingUtility_CalcAngleFromEdge(const __m128* a1, const __m128* normalB, const __m128* referenceEdge);  // 140b389f0
+extern "C" float hkpMeshWeldingUtility_CalcAngleFromEdge(const __m128* normalA, const __m128* normalB, const __m128* referenceEdge);  // 140b389f0
 extern "C" char* hkpTriangleShape_HasSameVertices(char* result, void* a2, void* a3);  // 140b39460
 extern "C" char* IsEdgeMatchingTriangleVertices(char* out, const __m128* a2, const __m128* a3, void* tri);  // 140b394d0
 extern "C" char* IsVectorPerpendicular(char* isPerpendicular, const __m128* firstVector, const __m128* secondVector);  // 140b39590
@@ -137,8 +137,9 @@ struct HkInplaceArray128 {
 
 }  // namespace
 
-extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollection* a2, unsigned int a3, Struct_140b37b50_a4* a4, char a5, char a6) {
-    unsigned char shapeType = a2->collectionType;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140b37b50(const __m128* invXf /* src: GUESS (low) */, hkpTriSampledHeightFieldCollection* collection /* src: GUESS (low) */, unsigned int weldMode /* src: GUESS (low) */, Struct_140b37b50_a4* shapes /* src: GUESS (low) */, char angleFlag /* src: GUESS (low) */, char strictFlag /* src: GUESS (low) */) {
+    unsigned char shapeType = collection->collectionType;
     char textBuf[512];
 
     if (shapeType == 3 || shapeType == 0 || shapeType >= 7) {
@@ -150,14 +151,14 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
         return;
     }
 
-    ((void (*)(char*, unsigned int))(*(hkpTriSampledHeightFieldCollection_vtbl**)a2)->InitWeldingInfo)((char*)a2, a3);
-    if (a3 == 6) {
+    ((void (*)(char*, unsigned int))(*(hkpTriSampledHeightFieldCollection_vtbl**)collection)->InitWeldingInfo)((char*)collection, weldMode);
+    if (weldMode == 6) {
         return;
     }
 
-    char* container = (char*)((Struct_140b37b50_a2*)a2)->unk20;
+    char* container = (char*)((Struct_140b37b50_a2*)collection)->unk20;
     unsigned int key = (*(unsigned int (**)(char*))(*(char**)container + 0x10))(container);
-    uint64_t checkWinding = (a3 != 5);
+    uint64_t checkWinding = (weldMode != 5);
 
     if (key != 0xFFFFFFFFu) {
         char shapeBuf1[512];
@@ -178,7 +179,7 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
                     edges.m_size = 0;
                     edges.m_capacityAndFlags = 0x80000000;
                     edges.m_angle = 0.0f;
-                    if (!a5) {
+                    if (!angleFlag) {
                         unsigned int piBits = 0x40490FDBu;
                         edges.m_angle = *(float*)&piBits;
                     }
@@ -196,7 +197,7 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
                     }
 
                     char hasWindingErr = 0;
-                    int numShapes = a4->unk08;
+                    int numShapes = shapes->unk08;
                     if (numShapes > 0) {
                         __m128 nY = _mm_shuffle_ps(tri1Normal, tri1Normal, 0x55);
                         __m128 nX = _mm_shuffle_ps(tri1Normal, tri1Normal, 0x00);
@@ -207,27 +208,27 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
 
                         int64_t shapeOffset = 0;
                         do {
-                            char* shapesBase = (char*)a4->unk00;
+                            char* shapesBase = (char*)shapes->unk00;
                             char* targetShape = ((Struct_140b37b50_shapesBase*)((char*)shapesBase + shapeOffset))->unk40;
                             __m128 xf[4];
-                            hkTransform_setMulInverseMul_a4460(xf, (const __m128*)&((Struct_hkpCdBody_motion_el*)shapesBase)[(int64_t)shapeIdx], a1);
+                            hkTransform_setMulInverseMul_a4460(xf, (const __m128*)&((Struct_hkpCdBody_motion_el*)shapesBase)[(int64_t)shapeIdx], invXf);
 
                             __m128 rotNormal = _mm_add_ps(_mm_add_ps(_mm_mul_ps(nY, xf[1]), _mm_mul_ps(nX, xf[0])), _mm_mul_ps(nZ, xf[2]));
                             __m128 rotNormalCopy = rotNormal;
 
-                            __m128 v0 = _mm_add_ps(
+                            __m128 vertA = _mm_add_ps(
                                 _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(e0, e0, 0x55), xf[1]), _mm_mul_ps(_mm_shuffle_ps(e0, e0, 0x00), xf[0])),
                                 _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(e0, e0, 0xAA), xf[2]), xf[3]));
 
-                            __m128 v1 = _mm_add_ps(
+                            __m128 vertB = _mm_add_ps(
                                 _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(e1, e1, 0x55), xf[1]), _mm_mul_ps(_mm_shuffle_ps(e1, e1, 0x00), xf[0])),
                                 _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(e1, e1, 0xAA), xf[2]), xf[3]));
 
-                            __m128 v2 = _mm_add_ps(
+                            __m128 vertC = _mm_add_ps(
                                 _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(e2, e2, 0x55), xf[1]), _mm_mul_ps(_mm_shuffle_ps(e2, e2, 0x00), xf[0])),
                                 _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(e2, e2, 0xAA), xf[2]), xf[3]));
 
-                            __m128 edgeVec = _mm_sub_ps(v1, v0);
+                            __m128 edgeVec = _mm_sub_ps(vertB, vertA);
                             __m128 edgeSq = _mm_mul_ps(edgeVec, edgeVec);
                             __m128 lenSq = _mm_add_ss(_mm_shuffle_ps(edgeSq, edgeSq, 0xAA), _mm_add_ss(_mm_shuffle_ps(edgeSq, edgeSq, 0x55), edgeSq));
                             lenSq = _mm_shuffle_ps(lenSq, lenSq, 0x00);
@@ -244,8 +245,8 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
                             hits.m_capacityAndFlags = 0x80000080;
 
                             __m128 aabb[2];
-                            aabb[1] = _mm_max_ps(_mm_max_ps(V128(kVec4_Neg3p40282e38), v0), v1);
-                            aabb[0] = _mm_min_ps(_mm_min_ps(V128(kVec4_3p40282e38), v0), v1);
+                            aabb[1] = _mm_max_ps(_mm_max_ps(V128(kVec4_Neg3p40282e38), vertA), vertB);
+                            aabb[0] = _mm_min_ps(_mm_min_ps(V128(kVec4_3p40282e38), vertA), vertB);
 
                             (*(void (**)(char*, __m128*, HkInplaceArray128*))(*(char**)targetShape + 0x58))(targetShape, aabb, &hits);
 
@@ -260,8 +261,8 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
                                         char c0, c1, c2, c3, c4;
                                         if (!*hkpTriangleUtil_isDegenerate(&c0, (__m128*)&tri2->unk30, (__m128*)&tri2->unk40, (__m128*)&tri2->unk50, F32(kFloat_1em5)) &&
                                             !*hkpTriangleShape_HasSameVertices(&c1, tri1, tri2) &&
-                                            !*IsEdgeMatchingTriangleVertices(&c2, &v1, &v2, tri2) &&
-                                            !*IsEdgeMatchingTriangleVertices(&c3, &v2, &v0, tri2)) {
+                                            !*IsEdgeMatchingTriangleVertices(&c2, &vertB, &vertC, tri2) &&
+                                            !*IsEdgeMatchingTriangleVertices(&c3, &vertC, &vertA, tri2)) {
                                             __m128 tri2Normal;
                                             hkpMeshWeldingUtility_calcAntiClockwiseTriangleNormal(tri2Vtx, (const __m128*)&tri2->unk40, (const __m128*)&tri2->unk50, &tri2Normal);
                                             if (*IsVectorPerpendicular(&c4, &edgeDirCopy, &tri2Normal)) {
@@ -284,9 +285,9 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
                                                 char matchedEdge = 0;
 
                                                 for (int64_t k = 3; k != 0; --k, ++nextIdx, ++tri2Vtx) {
-                                                    __m128 p0 = *tri2Vtx;
-                                                    __m128 p1 = *ARRAY_ELEMENT(__m128, tri2, (nextIdx % 3 + 3));
-                                                    __m128 dVec = _mm_sub_ps(p1, p0);
+                                                    __m128 startVtx = *tri2Vtx;
+                                                    __m128 endVtx = *ARRAY_ELEMENT(__m128, tri2, (nextIdx % 3 + 3));
+                                                    __m128 dVec = _mm_sub_ps(endVtx, startVtx);
                                                     __m128 dSq = _mm_mul_ps(dVec, dVec);
                                                     __m128 dLenSq = _mm_add_ss(_mm_shuffle_ps(dSq, dSq, 0xAA), _mm_add_ss(_mm_shuffle_ps(dSq, dSq, 0x55), dSq));
                                                     dLenSq = _mm_shuffle_ps(dLenSq, dLenSq, 0x00);
@@ -305,8 +306,8 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
                                                     float sinVal = _mm_cvtss_f32(_mm_sqrt_ss(dcLenSq));
 
                                                     if (sinVal < F32(kFloat_0p0001)) {
-                                                        __m128 rel0 = _mm_sub_ps(p0, v0);
-                                                        __m128 rel1 = _mm_sub_ps(p1, v0);
+                                                        __m128 rel0 = _mm_sub_ps(startVtx, vertA);
+                                                        __m128 rel1 = _mm_sub_ps(endVtx, vertA);
 
                                                         __m128 r0Cross = _mm_sub_ps(
                                                             _mm_mul_ps(_mm_shuffle_ps(rel0, rel0, 0xC9), edShuf2),
@@ -364,8 +365,8 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
                                                                         hkError(0xABBA751Eu, textBuf, 0x1B5);
                                                                         hkOstream_dtor_aeed0((void**)aabb);
                                                                         hasWindingErr = 1;
-                                                                        ((void (*)(char*, unsigned int, unsigned int))(*(hkpTriSampledHeightFieldCollection_vtbl**)a2)->SetWeldingInfo)(
-                                                                            (char*)a2,
+                                                                        ((void (*)(char*, unsigned int, unsigned int))(*(hkpTriSampledHeightFieldCollection_vtbl**)collection)->SetWeldingInfo)(
+                                                                            (char*)collection,
                                                                             hitKey,
                                                                             tri2->unk28 | 0x8000u);
                                                                     } else {
@@ -399,7 +400,7 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
                                                     calcTrianglePlanes(extraBuf, tri2, F32(kFloat_0p05));
                                                     char clipRes;
                                                     float clipMin, clipMax;
-                                                    if (*clipSegment(&clipRes, &v0, &v1, 5, extraBuf, &clipMin, &clipMax)) {
+                                                    if (*clipSegment(&clipRes, &vertA, &vertB, 5, extraBuf, &clipMin, &clipMax)) {
                                                         unsigned int insIdx = edges.m_size;
                                                         if (edges.m_size > 0) {
                                                             float* p = edges.m_data;
@@ -429,11 +430,11 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
 
                             ++shapeIdx;
                             shapeOffset += 0x50;
-                        } while (shapeIdx < a4->unk08);
+                        } while (shapeIdx < shapes->unk08);
                     }
 
                     unsigned int edgeCode;
-                    if (a6 && hasWindingErr) {
+                    if (strictFlag && hasWindingErr) {
                         edgeCode = 0x1F;
                     } else {
                         float angle = hkHistogram_evaluate(&edges);
@@ -451,12 +452,12 @@ extern "C" void sub_140b37b50(const __m128* a1, hkpTriSampledHeightFieldCollecti
                         hkFree(edges.m_data, (edges.m_capacityAndFlags & 0x3FFFFFFF) * 12);
                 }
 
-                ((void (*)(char*, unsigned int, unsigned int))(*(hkpTriSampledHeightFieldCollection_vtbl**)a2)->SetWeldingInfo)((char*)a2, key, weldInfo);
+                ((void (*)(char*, unsigned int, unsigned int))(*(hkpTriSampledHeightFieldCollection_vtbl**)collection)->SetWeldingInfo)((char*)collection, key, weldInfo);
             }
 
             key = (*(unsigned int (**)(char*, unsigned int))(*(char**)container + 0x18))(container, key);
         } while (key != 0xFFFFFFFFu);
     }
 
-    a2->disableWelding = 1;
+    collection->disableWelding = 1;
 }

@@ -22,13 +22,13 @@ extern "C" void hkaQuantizedAnimationBuilder_appendData_00700(void* a, char* b);
 
 // Iterates a 12-byte-record array (data at a2+0, count at a2+8) calling sub_140c00700 per record.
 struct Opaque_140c00900_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned long long sub_140c00900(Opaque_140c00900_a1* a1, Struct_140c00900_a2* elements /* src: GUESS (low) */) {
-    unsigned long long result = hkaQuantizedAnimationBuilder_align_005d0(a1, 2);
+extern "C" unsigned long long sub_140c00900(Opaque_140c00900_a1* builder /* src: GUESS (medium) */, Struct_140c00900_a2* elements /* src: GUESS (low) */) {
+    unsigned long long result = hkaQuantizedAnimationBuilder_align_005d0(builder, 2);
     int i;
     for (i = 0; i < elements->unk08; ++i) {
         char* base = (char*)elements->unk00;
         long long idx = i;
-        hkaQuantizedAnimationBuilder_appendData_00700(a1, (char*)&((Struct_140c00900_base_el*)base)[idx].unk0A[0]);
+        hkaQuantizedAnimationBuilder_appendData_00700(builder, (char*)&((Struct_140c00900_base_el*)base)[idx].unk0A[0]);
     }
     return result;
 }

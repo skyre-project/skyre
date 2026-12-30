@@ -9,8 +9,8 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a995b0[];
 extern "C" void* hkCriticalSection_ctor(void* cs, unsigned long spin);  // 140aa9b80
 
-extern "C" void* sub_14115a430(hkProcessFactory* a1) {
-    hkProcessFactory* p = a1;
+extern "C" void* sub_14115a430(hkProcessFactory* factory /* src: GUESS (medium) */) {
+    hkProcessFactory* p = factory;
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
     *(void**)p = hkProcessFactory_vftable;
     p->freeTag = 0;
@@ -24,5 +24,5 @@ extern "C" void* sub_14115a430(hkProcessFactory* a1) {
         *(void**)&p->criticalSection = hkCriticalSection_ctor(cs, 0x7d0);
     else
         p->criticalSection = 0;
-    return a1;
+    return factory;
 }

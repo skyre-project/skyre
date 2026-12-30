@@ -17,10 +17,10 @@ extern "C" char DAT_141acd2d8[];
 extern "C" char DAT_141acd2e8[];
 extern "C" char DAT_141acd260[];
 
-extern "C" void* sub_14129ace0(Struct_14129ace0_a1* a1) {
-    if (!*(char*)&a1->unk40 && bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe, str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x164))
+extern "C" void* sub_14129ace0(Struct_14129ace0_a1* self /* src: GUESS (medium) */) {
+    if (!*(char*)&self->unk40 && bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe, str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x164))
         __debugbreak();
-    if (!*(char*)&a1->unk40 && bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe, str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x16A))
+    if (!*(char*)&self->unk40 && bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe, str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x16A))
         __debugbreak();
-    return a1;
+    return self;
 }

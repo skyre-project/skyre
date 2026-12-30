@@ -12,7 +12,7 @@ struct VObj;
 
 extern "C" void ContentMenu_RefreshLibraryList(char* a1, void* a2);  // 140571af0
 extern "C" void ModManagerMenu_RequestUnsubscribe(void* entry);  // 1405b2820
-extern "C" void ModManagerMenu_RemoveLibraryEntry(void* a1);  // 1405b3460
+extern "C" void ModManagerMenu_RemoveLibraryEntry(void* root);  // 1405b3460
 extern "C" void ModManager_UninstallFromFileList(void* recs, bool a2);  // 1405b3bc0
 extern "C" void ModManager_DisableAllMods(void);  // 1405b6ed0
 extern "C" void ModManager_GetDownloadPath(SrcObj* a1, void* a2, void* a3);  // 1406476e0

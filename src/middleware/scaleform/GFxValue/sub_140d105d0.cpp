@@ -74,6 +74,7 @@ extern "C" void GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_assign(char* dst, char* src);  // 140d0be80
 extern "C" long long GHashNode_GASString_GASMember_assign(char* self, Struct_140d11a80* a2);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS (medium) */, Struct_140d11a80* key /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
     long long result;
     GHashSetBase_GHashNode_GASString_GASMember_CheckExpand((long long**)self, pmemAddr);
@@ -84,9 +85,9 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
     long long unk10 = unk00->unk10;
     if (unk10 == -2) {
         unk00->unk10 = -1;
-        Struct_140d105d0* v11 = key->unk00;
-        unk00->unk18 = v11;
-        ++v11->unk10;
+        Struct_140d105d0* keyString = key->unk00;
+        unk00->unk18 = keyString;
+        ++keyString->unk10;
         GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)unk00)->unk20, (char*)&key->unk08);
         result = key->unk09;
         unk00->unk21 = result;
@@ -123,9 +124,9 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
             *chainLink = freeIndex;
             Struct_140d105d0* keyNode = key->unk00;
             ++keyNode->unk10;
-            Struct_140d105d0* v22 = (Struct_140d105d0*)unk00->unk18;
-            if ((v22->unk10)-- == 1)
-                GASStringNode_ReleaseNode(v22);
+            Struct_140d105d0* oldString = (Struct_140d105d0*)unk00->unk18;
+            if ((oldString->unk10)-- == 1)
+                GASStringNode_ReleaseNode(oldString);
             unk00->unk18 = keyNode;
             GASValue_assign((char*)((Struct_140d105d0_v9_2*)unk00)->unk20, (char*)&key->unk08);
             result = key->unk09;

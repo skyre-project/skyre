@@ -35,9 +35,10 @@ extern "C" int GASString_GetCharAt(char*** self, int index);  // 140d0a410
 extern "C" void GASString_ToLower(long long* p, long long* out);  // 140d0ac40
 extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* self, long long* newname);  // 140d35390
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d32000(GFxASCharacter* self, GASStringContext* stringContext, GASString* name) {
     Struct_140d32000_v16* lowercaseNode;
-    long long v6;
+    long long lowerRaw;
     int* rc;
     int standardMemberConstant;
     unsigned curStandardMemberConstant;
@@ -50,16 +51,16 @@ extern "C" char sub_140d32000(GFxASCharacter* self, GASStringContext* stringCont
         if (!(unsigned)GASString_GetLength((long long*)name) || GASString_GetCharAt((char***)name, 0) != 0x5f)
             goto label14;
         GASString_ToLower((long long*)name, (long long*)&lowercaseNode);
-        v6 = (long long)lowercaseNode;
+        lowerRaw = (long long)lowercaseNode;
         if (!((unsigned char)(lowercaseNode->unk14 >> 28) & 1)) {
             rc = &lowercaseNode->unk10;
             if (--(*rc) == 0)
-                GASStringNode_ReleaseNode((Obj*)v6);
+                GASStringNode_ReleaseNode((Obj*)lowerRaw);
             goto label14;
         }
         rc = &lowercaseNode->unk10;
         if (--(*rc) == 0)
-            GASStringNode_ReleaseNode((Obj*)v6);
+            GASStringNode_ReleaseNode((Obj*)lowerRaw);
     }
     standardMemberConstant = GFxASCharacter_GetStandardMemberConstant((long long*)((char*)self - 0x98), (long long*)name);
     curStandardMemberConstant = standardMemberConstant;

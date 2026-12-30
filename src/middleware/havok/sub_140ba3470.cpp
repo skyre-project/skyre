@@ -41,17 +41,18 @@ static_assert(sizeof(Struct_140ba3470_a1) == 0x78, "Struct_140ba3470_a1 layout")
 
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
 
-extern "C" void sub_140ba3470(Struct_140ba3470_a1* a1, const __m128* a2, const __m128* a3) {
-    Struct_140ba3470_v3* v3 = (Struct_140ba3470_v3*)a1->unk38;
-    hkVector4_setTransformedInversePos((__m128*)&a1->unk50, (const __m128*)&a1->unk30->unk170, a2);
-    hkVector4_setTransformedInversePos((__m128*)&a1->unk60, (const __m128*)&v3->unk170, a3);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ba3470(Struct_140ba3470_a1* self /* src: GUESS (medium) */, const __m128* pointA /* src: GUESS (medium) */, const __m128* pointB /* src: GUESS (medium) */) {
+    Struct_140ba3470_v3* otherBody = (Struct_140ba3470_v3*)self->unk38;
+    hkVector4_setTransformedInversePos((__m128*)&self->unk50, (const __m128*)&self->unk30->unk170, pointA);
+    hkVector4_setTransformedInversePos((__m128*)&self->unk60, (const __m128*)&otherBody->unk170, pointB);
 
-    __m128 diff = _mm_sub_ps(*a2, *a3);
+    __m128 diff = _mm_sub_ps(*pointA, *pointB);
     __m128 sq = _mm_mul_ps(diff, diff);
     __m128 sum = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
     __m128 sum3 = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), sum);
     __m128 splat = _mm_shuffle_ps(sum3, sum3, 0x00);
     __m128 root = _mm_sqrt_ss(splat);
     volatile float tmp = _mm_cvtss_f32(root);
-    a1->restLength = tmp;
+    self->restLength = tmp;
 }

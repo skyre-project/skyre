@@ -35,6 +35,7 @@ extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void TESForm_GetFullNameLength(void* p);  // 1401e8420
 extern "C" char* DAT_143230778;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140940d00(InventoryEntryData* inventoryEntryData) {
     if (!inventoryEntryData || !inventoryEntryData->object)
         return 0;
@@ -47,12 +48,12 @@ extern "C" char sub_140940d00(InventoryEntryData* inventoryEntryData) {
         return 0;
     if (isPlayable) {
         Struct_140940d00_v5* curObject = 0;
-        char* v6 = 0;
+        char* armorForm = 0;
         if ((char)object->formType == 0x29)
-            v6 = (char*)object;
+            armorForm = (char*)object;
         if ((char)object->formType == 0x2a)
             curObject = (Struct_140940d00_v5*)object;
-        if (reinterpret_cast<unsigned (*)(void*)>(TESForm_GetFullNameLength)(object) && (!v6 || v6[0x19e] >= 0)) {
+        if (reinterpret_cast<unsigned (*)(void*)>(TESForm_GetFullNameLength)(object) && (!armorForm || armorForm[0x19e] >= 0)) {
             if (!curObject) {
                 goto check_vt;
             }

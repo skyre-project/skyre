@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_141480fc0_self) == 0x1B0, "Struct_141480fc0_self lay
 }
 
 extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
-extern "C" void* bnet_StepsOperation_ctor(void* a1);  // 1413a4710
+extern "C" void* bnet_StepsOperation_ctor(void* self);  // 1413a4710
 
 extern "C" char vtbl_141b20ca8[];
 extern "C" char vtbl_141b20cf8[];
@@ -47,14 +47,14 @@ extern "C" char vtbl_141b20d08[];
 
 extern "C" void* sub_141480fc0(
     void* a1,
-    uint64_t a2,
-    uint64_t a3,
-    uint64_t a4,
-    uint64_t a5,
-    uint64_t a6,
-    const __m128* a7,
-    const uint64_t* a8,
-    void* a9) {
+    uint64_t socket /* src: GUESS (low) */,
+    uint64_t host /* src: GUESS (low) */,
+    uint64_t port /* src: GUESS (low) */,
+    uint64_t service /* src: GUESS (low) */,
+    uint64_t flags /* src: GUESS (low) */,
+    const __m128* argument /* src: GUESS (low) */,
+    const uint64_t* timeoutRef /* src: GUESS (low) */,
+    void* onDone /* src: GUESS (low) */) {
     Struct_141480fc0_self* self = (Struct_141480fc0_self*)a1;
     bnet_StepsOperation_ctor(self);
     bnet_Subscription_ctor(&self->unk120);
@@ -63,16 +63,16 @@ extern "C" void* sub_141480fc0(
     self->unk18 = vtbl_141b20cf8;
     self->unk120 = vtbl_141b20d08;
 
-    self->unk148 = a2;
-    self->unk150 = a3;
-    self->unk158 = a4;
-    self->unk160 = a5;
-    self->unk168 = a6;
-    _mm_storeu_ps((float*)&self->unk170, _mm_loadu_ps((const float*)a7));
+    self->unk148 = socket;
+    self->unk150 = host;
+    self->unk158 = port;
+    self->unk160 = service;
+    self->unk168 = flags;
+    _mm_storeu_ps((float*)&self->unk170, _mm_loadu_ps((const float*)argument));
     self->unk180 = 0;
-    self->unk188 = *a8;
+    self->unk188 = *timeoutRef;
 
-    (*(void (**)(void*, void*))(*(char**)a9 + 0x18))(a9, &self->unk190);
+    (*(void (**)(void*, void*))(*(char**)onDone + 0x18))(onDone, &self->unk190);
 
     self->unk1A0 = 0;
     self->unk1A8 = 0;

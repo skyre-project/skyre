@@ -2,8 +2,8 @@
 // sub_1412adcd0: if (flags & 1) sub_1415a743c(this, 0x10); return this;
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" __int64 sub_1412adcd0(__int64 a1, char flags /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1412adcd0(__int64 block /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     if ((flags & 1) != 0)
-        ((void (*)(__int64, int))operator_delete_sized)(a1, 0x10);
-    return a1;
+        ((void (*)(__int64, int))operator_delete_sized)(block, 0x10);
+    return block;
 }

@@ -159,18 +159,19 @@ extern "C" unsigned int DAT_1420c2888;
 extern "C" char DAT_143260ff0[];
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* table, void* key, unsigned long long defaultVal);  // 140aa6960
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" hkOArchive* hkOArchive_ctor(char* self, char* streamWriter, char byteswap);  // 140ab7730
-extern "C" void** hkOArchive_dtor_b78d0(void** a1);  // 140ab78d0
+extern "C" void** hkOArchive_dtor_b78d0(void** self);  // 140ab78d0
 extern "C" long long hkOArchive_write32(long long self, int number);  // 140ab79d0
 extern "C" void sub_140ab7b90(char* a, char* b, char* c);
-extern "C" void hkRelocationInfo_dtor(char* a1);  // 140b32080
+extern "C" void hkRelocationInfo_dtor(char* self);  // 140b32080
 extern "C" char* hkPlatformObjectWriter_getLayout(char* a);  // 140cba340
 
-extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* a1, Struct_140c760c0_a2* blob /* src: GUESS (low) */, unsigned int a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS (low) */, Struct_140c760c0_a2* blob /* src: GUESS (low) */, unsigned int seekPos /* src: GUESS (low) */) {
     void* writer1[4];
     void* writer2[4];
 
@@ -206,7 +207,7 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* a1, Struct_140c760c0_a2*
 
             int i = 0;
             if (fix->unk18 > 0) {
-                char* lookup = (char*)&a1->knownObjects;
+                char* lookup = (char*)&packWriter->knownObjects;
                 long long outOff = 8;
                 long long inOff = 0;
                 do {
@@ -268,17 +269,17 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* a1, Struct_140c760c0_a2*
                 long long outOff2 = 8;
                 do {
                     char* entries2 = (char*)fix2->unk20;
-                    int v0 = *(int*)(entries2 + inOff2) - sec2->unk14;
-                    *(int*)((char*)arr2.data + outOff2 - 8) = v0;
+                    int relOffset = *(int*)(entries2 + inOff2) - sec2->unk14;
+                    *(int*)((char*)arr2.data + outOff2 - 8) = relOffset;
                     *(int*)((char*)arr2.data + outOff2 - 4) = 0;
-                    void* v2 = hkCachedHashMap_getWithDefault(
+                    void* mappedIdx = hkCachedHashMap_getWithDefault(
                         &blob->unk50,
                         ((Struct_140c760c0_unk20*)((char*)fix2->unk20 + inOff2))->unk08,
                         (void*)-1ll);
                     inOff2 += 0x10;
                     ++k;
                     outOff2 += 0xC;
-                    *(int*)((char*)arr2.data + outOff2 - 0xC) = (int)(intptr_t)v2;
+                    *(int*)((char*)arr2.data + outOff2 - 0xC) = (int)(intptr_t)mappedIdx;
                 } while (k < fix2->unk28);
             }
 
@@ -306,7 +307,7 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* a1, Struct_140c760c0_a2*
     }
 
     void* stream3 = blob->unk28;
-    (*(void (**)(void*, unsigned int, unsigned int))(*(char**)stream3 + 0x38))(stream3, a3, 0);
+    (*(void (**)(void*, unsigned int, unsigned int))(*(char**)stream3 + 0x38))(stream3, seekPos, 0);
 
     for (int j = 0; j < blob->unk10; ++j) {
         TempBlock tmp;
@@ -341,14 +342,14 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* a1, Struct_140c760c0_a2*
     char diffByte = (unsigned char)(*hdr >> 8) != ((Struct_140c760c0_hkStructureLayout_HostLayoutRules*)(&hkStructureLayout_HostLayoutRules))->unk01;
     hkOArchive_ctor((char*)writer2, (char*)blob->unk28, diffByte);
 
-    long long c8Idx1 = a1->contentsPtrPWIndex;
+    long long c8Idx1 = packWriter->contentsPtrPWIndex;
     hkOArchive_write32((long long)writer2, blob->unk18[c8Idx1].unk00);
 
-    long long c8Idx2 = a1->contentsPtrPWIndex;
+    long long c8Idx2 = packWriter->contentsPtrPWIndex;
     hkOArchive_write32((long long)writer2, blob->unk18[c8Idx2].unk04);
 
-    long long ccIdx = a1->contentsClassPWIndex;
-    char* targetObj = ((Struct_140c760c0_data_el*)a1->pendingWrites.data)[ccIdx].unk00;
+    long long ccIdx = packWriter->contentsClassPWIndex;
+    char* targetObj = ((Struct_140c760c0_data_el*)packWriter->pendingWrites.data)[ccIdx].unk00;
     hkOArchive_write32((long long)writer2, 0);
 
     unsigned long long key = hkClass_getName(targetObj);

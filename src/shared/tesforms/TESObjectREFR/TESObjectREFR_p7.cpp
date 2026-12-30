@@ -521,8 +521,8 @@ void TESObjectREFR::InitHavokForWaterfall() {
                                 float extraOffset = p[0x3c];
                                 float dotFirst = ((f38 * loc[1]) + (axisX * loc[0])) + (f39 * loc[2]);
                                 float dotSecond = ((f35 * loc[1]) + (altX * loc[0])) + (f36 * loc[2]);
-                                float v80x = ((thirdX * loc[1]) + (f31 * loc[0])) + (f33 * loc[2]);
-                                alignas(16) float plane[4] = {v80x, dotSecond, dotFirst, 0.0f};
+                                float planeX = ((thirdX * loc[1]) + (f31 * loc[0])) + (f33 * loc[2]);
+                                alignas(16) float plane[4] = {planeX, dotSecond, dotFirst, 0.0f};
                                 alignas(16) float ext[4];
                                 ext[0] = A;
                                 ext[1] = B;

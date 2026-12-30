@@ -55,7 +55,7 @@ extern "C" ll* InventoryChanges_GetInventoryItemAt(void** self, unsigned int lin
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" void* Menu_AddListEntry(char* owner, void* a2, void* a3);  // 140904df0
 extern "C" char InventoryEntryData_IsPlayable(char* inventoryEntryData);  // 140940d00
-extern "C" long long ItemList_WriteSoulLevel(long long* a1, char* movieObject);  // 140940e50
+extern "C" long long ItemList_WriteSoulLevel(long long* entry, char* movieObject);  // 140940e50
 extern "C" void InventoryChanges_RefreshEnchantedWeapons(void* a1, char** a2);  // 140941130
 extern "C" int sub_140942320(void* self, void* other);
 extern "C" void operator_delete_sized();  // 1415a743c

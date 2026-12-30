@@ -16,11 +16,12 @@ struct SettingGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141767280(void) {
     SettingGuard g = { &fGunSpreadCrouchBase_Setting };
     fGunSpreadCrouchBase_Setting = (void*)SettingT_GameSettingCollection_vftable;
-    GameSettingCollection* v0 = (GameSettingCollection*)GameSettingCollection_GetSingleton();
-    v0->Remove(&fGunSpreadCrouchBase_Setting);
+    GameSettingCollection* settingCollection = (GameSettingCollection*)GameSettingCollection_GetSingleton();
+    settingCollection->Remove(&fGunSpreadCrouchBase_Setting);
 }
 
 #pragma comment(linker, "/include:sub_1401499e0")

@@ -2,11 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 
-extern "C" long long* sub_1413c2660(long long unusedArg /* src: GUESS (low) */, long long* a2, long long count /* src: GUESS (low) */) {
+extern "C" long long* sub_1413c2660(long long unusedArg /* src: GUESS (low) */, long long* elements /* src: GUESS (medium) */, long long count /* src: GUESS (low) */) {
     unsigned long long n = count;
-    long long* cursor = a2;
+    long long* cursor = elements;
     if (n) {
-        long long* dstCursor = a2 + 0xC;
+        long long* dstCursor = elements + 0xC;
         do {
             crt_memset(cursor + 1, 0, 0xA0);
             *cursor = 0;

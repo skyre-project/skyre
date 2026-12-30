@@ -25,6 +25,7 @@ extern "C" void GFxVertexArray_AppendVertices(void* a, void* b);  // 140e86e20
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_140e86b40(int* object /* src: GUESS (low) */, int* source /* src: GUESS (medium) */) {
     Blk* A = (Blk*)object;
     Blk* B = (Blk*)source;
@@ -45,13 +46,13 @@ extern "C" int* sub_140e86b40(int* object /* src: GUESS (low) */, int* source /*
                 if (newCapacity > oldCapacity || newCapacity != oldCapacity) {
                     if (newCapacity)
                         data = (*(void* (**)(void*, unsigned, int))(*(char**)A->alloc + 0x50))(A->alloc, newCapacity * sub->v1, 0);
-                    void* v14 = A->data;
-                    if (v14) {
+                    void* oldData = A->data;
+                    if (oldData) {
                         if (data) {
-                            crt_memcpy(data, v14, (unsigned)(A->n0 * A->sub->v1));
-                            v14 = A->data;
+                            crt_memcpy(data, oldData, (unsigned)(A->n0 * A->sub->v1));
+                            oldData = A->data;
                         }
-                        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v14);
+                        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, oldData);
                     }
                     A->n1 = newCapacity;
                     A->data = data;

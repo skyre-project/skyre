@@ -219,7 +219,7 @@ struct RArgs {
 }
 extern "C" bool sub_14060e990(int);
 extern "C" unsigned char GetUserEventIndex(void*);  // 14092cef0
-extern "C" void FavoritesMenu_AssignHotkey(void* self, unsigned char a2);  // 14092e110
+extern "C" void FavoritesMenu_AssignHotkey(void* self, unsigned char hotkey);  // 14092e110
 extern "C" char DAT_1420bac00[];
 extern "C" void Menu_SendUserEvent(void* p, bool b);  // 14098e7b0
 extern "C" char DAT_1418f02e0[];

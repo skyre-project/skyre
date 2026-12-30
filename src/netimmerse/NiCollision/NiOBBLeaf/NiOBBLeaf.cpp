@@ -208,17 +208,17 @@ long long NiOBBLeaf::FindIntersections(float* rayOrigin /* src: GUESS (low) */, 
         if (((Struct_140f41600_query*)query)->unk49 != 0) {
             float* edgeEndPtr = (float*)this->vertex1;
             float* edgeStartPtr = (float*)this->vertex0;
-            float v0x = edgeStartPtr[0];
-            float e1x = edgeEndPtr[0] - v0x;
-            float v0y = edgeStartPtr[1];
-            float e1y = edgeEndPtr[1] - v0y;
-            float v0z = edgeStartPtr[2];
-            float e1z = edgeEndPtr[2] - v0z;
+            float originX = edgeStartPtr[0];
+            float e1x = edgeEndPtr[0] - originX;
+            float originY = edgeStartPtr[1];
+            float e1y = edgeEndPtr[1] - originY;
+            float originZ = edgeStartPtr[2];
+            float e1z = edgeEndPtr[2] - originZ;
 
             float* thirdVertexPtr = (float*)this->vertex2;
-            float e2x = thirdVertexPtr[0] - v0x;
-            float e2y = thirdVertexPtr[1] - v0y;
-            float e2z = thirdVertexPtr[2] - v0z;
+            float e2x = thirdVertexPtr[0] - originX;
+            float e2y = thirdVertexPtr[1] - originY;
+            float e2z = thirdVertexPtr[2] - originZ;
 
             float nx = (e2z * e1y) - (e2y * e1z);
             float ny = (e2x * e1z) - (e2z * e1x);
@@ -263,23 +263,23 @@ NiOBBLeaf* NiOBBLeaf::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 // static
 float* NiOBBLeaf::ComputeBarycenter(float* triA /* src: GUESS (high) */, float* triB /* src: GUESS (high) */, float* triC /* src: GUESS (high) */, float* point /* src: GUESS (high) */, float* bary /* src: GUESS (high) */) {
     SKD_FN(140f41930);
-    float v0x = triA[0] - triC[0];  // src: GUESS (high)
-    float v0y = triA[1] - triC[1];  // src: GUESS (high)
-    float v0z = triA[2] - triC[2];  // src: GUESS (high)
+    float aRelX = triA[0] - triC[0];  // src: GUESS (high)
+    float aRelY = triA[1] - triC[1];  // src: GUESS (high)
+    float aRelZ = triA[2] - triC[2];  // src: GUESS (high)
 
-    float v1x = triB[0] - triC[0];  // src: GUESS (high)
-    float v1y = triB[1] - triC[1];  // src: GUESS (high)
-    float v1z = triB[2] - triC[2];  // src: GUESS (high)
+    float bRelX = triB[0] - triC[0];  // src: GUESS (high)
+    float bRelY = triB[1] - triC[1];  // src: GUESS (high)
+    float bRelZ = triB[2] - triC[2];  // src: GUESS (high)
 
-    float v2x = point[0] - triC[0];  // src: GUESS (high)
-    float v2y = point[1] - triC[1];  // src: GUESS (high)
-    float v2z = point[2] - triC[2];  // src: GUESS (high)
+    float pRelX = point[0] - triC[0];  // src: GUESS (high)
+    float pRelY = point[1] - triC[1];  // src: GUESS (high)
+    float pRelZ = point[2] - triC[2];  // src: GUESS (high)
 
-    float dotAA = v0y * v0y + v0x * v0x + v0z * v0z;  // src: GUESS (medium)
-    float dotBA = v1y * v0y + v1x * v0x + v1z * v0z;  // src: GUESS (medium)
-    float dotBB = v1y * v1y + v1x * v1x + v1z * v1z;  // src: GUESS (medium)
-    float dotCA = v2y * v0y + v2x * v0x + v2z * v0z;  // src: GUESS (medium)
-    float dotCB = v2y * v1y + v2x * v1x + v2z * v1z;  // src: GUESS (medium)
+    float dotAA = aRelY * aRelY + aRelX * aRelX + aRelZ * aRelZ;  // src: GUESS (medium)
+    float dotBA = bRelY * aRelY + bRelX * aRelX + bRelZ * aRelZ;  // src: GUESS (medium)
+    float dotBB = bRelY * bRelY + bRelX * bRelX + bRelZ * bRelZ;  // src: GUESS (medium)
+    float dotCA = pRelY * aRelY + pRelX * aRelX + pRelZ * aRelZ;  // src: GUESS (medium)
+    float dotCB = pRelY * bRelY + pRelX * bRelX + pRelZ * bRelZ;  // src: GUESS (medium)
 
     float invDenom = 1.0f / (dotBB * dotAA - dotBA * dotBA);  // src: GUESS (medium)
     float u = (dotCA * dotBB - dotCB * dotBA) * invDenom;  // src: GUESS (medium)

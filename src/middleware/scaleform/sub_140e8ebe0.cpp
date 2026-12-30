@@ -14,18 +14,19 @@ static_assert(sizeof(Struct_140e8ebe0_a1) == 0x20, "Struct_140e8ebe0_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140e8ebe0(Struct_140e8ebe0_a1* self, unsigned long long idx /* src: GUESS (low) */) {
     unsigned long long unk10 = self->unk10;
     if (idx >= unk10) {
         unsigned long long unk18 = self->unk18;
-        unsigned long long v6;
+        unsigned long long pageData;
         if (unk18) {
-            v6 = (unsigned long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk18, 8 * unk10 + 0x200);
+            pageData = (unsigned long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk18, 8 * unk10 + 0x200);
         } else {
             int tag = 0x85;
-            v6 = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x200, &tag);
+            pageData = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x200, &tag);
         }
-        self->unk18 = v6;
+        self->unk18 = pageData;
         self->unk10 += 0x40;
     }
     int tag2 = 0x85;

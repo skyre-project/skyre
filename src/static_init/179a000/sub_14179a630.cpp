@@ -15,6 +15,7 @@ extern "C" void* operator_delete_sized(void* p, int size);  // 1415a743c
 extern "C" void* DAT_143244290;
 extern "C" void* DAT_143244288;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14179a630() {
     Struct_14179a630_i* i = (Struct_14179a630_i*)g_QueueObjectForDeferredProcessing_ptr_2;
     char* result;
@@ -22,10 +23,10 @@ extern "C" void* sub_14179a630() {
         result = (char*)&i->unk08;
         i = (Struct_14179a630_i*)i->unk08;
         *(void**)result = 0;
-        char* v2 = (char*)g_QueueObjectForDeferredProcessing_ptr_2;
-        if (v2) {
-            LinkedList_ClearNodes(v2);
-            result = (char*)operator_delete_sized(v2, 0x10);
+        char* queueNode = (char*)g_QueueObjectForDeferredProcessing_ptr_2;
+        if (queueNode) {
+            LinkedList_ClearNodes(queueNode);
+            result = (char*)operator_delete_sized(queueNode, 0x10);
         }
         g_QueueObjectForDeferredProcessing_ptr_2 = i;
     }

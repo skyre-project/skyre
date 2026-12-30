@@ -34,6 +34,7 @@ extern "C" void GASValue_SetNumber(__int64 a, double b);  // 140d2e430
 extern "C" double DAT_141839ea8;
 extern "C" double DAT_141b5bfa0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d8a4a0(GASFnCall* p) {
     GASFnCall* fnCall = p;
     GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
@@ -44,8 +45,8 @@ extern "C" void sub_140d8a4a0(GASFnCall* p) {
     Struct_140d8a4a0_v3* textField = (Struct_140d8a4a0_v3*)fnCall->ThisPtr;
     if (fnCall->NArgs < 1)
         return;
-    void* v4 = GASFnCall_Arg(fnCall, 0);
-    int lineIndex = GASValue_ToInt32(v4, (long long)fnCall->Env);
+    void* indexArgument = GASFnCall_Arg(fnCall, 0);
+    int lineIndex = GASValue_ToInt32(indexArgument, (long long)fnCall->Env);
     __int64 result;
     double lineOffsetValue;
     if (lineIndex >= 0) {

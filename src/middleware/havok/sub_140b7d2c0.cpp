@@ -15,16 +15,16 @@ extern "C" void hkpSimpleContactConstraintData_dtor_7ded0(void* p);  // 140b7ded
 extern "C" void hkpWorldOperationUtil_removeConstraintImmediately(char* self, char* a, int c);  // 140b5ea10
 
 // hkpSimpleConstraintContactMgr teardown: vtable set, conditional detach, member cleanup, base vtable
-extern "C" void** sub_140b7d2c0(void** a1) {
-    *a1 = hkpSimpleConstraintContactMgr_vftable;
-    if (((Struct_140b7d2c0_xD*)a1[0xD])->unk04) {
-        hkpWorldOperationUtil_removeConstraintImmediately((char*)a1[3], (char*)(a1 + 0xF), 1);
+extern "C" void** sub_140b7d2c0(void** self /* src: GUESS (high) */) {
+    *self = hkpSimpleConstraintContactMgr_vftable;
+    if (((Struct_140b7d2c0_xD*)self[0xD])->unk04) {
+        hkpWorldOperationUtil_removeConstraintImmediately((char*)self[3], (char*)(self + 0xF), 1);
     }
-    a1[0x14] = 0;
-    a1[0x15] = 0;
-    a1[0x12] = 0;
-    hkpConstraintInstance_dtor_63740(a1 + 0xF);
-    hkpSimpleContactConstraintData_dtor_7ded0(a1 + 5);
-    *a1 = hkBaseObject_vftable;
+    self[0x14] = 0;
+    self[0x15] = 0;
+    self[0x12] = 0;
+    hkpConstraintInstance_dtor_63740(self + 0xF);
+    hkpSimpleContactConstraintData_dtor_7ded0(self + 5);
+    *self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

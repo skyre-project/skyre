@@ -14,7 +14,8 @@ struct Ent {
     Ent* next;
 };
 
-extern "C" char sub_1404229c0(Struct_1404229c0* self /* src: GUESS (medium) */, unsigned long long* a2, void** a3) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char sub_1404229c0(Struct_1404229c0* self /* src: GUESS (medium) */, unsigned long long* keyIn /* src: GUESS (high) */, void** payload /* src: GUESS (high) */) {
     unsigned hashValue;
     unsigned curHashValue;
     Ent* unk318;
@@ -22,7 +23,7 @@ extern "C" char sub_1404229c0(Struct_1404229c0* self /* src: GUESS (medium) */, 
     Ent* object;
     Ent* next;
     int unk08;
-    Ent* v12;
+    Ent* spare;
     unsigned unk0C;
     Ent* freeSlot;
     Ent* entry;
@@ -32,7 +33,7 @@ extern "C" char sub_1404229c0(Struct_1404229c0* self /* src: GUESS (medium) */, 
     Ent* chainEnd;
     unsigned occupantHash[14];
 
-    BSCRC32_CRC_8Bytes(&hashValue, *a2);
+    BSCRC32_CRC_8Bytes(&hashValue, *keyIn);
     curHashValue = hashValue;
     while (1) {
         unk318 = (Ent*)self->unk318;
@@ -46,14 +47,14 @@ extern "C" char sub_1404229c0(Struct_1404229c0* self /* src: GUESS (medium) */, 
     if (object->next) {
         next = unk318 + (curHashValue & (unsigned)(self->unk04 - 1));
         do {
-            if (next->key == *a2) {
-                next->val = *a3;
+            if (next->key == *keyIn) {
+                next->val = *payload;
                 return 1;
             }
             next = next->next;
         } while (next != (Ent*)self->unk10);
         unk08 = self->unk08;
-        v12 = 0;
+        spare = 0;
         if (!unk08)
             goto LABEL_13;
         unk0C = self->unk0C;
@@ -62,32 +63,32 @@ extern "C" char sub_1404229c0(Struct_1404229c0* self /* src: GUESS (medium) */, 
             self->unk0C = unk0C;
             freeSlot = unk318 + unk0C;
             if (freeSlot->next)
-                freeSlot = v12;
-            v12 = freeSlot;
+                freeSlot = spare;
+            spare = freeSlot;
         } while (!freeSlot);
         self->unk08 = unk08 - 1;
         BSCRC32_CRC_8Bytes(occupantHash, object->key);
         entry = unk318 + (occupantHash[0] & (unsigned)(self->unk04 - 1));
         if (object == entry) {
             reloadedNext = object->next;
-            BSFixedString_ctor_b1040((void**)v12, (void* const*)a2);
-            v12->val = *a3;
-            v12->next = reloadedNext;
-            object->next = v12;
+            BSFixedString_ctor_b1040((void**)spare, (void* const*)keyIn);
+            spare->val = *payload;
+            spare->next = reloadedNext;
+            object->next = spare;
         } else {
             for (i = entry->next; i != object; i = i->next)
                 entry = i;
-            *v12 = *object;
-            entry->next = v12;
+            *spare = *object;
+            entry->next = spare;
             unk10 = (Ent*)self->unk10;
-            BSFixedString_ctor_b1040((void**)object, (void* const*)a2);
-            object->val = *a3;
+            BSFixedString_ctor_b1040((void**)object, (void* const*)keyIn);
+            object->val = *payload;
             object->next = unk10;
         }
     } else {
         chainEnd = (Ent*)self->unk10;
-        BSFixedString_ctor_b1040((void**)object, (void* const*)a2);
-        object->val = *a3;
+        BSFixedString_ctor_b1040((void**)object, (void* const*)keyIn);
+        object->val = *payload;
         object->next = chainEnd;
         --self->unk08;
     }

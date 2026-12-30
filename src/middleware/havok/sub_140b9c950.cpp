@@ -5,10 +5,11 @@ extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 extern "C" char DAT_1419ebee8[];
 extern "C" char DAT_1419f6a78[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140b9c950() {
-    char v1[112];
+    char springBuf[112];
     int r8, r9;
     void* s = hkpAction_vftable_2;
-    ((char* (*)(char*, int, int, int, void*))hkStringPtr_ctor_a77c0)(v1, 0, r8, r9, s);
+    ((char* (*)(char*, int, int, int, void*))hkStringPtr_ctor_a77c0)(springBuf, 0, r8, r9, s);
     return (void**)hkpMouseSpringAction_vftable;
 }

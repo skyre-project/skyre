@@ -63,11 +63,11 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 
-extern "C" uint64_t sub_1409a4d40(Struct_1409a4d40_a1* a1) {
+extern "C" uint64_t sub_1409a4d40(Struct_1409a4d40_a1* sourceRecord /* src: GUESS (medium) */) {
     LocalArray arr;
-    uint32_t count = a1->unk18;
+    uint32_t count = sourceRecord->unk18;
     for (uint32_t i = 0; i < count; ++i) {
-        uint64_t* src = (uint64_t*)a1->unk08;
+        uint64_t* src = (uint64_t*)sourceRecord->unk08;
         uint32_t found = 0xFFFFFFFF;
         uint32_t j = 0;
         uint32_t sz = arr.size;

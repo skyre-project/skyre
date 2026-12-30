@@ -32,7 +32,7 @@ struct CompoundBox {
 extern "C" long long hkpConvexVerticesShape_getOriginalVertices(void* self, char* verticesOut);  // 140c3abd0
 extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(void* a);  // 140c3ac90
 extern "C" void hkInplaceArray_8_byte_item_128_ctor(void* box);  // 141117bc0
-extern "C" void hkGeomConvexHullBuilder_generateConvexHull(__m128* vertices, int numVertices, char* hull, ArrData* usedVertices, int a5);  // 141118490
+extern "C" void hkGeomConvexHullBuilder_generateConvexHull(__m128* vertices, int numVertices, char* hull, ArrData* usedVertices, int hullMode);  // 141118490
 extern "C" __int64 sub_1410f0290(ArrData* hullVertices, char* planes, ArrData* inputVertices, void* halfEdges);
 extern "C" void* DAT_1420bce08;
 
@@ -56,7 +56,7 @@ extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* shape /* src: GUESS (low) 
 
     hkInplaceArray_8_byte_item_128_ctor(&box);
     hkGeomConvexHullBuilder_generateConvexHull(arr2.data, arr2.size, (char*)&box, &arr1, 1);
-    __int64 v3 = sub_1410f0290(&arr2, planes, &arr1, &box);
+    __int64 hullResult = sub_1410f0290(&arr2, planes, &arr1, &box);
 
     int cap3 = box.capAndFlags;
     box.size = 0;
@@ -83,5 +83,5 @@ extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* shape /* src: GUESS (low) 
             &hkContainerHeapAllocator_s_alloc, arr2.data, (cap2 & 0x3FFFFFFF) << 4);
     }
 
-    return v3;
+    return hullResult;
 }

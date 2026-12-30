@@ -3,17 +3,17 @@
 extern "C" void bnet_HttpConnection_dtor(void* p);  // 1413d2cf0
 extern "C" void bnet_ServerAddress_dtor(void* p);  // 1412f9f40
 
-extern "C" void* sub_1413e4fb0(void* unusedArg /* src: GUESS (low) */, char* a2, char* a3) {
+extern "C" void* sub_1413e4fb0(void* unusedArg /* src: GUESS (low) */, char* begin /* src: GUESS (high) */, char* end /* src: GUESS (high) */) {
     void* result;
-    if (a2 != a3) {
-        char* cursor = a2;
+    if (begin != end) {
+        char* cursor = begin;
         do {
             if (cursor) {
                 bnet_HttpConnection_dtor(cursor + 0x448);
                 bnet_ServerAddress_dtor(cursor);
             }
             cursor += 0x680;
-        } while (cursor != a3);
+        } while (cursor != end);
     }
     return result;
 }

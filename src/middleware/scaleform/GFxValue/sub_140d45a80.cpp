@@ -50,6 +50,7 @@ static_assert(offsetof(Frame, v17) == 0x3e8, "v17");
 static_assert(offsetof(Frame, v19) == 0x400, "v19");
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140d45a80(GFxMovieRoot* self, void** out) {
     ++self->InstanceNameCount;
     Frame f;
@@ -61,14 +62,14 @@ extern "C" void** sub_140d45a80(GFxMovieRoot* self, void** out) {
     GMsgFormat_ctor(f.ctx, &args);
     GMsgFormat_Parse(f.ctx, "instance{0}");
     while (GMsgFormat_NextFormatter(f.ctx)) {
-        void* v5;
+        void* formatterMem;
         if (f.v18 < 0x60) {
             void* heap = (void*)f.v16;
             if (!f.v16)
                 heap = GMemory_pGlobalHeap;
-            v5 = (*(void* (**)(void*, unsigned long long, unsigned long long, unsigned long long))(*(char**)heap + 0x48))(heap, 0x60, 8, 0);  // retail r9 = 0
+            formatterMem = (*(void* (**)(void*, unsigned long long, unsigned long long, unsigned long long))(*(char**)heap + 0x48))(heap, 0x60, 8, 0);  // retail r9 = 0
         } else {
-            v5 = (void*)f.v17;
+            formatterMem = (void*)f.v17;
             f.v17 = ((f.v17 + 0x5F) & 0xFFFFFFFFFFFFFFF8ULL) + 8;
             unsigned long long usedBytes = f.v17 - (unsigned long long)&f.v16 - 8;
             if (usedBytes >= 0x200)
@@ -77,8 +78,8 @@ extern "C" void** sub_140d45a80(GFxMovieRoot* self, void** out) {
                 f.v18 = 0x200 - usedBytes;
         }
         void* formatter;
-        if (v5)
-            formatter = GLongFormatter_GLongFormatter_UInt(v5, f.ctx, self->InstanceNameCount);
+        if (formatterMem)
+            formatter = GLongFormatter_GLongFormatter_UInt(formatterMem, f.ctx, self->InstanceNameCount);
         else
             formatter = 0;
         GMsgFormat_AddFormatter(f.ctx, (char*)formatter, 1);

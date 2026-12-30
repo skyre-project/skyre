@@ -3,19 +3,20 @@
 #include "types/hkFreeList.h"
 extern "C" int hkFreeList_calcBlockFree(void* self, void* block);  // 140abc590
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool* sub_140abbcb0(hkFreeList* self, bool* out /* src: GUESS (medium) */, int numBlocks, int* numBlocksOut) {
     int i = 0;
     for (; i < numBlocks; ++i) {
         void** unk10 = (void**)(void*)self->lastIncrementalBlock;
         if (unk10) {
-            void** v10 = (void**)*unk10;
-            if (!v10)
+            void** freeBlock = (void**)*unk10;
+            if (!freeBlock)
                 goto L13;
-            if (!hkFreeList_calcBlockFree(self, v10))
+            if (!hkFreeList_calcBlockFree(self, freeBlock))
                 goto L9;
-            *(void**)*(void**)&self->lastIncrementalBlock = *v10;
-            *v10 = (void*)self->freeBlocks;
-            *(void**)&self->freeBlocks = v10;
+            *(void**)*(void**)&self->lastIncrementalBlock = *freeBlock;
+            *freeBlock = (void*)self->freeBlocks;
+            *(void**)&self->freeBlocks = freeBlock;
         } else {
             void** unk18 = (void**)(void*)self->activeBlocks;
             if (!unk18)

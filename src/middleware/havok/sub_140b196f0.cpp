@@ -80,14 +80,15 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 
 struct Opaque_140b196f0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b196f0(hkbTwistModifier* modifier /* src: GUESS (medium) */, void** context /* name src: FO4_PDB */, Opaque_140b196f0_a3* inOut /* name src: FO4_PDB */) {
     Struct_140b196f0_Value* Value = (Struct_140b196f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b196f0_v7* v7 = (Struct_140b196f0_v7*)Value->unk08;
-    if ((unsigned long long)v7 < (unsigned long long)Value->unk18) {
-        v7->unk00 = "TthkbTwistModifier";
+    Struct_140b196f0_v7* timerRec = (Struct_140b196f0_v7*)Value->unk08;
+    if ((unsigned long long)timerRec < (unsigned long long)Value->unk18) {
+        timerRec->unk00 = "TthkbTwistModifier";
         unsigned long long t = __rdtsc();
-        v7->unk08 = t;
-        Value->unk08 = &v7->unk10;
+        timerRec->unk08 = t;
+        Value->unk08 = &timerRec->unk10;
     }
     if (*context) {
         Struct_140b196f0_p* p = (Struct_140b196f0_p*)((Struct_140b196f0_context*)(*context))->unk50;
@@ -98,11 +99,11 @@ extern "C" void sub_140b196f0(hkbTwistModifier* modifier /* src: GUESS (medium) 
         }
     }
     Struct_140b196f0_r* r = (Struct_140b196f0_r*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b196f0_v13* v13 = (Struct_140b196f0_v13*)r->unk08;
-    if ((unsigned long long)v13 < (unsigned long long)r->unk18) {
-        v13->unk00 = str_Et;
+    Struct_140b196f0_v13* exitRec = (Struct_140b196f0_v13*)r->unk08;
+    if ((unsigned long long)exitRec < (unsigned long long)r->unk18) {
+        exitRec->unk00 = str_Et;
         unsigned long long t = __rdtsc();
-        v13->unk08 = t;
-        r->unk08 = &v13->unk10;
+        exitRec->unk08 = t;
+        r->unk08 = &exitRec->unk10;
     }
 }

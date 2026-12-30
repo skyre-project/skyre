@@ -16,8 +16,8 @@ extern "C" bool BGSBipedObjectForm_FillsBipedSlot(char* p, unsigned int v);  // 
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14023f9a0(_A0x3f954fdf__GetArmorInSlotFunctor* self, char** a2) {
-    Struct_14023f9a0_v* v = (Struct_14023f9a0_v*)*a2;
+extern "C" unsigned int sub_14023f9a0(_A0x3f954fdf__GetArmorInSlotFunctor* self, char** itemRef /* src: GUESS (medium) */) {
+    Struct_14023f9a0_v* v = (Struct_14023f9a0_v*)*itemRef;
     if (v->unk1A == 0x1A && BGSBipedObjectForm_FillsBipedSlot((char*)&v->unk1B0, self->unk08)) {
         self->unk10 = v;
     }

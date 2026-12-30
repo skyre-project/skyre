@@ -40,33 +40,34 @@ struct FuncImpl {
 };
 }
 
-extern "C" unsigned sub_1412bdab0(void** a1, Struct_1412bdab0_a2* a2) {
-    unsigned v15 = 2;
-    if (*(void**)a2) {
-        unsigned n = a2->unk10;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned sub_1412bdab0(void** owner /* src: GUESS (medium) */, Struct_1412bdab0_a2* requests /* src: GUESS (medium) */) {
+    unsigned status = 2;
+    if (*(void**)requests) {
+        unsigned n = requests->unk10;
         if (n) {
-            char* p = (char*)*(void**)a2;
+            char* p = (char*)*(void**)requests;
             do {
                 (*(void (**)(void*, int))(*(char**)p))(p, 0);
                 p += 0x2a8;
                 --n;
             } while (n);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)a2);
-        a2->unk10 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)requests);
+        requests->unk10 = 0;
     }
-    if (*(char**)a1 && (*(char**)a1)[0xa]) {
+    if (*(char**)owner && (*(char**)owner)[0xa]) {
         SpHold h;
-        h.p = a2;
-        h.c = &v15;
+        h.p = requests;
+        h.c = &status;
         alignas(8) unsigned char impl_ff[0x40];  // frame_fix: retail frame object v12 (impl), class 25
         typedef FuncImpl impl_ff_t;
         impl_ff_t& impl = *reinterpret_cast<impl_ff_t*>(impl_ff + 0x0);
         impl.vt = std_Func_impl_no_alloc_lambda_bdc90a1f2ded0bb10cb0ca84e1e02309_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-        impl.a2 = a2;
-        impl.v15p = &v15;
+        impl.a2 = requests;
+        impl.v15p = &status;
         *(void**)((char*)&impl + 0x38) = &impl;  // frame_fix: std::function _Impl -> its own storage
-        sub_1412c02c0(a1, &h, &impl);
+        sub_1412c02c0(owner, &h, &impl);
         Struct_1412bdab0* o = (Struct_1412bdab0*)h.p;
         unsigned i = 0;
         if (o->unk70) {
@@ -75,7 +76,7 @@ extern "C" unsigned sub_1412bdab0(void** a1, Struct_1412bdab0_a2* a2) {
                 i++;
             } while (i < o->unk70);
         }
-        v15 = o->unk50;
+        status = o->unk50;
     }
-    return v15;
+    return status;
 }

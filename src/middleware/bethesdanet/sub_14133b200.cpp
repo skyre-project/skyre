@@ -11,7 +11,7 @@ struct Struct_14133b200_self {
 static_assert(sizeof(Struct_14133b200_self) == 0x10, "Struct_14133b200_self layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_329f0(void* out, void* self8, void* a3, unsigned long long a4);  // 1413329f0
+extern "C" void* bnet_std_Functional_ctor_329f0(void* out, void* self8, void* a3, unsigned long long size);  // 1413329f0
 
 namespace {
 struct Slot {
@@ -23,9 +23,9 @@ struct Slot {
 };
 }
 
-extern "C" unsigned long long* sub_14133b200(Struct_14133b200_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_14133b200(Struct_14133b200_self* self, unsigned long long* out, void* callbackArg /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Slot s;
-    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_329f0(&s, &self->unk08, a3, a4);
+    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_329f0(&s, &self->unk08, callbackArg, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

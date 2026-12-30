@@ -24,9 +24,9 @@ static __forceinline bool Fits(const GeomEdge* edges, const GeomEdge* first, con
     return (firstIsParallel || !secondIsParallel) && AreOpposite(edges, first, other);
 }
 
-extern "C" bool* sub_141119890(bool* result, const GeomEdge* edges, const GeomEdge* p11, const GeomEdge* p21, const GeomEdge* p12, const GeomEdge* p22,
+extern "C" bool* sub_141119890(bool* result, const GeomEdge* edges, const GeomEdge* headA /* src: GUESS (medium) */, const GeomEdge* tailA /* src: GUESS (medium) */, const GeomEdge* headB /* src: GUESS (medium) */, const GeomEdge* tailB /* src: GUESS (medium) */,
                                const void* /* src: HAVOK_SDK (the two PlaneAndPoints, not used) */, const void*) {
-    *result = StartTogether(p11, p21) && !HaveSameEnd(edges, p11, p21) && StartTogether(p12, p22) && !HaveSameEnd(edges, p12, p22) &&
-              Fits(edges, p11, p12, p22) && Fits(edges, p11, p12, p21);
+    *result = StartTogether(headA, tailA) && !HaveSameEnd(edges, headA, tailA) && StartTogether(headB, tailB) && !HaveSameEnd(edges, headB, tailB) &&
+              Fits(edges, headA, headB, tailB) && Fits(edges, headA, headB, tailA);
     return result;
 }

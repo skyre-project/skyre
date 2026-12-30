@@ -29,7 +29,7 @@ extern "C" void* sub_140cc6f50(char* a, void* b);
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, void* s);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* text);  // 140aaf270
+extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
 extern "C" void* DAT_14325a898;
 
 struct Opaque_140cc6850_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

@@ -20,28 +20,28 @@ extern "C" char* sub_140b329d0(hkResourceContainer* node, hkStringBuf* out);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140b329d0(hkResourceContainer* node, hkStringBuf* out) {
-    hkResourceContainer* v4 = node->getParent();
-    if (v4)
-        sub_140b329d0(v4, out);
-    int v10 = 0x80000080u;
-    // splitlocal_fix: retail stack record rsp+0x20..0x2c {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
+    hkResourceContainer* parent = node->getParent();
+    if (parent)
+        sub_140b329d0(parent, out);
+    int capFlags = 0x80000080u;
+    // splitlocal_fix: retail stack record rsp+0x20..0x2c {endPtr +0x0, inFlag +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v8[0x0 + 0x10];
     using slf_v8_t0 = char*;
-    slf_v8_t0& v8 = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+    slf_v8_t0& endPtr = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: endPtr overruns its retail slot");
     using slf_v8_t1 = int;
-    slf_v8_t1& v9 = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);
-    static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
-    char v11;
-    v8 = &v11;
-    Struct_140b329d0_v5* v5 = (Struct_140b329d0_v5*)*(char**)node;
-    v9 = 1;
-    v11 = 0;
-    char* str = (*(char* (**)(void*, char**))v5->unk20)(node, &v8);
+    slf_v8_t1& inFlag = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: inFlag overruns its retail slot");
+    char endFlag;
+    endPtr = &endFlag;
+    Struct_140b329d0_v5* vtbl = (Struct_140b329d0_v5*)*(char**)node;
+    inFlag = 1;
+    endFlag = 0;
+    char* str = (*(char* (**)(void*, char**))vtbl->unk20)(node, &endPtr);
     hkStringBuf_add((char*)out, str_Slash_2);
     char* result = hkStringBuf_add((char*)out, str);
-    v9 = 0;
-    if (v10 >= 0)
-        return ((char* (*)(hkMemoryAllocator*, char*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerTempAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc, v8, (unsigned int)v10 & 0x3fffffffu);
+    inFlag = 0;
+    if (capFlags >= 0)
+        return ((char* (*)(hkMemoryAllocator*, char*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerTempAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc, endPtr, (unsigned int)capFlags & 0x3fffffffu);
     return result;
 }

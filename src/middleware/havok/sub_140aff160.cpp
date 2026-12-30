@@ -10,6 +10,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbAttachmentSceneModifier* sub_140aff160(hkbAttachmentSceneModifier* self, char flags) {
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -19,9 +20,9 @@ extern "C" hkbAttachmentSceneModifier* sub_140aff160(hkbAttachmentSceneModifier*
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4 = (w == 0xFFFF) ? 0x18u : (unsigned int)w;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x18u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

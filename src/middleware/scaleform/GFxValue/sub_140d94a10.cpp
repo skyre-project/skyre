@@ -25,27 +25,28 @@ static_assert(sizeof(Struct_140d94a10_src) == 0x20, "Struct_140d94a10_src layout
 }
 extern "C" void GArray_Resize(Struct_140d99140* self, unsigned long long newCount);  // 140d992c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140d94a10(Struct_140d99140* self, unsigned long long idx, Struct_140d94a10_src* src) {
-    Struct_140d99140* a1 = self;
-    GArray_Resize(self, (unsigned long long)a1->unk08 + 1);
-    unsigned long long n = a1->unk08;
+    Struct_140d99140* arrayRef = self;
+    GArray_Resize(self, (unsigned long long)arrayRef->unk08 + 1);
+    unsigned long long n = arrayRef->unk08;
     if (idx < n - 1) {
         memmove((char*)self->unk00 + (idx << 5) + 0x20,
                 (char*)self->unk00 + (idx << 5),
                 (n - idx) * 0x20 - 0x20);
     }
-    unsigned long long v7 = src->unk08;
-    Struct_140d94a10_src* v8 = (Struct_140d94a10_src*)((char*)self->unk00 + (idx << 5));
-    v8->unk00 = src->unk00;
-    v8->unk08 = v7;
-    Struct_140d94a10_v9* v9 = (Struct_140d94a10_v9*)src->unk10;
-    if (v9) {
-        ++v9->unk08;
-        v9 = (Struct_140d94a10_v9*)src->unk10;
+    unsigned long long copiedLength = src->unk08;
+    Struct_140d94a10_src* copyDest = (Struct_140d94a10_src*)((char*)self->unk00 + (idx << 5));
+    copyDest->unk00 = src->unk00;
+    copyDest->unk08 = copiedLength;
+    Struct_140d94a10_v9* sourceRef = (Struct_140d94a10_v9*)src->unk10;
+    if (sourceRef) {
+        ++sourceRef->unk08;
+        sourceRef = (Struct_140d94a10_v9*)src->unk10;
     }
-    v8->unk10 = v9;
-    v8->unk18 = src->unk18;
+    copyDest->unk10 = sourceRef;
+    copyDest->unk18 = src->unk18;
     unsigned long long result = src->unk1C;
-    v8->unk1C = result;
+    copyDest->unk1C = result;
     return result;
 }

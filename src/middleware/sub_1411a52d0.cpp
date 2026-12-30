@@ -12,10 +12,11 @@ struct Struct_1411a52d0_v7 {
 };
 static_assert(sizeof(Struct_1411a52d0_v7) == 0x10, "Struct_1411a52d0_v7 layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411a52d0(long long** self, Struct_1411a4f30* node) {
     Struct_1411a4f30* unk10;
     long long** nodeLink;
-    long long* v5;
+    long long* childNode;
     long long** childLink;
     Struct_1411a52d0_v7* unk00;
     long long parentOffset;
@@ -26,16 +27,16 @@ extern "C" void sub_1411a52d0(long long** self, Struct_1411a4f30* node) {
     nodeLink = (long long**)&node->unk10;
     if (unk10 || (unk10 = (Struct_1411a4f30*)node->unk08, nodeLink = (long long**)&node->unk08, (long long*)unk10)) {
         while (1) {
-            v5 = (long long*)unk10->unk10;
+            childNode = (long long*)unk10->unk10;
             childLink = (long long**)&unk10->unk10;
-            if (!v5) {
-                v5 = (long long*)unk10->unk08;
+            if (!childNode) {
+                childNode = (long long*)unk10->unk08;
                 childLink = (long long**)&unk10->unk08;
-                if (!v5)
+                if (!childNode)
                     break;
             }
             nodeLink = childLink;
-            unk10 = (Struct_1411a4f30*)v5;
+            unk10 = (Struct_1411a4f30*)childNode;
         }
         *nodeLink = 0;
     }

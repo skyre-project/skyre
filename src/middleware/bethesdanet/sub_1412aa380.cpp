@@ -34,7 +34,7 @@ struct PairGuard {
 };
 }
 
-extern "C" char* sub_1412aa380(long long* a1) {
+extern "C" char* sub_1412aa380(long long* source /* src: GUESS (medium) */) {
     Struct_1412aa380_v2* result = (Struct_1412aa380_v2*)g_bnet_ModDetails_dtor_pItem(0x1E20);
     result->unk00 = vtbl_141ad8218;
     PairGuard pairGuard;
@@ -42,7 +42,7 @@ extern "C" char* sub_1412aa380(long long* a1) {
     long long* movedPair;
     unsigned int cleanupFlags;
     long long unk08;
-    void* callable = (void*)a1[1];
+    void* callable = (void*)source[1];
     if (callable) {
         movedPair = (*(long long* (**)(void*, PairGuard*, char*, int))(*(char**)callable + 0x10))(
             callable, &saved, (char*)&result->unk18, 0x60);
@@ -67,8 +67,8 @@ extern "C" char* sub_1412aa380(long long* a1) {
         saved.fn(saved.p);
     bnet_CallbackParams_ctor(&result->unk78, nullptr, nullptr, nullptr);
     result->unk1E18 = 0;
-    result->unk78 = a1[0xF];
-    result->unk1E10 = a1[0x3C2];
+    result->unk78 = source[0xF];
+    result->unk1E10 = source[0x3C2];
     result->unk00 = vtbl_141ad8238;
     return (char*)result;
 }

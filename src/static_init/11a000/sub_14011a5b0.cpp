@@ -25,7 +25,7 @@ struct AllocFn {
 };
 }
 
-extern "C" unsigned sub_14011a5b0(Struct_14011a5b0_a1* object /* src: GUESS (low) */, unsigned long long* a2) {
+extern "C" unsigned sub_14011a5b0(Struct_14011a5b0_a1* object /* src: GUESS (low) */, unsigned long long* source /* src: GUESS (medium) */) {
     unsigned r;
     AllocFn f;
     f.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -36,6 +36,6 @@ extern "C" unsigned sub_14011a5b0(Struct_14011a5b0_a1* object /* src: GUESS (low
         throw;
     }
     if (r != 0xFFFFFFFFu)
-        *(unsigned long long*)(*(char**)object + 8ULL * (unsigned long long)r) = *a2;
+        *(unsigned long long*)(*(char**)object + 8ULL * (unsigned long long)r) = *source;
     return r;
 }

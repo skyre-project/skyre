@@ -21,7 +21,7 @@ extern "C" void crt_Lock_shared_ptr_spin_lock(void* a, void* b);  // 1415a6ef6
 extern "C" void crt_Unlock_shared_ptr_spin_lock();  // 1415a6efc
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
-extern "C" void bnet_MakeSocketTerminatedError(void* a1, void* out, void* a7, void* a8);  // 1413977f0
+extern "C" void bnet_MakeSocketTerminatedError(void* a1, void* out, void* queueOwner, void* a8);  // 1413977f0
 extern "C" void bnet_Connection_SendFrame(void* self, void* proxyOut, unsigned short localPort, unsigned short remotePort, long long sessionId, void* p, void* payload, long long payloadSize);  // 14139acf0
 
 namespace {
@@ -39,10 +39,11 @@ struct CbRef {
 };
 }
 
-extern "C" void* sub_14139a3c0(Struct_14139a3c0_a1* self /* src: GUESS (medium) */, void* proxyOut /* src: GUESS (medium) */, unsigned short localPort /* src: GUESS (medium) */, unsigned short remotePort /* src: GUESS (medium) */, long long sessionId /* src: GUESS (medium) */, void* a6, void** payload /* src: GUESS (medium) */, long long payloadSize /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14139a3c0(Struct_14139a3c0_a1* self /* src: GUESS (medium) */, void* proxyOut /* src: GUESS (medium) */, unsigned short localPort /* src: GUESS (medium) */, unsigned short remotePort /* src: GUESS (medium) */, long long sessionId /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */, void** payload /* src: GUESS (medium) */, long long payloadSize /* src: GUESS (medium) */) {
     volatile long* cb;
     char* obj;
-    __m128 v18;
+    __m128 vectorCopy;
     long long errorResult;
     void* errorHolder[4];
 
@@ -56,8 +57,8 @@ extern "C" void* sub_14139a3c0(Struct_14139a3c0_a1* self /* src: GUESS (medium) 
     CbRef g = {cb};
     crt_Unlock_shared_ptr_spin_lock();
     if (obj) {
-        v18 = _mm_loadu_ps((float*)a6);
-        bnet_Connection_SendFrame(obj, proxyOut, localPort, remotePort, sessionId, &v18, payload, payloadSize);
+        vectorCopy = _mm_loadu_ps((float*)source);
+        bnet_Connection_SendFrame(obj, proxyOut, localPort, remotePort, sessionId, &vectorCopy, payload, payloadSize);
     } else {
         bnet_MakeSocketTerminatedError(self, &errorResult, payload, (void*)payloadSize);
         std_shared_ptr_dtor_84e80(errorHolder);

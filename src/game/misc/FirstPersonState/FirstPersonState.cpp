@@ -377,9 +377,9 @@ void FirstPersonState::Update() {
     NiAVObject* cameraNode = this->firstPersonCameraObj;
     if (cameraNode) {
         if (!handleValid(((Actor*)g_pPlayer)->cartHandle) && this->sittingRotation == 0.0f) {
-            float yawAngle, v76;
+            float yawAngle, rollAngle;
             float pitchAngle;
-            NiMatrix3_ToEulerAnglesZXY((float*)&cameraNode->world, &v76, &pitchAngle, &yawAngle);
+            NiMatrix3_ToEulerAnglesZXY((float*)&cameraNode->world, &rollAngle, &pitchAngle, &yawAngle);
             float angleX = Actor_GetAngleX(((char*)g_pPlayer));
             pitchAngle = pitchAngle + angleX;
             this->targetPitchOffset = (pitchAngle * this->currPitchOffsetMult) * kFloat_Neg57p29578;
@@ -431,44 +431,44 @@ void FirstPersonState::Update() {
     }
     this->dampeningBlend = blendAmount;
 
-    float offsetX, v36, v37;
+    float offsetX, offsetY, offsetZ;
     if (moved) {
         offsetX = NiPoint3_ZERO;
-        v36 = g_HighProcessData_ctor_float;
-        v37 = g_HighProcessData_ctor_float_2;
+        offsetY = g_HighProcessData_ctor_float;
+        offsetZ = g_HighProcessData_ctor_float_2;
     } else {
         float horzSpring = crt_powf(f1stHorzDampeningSpringConstant_Camera, frameTime);
         float horzDamp = f1stHorzDampeningVelocityDampening_Camera * frameTime;
-        v36 = blendAmount * (deltaY * horzSpring + horzDamp * this->lastFrameSpringVelocity.y);
+        offsetY = blendAmount * (deltaY * horzSpring + horzDamp * this->lastFrameSpringVelocity.y);
         float vertSpring = crt_powf(f1stVertDampeningSpringConstant_Camera, frameTime);
-        v37 = ((f1stVertDampeningVelocityDampening_Camera * frameTime) * ((FirstPersonState*)this)->lastFrameSpringVelocity.z + vertSpring * deltaZ) * blendAmount;
+        offsetZ = ((f1stVertDampeningVelocityDampening_Camera * frameTime) * ((FirstPersonState*)this)->lastFrameSpringVelocity.z + vertSpring * deltaZ) * blendAmount;
         offsetX = (horzDamp * ((FirstPersonState*)this)->lastFrameSpringVelocity.x + deltaX * horzSpring) * blendAmount;
     }
     camPos[0] = camPos[0] + offsetX;
-    camPos[1] = camPos[1] + v36;
-    camPos[2] = camPos[2] + v37;
+    camPos[1] = camPos[1] + offsetY;
+    camPos[2] = camPos[2] + offsetZ;
     ((FirstPersonState*)this)->dampeningOffset.x = offsetX;
-    ((FirstPersonState*)this)->dampeningOffset.y = v36;
-    ((FirstPersonState*)this)->dampeningOffset.z = v37;
-    float newPlayerY = playerY + v36;
+    ((FirstPersonState*)this)->dampeningOffset.y = offsetY;
+    ((FirstPersonState*)this)->dampeningOffset.z = offsetZ;
+    float newPlayerY = playerY + offsetY;
     ((FirstPersonState*)this)->lastPosition.x = playerX + offsetX;
     ((FirstPersonState*)this)->lastPosition.y = newPlayerY;
-    ((FirstPersonState*)this)->lastPosition.z = playerZ + v37;
+    ((FirstPersonState*)this)->lastPosition.z = playerZ + offsetZ;
 
-    float velocityX, v42, v41;
+    float velocityX, springVelY, springVelZ;
     if (moved || !(frameTime > 0.0f)) {
         velocityX = NiPoint3_ZERO;
-        v42 = g_HighProcessData_ctor_float;
-        v41 = g_HighProcessData_ctor_float_2;
+        springVelY = g_HighProcessData_ctor_float;
+        springVelZ = g_HighProcessData_ctor_float_2;
     } else {
         float inv = one / frameTime;
-        v41 = inv * (v37 - deltaZ);
-        v42 = inv * (v36 - deltaY);
+        springVelZ = inv * (offsetZ - deltaZ);
+        springVelY = inv * (offsetY - deltaY);
         velocityX = (offsetX - deltaX) * inv;
     }
     ((FirstPersonState*)this)->lastFrameSpringVelocity.x = velocityX;
-    ((FirstPersonState*)this)->lastFrameSpringVelocity.y = v42;
-    ((FirstPersonState*)this)->lastFrameSpringVelocity.z = v41;
+    ((FirstPersonState*)this)->lastFrameSpringVelocity.y = springVelY;
+    ((FirstPersonState*)this)->lastFrameSpringVelocity.z = springVelZ;
 
     if (!handleValid(((Actor*)g_pPlayer)->cartHandle))
         PlayerCamera_ApplyCameraCaster(((char*)this->camera), camPos, false);

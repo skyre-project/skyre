@@ -6,10 +6,10 @@ extern "C" void bnet_FixedString_Append_00740(char* self, void* arg);  // 141300
 extern "C" char DAT_141b588fc[];
 extern "C" char DAT_141ae7030[];
 
-extern "C" void sub_1413005f0(char* self, void* a2, void* text /* src: GUESS (medium) */) {
+extern "C" void sub_1413005f0(char* self, void* key /* src: GUESS (high) */, void* text /* src: GUESS (medium) */) {
     JsonWriter_BeginMember(self);
     bnet_FixedString_Append_00740(self, str_DoubleQuote);
-    bnet_FixedString_Append_00740(self, a2);
+    bnet_FixedString_Append_00740(self, key);
     bnet_FixedString_Append_00740(self, str_JsonKeyEnd);
     bnet_FixedString_Append_00740(self, text);
 }

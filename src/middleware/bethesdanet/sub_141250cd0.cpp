@@ -20,18 +20,18 @@ static_assert(sizeof(Struct_141250cd0_a1) == 0x30, "Struct_141250cd0_a1 layout")
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 
-extern "C" char* sub_141250cd0(Struct_141250cd0_a1* a1) {
+extern "C" char* sub_141250cd0(Struct_141250cd0_a1* self /* src: GUESS (medium) */) {
     try {
-        BSTArrayHeapAllocator_ctor((char*)a1);
-        BSTArrayBase_ctor((char*)&a1->unk10);
+        BSTArrayHeapAllocator_ctor((char*)self);
+        BSTArrayBase_ctor((char*)&self->unk10);
     } catch (...) {
         throw;
     }
-    a1->unk18 = 0x40000000u;
-    a1->unk1C = 0x7F7FFFFFu;
-    a1->unk20 = 0x7F7FFFFFu;
-    a1->unk24 = 0x7F7FFFFFu;
-    a1->unk28 = 0x7F7FFFFFu;
-    a1->unk2C = 0x7F7FFFFFu;
-    return (char*)a1;
+    self->unk18 = 0x40000000u;
+    self->unk1C = 0x7F7FFFFFu;
+    self->unk20 = 0x7F7FFFFFu;
+    self->unk24 = 0x7F7FFFFFu;
+    self->unk28 = 0x7F7FFFFFu;
+    self->unk2C = 0x7F7FFFFFu;
+    return (char*)self;
 }

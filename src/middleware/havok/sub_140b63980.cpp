@@ -5,18 +5,18 @@
 extern "C" char DAT_1419f2628[];
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 
-extern "C" hkpConstraintInstance* sub_140b63980(hkpConstraintInstance* a1, char flag /* src: GUESS (low) */) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = hkpConstraintInstance_vftable;
-    a1->owner = 0;
-    a1->constraintModifiers = 0;
-    a1->priority = flag;
-    *(unsigned short*)&a1->wantRuntime = 1;
-    a1->listeners.data = 0;
-    *(unsigned int*)&a1->listeners.size = 0x80000000u;
-    hkStringPtr_ctor_a76c0((char*)&a1->name);
-    a1->userData = 0;
-    a1->internal = 0;
-    a1->uid = 0xfffffff0u;
-    return a1;
+extern "C" hkpConstraintInstance* sub_140b63980(hkpConstraintInstance* self /* src: GUESS (high) */, char flag /* src: GUESS (low) */) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
+    *(void**)self = hkpConstraintInstance_vftable;
+    self->owner = 0;
+    self->constraintModifiers = 0;
+    self->priority = flag;
+    *(unsigned short*)&self->wantRuntime = 1;
+    self->listeners.data = 0;
+    *(unsigned int*)&self->listeners.size = 0x80000000u;
+    hkStringPtr_ctor_a76c0((char*)&self->name);
+    self->userData = 0;
+    self->internal = 0;
+    self->uid = 0xfffffff0u;
+    return self;
 }

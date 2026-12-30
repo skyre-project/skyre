@@ -47,9 +47,9 @@ struct RC {
 };
 }
 
-extern "C" long long sub_140574460(Struct_140574460_a1* menu /* src: GUESS (medium) */, Struct_140574460_a2* a2, unsigned char* a3) {
-    long long result = (long long)a2->unk00;
-    unsigned ecx = a2->unk00->unk18;
+extern "C" long long sub_140574460(Struct_140574460_a1* menu /* src: GUESS (medium) */, Struct_140574460_a2* reply /* src: GUESS (medium) */, unsigned char* keepAlive /* src: GUESS (medium) */) {
+    long long result = (long long)reply->unk00;
+    unsigned ecx = reply->unk00->unk18;
     if (ecx == 0) {
         if (!((char*)menu)[0xf8] && ((char*)menu)[0xfa]) {
             ((char*)menu)[0xfa] = 0;
@@ -63,9 +63,9 @@ extern "C" long long sub_140574460(Struct_140574460_a1* menu /* src: GUESS (medi
     } else if (ecx == 0x59) {
         *(unsigned short*)menu->unkFB = 0x100;
         result = ContentMenu_ShowEULA(menu, 0);
-        *a3 = 0;
+        *keepAlive = 0;
     }
-    RC* rc = (RC*)a2->unk08;
+    RC* rc = (RC*)reply->unk08;
     if (rc) {
         result = (unsigned)_InterlockedExchangeAdd(&rc->strong, -1);
         if ((long)result == 1) {

@@ -58,6 +58,7 @@ inline char* PushPt(char* out, float x, float y) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e82a50(Struct_140e82a50_a1* self, char* dstShape /* src: GUESS (medium) */, const float* firstVertex /* src: GUESS (medium) */, const float* secondVertex /* src: GUESS (medium) */, float length /* src: GUESS (medium) */, int capacity /* src: GUESS (medium) */) {
     float vertexX = firstVertex[0];
     float vertexY = firstVertex[1];
@@ -71,12 +72,12 @@ extern "C" long long sub_140e82a50(Struct_140e82a50_a1* self, char* dstShape /* 
         float startAngle = atan2_a9aa4(-offsetY, -offsetX);
         float angleSweep = (startAngle + 3.1415927f) - startAngle;
         float angleStep = acos_a9ada(unk04 / ((*(float*)dstShape * 0.25f) + unk04));
-        float p0x = vertexX - offsetX;
-        float p0y = vertexY - offsetY;
+        float startX = vertexX - offsetX;
+        float startY = vertexY - offsetY;
         int n = angleSweep / (angleStep + angleStep);
         float step = angleSweep / (float)(n + 1);
         float ang = startAngle + step;
-        PushPt(dstShape, p0x, p0y);
+        PushPt(dstShape, startX, startY);
         if (n > 0) {
             unsigned long long cnt = (unsigned)n;
             do {
@@ -95,9 +96,9 @@ extern "C" long long sub_140e82a50(Struct_140e82a50_a1* self, char* dstShape /* 
             squareX = offsetY;
             squareY = offsetX;
         }
-        float p0x = (vertexX - offsetX) + squareX;
-        float p0y = (vertexY - offsetY) - squareY;
-        PushPt(dstShape, p0x, p0y);
+        float startX = (vertexX - offsetX) + squareX;
+        float startY = (vertexY - offsetY) - squareY;
+        PushPt(dstShape, startX, startY);
         lastX = (offsetX + firstVertex[0]) + squareX;
         lastY = (offsetY + firstVertex[1]) - squareY;
     }

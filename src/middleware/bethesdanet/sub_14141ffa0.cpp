@@ -50,12 +50,12 @@ static __forceinline void freeTmp(SmallStr& t) {
         g_bnet_ModDetails_dtor_ptr(t.begin);
 }
 
-extern "C" unsigned long long sub_14141ffa0(WFixed* a1, void* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_14141ffa0(WFixed* self /* src: GUESS (high) */, void* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
     try {
-        a1->len = 0;
-        a1->inl[0] = 0;
-        unsigned long long r = (unsigned long long)a1->begin;
-        a1->end = a1->begin;
+        self->len = 0;
+        self->inl[0] = 0;
+        unsigned long long r = (unsigned long long)self->begin;
+        self->end = self->begin;
         if (length) {
             SmallStr t;
             FixedString_ctor_1cf80(&t, text, length);
@@ -64,22 +64,22 @@ extern "C" unsigned long long sub_14141ffa0(WFixed* a1, void* text /* src: GUESS
                 reportFail(t);
                 freeTmp(t);
             } else {
-                if ((a1->cap - a1->begin) != 0) {
-                    std_vector_wchar_t_resize(a1, n + 1);
+                if ((self->cap - self->begin) != 0) {
+                    std_vector_wchar_t_resize(self, n + 1);
                 } else if (n <= 0x95) {
-                    unsigned long long cur = a1->len;
+                    unsigned long long cur = self->len;
                     if (n <= cur)
-                        a1->inl[n] = 0;
+                        self->inl[n] = 0;
                     else
-                        memset((char*)a1 + 2 * cur + 0x20, 0, 2 * (n - cur) + 2);
+                        memset((char*)self + 2 * cur + 0x20, 0, 2 * (n - cur) + 2);
                 } else {
-                    std_vector_wchar_t_resize(a1, n + 1);
-                    crt_memcpy_s_21070(a1->begin, 2 * (unsigned long long)(a1->cap - a1->begin), a1->inl, 2 * a1->len + 2);
+                    std_vector_wchar_t_resize(self, n + 1);
+                    crt_memcpy_s_21070(self->begin, 2 * (unsigned long long)(self->cap - self->begin), self->inl, 2 * self->len + 2);
                 }
-                a1->len = n;
-                wchar_t* dst = a1->begin;
-                if ((a1->cap - a1->begin) == 0)
-                    dst = a1->inl;
+                self->len = n;
+                wchar_t* dst = self->begin;
+                if ((self->cap - self->begin) == 0)
+                    dst = self->inl;
                 r = bnet_Utf8ToWide(dst, n + 1, t.data(), length);
                 if (r == 0xFFFFFFFFFFFFFFFFULL)
                     reportFail(t);

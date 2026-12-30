@@ -109,33 +109,33 @@ __forceinline void clearAndDealloc(ShortArr* arr) {
 extern "C" void* DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" bool* hkaSkeletonUtils_getBoneChain(bool* ok, hkaSkeleton* graph, short to, short from, ShortArr* out);  // 140bf2560
 
-extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* a1, Struct_140bedfe0_a2* a2, ShortArr* a3, ShortArr* a4, ShortArr* a5) {
-    hkaSkeleton* g1 = (hkaSkeleton*)a1->mapping_skeletonA;
-    hkaSkeleton* g2 = (hkaSkeleton*)a1->mapping_skeletonB;
+extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* mapper /* src: GUESS (medium) */, Struct_140bedfe0_a2* boneList /* src: GUESS (medium) */, ShortArr* remapA /* src: GUESS (medium) */, ShortArr* remapB /* src: GUESS (medium) */, ShortArr* outBones /* src: GUESS (medium) */) {
+    hkaSkeleton* g1 = (hkaSkeleton*)mapper->mapping_skeletonA;
+    hkaSkeleton* g2 = (hkaSkeleton*)mapper->mapping_skeletonB;
 
-    a3->size = 0;
-    resizeFillMinusOne(a3, g1->bones.size);
+    remapA->size = 0;
+    resizeFillMinusOne(remapA, g1->bones.size);
 
-    for (short j = 0; j < a2->unk28; ++j) {
-        short idx = ((short*)a2->unk20)[j];
-        a3->data[idx] = j;
+    for (short j = 0; j < boneList->unk28; ++j) {
+        short idx = ((short*)boneList->unk20)[j];
+        remapA->data[idx] = j;
     }
 
-    a5->size = 0;
-    a4->size = 0;
-    resizeFillMinusOne(a4, g2->bones.size);
+    outBones->size = 0;
+    remapB->size = 0;
+    resizeFillMinusOne(remapB, g2->bones.size);
 
-    for (short m = 0; m < a1->unk28; ++m) {
-        short* entry = (short*)&((Struct_140bedfe0_unk20_el*)a1->mapping_simpleMappings)[(int64_t)m];
-        if (a3->data[entry[0]] >= 0) {
-            pushBackShort(a5, entry[1]);
+    for (short m = 0; m < mapper->unk28; ++m) {
+        short* entry = (short*)&((Struct_140bedfe0_unk20_el*)mapper->mapping_simpleMappings)[(int64_t)m];
+        if (remapA->data[entry[0]] >= 0) {
+            pushBackShort(outBones, entry[1]);
         }
     }
 
-    for (short i = 0; i < a1->unk38; ++i) {
+    for (short i = 0; i < mapper->unk38; ++i) {
         ShortArr arr1;
         arr1.data = nullptr;
         arr1.size = 0;
@@ -149,14 +149,14 @@ extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* a1, Struct_140bedfe0_a2* a2, 
         int64_t off = 0x70LL * i;
         bool ok1;
         bool ok2;
-        char* base = (char*)a1->mapping_chainMappings;
+        char* base = (char*)mapper->mapping_chainMappings;
         if (*hkaSkeletonUtils_getBoneChain(&ok1, g1, *(short*)(base + off), ((Struct_140bedfe0_base*)((char*)base + off))->unk02, &arr1)) {
-            base = (char*)a1->mapping_chainMappings;
+            base = (char*)mapper->mapping_chainMappings;
             if (*hkaSkeletonUtils_getBoneChain(&ok2, g2, ((Struct_140bedfe0_base*)((char*)base + off))->unk04, ((Struct_140bedfe0_base*)((char*)base + off))->unk06, &arr2)) {
                 int k = 0;
                 if (arr1.size > 0) {
                     short* p = arr1.data;
-                    while (a3->data[*p] >= 0) {
+                    while (remapA->data[*p] >= 0) {
                         ++k;
                         ++p;
                         if (k >= arr1.size)
@@ -165,7 +165,7 @@ extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* a1, Struct_140bedfe0_a2* a2, 
                 } else {
                 copy_arr2:
                     for (int n = 0; n < arr2.size; ++n) {
-                        pushBackShort(a5, arr2.data[n]);
+                        pushBackShort(outBones, arr2.data[n]);
                     }
                 }
             }
@@ -175,10 +175,10 @@ extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* a1, Struct_140bedfe0_a2* a2, 
         clearAndDealloc(&arr1);
     }
 
-    resizeFillMinusOne(a4, g2->bones.size);
+    resizeFillMinusOne(remapB, g2->bones.size);
 
-    for (short k = 0; k < a5->size; ++k) {
-        short idx = a5->data[k];
-        a4->data[idx] = k;
+    for (short k = 0; k < outBones->size; ++k) {
+        short idx = outBones->data[k];
+        remapB->data[idx] = k;
     }
 }

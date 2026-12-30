@@ -40,6 +40,7 @@ extern "C" char DAT_141866570[];
 extern "C" char DAT_1418664b0[];
 extern "C" void* DAT_1421a05b8;
 // hkpContactListener-style teardown: release element array, reset vptr, return final vtable.
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_1403fbc00(Struct_1403fbc00_a1* self) {
     self->unk00 = FOCollisionListener_vftable;
     Struct_1403fbc00_v2* unk10 = (Struct_1403fbc00_v2*)self->unk10;
@@ -48,9 +49,9 @@ extern "C" void** sub_1403fbc00(Struct_1403fbc00_a1* self) {
         if (unk20) {
             unsigned long long remaining = unk20;
             do {
-                char* v5 = unk10->unk10;
-                if (v5)
-                    ActorCause_DecRefCount(v5);
+                char* actorCause = unk10->unk10;
+                if (actorCause)
+                    ActorCause_DecRefCount(actorCause);
                 volatile Struct_1403fbc00_v6* object = (Struct_1403fbc00_v6*)*(volatile long**)unk10;
                 if (object && _InterlockedExchangeAdd((volatile long*)&object->unk08, -1) == 1)
                     ((NiRefObject*)object)->DeleteThis();

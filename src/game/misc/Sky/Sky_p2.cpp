@@ -1020,9 +1020,9 @@ void Sky::UpdateColorsFromTemplate() {
         const float zr = *(float*)NiColor_BLACK;  // src: GUESS (low)
         const float zg = *(float*)g_Moon_Update_float;  // src: GUESS (low)
         const float zb = *(float*)g_TESObjectLIGH_GenDynamic_float;  // src: GUESS (low)
-        Color3 prevAmbient = {zr, zg, zb}, a1 = {zr, zg, zb}, a2 = {zr, zg, zb}, a3 = {zr, zg, zb};  // src: GUESS (low)
+        Color3 prevAmbient = {zr, zg, zb}, prevRoomFirst = {zr, zg, zb}, prevRoomSecond = {zr, zg, zb}, prevRoomThird = {zr, zg, zb};  // src: GUESS (low)
         Color3 currAmbient = {zr, zg, zb}, b1 = {zr, zg, zb}, b2 = {zr, zg, zb}, b3 = {zr, zg, zb};  // src: GUESS (low)
-        this->GetColorsFromTemplate(Sky_GetPreviousRoomLightingTemplate(this), (clib::BSTArray<void>*)&prevAmbient, &a1, &a2, (Struct_140416ca0*)&a3);
+        this->GetColorsFromTemplate(Sky_GetPreviousRoomLightingTemplate(this), (clib::BSTArray<void>*)&prevAmbient, &prevRoomFirst, &prevRoomSecond, (Struct_140416ca0*)&prevRoomThird);
         this->GetColorsFromTemplate(Sky_GetCurrentRoomLightingTemplate(this), (clib::BSTArray<void>*)&currAmbient, &b1, &b2, (Struct_140416ca0*)&b3);
 
         float t = this->lightingTransition;  // src: GUESS (medium)
@@ -1033,21 +1033,21 @@ void Sky::UpdateColorsFromTemplate() {
         *out0 = c;
 
         t = this->lightingTransition;
-        c.g = (b1.g - a1.g) * t + a1.g;
-        c.r = (b1.r - a1.r) * t + a1.r;
-        c.b = (b1.b - a1.b) * t + a1.b;
+        c.g = (b1.g - prevRoomFirst.g) * t + prevRoomFirst.g;
+        c.r = (b1.r - prevRoomFirst.r) * t + prevRoomFirst.r;
+        c.b = (b1.b - prevRoomFirst.b) * t + prevRoomFirst.b;
         *(Color3*)((Struct_140415d50_this*)this)->unkCC = c;
 
         t = this->lightingTransition;
-        c.g = (b2.g - a2.g) * t + a2.g;
-        c.r = (b2.r - a2.r) * t + a2.r;
-        c.b = (b2.b - a2.b) * t + a2.b;
+        c.g = (b2.g - prevRoomSecond.g) * t + prevRoomSecond.g;
+        c.r = (b2.r - prevRoomSecond.r) * t + prevRoomSecond.r;
+        c.b = (b2.b - prevRoomSecond.b) * t + prevRoomSecond.b;
         *(Color3*)((Struct_140415d50_this*)this)->unkB4 = c;
 
         t = this->lightingTransition;
-        c.r = (b3.r - a3.r) * t + a3.r;
-        c.g = (b3.g - a3.g) * t + a3.g;
-        c.b = (b3.b - a3.b) * t + a3.b;
+        c.r = (b3.r - prevRoomThird.r) * t + prevRoomThird.r;
+        c.g = (b3.g - prevRoomThird.g) * t + prevRoomThird.g;
+        c.b = (b3.b - prevRoomThird.b) * t + prevRoomThird.b;
         *(Color3*)((Struct_140415d50_this*)this)->unk138 = c;
     } else {
         this->GetColorsFromTemplate(Sky_GetCurrentRoomLightingTemplate(this), (clib::BSTArray<void>*)out0, &this->skyColor[3], &this->skyColor[1], (Struct_140416ca0*)&this->skyColor[12]);

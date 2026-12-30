@@ -9,8 +9,8 @@ struct Struct_140d80d20_self {
 };
 static_assert(sizeof(Struct_140d80d20_self) == 0x28, "Struct_140d80d20_self layout");
 }
-extern "C" long long sub_140d80d20(GFxShapeCharacterDef* self, long long a2) {
+extern "C" long long sub_140d80d20(GFxShapeCharacterDef* self, long long passThrough /* src: GUESS (high) */) {
     char* sub = (char*)((Struct_140d80d20_self*)self)->unk20;
     (*(void (**)(void*))(*(char**)sub + 8))(sub);
-    return a2;
+    return passThrough;
 }

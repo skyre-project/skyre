@@ -34,7 +34,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" unsigned long long hkAabbTreeNodeManager_getNode_Size48(char* a, char* b);  // 141135e70
 extern "C" char DAT_1420bce08[];
 
-extern "C" unsigned long long sub_141135390(Struct_141135390_a1* self /* src: GUESS (medium) */, unsigned short firstNode /* src: GUESS (medium) */, ArrData* object /* src: GUESS (low) */, ArrData* a4) {
+extern "C" unsigned long long sub_141135390(Struct_141135390_a1* self /* src: GUESS (medium) */, unsigned short firstNode /* src: GUESS (medium) */, ArrData* object /* src: GUESS (low) */, ArrData* leafOut /* src: GUESS (medium) */) {
     unsigned long long result = 0x7FFF;
     if (firstNode != 0x7FFF) {
         ArrData arr;
@@ -54,13 +54,13 @@ extern "C" unsigned long long sub_141135390(Struct_141135390_a1* self /* src: GU
                 result = hkAabbTreeNodeManager_getNode_Size48((char*)&self->unk20, (char*)(unsigned long long)innerIndex);
                 Struct_141135390_n* n = (Struct_141135390_n*)result;
                 if (n->unk28 & 0x8000) {
-                    if (a4) {
-                        if (a4->count == (int)(a4->cap & 0x3FFFFFFF))
-                            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a4, 2);
-                        result = (unsigned long long)a4->data;
-                        int c = a4->count;
-                        a4->data[c] = innerIndex;
-                        a4->count = c + 1;
+                    if (leafOut) {
+                        if (leafOut->count == (int)(leafOut->cap & 0x3FFFFFFF))
+                            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, leafOut, 2);
+                        result = (unsigned long long)leafOut->data;
+                        int c = leafOut->count;
+                        leafOut->data[c] = innerIndex;
+                        leafOut->count = c + 1;
                         count = arr.count;
                     }
                 } else {

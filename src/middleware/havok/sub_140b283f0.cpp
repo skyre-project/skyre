@@ -171,7 +171,7 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
         size = bones->boneIndices.size;
     hkbBoneWeightArray* boneWeights = self->boneWeights;
     int reloadedSize = 0;
-    int v63 = size;
+    int boneTotal = size;
     if (boneWeights)
         reloadedSize = boneWeights->boneWeights.size;
 
@@ -182,45 +182,45 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
         void* trackInOut[2];
         trackInOut[0] = unk70;
         trackInOut[1] = trackData;
-        int v61 = *unk70;
-        bool hasTrack = !bones || v61 >= size;
-        if (v61 > 0 && hasTrack) {
+        int trackCount = *unk70;
+        bool hasTrack = !bones || trackCount >= size;
+        if (trackCount > 0 && hasTrack) {
             int innerIndex = 0;
-            int alignedBytes = ((v61 * unk70[3]) + 0xF) & ~0xF;
-            int v55;
-            Struct_140b283f0_v16* v16 = (Struct_140b283f0_v16*)lifo_alloc(v61 + alignedBytes, &v55);
-            char* copy = (char*)v16;
+            int alignedBytes = ((trackCount * unk70[3]) + 0xF) & ~0xF;
+            int trackAllocBytes;
+            Struct_140b283f0_v16* trackCopy = (Struct_140b283f0_v16*)lifo_alloc(trackCount + alignedBytes, &trackAllocBytes);
+            char* copy = (char*)trackCopy;
             short* trackIn[2];
-            trackIn[0] = (short*)((char*)v16 + alignedBytes);
+            trackIn[0] = (short*)((char*)trackCopy + alignedBytes);
 
             MapObj map;
             if (reloadedSize > 0) {
                 int byteSize = hkMapBase_getSizeInBytesFor(reloadedSize);
-                int v54;
-                char* mapStorage = lifo_alloc(byteSize, &v54);
+                int mapAllocBytes;
+                char* mapStorage = lifo_alloc(byteSize, &mapAllocBytes);
                 char* savedMapStorage = mapStorage;
                 hkMapBase_unsigned_long_long_unsigned_long_long_ctor(&map, mapStorage, (void*)(uintptr_t)(unsigned int)byteSize);
 
                 int weightsAllocated;
                 float* weights = (float*)lifo_alloc(reloadedSize * 4 + 4, &weightsAllocated);
 
-                if (reloadedSize < v61) {
-                    v63 = 0x3F800000;
+                if (reloadedSize < trackCount) {
+                    boneTotal = 0x3F800000;
                     *(uint32_t*)weights = 0x3F800000;
-                    hkMapBase_insert_a6a60((Map*)&map, hkContainerHeapAllocator_s_alloc, (int64_t)v63, 0);
+                    hkMapBase_insert_a6a60((Map*)&map, hkContainerHeapAllocator_s_alloc, (int64_t)boneTotal, 0);
                     innerIndex = 1;
                 }
 
                 int64_t savedReloadedSize = reloadedSize;
                 for (int64_t j = 0; j < savedReloadedSize; ++j) {
                     float f = ((float*)self->boneWeights->boneWeights.data)[j];
-                    *(float*)&v63 = f;
-                    int index = hkMapBase_findKey((const Table*)&map, (int64_t)v63);
+                    *(float*)&boneTotal = f;
+                    int index = hkMapBase_findKey((const Table*)&map, (int64_t)boneTotal);
                     if (index > map.count) {
                         int64_t idx = innerIndex;
-                        *(float*)&v63 = f;
+                        *(float*)&boneTotal = f;
                         weights[idx] = f;
-                        hkMapBase_insert_a6a60((Map*)&map, hkContainerHeapAllocator_s_alloc, (int64_t)v63, idx);
+                        hkMapBase_insert_a6a60((Map*)&map, hkContainerHeapAllocator_s_alloc, (int64_t)boneTotal, idx);
                         ++innerIndex;
                     }
                 }
@@ -228,13 +228,13 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
                 uint8_t* paletteIndices = (uint8_t*)trackIn[0];
                 if (innerIndex > 0) {
                     for (int k = 0; k < innerIndex; ++k) {
-                        Struct_140b283f0_dst* dst = (Struct_140b283f0_dst*)((Struct_140b283f0_v16_el*)v16)[(int64_t)k].unk00;
+                        Struct_140b283f0_dst* dst = (Struct_140b283f0_dst*)((Struct_140b283f0_v16_el*)trackCopy)[(int64_t)k].unk00;
                         *(__m128*)dst = *(__m128*)&self->controlData.maxForce;
                         *(__m128*)&dst->unk10 = *(__m128*)&self->controlData.constantRecoveryVelocity;
                         dst->unk00 = dst->unk00 * weights[k];
                     }
-                    if (v61 > 0) {
-                        int64_t remaining = (unsigned int)v61;
+                    if (trackCount > 0) {
+                        int64_t remaining = (unsigned int)trackCount;
                         int64_t boneCount = savedReloadedSize;
                         int64_t index = 0;
                         float defF = *(float*)kFloat_1_copy10;
@@ -242,30 +242,30 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
                             float f = defF;
                             if (index < boneCount)
                                 f = ((float*)self->boneWeights->boneWeights.data)[index];
-                            *(float*)&v63 = f;
-                            paletteIndices[index++] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&map, (int64_t)v63, ~0ULL);
+                            *(float*)&boneTotal = f;
+                            paletteIndices[index++] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&map, (int64_t)boneTotal, ~0ULL);
                             --remaining;
                         } while (remaining);
-                        v16 = (Struct_140b283f0_v16*)copy;
+                        trackCopy = (Struct_140b283f0_v16*)copy;
                     }
                 }
 
                 lifo_free((char*)weights, weightsAllocated);
                 hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&map, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
                 hkMapBase_dtor(&map);
-                lifo_free(savedMapStorage, v54);
+                lifo_free(savedMapStorage, mapAllocBytes);
 
                 if (innerIndex <= 0) {
-                    lifo_free((char*)v16, v55);
+                    lifo_free((char*)trackCopy, trackAllocBytes);
                     goto after_block;
                 }
             } else {
-                *(__m128*)v16 = *(__m128*)&self->controlData.maxForce;
-                *(__m128*)&v16->unk10 = *(__m128*)&self->controlData.constantRecoveryVelocity;
-                int64_t count70 = v63;
+                *(__m128*)trackCopy = *(__m128*)&self->controlData.maxForce;
+                *(__m128*)&trackCopy->unk10 = *(__m128*)&self->controlData.constantRecoveryVelocity;
+                int64_t count70 = boneTotal;
                 innerIndex = 1;
-                uint32_t fill = -(v63 != 0);
-                hkString_memSet((char*)trackIn[0], (char*)(uintptr_t)fill, (char*)(uintptr_t)(unsigned int)v61);
+                uint32_t fill = -(boneTotal != 0);
+                hkString_memSet((char*)trackIn[0], (char*)(uintptr_t)fill, (char*)(uintptr_t)(unsigned int)trackCount);
                 for (int64_t i = 0; i < count70; ++i) {
                     int16_t idx = ((int16_t*)self->bones->boneIndices.data)[i];
                     *((uint8_t*)trackIn[0] + idx) = 0;
@@ -274,18 +274,18 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
 
             {
                 Struct_140b283f0_desc* desc = (Struct_140b283f0_desc*)&map;
-                ((uint16_t*)desc)[0] = v61;
+                ((uint16_t*)desc)[0] = trackCount;
                 trackIn[0] = (short*)desc;
                 desc->unk04 = 0x200000;
                 ((uint16_t*)desc)[6] = 2;
                 ((uint16_t*)desc)[1] = innerIndex;
                 desc->unk08 = 0x3F800000;
-                trackIn[1] = (short*)v16;
+                trackIn[1] = (short*)trackCopy;
                 hkbGeneratorOutputUtils_overlayPaletteTrack(trackIn, trackInOut);
                 *(uint32_t*)&((Struct_140b283f0_trackInOut*)trackInOut[0])->unk08 = 0x3F800000;
             }
 
-            lifo_free((char*)v16, v55);
+            lifo_free((char*)trackCopy, trackAllocBytes);
         }
     }
 

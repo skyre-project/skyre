@@ -22,10 +22,10 @@ struct Struct_140b53110_a4 {
 };
 }
 // sub_140b53110: scalar sum of ((cross terms of two bodies' axis/offset vectors) - ...) * a5[1]; a5 is the 5th (stack) arg.
-extern "C" float sub_140b53110(const Struct_140b53110* bodyA /* src: GUESS (medium) */, const Struct_140b8ac70* bodyB /* src: GUESS (medium) */, const __m128* a3, const __m128* centerB /* src: GUESS (medium) */, const __m128* contactPoint /* src: GUESS (medium) */) {
+extern "C" float sub_140b53110(const Struct_140b53110* bodyA /* src: GUESS (medium) */, const Struct_140b8ac70* bodyB /* src: GUESS (medium) */, const __m128* posA /* src: GUESS (medium) */, const __m128* centerB /* src: GUESS (medium) */, const __m128* contactPoint /* src: GUESS (medium) */) {
     __m128 angularVelocityA = *(const __m128*)&((Struct_140b53110_a3*)bodyA)->unk240[0];
     __m128 b5 = *(const __m128*)&((Struct_140b53110_a4*)bodyB)->unk240[0];
-    __m128 p = _mm_sub_ps(*contactPoint, *a3);
+    __m128 p = _mm_sub_ps(*contactPoint, *posA);
     __m128 q = _mm_sub_ps(*contactPoint, *centerB);
     __m128 t1 = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(p, p, 0xD2), _mm_shuffle_ps(angularVelocityA, angularVelocityA, 0xC9)),
                            _mm_mul_ps(_mm_shuffle_ps(p, p, 0xC9), _mm_shuffle_ps(angularVelocityA, angularVelocityA, 0xD2)));

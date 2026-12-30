@@ -67,9 +67,10 @@ struct RayCasterLocal {
 };
 }
 
-extern "C" void* sub_140b599e0(hkpWorld* a1, hkpWorldRayCastInput* input /* src: GUESS (medium) */, hkpRayHitCollector* collector /* src: GUESS (medium) */) {
-    hkpWorld* const self_ = a1;
-    hkpWorld* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b599e0(hkpWorld* world /* src: GUESS (high) */, hkpWorldRayCastInput* input /* src: GUESS (medium) */, hkpRayHitCollector* collector /* src: GUESS (medium) */) {
+    hkpWorld* const self_ = world;
+    hkpWorld* self = world;
     void* result;
     Struct_140b599e0_v* v = (Struct_140b599e0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b599e0_cur* cur = (Struct_140b599e0_cur*)v->unk08;
@@ -90,15 +91,15 @@ extern "C" void* sub_140b599e0(hkpWorld* a1, hkpWorldRayCastInput* input /* src:
         c.f58 = 0;
         hkpWorldRayCaster_castRay(&c, self_->broadPhase, input, self_->collisionFilter, 0, collector);
     }
-    Struct_140b599e0_v2* v2 = (Struct_140b599e0_v2*)TlsGetValue(hkMonitorStream_m_instance);
-    result = v2;
-    Struct_140b599e0_cur2* cur2 = (Struct_140b599e0_cur2*)v2->unk08;
-    if ((unsigned long long)cur2 < v2->unk18) {
+    Struct_140b599e0_v2* monitorStream = (Struct_140b599e0_v2*)TlsGetValue(hkMonitorStream_m_instance);
+    result = monitorStream;
+    Struct_140b599e0_cur2* cur2 = (Struct_140b599e0_cur2*)monitorStream->unk08;
+    if ((unsigned long long)cur2 < monitorStream->unk18) {
         cur2->unk00 = str_Et;
         unsigned long long t2 = __rdtsc();
         result = (void*)t2;
         cur2->unk08 = t2;
-        v2->unk08 = (unsigned long long)&cur2->unk10;
+        monitorStream->unk08 = (unsigned long long)&cur2->unk10;
     }
     return result;
 }

@@ -15,6 +15,7 @@ extern "C" void crypt_argchk(const char* msg, const char* file, unsigned int lin
 extern "C" int md5_compress(void* md, void* buf);  // 1413daba0
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1413da940(void* md, void* in, unsigned int inlen) {
     Struct_1413da940_m* m = (Struct_1413da940_m*)md;
     char* p = (char*)in;
@@ -36,15 +37,15 @@ extern "C" int sub_1413da940(void* md, void* in, unsigned int inlen) {
 
     if (n) {
         do {
-            unsigned int v7 = m->unk18;
-            if (v7 || n < 0x40) {
-                unsigned int v8 = n;
-                if (n >= 0x40 - v7)
-                    v8 = 0x40 - v7;
-                crt_memcpy((char*)&m->unk1C + v7, p, v8);
-                m->unk18 += v8;
-                p += v8;
-                n -= v8;
+            unsigned int fillCount = m->unk18;
+            if (fillCount || n < 0x40) {
+                unsigned int chunkSize = n;
+                if (n >= 0x40 - fillCount)
+                    chunkSize = 0x40 - fillCount;
+                crt_memcpy((char*)&m->unk1C + fillCount, p, chunkSize);
+                m->unk18 += chunkSize;
+                p += chunkSize;
+                n -= chunkSize;
                 if (m->unk18 == 0x40) {
                     int r = md5_compress(m, &m->unk1C);
                     if (r)

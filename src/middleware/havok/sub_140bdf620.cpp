@@ -47,26 +47,26 @@ struct SrcObj {
 };
 }
 
-extern "C" void sub_140bdf620(SrcObj* a1, BSFadeNode* a2, OutArr* a3) {
-    uint32_t count = a1->count;
+extern "C" void sub_140bdf620(SrcObj* source /* src: GUESS (medium) */, BSFadeNode* boneTree /* src: GUESS (medium) */, OutArr* dest /* src: GUESS (medium) */) {
+    uint32_t count = source->count;
     if (count) {
-        uint32_t curSize = a3->size;
+        uint32_t curSize = dest->size;
         if (count != curSize) {
-            uint32_t cap = a3->cap;
+            uint32_t cap = dest->cap;
             if (count > cap) {
                 bool ok;
                 if (cap)
-                    ok = BSTArrayHeapAllocator_Reallocate((void**)a3, count, curSize, 0, 0, 0x10);
+                    ok = BSTArrayHeapAllocator_Reallocate((void**)dest, count, curSize, 0, 0, 0x10);
                 else
-                    ok = BSTArrayHeapAllocator_Allocate((void**)a3, count, 0x10);
+                    ok = BSTArrayHeapAllocator_Allocate((void**)dest, count, 0x10);
                 if (!ok)
                     goto after_resize;
-                sub_140be4510(a3, a3->size, count - a3->size);
-                a3->size = count;
+                sub_140be4510(dest, dest->size, count - dest->size);
+                dest->size = count;
             } else {
                 if (count >= curSize) {
                     uint32_t diff = count - curSize;
-                    Elem16* p = a3->data + curSize;
+                    Elem16* p = dest->data + curSize;
                     if (diff) {
                         uint64_t n = diff;
                         do {
@@ -77,13 +77,13 @@ extern "C" void sub_140bdf620(SrcObj* a1, BSFadeNode* a2, OutArr* a3) {
                         } while (n);
                     }
                 }
-                a3->size = count;
+                dest->size = count;
             }
         } else {
-            a3->size = count;
+            dest->size = count;
         }
     } else {
-        a3->size = count;
+        dest->size = count;
     }
 
 after_resize:
@@ -95,14 +95,14 @@ after_resize:
             item[0] = 0;
             *(uint32_t*)&item[1] = 0xFFFFFFFF;
             {
-                const char* s = (const char*)(a1->entries[(int)i * 2] & ~1ULL);
+                const char* s = (const char*)(source->entries[(int)i * 2] & ~1ULL);
                 FixedStrTemp tmp(s);
-                BSFlattenedBoneTree_GetBoneByName(a2, &tmp.data, item);
+                BSFlattenedBoneTree_GetBoneByName(boneTree, &tmp.data, item);
             }
-            _mm_storeu_ps((float*)((char*)a3->data + offset), _mm_loadu_ps((const float*)item));
+            _mm_storeu_ps((float*)((char*)dest->data + offset), _mm_loadu_ps((const float*)item));
             if (!item[0]) {
                 const char* g = g_strX;
-                const char* s = (const char*)(a1->entries[(int)i * 2] & ~1ULL);
+                const char* s = (const char*)(source->entries[(int)i * 2] & ~1ULL);
                 size_t len = (uint32_t)BSFixedString_length(&g_strX);
                 _strnicmp(s, g, len);
             }

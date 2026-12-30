@@ -104,9 +104,10 @@ struct Stream {
 };
 }
 
-extern "C" void sub_140e5da80(Struct_140e5da80_a1* stats /* src: GUESS (low) */, Stream* a2, unsigned int version /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140e5da80(Struct_140e5da80_a1* stats /* src: GUESS (low) */, Stream* stream /* src: GUESS (low) */, unsigned int version /* src: GUESS (low) */) {
     unsigned int count1 = 0;
-    a2->Read(&count1, 4);
+    stream->Read(&count1, 4);
     unsigned int n1 = count1;
     uint64_t loop1 = count1;
     sub_140e5f840(&stats->unk10, count1);
@@ -114,19 +115,19 @@ extern "C" void sub_140e5da80(Struct_140e5da80_a1* stats /* src: GUESS (low) */,
         uint64_t offset = 0;
         do {
             uint64_t v45 = 0;
-            a2->Read(&v45, 8);
+            stream->Read(&v45, 8);
             char* base1 = (char*)stats->unk10;
             uint64_t v46 = 0;
             *(uint64_t*)(base1 + offset) = v45;
-            a2->Read(&v46, 8);
+            stream->Read(&v46, 8);
             char* base2 = (char*)stats->unk10;
             int v37 = 0;
             *(uint64_t*)&((Struct_140e5da80_base2*)((char*)base2 + offset))->unk08 = v46;
-            a2->Read(&v37, 4);
+            stream->Read(&v37, 4);
             char* base3 = (char*)stats->unk10;
             uint64_t v47 = 0;
             ((Struct_140e5da80_base3*)((char*)base3 + offset))->unk10 = v37;
-            a2->Read(&v47, 8);
+            stream->Read(&v47, 8);
             char* base4 = (char*)stats->unk10;
             offset += 0x20;
             *(uint64_t*)(base4 + offset - 8) = v47;
@@ -135,15 +136,15 @@ extern "C" void sub_140e5da80(Struct_140e5da80_a1* stats /* src: GUESS (low) */,
     }
 
     unsigned int count2 = 0;
-    a2->Read(&count2, 4);
+    stream->Read(&count2, 4);
     if (count2) {
         char* self = (char*)stats;
         uint64_t loop2 = count2;
         long long* mapPtr = &stats->unk28;
         do {
-            uint64_t v48 = 0;
-            a2->Read(&v48, 8);
-            unsigned long long key = v48;
+            uint64_t entryKey = 0;
+            stream->Read(&entryKey, 8);
+            unsigned long long key = entryKey;
             int allocFlag = 2;
             GMemoryHeap* heap = GMemory_pGlobalHeap;
             Struct_140e5da80_obj* obj = (Struct_140e5da80_obj*)(uint64_t*)heap->vtbl->AllocAutoHeap_E(heap, self, 0x30, &allocFlag);
@@ -162,31 +163,31 @@ extern "C" void sub_140e5da80(Struct_140e5da80_a1* stats /* src: GUESS (low) */,
             }
 
             unsigned int strLen = 0;
-            a2->Read(&strLen, 4);
+            stream->Read(&strLen, 4);
             if (strLen) {
                 uint64_t loopStr = strLen;
                 do {
                     char ch = 0;
-                    a2->Read(&ch, 1);
+                    stream->Read(&ch, 1);
                     GString_AppendChar((uint64_t*)obj + 2, (unsigned int)(int)ch);
                     --loopStr;
                 } while (loopStr);
             }
 
             int v40 = 0;
-            a2->Read(&v40, 4);
+            stream->Read(&v40, 4);
             obj->unk18 = v40;
 
             if (version >= 9) {
                 uint64_t v49 = 0;
-                a2->Read(&v49, 8);
+                stream->Read(&v49, 8);
                 ((uint64_t*)obj)[4] = v49;
                 int v41 = 0;
-                a2->Read(&v41, 4);
+                stream->Read(&v41, 4);
                 obj->unk28 = v41;
                 if (version >= 0xD) {
                     int v42 = 0;
-                    a2->Read(&v42, 4);
+                    stream->Read(&v42, 4);
                     obj->unk2C = v42;
                 }
             }

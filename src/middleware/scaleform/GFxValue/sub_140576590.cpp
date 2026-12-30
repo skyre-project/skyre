@@ -4,8 +4,8 @@
 extern "C" char* ImageRequest_GetName(char* a);  // 14116f610
 extern "C" char DAT_1418ef1f8[];
 
-extern "C" const char* sub_140576590(char* a1) {
-    if (ImageRequest_GetName(a1))
-        return ImageRequest_GetName(a1);
+extern "C" const char* sub_140576590(char* request /* src: GUESS (high) */) {
+    if (ImageRequest_GetName(request))
+        return ImageRequest_GetName(request);
     return str_notSet;
 }

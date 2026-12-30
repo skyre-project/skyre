@@ -6,12 +6,12 @@ struct Obj_sub_140bd9000 {
     void* __vftable;
 };
 }
-extern "C" void sub_140bd9000(Obj_sub_140bd9000* a1) {
+extern "C" void sub_140bd9000(Obj_sub_140bd9000* self /* src: GUESS (high) */) {
     try {
-        void* v = a1->__vftable;
+        void* v = self->__vftable;
         if (v)
             hkReferencedObject_RemoveReference((RefObj*)v);
-        a1->__vftable = 0;
+        self->__vftable = 0;
     } catch (...) {
         throw;
     }

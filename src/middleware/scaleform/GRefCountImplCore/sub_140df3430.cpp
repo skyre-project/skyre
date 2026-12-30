@@ -67,9 +67,10 @@ extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
 extern "C" void* GFxFontCacheManager_ctor_6d8d0(void* p, bool b, unsigned char c);  // 140e6d8d0
 
 // GFx object ctor: init refs, copy child, build GFxLog sub-objects via MM allocator
-extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* sourceState /* src: GUESS (medium) */) {
     GFxLoaderImpl* self = loaderImpl;
-    Struct_140df3430_src* src = a2;
+    Struct_140df3430_src* src = sourceState;
     void* fontCacheManager = 0;
     void* t;
     Struct_140df3430_v7* stateBag;
@@ -123,12 +124,12 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
         if (src->unk28) {
             GFxStateBagImpl_CopyStatesFrom(stateBag, src->unk28);  // retail rdx = src->+0x28
         } else {
-            Struct_140df3430_v10* v11;
+            Struct_140df3430_v10* parseControl;
             Struct_140df3430_v10* parseControlMemory;
             void* libraryMemory;
             mm = GMemory_pGlobalHeap;
             parseControlMemory = (Struct_140df3430_v10*)mm->vtbl->Alloc_A(mm, 0x20, 0);
-            v11 = parseControlMemory;
+            parseControl = parseControlMemory;
             if (parseControlMemory) {
                 parseControlMemory->unk00 = GRefCountImplCore_vftable;
                 parseControlMemory->unk08 = 1;
@@ -136,12 +137,12 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
                 parseControlMemory->unk00 = GFxLog_vftable;
                 parseControlMemory->unk18 = GFxLog_vftable_18;
             } else {
-                v11 = 0;
+                parseControl = 0;
             }
             (*(void (**)(void*, unsigned, void*))(((char*)self->pStateBag->unk10) + 0x10))(
-                &self->pStateBag->unk10, 4, v11);
-            if (v11)
-                RefCountImpl_Release(v11);
+                &self->pStateBag->unk10, 4, parseControl);
+            if (parseControl)
+                RefCountImpl_Release(parseControl);
             (*(void (**)(void*, unsigned, void*))(((char*)self->pStateBag->unk10) + 0x10))(
                 &self->pStateBag->unk10, 0x11, 0);
             mm = GMemory_pGlobalHeap;

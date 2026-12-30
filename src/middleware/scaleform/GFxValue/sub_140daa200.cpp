@@ -54,12 +54,12 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     *(void**)&self->Matrix = object;
 
     GASObject* matrixObject = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk528, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk90, 0, 0xFFFFFFFF);
-    Struct_140cf42d0* p12 = (Struct_140cf42d0*)self->ColorTransform;
-    if (p12) {
-        int c = p12->unk10;
+    Struct_140cf42d0* oldColorTransform = (Struct_140cf42d0*)self->ColorTransform;
+    if (oldColorTransform) {
+        int c = oldColorTransform->unk10;
         if (c & 0x3ffffff) {
-            p12->unk10 = c - 1;
-            GRefCountBaseGC_323_ReleaseInternal((char*)p12);
+            oldColorTransform->unk10 = c - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)oldColorTransform);
         }
     }
     self->ColorTransform = matrixObject;

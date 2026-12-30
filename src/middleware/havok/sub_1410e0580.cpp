@@ -56,12 +56,12 @@ __forceinline char* bodyOf(char* c) {
 }
 }  // namespace
 
-extern "C" void sub_1410e0580(void* a1, ahkpWorld* a2, hkpCharacterRigidBody* a3, char** a4, void** a5, U16Array* a6) {
-    Struct_1410e0580_ev* ev = (Struct_1410e0580_ev*)*a4;
+extern "C" void sub_1410e0580(void* a1, ahkpWorld* a2, hkpCharacterRigidBody* charBody /* src: GUESS (medium) */, char** entryRef /* src: GUESS (medium) */, void** contactMgr /* src: GUESS (medium) */, U16Array* pointIds /* src: GUESS (medium) */) {
+    Struct_1410e0580_ev* ev = (Struct_1410e0580_ev*)*entryRef;
     char* cA = (char*)ev->unk18;
     char* cB = (char*)ev->unk20;
     char* bodyA = cA[0x28] == 1 ? cA + (signed char)cA[0x20] : 0;
-    hkpRigidBody* self = a3->character;
+    hkpRigidBody* self = charBody->character;
     __m128 scale;
     char* other;
     if (bodyA == (char*)self) {
@@ -74,17 +74,17 @@ extern "C" void sub_1410e0580(void* a1, ahkpWorld* a2, hkpCharacterRigidBody* a3
     unsigned char mt = other[0x160];
     if (((unsigned char)(mt - 4) & 0xfc) == 0 && mt != 6)
         return;
-    if (a3->maxForce > 0.0f) {
+    if (charBody->maxForce > 0.0f) {
         __m128 sum = _mm_setzero_ps();
-        long long n = a6->size;
+        long long n = pointIds->size;
         for (long long i = 0; i < n; ++i) {
-            Struct_1410e0580_cp* cp = (Struct_1410e0580_cp*)(*(char* (**)(void*, unsigned int))(*(char**)a5 + 0x58))(a5, a6->data[i]);
+            Struct_1410e0580_cp* cp = (Struct_1410e0580_cp*)(*(char* (**)(void*, unsigned int))(*(char**)contactMgr + 0x58))(contactMgr, pointIds->data[i]);
             sum = _mm_add_ps(sum, *(__m128*)&cp->unk10);
         }
         sum = _mm_mul_ps(sum, scale);
-        float s = bhkRigidBody_GetInverseMass((char*)&a3->character->motion);
+        float s = bhkRigidBody_GetInverseMass((char*)&charBody->character->motion);
         float len2 = dot3(_mm_mul_ps(sum, sum));
-        __m128 vel = *(__m128*)&a3->acceleration;
+        __m128 vel = *(__m128*)&charBody->acceleration;
         float r;
         if (len2 > 0.0f) {
             r = dot3(_mm_mul_ps(vel, sum)) * s / len2;
@@ -93,12 +93,12 @@ extern "C" void sub_1410e0580(void* a1, ahkpWorld* a2, hkpCharacterRigidBody* a3
             d = _mm_shuffle_ps(d, d, 0);
             r = s * _mm_cvtss_f32(_mm_sqrt_ss(d));
         }
-        float lim = a3->maxForce;
+        float lim = charBody->maxForce;
         __m128 out = kVec4_1;
         if (r > lim)
             out.m128_f32[3] = r / lim;
-        hkpResponseModifier_SetInvMassScalingForContact(a5, a3->character, (hkpSimulationIsland*)(*(void**)&a3->character->simulationIsland), &out);
+        hkpResponseModifier_SetInvMassScalingForContact(contactMgr, charBody->character, (hkpSimulationIsland*)(*(void**)&charBody->character->simulationIsland), &out);
     } else {
-        hkpResponseModifier_SetInvMassScalingForContact(a5, other, self->simulationIsland, kVec4_Zero_copy2);
+        hkpResponseModifier_SetInvMassScalingForContact(contactMgr, other, self->simulationIsland, kVec4_Zero_copy2);
     }
 }

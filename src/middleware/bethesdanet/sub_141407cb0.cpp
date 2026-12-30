@@ -23,18 +23,19 @@ extern "C" unsigned long long DAT_1420da488;
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" char sub_141407cb0(Struct_141407cb0_a1* self /* src: GUESS (medium) */, unsigned long long a2, void* unusedArg2 /* src: GUESS (low) */, void* unusedArg3 /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_141407cb0(Struct_141407cb0_a1* self /* src: GUESS (medium) */, unsigned long long integer /* src: GUESS (medium) */, void* unusedArg2 /* src: GUESS (low) */, void* unusedArg3 /* src: GUESS (low) */) {
     unsigned long long textStorage[230];
     unsigned long long ck = security_cookie;
     char result;
-    long long* numberText = JsonText_FromUInt64(textStorage, a2);
-    unsigned long long v4 = numberText[0];
+    long long* numberText = JsonText_FromUInt64(textStorage, integer);
+    unsigned long long numberChars = numberText[0];
     if (numberText[2] == numberText[0])
-        v4 = (unsigned long long)(numberText + 4);
+        numberChars = (unsigned long long)(numberText + 4);
     self->unk18 = 0;
     *(char*)&self->unk20 = 0;
     self->unk08 = self->unk00;
-    result = bnet_FixedString_Append_00740(self, (void*)v4);
+    result = bnet_FixedString_Append_00740(self, (void*)numberChars);
     if (textStorage[0] && g_bnet_ModDetails_dtor_pItem) {
         void* fp = g_bnet_ModDetails_dtor_ptr;
         if (fp)

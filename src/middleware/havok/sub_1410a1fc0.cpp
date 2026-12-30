@@ -15,19 +15,20 @@ static_assert(sizeof(Struct_1410a1fc0_a1) == 0x20, "Struct_1410a1fc0_a1 layout")
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_1410a1fc0(Struct_1410a1fc0_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1410a1fc0(Struct_1410a1fc0_a1* arrObj /* src: GUESS (medium) */) {
     void* result;
-    a1->unk18 = 0;
-    int v2 = a1->unk1C;
+    arrObj->unk18 = 0;
+    int capFlags = arrObj->unk1C;
     try {
-        if (v2 >= 0) {
-            unsigned int n = (unsigned int)(v2 & 0x3fffffff) * 4u;
-            result = ((void* (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk10, n);
+        if (capFlags >= 0) {
+            unsigned int n = (unsigned int)(capFlags & 0x3fffffff) * 4u;
+            result = ((void* (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, arrObj->unk10, n);
         }
     } catch (...) {
         throw;
     }
-    a1->unk10 = 0;
-    a1->unk1C = 0x80000000u;
+    arrObj->unk10 = 0;
+    arrObj->unk1C = 0x80000000u;
     return result;
 }

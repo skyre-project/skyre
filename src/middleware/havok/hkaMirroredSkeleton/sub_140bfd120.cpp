@@ -11,17 +11,17 @@ struct Elem48 {
 };
 }  // namespace
 
-extern "C" void sub_140bfd120(Elem48* a1, const int16_t* a2, int a3) {
-    for (int i = 0; i < a3; ++i) {
-        int idx = a2[i];
+extern "C" void sub_140bfd120(Elem48* elems /* src: GUESS (high) */, const int16_t* indices /* src: GUESS (high) */, int count /* src: GUESS (high) */) {
+    for (int i = 0; i < count; ++i) {
+        int idx = indices[i];
         if (idx >= 0 && idx < i) {
-            __m128 t0 = a1[i].a;
-            __m128 t1 = a1[i].b;
-            __m128 t2 = a1[i].c;
-            Elem48* src = &a1[idx];
-            a1[i].a = src->a;
-            a1[i].b = src->b;
-            a1[i].c = src->c;
+            __m128 t0 = elems[i].a;
+            __m128 t1 = elems[i].b;
+            __m128 t2 = elems[i].c;
+            Elem48* src = &elems[idx];
+            elems[i].a = src->a;
+            elems[i].b = src->b;
+            elems[i].c = src->c;
             src->a = t0;
             src->b = t1;
             src->c = t2;

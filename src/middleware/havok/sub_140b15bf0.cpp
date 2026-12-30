@@ -5,14 +5,14 @@ extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
 extern "C" char DAT_1419de6c8[];
 extern "C" char DAT_1419e1538[];
 
-extern "C" hkbExtractRagdollPoseModifier* sub_140b15bf0(hkbExtractRagdollPoseModifier* a1, hkbExtractRagdollPoseModifier* mod /* name src: FO4_PDB */) {
-    hkbNode_ctor((void**)a1, (char*)mod);
-    *(char**)a1 = hkbModifier_vftable;
-    a1->enable = (unsigned char)mod->enable;
-    *(char**)a1 = hkbExtractRagdollPoseModifier_vftable;
-    a1->poseMatchingBone0 = (unsigned short)mod->poseMatchingBone0;
-    a1->poseMatchingBone1 = (unsigned short)mod->poseMatchingBone1;
-    a1->poseMatchingBone2 = (unsigned short)mod->poseMatchingBone2;
-    a1->enableComputeWorldFromModel = (unsigned char)mod->enableComputeWorldFromModel;
-    return a1;
+extern "C" hkbExtractRagdollPoseModifier* sub_140b15bf0(hkbExtractRagdollPoseModifier* self /* src: GUESS (high) */, hkbExtractRagdollPoseModifier* mod /* name src: FO4_PDB */) {
+    hkbNode_ctor((void**)self, (char*)mod);
+    *(char**)self = hkbModifier_vftable;
+    self->enable = (unsigned char)mod->enable;
+    *(char**)self = hkbExtractRagdollPoseModifier_vftable;
+    self->poseMatchingBone0 = (unsigned short)mod->poseMatchingBone0;
+    self->poseMatchingBone1 = (unsigned short)mod->poseMatchingBone1;
+    self->poseMatchingBone2 = (unsigned short)mod->poseMatchingBone2;
+    self->enableComputeWorldFromModel = (unsigned char)mod->enableComputeWorldFromModel;
+    return self;
 }

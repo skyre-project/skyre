@@ -3,7 +3,7 @@
 #include "types/hkDefaultMemoryTracker.h"
 extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_clear(void* p);  // 140aa6680
 
-extern "C" long long sub_140abebb0(hkDefaultMemoryTracker* a1) {
-    hkMapBase_unsigned_long_long_unsigned_long_long_clear(&a1->deletedMap);
-    return hkMapBase_unsigned_long_long_unsigned_long_long_clear(&a1->createdMap);
+extern "C" long long sub_140abebb0(hkDefaultMemoryTracker* tracker /* src: GUESS (high) */) {
+    hkMapBase_unsigned_long_long_unsigned_long_long_clear(&tracker->deletedMap);
+    return hkMapBase_unsigned_long_long_unsigned_long_long_clear(&tracker->createdMap);
 }

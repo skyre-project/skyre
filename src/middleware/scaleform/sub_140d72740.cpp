@@ -73,12 +73,13 @@ static_assert(offsetof(FormatCtx, f50) == 0x50, "FormatCtx layout");
 static_assert(offsetof(FormatCtx, pad3F8) == 0x3f8, "FormatCtx layout");
 }  // namespace
 
-extern "C" uint64_t sub_140d72740(const void* a1, const char* a2, ...) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t sub_140d72740(const void* srcView /* src: GUESS (medium) */, const char* formatStr /* src: GUESS (medium) */, ...) {
     va_list va;
-    va_start(va, a2);
+    va_start(va, formatStr);
 
-    __m128i v2 = _mm_loadu_si128((const __m128i*)a1);
-    uint64_t v3 = *((const uint64_t*)a1 + 2);
+    __m128i viewHead = _mm_loadu_si128((const __m128i*)srcView);
+    uint64_t viewTail = *((const uint64_t*)srcView + 2);
 
     FormatCtx ctx;
     ctx.vtbl = off_141A2D280;
@@ -86,8 +87,8 @@ extern "C" uint64_t sub_140d72740(const void* a1, const char* a2, ...) {
     ctx.f0C = 0xFFFF;
     ctx.result = 0;
     ctx.f20 = 0;
-    ctx.f28 = v2;
-    ctx.f38 = v3;
+    ctx.f28 = viewHead;
+    ctx.f38 = viewTail;
     ctx.f40 = 0;
     ctx.f48 = 0;
     ctx.f50 = _mm_setzero_si128();
@@ -98,12 +99,12 @@ extern "C" uint64_t sub_140d72740(const void* a1, const char* a2, ...) {
     ctx.bufCap = (char*)&ctx.bufPtr - alignedBuf;
 
     StrView sv;
-    sv.str = a2;
-    if (a2) {
+    sv.str = formatStr;
+    if (formatStr) {
         uint64_t len = ~0ULL;
         do {
             ++len;
-        } while (a2[len] != 0);
+        } while (formatStr[len] != 0);
         sv.len = len;
     } else {
         sv.len = 0;

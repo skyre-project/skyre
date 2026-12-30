@@ -13,9 +13,10 @@ extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkbComputeRotationToTargetModifier* sub_140ae2910(hkbComputeRotationToTargetModifier* self, __int64 a2, __int64 a3, __int64 a4) {
-    char flags = a2;
-    hkStringPtr_dtor(&self->name, a2, a3, a4);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbComputeRotationToTargetModifier* sub_140ae2910(hkbComputeRotationToTargetModifier* self, __int64 deleteFlags /* src: GUESS (high) */, __int64 a3, __int64 a4) {
+    char flags = deleteFlags;
+    hkStringPtr_dtor(&self->name, deleteFlags, a3, a4);
     hkbNode_dtor_d1a70((Obj*)self);
     if (!(flags & 1))
         return self;
@@ -24,9 +25,9 @@ extern "C" hkbComputeRotationToTargetModifier* sub_140ae2910(hkbComputeRotationT
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v7 = (memSizeAndFlags == 0xFFFF) ? 0xC0u : (unsigned int)memSizeAndFlags;
+    unsigned int allocSize = (memSizeAndFlags == 0xFFFF) ? 0xC0u : (unsigned int)memSizeAndFlags;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v7);
+    obj->blockFree(self, allocSize);
     return self;
 }

@@ -26,7 +26,7 @@ extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void sub_1405fa500(int a1, void* a2, void* a3);
-extern "C" __int64 BSPlatform_BSBethesdaPlatform_Legal_ListLegalDocuments(char* self, unsigned char a2, char* a3);  // 141253c40
+extern "C" __int64 BSPlatform_BSBethesdaPlatform_Legal_ListLegalDocuments(char* self, unsigned char includeFlag, char* a3);  // 141253c40
 extern "C" char DAT_1418efa90[];
 extern "C" void* DAT_1431e0138;
 

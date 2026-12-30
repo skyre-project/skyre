@@ -24,25 +24,26 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd11c0(GASFnCall* fnCall) {
     GASEnvironment* environment = fnCall->Env;
     if (environment) {
         GFxMovieRoot* movieRoot = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)environment);
-        unsigned char v4 = 0;
+        unsigned char managerResult = 0;
         char* manager = (char*)(*(void* (**)(void*, int))((char*)movieRoot->unk10 + 0x18))(&movieRoot->unk10, 0x1b);
         if (manager) {
             long long reloadedEnvironment = (long long)fnCall->Env;
-            char* v7 = GASFnCall_Arg((char*)fnCall, 0);
+            char* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
             long long compositionText;
-            GASValue_ToStringImpl(v7, &compositionText, reloadedEnvironment, -1, v4);
+            GASValue_ToStringImpl(argumentSlot, &compositionText, reloadedEnvironment, -1, managerResult);
             Struct_140dd11c0_obj* obj = (Struct_140dd11c0_obj*)compositionText;
-            v4 = (*(unsigned char (**)(void*, long long))(*(char**)manager + 0x78))(manager, obj->unk00);
+            managerResult = (*(unsigned char (**)(void*, long long))(*(char**)manager + 0x78))(manager, obj->unk00);
             if (--obj->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)obj);
         }
         GASValue* result = fnCall->Result;
         GASValue_DropRefs((unsigned char*)result);
-        *(uint8_t*)&result->unk08 = (char)v4;
+        *(uint8_t*)&result->unk08 = (char)managerResult;
         result->T = 2;
         if (manager)
             RefCountImpl_Release(manager);

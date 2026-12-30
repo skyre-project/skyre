@@ -27,41 +27,42 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" int crt_sprintf_s_95650(char* Buffer, unsigned long long BufferCount, char* Format, ...);  // 140a95650
 
-extern "C" long long* sub_140a85bb0(Struct_140a85bb0_a1* a1, Struct_140a85bb0_a2* a2, unsigned long long location /* src: GUESS (low) */) {
-    char* v3 = (char*)a1->begin;
-    char* lineStart = v3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_140a85bb0(Struct_140a85bb0_a1* self /* src: GUESS (medium) */, Struct_140a85bb0_a2* result /* src: GUESS (medium) */, unsigned long long location /* src: GUESS (low) */) {
+    char* cursor = (char*)self->begin;
+    char* lineStart = cursor;
     int line = 0;
-    if ((unsigned long long)v3 < location) {
-        char* end = (char*)a1->end;
+    if ((unsigned long long)cursor < location) {
+        char* end = (char*)self->end;
         for (;;) {
-            char* v8 = v3;
-            if (v3 == end)
+            char* charStart = cursor;
+            if (cursor == end)
                 break;
-            char c = *v3++;
+            char c = *cursor++;
             if (c == 0xD) {
-                char* p = v3;
-                if (*v3 != 0xA)
-                    p = v8;
-                v3 = p + 1;
+                char* p = cursor;
+                if (*cursor != 0xA)
+                    p = charStart;
+                cursor = p + 1;
                 ++line;
             } else if (c == 0xA) {
-                lineStart = v3;
+                lineStart = cursor;
                 ++line;
             }
-            if ((unsigned long long)v3 >= location)
+            if ((unsigned long long)cursor >= location)
                 break;
         }
     }
     char Buffer[56];
     unsigned int col = (unsigned int)location - (unsigned int)(unsigned long long)lineStart + 1;
     crt_sprintf_s_95650(Buffer, 0x33, "Line %d, Column %d", line + 1, (int)col);
-    a2->unk10 = 0;
-    a2->unk18 = 0xF;
-    a2->unk00 = 0;
+    result->unk10 = 0;
+    result->unk18 = 0xF;
+    result->unk00 = 0;
     unsigned long long n = 0xFFFFFFFFFFFFFFFFull;
     do
         ++n;
     while (Buffer[n]);
-    std_string_assign_0d1b0((long long*)a2, Buffer, n);
-    return (long long*)a2;
+    std_string_assign_0d1b0((long long*)result, Buffer, n);
+    return (long long*)result;
 }

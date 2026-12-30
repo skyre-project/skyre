@@ -24,13 +24,13 @@ struct Tmp {
 };
 }
 
-extern "C" void* sub_141433c50(Struct_141433c50_a1* self /* src: GUESS (medium) */, void* a2, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" void* sub_141433c50(Struct_141433c50_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
     long long* s = (long long*)bnet_std_Functional_ctor_31800(&t, &self->unk08, buffer, (void*)room);
-    long long* o = (long long*)a2;
+    long long* o = (long long*)out;
     o[0] = s[0];
     o[1] = s[1];
     s[0] = 0;
     s[1] = 0;
-    return a2;
+    return out;
 }

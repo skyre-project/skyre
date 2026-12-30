@@ -23,54 +23,55 @@ struct Struct_140e73250_base {
 };
 }
 
-extern "C" void* GHashSetBase_Clear_6e8c0(void* a1);  // 140e6e8c0
+extern "C" void* GHashSetBase_Clear_6e8c0(void* tableSlot);  // 140e6e8c0
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" void GHashSetBase_add_24_cached(void** slot, void* heapAddr, void* keyp, unsigned long long hash);  // 140e6d390
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e73250(void** a1, void* heapAddr /* src: GUESS (medium) */, unsigned long long a3) {
-    if (!a3)
-        return GHashSetBase_Clear_6e8c0(a1);
-    unsigned long long v6;
-    if (a3 >= 8) {
-        long long t = a3 - 1;
-        float v7 = t;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140e73250(void** table /* src: GUESS (medium) */, void* heapAddr /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */) {
+    if (!count)
+        return GHashSetBase_Clear_6e8c0(table);
+    unsigned long long capacity;
+    if (count >= 8) {
+        long long t = count - 1;
+        float logArg = t;
         if (t < 0)
-            v7 = v7 + 1.8446744e19f;
-        v6 = 1ULL << (int)(crt_logf(v7) / 0.69314718f + 1.0f);
+            logArg = logArg + 1.8446744e19f;
+        capacity = 1ULL << (int)(crt_logf(logArg) / 0.69314718f + 1.0f);
     } else {
-        v6 = 8;
+        capacity = 8;
     }
     int tag = 0xC4;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
-    void* v13 = mm->vtbl->AllocAutoHeap_E(mm, heapAddr, 0x18 * v6 + 0x10, &tag);
-    Struct_140e6e8c0* T = (Struct_140e6e8c0*)v13;
+    void* newTable = mm->vtbl->AllocAutoHeap_E(mm, heapAddr, 0x18 * capacity + 0x10, &tag);
+    Struct_140e6e8c0* T = (Struct_140e6e8c0*)newTable;
     T->unk00 = 0;
-    T->unk08 = v6 - 1;
-    if (v6) {
+    T->unk08 = capacity - 1;
+    if (capacity) {
         unsigned long long off = 0;
         do {
             off += 0x18;
             *(unsigned long long*)((char*)T + off - 8) = 0xFFFFFFFFFFFFFFFEULL;
-            --v6;
-        } while (v6);
+            --capacity;
+        } while (capacity);
     }
-    if (*a1) {
-        unsigned long long cnt = ((Struct_140e73250_a1*)(*a1))->unk08 + 1;
+    if (*table) {
+        unsigned long long cnt = ((Struct_140e73250_a1*)(*table))->unk08 + 1;
         unsigned long long off = 0;
         do {
-            char* base = (char*)*a1;
+            char* base = (char*)*table;
             if (((Struct_140e73250_base*)((char*)base + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
                 unsigned long long key = ((Struct_140e73250_base*)((char*)base + off))->unk20;
-                GHashSetBase_add_24_cached(&v13, heapAddr, base + off + 0x20, key ^ (key >> 6));
+                GHashSetBase_add_24_cached(&newTable, heapAddr, base + off + 0x20, key ^ (key >> 6));
                 ((Struct_140e73250_base*)((char*)base + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
             }
             off += 0x18;
             --cnt;
         } while (cnt);
         mm = GMemory_pGlobalHeap;
-        mm->vtbl->Free(mm, *a1);
+        mm->vtbl->Free(mm, *table);
     }
-    *a1 = v13;
-    return v13;
+    *table = newTable;
+    return newTable;
 }

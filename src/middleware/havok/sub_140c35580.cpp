@@ -6,21 +6,21 @@
 extern "C" char DAT_141a11e48[];
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 
-extern "C" char* sub_140c35580(hkpPoweredChainData* a1) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1FFFF;
-    a1->userData = 0;
-    (*(void**)a1) = hkpPoweredChainData_vftable;
-    a1->atoms.bridgeAtom.type = 1;
-    *(unsigned long long*)&a1->infos.data = 0;
-    *(unsigned int*)&a1->infos.size = 0;
-    *(unsigned int*)&a1->infos.capacityAndFlags = 0x80000000;
-    *(unsigned int*)&a1->tau = 0x3F19999A;
-    *(unsigned int*)&a1->damping = 0x3F800000;
-    *(unsigned int*)&a1->cfmLinAdd = 0x324CCCCD;
-    *(unsigned int*)&a1->cfmLinMul = 0x3F800000;
-    *(unsigned int*)&a1->cfmAngAdd = 0x324CCCCD;
-    *(unsigned int*)&a1->cfmAngMul = 0x3F800000;
-    *(unsigned int*)&a1->maxErrorDistance = 0x3DCCCCCD;
-    hkpBridgeConstraintAtom_init((char*)&a1->atoms.bridgeAtom.type, (char*)a1);
-    return (char*)a1;
+extern "C" char* sub_140c35580(hkpPoweredChainData* chain /* src: GUESS (high) */) {
+    *(unsigned int*)&chain->memSizeAndFlags = 0x1FFFF;
+    chain->userData = 0;
+    (*(void**)chain) = hkpPoweredChainData_vftable;
+    chain->atoms.bridgeAtom.type = 1;
+    *(unsigned long long*)&chain->infos.data = 0;
+    *(unsigned int*)&chain->infos.size = 0;
+    *(unsigned int*)&chain->infos.capacityAndFlags = 0x80000000;
+    *(unsigned int*)&chain->tau = 0x3F19999A;
+    *(unsigned int*)&chain->damping = 0x3F800000;
+    *(unsigned int*)&chain->cfmLinAdd = 0x324CCCCD;
+    *(unsigned int*)&chain->cfmLinMul = 0x3F800000;
+    *(unsigned int*)&chain->cfmAngAdd = 0x324CCCCD;
+    *(unsigned int*)&chain->cfmAngMul = 0x3F800000;
+    *(unsigned int*)&chain->maxErrorDistance = 0x3DCCCCCD;
+    hkpBridgeConstraintAtom_init((char*)&chain->atoms.bridgeAtom.type, (char*)chain);
+    return (char*)chain;
 }

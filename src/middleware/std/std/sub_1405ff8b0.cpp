@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1405ff8b0_a2) == 0x10, "Struct_1405ff8b0_a2 layout")
 extern "C" int crt_std_type_info_compare(void* a, void* b);  // 1415a980a
 extern "C" char DAT_142106cd8[];
 
-extern "C" void* sub_1405ff8b0(_Ref_count_resource* a1, Struct_1405ff8b0_a2* a2) {
-    if (crt_std_type_info_compare(&a2->unk08, DAT_142106cd8))
+extern "C" void* sub_1405ff8b0(_Ref_count_resource* refResource /* src: GUESS (low) */, Struct_1405ff8b0_a2* typeHolder /* src: GUESS (low) */) {
+    if (crt_std_type_info_compare(&typeHolder->unk08, DAT_142106cd8))
         return 0;
-    return &a1->unk10;
+    return &refResource->unk10;
 }

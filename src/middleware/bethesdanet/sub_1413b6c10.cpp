@@ -80,26 +80,26 @@ struct Rel {
 };
 }
 
-extern "C" long long sub_1413b6c10(Struct_1413b6c10_a1* a1, Struct_1413b6c10_a2* a2) {
+extern "C" long long sub_1413b6c10(Struct_1413b6c10_a1* self /* src: GUESS (medium) */, Struct_1413b6c10_a2* source /* src: GUESS (medium) */) {
     Rel g;
-    g.a1 = (char*)a1;
+    g.a1 = (char*)self;
     g.res = 0;
-    Struct_1413b6c10_rbx* rbx = (Struct_1413b6c10_rbx*)a1->unk148;
-    rbx->unk98 = a2->unk20;
-    rbx->unk9C = a2->unk24;
+    Struct_1413b6c10_rbx* rbx = (Struct_1413b6c10_rbx*)self->unk148;
+    rbx->unk98 = source->unk20;
+    rbx->unk9C = source->unk24;
     rbx->unkA8 = 0;
     rbx->unkB0 = 0;
-    FixedString_Append_8baf0((char*)&rbx->unkA0, &a2->unk38, a2->unk30);
+    FixedString_Append_8baf0((char*)&rbx->unkA0, &source->unk38, source->unk30);
     rbx->unk2B8 = 0;
     rbx->unk2C0 = 0;
-    FixedString_Append_8baf0((char*)&rbx->unk2B0, &a2->unk248, a2->unk240);
-    if (a2->unk18 || !a2->unk08) {
-        (*(void (**)(char*, unsigned long long))(*(char**)a1 + 0x28))((char*)a1, a2->unk18);
+    FixedString_Append_8baf0((char*)&rbx->unk2B0, &source->unk248, source->unk240);
+    if (source->unk18 || !source->unk08) {
+        (*(void (**)(char*, unsigned long long))(*(char**)self + 0x28))((char*)self, source->unk18);
     } else {
-        bnet_std_Functional_assign_b67b0((long long*)&a1->unk158, (long long*)&a2->unk08);
-        a1->unk170 = a1->unk174 + a1->unk170;
-        Struct_1413b6c10_r5* r5 = (Struct_1413b6c10_r5*)a1->unk148;
-        bnet_std_Functional_assign_b67b0((long long*)&r5->unk80, (long long*)&a1->unk158);
+        bnet_std_Functional_assign_b67b0((long long*)&self->unk158, (long long*)&source->unk08);
+        self->unk170 = self->unk174 + self->unk170;
+        Struct_1413b6c10_r5* r5 = (Struct_1413b6c10_r5*)self->unk148;
+        bnet_std_Functional_assign_b67b0((long long*)&r5->unk80, (long long*)&self->unk158);
         r5->unk4C8 = 1;
     }
     return g.res;

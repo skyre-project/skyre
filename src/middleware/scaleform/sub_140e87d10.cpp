@@ -6,22 +6,23 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140e87d10(Struct_140e87bf0* self, unsigned long long idx /* src: GUESS (low) */) {
     unsigned long long unk10 = self->unk10;
     if (idx >= unk10) {
         void* rdx = self->unk18;
-        unsigned long long v6;
+        unsigned long long pageData;
         if (rdx) {
-            v6 = (unsigned long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, rdx, 8 * unk10 + 0x200);
+            pageData = (unsigned long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, rdx, 8 * unk10 + 0x200);
         } else {
             int allocInfo = 0x89;
-            v6 = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x200, &allocInfo);
+            pageData = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x200, &allocInfo);
         }
-        *(unsigned long long*)&self->unk18 = v6;
+        *(unsigned long long*)&self->unk18 = pageData;
         self->unk10 += 0x40;
     }
-    int v8 = 0x89;
-    unsigned long long result = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0xC00, &v8);
+    int statId = 0x89;
+    unsigned long long result = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0xC00, &statId);
     ((unsigned long long*)self->unk18)[idx] = result;
     ++self->unk08;
     return result;

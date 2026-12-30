@@ -119,19 +119,19 @@ extern "C" bool bnet_Library_IsRunning(void* a);  // 1412fce70
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_Mods_UpdateContentStatusRequest_ctor(void* rbx, unsigned long long* a2, __m128i* a3, unsigned long long* a4);  // 141365fc0
+extern "C" void* bnet_Mods_UpdateContentStatusRequest_ctor(void* rbx, unsigned long long* sharedSession, __m128i* requestSpec, unsigned long long* callbackRef);  // 141365fc0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" void* sub_1412e5500(void* a1, unsigned long long key /* src: GUESS (medium) */, __m128i* a3, void* a4) {
-    if (!bnet_Library_IsRunning(a1)) {
+extern "C" void* sub_1412e5500(void* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, __m128i* contentIdPtr /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
+    if (!bnet_Library_IsRunning(self)) {
         DeleterPair tmp;
-        void* r = (*(void* (**)(void*, DeleterPair*))(*(char**)a4 + 0x18))(a4, &tmp);
-        bnet_MakeOperation_AndQueueCallback_da600(a1, (void*)0x1000000000006ULL, (long long*)r);
+        void* r = (*(void* (**)(void*, DeleterPair*))(*(char**)factory + 0x18))(factory, &tmp);
+        bnet_MakeOperation_AndQueueCallback_da600(self, (void*)0x1000000000006ULL, (long long*)r);
     } else {
         DeleterPair req;
-        (*(void* (**)(void*, DeleterPair*))(*(char**)a4 + 0x18))(a4, &req);
+        (*(void* (**)(void*, DeleterPair*))(*(char**)factory + 0x18))(factory, &req);
         req.ptr->unk4C0 = key;
 
         ScopedOut sp;
@@ -139,14 +139,14 @@ extern "C" void* sub_1412e5500(void* a1, unsigned long long key /* src: GUESS (m
 
         SP spCopy(sp.val);
         if (std_shared_ptr_ReleaseAndTest(&spCopy)) {
-            const char* str = *(const char**)a3;
+            const char* str = *(const char**)contentIdPtr;
             if (str && *str != 0) {
                 void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
                 SP spArg(sp.val);
-                void* obj = bnet_Mods_UpdateContentStatusRequest_ctor(mem, (unsigned long long*)&spArg, a3, (unsigned long long*)&req);
+                void* obj = bnet_Mods_UpdateContentStatusRequest_ctor(mem, (unsigned long long*)&spArg, contentIdPtr, (unsigned long long*)&req);
                 TaskPair task(obj, &bnet_DeleteObject_d7740);
                 Struct_1412e5500_ctx* ctx = (Struct_1412e5500_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, a1, &task);
+                bnet_Network_StartRequest(ctx->unk1A70, self, &task);
                 task.reset();
             } else {
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
@@ -155,11 +155,11 @@ extern "C" void* sub_1412e5500(void* a1, unsigned long long key /* src: GUESS (m
                     if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal))
                         bnet_ReportLog_bdk_internal((void*)4, "info.contentId cannot be null or empty.");
                 }
-                bnet_MakeOperation_AndQueueCallback_da600(a1, (void*)0x1000000000001ULL, (long long*)&req);
+                bnet_MakeOperation_AndQueueCallback_da600(self, (void*)0x1000000000001ULL, (long long*)&req);
             }
         } else {
-            bnet_MakeOperation_AndQueueCallback_da600(a1, (void*)0x3000000000000ULL, (long long*)&req);
+            bnet_MakeOperation_AndQueueCallback_da600(self, (void*)0x3000000000000ULL, (long long*)&req);
         }
     }
-    return a1;
+    return self;
 }

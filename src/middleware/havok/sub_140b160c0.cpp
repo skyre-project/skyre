@@ -7,7 +7,7 @@
 extern "C" void hkStatisticsCollectorUtil_addClassContents(void* a, void* b, void* c);  // 140aa89f0
 extern "C" char DAT_14325efa0[];
 
-extern "C" void sub_140b160c0(hkbKeyframeBonesModifier* self, hkStatisticsCollector* collector, hkClass* a3) {
+extern "C" void sub_140b160c0(hkbKeyframeBonesModifier* self, hkStatisticsCollector* collector, hkClass* classRef /* src: GUESS (high) */) {
     hkStatisticsCollectorUtil_addClassContents(self, hkbKeyframeBonesModifierClass, collector);
-    return self->hkReferencedObject::calcContentStatistics(collector, a3);
+    return self->hkReferencedObject::calcContentStatistics(collector, classRef);
 }

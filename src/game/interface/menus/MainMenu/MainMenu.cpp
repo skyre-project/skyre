@@ -205,7 +205,7 @@ extern "C" void sub_1409590e0();
 extern "C" void MainMenu_ContinueLastSavedGame();  // 1409590f0
 extern "C" void MainMenu_StartNewGame();  // 140959160
 extern "C" char* sub_140959270();
-extern "C" __int64 MainMenu_EndPressStartState(__int64 self, __int64 a2);  // 140959290
+extern "C" __int64 MainMenu_EndPressStartState(__int64 self, __int64 startArgs);  // 140959290
 extern "C" void EmptyFunction_592d0();  // 1409592d0
 extern "C" void UIMessageQueue_AddMessage_On_592e0();  // 1409592e0
 extern "C" void MainMenu_LoadDLC();  // 140959310

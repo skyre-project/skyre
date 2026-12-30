@@ -24,14 +24,15 @@ extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b
 extern "C" void GASPointObject_GetProperties_af2a0(char* a, long long* b, double* out);  // 140daf2a0
 extern "C" void GFxObject_GetPointProperties_aefc0(long long* ctx, long long v, double* out);  // 140daefc0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dad610(GASFnCall* fnCall) {
     char result;
     unsigned char unk08 = 0;
     double thisCoordinates[2];
     double otherCoordinates[2];
     if (fnCall->NArgs > 0) {
-        char* v3 = GASFnCall_Arg((char*)fnCall, 0);
-        long long otherObject = GASValue_ToObject(v3, (long long*)fnCall->Env);
+        char* argValue = GASFnCall_Arg((char*)fnCall, 0);
+        long long otherObject = GASValue_ToObject(argValue, (long long*)fnCall->Env);
         if (otherObject) {
             GVClass_141a327d8* p = (GVClass_141a327d8*)otherObject;
             if ((*(unsigned (**)(void*))((Struct_140dad610_unk20*)p->unk20)->unk10)(&p->unk20) == 0x10) {

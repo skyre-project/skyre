@@ -15,25 +15,25 @@ static_assert(sizeof(Struct_14130fe40_c) == 0xC, "Struct_14130fe40_c layout");
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Wallet_BalanceRequest_ctor_9d100(void* obj, void* out, unsigned long long key, void* loc, long long contentType);  // 14139d100
 
-extern "C" long long sub_14130fe40(void** a1, unsigned long long* a2, unsigned char* a3, long long contentType /* src: GUESS (medium) */) {
+extern "C" long long sub_14130fe40(void** sharedSession /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (medium) */, unsigned char* flag /* src: GUESS (medium) */, long long contentType /* src: GUESS (medium) */) {
     struct Loc {
         unsigned char c;
         unsigned char f;
     };
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
     Loc l;
-    l.f = a3[1];
+    l.f = flag[1];
     if (l.f) {
-        l.c = a3[0];
-        a3[1] = 0;
+        l.c = flag[0];
+        flag[1] = 0;
     }
     void* v[2] = {nullptr, nullptr};
-    Struct_14130fe40_c* c = (Struct_14130fe40_c*)a1[1];
+    Struct_14130fe40_c* c = (Struct_14130fe40_c*)sharedSession[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_14130fe40_c*)a1[1];
+        c = (Struct_14130fe40_c*)sharedSession[1];
     }
     v[1] = c;
-    v[0] = a1[0];
-    return bnet_Wallet_BalanceRequest_ctor_9d100(obj, v, *a2, &l, contentType);
+    v[0] = sharedSession[0];
+    return bnet_Wallet_BalanceRequest_ctor_9d100(obj, v, *key, &l, contentType);
 }

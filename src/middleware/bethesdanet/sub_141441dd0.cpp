@@ -74,54 +74,54 @@ static __forceinline void FreeTriple(unsigned long long* t) {
 }
 }
 
-extern "C" void sub_141441dd0(Struct_141441dd0_a1* a1) {
-    if (*(char*)&a1->unk158C) *(char*)&a1->unk158C = 0;
-    if (*(char*)&a1->unk1580) *(char*)&a1->unk1580 = 0;
+extern "C" void sub_141441dd0(Struct_141441dd0_a1* self /* src: GUESS (high) */) {
+    if (*(char*)&self->unk158C) *(char*)&self->unk158C = 0;
+    if (*(char*)&self->unk1580) *(char*)&self->unk1580 = 0;
 
     // vector of 0x1f8-byte elements at +0xf60 (count at +0xf78, inline elements from +0xf80)
     {
-        char* b = a1->unkF60;
-        char* e = a1->unkF68;
+        char* b = self->unkF60;
+        char* e = self->unkF68;
         if (b == e) {
             unsigned long long i = 0;
-            if (a1->unkF78) {
-                unsigned long long* p = (unsigned long long*)&a1->unkFC8;
+            if (self->unkF78) {
+                unsigned long long* p = (unsigned long long*)&self->unkFC8;
                 do {
                     if (p[0]) FreeTriple(p);
                     if (p[-9]) FreeTriple(p - 9);
                     ++i;
                     p += 0x3f;
-                } while (i < a1->unkF78);
+                } while (i < self->unkF78);
             }
         } else {
             do {
                 if (b) sub_1414422c0(b, 0);
                 b += 0x1f8;
             } while (b != e);
-            a1->unkF68 = a1->unkF60;
+            self->unkF68 = self->unkF60;
         }
-        a1->unkF78 = 0;
-        char* d = a1->unkF60;
+        self->unkF78 = 0;
+        char* d = self->unkF60;
         if (d) {
-            char* de = a1->unkF68;
+            char* de = self->unkF68;
             if (d != de) {
                 do {
                     if (d) sub_1414422c0(d, 0);
                     d += 0x1f8;
                 } while (d != de);
-                d = a1->unkF60;
+                d = self->unkF60;
             }
             Free(d);
-            a1->unkF60 = 0;
-            a1->unkF68 = 0;
-            a1->unkF70 = 0;
+            self->unkF60 = 0;
+            self->unkF68 = 0;
+            self->unkF70 = 0;
         }
     }
-    std_vector_dtor_6e660(&a1->unkF48);
+    std_vector_dtor_6e660(&self->unkF48);
 
     // vector of 0x298-byte elements at +0xc90 (count at +0xca8, inline elements from +0xcc0-ish)
     {
-        unsigned long long* v = (unsigned long long*)&a1->unkC90;
+        unsigned long long* v = (unsigned long long*)&self->unkC90;
         if (v[0] == v[1]) {
             unsigned long long i = 0;
             if (v[3]) {
@@ -149,13 +149,13 @@ extern "C" void sub_141441dd0(Struct_141441dd0_a1* a1) {
         }
     }
     {
-        unsigned long long* t = (unsigned long long*)&a1->unkBA8;
+        unsigned long long* t = (unsigned long long*)&self->unkBA8;
         if (t[0]) FreeTriple(t);
     }
 
     // vector of 0x60-byte elements at +0xb28 (count at +0xb40, inline elements from +0xb50-ish)
     {
-        unsigned long long* v = (unsigned long long*)&a1->unkB28;
+        unsigned long long* v = (unsigned long long*)&self->unkB28;
         if (v[0] == v[1]) {
             unsigned long long i = 0;
             if (v[3]) {
@@ -180,50 +180,50 @@ extern "C" void sub_141441dd0(Struct_141441dd0_a1* a1) {
         }
     }
 
-    std_vector_dtor_6dbf0(&a1->unkAE0);
-    std_vector_dtor_41ae0(&a1->unk930);
-    std_vector_dtor_6e430(&a1->unk8C8);
-    std_vector_dtor_6dc90(&a1->unk860);
-    std_vector_dtor_6dc90(&a1->unk800);
-    std_vector_dtor_6dc90(&a1->unk7A0);
-    std_vector_dtor_d8900(&a1->unk730);
+    std_vector_dtor_6dbf0(&self->unkAE0);
+    std_vector_dtor_41ae0(&self->unk930);
+    std_vector_dtor_6e430(&self->unk8C8);
+    std_vector_dtor_6dc90(&self->unk860);
+    std_vector_dtor_6dc90(&self->unk800);
+    std_vector_dtor_6dc90(&self->unk7A0);
+    std_vector_dtor_d8900(&self->unk730);
 
     // vector of 0x380-byte elements at +0 (count at +0x18, inline elements from +0x20)
     {
-        char* b = a1->unk00;
-        char* e = a1->unk08;
+        char* b = self->unk00;
+        char* e = self->unk08;
         if (b == e) {
             unsigned long long i = 0;
-            if (a1->unk18) {
-                char* p = (char*)&a1->unk20;
+            if (self->unk18) {
+                char* p = (char*)&self->unk20;
                 do {
                     bnet_Catalog_Price_dtor_6ef60(p);
                     ++i;
                     p += 0x380;
-                } while (i < a1->unk18);
+                } while (i < self->unk18);
             }
         } else {
             do {
                 if (b) bnet_Catalog_Price_dtor_6ef60(b);
                 b += 0x380;
             } while (b != e);
-            a1->unk08 = a1->unk00;
+            self->unk08 = self->unk00;
         }
-        a1->unk18 = 0;
-        char* d = a1->unk00;
+        self->unk18 = 0;
+        char* d = self->unk00;
         if (d) {
-            char* de = a1->unk08;
+            char* de = self->unk08;
             if (d != de) {
                 do {
                     if (d) bnet_Catalog_Price_dtor_6ef60(d);
                     d += 0x380;
                 } while (d != de);
-                d = a1->unk00;
+                d = self->unk00;
             }
             Free(d);
-            a1->unk00 = 0;
-            a1->unk08 = 0;
-            a1->unk10 = 0;
+            self->unk00 = 0;
+            self->unk08 = 0;
+            self->unk10 = 0;
         }
     }
 }

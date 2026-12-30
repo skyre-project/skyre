@@ -149,6 +149,7 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfocusInfo /* src: GUESS (medium) */, Struct_140d4aa40_a3* keyEntry /* src: GUESS (medium) */, char inclFocusEnabled /* src: GUESS (medium) */, __int64 pfocusGroup /* src: GUESS (medium) */) {
     Struct_140d4aa40_p* p = pfocusInfo;
     if (!p->unk29) {
@@ -198,10 +199,10 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
             else
                 G_QuickSort_GArray_GPtr_GFxASCharacter_FillTabableArray_XY(unk08, 0, unk10, DAT_1432765e8[0]);
             unk00->unk00 = 1;
-            unsigned char v21 = unk00->unk00;
+            unsigned char tabStatus = unk00->unk00;
             if (p->unk28)
-                v21 = 3;
-            unk00->unk00 = v21;
+                tabStatus = 3;
+            unk00->unk00 = tabStatus;
         }
         unsigned long long index = 0;
         p->unk10 = -1;
@@ -220,9 +221,9 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
         }
         if (focusedCharacter)
             ++focusedCharacter->unk08;
-        __int64 v27 = pfocusInfo->unk08;
-        if (v27)
-            GRefCountNTSImpl_Release((void*)v27);
+        __int64 prevFocus = pfocusInfo->unk08;
+        if (prevFocus)
+            GRefCountNTSImpl_Release((void*)prevFocus);
         pfocusInfo->unk08 = (__int64)focusedCharacter;
         if (focusedCharacter) {
             GRefCountNTSImpl_Release(focusedCharacter);

@@ -29,6 +29,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" unsigned long long hkaMatrix_float_Size(char* a);  // 140cb8f00
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140cb8400(Struct_140cb8400_a1* self /* src: GUESS (medium) */, Struct_140cb8400_a2* object /* src: GUESS (low) */) {
     self->unk0C = 0x80000000u;
     int index = 0;
@@ -41,10 +42,10 @@ extern "C" char* sub_140cb8400(Struct_140cb8400_a1* self /* src: GUESS (medium) 
     int capacity = (int)self->unk0C & 0x3FFFFFFF;
     if (capacity < numElements) {
         int doubledCapacity = 2 * capacity;
-        int v9 = numElements;
+        int newCap = numElements;
         if (numElements < doubledCapacity)
-            v9 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, v9, 4);
+            newCap = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, newCap, 4);
     }
     self->unk08 = unk08;
     if (self->unk10 * self->unk14 > 0) {

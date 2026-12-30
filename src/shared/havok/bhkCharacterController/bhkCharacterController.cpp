@@ -593,7 +593,7 @@ extern "C" float DAT_141b5be28;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, uintptr_t p, int n);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
 extern "C" void hkpCollideTriangleUtil_setupPointTriangleDistanceCache(__m128* vertices, long long cache);  // 140c93f60
 extern "C" void hkCollideCapsuleUtilCapsVsTri(const __m128* seg, float segRadius, const __m128* tri, float triRadius, const __m128* plane, float tolerance, int edgeMode, void* out, void* feat);  // 140c94b90
@@ -1005,20 +1005,20 @@ int bhkCharacterController::Move(char* sd) {
             char* h = hkpCharacterStateManager_getState(tbl, hkpCharacterContext_getState(st));  // src: GUESS (medium) (state handler)
             ((void (*)(char*, char*))((const bhkCharacterState_vtbl*)(vt(h)))->Update_8)(h, (char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        float normVelX, a1, a2;  // src: GUESS (medium) (velocity per unit dt)
+        float normVelX, stepData, a2;  // src: GUESS (medium) (velocity per unit dt)
         float dt = F(sd, 0);  // src: GUESS (high) (step dt at sd+0x00)
         if (dt > 0.0f) {
             float inv = 1.0f / dt;  // src: GUESS (medium) (reciprocal dt)
             a2 = inv * ((Struct_141064d20_sd*)sd)->unk18;
-            a1 = inv * ((Struct_141064d20_sd*)sd)->unk14;
+            stepData = inv * ((Struct_141064d20_sd*)sd)->unk14;
             normVelX = inv * ((Struct_141064d20_sd*)sd)->unk10;
         } else {
             normVelX = gf(NiPoint3_ZERO);
-            a1 = gf(g_HighProcessData_ctor_float);
+            stepData = gf(g_HighProcessData_ctor_float);
             a2 = gf(g_HighProcessData_ctor_float_2);
         }
         self->unk180 = normVelX;
-        self->unk184 = a1;
+        self->unk184 = stepData;
         self->unk188 = a2;
         this->outVelocity.unk00 = normVelX * k;
         this->outVelocity.unk04 = self->unk184 * k;

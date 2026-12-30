@@ -1,11 +1,11 @@
 // name: bnet::OwnedPointer::OwnedPointer_WithDeleter_141442f10  // src: GUESS (confidence: high) (takes the object of another pointer over and stores the given deleter)
-// Move-construct pair: *a1 = *a2 (then *a2 = 0), a1[1] = a3; returns a1.
-extern "C" void* sub_141442f10(void* self, long long* a2, long long a3) {
+// Move-construct pair: *a1 = *source (then *source = 0), a1[1] = deleter; returns a1.
+extern "C" void* sub_141442f10(void* self, long long* source /* src: GUESS (high) */, long long deleter /* src: GUESS (high) */) {
     try {
-        long long v = *a2;
-        *a2 = 0;
+        long long v = *source;
+        *source = 0;
         *(long long*)self = v;
-        ((long long*)self)[1] = a3;
+        ((long long*)self)[1] = deleter;
         return self;
     } catch (...) {
         throw;

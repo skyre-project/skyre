@@ -19,18 +19,18 @@ struct Struct_140ddb240_r {
 };
 static_assert(sizeof(Struct_140ddb240_r) == 0x25E8, "Struct_140ddb240_r layout");
 }
-extern "C" long long sub_140ddb240(GFxButtonCharacter* a1) {
-    unsigned long long n = a1->unk128;
+extern "C" long long sub_140ddb240(GFxButtonCharacter* buttonCharacter /* src: GUESS (medium) */) {
+    unsigned long long n = buttonCharacter->unk128;
     unsigned long long i = 0;
-    a1->unk138 = 0;
-    a1->unk140 = 0;
-    ((Struct_140ddb240_a1*)a1)->unkF1 = 0;
+    buttonCharacter->unk138 = 0;
+    buttonCharacter->unk140 = 0;
+    ((Struct_140ddb240_a1*)buttonCharacter)->unkF1 = 0;
     for (; i < n; ++i) {
-        char* p = ((char**)a1->unk120)[i];
+        char* p = ((char**)buttonCharacter->unk120)[i];
         if (p)
             (*(void (**)(void*))(*(char**)p + 0xF0))(p);
     }
-    Struct_140ddb240_r* r = (Struct_140ddb240_r*)((char* (*)(void*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetMovieRoot)(a1);
+    Struct_140ddb240_r* r = (Struct_140ddb240_r*)((char* (*)(void*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)(buttonCharacter);
     r->unk25E0 |= 0x400u;
     return (long long)r;
 }

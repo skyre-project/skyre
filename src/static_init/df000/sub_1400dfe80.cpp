@@ -4,7 +4,7 @@
 extern "C" char DAT_143270ca0[];
 extern "C" char str_141a0f560[];
 extern "C" char off_141a0d8e8[];
-extern "C" long long hkClass_ctor(void* a, const void* name, void*, int size, void* p0, int f1, void* p1, int f2, void* p2, int one, void* p3, void* p4, int z5, int z6);  // 140ab1660
+extern "C" long long hkClass_ctor(void* a, const void* name, void*, int size, void* p0, int f1, void* enums, int f2, void* members, int one, void* p3, void* p4, int z5, int z6);  // 140ab1660
 
 extern "C" long long sub_1400dfe80() {
     return hkClass_ctor(hkpBridgeAtomsClass, str_hkpBridgeAtoms, 0, 0x18, (void*)0, 0, (void*)0, 0,

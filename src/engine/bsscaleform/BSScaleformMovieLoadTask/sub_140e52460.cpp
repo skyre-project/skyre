@@ -50,7 +50,7 @@ extern "C" char* GFxTextDocView_SetSelection(char* doc, unsigned long long start
 extern "C" bool GFxTextEditorKit_CalcCursorRectOnScreen(char* self, unsigned long long pos, float* rect, unsigned int* line, unsigned int* a5,
                               bool a6, unsigned int* a7);
 extern "C" void GFxTextEditorKit_CopyToClipboard(Struct_140e52460* self, unsigned long long start, unsigned long long end, bool a4);  // 140e51400
-extern "C" unsigned long long GFxTextEditorKit_PasteFromClipboard(Struct_140e52460* self, unsigned long long start, unsigned long long end, bool a4);  // 140e53160
+extern "C" unsigned long long GFxTextEditorKit_PasteFromClipboard(Struct_140e52460* self, unsigned long long start, unsigned long long end, bool useStyled);  // 140e53160
 extern "C" char GFxTextEditorKit_SetCursorPos(char* self, unsigned long long pos, bool notify);  // 140e536d0
 
 extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /* src: GUESS (medium) */,

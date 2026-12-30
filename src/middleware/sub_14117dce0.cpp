@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_14117dce0_a1) == 0xD0, "Struct_14117dce0_a1 layout")
 
 extern "C" void GHeapAllocEngine_VisitSegments(void* a, void* b);  // 141194650
 
-extern "C" void sub_14117dce0(Struct_14117dce0_a1* a1, void* visitor /* src: GUESS (medium) */) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&a1->unk98);
-    GHeapAllocEngine_VisitSegments(a1->pEngine, visitor);
-    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unk98);
+extern "C" void sub_14117dce0(Struct_14117dce0_a1* heap /* src: GUESS (medium) */, void* visitor /* src: GUESS (medium) */) {
+    EnterCriticalSection((LPCRITICAL_SECTION)&heap->unk98);
+    GHeapAllocEngine_VisitSegments(heap->pEngine, visitor);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&heap->unk98);
 }

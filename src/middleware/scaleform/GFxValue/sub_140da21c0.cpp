@@ -21,27 +21,28 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void GASMatrixObject_GetMatrixTwips(char* a, char* b, char* c);  // 140da2a90
 extern "C" long long GASMatrixObject_SetMatrix(char* a, char* b, char* c);  // 140da38b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140da21c0(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 0xF)) {
         GASFnCall_ThisPtrError((char*)fnCall, "Matrix", 0, 0);
         return 0;
     }
     long long result = (long long)fnCall->ThisPtr;
-    char* v3 = (char*)(result - 0x20);
+    char* matrixBase = (char*)(result - 0x20);
     if (!result)
-        v3 = 0;
-    if (v3) {
+        matrixBase = 0;
+    if (matrixBase) {
         if (fnCall->NArgs > 1) {
             char buf[0x18];
-            char* v4 = GASFnCall_Arg((void**)fnCall, 0);
-            float translateX = GASValue_ToNumber((Val*)v4, (char*)fnCall->Env);
+            char* argValue = GASFnCall_Arg((void**)fnCall, 0);
+            float translateX = GASValue_ToNumber((Val*)argValue, (char*)fnCall->Env);
             char* secondArgument = GASFnCall_Arg((void**)fnCall, 1);
             float translateY = GASValue_ToNumber((Val*)secondArgument, (char*)fnCall->Env);
-            GASMatrixObject_GetMatrixTwips(v3, buf, (char*)fnCall->Env);
+            GASMatrixObject_GetMatrixTwips(matrixBase, buf, (char*)fnCall->Env);
             char* environment = (char*)fnCall->Env;
             ((Struct_140da21c0_buf*)buf)->unk08 = ((Struct_140da21c0_buf*)buf)->unk08 + translateX;
             ((Struct_140da21c0_buf*)buf)->unk14 = ((Struct_140da21c0_buf*)buf)->unk14 + translateY;
-            return GASMatrixObject_SetMatrix(v3, environment, buf);
+            return GASMatrixObject_SetMatrix(matrixBase, environment, buf);
         }
     }
     return result;

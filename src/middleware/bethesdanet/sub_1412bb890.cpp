@@ -4,17 +4,17 @@
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" long long sub_1412bb890(long long* a1) {
+extern "C" long long sub_1412bb890(long long* source /* src: GUESS (medium) */) {
     try {
-        if (a1) {
-            long long v = *a1;
+        if (source) {
+            long long v = *source;
             if (v) {
                 if (g_bnet_ModDetails_dtor_pItem) {
                     if (g_bnet_ModDetails_dtor_ptr) ((void (*)(long long))g_bnet_ModDetails_dtor_ptr)(v);
                 }
-                a1[0] = 0;
-                a1[1] = 0;
-                a1[2] = 0;
+                source[0] = 0;
+                source[1] = 0;
+                source[2] = 0;
                 return 0;
             }
         }

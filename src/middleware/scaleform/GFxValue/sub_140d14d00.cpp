@@ -61,6 +61,7 @@ extern "C" void GHashSetBase_add_10440(void** tbl, void* ctx, void** slot, unsig
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d14d00(void** table /* src: GUESS (low) */, void* heapOwner /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (low) */) {
     void* result;
     if (count == 0) {
@@ -85,27 +86,27 @@ extern "C" void* sub_140d14d00(void** table /* src: GUESS (low) */, void* heapOw
             *table = 0;
         }
     } else {
-        unsigned long long v11;
+        unsigned long long bucketCount;
         if (count >= 8) {
-            float v12 = (float)(long long)(count - 1);
+            float logInput = (float)(long long)(count - 1);
             if ((long long)(count - 1) < 0)
-                v12 = v12 + 1.8446744e19f;
-            v11 = 1ULL << (int)(crt_logf(v12) / 0.69314718f + 1.0f);
+                logInput = logInput + 1.8446744e19f;
+            bucketCount = 1ULL << (int)(crt_logf(logInput) / 0.69314718f + 1.0f);
         } else {
-            v11 = 8;
+            bucketCount = 8;
         }
         int tag = 0x143;
         void* mgr = GMemory_pGlobalHeap;
-        Struct_140d14d00_newt* newt = (Struct_140d14d00_newt*)((GMemoryHeap*)mgr)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mgr, heapOwner, (v11 * 9) * 8 + 0x10, &tag);
+        Struct_140d14d00_newt* newt = (Struct_140d14d00_newt*)((GMemoryHeap*)mgr)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mgr, heapOwner, (bucketCount * 9) * 8 + 0x10, &tag);
         newt->unk00 = 0;
-        newt->unk08 = v11 - 1;
-        if (v11) {
+        newt->unk08 = bucketCount - 1;
+        if (bucketCount) {
             unsigned long long k = 0;
             do {
                 k += 9;
                 ((unsigned long long*)newt)[k - 7] = 0xFFFFFFFFFFFFFFFEULL;
-                --v11;
-            } while (v11);
+                --bucketCount;
+            } while (bucketCount);
         }
         if (*table) {
             unsigned long long off = 0;

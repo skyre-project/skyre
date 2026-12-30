@@ -83,11 +83,11 @@ struct ContactEvent {
 extern "C" unsigned int sub_140b7d3b0(
     hkpSimpleConstraintContactMgr* self,
     uint64_t contactPointId /* src: GUESS (medium) */,
-    uint64_t a3,
+    uint64_t collidableB /* src: GUESS (medium) */,
     Struct_140b7d3b0_a4* contactProperties /* src: GUESS (medium) */,
     hkpProcessCollisionOutput* processCollisionOutput,
     uint64_t toiValue /* src: GUESS (medium) */,
-    __m128* a7) {
+    __m128* contactFrame /* src: GUESS (medium) */) {
     hkpSimpleContactConstraintAtom* atom = self->contactConstraintData.atom;
     uint16_t count = atom->numContactPoints;
     if ((int)count + (int)self->reservedContactPoints > (int)atom->maxNumContactPoints - 2) {
@@ -102,14 +102,14 @@ extern "C" unsigned int sub_140b7d3b0(
     __m128* cpOut;
     Struct_140b7d3b0_v28* cpi;
     uint16_t result = hkpSimpleContactConstraintData_allocateContactPoint((uint8_t*)&self->contactConstraintData, (void*)processCollisionOutput->constraintOwner, &cpOut, (uint8_t**)&cpi);
-    cpOut[0] = a7[0];
-    cpOut[1] = a7[1];
+    cpOut[0] = contactFrame[0];
+    cpOut[1] = contactFrame[1];
 
-    hkpEntity* entity = (hkpEntity*)(uint8_t*)self->setContactPointProperties((char*)contactPointId, (char*)a3, 0x2710, (char*)cpi);
+    hkpEntity* entity = (hkpEntity*)(uint8_t*)self->setContactPointProperties((char*)contactPointId, (char*)collidableB, 0x2710, (char*)cpi);
     Struct_140b7d3b0_v20* otherEntity = (Struct_140b7d3b0_v20*)((uintptr_t)((uint8_t*)entity) ^ (uintptr_t)self->constraint.entities[0] ^ (uintptr_t)self->constraint.entities[1]);
 
     __m128 angularVelocity = *(__m128*)&((Struct_140bab130_unk10*)entity)->unk240[0];
-    __m128 contactPosition = *a7;
+    __m128 contactPosition = *contactFrame;
     __m128 shuffled = _mm_shuffle_ps(angularVelocity, angularVelocity, 0xD2);
     __m128 velocityShuffled = _mm_sub_ps(contactPosition, *(__m128*)&((Struct_140bab130_unk10*)entity)->unk1C0[0]);
     __m128 otherLeverArm = _mm_sub_ps(contactPosition, *(__m128*)otherEntity->unk1C0);
@@ -117,12 +117,12 @@ extern "C" unsigned int sub_140b7d3b0(
     __m128 v1_shuf = _mm_shuffle_ps(angularVelocity, angularVelocity, 0xC9);
 
     ContactEvent ev;
-    ev.f08 = a3;
+    ev.f08 = collidableB;
     ev.f10 = 1;
 
     __m128 crossPart = _mm_shuffle_ps(velocityShuffled, velocityShuffled, 0xC9);
     __m128 product = _mm_mul_ps(_mm_shuffle_ps(velocityShuffled, velocityShuffled, 0xD2), v1_shuf);
-    ev.f20 = a7;
+    ev.f20 = contactFrame;
     crossPart = _mm_mul_ps(crossPart, shuffled);
     ev.f40 = (uint8_t*)self;
 
@@ -138,7 +138,7 @@ extern "C" unsigned int sub_140b7d3b0(
     ev.f58 = result;
     v4_b = _mm_add_ps(v4_b, *(__m128*)otherEntity->unk230);
     product = _mm_sub_ps(product, v4_b);
-    product = _mm_mul_ps(product, a7[1]);
+    product = _mm_mul_ps(product, contactFrame[1]);
 
     *(uint32_t*)cpi = 0;
     cpi->unk08 = 0;
@@ -182,7 +182,7 @@ extern "C" unsigned int sub_140b7d3b0(
         float m1 = otherEntity->unk22C;
         cpi->unk00 = ((1.0f / ((m1 + m0) + 1.0e-10f)) * -0.2f) * projectedVelocity;
         cpi->unk04 = 0;
-        cpi->unk18 = a7[1].m128_u32[3];
+        cpi->unk18 = contactFrame[1].m128_u32[3];
     }
 
     return result;

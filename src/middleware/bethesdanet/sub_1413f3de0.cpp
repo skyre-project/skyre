@@ -15,10 +15,10 @@ extern "C" void FixedString_WarnUnless_720d0(void* self, unsigned char f, const 
 extern "C" void FixedString_Append_71270(void* self, const void* p, unsigned long long n);  // 141271270
 extern "C" void crt_memcpy_s_06000(void* dst, unsigned long long n, const void* src, unsigned long long n2);  // 141406000
 
-extern "C" long long sub_1413f3de0(unsigned char* a1, long long textLength /* src: GUESS (medium) */, Struct_1413f3de0_a3* object /* src: GUESS (low) */) {
-    unsigned char* textEnd = a1 + textLength;
-    unsigned char* cursor = a1;
-    if (a1 == textEnd)
+extern "C" long long sub_1413f3de0(unsigned char* text /* src: GUESS (medium) */, long long textLength /* src: GUESS (medium) */, Struct_1413f3de0_a3* object /* src: GUESS (low) */) {
+    unsigned char* textEnd = text + textLength;
+    unsigned char* cursor = text;
+    if (text == textEnd)
         return textLength;
     for (;;) {
         if (*cursor != 0x5C || (unsigned long long)(textEnd - cursor) < 6 || cursor[1] != 0x75) {

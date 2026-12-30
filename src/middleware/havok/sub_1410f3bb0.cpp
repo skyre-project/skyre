@@ -7,9 +7,10 @@ extern "C" float sub_1410f3da0(void* self, __m128* v);
 extern "C" float hkgpConvexHull_getMinimumDistanceFromPlane(void* self, __m128* v);  // 1410f3d30
 
 struct Opaque_1410f3bb0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_1410f3bb0(Opaque_1410f3bb0_a1* self, float* direction /* src: GUESS (medium) */) {
-    __m128 v6 = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_load_ss(direction), _mm_load_ss(direction + 2)),
+    __m128 dirVec = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_load_ss(direction), _mm_load_ss(direction + 2)),
                                 _mm_unpacklo_ps(_mm_load_ss(direction + 1), _mm_setzero_ps()));
-    float r = sub_1410f3da0(self, &v6);
-    return r - hkgpConvexHull_getMinimumDistanceFromPlane(self, &v6);
+    float r = sub_1410f3da0(self, &dirVec);
+    return r - hkgpConvexHull_getMinimumDistanceFromPlane(self, &dirVec);
 }

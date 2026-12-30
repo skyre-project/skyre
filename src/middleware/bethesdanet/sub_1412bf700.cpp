@@ -65,6 +65,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned lo
 extern "C" void* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(void* mem, void* a, void* b, void* c, void* d);  // 1412c1750
 extern "C" void BSPlatform_BNet_ContentQuery_AddRequest(void* obj, unsigned long long v);  // 1412c1180
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GUESS (medium) */, Struct_1412bf700_a2* searchText /* src: GUESS (medium) */, Struct_1412bf700_a3* callback /* src: GUESS (medium) */) {
     // splitlocal_fix: retail stack record rsp+0x58..0x98 {v19 +0x0, v20 +0x38} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v19[0x8 + 0x40];
@@ -85,9 +86,9 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
     slf_v15_t1& queryBlock = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x18);
     static_assert(sizeof(slf_v15_t1) <= 0x8, "splitlocal_fix: v18 overruns its retail slot");
     unk10 = 0;
-    const char* v25 = 0;
+    const char* queryName = 0;
     Struct_1412bf700_v9* refCountObj = 0;
-    Struct_1412bf700_v10* v10 = 0;
+    Struct_1412bf700_v10* queryState = 0;
     queryBlock = 0;
     unsigned long long unk58 = 0xFFFFFFFFFFFFFFFFull;
     unsigned long long paramsStorage[14];
@@ -101,16 +102,16 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
             if (unk38)
                 copy = (char*)(*(void* (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
             *(unsigned*)&functionRef = 0;
-            v25 = str_BundleListSearch;
+            queryName = str_BundleListSearch;
             unk10 = searchText->unk10;
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             queryBlock = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0xB0, 0, 0);
             if (queryBlock)
-                refCountObj = (Struct_1412bf700_v9*)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(queryBlock, buffer, &functionRef, &unk10, &v25);
+                refCountObj = (Struct_1412bf700_v9*)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(queryBlock, buffer, &functionRef, &unk10, &queryName);
             else
                 refCountObj = 0;
-            v10 = (Struct_1412bf700_v10*)&refCountObj->unk10;
+            queryState = (Struct_1412bf700_v10*)&refCountObj->unk10;
             if (copy) {
                 (*(void (**)(void*, bool))(*(char**)copy + 0x20))(copy, copy != buffer);
                 copy = 0;
@@ -118,13 +119,13 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
             if (refCountObj)
                 _InterlockedIncrement((volatile long*)&refCountObj->unk08);
             paramsStorage[0] = (unsigned long long)std_Func_impl_no_alloc_lambda_0c648407e70a9229a1b3ce9d97bcca04_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-            paramsStorage[1] = (unsigned long long)v10;
+            paramsStorage[1] = (unsigned long long)queryState;
             paramsStorage[2] = (unsigned long long)refCountObj;
             paramsStorage[7] = (unsigned long long)paramsStorage;
             unsigned long long requestId =
                 (*(unsigned long long (**)(void*, void*, void*))(*(char**)platform + 0x60))(platform, searchText, paramsStorage);
-            BSPlatform_BNet_ContentQuery_AddRequest(v10, requestId);
-            unk58 = v10->unk58;
+            BSPlatform_BNet_ContentQuery_AddRequest(queryState, requestId);
+            unk58 = queryState->unk58;
             if (refCountObj) {
                 if (_InterlockedExchangeAdd((volatile long*)&refCountObj->unk08, -1) == 1) {
                     (*(void (**)(void*))(refCountObj->unk00))(refCountObj);

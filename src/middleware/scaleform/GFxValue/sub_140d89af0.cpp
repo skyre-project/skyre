@@ -97,8 +97,9 @@ extern "C" void GFxTextDocView_SetTextFormat(char* self, void* a2, unsigned long
 extern "C" unsigned long long GFxTextEditorKit_GetCursorPos(char* a);  // 140e51d30
 extern "C" char GFxTextEditorKit_SetCursorPos(char* self, unsigned long long cursor, bool notify);  // 140e536d0
 
-extern "C" void sub_140d89af0(GASFnCall* a1) {
-    void* obj = (void*)(*(int64_t*)&a1->ThisPtr);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d89af0(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    void* obj = (void*)(*(int64_t*)&fnCall->ThisPtr);
     if (!obj)
         return;
 
@@ -106,27 +107,27 @@ extern "C" void sub_140d89af0(GASFnCall* a1) {
     if (type != 4)
         return;
 
-    char* raw = (char*)(*(int64_t*)&a1->ThisPtr);
+    char* raw = (char*)(*(int64_t*)&fnCall->ThisPtr);
     Struct_140d89af0_tf* tf = (Struct_140d89af0_tf*)(raw ? (raw - 0x98) : nullptr);
 
     void** pLock = (void**)tf->unk170;
     if (pLock && *pLock)
         return;
 
-    if (a1->NArgs < 3)
+    if (fnCall->NArgs < 3)
         return;
 
-    char* arg0 = GASFnCall_Arg((char*)a1, 0);
-    double dStart = GASValue_ToNumber((Val*)arg0, (char*)(*(void**)&a1->Env));
+    char* startArgument = GASFnCall_Arg((char*)fnCall, 0);
+    double dStart = GASValue_ToNumber((Val*)startArgument, (char*)(*(void**)&fnCall->Env));
 
-    char* arg1 = GASFnCall_Arg((char*)a1, 1);
-    double dEnd = GASValue_ToNumber((Val*)arg1, (char*)(*(void**)&a1->Env));
+    char* endArgument = GASFnCall_Arg((char*)fnCall, 1);
+    double dEnd = GASValue_ToNumber((Val*)endArgument, (char*)(*(void**)&fnCall->Env));
 
-    long long env = (long long)(*(void**)&a1->Env);
-    char* arg2 = GASFnCall_Arg((char*)a1, 2);
+    long long env = (long long)(*(void**)&fnCall->Env);
+    char* replaceArgument = GASFnCall_Arg((char*)fnCall, 2);
 
     long long strHolder;
-    GASValue_ToStringImpl(arg2, &strHolder, env, -1, 0);
+    GASValue_ToStringImpl(replaceArgument, &strHolder, env, -1, 0);
     unsigned int repLen = GASString_GetLength(&strHolder);
 
     long long startIdx64 = dStart;

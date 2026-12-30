@@ -34,12 +34,13 @@ extern "C" float DAT_141b5bdb0;
 extern "C" char DAT_141a98f70[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" float sub_141151b70(hkgpMesh__CollideShapeTriangle* self /* src: GUESS (medium) */, Struct_141151b70_a2* a2) {
-    __m128* unk20 = (__m128*)a2->unk20;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float sub_141151b70(hkgpMesh__CollideShapeTriangle* self /* src: GUESS (medium) */, Struct_141151b70_a2* query /* src: GUESS (medium) */) {
+    __m128* unk20 = (__m128*)query->unk20;
     __m128 planeNormal = unk20[4];
     __m128 negatedNormal = _mm_xor_ps(unk20[4], *(__m128*)kMask_AllS);
-    __m128 v4 = _mm_xor_ps(_mm_load_ss(&self->unk08), *(__m128*)kMask_AllS_copy3);
-    float planeScale = _mm_cvtss_f32(v4);
+    __m128 negatedDist = _mm_xor_ps(_mm_load_ss(&self->unk08), *(__m128*)kMask_AllS_copy3);
+    float planeScale = _mm_cvtss_f32(negatedDist);
     float clampedScale = (planeScale >= kFloat_1em6_copy2) ? planeScale : *(float*)&(*(unsigned*)& planeScale = 0x358637BDu);
     float splatScale = _mm_cvtss_f32(_mm_shuffle_ps(_mm_set_ss(clampedScale), _mm_set_ss(clampedScale), 0));
     __m128 supportPoint;

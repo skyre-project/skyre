@@ -12,18 +12,19 @@ extern "C" void sub_140ab31b0(char* a, char* b);
 extern "C" char DAT_1419bf620[];
 
 struct Opaque_140ab2b50_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ab2b50(Opaque_140ab2b50_a1* object /* src: GUESS (low) */, int id, void* context) {
     if (id < 0) {
         hkOstream_write_char_const((char*)context, str_NoStackTrace);
         return;
     }
-    char* v7 = hkStackTracer_getSharedInstance();
-    if (v7)
-        hkReferencedObject_AddReference(v7);
-    hkReferencedObject_RemoveReference((RefObj*)v7);
+    char* tracer = hkStackTracer_getSharedInstance();
+    if (tracer)
+        hkReferencedObject_AddReference(tracer);
+    hkReferencedObject_RemoveReference((RefObj*)tracer);
     char buf[128];
     int numtrace = hkStackTracer_CallTree_getCallStack_b29c0(object, id, buf, 0x10);
-    hkStackTracer_dumpStackTrace(v7, buf, numtrace, (void*)sub_140ab31b0, context);
-    if (v7)
-        hkReferencedObject_RemoveReference((RefObj*)v7);
+    hkStackTracer_dumpStackTrace(tracer, buf, numtrace, (void*)sub_140ab31b0, context);
+    if (tracer)
+        hkReferencedObject_RemoveReference((RefObj*)tracer);
 }

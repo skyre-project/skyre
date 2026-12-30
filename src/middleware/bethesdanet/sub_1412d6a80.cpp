@@ -3,14 +3,14 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_143356368[];
 extern "C" void* DAT_143356370;
-extern "C" void* sub_1412d6a80(void* a1) {
+extern "C" void* sub_1412d6a80(void* self /* src: GUESS (high) */) {
     void* result;
-    if (a1) {
-        result = (*(void* (**)(void*, unsigned int))(*(char**)a1))(a1, 0u);
+    if (self) {
+        result = (*(void* (**)(void*, unsigned int))(*(char**)self))(self, 0u);
         if (*(void**)g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                return ((void* (*)(void*))result)(a1);
+                return ((void* (*)(void*))result)(self);
         }
     }
     return result;

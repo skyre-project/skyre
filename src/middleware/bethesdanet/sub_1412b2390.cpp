@@ -39,42 +39,43 @@ extern "C" void sub_1412b3770(void* a, void* b);
 extern "C" void std_function_Reset_move_b4000(void* a, void* b);  // 1412b4000
 extern "C" void OwnedBuffer_assign(void* a, void* b);  // 1412b3700
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412b2390(void* object /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
-    Struct_1412b2390_p1* p1 = (Struct_1412b2390_p1*)object;
-    Struct_1412b2390_p2* p2 = (Struct_1412b2390_p2*)other;
+    Struct_1412b2390_p1* destBlock = (Struct_1412b2390_p1*)object;
+    Struct_1412b2390_p2* srcBlock = (Struct_1412b2390_p2*)other;
     if (object != other) {
         sub_1412b3770(object, other);
-        if ((char*)&p1->unk48 != (char*)&p2->unk48) {
-            void* unk80 = p1->unk80;
+        if ((char*)&destBlock->unk48 != (char*)&srcBlock->unk48) {
+            void* unk80 = destBlock->unk80;
             if (unk80) {
-                bool b = unk80 != (void*)&p1->unk48;
+                bool b = unk80 != (void*)&destBlock->unk48;
                 (*(void (**)(void*, bool))(*(char**)unk80 + 0x20))(unk80, b);
-                p1->unk80 = 0;
+                destBlock->unk80 = 0;
             }
-            std_function_Reset_move_b4000(&p1->unk48, &p2->unk48);
+            std_function_Reset_move_b4000(&destBlock->unk48, &srcBlock->unk48);
         }
-        if ((char*)&p1->unk88 != (char*)&p2->unk88) {
-            void* unk88 = p2->unk88;
-            p2->unk88 = 0;
-            void* function = p1->unk88;
-            p1->unk88 = unk88;
+        if ((char*)&destBlock->unk88 != (char*)&srcBlock->unk88) {
+            void* unk88 = srcBlock->unk88;
+            srcBlock->unk88 = 0;
+            void* function = destBlock->unk88;
+            destBlock->unk88 = unk88;
             if (function)
                 (*(void (**)(void*, int))(*(char**)function))(function, 1);
         }
-        p1->unk90 = p2->unk90;
-        p2->unk90 = 0;
-        OwnedBuffer_assign(&p1->unk98, &p2->unk98);
-        p1->unkA0 = p2->unkA0;
-        p2->unkA0 = 0;
-        void* t = p2->unkA8;
-        p1->unkA8 = t;
-        p2->unkA8 = 0;
-        t = p2->unkB0;
-        p1->unkB0 = t;
-        p2->unkB0 = 0;
-        t = p2->unkB8;
-        p1->unkB8 = t;
-        p2->unkB8 = 0;
+        destBlock->unk90 = srcBlock->unk90;
+        srcBlock->unk90 = 0;
+        OwnedBuffer_assign(&destBlock->unk98, &srcBlock->unk98);
+        destBlock->unkA0 = srcBlock->unkA0;
+        srcBlock->unkA0 = 0;
+        void* t = srcBlock->unkA8;
+        destBlock->unkA8 = t;
+        srcBlock->unkA8 = 0;
+        t = srcBlock->unkB0;
+        destBlock->unkB0 = t;
+        srcBlock->unkB0 = 0;
+        t = srcBlock->unkB8;
+        destBlock->unkB8 = t;
+        srcBlock->unkB8 = 0;
     }
     return object;
 }

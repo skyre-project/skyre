@@ -15,16 +15,16 @@ static_assert(sizeof(Struct_1402f8470_a1) == 0x28, "Struct_1402f8470_a1 layout")
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1402f8470(Struct_1402f8470_a1* a1) {
+extern "C" void sub_1402f8470(Struct_1402f8470_a1* array /* src: GUESS (medium) */) {
     try {
-        a1->unk20 = 0;
-        int v = a1->unk24;
+        array->unk20 = 0;
+        int v = array->unk24;
         if (v >= 0) {
             unsigned int n = (unsigned int)(v & 0x3fffffff) * 8u;
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk18, n);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(array->unk18, n);
         }
-        a1->unk18 = 0;
-        a1->unk24 = 0x80000000u;
+        array->unk18 = 0;
+        array->unk24 = 0x80000000u;
     } catch (...) {
         throw;
     }

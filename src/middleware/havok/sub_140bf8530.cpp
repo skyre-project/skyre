@@ -80,39 +80,40 @@ extern "C" void* crt_memset(void* dst, int c, size_t n);  // 1415a97f8
 extern "C" unsigned int DAT_14326fbc8;
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* a1, Struct_140bf8530_cinfo* cinfo /* name src: FO4_PDB */) {
-    hkCriticalSection_ctor(a1, 0);
-    a1->unk40 = cinfo->unk20;
-    hkJobQueueHwSetup_ctor(&a1->unk78);
-    a1->unk41C = 0x80000000;
-    a1->unk410 = 0;
-    a1->unk418 = 0;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* self /* src: GUESS (high) */, Struct_140bf8530_cinfo* cinfo /* name src: FO4_PDB */) {
+    hkCriticalSection_ctor(self, 0);
+    self->unk40 = cinfo->unk20;
+    hkJobQueueHwSetup_ctor(&self->unk78);
+    self->unk41C = 0x80000000;
+    self->unk410 = 0;
+    self->unk418 = 0;
     TlsSetValue(hkThreadNumber, nullptr);
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tv->heap;
-    Struct_140bf8530_v6* v6 = (Struct_140bf8530_v6*)mm->blockAlloc(0x2B0);
-    if (v6) {
-        crt_memset(v6, 0, 0x2B0);
-        char* v8 = (char*)&v6->unk40;
+    Struct_140bf8530_v6* queueData = (Struct_140bf8530_v6*)mm->blockAlloc(0x2B0);
+    if (queueData) {
+        crt_memset(queueData, 0, 0x2B0);
+        char* entry = (char*)&queueData->unk40;
         int n = 0x1A;
         do {
-            sub_140bf9ff0(v8);
-            v8 += 0x18;
+            sub_140bf9ff0(entry);
+            entry += 0x18;
             --n;
         } while (n);
     } else {
-        v6 = nullptr;
+        queueData = nullptr;
     }
-    a1->unk28 = v6;
-    a1->unk98 = 0;
-    ((char*)v6)[0x34] = 0;
-    ((Struct_140bf8530_unk28*)a1->unk28)->unk30 = 0;
-    hkJobQueueHwSetup_assign(&a1->unk78, cinfo);
-    ((Struct_140bf8530_unk28*)a1->unk28)->unk2C = 0;
-    if (a1->unk40 > 0) {
+    self->unk28 = queueData;
+    self->unk98 = 0;
+    ((char*)queueData)[0x34] = 0;
+    ((Struct_140bf8530_unk28*)self->unk28)->unk30 = 0;
+    hkJobQueueHwSetup_assign(&self->unk78, cinfo);
+    ((Struct_140bf8530_unk28*)self->unk28)->unk2C = 0;
+    if (self->unk40 > 0) {
         int idx = 0;
         long long r9 = 0;
-        Struct_140bf8530_p* p = (Struct_140bf8530_p*)((Struct_140bf8530_a1*)a1)->unk168;
+        Struct_140bf8530_p* p = (Struct_140bf8530_p*)((Struct_140bf8530_a1*)self)->unk168;
         do {
             p->unk08 = 0;
             r9 += 2;
@@ -120,22 +121,22 @@ extern "C" Struct_140bf8530* sub_140bf8530(Struct_140bf8530* a1, Struct_140bf853
             p->unk10 = (void*)ReturnZero_f9fd0;
             p->unk18 = (void*)Return1_f9fe0;
             ++p;
-            *(unsigned short*)(r9 + (char*)a1->unk28 - 2) = 0;
-            Struct_140bf8530_q* q = (Struct_140bf8530_q*)a1->unk28;
+            *(unsigned short*)(r9 + (char*)self->unk28 - 2) = 0;
+            Struct_140bf8530_q* q = (Struct_140bf8530_q*)self->unk28;
             unsigned int v = q->unk2C | (1u << idx);
             idx = (int)(unsigned int)(idx + 1);
             q->unk2C = v;
-        } while (idx < a1->unk40);
+        } while (idx < self->unk40);
     }
-    a1->unkC8 = 0;
-    a1->unk30 = (void*)defaultPopDispatchFunc;
-    a1->unk408 = 0;
-    a1->unk38 = (void*)defaultFinishDispatchFunc;
-    a1->unkA0 = 0;
-    a1->unkA8 = 0;
-    a1->unkB0 = 0;
-    a1->unkB8 = 0;
-    a1->unkC0 = 0;
-    hkJobQueue_initQueueMapping(a1);
-    return a1;
+    self->unkC8 = 0;
+    self->unk30 = (void*)defaultPopDispatchFunc;
+    self->unk408 = 0;
+    self->unk38 = (void*)defaultFinishDispatchFunc;
+    self->unkA0 = 0;
+    self->unkA8 = 0;
+    self->unkB0 = 0;
+    self->unkB8 = 0;
+    self->unkC0 = 0;
+    hkJobQueue_initQueueMapping(self);
+    return self;
 }

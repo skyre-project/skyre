@@ -89,7 +89,7 @@ extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRe
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
@@ -123,107 +123,107 @@ __forceinline void ReleaseRef(char* p) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* src /* src: GUESS (medium) */, Struct_140dacb80_a2* a2) {
+extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* src /* src: GUESS (medium) */, Struct_140dacb80_a2* environment /* src: GUESS (low) */) {
     EnvCtx ctx;
-    ctx.env = (char*)a2;
+    ctx.env = (char*)environment;
     ctx.flags = 8;
 
-    void* heap = a2->pHeap;
-    void** v5 = (void**)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x70, 0);
-    if (v5) {
-        GASCFunctionObject_ctor_16080(v5, (void**)&ctx, (void*)&GASBitmapDataCtorFunction_GlobalCtor);
-        v5[0] = vtbl_141a32550;
-        v5[4] = vtbl_141a325d8;
-        GASNameFunction_AddConstMembers(v5 + 4, (long long*)&ctx, (long long*)vtbl_141a32220, 7);
+    void* heap = environment->pHeap;
+    void** ctorObject = (void**)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x70, 0);
+    if (ctorObject) {
+        GASCFunctionObject_ctor_16080(ctorObject, (void**)&ctx, (void*)&GASBitmapDataCtorFunction_GlobalCtor);
+        ctorObject[0] = vtbl_141a32550;
+        ctorObject[4] = vtbl_141a325d8;
+        GASNameFunction_AddConstMembers(ctorObject + 4, (long long*)&ctx, (long long*)vtbl_141a32220, 7);
     } else {
-        v5 = nullptr;
+        ctorObject = nullptr;
     }
 
     src->Flags = 0;
-    *(void**)&src->Function = v5;
+    *(void**)&src->Function = ctorObject;
     src->LocalFrame = nullptr;
 
-    void* heap2 = a2->pHeap;
-    Struct_140dacb80_v7* v7 = (Struct_140dacb80_v7*)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap2 + 0x50))(heap2, 0xB8, 0);
-    void* v21[4];
-    int v22;
-    char* v23;
+    void* heap2 = environment->pHeap;
+    Struct_140dacb80_v7* bitmapProto = (Struct_140dacb80_v7*)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap2 + 0x50))(heap2, 0xB8, 0);
+    void* keyValues[4];
+    int keyCode;
+    char* protoRef;
 
-    if (v7) {
-        char* prototype = (char*)GASGlobalContext_GetPrototype((char*)a2, 1);
-        GASObject_ctor_10ff0((Obj*)v7, (void**)&ctx);
-        v7->__vftable = vtbl_141a32270;
-        v7->objectInterfaceVtable = vtbl_141a322b8;
-        v7->unk68 = nullptr;
-        v7->unk70 = nullptr;
+    if (bitmapProto) {
+        char* prototype = (char*)GASGlobalContext_GetPrototype((char*)environment, 1);
+        GASObject_ctor_10ff0((Obj*)bitmapProto, (void**)&ctx);
+        bitmapProto->__vftable = vtbl_141a32270;
+        bitmapProto->objectInterfaceVtable = vtbl_141a322b8;
+        bitmapProto->unk68 = nullptr;
+        bitmapProto->unk70 = nullptr;
 
-        if (!v7->pProto) {
-            char* vt = (char*)v7->objectInterfaceVtable;
-            *(unsigned char*)&v22 = 3;
-            *(unsigned char*)v21 = 0xA;
+        if (!bitmapProto->pProto) {
+            char* vt = (char*)bitmapProto->objectInterfaceVtable;
+            *(unsigned char*)&keyCode = 3;
+            *(unsigned char*)keyValues = 0xA;
             (*(void(__fastcall**)(char*, EnvCtx*, char*, void**, int*))(vt + 0x50))(
-                (char*)&v7->objectInterfaceVtable,
+                (char*)&bitmapProto->objectInterfaceVtable,
                 &ctx,
                 ctx.env + 0x280,
-                v21,
-                &v22);
-            GASValue_dtor((char*)v21);
+                keyValues,
+                &keyCode);
+            GASValue_dtor((char*)keyValues);
         }
 
         AddRef(prototype);
-        ReleaseRef((char*)v7->pProto);
-        v7->pProto = prototype;
+        ReleaseRef((char*)bitmapProto->pProto);
+        bitmapProto->pProto = prototype;
 
-        v7->unk90 = 0;
-        v7->unk80 = nullptr;
-        v7->unk88 = nullptr;
-        v7->unkA8 = 0;
-        v7->unk98 = nullptr;
-        v7->unkA0 = nullptr;
-        v7->unkB0 = nullptr;
-        v7->__vftable = vtbl_141a32360;
-        v7->objectInterfaceVtable = vtbl_141a323a8;
-        v7->unk78 = vtbl_141a32450;
-        GASObject_SetConstMemberRaw((char*)&v7->unk78, (char*)v7, (long long**)&ctx, src);
+        bitmapProto->unk90 = 0;
+        bitmapProto->unk80 = nullptr;
+        bitmapProto->unk88 = nullptr;
+        bitmapProto->unkA8 = 0;
+        bitmapProto->unk98 = nullptr;
+        bitmapProto->unkA0 = nullptr;
+        bitmapProto->unkB0 = nullptr;
+        bitmapProto->__vftable = vtbl_141a32360;
+        bitmapProto->objectInterfaceVtable = vtbl_141a323a8;
+        bitmapProto->unk78 = vtbl_141a32450;
+        GASObject_SetConstMemberRaw((char*)&bitmapProto->unk78, (char*)bitmapProto, (long long**)&ctx, src);
 
-        *(unsigned char*)&v23 = 1;
-        v7->__vftable = vtbl_141a32458;
-        v7->objectInterfaceVtable = vtbl_141a324a0;
-        v7->unk78 = vtbl_141a32548;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)&v7->unk78, (long long)v7, (long long*)&ctx, (long long*)vtbl_141a32240, (unsigned long long)&v23);
+        *(unsigned char*)&protoRef = 1;
+        bitmapProto->__vftable = vtbl_141a32458;
+        bitmapProto->objectInterfaceVtable = vtbl_141a324a0;
+        bitmapProto->unk78 = vtbl_141a32548;
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)&bitmapProto->unk78, (long long)bitmapProto, (long long*)&ctx, (long long*)vtbl_141a32240, (unsigned long long)&protoRef);
 
-        AddRef((char*)v7);
+        AddRef((char*)bitmapProto);
     } else {
-        v7 = nullptr;
+        bitmapProto = nullptr;
     }
 
-    v23 = (char*)v7;
-    v22 = 0x1E;
-    v21[0] = &v22;
-    v21[1] = &v23;
+    protoRef = (char*)bitmapProto;
+    keyCode = 0x1E;
+    keyValues[0] = &keyCode;
+    keyValues[1] = &protoRef;
 
-    const unsigned char* kb = (const unsigned char*)&v22;
+    const unsigned char* kb = (const unsigned char*)&keyCode;
     unsigned long long h = 5381;
     h = (h * 0x1003Full) + kb[3];
     h = (h * 0x1003Full) + kb[2];
     h = (h * 0x1003Full) + kb[1];
     h = (h * 0x1003Full) + kb[0];
 
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&a2->unk500, &a2->unk500, v21, h);
-    ReleaseRef(v23);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&environment->unk500, &environment->unk500, keyValues, h);
+    ReleaseRef(protoRef);
 
-    Struct_140dacb80_obj540* obj540 = (Struct_140dacb80_obj540*)a2->FlashDisplayPackage;
-    *(unsigned char*)&v22 = 0;
+    Struct_140dacb80_obj540* obj540 = (Struct_140dacb80_obj540*)environment->FlashDisplayPackage;
+    *(unsigned char*)&keyCode = 0;
     char* vt540 = obj540->unk20;
-    unsigned char* res = GASValue_ctor_0baa0((unsigned char*)v21, src);
+    unsigned char* res = GASValue_ctor_0baa0((unsigned char*)keyValues, src);
     (*(void(__fastcall**)(char*, EnvCtx*, char*, unsigned char*, int*))(vt540 + 0x50))(
-        a2->FlashDisplayPackage + 0x20,
+        environment->FlashDisplayPackage + 0x20,
         &ctx,
-        (char*)&a2->unk100,
+        (char*)&environment->unk100,
         res,
-        &v22);
-    GASValue_dtor((char*)v21);
+        &keyCode);
+    GASValue_dtor((char*)keyValues);
 
-    ReleaseRef((char*)v7);
+    ReleaseRef((char*)bitmapProto);
     return src;
 }

@@ -21,9 +21,9 @@ struct alignas(16) Cmd {
 };
 }
 
-extern "C" void sub_141104ab0(__int64 display /* src: GUESS (medium) */, int variableId /* src: GUESS (medium) */, __m128i* a3, char variableType /* src: GUESS (medium) */) {
+extern "C" void sub_141104ab0(__int64 display /* src: GUESS (medium) */, int variableId /* src: GUESS (medium) */, __m128i* quadIn /* src: GUESS (medium) */, char variableType /* src: GUESS (medium) */) {
     Cmd c;
-    __m128i quadValue = *a3;
+    __m128i quadValue = *quadIn;
     c.a2 = variableId;
     c.vt = (void**)hkbSetWordVariableCommand_vftable;
     c.body = quadValue;

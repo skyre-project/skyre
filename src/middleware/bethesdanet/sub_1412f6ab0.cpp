@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void bnet_SharedOperation_GetUser(void* a, void* out);  // 141305700
-extern "C" void bnet_StartSessionRequest_f5e40(void* a, long long z, void* obj, void* ctx, long long ticks, void* a3);  // 1412f5e40
+extern "C" void bnet_StartSessionRequest_f5e40(void* a, long long z, void* obj, void* ctx, long long ticks, void* callback);  // 1412f5e40
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void* DAT_143356368;
@@ -47,7 +47,7 @@ struct SPGuard {
 };
 }
 
-extern "C" long long sub_1412f6ab0(long long a1, long long a2, void* a3) {
+extern "C" long long sub_1412f6ab0(long long self /* src: GUESS (medium) */, long long a2, void* callback /* src: GUESS (medium) */) {
     Frame f;
     SPGuard g = {&f};
     f.state = 0;
@@ -60,10 +60,10 @@ extern "C" long long sub_1412f6ab0(long long a1, long long a2, void* a3) {
     c.v16 = 0;
     c.v14 = 1;
     long long ticks = crt_Xtime_get_ticks();
-    bnet_StartSessionRequest_f5e40((void*)a1, 0, (void*)obj, &c, ticks, a3);
+    bnet_StartSessionRequest_f5e40((void*)self, 0, (void*)obj, &c, ticks, callback);
     f.state = 2;
     if (c.v15 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
         ((void (*)(long long))g_bnet_ModDetails_dtor_ptr)(c.v15);
-    long long r = a1;
+    long long r = self;
     return r;
 }

@@ -5,13 +5,13 @@
 extern "C" char DAT_1419bf040[];
 extern "C" __declspec(dllimport) void* __acrt_iob_func(unsigned int);
 
-extern "C" hkStdioStreamWriter* sub_140aad0b0(hkStdioStreamWriter* p, int a2) {
+extern "C" hkStdioStreamWriter* sub_140aad0b0(hkStdioStreamWriter* p, int streamId /* src: GUESS (medium) */) {
     p->memSizeAndFlags = 0xFFFF;
     unsigned int v = 1;
     p->referenceCount = 1;
     *(void**)p = hkStdioStreamWriter_vftable;
     p->owned = 0;
-    if (a2 == 2)
+    if (streamId == 2)
         v = 2;
     p->handle = __acrt_iob_func(v);
     return p;

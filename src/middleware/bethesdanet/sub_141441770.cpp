@@ -123,8 +123,9 @@ struct CatalogParams {
 };
 }
 
-extern "C" char* sub_141441770(Struct_141441770_a1* self, long long* a2, CatalogParams* object /* src: GUESS (low) */, bool includeDetails /* src: GUESS (medium) */, uint64_t* a5) {
-    SpGuard sp_guard{a2};
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_141441770(Struct_141441770_a1* self, long long* session /* src: GUESS (medium) */, CatalogParams* object /* src: GUESS (low) */, bool includeDetails /* src: GUESS (medium) */, uint64_t* body /* src: GUESS (medium) */) {
+    SpGuard sp_guard{session};
     char idStorage[48];
     char timeStorage[48];
     char rowStorage[48];
@@ -136,16 +137,16 @@ extern "C" char* sub_141441770(Struct_141441770_a1* self, long long* a2, Catalog
         url = (uint64_t*)bnet_Url_ctor((char*)&urlBuilder, str_catalogCatalogContents);
 
         char* catalog_external_id;
-        const char* v11;
+        const char* paramName;
         if (object->catalog_id) {
             catalog_external_id = FixedString_ctor_55310(idStorage, "%u", object->catalog_id) + 0x10;
-            v11 = "catalog_id";
-            bnet_Url_AppendParameter(&urlBuilder, (void*)v11, catalog_external_id);
+            paramName = "catalog_id";
+            bnet_Url_AppendParameter(&urlBuilder, (void*)paramName, catalog_external_id);
         } else {
             catalog_external_id = object->catalog_external_id;
             if (catalog_external_id) {
-                v11 = "catalog_external_id";
-                bnet_Url_AppendParameter(&urlBuilder, (void*)v11, catalog_external_id);
+                paramName = "catalog_external_id";
+                bnet_Url_AppendParameter(&urlBuilder, (void*)paramName, catalog_external_id);
             }
         }
 
@@ -172,49 +173,49 @@ extern "C" char* sub_141441770(Struct_141441770_a1* self, long long* a2, Catalog
             bnet_Url_AppendParameter(&urlBuilder, "stop_row", &countText->unk10);
         }
 
-        void* v18 = (void*)url[0];
+        void* urlText = (void*)url[0];
         if (url[2] == url[0]) {
-            v18 = url + 4;
+            urlText = url + 4;
         }
-        bnet_Request_ctor_d39a0(self, 0x13, v18, 0, 0, 0);
+        bnet_Request_ctor_d39a0(self, 0x13, urlText, 0, 0, 0);
         self->unk00 = vtbl_141b18628;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
-        self->unk23028 = a5[0];
-        self->unk23030 = a5[1];
-        a5[0] = 0;
-        a5[1] = 0;
+        self->unk23028 = body[0];
+        self->unk23030 = body[1];
+        body[0] = 0;
+        body[1] = 0;
         self->unk23038 = 0;
         bnet_Request_AddAgentHeader_423e0((char*)self);
-        void* v24 = L"application/json";
-        bnet_Request_AddHeader_49740((char*)self, L"Accept", &v24);
+        void* jsonType = L"application/json";
+        bnet_Request_AddHeader_49740((char*)self, L"Accept", &jsonType);
     }
 
     self->unk00 = vtbl_141b186b0;
-    self->unk23040 = bnet_User_GetLanguage_Locked((char*)a2[0]);
+    self->unk23040 = bnet_User_GetLanguage_Locked((char*)session[0]);
     _mm_storeu_ps((float*)&self->unk23048, _mm_loadu_ps((const float*)&object->start_row));
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070(self);
 
     long long copy[2] = {0, 0};
-    long long controlBlock = a2[1];
+    long long controlBlock = session[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a2[1];
+        controlBlock = session[1];
     }
-    copy[0] = a2[0];
+    copy[0] = session[0];
     copy[1] = controlBlock;
     AddLanguageHeader(self, copy);
 
     if (includeDetails) {
-        SP v23 = {nullptr, nullptr};
-        volatile long* v20 = (volatile long*)a2[1];
-        if (v20) {
-            _InterlockedIncrement(v20 + 2);
-            v20 = (volatile long*)a2[1];
+        SP sessionToken = {nullptr, nullptr};
+        volatile long* controlRef = (volatile long*)session[1];
+        if (controlRef) {
+            _InterlockedIncrement(controlRef + 2);
+            controlRef = (volatile long*)session[1];
         }
-        v23.ptr = (void*)a2[0];
-        v23.ref = v20;
-        bnet_Request_AddSessionToken((Client*)self, v23, false);
+        sessionToken.ptr = (void*)session[0];
+        sessionToken.ref = controlRef;
+        bnet_Request_AddSessionToken((Client*)self, sessionToken, false);
     }
 
     return (char*)self;

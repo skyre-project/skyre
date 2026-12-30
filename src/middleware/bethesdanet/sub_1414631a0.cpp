@@ -3,8 +3,8 @@
 typedef void (*sub_1415a743c_fn)(long long, unsigned int);
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" long long sub_1414631a0(long long a1, char flags) {
+extern "C" long long sub_1414631a0(long long self /* src: GUESS (high) */, char flags) {
     if ((flags & 1) != 0)
-        ((sub_1415a743c_fn)&operator_delete_sized)(a1, 0x30u);
-    return a1;
+        ((sub_1415a743c_fn)&operator_delete_sized)(self, 0x30u);
+    return self;
 }

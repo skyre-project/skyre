@@ -9,8 +9,8 @@ struct Scope {
 };
 }
 
-extern "C" void sub_141336800(char* a1) {
-    Scope s{a1};
+extern "C" void sub_141336800(char* self /* src: GUESS (high) */) {
+    Scope s{self};
     if (s.p[4])
         s.p[4] = 0;
 }

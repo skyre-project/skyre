@@ -36,9 +36,10 @@ struct Struct_1410f3000_node {
 static_assert(sizeof(Struct_1410f3000_node) == 0x28, "Struct_1410f3000_node layout");
 }
 
-extern "C" unsigned char* sub_1410f3000(Struct_1410f3000_a1* a1, unsigned char* a2, __m128* a3) {
-    __m128* v3 = (__m128*)a1->unk10;
-    __m128 v = _mm_mul_ps(_mm_sub_ps(*a3, v3[0x10]), v3[0x11]);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char* sub_1410f3000(Struct_1410f3000_a1* gridCtx /* src: GUESS (medium) */, unsigned char* hitFlag /* src: GUESS (medium) */, __m128* pointIn /* src: GUESS (medium) */) {
+    __m128* gridData = (__m128*)gridCtx->unk10;
+    __m128 v = _mm_mul_ps(_mm_sub_ps(*pointIn, gridData[0x10]), gridData[0x11]);
     float X = _mm_cvtss_f32(v);
     float Y = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 1));
     float ox = -0.5f;
@@ -61,18 +62,18 @@ extern "C" unsigned char* sub_1410f3000(Struct_1410f3000_a1* a1, unsigned char* 
     }
     int ix = ox + X;
     int iy = oy + Y;
-    Struct_1410f3000_node* node = (Struct_1410f3000_node*)((Struct_1410f3000_v3*)v3)->unk28;
+    Struct_1410f3000_node* node = (Struct_1410f3000_node*)((Struct_1410f3000_v3*)gridData)->unk28;
     if (!node) {
-        *a2 = 0;
-        return a2;
+        *hitFlag = 0;
+        return hitFlag;
     }
     do {
         if (node->unk20 == ix && node->unk24 == iy) {
-            *a2 = 1;
-            return a2;
+            *hitFlag = 1;
+            return hitFlag;
         }
         node = (Struct_1410f3000_node*)node->unk00;
     } while (node);
-    *a2 = 0;
-    return a2;
+    *hitFlag = 0;
+    return hitFlag;
 }

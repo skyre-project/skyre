@@ -13,18 +13,18 @@ static_assert(sizeof(Struct_140d76e10_v6) == 0x14, "Struct_140d76e10_v6 layout")
 }
 extern "C" long long GRefCountWeakSupportImpl_CreateWeakProxy(long long);  // 140cf31f0
 
-extern "C" GASIntervalTimer* sub_140d76e10(GASIntervalTimer* self, long long a2, long long* a3) {
+extern "C" GASIntervalTimer* sub_140d76e10(GASIntervalTimer* self, long long charObj /* src: GUESS (medium) */, long long* methodSlot /* src: GUESS (medium) */) {
     self->Function_Flags = 0;
     self->Function_Function = 0;
     self->Function_LocalFrame = 0;
     self->Object = 0;
     long long weakProxy;
-    if (a2)
-        weakProxy = GRefCountWeakSupportImpl_CreateWeakProxy(a2);
+    if (charObj)
+        weakProxy = GRefCountWeakSupportImpl_CreateWeakProxy(charObj);
     else
         weakProxy = 0;
     self->Character = weakProxy;
-    Struct_140d76e10_v6* methodName = (Struct_140d76e10_v6*)*a3;
+    Struct_140d76e10_v6* methodName = (Struct_140d76e10_v6*)*methodSlot;
     self->MethodName = (long long)methodName;
     ++methodName->unk10;
     self->Params = 0;

@@ -46,23 +46,24 @@ struct Rel {
 };
 }
 
-extern "C" __int64* sub_14127e770(__int64* a1, __int64 a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64* sub_14127e770(__int64* outSlot /* src: GUESS (medium) */, __int64 source /* src: GUESS (medium) */) {
     Struct_14127e770_v4* newCallback = (Struct_14127e770_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     newCallback->unk08 = 0;
     newCallback->unk10 = 0;
-    __int64* sourceFunction = (__int64*)(a2 + 8);
-    if ((char*)&newCallback->unk08 != (char*)(a2 + 8)) {
+    __int64* sourceFunction = (__int64*)(source + 8);
+    if ((char*)&newCallback->unk08 != (char*)(source + 8)) {
         __int64 sourceCallable = *sourceFunction;
-        if (sourceCallable && sourceCallable == a2 + 0x18) {
+        if (sourceCallable && sourceCallable == source + 0x18) {
             {
                 Rel r;
-                void* v7 = (*(void* (**)(void*, __int64*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(
+                void* copiedCallable = (*(void* (**)(void*, __int64*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(
                     (void*)sourceCallable, &r.a, &newCallback->unk18, 0x60);
-                bnet_std_Functional_assign_82620(&newCallback->unk08, v7);
+                bnet_std_Functional_assign_82620(&newCallback->unk08, copiedCallable);
             }
-            void(__fastcall * function)(__int64) = *(void(__fastcall**)(__int64))(a2 + 0x10);
-            ((Struct_14127e770_a2*)a2)->unk10 = 0;
+            void(__fastcall * function)(__int64) = *(void(__fastcall**)(__int64))(source + 0x10);
+            ((Struct_14127e770_a2*)source)->unk10 = 0;
             __int64 count = *sourceFunction;
             *sourceFunction = 0;
             if (function) {
@@ -70,13 +71,13 @@ extern "C" __int64* sub_14127e770(__int64* a1, __int64 a2) {
                 function(0);
             }
         } else {
-            bnet_std_Functional_assign_82620(&newCallback->unk08, (void*)(a2 + 8));
+            bnet_std_Functional_assign_82620(&newCallback->unk08, (void*)(source + 8));
         }
     }
-    bnet_CallbackParams_ctor_81040(&newCallback->unk78, (void*)(a2 + 0x78));
-    *(char*)&newCallback->unk4C8 = ((Struct_14127e770_a2*)a2)->unk4C8;
+    bnet_CallbackParams_ctor_81040(&newCallback->unk78, (void*)(source + 0x78));
+    *(char*)&newCallback->unk4C8 = ((Struct_14127e770_a2*)source)->unk4C8;
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
-    *(void**)a1 = newCallback;
-    a1[1] = (__int64)bnet_DeleteObject_7f180;
-    return a1;
+    *(void**)outSlot = newCallback;
+    outSlot[1] = (__int64)bnet_DeleteObject_7f180;
+    return outSlot;
 }

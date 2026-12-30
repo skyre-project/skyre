@@ -43,33 +43,34 @@ extern "C" void std_map_lower_bound(void* map, void** out, Struct_1401105e0* key
 extern "C" void* std_Tree_Buynode_12970(void*, void*, void** key);  // 140112970
 extern "C" void std_Tree_Insert_hint_129d0(void*, void** out, void* where, void* key, void* node);  // 1401129d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140111cf0(char* object /* src: GUESS (low) */, Struct_140111cf0_a2* out /* src: GUESS (medium) */, Struct_1401105e0* key /* src: GUESS (medium) */) {
     std_map_lower_bound(object, (void**)&object, key);
-    Struct_140111cf0_v7* v7 = (Struct_140111cf0_v7*)object;
-    if ((char*)v7 != *(char**)g_pNode_2) {
-        const char* unk20 = (char*)&v7->unk20;
-        if (*(size_t*)&v7->unk38 >= 0x10) unk20 = *(const char**)&v7->unk20;
-        const char* v9 = (char*)key;
-        if (*(size_t*)&key->unk18 >= 0x10) v9 = *(const char**)key;
-        size_t whereLength = *(size_t*)&v7->unk30;
+    Struct_140111cf0_v7* lowerNode = (Struct_140111cf0_v7*)object;
+    if ((char*)lowerNode != *(char**)g_pNode_2) {
+        const char* unk20 = (char*)&lowerNode->unk20;
+        if (*(size_t*)&lowerNode->unk38 >= 0x10) unk20 = *(const char**)&lowerNode->unk20;
+        const char* keyChars = (char*)key;
+        if (*(size_t*)&key->unk18 >= 0x10) keyChars = *(const char**)key;
+        size_t whereLength = *(size_t*)&lowerNode->unk30;
         size_t size = *(size_t*)&key->unk10;
         if (whereLength < size) size = whereLength;
-        int order = memcmp(v9, unk20, size);
+        int order = memcmp(keyChars, unk20, size);
         if (order) {
             if (order >= 0) {
-                out->unk00 = (char*)v7;
+                out->unk00 = (char*)lowerNode;
                 out->unk08 = 0;
                 return (char*)out;
             }
         } else if (*(size_t*)&key->unk10 >= whereLength) {
-            out->unk00 = (char*)v7;
+            out->unk00 = (char*)lowerNode;
             out->unk08 = 0;
             return (char*)out;
         }
     }
     object = (char*)key;
     Struct_140111cf0_v13* entry = (Struct_140111cf0_v13*)std_Tree_Buynode_12970(0, 0, (void**)&object);
-    std_Tree_Insert_hint_129d0(0, (void**)&object, v7, (char*)&entry->unk20, entry);
+    std_Tree_Insert_hint_129d0(0, (void**)&object, lowerNode, (char*)&entry->unk20, entry);
     out->unk00 = object;
     out->unk08 = 1;
     return (char*)out;

@@ -17,8 +17,8 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141a98488[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1411517b0(void* a1, char flags) {
-    Struct_1411517b0_self* self = (Struct_1411517b0_self*)a1;
+extern "C" void* sub_1411517b0(void* aabbCollector /* src: GUESS (medium) */, char flags) {
+    Struct_1411517b0_self* self = (Struct_1411517b0_self*)aabbCollector;
     int unk14 = self->unk14;
     self->unk10 = 0;
     if (unk14 >= 0) {
@@ -28,6 +28,6 @@ extern "C" void* sub_1411517b0(void* a1, char flags) {
     self->unk14 = 0x80000000;
     self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x18);
-    return a1;
+        ((void (*)(void*, unsigned int))operator_delete_sized)(aabbCollector, 0x18);
+    return aabbCollector;
 }

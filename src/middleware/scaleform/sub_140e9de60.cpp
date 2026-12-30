@@ -14,19 +14,20 @@ struct Struct_140e9de60_q {
 static_assert(sizeof(Struct_140e9de60_q) == 0x20, "Struct_140e9de60_q layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140e9de60(Struct_140e9de60_q* a1);
+extern "C" long long sub_140e9de60(Struct_140e9de60_q* queue);
 
-extern "C" long long sub_140e9de60(Struct_140e9de60_q* a1) {
-    Struct_140e9de60_q* q = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140e9de60(Struct_140e9de60_q* queue /* src: GUESS (medium) */) {
+    Struct_140e9de60_q* q = queue;
     long long n = q->unk08;
     if (n) {
-        void** v3 = (void**)(&((unsigned long long*)a1->unk18)[n - 1]);
+        void** pagePtr = (void**)(&((unsigned long long*)queue->unk18)[n - 1]);
         do {
             --q->unk08;
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *v3);
-            v3 -= 1;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *pagePtr);
+            pagePtr -= 1;
         } while (q->unk08);
-        void* d = a1->unk18;
+        void* d = queue->unk18;
         q->unk08 = -1;
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, d);
     }

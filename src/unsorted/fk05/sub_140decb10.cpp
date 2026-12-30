@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140decb10_srcEntry) == 0x10, "Struct_140decb10_srcEn
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* str, unsigned long long len, unsigned long long hash);  // 140cfe240
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src);  // 140cfe4b0
-extern "C" long long GHashSetBase_dtor_e74f0(void* a1);  // 140de74f0
+extern "C" long long GHashSetBase_dtor_e74f0(void* tableRef);  // 140de74f0
 extern "C" void GHashSetBase_CheckExpand_e8320(void* self, void* heap);  // 140de8320
 extern "C" long long GHashSetBase_Clear_e83d0(void* slots);  // 140de83d0
 extern "C" float crt_logf(float value);  // 1415a993c

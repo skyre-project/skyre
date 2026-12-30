@@ -13,18 +13,19 @@ extern "C" long long GASEnvironment_FindTarget(void* a, long long** b, int c);  
 extern "C" void GASEnvironment_LogScriptError(void* a, const char* s, void*, void*);  // 140d2b910
 extern "C" char str_141a29590[];
 
-extern "C" GFxASCharacter* sub_140d24e70(GASEnvironment* self, GASValue* value, void* pfmt, void* a4) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" GFxASCharacter* sub_140d24e70(GASEnvironment* self, GASValue* value, void* pfmt, void* errorExtra /* src: GUESS (high) */) {
     if (value->T == 7)
         return (GFxASCharacter*)GASValue_ToASCharacter((char*)value, self);
     if (value->T == 5) {
         long long* pathText;
         GASValue_ToStringImpl((char*)value, (long long*)&pathText, (long long)self, -1, 0);
         char* target = (char*)GASEnvironment_FindTarget(self, &pathText, 0);
-        Obj* v5 = (Obj*)pathText;
+        Obj* pathNode = (Obj*)pathText;
         if (--((int*)pathText)[4] == 0)
-            GASStringNode_ReleaseNode(v5);
+            GASStringNode_ReleaseNode(pathNode);
         return (GFxASCharacter*)target;
     }
-    GASEnvironment_LogScriptError(self, str_ErrorInvalidMovieClipPathNeitherString, pfmt, a4);
+    GASEnvironment_LogScriptError(self, str_ErrorInvalidMovieClipPathNeitherString, pfmt, errorExtra);
     return nullptr;
 }

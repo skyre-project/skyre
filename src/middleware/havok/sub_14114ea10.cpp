@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_14114ea10_a3) == 0x10, "Struct_14114ea10_a3 layout")
 
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
-extern "C" void hkgpMesh_checkEdgeCollapseConvex_4e8a0(void* a1, void* a2, void* arr, void* pair);  // 14114e8a0
+extern "C" void hkgpMesh_checkEdgeCollapseConvex_4e8a0(void* a1, void* resultOut, void* arr, void* pair);  // 14114e8a0
 
 namespace {
 struct alignas(16) Pr {
@@ -59,13 +59,14 @@ struct Arr {
 }
 
 struct Opaque_14114ea10_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_14114ea10(Opaque_14114ea10_a1* mesh /* src: GUESS (medium) */, char* a2, Struct_14114ea10_a3* startEdge /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_14114ea10(Opaque_14114ea10_a1* mesh /* src: GUESS (medium) */, char* outBuf /* src: GUESS (medium) */, Struct_14114ea10_a3* startEdge /* src: GUESS (medium) */) {
     unsigned long long unk00 = startEdge->unk00;
     int index = 0;
     long long unk08 = startEdge->unk08;
-    Pr v19;
+    Pr walkEdge;
     Pr currentEdge;
-    Pr v20;
+    Pr startPair;
     Pr t;
     Pr startTwin;
     Pr nx;
@@ -80,9 +81,9 @@ extern "C" char* sub_14114ea10(Opaque_14114ea10_a1* mesh /* src: GUESS (medium) 
     unsigned long long s2;
     unsigned int g;
 
-    v19.p = unk00;
-    v19.i = unk08;
-    currentEdge = v19;
+    walkEdge.p = unk00;
+    walkEdge.i = unk08;
+    currentEdge = walkEdge;
     a.data = a.buf;
     a.n = 0;
     a.cap = 0x80000010;
@@ -98,14 +99,14 @@ extern "C" char* sub_14114ea10(Opaque_14114ea10_a1* mesh /* src: GUESS (medium) 
             index = a.n;
         }
         a.n = ++index;
-        previousIndex = (0x12 >> (2 * v19.i)) & 3;
-        s = ((unsigned long long*)((Struct_14114ea10_p_h*)v19.p)->unk28)[previousIndex];
+        previousIndex = (0x12 >> (2 * walkEdge.i)) & 3;
+        s = ((unsigned long long*)((Struct_14114ea10_p_h*)walkEdge.p)->unk28)[previousIndex];
         tg = s & 3;
         twinTriangle = s & ~3ULL;
         t.p = twinTriangle;
         t.i = tg;
         currentEdge = t;
-        v19 = t;
+        walkEdge = t;
         if (!twinTriangle)
             break;
         if (twinTriangle + tg == unk00 + (unsigned int)unk08)
@@ -116,7 +117,7 @@ extern "C" char* sub_14114ea10(Opaque_14114ea10_a1* mesh /* src: GUESS (medium) 
     startTwin.p = startLink & ~3ULL;
     startTwin.i = (9 >> (2 * (int)(startLink & 3))) & 3;
     currentEdge = startTwin;
-    v19 = startTwin;
+    walkEdge = startTwin;
     if (startTwin.p != 0) {
         do {
             if (index == (a.cap & 0x3fffffff)) {
@@ -129,22 +130,22 @@ extern "C" char* sub_14114ea10(Opaque_14114ea10_a1* mesh /* src: GUESS (medium) 
                 index = a.n;
             }
             a.n = ++index;
-            s2 = ((unsigned long long*)((Struct_14114ea10_p_h*)v19.p)->unk28)[(long long)v19.i];
+            s2 = ((unsigned long long*)((Struct_14114ea10_p_h*)walkEdge.p)->unk28)[(long long)walkEdge.i];
             g = s2 & 3;
             nx.p = s2 & ~3ULL;
             nx.i = (9 >> (2 * (int)g)) & 3;
             currentEdge = nx;
-            v19 = nx;
+            walkEdge = nx;
         } while (nx.p);
     }
 
 LABEL_15:
-    v20 = *(Pr*)startEdge;
-    hkgpMesh_checkEdgeCollapseConvex_4e8a0(mesh, a2, &a, &v20);
+    startPair = *(Pr*)startEdge;
+    hkgpMesh_checkEdgeCollapseConvex_4e8a0(mesh, outBuf, &a, &startPair);
     a.n = 0;
     if (a.cap >= 0) {
         hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
         obj->bufFree(a.data, ((unsigned int)(a.cap & 0x3fffffff)) << 4);
     }
-    return a2;
+    return outBuf;
 }

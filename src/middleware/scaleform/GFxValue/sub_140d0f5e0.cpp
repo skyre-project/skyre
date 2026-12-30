@@ -24,6 +24,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" int sub_140d0f5e0(GASFnCall* object /* src: GUESS (low) */) {
     char result = 0;
     if ((*(int*)(uint32_t*)&object->NArgs) < 1) {
@@ -34,13 +35,13 @@ extern "C" int sub_140d0f5e0(GASFnCall* object /* src: GUESS (low) */) {
         return result;
     }
     long long unk30 = (long long)(Struct_140d192f0*)object->Env;
-    char* v3 = GASFnCall_Arg(object, 0);
+    char* nameSlot = GASFnCall_Arg(object, 0);
     long long propertyName;
-    GASValue_ToStringImpl(v3, &propertyName, unk30, -1, 0);
+    GASValue_ToStringImpl(nameSlot, &propertyName, unk30, -1, 0);
     char* obj = (char*)(void*)object->ThisPtr;
-    char v4 = (*(char (**)(void*, long long, long long*, int))(*(char**)obj + 0x48))(
+    char found = (*(char (**)(void*, long long, long long*, int))(*(char**)obj + 0x48))(
         obj, (long long)(Struct_140d192f0*)object->Env + 0xF0, &propertyName, 0);
-    if (v4) {
+    if (found) {
         char* obj2 = (char*)(void*)object->ThisPtr;
         Struct_140d192f0* ctx = (Struct_140d192f0*)object->Env;
         alignas(8) unsigned char w_ff[0x20];  // frame_fix: retail frame object v12 (w), class 20
@@ -50,15 +51,15 @@ extern "C" int sub_140d0f5e0(GASFnCall* object /* src: GUESS (low) */) {
         (*(void (**)(void*, long long, long long*, unsigned short*))(*(char**)obj2 + 0x28))(
             obj2, (long long)&ctx->unkF0, &propertyName, &w);
         if (w & 0x100)
-            v4 = 0;
+            found = 0;
         GASValue_dtor((char*)&w);
     }
     Struct_140d0f6e0* resultValueAgain = (Struct_140d0f6e0*)(*(unsigned char**)(uint64_t*)&object->Result);
     GASValue_DropRefs((unsigned char*)resultValueAgain);
-    resultValueAgain->unk08 = v4;
+    resultValueAgain->unk08 = found;
     resultValueAgain->unk00 = 2;
-    Struct_140d0f5e0_v9* v9 = (Struct_140d0f5e0_v9*)propertyName;
-    if (--v9->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v9);
+    Struct_140d0f5e0_v9* keyNode = (Struct_140d0f5e0_v9*)propertyName;
+    if (--keyNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)keyNode);
     return result;
 }

@@ -3,19 +3,19 @@
 #include "types/hkParserBuffer.h"
 extern "C" void hkString_memMove(char* a, char* b, char* c);  // 140aa5f80
 
-extern "C" long long sub_140cc0b90(hkParserBuffer* a1) {
-    int r = a1->lexemeStart;
-    a1->bufferStart = r;
+extern "C" long long sub_140cc0b90(hkParserBuffer* parser /* src: GUESS (medium) */) {
+    int r = parser->lexemeStart;
+    parser->bufferStart = r;
     if (r > 0x400) {
-        hkString_memMove(a1->buffer.items, a1->buffer.items + r,
-                         (char*)(unsigned long long)(unsigned)(a1->buffer.size - r));
-        int v = a1->buffer.size - a1->bufferStart;
-        a1->buffer.size = v;
-        ((char*)a1->buffer.data)[v] = 0;
-        *(long long*)&a1->pos -= a1->bufferStart;
-        r = (unsigned int)a1->bufferStart;
-        a1->lexemeStart -= r;
-        a1->bufferStart = 0;
+        hkString_memMove(parser->buffer.items, parser->buffer.items + r,
+                         (char*)(unsigned long long)(unsigned)(parser->buffer.size - r));
+        int v = parser->buffer.size - parser->bufferStart;
+        parser->buffer.size = v;
+        ((char*)parser->buffer.data)[v] = 0;
+        *(long long*)&parser->pos -= parser->bufferStart;
+        r = (unsigned int)parser->bufferStart;
+        parser->lexemeStart -= r;
+        parser->bufferStart = 0;
     }
     return (long long)(unsigned int)r;
 }

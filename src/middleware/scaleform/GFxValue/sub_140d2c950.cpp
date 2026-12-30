@@ -69,13 +69,13 @@ struct Struct_140d2c950_s25 {
 };
 static_assert(sizeof(Struct_140d2c950_s25) == 0x14, "Struct_140d2c950_s25 layout");
 }
-extern "C" GVClass_141a290c0* GASGlobalObject_ctor(void* self, void* a2);  // 140d1c3d0
+extern "C" GVClass_141a290c0* GASGlobalObject_ctor(void* self, void* environment);  // 140d1c3d0
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" long long GHashSetBase_GHashNode_GASString_GASFunctionRef_Clear(long long* self);  // 140d1eb50
-extern "C" long long GHashSetBase_Clear_1eaa0(char** a1);  // 140d1eaa0
+extern "C" long long GHashSetBase_Clear_1eaa0(char** tableRef);  // 140d1eaa0
 extern "C" long long GHashSetBase_Clear_1ebe0(long long* a1);  // 140d1ebe0
 
 namespace {
@@ -101,55 +101,56 @@ inline void DecStr(char* s) {
 }
 }  // namespace
 
-extern "C" long long sub_140d2c950(GVClass_141a28d10* a1, char a2) {
-    if (a2) {
-        void* heap = a1->unk520;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d2c950(GVClass_141a28d10* globalCtx /* src: GUESS (medium) */, char rebuild /* src: GUESS (medium) */) {
+    if (rebuild) {
+        void* heap = globalCtx->unk520;
         char* obj = (char*)(*(void* (**)(void*, unsigned long long, unsigned long long))(*(char**)heap + 0x50))(heap, 0x70, 0);
-        GVClass_141a290c0* n = (GVClass_141a290c0*)(obj ? (char*)GASGlobalObject_ctor(obj, a1) : (char*)0);
+        GVClass_141a290c0* n = (GVClass_141a290c0*)(obj ? (char*)GASGlobalObject_ctor(obj, globalCtx) : (char*)0);
 
-        Val v19;
-        v19.p = a1;
-        v19.type = 8;
-        Struct_140d2c950_s25* s25 = (Struct_140d2c950_s25*)GASStringManager_CreateConstStringNode((char*)(a1->unk4F8), "gfxPlayer", 9, 0);
+        Val ctxVal;
+        ctxVal.p = globalCtx;
+        ctxVal.type = 8;
+        Struct_140d2c950_s25* s25 = (Struct_140d2c950_s25*)GASStringManager_CreateConstStringNode((char*)(globalCtx->unk4F8), "gfxPlayer", 9, 0);
         ++s25->unk10;
-        Struct_140d2c950_s24* s24 = (Struct_140d2c950_s24*)GASStringManager_CreateConstStringNode(((Struct_140d2c950_p*)v19.p)->unk4F8, "gfxLanguage", 0xb, 0);
+        Struct_140d2c950_s24* s24 = (Struct_140d2c950_s24*)GASStringManager_CreateConstStringNode(((Struct_140d2c950_p*)ctxVal.p)->unk4F8, "gfxLanguage", 0xb, 0);
         ++s24->unk10;
-        Struct_140d2c950_s22* s22 = (Struct_140d2c950_s22*)GASStringManager_CreateConstStringNode(((Struct_140d2c950_p*)v19.p)->unk4F8, "gfxArg", 6, 0);
+        Struct_140d2c950_s22* s22 = (Struct_140d2c950_s22*)GASStringManager_CreateConstStringNode(((Struct_140d2c950_p*)ctxVal.p)->unk4F8, "gfxArg", 6, 0);
         ++s22->unk10;
 
-        unsigned char v21[0x28];
-        char v23;
-        char* old = (char*)&a1->unk550->unk20;
-        v21[0] = 0;
-        (*(Fn58*)(*(char**)old + 0x58))(old, &v19, &s25, v21);
-        v23 = 0;
-        (*(Fn50*)((Struct_140d2c950_unk20*)n->unk20)->unk50)((char*)&n->unk20, &v19, &s25, v21, &v23);
+        unsigned char argBuf[0x28];
+        char ownedFlag;
+        char* old = (char*)&globalCtx->unk550->unk20;
+        argBuf[0] = 0;
+        (*(Fn58*)(*(char**)old + 0x58))(old, &ctxVal, &s25, argBuf);
+        ownedFlag = 0;
+        (*(Fn50*)((Struct_140d2c950_unk20*)n->unk20)->unk50)((char*)&n->unk20, &ctxVal, &s25, argBuf, &ownedFlag);
 
-        old = (char*)&a1->unk550->unk20;
-        (*(Fn58*)(*(char**)old + 0x58))(old, &v19, &s24, v21);
-        v23 = 0;
-        (*(Fn50*)((Struct_140d2c950_unk20*)n->unk20)->unk50)((char*)&n->unk20, &v19, &s24, v21, &v23);
+        old = (char*)&globalCtx->unk550->unk20;
+        (*(Fn58*)(*(char**)old + 0x58))(old, &ctxVal, &s24, argBuf);
+        ownedFlag = 0;
+        (*(Fn50*)((Struct_140d2c950_unk20*)n->unk20)->unk50)((char*)&n->unk20, &ctxVal, &s24, argBuf, &ownedFlag);
 
-        old = (char*)&a1->unk550->unk20;
-        (*(Fn58*)(*(char**)old + 0x58))(old, &v19, &s22, v21);
-        v23 = 0;
-        (*(Fn50*)((Struct_140d2c950_unk20*)n->unk20)->unk50)((char*)&n->unk20, &v19, &s22, v21, &v23);
+        old = (char*)&globalCtx->unk550->unk20;
+        (*(Fn58*)(*(char**)old + 0x58))(old, &ctxVal, &s22, argBuf);
+        ownedFlag = 0;
+        (*(Fn50*)((Struct_140d2c950_unk20*)n->unk20)->unk50)((char*)&n->unk20, &ctxVal, &s22, argBuf, &ownedFlag);
 
         n->unk10 = (n->unk10 + 1) & 0x8fffffff;
-        ReleaseMasked((char*)a1->unk550);
-        a1->unk550 = n;
-        GASValue_dtor((char*)v21);
+        ReleaseMasked((char*)globalCtx->unk550);
+        globalCtx->unk550 = n;
+        GASValue_dtor((char*)argBuf);
         DecStr((char*)s22);
         DecStr((char*)s24);
         DecStr((char*)s25);
         ReleaseMasked((char*)n);
     } else {
-        ReleaseMasked((char*)a1->unk550);
-        a1->unk550 = 0;
+        ReleaseMasked((char*)globalCtx->unk550);
+        globalCtx->unk550 = 0;
     }
-    GHashSetBase_GHashNode_GASString_GASFunctionRef_Clear((long long*)&a1->unk508);
-    GHashSetBase_Clear_1eaa0((char**)&a1->unk510);
-    long long r = GHashSetBase_Clear_1ebe0((long long*)&a1->unk500);
-    a1->unk518 = 0;
+    GHashSetBase_GHashNode_GASString_GASFunctionRef_Clear((long long*)&globalCtx->unk508);
+    GHashSetBase_Clear_1eaa0((char**)&globalCtx->unk510);
+    long long r = GHashSetBase_Clear_1ebe0((long long*)&globalCtx->unk500);
+    globalCtx->unk518 = 0;
     return r;
 }

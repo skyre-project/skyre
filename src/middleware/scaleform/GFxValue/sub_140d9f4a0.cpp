@@ -112,39 +112,40 @@ __forceinline void SetColorMember(
 }
 }  // namespace
 
-extern "C" void sub_140d9f4a0(void** a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x15)) {
-        GASFnCall_ThisPtrError((char*)a1, "Color", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d9f4a0(void** fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x15)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Color", 0, 0);
         return;
     }
 
-    char* p10 = (char*)a1[2];
+    char* thisPointer = (char*)fnCall[2];
     GASObject* obj = 0;
-    Struct_140d9f4a0_v4* v4 = (Struct_140d9f4a0_v4*)(p10 ? (p10 - 0x20) : 0);
-    if (!v4)
+    Struct_140d9f4a0_v4* colorObject = (Struct_140d9f4a0_v4*)(thisPointer ? (thisPointer - 0x20) : 0);
+    if (!colorObject)
         return;
 
-    Struct_140d9f4a0_v5* v5 = (Struct_140d9f4a0_v5*)v4->unk68;
-    if (!v5)
+    Struct_140d9f4a0_v5* transformSlot = (Struct_140d9f4a0_v5*)colorObject->unk68;
+    if (!transformSlot)
         return;
 
-    Struct_140d9f4a0_v6* v6 = (Struct_140d9f4a0_v6*)v5->unk08;
-    if (!v6) {
-        if (--v5->unk00 == 0) {
+    Struct_140d9f4a0_v6* colorTarget = (Struct_140d9f4a0_v6*)transformSlot->unk08;
+    if (!colorTarget) {
+        if (--transformSlot->unk00 == 0) {
             GMemoryHeap* alloc = GMemory_pGlobalHeap;
-            alloc->vtbl->Free(alloc, v5);
+            alloc->vtbl->Free(alloc, transformSlot);
         }
-        v4->unk68 = 0;
+        colorObject->unk68 = 0;
         return;
     }
 
-    ++v6->unk08;
-    ++v6->unk08;
-    GRefCountNTSImpl_Release(v6);
+    ++colorTarget->unk08;
+    ++colorTarget->unk08;
+    GRefCountNTSImpl_Release(colorTarget);
 
-    Cxform cx = *(Cxform*)&v6->unk38;
+    Cxform cx = *(Cxform*)&colorTarget->unk38;
 
-    GASEnvironment* env = (GASEnvironment*)a1[6];
+    GASEnvironment* env = (GASEnvironment*)fnCall[6];
     Struct_140d12200* sc = (Struct_140d12200*)(*(int64_t*)&env->StringContext_pContext);
     void* heap = sc->unk520;
     void** mem = (void**)((*(void*** (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0));
@@ -189,7 +190,7 @@ extern "C" void sub_140d9f4a0(void** a1) {
     SetColorMember((char*)obj, psc, "rb", cx.m[0][1], &s_rb, &val_rb, &f_rb);
     SetColorMember((char*)obj, psc, "ab", cx.m[1][3], &s_ab, &val_ab, &f_ab);
 
-    GASValue_SetAsObject((char*)a1[1], (char*)obj);
+    GASValue_SetAsObject((char*)fnCall[1], (char*)obj);
     if (obj) {
         int rc = obj->RefCount;
         if ((rc & 0x3FFFFFF) != 0) {
@@ -197,5 +198,5 @@ extern "C" void sub_140d9f4a0(void** a1) {
             GRefCountBaseGC_323_ReleaseInternal((char*)obj);
         }
     }
-    GRefCountNTSImpl_Release(v6);
+    GRefCountNTSImpl_Release(colorTarget);
 }

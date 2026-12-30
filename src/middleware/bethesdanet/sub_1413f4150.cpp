@@ -4,39 +4,40 @@
 extern "C" unsigned short bnet_ParseHex4(void* self);  // 14128edf0
 extern "C" void FixedString_Append_71510(void* self, void* p, unsigned long long n);  // 141271510
 
-extern "C" long long sub_1413f4150(char* a1, long long a2, void* a3) {
-    char* end = a1 + a2;
-    char* i = a1;
-    for (i = a1; i != end; ++i) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1413f4150(char* text /* src: GUESS (medium) */, long long length /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */) {
+    char* end = text + length;
+    char* i = text;
+    for (i = text; i != end; ++i) {
         if (*i == 0x5C && (unsigned long long)(end - i) >= 6 && i[1] == 0x75) {
-            unsigned short v7 = bnet_ParseHex4(i + 2);
-            if (v7 < 0x80u) {
+            unsigned short codeUnit = bnet_ParseHex4(i + 2);
+            if (codeUnit < 0x80u) {
                 char b1[2];
                 b1[1] = 0;
-                b1[0] = (char)v7;
-                FixedString_Append_71510(a3, b1, 1);
+                b1[0] = (char)codeUnit;
+                FixedString_Append_71510(out, b1, 1);
                 i += 5;
-            } else if (v7 < 0x800u) {
+            } else if (codeUnit < 0x800u) {
                 char b2[3];
                 b2[2] = 0;
-                b2[1] = (char)((v7 & 0x3F) | 0x80);
-                b2[0] = (char)(((v7 >> 6) | 0xC0));
-                FixedString_Append_71510(a3, b2, 2);
+                b2[1] = (char)((codeUnit & 0x3F) | 0x80);
+                b2[0] = (char)(((codeUnit >> 6) | 0xC0));
+                FixedString_Append_71510(out, b2, 2);
                 i += 5;
-            } else if ((unsigned short)(v7 + 0x2800) > 0x7FFu) {
+            } else if ((unsigned short)(codeUnit + 0x2800) > 0x7FFu) {
                 char b3[4];
                 b3[3] = 0;
-                b3[0] = (char)(((v7 >> 12) | 0xE0));
-                b3[2] = (char)((v7 & 0x3F) | 0x80);
-                b3[1] = (char)((((v7 >> 6) & 0x3F) | 0x80));
-                FixedString_Append_71510(a3, b3, 3);
+                b3[0] = (char)(((codeUnit >> 12) | 0xE0));
+                b3[2] = (char)((codeUnit & 0x3F) | 0x80);
+                b3[1] = (char)((((codeUnit >> 6) & 0x3F) | 0x80));
+                FixedString_Append_71510(out, b3, 3);
                 i += 5;
             } else {
                 i += 5;
             }
         } else {
-            FixedString_Append_71510(a3, i, 1);
+            FixedString_Append_71510(out, i, 1);
         }
     }
-    return a2;
+    return length;
 }

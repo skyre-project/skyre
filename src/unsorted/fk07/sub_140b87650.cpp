@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140b87650_self) == 0x18, "Struct_140b87650_self layo
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" void* hkpPrismaticConstraintData_ctor_4f760(void* p);  // 140b4f760
-extern "C" void* hkpLimitedHingeConstraintData_ctor(void* a1);  // 140b64410
+extern "C" void* hkpLimitedHingeConstraintData_ctor(void* self);  // 140b64410
 extern "C" void* hkpRagdollConstraintData_ctor_64e80(void* p);  // 140b64e80
 extern "C" char* hkpLimitedHingeConstraintData_Atoms_assign(void* dst, const char* src);  // 140b87fa0
 extern "C" void hkpPrismaticConstraintData_Atoms_assign(void* dst, const void* src);  // 140b88060

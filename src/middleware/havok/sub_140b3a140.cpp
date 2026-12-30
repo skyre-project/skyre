@@ -96,25 +96,26 @@ static_assert(sizeof(Struct_140b3a140_v4) == 0x40, "Struct_140b3a140_v4 layout")
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b3a140(hkpAllCdPointCollector* self, Struct_140b3a140_a2* cdPoint /* src: GUESS (medium) */) {
     Struct_140b3a140_rbx* rbx = (Struct_140b3a140_rbx*)&self->hits;
     if (self->hits.size == (self->hits.capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, rbx, 0x40);
     int idx = rbx->unk08;
     rbx->unk08 = idx + 1;
-    Struct_140b3a140_v4* v4 = &((Struct_140b3a140_v4*)(*(char**)rbx))[(long long)idx];
-    *(__m128*)v4 = *(__m128*)cdPoint;
-    (*(__m128*)&v4->unk10) = *(__m128*)&cdPoint->unk10;
+    Struct_140b3a140_v4* entry = &((Struct_140b3a140_v4*)(*(char**)rbx))[(long long)idx];
+    *(__m128*)entry = *(__m128*)cdPoint;
+    (*(__m128*)&entry->unk10) = *(__m128*)&cdPoint->unk10;
     Struct_140b3a140_v5* unk30 = (Struct_140b3a140_v5*)cdPoint->unk30;
     for (Struct_140b3a140_i* i = (Struct_140b3a140_i*)unk30->unk18; i; i = (Struct_140b3a140_i*)i->unk18)
         unk30 = (Struct_140b3a140_v5*)i;
-    v4->unk20 = unk30;
-    v4->unk28 = cdPoint->unk30->unk08;
+    entry->unk20 = unk30;
+    entry->unk28 = cdPoint->unk30->unk08;
     Struct_140b3a140_v7* unk38 = (Struct_140b3a140_v7*)cdPoint->unk38;
     for (Struct_140b3a140_j* j = (Struct_140b3a140_j*)unk38->unk18; j; j = (Struct_140b3a140_j*)j->unk18)
         unk38 = (Struct_140b3a140_v7*)j;
-    v4->unk30 = unk38;
+    entry->unk30 = unk38;
     Struct_140b3a140_result* result = (Struct_140b3a140_result*)cdPoint->unk38;
-    v4->unk38 = result->unk08;
+    entry->unk38 = result->unk08;
     return result;
 }

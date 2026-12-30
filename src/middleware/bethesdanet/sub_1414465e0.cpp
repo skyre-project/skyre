@@ -21,7 +21,7 @@ struct Struct_1414465e0_self {
 static_assert(sizeof(Struct_1414465e0_self) == 0x17E0, "Struct_1414465e0_self layout");
 }
 extern "C" void* FixedString_ctor_46420(void* self, long long text, unsigned long long length);  // 141446420
-extern "C" void* sub_1414465e0(void* document /* src: GUESS (medium) */, long long text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */, unsigned long long* a4) {
+extern "C" void* sub_1414465e0(void* document /* src: GUESS (medium) */, long long text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */, unsigned long long* seed /* src: GUESS (medium) */) {
     Struct_1414465e0_self* self = (Struct_1414465e0_self*)document;
     FixedString_ctor_46420(document, text, length);
     self->unk1790 = 1;
@@ -35,6 +35,6 @@ extern "C" void* sub_1414465e0(void* document /* src: GUESS (medium) */, long lo
     self->unk17D0 = 0;
     self->unk17D8 = 0;
     _ReadWriteBarrier();
-    self->unk17D0 = *a4;
+    self->unk17D0 = *seed;
     return document;
 }

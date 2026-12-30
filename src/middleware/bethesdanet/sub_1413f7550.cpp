@@ -24,9 +24,10 @@ extern "C" void sub_1414567c0(char* a, char* b);
 extern "C" void* (*DAT_143356368)(unsigned __int64);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" __int64 sub_1413f7550(__int64* object /* src: GUESS (low) */, __int64 a2, __int64 a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1413f7550(__int64* object /* src: GUESS (low) */, __int64 place /* src: GUESS (medium) */, __int64 entry /* src: GUESS (medium) */) {
     __int64 oldBegin = *object;
-    __int64 insertIndex = (a2 - oldBegin) / 0x60;
+    __int64 insertIndex = (place - oldBegin) / 0x60;
     __int64 usedBytes = object[1] - oldBegin;
     if (usedBytes / 0x60 == 0x2AAAAAAAAAAAAAALL)
         std_vector_Xlen_041a0();
@@ -42,22 +43,22 @@ extern "C" __int64 sub_1413f7550(__int64* object /* src: GUESS (low) */, __int64
     }
     unsigned __int64 cap = newCapacity;
     __int64 byteCount = 0x60 * cap;
-    char* v12 = (char*)g_bnet_ModDetails_dtor_pItem(byteCount);
+    char* newBuffer = (char*)g_bnet_ModDetails_dtor_pItem(byteCount);
     __int64 insertOffset = 0x60 * insertIndex;
-    Struct_1413f7550_v14* v14 = (Struct_1413f7550_v14*)(insertOffset + (__int64)v12);
-    FixedString_FixedString_Move_f9910((char*)v14, (char*)a3);
+    Struct_1413f7550_v14* inserted = (Struct_1413f7550_v14*)(insertOffset + (__int64)newBuffer);
+    FixedString_FixedString_Move_f9910((char*)inserted, (char*)entry);
     try {
-        char* v15 = (char*)object[1];
-        char* v16 = (char*)*object;
-        if (a2 == (__int64)v15) {
-            std_Uninitialized_move_0x60(v16, v15, v12, object, (char*)&v14->unk60, v12);
+        char* oldEnd = (char*)object[1];
+        char* oldFirst = (char*)*object;
+        if (place == (__int64)oldEnd) {
+            std_Uninitialized_move_0x60(oldFirst, oldEnd, newBuffer, object, (char*)&inserted->unk60, newBuffer);
         } else {
-            std_Uninitialized_move_0x60(v16, (char*)a2, v12, object, (char*)&v14->unk60, v12);
-            std_Uninitialized_move_0x60((char*)a2, (char*)object[1], (char*)&v14->unk60, object, (char*)&v14->unk60, v12);
+            std_Uninitialized_move_0x60(oldFirst, (char*)place, newBuffer, object, (char*)&inserted->unk60, newBuffer);
+            std_Uninitialized_move_0x60((char*)place, (char*)object[1], (char*)&inserted->unk60, object, (char*)&inserted->unk60, newBuffer);
         }
     } catch (...) {
-        std_Destroy_range_a32d0((char*)object, v12, (char*)v14);
-        sub_1414567c0((char*)object, v12);
+        std_Destroy_range_a32d0((char*)object, newBuffer, (char*)inserted);
+        sub_1414567c0((char*)object, newBuffer);
         throw;
     }
     if (*object) {
@@ -67,8 +68,8 @@ extern "C" __int64 sub_1413f7550(__int64* object /* src: GUESS (low) */, __int64
                 g_bnet_ModDetails_dtor_ptr((void*)*object);
         }
     }
-    *object = (__int64)v12;
-    object[1] = (__int64)(v12 + 0x60 * newSize);
-    object[2] = byteCount + (__int64)v12;
+    *object = (__int64)newBuffer;
+    object[1] = (__int64)(newBuffer + 0x60 * newSize);
+    object[2] = byteCount + (__int64)newBuffer;
     return insertOffset + *object;
 }

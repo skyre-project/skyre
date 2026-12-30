@@ -16,21 +16,22 @@ struct ClearObj {
 };
 }
 
-extern "C" void* sub_1413abef0(char* object /* src: GUESS (low) */, Holder* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413abef0(char* object /* src: GUESS (low) */, Holder* callbackHolder /* src: GUESS (medium) */) {
     if (bnet_TokenUpgradeTask_HasUser(object - 0x18)) {
-        Holder v5;
-        v5.obj = a2->obj;
-        v5.fn = a2->fn;
-        a2->obj = 0;
-        a2->fn = 0;
-        bnet_TaskList_AddTask(object, &v5);
-        ClearObj g{a2};
-        if (a2->fn)
-            return a2->fn(a2->obj);
+        Holder movedHolder;
+        movedHolder.obj = callbackHolder->obj;
+        movedHolder.fn = callbackHolder->fn;
+        callbackHolder->obj = 0;
+        callbackHolder->fn = 0;
+        bnet_TaskList_AddTask(object, &movedHolder);
+        ClearObj g{callbackHolder};
+        if (callbackHolder->fn)
+            return callbackHolder->fn(callbackHolder->obj);
         return 0;
     }
-    ClearObj g{a2};
-    if (a2->fn)
-        return a2->fn(a2->obj);
+    ClearObj g{callbackHolder};
+    if (callbackHolder->fn)
+        return callbackHolder->fn(callbackHolder->obj);
     return 0;
 }

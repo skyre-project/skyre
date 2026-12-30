@@ -135,7 +135,8 @@ struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(void** a1, long long heap, unsigned long long a3);  // 140d3a120
 
-extern "C" long long* sub_140d2fdc0(void** table /* src: GUESS (low) */, long long heap /* src: GUESS (medium) */, Struct_140d2fdc0_a3* a3, unsigned long long hash /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_140d2fdc0(void** table /* src: GUESS (low) */, long long heap /* src: GUESS (medium) */, Struct_140d2fdc0_a3* entryRec /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (low) */) {
     Struct_140d2fdc0_t* t;
     unsigned long long n;
     Struct_140d2fdc0_base* base;
@@ -150,7 +151,7 @@ extern "C" long long* sub_140d2fdc0(void** table /* src: GUESS (low) */, long lo
     Struct_140d2fdc0_pb* pb;
     Struct_140d2fdc0_nv* nv;
     Struct_140d2fdc0_ob* ob;
-    Struct_140d2fdc0_v21* v21;
+    Struct_140d2fdc0_v21* valNode;
 
     t = (Struct_140d2fdc0_t*)*table;
     if (t) {
@@ -170,10 +171,10 @@ L6:
     slot = (Struct_140d2fdc0_slot*)((Struct_140d2fdc0_base_el*)base)[idx].unk00;
     if (cur == -2) {
         slot->unk10 = -1;
-        v21 = (Struct_140d2fdc0_v21*)*(long long*)a3->unk00;
-        *(long long*)&slot->unk18 = (long long)v21;
-        ++v21->unk10;
-        result = (Struct_140d2fdc0_result*)a3->unk08;
+        valNode = (Struct_140d2fdc0_v21*)*(long long*)entryRec->unk00;
+        *(long long*)&slot->unk18 = (long long)valNode;
+        ++valNode->unk10;
+        result = (Struct_140d2fdc0_result*)entryRec->unk08;
         slot->unk20 = result->unk00;
     } else {
         unsigned long long hv = base->unk08;
@@ -189,13 +190,13 @@ L6:
             pb->unk18 = (long long)ov;
             ++ov->unk10;
             pb->unk20 = slot->unk20;
-            nv = (Struct_140d2fdc0_nv*)*(long long*)a3->unk00;
+            nv = (Struct_140d2fdc0_nv*)*(long long*)entryRec->unk00;
             ++nv->unk10;
             ob = (Struct_140d2fdc0_ob*)slot->unk18;
             if (--ob->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)ob);
             *(long long*)&slot->unk18 = (long long)nv;
-            result = (Struct_140d2fdc0_result*)a3->unk08;
+            result = (Struct_140d2fdc0_result*)entryRec->unk08;
             slot->unk20 = result->unk00;
             slot->unk10 = j;
         } else {
@@ -211,13 +212,13 @@ L6:
             ++ov->unk10;
             pb->unk20 = slot->unk20;
             *link = j;
-            nv = (Struct_140d2fdc0_nv*)*(long long*)a3->unk00;
+            nv = (Struct_140d2fdc0_nv*)*(long long*)entryRec->unk00;
             ++nv->unk10;
             ob = (Struct_140d2fdc0_ob*)slot->unk18;
             if (--ob->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)ob);
             *(long long*)&slot->unk18 = (long long)nv;
-            result = (Struct_140d2fdc0_result*)a3->unk08;
+            result = (Struct_140d2fdc0_result*)entryRec->unk08;
             slot->unk20 = result->unk00;
             slot->unk10 = -1;
         }

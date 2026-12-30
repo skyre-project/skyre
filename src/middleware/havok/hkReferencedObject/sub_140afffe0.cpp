@@ -21,20 +21,21 @@ struct Struct_140afffe0_v6 {
 static_assert(sizeof(Struct_140afffe0_v6) == 0x18, "Struct_140afffe0_v6 layout");
 }
 
-extern "C" int hkString_strCmp(void* p, void* a2);  // 140aa58f0
+extern "C" int hkString_strCmp(void* p, void* second);  // 140aa58f0
 
 struct Opaque_140afffe0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkaSkeletonMapper* /* src: FO4_PDB */ sub_140afffe0(hkbCharacterSetup* self, Opaque_140afffe0_a2* sourceSkeletonName /* name src: FO4_PDB */) {
-    int v2 = 0;
-    Struct_140afffe0_v6* v6 = 0;
+    int idx = 0;
+    Struct_140afffe0_v6* mapper = 0;
     if (self->retargetingSkeletonMappers.size <= 0)
         return nullptr;
     for (long long i = 0;; i += 8) {
-        v6 = (Struct_140afffe0_v6*)*(char**)((char*)self->retargetingSkeletonMappers.data + i);
-        if (!hkString_strCmp((void*)(*(uintptr_t*)(v6->unk10)->unk10 & ~(uintptr_t)1), sourceSkeletonName))
+        mapper = (Struct_140afffe0_v6*)*(char**)((char*)self->retargetingSkeletonMappers.data + i);
+        if (!hkString_strCmp((void*)(*(uintptr_t*)(mapper->unk10)->unk10 & ~(uintptr_t)1), sourceSkeletonName))
             break;
-        if (++v2 >= self->retargetingSkeletonMappers.size)
+        if (++idx >= self->retargetingSkeletonMappers.size)
             return nullptr;
     }
-    return (hkaSkeletonMapper*)v6;
+    return (hkaSkeletonMapper*)mapper;
 }

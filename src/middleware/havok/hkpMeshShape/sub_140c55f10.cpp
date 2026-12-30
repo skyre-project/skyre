@@ -7,9 +7,9 @@ extern "C" char DAT_141a16dc8[];
 extern "C" char DAT_141a16e40[];
 extern "C" char DAT_141829440[];
 // hkpMeshShape-style ctor: base init, vtables, zeroed fields, float at +0x6c, 16-byte const at +0x30
-extern "C" hkpMeshShape* sub_140c55f10(hkpMeshShape* a1, float a2, int a3) {
-    hkpMeshShape* p = a1;
-    hkpShapeCollection_ctor((char*)a1, (char*)0x18, (char*)5);
+extern "C" hkpMeshShape* sub_140c55f10(hkpMeshShape* self /* src: GUESS (high) */, float a2, int subpartBits /* src: GUESS (high) */) {
+    hkpMeshShape* p = self;
+    hkpShapeCollection_ctor((char*)self, (char*)0x18, (char*)5);
     *(void**)p = hkpMeshShape_vftable;
     *(void**)&static_cast<hkpShapeContainer&>(*p) = hkpMeshShape_vftable_20;
     p->subparts.data = 0;
@@ -21,6 +21,6 @@ extern "C" hkpMeshShape* sub_140c55f10(hkpMeshShape* a1, float a2, int a3) {
     p->radius = a2;
     (*(__m128*)&p->scaling.x) = *(__m128*)kVec4_1;
     p->weldingType = 6;
-    p->numBitsForSubpartIndex = a3;
-    return a1;
+    p->numBitsForSubpartIndex = subpartBits;
+    return self;
 }

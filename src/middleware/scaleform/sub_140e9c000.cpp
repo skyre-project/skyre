@@ -18,10 +18,10 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a40808[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" char sub_140e9c000(GSysFile* a1) {
-    if (!((char (*)(void*))a1->vtbl->IsValid)(a1))
+extern "C" char sub_140e9c000(GSysFile* sysFile /* src: GUESS (medium) */) {
+    if (!((char (*)(void*))sysFile->vtbl->IsValid)(sysFile))
         return 0;
-    (*(void (**)(void*))(*(char**)a1->pFile + 0x90))(a1->pFile);
+    (*(void (**)(void*))(*(char**)sysFile->pFile + 0x90))(sysFile->pFile);
     Struct_140e9c000_o* o = (Struct_140e9c000_o*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x10, 0);
     if (o) {
         o->unk00 = GRefCountImplCore_vftable;
@@ -30,9 +30,9 @@ extern "C" char sub_140e9c000(GSysFile* a1) {
     } else {
         o = 0;
     }
-    void* old = a1->pFile;
+    void* old = sysFile->pFile;
     if (old)
         RefCountImpl_Release(old);
-    *(void**)&a1->pFile = o;
+    *(void**)&sysFile->pFile = o;
     return 1;
 }

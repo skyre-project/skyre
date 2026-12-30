@@ -43,7 +43,7 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
-extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int count, void* param_3, void* arr, float param_5);  // 140ac9010
+extern "C" void hkbRagdollDriver_scalePose(unsigned char toAnim, int count, void* source, void* arr, float param_5);  // 140ac9010
 extern "C" unsigned int* hkbRagdollDriver_mapHighResPoseLocalToLowResPoseWorld(Struct_140ac6ce0* self, void* highResPoseLocal, void* worldFromModel, void* lowResPoseWorld);  // 140ac9510
 extern "C" void hkaSampleAndCombineUtils_scaleTranslations(float f, void* b, unsigned int c);  // 140bf06e0
 extern "C" long long hkaRagdollInstance_setPoseWorldSpace(char* self, char* poseWorldSpace);  // 140bf3fa0
@@ -54,10 +54,10 @@ extern "C" void sub_140ac6ce0(Struct_140ac6ce0* self, const char* highResPoseLoc
     if (self->unk88) {
         hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* current = (char*)v->stack.cur;
-        int v8 = (0x30u * numTransforms + 0x7Fu) & 0xFFFFFF80u;
-        char* newCurrent = current + v8;
-        if (v8 > v->stack.slabSize || (uintptr_t)newCurrent > (uintptr_t)v->stack.end)
-            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)v, v8);
+        int allocBytes = (0x30u * numTransforms + 0x7Fu) & 0xFFFFFF80u;
+        char* newCurrent = current + allocBytes;
+        if (allocBytes > v->stack.slabSize || (uintptr_t)newCurrent > (uintptr_t)v->stack.end)
+            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)v, allocBytes);
         else
             v->stack.cur = newCurrent;
         hkString_memCpy(current, (char*)highResPoseLocal, (char*)(uintptr_t)(0x30u * numTransforms));
@@ -67,40 +67,40 @@ extern "C" void sub_140ac6ce0(Struct_140ac6ce0* self, const char* highResPoseLoc
 
         hkMemoryRouter* w = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* lowResPoseWorld = (char*)w->stack.cur;
-        char* secondCurrent = lowResPoseWorld + v8;
-        if (v8 > w->stack.slabSize || (uintptr_t)secondCurrent > (uintptr_t)w->stack.end)
-            lowResPoseWorld = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)w, v8);
+        char* secondCurrent = lowResPoseWorld + allocBytes;
+        if (allocBytes > w->stack.slabSize || (uintptr_t)secondCurrent > (uintptr_t)w->stack.end)
+            lowResPoseWorld = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)w, allocBytes);
         else
             w->stack.cur = secondCurrent;
         hkbRagdollDriver_mapHighResPoseLocalToLowResPoseWorld(self, (void*)highResPoseLocal, &self->unk20, lowResPoseWorld);
 
         hkMemoryRouter* u = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* poseWorldSpaceIn = (char*)u->stack.cur;
-        char* thirdCurrent = poseWorldSpaceIn + v8;
-        if (v8 > u->stack.slabSize || (uintptr_t)thirdCurrent > (uintptr_t)u->stack.end)
-            poseWorldSpaceIn = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)u, v8);
+        char* thirdCurrent = poseWorldSpaceIn + allocBytes;
+        if (allocBytes > u->stack.slabSize || (uintptr_t)thirdCurrent > (uintptr_t)u->stack.end)
+            poseWorldSpaceIn = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)u, allocBytes);
         else
             u->stack.cur = thirdCurrent;
         hkbRagdollDriver_scalePose(1, numTransforms, lowResPoseWorld, poseWorldSpaceIn, 1.0f);
         hkaRagdollInstance_setPoseWorldSpace((char*)self->unk88, poseWorldSpaceIn);
 
         hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int size = (v8 + 0xF) & 0xFFFFFFF0u;
-        if (v8 > t->stack.slabSize || poseWorldSpaceIn + size != (char*)t->stack.cur || (char*)t->stack.firstNonLifoEnd == poseWorldSpaceIn)
+        int size = (allocBytes + 0xF) & 0xFFFFFFF0u;
+        if (allocBytes > t->stack.slabSize || poseWorldSpaceIn + size != (char*)t->stack.cur || (char*)t->stack.firstNonLifoEnd == poseWorldSpaceIn)
             hkLifoAllocator_slowBlockFree(t, poseWorldSpaceIn, size);
         else
             t->stack.cur = poseWorldSpaceIn;
 
         hkMemoryRouter* s = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int maskedBits = (v8 + 0xF) & 0xFFFFFFF0u;
-        if (v8 > s->stack.slabSize || lowResPoseWorld + maskedBits != (char*)s->stack.cur || (char*)s->stack.firstNonLifoEnd == lowResPoseWorld)
+        int maskedBits = (allocBytes + 0xF) & 0xFFFFFFF0u;
+        if (allocBytes > s->stack.slabSize || lowResPoseWorld + maskedBits != (char*)s->stack.cur || (char*)s->stack.firstNonLifoEnd == lowResPoseWorld)
             hkLifoAllocator_slowBlockFree(s, lowResPoseWorld, maskedBits);
         else
             s->stack.cur = lowResPoseWorld;
 
         hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int stackBytes = (v8 + 0xF) & 0xFFFFFFF0u;
-        if (v8 > r->stack.slabSize || current + stackBytes != (char*)r->stack.cur || (char*)r->stack.firstNonLifoEnd == current)
+        int stackBytes = (allocBytes + 0xF) & 0xFFFFFFF0u;
+        if (allocBytes > r->stack.slabSize || current + stackBytes != (char*)r->stack.cur || (char*)r->stack.firstNonLifoEnd == current)
             hkLifoAllocator_slowBlockFree(r, current, stackBytes);
         else
             r->stack.cur = current;

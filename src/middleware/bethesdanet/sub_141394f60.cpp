@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141394f60_a1) == 0x18, "Struct_141394f60_a1 layout")
 // Move-out of a ref-counted pair: take payload via sub_14138c860, release temp deleter and control block.
 extern "C" void** bnet_std_Functional_ctor_8c860(void** self, void** lambda, void** buffer, unsigned long long room);  // 14138c860
 
-extern "C" void** sub_141394f60(Struct_141394f60_a1* self /* src: GUESS (medium) */, void** a2, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" void** sub_141394f60(Struct_141394f60_a1* self /* src: GUESS (medium) */, void** resultPair /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     volatile long* c = (volatile long*)self->unk10;
     if (c) {
         _InterlockedIncrement(c);
@@ -28,8 +28,8 @@ extern "C" void** sub_141394f60(Struct_141394f60_a1* self /* src: GUESS (medium)
         void (*del)(void*);
     } out;
     void** functional = bnet_std_Functional_ctor_8c860((void**)&out, src, buffer, room);
-    a2[0] = functional[0];
-    a2[1] = functional[1];
+    resultPair[0] = functional[0];
+    resultPair[1] = functional[1];
     functional[0] = 0;
     functional[1] = 0;
     if (out.del)
@@ -42,5 +42,5 @@ extern "C" void** sub_141394f60(Struct_141394f60_a1* self /* src: GUESS (medium)
                 (*(void (**)(volatile long*))(*(char**)c + 8))(c);
         }
     }
-    return a2;
+    return resultPair;
 }

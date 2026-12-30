@@ -22,10 +22,10 @@ struct CmdRec {
 };
 }
 
-extern "C" void sub_141105110(Struct_141105110_a1* display /* src: GUESS (medium) */, char* a2) {
+extern "C" void sub_141105110(Struct_141105110_a1* display /* src: GUESS (medium) */, char* cmdArg /* src: GUESS (medium) */) {
     CmdRec r;
     r.vt = (void**)hkbCharacterControlCommand_vftable;
-    r.data = a2;
+    r.data = cmdArg;
     r.flags = 0x1FFFF;
     r.flag = 0;
     CallFunctionPointer_At8((char*)&display->unk10, (char*)&r);

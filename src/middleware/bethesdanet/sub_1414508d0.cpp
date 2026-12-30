@@ -20,15 +20,15 @@ extern "C" void unknown_move_constructor(void* self, __int64 other);  // 1414528
 extern "C" long long std_vector_Change_array_555f0(char* self, char* items, long long size, long long capacity);  // 1414555f0
 extern "C" void sub_141456740(char* a, char* b);
 
-extern "C" __int64 sub_1414508d0(__int64* a1, __int64 a2) {
-    __int64 first = a1[0];
-    __int64 idx = (a2 - first) / 0x5618;
-    __int64 old_size = (a1[1] - first) / 0x5618;
+extern "C" __int64 sub_1414508d0(__int64* items /* src: GUESS (medium) */, __int64 position /* src: GUESS (medium) */) {
+    __int64 first = items[0];
+    __int64 idx = (position - first) / 0x5618;
+    __int64 old_size = (items[1] - first) / 0x5618;
     if (old_size == 0x2F9377972F1C8LL) {
         std_vector_Xlen_56480();
     }
     unsigned __int64 new_size = old_size + 1;
-    unsigned __int64 old_cap = (a1[2] - first) / 0x5618;
+    unsigned __int64 old_cap = (items[2] - first) / 0x5618;
     unsigned __int64 half = old_cap >> 1;
     unsigned __int64 new_cap;
     if (old_cap <= 0x2F9377972F1C8ULL - half) {
@@ -51,9 +51,9 @@ extern "C" __int64 sub_1414508d0(__int64* a1, __int64 a2) {
         bnet_Catalog_Bundle_ctor(elem);
         destroy_start = (char*)elem;
 
-        __int64 last = a1[1];
-        if (a2 == last) {
-            __int64 cur = a1[0];
+        __int64 last = items[1];
+        if (position == last) {
+            __int64 cur = items[0];
             if (cur != last) {
                 __int64 diff = (__int64)new_vec - cur;
                 do {
@@ -62,22 +62,22 @@ extern "C" __int64 sub_1414508d0(__int64* a1, __int64 a2) {
                 } while (cur != last);
             }
         } else {
-            __int64 cur = a1[0];
-            if (cur != a2) {
+            __int64 cur = items[0];
+            if (cur != position) {
                 __int64 diff = (__int64)new_vec - cur;
                 do {
                     unknown_move_constructor((void*)(diff + cur), cur);
                     cur += 0x5618;
-                } while (cur != a2);
-                last = a1[1];
+                } while (cur != position);
+                last = items[1];
             }
             destroy_start = new_vec;
-            if (a2 != last) {
-                __int64 diff = (__int64)new_vec + byte_off - a2 + 0x5618;
+            if (position != last) {
+                __int64 diff = (__int64)new_vec + byte_off - position + 0x5618;
                 do {
-                    unknown_move_constructor((void*)(diff + a2), a2);
-                    a2 += 0x5618;
-                } while (a2 != last);
+                    unknown_move_constructor((void*)(diff + position), position);
+                    position += 0x5618;
+                } while (position != last);
             }
         }
     } catch (...) {
@@ -85,6 +85,6 @@ extern "C" __int64 sub_1414508d0(__int64* a1, __int64 a2) {
         throw;
     }
 
-    std_vector_Change_array_555f0((char*)a1, new_vec, new_size, new_cap);
-    return a1[0] + byte_off;
+    std_vector_Change_array_555f0((char*)items, new_vec, new_size, new_cap);
+    return items[0] + byte_off;
 }

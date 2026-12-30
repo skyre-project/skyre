@@ -4,16 +4,17 @@
 #include "global_names.h"  // global names
 extern "C" void hkgpMesh_ctor(void* obj);  // 14113fef0
 extern "C" void hkgpMesh_appendFromGeometry_Transform(void* obj, void* geometry, void* transform, int material, bool unk5, bool unk6);  // 1411442a0
-extern "C" void hkgpMesh_appendToGeometry(void* obj, hkGeometry* a1, int a3);  // 1411440d0
+extern "C" void hkgpMesh_appendToGeometry(void* obj, hkGeometry* geom, int flip);  // 1411440d0
 extern "C" long long hkgpMesh_dtor_3ffc0(void* obj);  // 14113ffc0
 extern "C" char DAT_14325a850[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_141123ab0(hkGeometry* geometry /* name src: FO4_PDB */) {
-    char v3[296];
-    hkgpMesh_ctor(v3);
-    hkgpMesh_appendFromGeometry_Transform(v3, geometry, hkTransformIdentity, -1, false, false);
+    char partMesh[296];
+    hkgpMesh_ctor(partMesh);
+    hkgpMesh_appendFromGeometry_Transform(partMesh, geometry, hkTransformIdentity, -1, false, false);
     geometry->triangles.size = 0;
     geometry->vertices.size = 0;
-    hkgpMesh_appendToGeometry(v3, geometry, 0);
-    return hkgpMesh_dtor_3ffc0(v3);
+    hkgpMesh_appendToGeometry(partMesh, geometry, 0);
+    return hkgpMesh_dtor_3ffc0(partMesh);
 }

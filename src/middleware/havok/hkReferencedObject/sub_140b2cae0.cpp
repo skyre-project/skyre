@@ -38,7 +38,7 @@ extern "C" int hkString_strCmp(unsigned long long a, unsigned long long b);  // 
 extern "C" unsigned long long hkClass_getName(void* it);  // 140ab16c0
 extern "C" long long hkRootLevelContainer_findObjectByType(unsigned long long a, unsigned long long b, long long cur);  // 140b2ef70
 
-extern "C" void sub_140b2cae0(hkbCharacterSetup* characterSetup, long long* param_2, void* animationName /* src: GUESS (medium) */) {
+extern "C" void sub_140b2cae0(hkbCharacterSetup* characterSetup, long long* loader /* src: GUESS (medium) */, void* animationName /* src: GUESS (medium) */) {
     hkbCharacterSetup* const self_ = characterSetup;
     if (characterSetup == nullptr) return;
     hkaSkeleton* animationSkeleton = self_->animationSkeleton;
@@ -49,7 +49,7 @@ extern "C" void sub_140b2cae0(hkbCharacterSetup* characterSetup, long long* para
     long long index = 0;
     if (size > 0) {
         do {
-            unsigned long long uVar6 = ((unsigned long long (*)(void*, void*, unsigned long long, void*))((void**)*(void**)param_2)[0x18 / 8])(param_2, animationName,
+            unsigned long long uVar6 = ((unsigned long long (*)(void*, void*, unsigned long long, void*))((void**)*(void**)loader)[0x18 / 8])(loader, animationName,
                                                                                                                                                ((unsigned long long*)characterStringData->retargetingSkeletonMapperFilenames.data)[index] & ~1ull, hkRootLevelContainerClass);
             unsigned long long typeName = hkClass_getName(hkaSkeletonMapperClass);
             for (Struct_140b2cae0_lVar8* prevObject = (Struct_140b2cae0_lVar8*)hkRootLevelContainer_findObjectByType(uVar6, typeName, 0); prevObject != 0;

@@ -47,15 +47,15 @@ extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 extern "C" char* hkDataObject_ctor_5a910(char* a, char* b);  // 140c5a910
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
 extern "C" unsigned int ReadPackedInt(char* self);  // 140c68470
-extern "C" unsigned int hkBinaryTagfileReader_ReadPackedInt(char* a1);  // 140c68520
+extern "C" unsigned int hkBinaryTagfileReader_ReadPackedInt(char* self);  // 140c68520
 extern "C" void hkArrayBase_char_append(void* self, void*** alloc, void* src, int count);  // 140c68d50
 extern "C" int sub_140c69a30(Struct_140c68730* reader);
 extern "C" void* hkBinaryTagfileReader_Reader_readObjectTopLevel(Struct_140c68730* self, char* objectOut, int tagType, char* className);  // 140c69c20
 extern "C" void hkIArchive_readArrayGeneric(char* self, unsigned char* p, int size, unsigned count);  // 140cc05c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) */, char* a2) {
-    void* v9[4];
+extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) */, char* outRef /* src: GUESS (medium) */) {
+    void* errStream[4];
     char buf[512];
     union {
         unsigned int magic1;
@@ -66,18 +66,18 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
     hkIArchive_readArrayGeneric((char*)((Struct_140c6a190_a1*)reader)->unk08, (unsigned char*)&u1, 4, 1);
     hkIArchive_readArrayGeneric((char*)((Struct_140c6a190_a1*)reader)->unk08, (unsigned char*)&magic2, 4, 1);
     if (u1.magic1 != 0xCAB00D1Eu || magic2 != 0xD011FACEu) {
-        hkErrStream_ctor(v9, buf, 0x200);
-        hkOstream_write_char_const((char*)v9, "This does not look like a binary tagfile (magic number mismatch)");
+        hkErrStream_ctor(errStream, buf, 0x200);
+        hkOstream_write_char_const((char*)errStream, "This does not look like a binary tagfile (magic number mismatch)");
         ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0x2AB6036Fu, buf, "Tagfile\\Binary\\hkBinaryTagfileReader.cpp", 0x20A);
-        hkOstream_dtor_aeed0(v9);
-        hkRefPtr_ctor(a2, 0);
-        return a2;
+        hkOstream_dtor_aeed0(errStream);
+        hkRefPtr_ctor(outRef, 0);
+        return outRef;
     }
 
     int tag = hkBinaryTagfileReader_ReadPackedInt((char*)reader);
     if (tag == -1) {
-        hkRefPtr_ctor(a2, 0);
-        return a2;
+        hkRefPtr_ctor(outRef, 0);
+        return outRef;
     }
 
     char* res = 0;
@@ -115,13 +115,13 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
                 arr60->data[arr60->size++] = 0;
                 break;
             }
-            hkErrStream_ctor(v9, buf, 0x200);
-            void* s = hkOstream_write_char_const((char*)v9, "Unrecognised tagfile version ");
+            hkErrStream_ctor(errStream, buf, 0x200);
+            void* s = hkOstream_write_char_const((char*)errStream, "Unrecognised tagfile version ");
             hkOstream_write_int((char*)s, reader->unk00);
             ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0x2AB6036Fu, buf, "Tagfile\\Binary\\hkBinaryTagfileReader.cpp", 0x239);
-            hkOstream_dtor_aeed0(v9);
-            hkRefPtr_ctor(a2, 0);
-            return a2;
+            hkOstream_dtor_aeed0(errStream);
+            hkRefPtr_ctor(outRef, 0);
+            return outRef;
         }
         case 2:
             if (sub_140c69a30(reader) == 1) {
@@ -133,9 +133,9 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
         case 6:
             hkBinaryTagfileReader_Reader_readObjectTopLevel(reader, u1.refBuf, tag, 0);
             if (reader->unk00 < 2) {
-                hkDataObject_ctor_5a910(a2, u1.refBuf);
+                hkDataObject_ctor_5a910(outRef, u1.refBuf);
                 hkRefPtr_Release(u1.refBuf);
-                return a2;
+                return outRef;
             }
             hkRefPtr_Release(u1.refBuf);
             break;
@@ -153,6 +153,6 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
     }
 
 DONE:
-    hkRefPtr_ctor(a2, res);
-    return a2;
+    hkRefPtr_ctor(outRef, res);
+    return outRef;
 }

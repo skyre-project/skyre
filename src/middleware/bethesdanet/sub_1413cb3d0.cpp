@@ -141,14 +141,14 @@ struct TempSharedPtr {
 
 }  // namespace
 
-extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* a1, SharedPtr* pair /* src: GUESS (low) */, void** a3, SharedPtr* a4) {
+extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* self /* src: GUESS (medium) */, SharedPtr* pair /* src: GUESS (low) */, void** a3, SharedPtr* source /* src: GUESS (medium) */) {
     ScopedArgSharedPtr arg2_guard{pair};
 
-    bnet_TaskList_ctor(a1);
-    a1->unk00 = vtbl_141ae8860;
-    a1->unk18 = vtbl_141ae88b0;
+    bnet_TaskList_ctor(self);
+    self->unk00 = vtbl_141ae8860;
+    self->unk18 = vtbl_141ae88b0;
 
-    Struct_1413cb3d0_sub_e0* sub_e0 = (Struct_1413cb3d0_sub_e0*)&a1->unkE0;
+    Struct_1413cb3d0_sub_e0* sub_e0 = (Struct_1413cb3d0_sub_e0*)&self->unkE0;
     sub_e0->unk00 = vtbl_141ae8830;
     sub_e0->unk08 = 0;
     EHVectorConstructorIterator(
@@ -158,10 +158,10 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* a1, SharedPtr* pair /* src: 
         reinterpret_cast<void(__cdecl*)(void*)>(&std_vector_ctor_09fe0),
         reinterpret_cast<void(__cdecl*)(void*)>(&std_vector_dtor_0a340));
 
-    a1->unk00 = vtbl_141ae88c0;
-    a1->unk18 = vtbl_141ae8910;
+    self->unk00 = vtbl_141ae88c0;
+    self->unk18 = vtbl_141ae8910;
 
-    bnet::AsyncOperation* sub_120 = (bnet::AsyncOperation*)&a1->unk120;
+    bnet::AsyncOperation* sub_120 = (bnet::AsyncOperation*)&self->unk120;
     bnet_AsyncOperation_ctor(sub_120);
     sub_120->vtbl = vtbl_141ae8920;
     sub_120->proxy = nullptr;
@@ -173,8 +173,8 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* a1, SharedPtr* pair /* src: 
     sub_120->state = (bnet::AsyncOperationState*)lock_obj;
     sub_120->unk20 = nullptr;
 
-    a1->unk00 = vtbl_141b09b40;
-    a1->unk18 = vtbl_141b09b90;
+    self->unk00 = vtbl_141b09b40;
+    self->unk18 = vtbl_141b09b90;
     sub_120->vtbl = vtbl_141b09ba0;
 
     SharedPtr copy_a2{nullptr, nullptr};
@@ -185,24 +185,24 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* a1, SharedPtr* pair /* src: 
     }
     copy_a2.ptr = pair->ptr;
     copy_a2.rep = rep;
-    bnet_Operation_ctor(reinterpret_cast<void**>((char*)&a1->unk148), reinterpret_cast<void**>(&copy_a2));
+    bnet_Operation_ctor(reinterpret_cast<void**>((char*)&self->unk148), reinterpret_cast<void**>(&copy_a2));
 
-    a1->unk170 = a4->ptr;
-    a1->unk178 = a4->rep;
-    a4->ptr = nullptr;
-    a4->rep = nullptr;
+    self->unk170 = source->ptr;
+    self->unk178 = source->rep;
+    source->ptr = nullptr;
+    source->rep = nullptr;
 
-    a1->unk180 = *a3;
-    ((Struct_1413cb3d0_unk170*)a1->unk170)->unk78 = a1->unk128;
+    self->unk180 = *a3;
+    ((Struct_1413cb3d0_unk170*)self->unk170)->unk78 = self->unk128;
 
-    bool need_notify = !sub_141309000(TempSharedPtr((char*)&a1->unk148).sp.ptr) &&
-                       !bnet_SharedState_HasObject_AtOffset_0x40(TempSharedPtr((char*)&a1->unk148).sp.ptr);
+    bool need_notify = !sub_141309000(TempSharedPtr((char*)&self->unk148).sp.ptr) &&
+                       !bnet_SharedState_HasObject_AtOffset_0x40(TempSharedPtr((char*)&self->unk148).sp.ptr);
 
     if (need_notify) {
-        if (!_InterlockedExchange8(reinterpret_cast<volatile char*>((char*)&a1->unk11), 1)) {
-            (*(void(__fastcall**)(char*))((Struct_1413cb3d0_unk00*)a1->unk00)->unk20)((char*)a1);
+        if (!_InterlockedExchange8(reinterpret_cast<volatile char*>((char*)&self->unk11), 1)) {
+            (*(void(__fastcall**)(char*))((Struct_1413cb3d0_unk00*)self->unk00)->unk20)((char*)self);
         }
     }
 
-    return a1;
+    return self;
 }

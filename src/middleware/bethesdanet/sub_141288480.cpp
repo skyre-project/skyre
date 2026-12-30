@@ -53,24 +53,25 @@ extern "C" void std_vector_Xlen_8a6d0(void* p);  // 14128a6d0
 extern "C" void std_vector_Tidy_89fb0(void* p);  // 141289fb0
 extern "C" char DAT_141b58020[];
 
-extern "C" unsigned long long* sub_141288480(unsigned long long* a1, long long* a2) {
-    a1[0] = 0;
-    a1[1] = 0;
-    a1[2] = 0;
-    long long d = a2[1] - a2[0];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long* sub_141288480(unsigned long long* dest /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
+    dest[0] = 0;
+    dest[1] = 0;
+    dest[2] = 0;
+    long long d = source[1] - source[0];
     unsigned long long n = d / 0x58;
     if (n) {
         if (n > 0x2E8BA2E8BA2E8BAULL)
-            std_vector_Xlen_8a6d0(a1);
+            std_vector_Xlen_8a6d0(dest);
         unsigned long long bytes = 0x58 * n;
         unsigned long long p = MemoryManager_AllocAligned_0ec50(bytes);
-        a1[0] = p;
-        a1[1] = p;
-        unsigned long long base = a1[0];
-        a1[2] = bytes + base;
+        dest[0] = p;
+        dest[1] = p;
+        unsigned long long base = dest[0];
+        dest[2] = bytes + base;
         Struct_141288480_dst* dst = (Struct_141288480_dst*)base;
-        long long e = a2[1];
-        Struct_141288480_src* src = (Struct_141288480_src*)a2[0];
+        long long e = source[1];
+        Struct_141288480_src* src = (Struct_141288480_src*)source[0];
         while ((long long)src != e) {
             *(unsigned long long*)dst = *(unsigned long long*)src;
             dst->unk08 = src->unk08;
@@ -81,21 +82,21 @@ extern "C" unsigned long long* sub_141288480(unsigned long long* a1, long long* 
             dst->unk30 = src->unk30;
             dst->unk38 = 0;
             dst->unk40 = 0;
-            const char* v11 = src->unk38 ? (const char*)src->unk38 : str_Empty_19;
+            const char* sourceText = src->unk38 ? (const char*)src->unk38 : str_Empty_19;
             try {
-                BSString_Set_0d710((BSStr*)&dst->unk38, v11, 0);
+                BSString_Set_0d710((BSStr*)&dst->unk38, sourceText, 0);
                 dst->unk48 = 0;
                 dst->unk50 = 0;
-                const char* v12 = src->unk48 ? (const char*)src->unk48 : str_Empty_19;
-                BSString_Set_0d710((BSStr*)&dst->unk48, v12, 0);
+                const char* sourceLabel = src->unk48 ? (const char*)src->unk48 : str_Empty_19;
+                BSString_Set_0d710((BSStr*)&dst->unk48, sourceLabel, 0);
                 ++dst;
                 ++src;
             } catch (...) {
-                std_vector_Tidy_89fb0(a1);
+                std_vector_Tidy_89fb0(dest);
                 throw;
             }
         }
-        a1[1] = (unsigned long long)dst;
+        dest[1] = (unsigned long long)dst;
     }
-    return a1;
+    return dest;
 }

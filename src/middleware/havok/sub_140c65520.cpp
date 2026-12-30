@@ -13,11 +13,12 @@ static_assert(sizeof(Struct_140c65520_a1) == 0x28, "Struct_140c65520_a1 layout")
 }
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 
-extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c65520(Struct_140c65520_a1* a1) {
-    char* v2 = (char*)a1->unk18;
-    if (!v2)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c65520(Struct_140c65520_a1* lookupCtx /* src: GUESS (low) */) {
+    char* classNode = (char*)lookupCtx->unk18;
+    if (!classNode)
         return nullptr;
-    char* vt = *(char**)a1->unk20;
-    unsigned long long r = hkClass_getName(v2);
-    return (hkDataClassImpl*)((*(unsigned long long (**)(void*, unsigned long long))(vt + 0x48))(a1->unk20, r));
+    char* vt = *(char**)lookupCtx->unk20;
+    unsigned long long r = hkClass_getName(classNode);
+    return (hkDataClassImpl*)((*(unsigned long long (**)(void*, unsigned long long))(vt + 0x48))(lookupCtx->unk20, r));
 }

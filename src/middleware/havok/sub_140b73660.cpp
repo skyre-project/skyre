@@ -43,28 +43,28 @@ static_assert(sizeof(Struct_140b73660_a1) == 0xB8, "Struct_140b73660_a1 layout")
 extern "C" char DAT_1419f3000[];
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 
-extern "C" char* sub_140b73660(Struct_140b73660_a1* a1) {
-    a1->unk08 = 0x1FFFF;
-    a1->unk00 = hkpPointToPathConstraintData_vftable;
-    a1->unk10 = 0;
-    a1->unk18 = 1;
-    a1->path = 0;
-    a1->maxFrictionForce = 0;
-    a1->angularConstrainedDOF = 1;
-    *(__m128*)&a1->unk40 = _mm_setzero_ps();
-    *(__m128*)&a1->unk50 = _mm_setzero_ps();
-    *(__m128*)&a1->unk60 = _mm_setzero_ps();
-    a1->unk40 = 0x3F800000;
-    a1->unk54 = 0x3F800000;
-    a1->unk68 = 0x3F800000;
-    (*(__m128*)&a1->unk70) = _mm_setzero_ps();
-    *(__m128*)&a1->unk80 = _mm_setzero_ps();
-    *(__m128*)&a1->unk90 = _mm_setzero_ps();
-    *(__m128*)&a1->unkA0 = _mm_setzero_ps();
-    a1->unk80 = 0x3F800000;
-    a1->unk94 = 0x3F800000;
-    a1->unkA8 = 0x3F800000;
-    *(__m128*)&a1->unkB0 = _mm_setzero_ps();
-    hkpBridgeConstraintAtom_init((char*)&a1->unk18, (char*)a1);
-    return (char*)a1;
+extern "C" char* sub_140b73660(Struct_140b73660_a1* self /* src: GUESS (high) */) {
+    self->unk08 = 0x1FFFF;
+    self->unk00 = hkpPointToPathConstraintData_vftable;
+    self->unk10 = 0;
+    self->unk18 = 1;
+    self->path = 0;
+    self->maxFrictionForce = 0;
+    self->angularConstrainedDOF = 1;
+    *(__m128*)&self->unk40 = _mm_setzero_ps();
+    *(__m128*)&self->unk50 = _mm_setzero_ps();
+    *(__m128*)&self->unk60 = _mm_setzero_ps();
+    self->unk40 = 0x3F800000;
+    self->unk54 = 0x3F800000;
+    self->unk68 = 0x3F800000;
+    (*(__m128*)&self->unk70) = _mm_setzero_ps();
+    *(__m128*)&self->unk80 = _mm_setzero_ps();
+    *(__m128*)&self->unk90 = _mm_setzero_ps();
+    *(__m128*)&self->unkA0 = _mm_setzero_ps();
+    self->unk80 = 0x3F800000;
+    self->unk94 = 0x3F800000;
+    self->unkA8 = 0x3F800000;
+    *(__m128*)&self->unkB0 = _mm_setzero_ps();
+    hkpBridgeConstraintAtom_init((char*)&self->unk18, (char*)self);
+    return (char*)self;
 }

@@ -10,11 +10,12 @@ struct Struct_141382d00_a1 {
 };
 static_assert(sizeof(Struct_141382d00_a1) == 0x40, "Struct_141382d00_a1 layout");
 }
-extern "C" bool sub_141382d00(Struct_141382d00_a1* a1) {
-    if (*(char*)&a1->unk10) {
-        if (!a1->unk38) {
-            void* v1 = (*(void* (**)(void*))(*(char**)a1 + 0x40))(a1);
-            if ((*(unsigned char (**)(void*))(*(char**)v1 + 0x20))(v1))
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_141382d00(Struct_141382d00_a1* self /* src: GUESS (medium) */) {
+    if (*(char*)&self->unk10) {
+        if (!self->unk38) {
+            void* probeObject = (*(void* (**)(void*))(*(char**)self + 0x40))(self);
+            if ((*(unsigned char (**)(void*))(*(char**)probeObject + 0x20))(probeObject))
                 return true;
         }
     }

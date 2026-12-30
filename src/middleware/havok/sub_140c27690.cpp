@@ -89,15 +89,16 @@ static_assert(sizeof(Struct_140c27690_cur) == 0x58, "Struct_140c27690_cur layout
 extern "C" char DAT_1419ba680[];
 extern "C" float DAT_141b5be28;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c27690(const Struct_140c27690_a1* bodyA /* src: GUESS (low) */, const Struct_140c27690_a2* bodyB /* src: GUESS (low) */, const __m128* basis /* src: GUESS (low) */, __m128* jacOut /* src: GUESS (low) */) {
-    float v4 = bodyA->unk4C + bodyB->unk4C;
+    float massSum = bodyA->unk4C + bodyB->unk4C;
     jacOut[0x13] = _mm_setzero_ps();
     jacOut[0x14] = _mm_setzero_ps();
     jacOut[0x15] = _mm_setzero_ps();
 
-    ((Struct_140c27690_a4*)jacOut)->unk130 = v4;
-    ((Struct_140c27690_a4*)jacOut)->unk144 = v4;
-    ((Struct_140c27690_a4*)jacOut)->unk158 = v4;
+    ((Struct_140c27690_a4*)jacOut)->unk130 = massSum;
+    ((Struct_140c27690_a4*)jacOut)->unk144 = massSum;
+    ((Struct_140c27690_a4*)jacOut)->unk158 = massSum;
 
     jacOut[0x10] = basis[0];
     jacOut[0x11] = basis[1];

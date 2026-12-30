@@ -76,15 +76,16 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" __int64 GHashSetBase_Clear_9ebb0(__int64* table);  // 140e9ebb0
 extern "C" __int64 GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_CheckExpand(char*** self, void* pheapAddr);  // 140e9e790
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
     if (!newSize)
         return (char**)GHashSetBase_Clear_9ebb0((__int64*)self);
     unsigned long long roundedSize;
     if (newSize >= 8) {
-        float v7 = (float)(long long)(newSize - 1);
+        float sizeLog = (float)(long long)(newSize - 1);
         if ((long long)(newSize - 1) < 0)
-            v7 = v7 + 1.8446744e19f;
-        roundedSize = 1ULL << (int)(float)((crt_logf(v7) / 0.69314718f) + 1.0f);
+            sizeLog = sizeLog + 1.8446744e19f;
+        roundedSize = 1ULL << (int)(float)((crt_logf(sizeLog) / 0.69314718f) + 1.0f);
     } else {
         roundedSize = 8;
     }

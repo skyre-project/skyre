@@ -26,6 +26,7 @@ extern "C" char* GASFnCall_Arg(void** self, int id);  // 140d0c7f0
 extern "C" long long GASDateObject_UpdateLocal(Struct_140dbb650* p);  // 140dbdd00
 extern "C" char DAT_141a2d528[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140dbbce0(GASFnCall* self /* src: GUESS (medium) */) {
     if (!GASFnCall_CheckThisPtr(self, 0x23)) {
         GASFnCall_ThisPtrError((char*)self, str_Date, 0, 0);
@@ -34,8 +35,8 @@ extern "C" long long sub_140dbbce0(GASFnCall* self /* src: GUESS (medium) */) {
     long long result = (long long)self->ThisPtr;
     Struct_140dbb650* date = (Struct_140dbb650*)(result ? (char*)(result - 0x20) : 0);
     if (self->NArgs >= 1) {
-        char* v4 = GASFnCall_Arg((void**)self, 0);
-        double newSeconds = GASValue_ToNumber((Val*)v4, (char*)self->Env);
+        char* argumentSlot = GASFnCall_Arg((void**)self, 0);
+        double newSeconds = GASValue_ToNumber((Val*)argumentSlot, (char*)self->Env);
         int unk70 = date->unk70;
         int timeShift = 0x3E8 * ((int)newSeconds - unk70 % 0xEA60 / 0x3E8);
         date->unk68 += timeShift;

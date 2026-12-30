@@ -5,14 +5,14 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d7c0f0(GFxDataAllocator* a1) {
+extern "C" long long sub_140d7c0f0(GFxDataAllocator* allocator /* src: GUESS (high) */) {
     long long result;
-    if (a1->pAllocations) {
+    if (allocator->pAllocations) {
         void* v;
         do {
-            v = *(void**)a1->pAllocations;
-            result = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, a1->pAllocations);
-            *(void**)&a1->pAllocations = v;
+            v = *(void**)allocator->pAllocations;
+            result = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, allocator->pAllocations);
+            *(void**)&allocator->pAllocations = v;
         } while (v);
     }
     return result;

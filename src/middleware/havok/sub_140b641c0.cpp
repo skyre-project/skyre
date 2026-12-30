@@ -34,22 +34,23 @@ extern "C" void* hkpConstraintInstance_FindModifierAtom(hkpConstraintInstance* s
 extern "C" void hkpWorldConstraintUtil_addModifier(long long self, long long* constraintOwner, short* param_3);  // 140b82f10
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" long long sub_140b641c0(hkpConstraintInstance* a1, __m128* a2, __m128* a3) {
-    Struct_140b641c0_result* result = (Struct_140b641c0_result*)hkpConstraintInstance_FindModifierAtom(a1, 0x1b);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140b641c0(hkpConstraintInstance* constr /* src: GUESS (medium) */, __m128* pivotA /* src: GUESS (medium) */, __m128* pivotB /* src: GUESS (medium) */) {
+    Struct_140b641c0_result* result = (Struct_140b641c0_result*)hkpConstraintInstance_FindModifierAtom(constr, 0x1b);
     if (result) {
-        (*(__m128*)&result->unk30) = *a2;
-        *(__m128*)&result->unk40 = *a3;
+        (*(__m128*)&result->unk30) = *pivotA;
+        *(__m128*)&result->unk40 = *pivotB;
         return (long long)result;
     }
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
-    Struct_140b641c0_v8* v8 = (Struct_140b641c0_v8*)obj->blockAlloc(0x50);
-    if (v8) {
-        v8->unk00 = 0x1b;
-        v8->unk10 = 0x50;
+    Struct_140b641c0_v8* atomBlk = (Struct_140b641c0_v8*)obj->blockAlloc(0x50);
+    if (atomBlk) {
+        atomBlk->unk00 = 0x1b;
+        atomBlk->unk10 = 0x50;
     }
-    (*(__m128*)&v8->unk30) = *a2;
-    *(__m128*)&v8->unk40 = *a3;
+    (*(__m128*)&atomBlk->unk30) = *pivotA;
+    *(__m128*)&atomBlk->unk40 = *pivotB;
     return ((long long (*)(long long, long long*, short*))hkpWorldConstraintUtil_addModifier)(
-        (long long)a1, (long long*)a1->owner, (short*)v8);
+        (long long)constr, (long long*)constr->owner, (short*)atomBlk);
 }

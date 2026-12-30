@@ -50,13 +50,13 @@ extern "C" void bnet_SharedMutex_ctor(char* p);  // 1413821d0
 extern "C" long long bnet_Library_Initialize(char* a, char* b);  // 1412fba10
 extern "C" void sub_1412f7fc0(void* p);
 
-extern "C" long long sub_1412fb810(char* a1) {
+extern "C" long long sub_1412fb810(char* source /* src: GUESS (medium) */) {
     int result = 1;
     if (_InterlockedCompareExchange8(&g_bnet_Library_bCreated, 1, 0))
         return 1;
     char* allocatorPair[2];
     char* defaultStorage[6];
-    sub_14128a960((char*)allocatorPair, a1);
+    sub_14128a960((char*)allocatorPair, source);
     if (!allocatorPair[0] || !allocatorPair[1]) {
         char* defaultPair = sub_14128a980((char*)defaultStorage, import_malloc, import_free);
         sub_14128a9b0((char*)allocatorPair, defaultPair);
@@ -100,6 +100,6 @@ extern "C" long long sub_1412fb810(char* a1) {
         object = (Struct_1412fb810_v5*)g_bnet_Library_Create_ptr;
     }
     if (object)
-        return bnet_Library_Initialize((char*)object, a1);
+        return bnet_Library_Initialize((char*)object, source);
     return 3;
 }

@@ -47,7 +47,8 @@ struct DelPair {
 };
 }
 
-extern "C" long long* sub_1412a8a80(long long* a1, Struct_1412a8a80_a2* object /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_1412a8a80(long long* out /* src: GUESS (medium) */, Struct_1412a8a80_a2* object /* src: GUESS (low) */) {
     Struct_1412a8a80_v4* newCallback = (Struct_1412a8a80_v4*)g_bnet_ModDetails_dtor_pItem(0x4C8);
     newCallback->unk00 = vtbl_141ad7f90;
     long long* dst = (long long*)&newCallback->unk08;
@@ -58,9 +59,9 @@ extern "C" long long* sub_1412a8a80(long long* a1, Struct_1412a8a80_a2* object /
         void* sourceCallable = (void*)src[0];
         if (sourceCallable && sourceCallable == (void*)(src + 2)) {
             DelPair tmp;
-            long long* v7 = (*(long long* (**)(void*, DelPair*, char*, int))(*(char**)sourceCallable + 0x18))(
+            long long* copiedCallable = (*(long long* (**)(void*, DelPair*, char*, int))(*(char**)sourceCallable + 0x18))(
                 sourceCallable, &tmp, (char*)&newCallback->unk18, 0x60);
-            bnet_OwnedPointer_assign_acdb0(dst, v7);
+            bnet_OwnedPointer_assign_acdb0(dst, copiedCallable);
             if (tmp.fn)
                 tmp.fn(tmp.p);
             tmp.p = nullptr;
@@ -80,7 +81,7 @@ extern "C" long long* sub_1412a8a80(long long* a1, Struct_1412a8a80_a2* object /
     bnet_CallbackParams_ctor_abaf0((char*)&newCallback->unk78, (char*)&object->unk78);
     newCallback->unk4C0 = object->unk4C0;
     newCallback->unk00 = vtbl_141ad7fb0;
-    a1[0] = (long long)newCallback;
-    a1[1] = (long long)&bnet_DeleteObject_a9060;
-    return a1;
+    out[0] = (long long)newCallback;
+    out[1] = (long long)&bnet_DeleteObject_a9060;
+    return out;
 }

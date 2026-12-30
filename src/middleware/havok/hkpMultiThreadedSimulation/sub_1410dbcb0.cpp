@@ -207,7 +207,7 @@ static_assert(offsetof(ToiEvent, f58) == 0x58, "ToiEvent layout");
 static_assert(offsetof(ToiEvent, f80) == 0x80, "ToiEvent layout");
 }  // namespace
 
-extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* a1, hkpProcessCollisionOutput* a2, HavokNarrowPhaseJob* a3, LPCRITICAL_SECTION a4) {
+extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (medium) */, hkpProcessCollisionOutput* collisionOut /* src: GUESS (medium) */, HavokNarrowPhaseJob* narrowJob /* src: GUESS (medium) */, LPCRITICAL_SECTION critSection /* src: GUESS (medium) */) {
     Struct_1410dbcb0_tls* tls = (Struct_1410dbcb0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410dbcb0_cur* cur = (Struct_1410dbcb0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -217,10 +217,10 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* a1, hkpProcessCollisio
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    EnterCriticalSection(a4);
+    EnterCriticalSection(critSection);
 
-    int size = a1->unk48;
-    int cap = a1->unk4C & 0x3fffffff;
+    int size = sim->unk48;
+    int cap = sim->unk4C & 0x3fffffff;
     if (size >= cap) {
         void* stream[4];
         char buf[512];
@@ -231,14 +231,14 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* a1, hkpProcessCollisio
         void* err = hkSingleton_hkError_s_instance;
         ((hkError*)err)->message(1, 0xf0323454u, buf, "World\\Simulation\\Multithreaded\\hkpMultithreadedSimulation.cpp", 0x415);
         hkOstream_dtor_aeed0(stream);
-        LeaveCriticalSection(a4);
+        LeaveCriticalSection(critSection);
         return;
     }
 
-    intptr_t idx = a1->unk48;
-    ToiEvent* base = (ToiEvent*)a1->unk40;
+    intptr_t idx = sim->unk48;
+    ToiEvent* base = (ToiEvent*)sim->unk40;
     int newSize = (int)idx + 1;
-    a1->unk48 = newSize;
+    sim->unk48 = newSize;
     int count = newSize - (int)idx;
     if (count > 0) {
         char* p = (char*)(base + idx) + 0x28;
@@ -252,8 +252,8 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* a1, hkpProcessCollisio
         } while (n != 0);
     }
 
-    ToiEvent* arr = (ToiEvent*)a1->unk40;
-    LeaveCriticalSection(a4);
+    ToiEvent* arr = (ToiEvent*)sim->unk40;
+    LeaveCriticalSection(critSection);
 
     Struct_1410dbcb0_tls2* tls2 = (Struct_1410dbcb0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410dbcb0_cur2* cur2 = (Struct_1410dbcb0_cur2*)tls2->unk08;
@@ -265,32 +265,32 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* a1, hkpProcessCollisio
     }
 
     Struct_1410dbcb0_dst* dst = (Struct_1410dbcb0_dst*)(arr + idx);
-    dst->unk00 = *(uint32_t*)&a2->toi.time;
+    dst->unk00 = *(uint32_t*)&collisionOut->toi.time;
 
-    hkpWorld* world = (hkpWorld*)(void*)a1->world;
-    intptr_t motionType = (intptr_t)((int8_t)a3->unk10) << 6;
+    hkpWorld* world = (hkpWorld*)(void*)sim->world;
+    intptr_t motionType = (intptr_t)((int8_t)narrowJob->unk10) << 6;
     char* table = (char*)world->collisionDispatcher;
     dst->unk08 = *(uint8_t*)&((Struct_1410dbcb0_table*)((char*)table + motionType))->unk2764;
 
-    dst->unk04 = *(uint32_t*)&a2->toi.seperatingVelocity;
-    _mm_store_ps(&dst->unk70, _mm_load_ps((const float*)&a2->toi));
-    _mm_store_ps(&dst->unk80, _mm_load_ps((const float*)((Struct_1410dbcb0_a2*)a2)->unk3020));
+    dst->unk04 = *(uint32_t*)&collisionOut->toi.seperatingVelocity;
+    _mm_store_ps(&dst->unk70, _mm_load_ps((const float*)&collisionOut->toi));
+    _mm_store_ps(&dst->unk80, _mm_load_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->unk3020));
 
-    Struct_1410dbcb0_c0* c0 = (Struct_1410dbcb0_c0*)a3->bodyA;
+    Struct_1410dbcb0_c0* c0 = (Struct_1410dbcb0_c0*)narrowJob->bodyA;
     dst->unk10 = (char*)c0 + (int8_t)c0->unk20;
 
-    Struct_1410dbcb0_c1* c1 = (Struct_1410dbcb0_c1*)a3->unk20;
+    Struct_1410dbcb0_c1* c1 = (Struct_1410dbcb0_c1*)narrowJob->unk20;
     dst->unk18 = (char*)c1 + (int8_t)c1->unk20;
 
-    _mm_storeu_ps(&dst->unk28, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)a2)->unk3050));
-    _mm_storeu_ps(&dst->unk38, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)a2)->unk3060));
+    _mm_storeu_ps(&dst->unk28, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->unk3050));
+    _mm_storeu_ps(&dst->unk38, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->unk3060));
 
-    dst->unk20 = (unsigned long long)a3->contactHandler;
-    dst->unk48 = a2->toi.properties.extendedUserDatas[0];
-    dst->unk4C = a2->toi.properties.extendedUserDatas[1];
-    dst->unk50 = a2->toi.properties.extendedUserDatas[2];
-    dst->unk54 = a2->toi.properties.extendedUserDatas[3];
-    dst->unk58 = a2->toi.properties.extendedUserDatas[4];
-    dst->unk5C = a2->toi.properties.extendedUserDatas[5];
-    dst->unk60 = a2->toi.properties.extendedUserDatas[6];
+    dst->unk20 = (unsigned long long)narrowJob->contactHandler;
+    dst->unk48 = collisionOut->toi.properties.extendedUserDatas[0];
+    dst->unk4C = collisionOut->toi.properties.extendedUserDatas[1];
+    dst->unk50 = collisionOut->toi.properties.extendedUserDatas[2];
+    dst->unk54 = collisionOut->toi.properties.extendedUserDatas[3];
+    dst->unk58 = collisionOut->toi.properties.extendedUserDatas[4];
+    dst->unk5C = collisionOut->toi.properties.extendedUserDatas[5];
+    dst->unk60 = collisionOut->toi.properties.extendedUserDatas[6];
 }

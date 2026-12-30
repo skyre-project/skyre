@@ -167,7 +167,7 @@ struct Struct_140d4c8a0_self {
 static_assert(sizeof(Struct_140d4c8a0_self) == 0x25E8, "Struct_140d4c8a0_self layout");
 }
 struct RefObj_140d4c8a0;
-extern "C" long long GFxKeyboardState_ResetState(void* a1);  // 140ded560
+extern "C" long long GFxKeyboardState_ResetState(void* keyboardState);  // 140ded560
 extern "C" long RefCountImpl_AddRef(void* self);  // 140cf31e0
 namespace {
 // Struct_140d524c0_block_2: the part of an object this function uses; src: SHAPE (a view, class not known)

@@ -23,36 +23,36 @@ static_assert(sizeof(Struct_1405f55d0_a3) == 0x20, "Struct_1405f55d0_a3 layout")
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141900180[];
 extern "C" void* DAT_1431e0138;
-extern "C" void BNETRequester_OnRequestDone_faca0(int a1, void* key, void* a3);  // 1405faca0
+extern "C" void BNETRequester_OnRequestDone_faca0(int requestKind, void* key, void* responseCtx);  // 1405faca0
 extern "C" void* sub_141256400(char* self, char* result, long long unk1, long long unk2, int unk3, char* onResult);
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1405f55d0(Struct_1405f55d0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405f55d0_a3* key /* src: GUESS (medium) */, long long a4, long long a5, int a6) {
-    const char* v6 = str_Empty_19;
+extern "C" long long sub_1405f55d0(Struct_1405f55d0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405f55d0_a3* key /* src: GUESS (medium) */, long long bundleCursor /* src: GUESS (low) */, long long bundleLimit /* src: GUESS (low) */, int bundleMode /* src: GUESS (low) */) {
+    const char* requestNameText = str_Empty_19;
     void* p = key->unk18;
     if (p)
-        v6 = (const char*)p;
+        requestNameText = (const char*)p;
     if (((char*)BSWin32SystemUtility_func())[0x11f]) {
         void* onResult[8];
         union {
-            char v13;
+            char previewBuffer;
             char v13_room[0x10];
         };  // stackobj: retail rsp0-0x58 next 0x50 room 0x50; sub_141256400 touches 0xc through it
         onResult[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_Vccs_BundlePreviewInfo_ptr64;
         onResult[1] = (void*)BNETRequester_OnRequestDone_faca0;
         onResult[7] = onResult;
-        long long* r = (long long*)sub_141256400((char*)g_pBSPlatform_BSBethesdaPlatform, &v13, a4, a5, a6, (char*)onResult);
+        long long* r = (long long*)sub_141256400((char*)g_pBSPlatform_BSBethesdaPlatform, &previewBuffer, bundleCursor, bundleLimit, bundleMode, (char*)onResult);
         long long result = *r;
         if (result == -1)
-            BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)v6, 2);
+            BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)requestNameText, 2);
         else
-            BNETRequestList_Add((char*)&self->unk08, requestCode, (void*)v6, (void*)result);
+            BNETRequestList_Add((char*)&self->unk08, requestCode, (void*)requestNameText, (void*)result);
         return result;
     } else {
-        BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)v6, 0x30);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)requestNameText, 0x30);
         return -1;
     }
 }

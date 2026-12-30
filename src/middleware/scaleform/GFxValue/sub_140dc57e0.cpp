@@ -63,7 +63,7 @@ extern "C" char* GASFnCall_Arg(GASFnCall* self, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASValue_SetAsCharacter(unsigned char* self, long long* character);  // 140d0d5c0
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" unsigned long long GASValue_ToUInt32(char* v, void* ctx);  // 140d0eff0
 extern "C" char* GASEnvironment_GetLog(char* a);  // 140d27ac0
@@ -98,6 +98,7 @@ struct KeyDesc {
 }
 
 // sub_140d27ac0  name: GASEnvironment::GetLog  // src: COMMUNITY (CrashLogger; the code agrees: result is used as log for warnings)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
     unsigned char* res = (unsigned char*)((*(void**)(uint64_t*)&call->Result));
     GASValue_DropRefs(res);
@@ -109,16 +110,16 @@ extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
 
     unsigned int controllerIdx = 0;
     if (nargs >= 4) {
-        char* arg3 = GASFnCall_Arg(call, 3);
-        controllerIdx = GASValue_ToUInt32(arg3, (Struct_140d192f0*)call->Env);
+        char* controllerArgument = GASFnCall_Arg(call, 3);
+        controllerIdx = GASValue_ToUInt32(controllerArgument, (Struct_140d192f0*)call->Env);
     }
 
     char* root = GASEnvironment_GetMovieRoot((char*)(Struct_140d192f0*)call->Env);
     Struct_140dc57e0_focusObj* focusObj;
 
-    char* arg1;
+    char* focusArgument;
     char t1;
-    if (((*(int*)(uint32_t*)&call->NArgs)) >= 2 && (arg1 = GASFnCall_Arg(call, 1), (t1 = *arg1) != 0) && t1 != 10 && *GASFnCall_Arg(call, 1) != 1) {
+    if (((*(int*)(uint32_t*)&call->NArgs)) >= 2 && (focusArgument = GASFnCall_Arg(call, 1), (t1 = *focusArgument) != 0) && t1 != 10 && *GASFnCall_Arg(call, 1) != 1) {
         char* v = GASFnCall_Arg(call, 1);
         focusObj = (Struct_140dc57e0_focusObj*)GASValue_ToASCharacter(v, (Struct_140d192f0*)call->Env);
         if (focusObj)
@@ -150,16 +151,16 @@ extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
 
     bool includeFocusEnabled;
     if (((*(int*)(uint32_t*)&call->NArgs)) >= 3) {
-        char* arg2 = GASFnCall_Arg(call, 2);
-        includeFocusEnabled = GASValue_ToBool(arg2, (long long)(Struct_140d192f0*)call->Env);
+        char* includeArgument = GASFnCall_Arg(call, 2);
+        includeFocusEnabled = GASValue_ToBool(includeArgument, (long long)(Struct_140d192f0*)call->Env);
     } else {
         includeFocusEnabled = false;
     }
 
     long long ctx = (long long)(Struct_140d192f0*)call->Env;
-    char* arg0 = GASFnCall_Arg(call, 0);
+    char* keyArgument = GASFnCall_Arg(call, 0);
     Struct_140dc57e0_strNode* strNode = 0;
-    GASValue_ToStringImpl(arg0, (long long*)&strNode, ctx, -1, 0);
+    GASValue_ToStringImpl(keyArgument, (long long*)&strNode, ctx, -1, 0);
 
     uint8_t shiftFlag = 0;
     const char* s = (const char*)strNode->unk00;

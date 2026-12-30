@@ -27,8 +27,8 @@ extern "C" void* FixedString_FixedString_Move_525a0(void* self, void* a2);  // 1
 extern "C" __declspec(noreturn) void std_vector_Xlen_564e0();
 extern "C" void sub_1414567e0(char* a, char* b);
 
-extern "C" Elem* sub_141451890(Vec60* allocator /* src: GUESS (medium) */, Elem* a2, Elem* a3) {
-    intptr_t idx = a2 - allocator->first;
+extern "C" Elem* sub_141451890(Vec60* allocator /* src: GUESS (medium) */, Elem* position /* src: GUESS (medium) */, Elem* source /* src: GUESS (medium) */) {
+    intptr_t idx = position - allocator->first;
     intptr_t old_size = allocator->last - allocator->first;
     if (old_size == 0x2AAAAAAAAAAAAAALL)
         std_vector_Xlen_564e0();
@@ -46,19 +46,19 @@ extern "C" Elem* sub_141451890(Vec60* allocator /* src: GUESS (medium) */, Elem*
     Elem* new_vec = (Elem*)g_bnet_ModDetails_dtor_pItem(new_cap * sizeof(Elem));
     Elem* ins_ptr = new_vec + idx;
     Elem* next_ptr = ins_ptr + 1;
-    ins_ptr->f0 = a3->f0;
-    FixedString_FixedString_Move_525a0(ins_ptr->f8, a3->f8);
+    ins_ptr->f0 = source->f0;
+    FixedString_FixedString_Move_525a0(ins_ptr->f8, source->f8);
 
     Elem* destroy_start = ins_ptr;
     try {
         Elem* old_last = allocator->last;
         Elem* old_first = allocator->first;
-        if (a2 == old_last) {
+        if (position == old_last) {
             std_Uninitialized_move_51fd0(old_first, old_last, new_vec, allocator);
         } else {
-            std_Uninitialized_move_51fd0(old_first, a2, new_vec, allocator);
+            std_Uninitialized_move_51fd0(old_first, position, new_vec, allocator);
             destroy_start = new_vec;
-            std_Uninitialized_move_51fd0(a2, allocator->last, ins_ptr + 1, allocator);
+            std_Uninitialized_move_51fd0(position, allocator->last, ins_ptr + 1, allocator);
         }
     } catch (...) {
         std_Destroy_range_0x60_42c00(allocator, (char*)destroy_start, (char*)next_ptr);

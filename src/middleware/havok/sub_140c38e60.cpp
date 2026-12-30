@@ -45,7 +45,8 @@ extern "C" float* computeInertiaFromIntegrals(float* integrals, float mass, floa
 extern "C" __m128 DAT_141864da0;
 extern "C" float DAT_141b5bde4;
 
-extern "C" int sub_140c38e60(const MeshGeometry* geom /* src: GUESS (medium) */, float a2, MassProperties* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140c38e60(const MeshGeometry* geom /* src: GUESS (medium) */, float a2, MassProperties* massOut /* src: GUESS (medium) */) {
     __m128 zero = _mm_setzero_ps();
     if (a2 <= 0.0f) {
         return 1;
@@ -74,49 +75,49 @@ extern "C" int sub_140c38e60(const MeshGeometry* geom /* src: GUESS (medium) */,
         return 1;
     }
 
-    a3->volume = vol;
-    a3->mass = a2;
-    float* inertiaPtr = (float*)&a3->inertia0;
-    computeInertiaFromIntegrals((float*)&integrals, a2, a2 / vol, (float*)&a3->centerOfMass, inertiaPtr);
+    massOut->volume = vol;
+    massOut->mass = a2;
+    float* inertiaPtr = (float*)&massOut->inertia0;
+    computeInertiaFromIntegrals((float*)&integrals, a2, a2 / vol, (float*)&massOut->centerOfMass, inertiaPtr);
 
-    a3->centerOfMass = _mm_add_ps(a3->centerOfMass, center);
+    massOut->centerOfMass = _mm_add_ps(massOut->centerOfMass, center);
     float scale = kFloat_0p1;
     float minIxx = boxProps.inertia0.m128_f32[0] * scale;
 
     if (minIxx > inertiaPtr[0]) {
         float cx = center.m128_f32[0];
         inertiaPtr[0] = minIxx;
-        a3->centerOfMass.m128_f32[0] = cx;
-        float v1 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[1]), zero));
-        inertiaPtr[4] = v1;
-        float v2 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[2]), zero));
-        inertiaPtr[1] = v1;
-        inertiaPtr[8] = v2;
-        inertiaPtr[2] = v2;
+        massOut->centerOfMass.m128_f32[0] = cx;
+        float offXY = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[1]), zero));
+        inertiaPtr[4] = offXY;
+        float offZX = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[2]), zero));
+        inertiaPtr[1] = offXY;
+        inertiaPtr[8] = offZX;
+        inertiaPtr[2] = offZX;
     }
 
     float minIyy = boxProps.inertia1.m128_f32[1] * scale;
     if (minIyy > inertiaPtr[5]) {
         inertiaPtr[5] = minIyy;
-        a3->centerOfMass.m128_f32[1] = center.m128_f32[1];
-        float v1 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[4]), zero));
-        inertiaPtr[1] = v1;
-        inertiaPtr[4] = v1;
-        float v2 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[6]), zero));
-        inertiaPtr[9] = v2;
-        inertiaPtr[6] = v2;
+        massOut->centerOfMass.m128_f32[1] = center.m128_f32[1];
+        float offXY = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[4]), zero));
+        inertiaPtr[1] = offXY;
+        inertiaPtr[4] = offXY;
+        float offZX = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[6]), zero));
+        inertiaPtr[9] = offZX;
+        inertiaPtr[6] = offZX;
     }
 
     float minIzz = boxProps.inertia2.m128_f32[2] * scale;
     if (minIzz > inertiaPtr[10]) {
         inertiaPtr[10] = minIzz;
-        a3->centerOfMass.m128_f32[2] = center.m128_f32[2];
-        float v1 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[8]), zero));
-        inertiaPtr[2] = v1;
-        inertiaPtr[8] = v1;
-        float v2 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[9]), zero));
-        inertiaPtr[6] = v2;
-        inertiaPtr[9] = v2;
+        massOut->centerOfMass.m128_f32[2] = center.m128_f32[2];
+        float offXY = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[8]), zero));
+        inertiaPtr[2] = offXY;
+        inertiaPtr[8] = offXY;
+        float offZX = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[9]), zero));
+        inertiaPtr[6] = offZX;
+        inertiaPtr[9] = offZX;
     }
 
     return 0;

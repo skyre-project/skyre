@@ -78,7 +78,7 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
-extern "C" char* FixedString_FixedString_Move_7c470(char* dst, char* a2);  // 14137c470
+extern "C" char* FixedString_FixedString_Move_7c470(char* dst, char* source);  // 14137c470
 extern "C" void std_vector_Emplace_reallocate_f7dd0(void* self, void* place, void* item);  // 1413f7dd0
 extern "C" long long std_vector_emplace_back_f9660(long long* self);  // 1413f9660
 extern "C" void FixedVector_DestroyInline_fc890(char* self);  // 1413fc890
@@ -92,16 +92,16 @@ struct ElemC0 {
 };
 }
 
-extern "C" char* sub_141405950(Struct_141405950_a1* a1) {
-    ElemC0* first = (ElemC0*)((long long*)a1)[0];
-    ElemC0* last = (ElemC0*)((long long*)a1)[1];
+extern "C" char* sub_141405950(Struct_141405950_a1* elements /* src: GUESS (medium) */) {
+    ElemC0* first = (ElemC0*)((long long*)elements)[0];
+    ElemC0* last = (ElemC0*)((long long*)elements)[1];
     if (first != last) {
-        std_vector_emplace_back_f9660((long long*)a1);
-        ((long long*)a1)[3] = ((ElemC0*)((long long*)a1)[1] - (ElemC0*)((long long*)a1)[0]);
-        return (char*)((long long*)a1)[1] - 0xC0;
+        std_vector_emplace_back_f9660((long long*)elements);
+        ((long long*)elements)[3] = ((ElemC0*)((long long*)elements)[1] - (ElemC0*)((long long*)elements)[0]);
+        return (char*)((long long*)elements)[1] - 0xC0;
     }
 
-    unsigned long long newSize = (unsigned long long)((long long*)a1)[3] + 1;
+    unsigned long long newSize = (unsigned long long)((long long*)elements)[3] + 1;
     if (newSize > 12) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
@@ -118,43 +118,43 @@ extern "C" char* sub_141405950(Struct_141405950_a1* a1) {
             }
         }
 
-        unsigned long long cap = (ElemC0*)((long long*)a1)[2] - (ElemC0*)((long long*)a1)[0];
+        unsigned long long cap = (ElemC0*)((long long*)elements)[2] - (ElemC0*)((long long*)elements)[0];
         if (newSize > cap) {
             if (newSize > 0x155555555555555ULL) {
                 std_vector_Xlen_742e0();
             }
-            std_vector_Reallocate_03f10((long long*)a1, newSize);
+            std_vector_Reallocate_03f10((long long*)elements, newSize);
         }
 
         unsigned long long i = 0;
-        if ((unsigned long long)((long long*)a1)[3] > 0) {
-            Struct_141405950_src* src = (Struct_141405950_src*)&a1->unk70;
+        if ((unsigned long long)((long long*)elements)[3] > 0) {
+            Struct_141405950_src* src = (Struct_141405950_src*)&elements->unk70;
             do {
-                Struct_141405950_dst* dst = (Struct_141405950_dst*)((long long*)a1)[1];
-                if ((char*)((long long*)a1)[2] == (char*)dst) {
-                    std_vector_Emplace_reallocate_f7dd0(a1, dst, (char*)src - 0x50);
+                Struct_141405950_dst* dst = (Struct_141405950_dst*)((long long*)elements)[1];
+                if ((char*)((long long*)elements)[2] == (char*)dst) {
+                    std_vector_Emplace_reallocate_f7dd0(elements, dst, (char*)src - 0x50);
                 } else {
                     FixedString_FixedString_Move_0c6e0((long long*)dst, (long long*)((char*)src - 0x50));
                     dst->unk48 = *(long long*)((char*)src - 0x8);
                     FixedString_FixedString_Move_7c470((char*)&dst->unk50, (char*)src);
                     dst->unkB0 = src->unk60;
                     dst->unkB8 = src->unk68;
-                    ((long long*)a1)[1] += 0xC0;
+                    ((long long*)elements)[1] += 0xC0;
                 }
                 ++i;
                 src = (Struct_141405950_src*)((Struct_141405950_src_2*)src)->unkC0;
-            } while (i < (unsigned long long)((long long*)a1)[3]);
+            } while (i < (unsigned long long)((long long*)elements)[3]);
         }
 
-        FixedVector_DestroyInline_fc890((char*)a1);
-        std_vector_emplace_back_f9660((long long*)a1);
-        ((long long*)a1)[3] = ((ElemC0*)((long long*)a1)[1] - (ElemC0*)((long long*)a1)[0]);
-        return (char*)((long long*)a1)[1] - 0xC0;
+        FixedVector_DestroyInline_fc890((char*)elements);
+        std_vector_emplace_back_f9660((long long*)elements);
+        ((long long*)elements)[3] = ((ElemC0*)((long long*)elements)[1] - (ElemC0*)((long long*)elements)[0]);
+        return (char*)((long long*)elements)[1] - 0xC0;
     }
 
     unsigned long long off = newSize * 0xC0;
-    Struct_141405950_elem* elem = (Struct_141405950_elem*)((char*)a1 - 0xA0 + off);
-    memset((char*)a1 - 0x98 + off, 0, 0xB8);
+    Struct_141405950_elem* elem = (Struct_141405950_elem*)((char*)elements - 0xA0 + off);
+    memset((char*)elements - 0x98 + off, 0, 0xB8);
     _ReadWriteBarrier();
     elem->unk00 = 0;
     elem->unk08 = 0;
@@ -173,6 +173,6 @@ extern "C" char* sub_141405950(Struct_141405950_a1* a1) {
     elem->unk58 = elem->unk50;
     elem->unkB0 = 0;
     elem->unkB8 = 0;
-    ++((long long*)a1)[3];
+    ++((long long*)elements)[3];
     return (char*)elem;
 }

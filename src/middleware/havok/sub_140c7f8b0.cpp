@@ -38,17 +38,17 @@ extern "C" void* hkpBvTreeStreamAgent_ctor(void*, void*, void*, void*, void*);  
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a19f98[];
 
-extern "C" void* sub_140c7f8b0(void* a1, void* a2, Struct_140c7f8b0_a3* a3, void* a4) {
-    if (a4) {
-        void* obj = a3->unk20;
-        int r = (*(int (**)(void*, void*, void*, void*))(*(char**)obj + 0x18))(obj, a1, a2, a3);
+extern "C" void* sub_140c7f8b0(void* bodyA /* src: GUESS (medium) */, void* bodyB /* src: GUESS (medium) */, Struct_140c7f8b0_a3* input /* src: GUESS (medium) */, void* collector /* src: GUESS (medium) */) {
+    if (collector) {
+        void* obj = input->unk20;
+        int r = (*(int (**)(void*, void*, void*, void*))(*(char**)obj + 0x18))(obj, bodyA, bodyB, input);
         if (r) {
             if (r == 1) {
                 hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 hkMemoryAllocator* mgr = tls->heap;
                 hkpShapeCollectionAgent* p = (hkpShapeCollectionAgent*)mgr->blockAlloc(0x68);
                 p->memSizeAndFlags = 0x68;
-                return p->ctor((void**)a1, (char*)a2, (char**)a3, (char*)a4);
+                return p->ctor((void**)bodyA, (char*)bodyB, (char**)input, (char*)collector);
             }
             if (r != 2)
                 return 0;
@@ -57,13 +57,13 @@ extern "C" void* sub_140c7f8b0(void* a1, void* a2, Struct_140c7f8b0_a3* a3, void
         hkMemoryAllocator* mgr2 = tls2->heap;
         Struct_140c7f8b0_q* q = (Struct_140c7f8b0_q*)mgr2->blockAlloc(0x50);
         q->unk08 = 0x50;
-        return hkpBvTreeStreamAgent_ctor(q, a1, a2, a3, a4);
+        return hkpBvTreeStreamAgent_ctor(q, bodyA, bodyB, input, collector);
     } else {
         hkMemoryRouter* tls3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr3 = tls3->heap;
         Struct_140c7f8b0_v* v = (Struct_140c7f8b0_v*)mgr3->blockAlloc(0x50);
         v->unk08 = 0x50;
-        hkpBvTreeStreamAgent_ctor(v, a2, a1, a3, 0);
+        hkpBvTreeStreamAgent_ctor(v, bodyB, bodyA, input, 0);
         v->unk00 = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
         return v;
     }

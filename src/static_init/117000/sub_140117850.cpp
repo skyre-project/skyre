@@ -3,13 +3,13 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" long long sub_140117850(void* a1, char* a2, unsigned long long a3) {
-  unsigned long long sz = a3 << 4;
-  char* base = a2;
+extern "C" long long sub_140117850(void* a1, char* buffer /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */) {
+  unsigned long long sz = count << 4;
+  char* base = buffer;
   if (sz >= 0x1000) {
-    unsigned long long h = *(unsigned long long*)(a2 - 8);
+    unsigned long long h = *(unsigned long long*)(buffer - 8);
     sz += 0x27;
-    if (((unsigned long long)a2 - h - 16) > 0x1f)
+    if (((unsigned long long)buffer - h - 16) > 0x1f)
       _invalid_parameter_noinfo_noreturn();
     base = (char*)h;
   }

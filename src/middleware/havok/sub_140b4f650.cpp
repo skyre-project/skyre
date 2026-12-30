@@ -7,13 +7,13 @@
 
 extern "C" void hkpPrismaticConstraintData_ctor_4f6a0(void* dst, void* src);  // 140b4f6a0
 
-extern "C" __int64 sub_140b4f650(hkpMotion* self, hkpMotion* a2) {
-    hkpPrismaticConstraintData_ctor_4f6a0((char*)&a2->motionState, (char*)&self->motionState);
+extern "C" __int64 sub_140b4f650(hkpMotion* self, hkpMotion* dst /* src: GUESS (high) */) {
+    hkpPrismaticConstraintData_ctor_4f6a0((char*)&dst->motionState, (char*)&self->motionState);
     __m128i x0 = _mm_load_si128((__m128i*)&self->linearVelocity);
-    _mm_store_si128((__m128i*)&a2->linearVelocity, x0);
+    _mm_store_si128((__m128i*)&dst->linearVelocity, x0);
     __m128i x1 = _mm_load_si128((__m128i*)&self->angularVelocity);
-    _mm_store_si128((__m128i*)&a2->angularVelocity, x1);
+    _mm_store_si128((__m128i*)&dst->angularVelocity, x1);
     unsigned char v = self->deactivationIntegrateCounter;
-    a2->deactivationIntegrateCounter = v;
+    dst->deactivationIntegrateCounter = v;
     return (__int64)v;
 }

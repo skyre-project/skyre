@@ -18,32 +18,33 @@ extern "C" void ModManager_SaveLoadOrder(char flag);  // 1405b4af0
 extern "C" const char* DAT_1420b4760;
 extern "C" char DAT_141b58020[];
 
-extern "C" char sub_14037fcd0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, ScriptLocals* a6, double* a7, int* off /* src: GUESS (medium) */) {
-    char v16[520];
-    // splitlocal_fix: retail stack record rsp+0x50..0x164 {v13 +0x0, v15 +0x110} as ONE object (were separate locals)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_14037fcd0(SCRIPT_PARAMETER* scriptParams /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* contextRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* scriptLocals /* src: GUESS (low) */, double* a7, int* off /* src: GUESS (medium) */) {
+    char nameBuffer[520];
+    // splitlocal_fix: retail stack record rsp+0x50..0x164 {manifestBuffer +0x0, nameLength +0x110} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x0 + 0x120];
     using slf_v13_t0 = char[264];
-    slf_v13_t0& v13 = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v13_t0) <= 0x110, "splitlocal_fix: v13 overruns its retail slot");
+    slf_v13_t0& manifestBuffer = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v13_t0) <= 0x110, "splitlocal_fix: manifestBuffer overruns its retail slot");
     using slf_v13_t1 = volatile int;
-    slf_v13_t1& v15 = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x0 + 0x110);
-    static_assert(sizeof(slf_v13_t1) <= 0x4, "splitlocal_fix: v15 overruns its retail slot");
-    // retail: v14 is the record's data pointer, rsp+0x158 = v13+0x108 (+0x5d mov [rsp+0x158],rax; read back at +0xa7 after
+    slf_v13_t1& nameLength = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x0 + 0x110);
+    static_assert(sizeof(slf_v13_t1) <= 0x4, "splitlocal_fix: nameLength overruns its retail slot");
+    // retail: nameChars is the record's data pointer, rsp+0x158 = manifestBuffer+0x108 (+0x5d mov [rsp+0x158],rax; read back at +0xa7 after
     // sub_1401c9390 pointed it at the text). As a separate local it stayed null and the empty string was passed on.
-    const char* volatile& v14 = *reinterpret_cast<const char* volatile*>(slf_v13 + 0x108);
-    v14 = nullptr;
-    v15 = 0;
-    char result = Script_ParseParameters((char*)a1, (char*)a2, (unsigned*)off, (long long)a3, (long long)a4, (char*)script, (long long)a6, v16);
+    const char* volatile& nameChars = *reinterpret_cast<const char* volatile*>(slf_v13 + 0x108);
+    nameChars = nullptr;
+    nameLength = 0;
+    char result = Script_ParseParameters((char*)scriptParams, (char*)scriptData, (unsigned*)off, (long long)targetRef, (long long)contextRef, (char*)script, (long long)scriptLocals, nameBuffer);
     if (result) {
-        v14 = nullptr;
-        v15 = 0;
-        const char* v9 = g_pszMods;
-        BSWin32GameDataSystemUtility* v10 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-        BSString_Format_c9390(v13, "%s%s/%s.manifest", (const char*)&v10->modsStagingDirectory, v9, v16);
-        const char* v11 = str_Empty_19;
-        if (v14)
-            v11 = v14;
-        sub_1405b3e10(v11);
+        nameChars = nullptr;
+        nameLength = 0;
+        const char* modsDir = g_pszMods;
+        BSWin32GameDataSystemUtility* stagingBase = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
+        BSString_Format_c9390(manifestBuffer, "%s%s/%s.manifest", (const char*)&stagingBase->modsStagingDirectory, modsDir, nameBuffer);
+        const char* installList = str_Empty_19;
+        if (nameChars)
+            installList = nameChars;
+        sub_1405b3e10(installList);
         ContentMenu_RefreshLibraryList_On();
         ModManager_SaveLoadOrder(1);
         return 1;

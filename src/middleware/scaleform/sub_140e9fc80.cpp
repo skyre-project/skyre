@@ -75,9 +75,10 @@ struct Struct_140e9fc80_v9 {
 };
 static_assert(sizeof(Struct_140e9fc80_v9) == 0x30, "Struct_140e9fc80_v9 layout");
 }
-extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, unsigned short* band, short a3, short a4);  // 140ea0510
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, unsigned short* band, short startX, short startY);  // 140ea0510
 extern "C" long long GFxGlyphSlotQueue_packGlyph_a0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth, unsigned glyphHeight, Struct_140ea0ae0* glyphSlot);  // 140ea0f60
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int glyphWidth /* src: GUESS (medium) */, unsigned int slot /* src: GUESS (medium) */) {
     GFxGlyphSlotQueue* p = self;
     unsigned int unkF0 = p->NumUsedBands;
@@ -89,11 +90,11 @@ extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int gly
             unsigned int slotInTexture = unkF0 % p->NumBandsInTexture;
             unk00 = (Struct_140e9fc80_v9*)((char*)((Struct_140e9fc80_unkD0_el*)p->Bands)[(unsigned long long)unkF0].unk00);
             unk00->unk00 = (unsigned short)(unkF0 / p->NumBandsInTexture + *(uint16_t*)&p->FirstTexture);
-            unsigned short v10 = (unsigned short)(slotInTexture * *(unsigned short*)&p->MaxSlotHeight);
-            unk00->unk02 = v10;
+            unsigned short slotY = (unsigned short)(slotInTexture * *(unsigned short*)&p->MaxSlotHeight);
+            unk00->unk02 = slotY;
             unsigned int unk10;
             if (slotInTexture + 1 == p->NumBandsInTexture)
-                unk10 = p->TextureHeight - v10;
+                unk10 = p->TextureHeight - slotY;
             else
                 unk10 = p->MaxSlotHeight;
             unk00->unk04 = (unsigned short)unk10;

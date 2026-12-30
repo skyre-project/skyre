@@ -50,7 +50,7 @@ extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void GString_ctor_fc9d0(void* a);  // 140cfc9d0
 extern "C" void GString_assign_fd330(void* a, void* b);  // 140cfd330
 extern "C" void sub_140cfd1d0(char* a);
-extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long p3);  // 140cfdf30
+extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long byteCount);  // 140cfdf30
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
@@ -63,24 +63,24 @@ extern "C" char DAT_141a2ede4[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d888d0(Struct_140d888d0_a1* self, char** name, char* value) {
     long long buffer[9];
-    unsigned long long v10;
+    unsigned long long nameString;
     Struct_140d888d0_v11* object;
     GStringBuffer_ctor_fcaa0((char*)buffer, GMemory_pGlobalHeap);
-    GString_ctor_fc9d0(&v10);
-    sub_140d1f2e0(*(char**)*name, (char*)(unsigned long long)((Struct_140d888d0_name*)(*name))->unk18, (char*)&v10);
-    Scaleform_StringBuffer_AppendString(buffer, (char*)(v10 & 0xFFFFFFFFFFFFFFFCULL) + 0xC, *(unsigned long long*)(v10 & 0xFFFFFFFFFFFFFFFCULL) & 0x7FFFFFFFFFFFFFFFULL);
+    GString_ctor_fc9d0(&nameString);
+    sub_140d1f2e0(*(char**)*name, (char*)(unsigned long long)((Struct_140d888d0_name*)(*name))->unk18, (char*)&nameString);
+    Scaleform_StringBuffer_AppendString(buffer, (char*)(nameString & 0xFFFFFFFFFFFFFFFCULL) + 0xC, *(unsigned long long*)(nameString & 0xFFFFFFFFFFFFFFFCULL) & 0x7FFFFFFFFFFFFFFFULL);
     Scaleform_StringBuffer_AppendString(buffer, str_Char3D, 0xFFFFFFFFFFFFFFFFULL);
-    GString_Clear(&v10);
+    GString_Clear(&nameString);
     GASValue_ToStringImpl(value, (long long*)&object, self->unk08, -1, 0);
-    sub_140d1f2e0(object->unk00, (char*)(unsigned long long)object->unk18, (char*)&v10);
-    Scaleform_StringBuffer_AppendString(buffer, (char*)(v10 & 0xFFFFFFFFFFFFFFFCULL) + 0xC, *(unsigned long long*)(v10 & 0xFFFFFFFFFFFFFFFCULL) & 0x7FFFFFFFFFFFFFFFULL);
+    sub_140d1f2e0(object->unk00, (char*)(unsigned long long)object->unk18, (char*)&nameString);
+    Scaleform_StringBuffer_AppendString(buffer, (char*)(nameString & 0xFFFFFFFFFFFFFFFCULL) + 0xC, *(unsigned long long*)(nameString & 0xFFFFFFFFFFFFFFFCULL) & 0x7FFFFFFFFFFFFFFFULL);
     Scaleform_StringBuffer_AppendString(buffer, DAT_141a2ede4, 0xFFFFFFFFFFFFFFFFULL);
     GString_assign_fd330(self->unk10, buffer);
     if (--(object->unk10) == 0)
         GASStringNode_ReleaseNode((Obj*)object);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d888d0_xFFFFFFFFFFFFFFFCULL*)(v10 & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d888d0_xFFFFFFFFFFFFFFFCULL*)(nameString & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1) {
         char* g = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(v10 & 0xFFFFFFFFFFFFFFFCULL));
+        ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(nameString & 0xFFFFFFFFFFFFFFFCULL));
     }
     sub_140cfd1d0((char*)buffer);
 }

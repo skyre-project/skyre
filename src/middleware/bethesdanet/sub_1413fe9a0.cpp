@@ -72,15 +72,15 @@ static_assert(sizeof(Struct_1413fe9a0_a2) == 0x5750, "Struct_1413fe9a0_a2 layout
 
 typedef void* FnPtr;
 
-extern "C" char bnet_Json_ReadString_Required(const char** a1, const char* a2, void* a3, char optional, char nullable);  // 1413ee540
+extern "C" char bnet_Json_ReadString_Required(const char** context, const char* memberName, void* out, char optional, char nullable);  // 1413ee540
 extern "C" int bnet_JsonNode_ReadStringView(void* a, const char* b, unsigned long long* out);  // 1413e71d0
 extern "C" long long UnescapeJsonText_efa30(char** json, long long out);  // 1413efa30
 extern "C" int bnet_ParseLanguage(const char* s);  // 141301ba0
 extern "C" char ReadJsonList_e9750(const char** context, const char* name, FnPtr fn, void* out, char optional, char nullable);  // 1413e9750
-extern "C" char bnet_Json_ReadString(const char** a1, const char* a2, void* a3, char a4, char a5);  // 1413ede40
+extern "C" char bnet_Json_ReadString(const char** context, const char* path, void* dest, char a4, char a5);  // 1413ede40
 extern "C" char ReadJsonString_eeae0(const char** context, const char* name, void* out, char optional, char nullable);  // 1413eeae0
 extern "C" char ReadJsonString_edc60(const char** context, const char* name, void* out, char optional, char nullable);  // 1413edc60
-extern "C" int bnet_JsonNode_ReadFixedString(void* a1, const char* str, void* a3);  // 1413e7030
+extern "C" int bnet_JsonNode_ReadFixedString(void* a1, const char* str, void* dest);  // 1413e7030
 extern "C" char* FixedString_assign_fbe90(char* self, const char* text);  // 1413fbe90
 extern "C" char ReadJsonString_ee900(const char** context, const char* name, void* out, char optional, char nullable);  // 1413ee900
 extern "C" char FindJsonMember_488d0(const char** context, const char* member, void* out, char optional);  // 1414488d0
@@ -90,16 +90,16 @@ extern "C" long long std_vector_dtor_6dbf0(void* self);  // 14126dbf0
 extern "C" char ReadJsonTime(const char** context, const char* name, void* out, char optional, char nullable);  // 141447fc0
 extern "C" char ReadJsonBool(const char** context, const char* name, void* out, char optional, char nullable);  // 141447b10
 extern "C" char ReadJsonList_e9450(const char** context, const char* name, FnPtr fn, void* out, char optional, char nullable);  // 1413e9450
-extern "C" char bnet_Json_ReadArray_e82a0(const char** a1, const char* path, FnPtr fn, void* a4, char a5, char a6);  // 1413e82a0
-extern "C" char bnet_Json_ReadArray_e8590(const char** a1, const char* path, FnPtr fn, void* extra, char a5, char a6);  // 1413e8590
-extern "C" char bnet_Json_ReadArray_e7cb0(const char** a1, const char* path, FnPtr fn, void* a4, char a5, char a6);  // 1413e7cb0
+extern "C" char bnet_Json_ReadArray_e82a0(const char** context, const char* path, FnPtr fn, void* items, char optional, char allowNull);  // 1413e82a0
+extern "C" char bnet_Json_ReadArray_e8590(const char** context, const char* path, FnPtr fn, void* extra, char optional, char allowNull);  // 1413e8590
+extern "C" char bnet_Json_ReadArray_e7cb0(const char** context, const char* path, FnPtr fn, void* items, char optional, char allowNull);  // 1413e7cb0
 extern "C" char ReadJsonObject_ec770(const char** context, const char* name, FnPtr fn, void* out, char optional, char nullable);  // 1413ec770
-extern "C" char bnet_Json_ConvertEnum(const char** self, const char* a2, FnPtr fn, void* out, char optional);  // 1413ed0b0
+extern "C" char bnet_Json_ConvertEnum(const char** self, const char* path, FnPtr fn, void* out, char optional);  // 1413ed0b0
 extern "C" char ReadJsonEnum_ed4a0(const char** context, const char* name, FnPtr fn, void* out, char optional);  // 1413ed4a0
 extern "C" bool ReadJsonString_ef3c0(const char** context, const char* name, void* out, bool optional, bool nullable);  // 1413ef3c0
-extern "C" char bnet_Json_ReadArray_e8880(const char** a1, const char* path, FnPtr fn, void* buffer, char a5, char a6);  // 1413e8880
+extern "C" char bnet_Json_ReadArray_e8880(const char** context, const char* path, FnPtr fn, void* buffer, char optional, char allowNull);  // 1413e8880
 extern "C" int FindJsonMemberDefault(const void* a, const char* b, void* c);  // 1413e6bd0
-extern "C" void bnet_Mods_ConvertStats(long long a1, char* a2, long long* a3, long long buf);  // 1414016b0
+extern "C" void bnet_Mods_ConvertStats(long long json, char* a2, long long* error, long long buf);  // 1414016b0
 extern "C" char ReadJsonUInt64(const char** context, const char* name, void* out, char optional, char nullable);  // 141448b90
 extern "C" long long std_vector_dtor_6e430(void* self);  // 14126e430
 extern "C" void bnet_ConvertLanguage(void);  // 141400380
@@ -149,8 +149,8 @@ __forceinline void mkctx(const char** c, const char* a1, const char* a3, const c
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_1413fe9a0_a2* a2, char* a3, const char* a4) {
-    const char* v23[4];
+extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_1413fe9a0_a2* record /* src: GUESS (medium) */, char* error /* src: GUESS (medium) */, const char* request /* src: GUESS (medium) */) {
+    const char* arrayContext[4];
     const char* nameContext[4];
     const char* statusContext[4];
     const char* versionContext[4];
@@ -158,17 +158,17 @@ extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_
     const char* authorContext[4];
     const char* stringContext[4];
     const char* listContext[4];
-    mkctx(v23, object, a3, a4);
-    mkctx(nameContext, object, a3, a4);
-    mkctx(statusContext, object, a3, a4);
-    mkctx(versionContext, object, a3, a4);
-    mkctx(dateContext, object, a3, a4);
-    mkctx(authorContext, object, a3, a4);
-    mkctx(stringContext, object, a3, a4);
-    mkctx(listContext, object, a3, a4);
-    *(unsigned long long*)a3 = 0;
+    mkctx(arrayContext, object, error, request);
+    mkctx(nameContext, object, error, request);
+    mkctx(statusContext, object, error, request);
+    mkctx(versionContext, object, error, request);
+    mkctx(dateContext, object, error, request);
+    mkctx(authorContext, object, error, request);
+    mkctx(stringContext, object, error, request);
+    mkctx(listContext, object, error, request);
+    *(unsigned long long*)error = 0;
 
-    char result = bnet_Json_ReadString_Required(stringContext, "content_id", a2, 0, 0);
+    char result = bnet_Json_ReadString_Required(stringContext, "content_id", record, 0, 0);
     if (!result)
         return result;
 
@@ -179,25 +179,25 @@ extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_
     json[1] = 0;
     if (!bnet_JsonNode_ReadStringView((void*)object, "default_locale", json)) {
         UnescapeJsonText_efa30((char**)json, (long long)&locale);
-        a2->unk58 = bnet_ParseLanguage(locale.c_str());
+        record->unk58 = bnet_ParseLanguage(locale.c_str());
     }
-    if (!ReadJsonList_e9750(v23, "supported_locales", (FnPtr)bnet_ConvertLanguage, &a2->unk60, 0, 0)) goto done;
-    if (!bnet_Json_ReadString(stringContext, "product", &a2->unkC8, 0, 0)) goto done;
-    if (!ReadJsonString_eeae0(stringContext, "title", &a2->unk1D8, 0, 0)) goto done;
-    if (!ReadJsonString_edc60(stringContext, "description", &a2->unk238, 0, 0)) goto done;
-    if (!ReadJsonString_edc60(stringContext, "overview", &a2->unk358, 0, 0)) goto done;
-    if (!ReadJsonString_eeae0(stringContext, "content_type", &a2->unk478, 0, 0)) goto done;
+    if (!ReadJsonList_e9750(arrayContext, "supported_locales", (FnPtr)bnet_ConvertLanguage, &record->unk60, 0, 0)) goto done;
+    if (!bnet_Json_ReadString(stringContext, "product", &record->unkC8, 0, 0)) goto done;
+    if (!ReadJsonString_eeae0(stringContext, "title", &record->unk1D8, 0, 0)) goto done;
+    if (!ReadJsonString_edc60(stringContext, "description", &record->unk238, 0, 0)) goto done;
+    if (!ReadJsonString_edc60(stringContext, "overview", &record->unk358, 0, 0)) goto done;
+    if (!ReadJsonString_eeae0(stringContext, "content_type", &record->unk478, 0, 0)) goto done;
     {
         BnetStr cd;
         cd.init();
         if (!bnet_JsonNode_ReadFixedString((void*)object, "custom_data", &cd))
-            FixedString_assign_fbe90((char*)&a2->unk4D8, cd.c_str());
+            FixedString_assign_fbe90((char*)&record->unk4D8, cd.c_str());
         free_data(cd.data);
     }
-    if (!ReadJsonString_ee900(stringContext, "author_displayname", &a2->unk5F8, 0, 0)) goto done;
-    FindJsonMember_488d0(authorContext, "author_price", &a2->unk658, 1);
-    if (!bnet_Json_ReadString_Required(stringContext, "author_buid", &a2->unk660, 0, 0)) goto done;
-    if (!bnet_Json_ReadString_Required(stringContext, "updated_buid", &a2->unk6A8, 0, 0)) goto done;
+    if (!ReadJsonString_ee900(stringContext, "author_displayname", &record->unk5F8, 0, 0)) goto done;
+    FindJsonMember_488d0(authorContext, "author_price", &record->unk658, 1);
+    if (!bnet_Json_ReadString_Required(stringContext, "author_buid", &record->unk660, 0, 0)) goto done;
+    if (!bnet_Json_ReadString_Required(stringContext, "updated_buid", &record->unk6A8, 0, 0)) goto done;
     {
         BnetStr b;
         b.init();
@@ -205,7 +205,7 @@ extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_
         json[1] = 0;
         if (!bnet_JsonNode_ReadStringView((void*)object, "published_buid", json)) {
             UnescapeJsonText_bf730(json, &b);
-            std_optional_assign_e7bc0((char*)&a2->unk6F0, &b);
+            std_optional_assign_e7bc0((char*)&record->unk6F0, &b);
         }
         std_vector_dtor_6dbf0(&b);
         b.init();
@@ -213,59 +213,59 @@ extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_
         json[1] = 0;
         if (!bnet_JsonNode_ReadStringView((void*)object, "deleted_buid", json)) {
             UnescapeJsonText_bf730(json, &b);
-            std_optional_assign_e7bc0((char*)&a2->unk740, &b);
+            std_optional_assign_e7bc0((char*)&record->unk740, &b);
         }
         std_vector_dtor_6dbf0(&b);
     }
-    if (!ReadJsonTime(versionContext, "ctime", &a2->unk790, 0, 0)) goto done;
-    if (!ReadJsonTime(versionContext, "utime", &a2->unk798, 0, 0)) goto done;
+    if (!ReadJsonTime(versionContext, "ctime", &record->unk790, 0, 0)) goto done;
+    if (!ReadJsonTime(versionContext, "utime", &record->unk798, 0, 0)) goto done;
     {
         unsigned long long t = 0;
         if (ReadJsonTime(versionContext, "ptime", &t, 1, 1)) {
-            bool was0 = (a2->unk7A8 == 0);
-            a2->unk7A0 = t;
+            bool was0 = (record->unk7A8 == 0);
+            record->unk7A0 = t;
             if (was0)
-                a2->unk7A8 = 1;
+                record->unk7A8 = 1;
         }
         t = 0;
         if (ReadJsonTime(versionContext, "dtime", &t, 1, 1)) {
-            bool was0 = (a2->unk7B8 == 0);
-            a2->unk7B0 = t;
+            bool was0 = (record->unk7B8 == 0);
+            record->unk7B0 = t;
             if (was0)
-                a2->unk7B8 = 1;
+                record->unk7B8 = 1;
         }
     }
-    if (!ReadJsonBool(nameContext, "achievement_friendly", &a2->unk7C0, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "beta", &a2->unk7C1, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "deleted", &a2->unk7C2, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "maintenance", &a2->unk7C3, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "moderated", &a2->unk7C4, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "published", &a2->unk7C5, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "restricted", &a2->unk7C6, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "is_author", &a2->unk7CA, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "editable", &a2->unk7CB, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "marketplace", &a2->unk7CC, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "review_revision", &a2->unk7CF, 0, 0)) goto done;
-    ReadJsonBool(nameContext, "user_reported", &a2->unk7D0, 1, 0);
-    ReadJsonBool(nameContext, "author_verified", &a2->unk7CD, 1, 0);
-    if (*(unsigned long long*)a3) goto done;
-    ReadJsonBool(nameContext, "author_official", &a2->unk7CE, 1, 0);
-    if (*(unsigned long long*)a3) goto done;
-    if (!ReadJsonBool(nameContext, "liked", &a2->unk7C7, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "subscribed", &a2->unk7C8, 0, 0)) goto done;
-    if (!ReadJsonBool(nameContext, "bookmarked", &a2->unk7C9, 0, 0)) goto done;
-    if (!ReadJsonList_e9450(v23, "hardware_platforms", (FnPtr)ConvertHardwarePlatforms, &a2->unkD58, 0, 0)) goto done;
-    if (!bnet_Json_ReadArray_e82a0(v23, "categories", (FnPtr)ConvertCategory_fdc60, &a2->unkBB8, 0, 0)) goto done;
-    if (!bnet_Json_ReadArray_e8590(v23, "required_dlc", (FnPtr)ConvertRequiredDlc, &a2->unk918, 0, 0)) goto done;
-    if (!bnet_Json_ReadArray_e7cb0(v23, "required_mods", (FnPtr)ConvertRequiredMods, &a2->unk7D8, 0, 0)) goto done;
-    if (!ReadJsonObject_ec770(dateContext, "preview_image", (FnPtr)bnet_Mods_ConvertMediaItem, &a2->unkDC0, 0, 0)) goto done;
-    if (!bnet_Json_ConvertEnum(statusContext, "moderation_state", (FnPtr)ModerationStateFromText, &a2->unk1368, 0)) goto done;
-    ReadJsonEnum_ed4a0(statusContext, "status", (FnPtr)bnet_Mods_ParseContentStatus, &a2->unk1370, 1);
-    ReadJsonString_ef3c0(stringContext, "error_info", &a2->unk1378, 1, 1);
-    if (!bnet_Json_ReadArray_e8880(v23, "catalog_info", (FnPtr)bnet_Mods_ConvertMarketplaceData, &a2->unk1418, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "achievement_friendly", &record->unk7C0, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "beta", &record->unk7C1, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "deleted", &record->unk7C2, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "maintenance", &record->unk7C3, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "moderated", &record->unk7C4, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "published", &record->unk7C5, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "restricted", &record->unk7C6, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "is_author", &record->unk7CA, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "editable", &record->unk7CB, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "marketplace", &record->unk7CC, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "review_revision", &record->unk7CF, 0, 0)) goto done;
+    ReadJsonBool(nameContext, "user_reported", &record->unk7D0, 1, 0);
+    ReadJsonBool(nameContext, "author_verified", &record->unk7CD, 1, 0);
+    if (*(unsigned long long*)error) goto done;
+    ReadJsonBool(nameContext, "author_official", &record->unk7CE, 1, 0);
+    if (*(unsigned long long*)error) goto done;
+    if (!ReadJsonBool(nameContext, "liked", &record->unk7C7, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "subscribed", &record->unk7C8, 0, 0)) goto done;
+    if (!ReadJsonBool(nameContext, "bookmarked", &record->unk7C9, 0, 0)) goto done;
+    if (!ReadJsonList_e9450(arrayContext, "hardware_platforms", (FnPtr)ConvertHardwarePlatforms, &record->unkD58, 0, 0)) goto done;
+    if (!bnet_Json_ReadArray_e82a0(arrayContext, "categories", (FnPtr)ConvertCategory_fdc60, &record->unkBB8, 0, 0)) goto done;
+    if (!bnet_Json_ReadArray_e8590(arrayContext, "required_dlc", (FnPtr)ConvertRequiredDlc, &record->unk918, 0, 0)) goto done;
+    if (!bnet_Json_ReadArray_e7cb0(arrayContext, "required_mods", (FnPtr)ConvertRequiredMods, &record->unk7D8, 0, 0)) goto done;
+    if (!ReadJsonObject_ec770(dateContext, "preview_image", (FnPtr)bnet_Mods_ConvertMediaItem, &record->unkDC0, 0, 0)) goto done;
+    if (!bnet_Json_ConvertEnum(statusContext, "moderation_state", (FnPtr)ModerationStateFromText, &record->unk1368, 0)) goto done;
+    ReadJsonEnum_ed4a0(statusContext, "status", (FnPtr)bnet_Mods_ParseContentStatus, &record->unk1370, 1);
+    ReadJsonString_ef3c0(stringContext, "error_info", &record->unk1378, 1, 1);
+    if (!bnet_Json_ReadArray_e8880(arrayContext, "catalog_info", (FnPtr)bnet_Mods_ConvertMarketplaceData, &record->unk1418, 0, 0)) goto done;
     if (!FindJsonMemberDefault(object, "stats", json))
-        bnet_Mods_ConvertStats(json[0], (char*)&a2->unk5438, (long long*)a3, (long long)a4);
-    ReadJsonUInt64(listContext, "legacy_content_id", &a2->unk5748, 1, 0);
+        bnet_Mods_ConvertStats(json[0], (char*)&record->unk5438, (long long*)error, (long long)request);
+    ReadJsonUInt64(listContext, "legacy_content_id", &record->unk5748, 1, 0);
 done:
     return std_vector_dtor_6e430(&locale);
 }

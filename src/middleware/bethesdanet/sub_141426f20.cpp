@@ -20,17 +20,17 @@ extern "C" void bnet_FreeLessHeap_ctor(void*, unsigned long long);  // 1413e35f0
 extern "C" void bnet_JsonDocument_ctor(void*, long long, unsigned long long, void*, unsigned long long);  // 1414465e0
 extern "C" void bnet_JsonDocument_Parse(void*);  // 141446710
 extern "C" void* JsonValue_Create(void*);  // 141426d60
-extern "C" void* bnet_JsonValue_DeleteList_260b0(char* a1);  // 1414260b0
+extern "C" void* bnet_JsonValue_DeleteList_260b0(char* self);  // 1414260b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141426f20(long long* a1, unsigned long long* lengthPtr /* src: GUESS (medium) */) {
+extern "C" void* sub_141426f20(long long* doc /* src: GUESS (medium) */, unsigned long long* lengthPtr /* src: GUESS (medium) */) {
     Struct_141426f20_v4* result = (Struct_141426f20_v4*)g_bnet_ModDetails_dtor_pItem(0x1810);
     unsigned long long length = *lengthPtr;
-    long long json = *a1;
+    long long json = *doc;
     unsigned long long valuesCount = json_CountValues(json, length);
     bnet_FreeLessHeap_ctor(result, 0x48 * valuesCount);
-    void* v9 = result;
-    bnet_JsonDocument_ctor(&result->unk20, json, length, &v9, 0xFFFFFFFFFFFFFFFEull);
+    void* resultRef = result;
+    bnet_JsonDocument_ctor(&result->unk20, json, length, &resultRef, 0xFFFFFFFFFFFFFFFEull);
     bnet_JsonDocument_Parse(&result->unk20);
     result->unk1800 = JsonValue_Create(&result->unk17B0);
     result->unk1808 = (void*)bnet_JsonValue_DeleteList_260b0;

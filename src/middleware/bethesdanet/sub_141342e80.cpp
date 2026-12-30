@@ -23,25 +23,25 @@ static_assert(sizeof(Struct_141342e80_a1) == 0x21FC8, "Struct_141342e80_a1 layou
 
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
-extern "C" void* sub_141342e80(Struct_141342e80_a1* a1, void** a2, void* a3);
+extern "C" void* sub_141342e80(Struct_141342e80_a1* self, void** out, void* context);
 
-extern "C" void* sub_141342e80(Struct_141342e80_a1* a1, void** a2, void* a3) {
+extern "C" void* sub_141342e80(Struct_141342e80_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */) {
     struct Pair {
         char* p;
         void (*f)(void*);
     } tmp;
     try {
-        char* obj = a1->unk21FC0;
+        char* obj = self->unk21FC0;
         (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, &tmp);
-        ((Struct_141342e80_p*)tmp.p)->unk90 = a3;
+        ((Struct_141342e80_p*)tmp.p)->unk90 = context;
         char* r = tmp.p;
         tmp.p = 0;
-        a2[0] = r;
-        a2[1] = (void*)bnet_DeleteObject_09e30;
+        out[0] = r;
+        out[1] = (void*)bnet_DeleteObject_09e30;
         if (tmp.f)
             tmp.f(0);
     } catch (...) {
         throw;
     }
-    return a2;
+    return out;
 }

@@ -22,7 +22,7 @@ struct hkStackTracer__CallTree {
     int32_t firstFreeNode;                    // 1C
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int insertCallStack(const uint64_t* a2, int a3); // sub_140ab28b0
+    SKD_METHOD int insertCallStack(const uint64_t* callStack /* src: GUESS (high) */, int depth /* src: GUESS (high) */); // sub_140ab28b0
     SKD_METHOD int getCallStackSize(int id);            // sub_140ab2a20
 };
 

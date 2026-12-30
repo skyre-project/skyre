@@ -41,10 +41,10 @@ struct Buf {
 };
 }
 
-extern "C" bool hkbStateMachine_isThereNextClosestStateId(hkbStateMachine* self, unsigned int idx, int a3, unsigned int* out);  // 140af50e0
-extern "C" void hkbStateMachine_setState(hkbStateMachine* a1, unsigned int idx, void* context, int z, bool f1, bool f2);  // 140af4600
-extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* self, void* rdx, int a3, int r9, int z5, bool f6, bool f7, void* p8, void* p9, void* p10);  // 140af5a90
-extern "C" void hkbStateMachine_requestTransitions(hkbStateMachine* self, Struct_140c40020* a2, void* buf, int a3, bool f5, bool f6);  // 140af6700
+extern "C" bool hkbStateMachine_isThereNextClosestStateId(hkbStateMachine* self, unsigned int idx, int eventId, unsigned int* out);  // 140af50e0
+extern "C" void hkbStateMachine_setState(hkbStateMachine* self, unsigned int idx, void* context, int z, bool f1, bool f2);  // 140af4600
+extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* self, void* rdx, int eventId, int r9, int z5, bool f6, bool f7, void* p8, void* ctxRef, void* outRecords);  // 140af5a90
+extern "C" void hkbStateMachine_requestTransitions(hkbStateMachine* self, Struct_140c40020* ctx, void* buf, int eventKey, bool f5, bool f6);  // 140af6700
 extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_140af7a90(hkbStateMachine* self, Struct_140c40020* context, int eventId) {

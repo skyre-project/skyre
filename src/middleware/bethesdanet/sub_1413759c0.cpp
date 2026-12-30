@@ -17,13 +17,13 @@ extern "C" __declspec(dllimport) BOOL __stdcall WinHttpReceiveResponse(void*, vo
 extern "C" __declspec(dllimport) DWORD __stdcall GetLastError(void);
 extern "C" void bnet_WinHttpFileTransport_CloseRequestHandle(char* self);  // 141375120
 
-extern "C" void sub_1413759c0(Struct_1413759c0_a1* a1) {
-    if (!WinHttpReceiveResponse(a1->unk218, nullptr)) {
+extern "C" void sub_1413759c0(Struct_1413759c0_a1* self /* src: GUESS (medium) */) {
+    if (!WinHttpReceiveResponse(self->unk218, nullptr)) {
         unsigned int e = GetLastError();
-        if (!a1->unk224) {
+        if (!self->unk224) {
             if (e) {
-                a1->unk224 = e;
-                bnet_WinHttpFileTransport_CloseRequestHandle((char*)a1);
+                self->unk224 = e;
+                bnet_WinHttpFileTransport_CloseRequestHandle((char*)self);
             }
         }
     }

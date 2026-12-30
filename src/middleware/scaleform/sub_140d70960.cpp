@@ -17,11 +17,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a279a8[];
 extern "C" char DAT_141a2cf50[];
 
-extern "C" void* sub_140d70960(Struct_140d70960_self* a1, char flags) {
-    Struct_140d70960_self* self = a1;
+extern "C" void* sub_140d70960(Struct_140d70960_self* formatObj /* src: GUESS (high) */, char flags) {
+    Struct_140d70960_self* self = formatObj;
     self->unk18 = vftable_GString_InitStruct;
     self->unk00 = GFmtResource_vftable;
     if (flags & 1)
-        ((void (*)(void*, int))operator_delete_sized)(a1, 0x60);
-    return a1;
+        ((void (*)(void*, int))operator_delete_sized)(formatObj, 0x60);
+    return formatObj;
 }

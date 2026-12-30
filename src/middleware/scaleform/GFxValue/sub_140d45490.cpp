@@ -15,10 +15,10 @@ struct Rec45490 {
 };
 }
 
-extern "C" long long sub_140d45490(s64 a1) {
+extern "C" long long sub_140d45490(s64 queueOwner /* src: GUESS (medium) */) {
     Rec45490 r;
     s64 result;
-    r.v3 = a1;
+    r.v3 = queueOwner;
     r.v2 = 0;
     r.v5 = 0;
     r.v4 = 0;

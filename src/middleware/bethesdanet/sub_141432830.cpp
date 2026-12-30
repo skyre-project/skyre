@@ -57,12 +57,12 @@ extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned char sub_1412fe120(char* a);
 extern "C" unsigned char sub_1412fe100(char* a);
 extern "C" unsigned long long bnet_Session_GetNotifications(char* a);  // 141308a40
-extern "C" unsigned long long sub_1413951a0(unsigned long long a1, unsigned long long proxyOut, unsigned long long a3);
+extern "C" unsigned long long sub_1413951a0(unsigned long long sessionKey, unsigned long long proxyOut, unsigned long long a3);
 extern "C" void* ListenOperation_ctor(void* self, long long* shared, long long unk068, long long* topic, void* callback);  // 141425410
 extern "C" void* bnet_DeleteObject_8be50(void* p);  // 14138be50
 extern "C" unsigned char bnet_Session_HasText18_Locked(char* session);  // 141308e30
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" long long sub_1412f7310(long long a1, long long a2, void* a3);
+extern "C" long long sub_1412f7310(long long self, long long a2, void* a3);
 extern "C" void std_shared_ptr_dtor_81f80(char* self);  // 141281f80
 extern "C" void* bnet_Callback_dtor_8b440(char* self);  // 14128b440
 
@@ -101,25 +101,25 @@ extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medi
     bool needsRefresh = bnet_Session_GetNumber7F0_Locked((char*)*std_shared_ptr_shared_ptr_FromAt18(unk158, &o44)) != 3;
     Release(o44.c);
     if (needsRefresh) {
-        char* v6 = (char*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-        Q(v6, 0x20) = (unsigned long long)self;
-        Q(v6, 0x18) = (unsigned long long)vtbl_141b15e40;
-        Q(v6, 8) = (unsigned long long)(v6 + 0x18);
-        Q(v6, 0x10) = (unsigned long long)DestroyObject_348f0;
-        Q(v6, 0x78) = -1;
-        Q(v6, 0x80) = 0;
-        Q(v6, 0x88) = 0;
-        Q(v6, 0x90) = 0;
-        Q(v6, 0x98) = -1;
-        Q(v6, 0xA8) = 0;
-        B(v6, 0xB0) = 0;
-        Q(v6, 0x2B8) = 0;
-        B(v6, 0x2C0) = 0;
-        Q(v6, 0x4C0) = 0;
-        B(v6, 0x4C8) = 0;
-        Q(v6, 0) = (unsigned long long)vtbl_141b03380;
+        char* refreshRequest = (char*)g_bnet_ModDetails_dtor_pItem(0x4D0);
+        Q(refreshRequest, 0x20) = (unsigned long long)self;
+        Q(refreshRequest, 0x18) = (unsigned long long)vtbl_141b15e40;
+        Q(refreshRequest, 8) = (unsigned long long)(refreshRequest + 0x18);
+        Q(refreshRequest, 0x10) = (unsigned long long)DestroyObject_348f0;
+        Q(refreshRequest, 0x78) = -1;
+        Q(refreshRequest, 0x80) = 0;
+        Q(refreshRequest, 0x88) = 0;
+        Q(refreshRequest, 0x90) = 0;
+        Q(refreshRequest, 0x98) = -1;
+        Q(refreshRequest, 0xA8) = 0;
+        B(refreshRequest, 0xB0) = 0;
+        Q(refreshRequest, 0x2B8) = 0;
+        B(refreshRequest, 0x2C0) = 0;
+        Q(refreshRequest, 0x4C0) = 0;
+        B(refreshRequest, 0x4C8) = 0;
+        Q(refreshRequest, 0) = (unsigned long long)vtbl_141b03380;
         Pair pair;
-        pair.obj = v6;
+        pair.obj = refreshRequest;
         pair.fn = (void (*)(void*))bnet_DeleteObject_a6b50;
         long long* copy = std_shared_ptr_shared_ptr_FromAt8(unk158, &o48);
         char* memory = (char*)g_bnet_ModDetails_dtor_pItem(0x23040);
@@ -128,23 +128,23 @@ extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medi
         session[1] = copy[1];
         copy[0] = 0;
         copy[1] = 0;
-        Pair v29;
-        v29.obj = bnet_Account_AccountInfoRequest_ctor(memory, session, &pair);
-        v29.fn = (void (*)(void*))bnet_DeleteObject_a6e10;
-        Pair v36;
-        void** httpTask = bnet_MakeHttpTask((void**)&v36, (void**)&v29, 0);
+        Pair accountRequest;
+        accountRequest.obj = bnet_Account_AccountInfoRequest_ctor(memory, session, &pair);
+        accountRequest.fn = (void (*)(void*))bnet_DeleteObject_a6e10;
+        Pair taskPair;
+        void** httpTask = bnet_MakeHttpTask((void**)&taskPair, (void**)&accountRequest, 0);
         void* taskHolder[2];
         taskHolder[0] = httpTask[0];
         taskHolder[1] = httpTask[1];
         httpTask[0] = 0;
         httpTask[1] = 0;
         VCall18((char*)self, taskHolder);
-        if (v36.fn)
-            v36.fn(v36.obj);
-        v36.obj = 0;
-        if (v29.fn)
-            v29.fn(v29.obj);
-        v29.obj = 0;
+        if (taskPair.fn)
+            taskPair.fn(taskPair.obj);
+        taskPair.obj = 0;
+        if (accountRequest.fn)
+            accountRequest.fn(accountRequest.obj);
+        accountRequest.obj = 0;
         Release(o48.c);
         if (pair.fn)
             pair.fn(pair.obj);
@@ -195,7 +195,7 @@ extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medi
                     ((void (*)(unsigned long long))Q(cbx, 0x10))(Q(cbx, 8));
             }
             if (sub_1412fe100((char*)bnet_GetLibrarySettings())) {
-                long long v33 = 0;
+                long long listenKey = 0;
                 long long unk180 = self->unk180;
                 void* operationMemory = g_bnet_ModDetails_dtor_pItem(0x368);
                 alignas(16) char cby[0x2C0];
@@ -212,7 +212,7 @@ extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medi
                 Q(cby, 0x2B0) = 0;
                 B(cby, 0x2B8) = 0;
                 Q(cby, 0) = (unsigned long long)vtbl_141ae7b00;
-                void* listenOperation = ListenOperation_ctor(operationMemory, (long long*)unk158, unk180, &v33, cby);
+                void* listenOperation = ListenOperation_ctor(operationMemory, (long long*)unk158, unk180, &listenKey, cby);
                 if (Q(cby, 0x90)) {
                     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                         g_bnet_ModDetails_dtor_ptr((void*)Q(cby, 0x90));

@@ -109,6 +109,7 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" char GFxIMEManager_SetCandidateListStyle(void* self, void* arg);  // 140dd5df0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d19af0(GASFnCall* fn) {
     if (fn->NArgs < 1) {
         return;
@@ -126,8 +127,8 @@ extern "C" void sub_140d19af0(GASFnCall* fn) {
         return;
     }
 
-    char* arg0 = GASFnCall_Arg(fn, 0);
-    Struct_140d19af0_obj* obj = (Struct_140d19af0_obj*)GASValue_ToObject(arg0, (long long*)fn->Env);
+    char* textSlot = GASFnCall_Arg(fn, 0);
+    Struct_140d19af0_obj* obj = (Struct_140d19af0_obj*)GASValue_ToObject(textSlot, (long long*)fn->Env);
     if (obj) {
         obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
         char* objIfc = (char*)&obj->unk20;

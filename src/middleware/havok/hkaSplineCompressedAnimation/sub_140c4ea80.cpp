@@ -9,9 +9,9 @@ extern "C" char DAT_141a0bb88[];
 struct Opaque_140c4ea80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c4ea80_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c4ea80_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c4ea80(hkaSplineCompressedAnimation* self, Opaque_140c4ea80_a2* a2, Opaque_140c4ea80_a3* trackParams, Opaque_140c4ea80_a4* animationParams) {
+extern "C" void* sub_140c4ea80(hkaSplineCompressedAnimation* self, Opaque_140c4ea80_a2* rawData /* src: GUESS (medium) */, Opaque_140c4ea80_a3* trackParams, Opaque_140c4ea80_a4* animationParams) {
     hkaSplineCompressedAnimation* p = self;
-    hkaAnimation_ctor(self, a2, trackParams, animationParams);
+    hkaAnimation_ctor(self, rawData, trackParams, animationParams);
     *(void**)p = hkaSplineCompressedAnimation_vftable;
     p->blockOffsets.capacityAndFlags = 0x80000000u;
     p->blockOffsets.data = 0;
@@ -28,6 +28,6 @@ extern "C" void* sub_140c4ea80(hkaSplineCompressedAnimation* self, Opaque_140c4e
     p->data.data = 0;
     p->data.size = 0;
     p->data.capacityAndFlags = 0x80000000u;
-    hkaSplineCompressedAnimation_initialize(self, a2, trackParams, animationParams);
+    hkaSplineCompressedAnimation_initialize(self, rawData, trackParams, animationParams);
     return self;
 }

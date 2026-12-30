@@ -21,14 +21,14 @@ struct Struct_1412f7fc0_p {
 };
 static_assert(sizeof(Struct_1412f7fc0_p) == 0x1A80, "Struct_1412f7fc0_p layout");
 }
-extern "C" void* bnet_LibrarySettings_dtor(char* a1);  // 1412f9da0
+extern "C" void* bnet_LibrarySettings_dtor(char* self);  // 1412f9da0
 extern "C" __int64** std_Tree_erase_ffa30(__int64*** self, __int64** result, __int64* first, __int64* last);  // 1412ffa30
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_1412f7fc0(void* a1) {
-    if (!a1) return;
-    Struct_1412f7fc0_p* p = (Struct_1412f7fc0_p*)a1;
+extern "C" void sub_1412f7fc0(void* self /* src: GUESS (medium) */) {
+    if (!self) return;
+    Struct_1412f7fc0_p* p = (Struct_1412f7fc0_p*)self;
     void (*f)(void*) = *(void (**)(void*))(&p->unk1A78);
     if (f) f(p->unk1A70);
     p->unk1A70 = nullptr;
@@ -50,6 +50,6 @@ extern "C" void sub_1412f7fc0(void* a1) {
     if (m) m(*(void**)p);
     *(void**)p = 0;
     if (g_bnet_ModDetails_dtor_pItem) {
-        if (g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(a1);
+        if (g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(self);
     }
 }

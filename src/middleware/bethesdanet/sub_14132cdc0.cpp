@@ -24,7 +24,7 @@ extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
-extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* filter, void* a3);  // 1412e5dd0
+extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* filter, void* factory);  // 1412e5dd0
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_34960(void** self, void* a2, char* src);  // 141334960
 extern "C" void DestroyObject_3b850(void*** a);  // 14133b850
 extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* self);  // 14133d920
@@ -107,11 +107,11 @@ struct TaskNode {
 };
 }  // namespace
 
-extern "C" long long sub_14132cdc0(Struct_14132cdc0_a1* a1, char* onResult /* src: GUESS (low) */) {
+extern "C" long long sub_14132cdc0(Struct_14132cdc0_a1* self /* src: GUESS (medium) */, char* onResult /* src: GUESS (low) */) {
     IncomingFuncGuard in_guard{onResult};
     long long result = -1;
 
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
         RequestObj req;
         bnet_Mods_SearchParams_SetDefaults((char*)&req);
 
@@ -137,7 +137,7 @@ extern "C" long long sub_14132cdc0(Struct_14132cdc0_a1* a1, char* onResult /* sr
         }
 
         CallbackObj cb;
-        cb.callable_storage[1] = a1;
+        cb.callable_storage[1] = self;
         cb.callable_storage[0] = vtbl_141aefd80;
         cb.fn_ptr = cb.callable_storage;
         cb.fn_dtor = DestroyObject_3b850;

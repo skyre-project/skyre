@@ -11,9 +11,10 @@ static_assert(sizeof(Struct_141305ae0_p) == 0xDA28, "Struct_141305ae0_p layout")
 }
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141305ae0() {
-    char* v0 = (char*)bnet_GetGlobalContext() + 0x1a70;
-    Struct_141305ae0_p* p = (Struct_141305ae0_p*)*(void**)v0;
+    char* managerSlot = (char*)bnet_GetGlobalContext() + 0x1a70;
+    Struct_141305ae0_p* p = (Struct_141305ae0_p*)*(void**)managerSlot;
     if (!p) return true;
     return *(char*)&p->unkDA20 != 0;
 }

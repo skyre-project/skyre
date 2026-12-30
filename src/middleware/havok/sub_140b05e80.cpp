@@ -10,13 +10,14 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" hkbAttributeModifier* hkbAttributeModifier_ctor(hkbAttributeModifier* a, hkbAttributeModifier* b);  // 140b05d70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbAttributeModifier* sub_140b05e80(hkbAttributeModifier* mod /* src: GUESS (medium) */) {
     if (mod->variableBindingSet) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        hkbAttributeModifier* v4 = (hkbAttributeModifier*)(char*)obj->blockAlloc(0x60);
-        v4->memSizeAndFlags = 0x60;
-        return hkbAttributeModifier_ctor(v4, mod);
+        hkbAttributeModifier* newMod = (hkbAttributeModifier*)(char*)obj->blockAlloc(0x60);
+        newMod->memSizeAndFlags = 0x60;
+        return hkbAttributeModifier_ctor(newMod, mod);
     } else {
         mod->cloneState = 3;
         mod->AddReference();

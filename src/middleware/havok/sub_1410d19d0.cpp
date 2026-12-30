@@ -9,22 +9,23 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkbCameraShakeEventPayload* sub_1410d19d0(hkbCameraShakeEventPayload* a1, char a2) {
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x18);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbCameraShakeEventPayload* sub_1410d19d0(hkbCameraShakeEventPayload* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+    *(void**)self = hkBaseObject_vftable;
+    if ((freeFlags & 1) == 0)
+        return self;
+    if ((freeFlags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(self, 0x18);
+        return self;
     }
-    unsigned short sz = a1->memSizeAndFlags;
-    unsigned int v4;
+    unsigned short sz = self->memSizeAndFlags;
+    unsigned int allocSize;
     if (sz == 0xFFFF)
-        v4 = 0x18;
+        allocSize = 0x18;
     else
-        v4 = sz;
+        allocSize = sz;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v4);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

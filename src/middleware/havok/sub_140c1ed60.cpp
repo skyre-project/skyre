@@ -8,12 +8,13 @@
 extern "C" void* DAT_143271430;
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c1ed60() {
-    void* v0 = hkMemoryExceptionTestingUtil_s_instance;
-    if (v0) {
+    void* instance = hkMemoryExceptionTestingUtil_s_instance;
+    if (instance) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = Value->heap;
-        obj->blockFree(v0, 0x3C);
+        obj->blockFree(instance, 0x3C);
     }
     hkMemoryExceptionTestingUtil_s_instance = 0;
 }

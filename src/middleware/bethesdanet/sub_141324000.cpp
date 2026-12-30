@@ -71,32 +71,33 @@ __forceinline void release(void* q) {
 }
 }
 
-extern "C" char* sub_141324000(char* a1, unsigned long long key /* src: GUESS (medium) */, Holder* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_141324000(char* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, Holder* callback /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         Pair p;
-        void* h = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &p);
-        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000006ULL, (Holder*)h);
-        return a1;
+        void* h = (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &p);
+        bnet_MakeErrorResult_AndQueueCallback_da290(out, (void*)0x1000000000006ULL, (Holder*)h);
+        return out;
     }
-    Pair p14;
-    (*(void (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &p14);
-    ((Struct_141324000_obj*)p14.obj)->unk4B8 = key;
+    Pair callbackCopy;
+    (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &callbackCopy);
+    ((Struct_141324000_obj*)callbackCopy.obj)->unk4B8 = key;
     Out o;
     bnet_UserRegistry_Find(&o, key);
     if (g_bnet_Account_NoSession == o.p) {
-        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, (Holder*)&p14);
+        bnet_MakeErrorResult_AndQueueCallback_da290(out, (void*)0x3000000000000ULL, (Holder*)&callbackCopy);
         release(o.c);
     } else {
         const char* s = bnet_User_GetText_Locked_05250(o.p);
         void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
-        Pair2 p16;
-        p16.obj = (long long)bnet_Account_ResendVerificationRequest_ctor(mem, s, &p14);
-        p16.fn = (void (*)(long long))bnet_DeleteObject_ede90;
+        Pair2 requestTask;
+        requestTask.obj = (long long)bnet_Account_ResendVerificationRequest_ctor(mem, s, &callbackCopy);
+        requestTask.fn = (void (*)(long long))bnet_DeleteObject_ede90;
         Struct_141324000_ctx* ctx = (Struct_141324000_ctx*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(ctx->unk1A70, a1, &p16);
-        if (p16.fn) p16.fn(p16.obj);
-        p16.obj = 0;
+        bnet_Network_StartRequest(ctx->unk1A70, out, &requestTask);
+        if (requestTask.fn) requestTask.fn(requestTask.obj);
+        requestTask.obj = 0;
         release(o.c);
     }
-    return a1;
+    return out;
 }

@@ -58,7 +58,7 @@ struct ArrData {
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140c10cd0(char* grid /* src: GUESS (medium) */, Struct_140c10cd0_a2* node /* src: GUESS (medium) */, int a3, Struct_140c10cd0_a4* object /* src: GUESS (low) */, Struct_140c10cd0_a5* pairs /* src: GUESS (medium) */) {
+extern "C" long long sub_140c10cd0(char* grid /* src: GUESS (medium) */, Struct_140c10cd0_a2* node /* src: GUESS (medium) */, int pairIndex /* src: GUESS (medium) */, Struct_140c10cd0_a4* object /* src: GUESS (low) */, Struct_140c10cd0_a5* pairs /* src: GUESS (medium) */) {
     long long unk10 = object->unk10;
     long long result;
     if ((unk10 & 1) == 0) {
@@ -73,7 +73,7 @@ extern "C" long long sub_140c10cd0(char* grid /* src: GUESS (medium) */, Struct_
         if (pairList->unk10 == (pairList->unk14 & 0x3FFFFFFF))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&pairList->unk08, 2);
         result = pairList->unk08;
-        ((short*)result)[(pairList->unk10)++] = a3;
+        ((short*)result)[(pairList->unk10)++] = pairIndex;
     }
     return result;
 }

@@ -42,13 +42,13 @@ struct Val {
 };
 }
 
-extern "C" long long sub_140956c10(MagicItemList* a1) {
-    if (a1->isUpdatePending)
+extern "C" long long sub_140956c10(MagicItemList* menuList /* src: GUESS (medium) */) {
+    if (menuList->isUpdatePending)
         return 0;
     Val v;
-    GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, str_selectedIndex,
-                                       (char*)&v.obj, (((int)a1->root.type) & 0x8f) == 8);
-    if ((v.type & 0x8f) != 3 || v.num < 0.0 || v.num >= (double)a1->items.size)
+    GFxValue_ObjectInterface_GetMember((void**)menuList->root.objectInterface, (VObj*)menuList->root.value, str_selectedIndex,
+                                       (char*)&v.obj, (((int)menuList->root.type) & 0x8f) == 8);
+    if ((v.type & 0x8f) != 3 || v.num < 0.0 || v.num >= (double)menuList->items.size)
         return 0;
-    return ((long long*)a1->items.data)[(unsigned int)v.num];
+    return ((long long*)menuList->items.data)[(unsigned int)v.num];
 }

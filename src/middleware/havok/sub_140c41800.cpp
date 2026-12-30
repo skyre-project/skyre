@@ -96,14 +96,15 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" void hkbWorld_updateCharacter(float f, void* rdx, void* r8, void* r9);  // 140adae70
 extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, int d);  // 140bf9980
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140c41800(hkJobQueue* jobQueue /* src: FO4_PDB */ /* name src: FO4_PDB */, Struct_140c41800_a2* nextJobOut /* name src: FO4_PDB */) {
-    Struct_140c41800_v9* v9 = (Struct_140c41800_v9*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c41800_c9* c9 = (Struct_140c41800_c9*)v9->unk08;
-    if ((char*)c9 < (char*)v9->unk18) {
+    Struct_140c41800_v9* timerTls = (Struct_140c41800_v9*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c41800_c9* c9 = (Struct_140c41800_c9*)timerTls->unk08;
+    if ((char*)c9 < (char*)timerTls->unk18) {
         c9->unk00 = "LtprocessUpdateCharacterJob";
         c9->unk10 = "StupdateCharacter";
         c9->unk08 = __rdtsc();
-        v9->unk08 = &c9->unk18;
+        timerTls->unk08 = &c9->unk18;
     }
     Struct_140c41800_r8v* r8v = (Struct_140c41800_r8v*)nextJobOut->unk20;
     hkbWorld_updateCharacter(nextJobOut->unk30, nextJobOut->unk28, r8v,

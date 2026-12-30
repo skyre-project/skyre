@@ -23,21 +23,22 @@ extern "C" char* hkRefPtr_Release(char* a);  // 140c5aa10
 extern "C" void Writer_writeInt(char* a, __int64);  // 140c6d4a0
 
 struct Opaque_140c6d670_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char* sub_140c6d670(Struct_140c6cf30* object /* src: GUESS (low) */, Opaque_140c6d670_a2* implPtr /* src: GUESS (medium) */) {
-    char* v9;
-    __m128i resolvedObject, v8;
+    char* wrappedRef;
+    __m128i resolvedObject, handleVal;
     int objectIndex;
     if (!object->unk88 || hkDataObject_isNull(implPtr) ||
         (hkDataObject_getHandle(implPtr, (char*)&resolvedObject),
-         v8 = resolvedObject,
-         objectIndex = hkMapBase_getWithDefault_6bf10((char*)&object->unk90, (char*)&v8, -1),
+         handleVal = resolvedObject,
+         objectIndex = hkMapBase_getWithDefault_6bf10((char*)&object->unk90, (char*)&handleVal, -1),
          objectIndex == -1)) {
-        hkDataObject_ctor_5a910((char*)&v9, implPtr);
+        hkDataObject_ctor_5a910((char*)&wrappedRef, implPtr);
     } else {
-        hkRefPtr_ctor((char*)&v9, *(char**)((char**)object->unkA0)[objectIndex]);
+        hkRefPtr_ctor((char*)&wrappedRef, *(char**)((char**)object->unkA0)[objectIndex]);
     }
-    v8 = *(__m128i*)hkDataObject_getHandle(&v9, (char*)&resolvedObject);
-    int v5 = hkMapBase_getWithDefault_6bf10((char*)&object->unk58, (char*)&v8, -1);
-    Writer_writeInt((char*)object, ((Struct_140c6d670_unk78_el*)object->unk78)[v5].unk14);
-    return hkRefPtr_Release((char*)&v9);
+    handleVal = *(__m128i*)hkDataObject_getHandle(&wrappedRef, (char*)&resolvedObject);
+    int resolvedIdx = hkMapBase_getWithDefault_6bf10((char*)&object->unk58, (char*)&handleVal, -1);
+    Writer_writeInt((char*)object, ((Struct_140c6d670_unk78_el*)object->unk78)[resolvedIdx].unk14);
+    return hkRefPtr_Release((char*)&wrappedRef);
 }

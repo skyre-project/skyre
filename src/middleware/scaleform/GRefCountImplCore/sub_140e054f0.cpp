@@ -15,9 +15,9 @@ struct Struct_140e054f0_v {
 static_assert(sizeof(Struct_140e054f0_v) == 0x20, "Struct_140e054f0_v layout");
 }
 extern "C" GFxResource* GFxResourceHandle_GetResource(void* a, void* b);  // 140e033a0
-extern "C" GImageInfoBase* sub_140e054f0(GFxFillStyle* self, GFxDisplayContext* a2) {
+extern "C" GImageInfoBase* sub_140e054f0(GFxFillStyle* self, GFxDisplayContext* displayContext /* src: GUESS (medium) */) {
     if ((((char*)self)[0] & 0x50) != 0) {
-        Struct_140e054f0_v* v = (Struct_140e054f0_v*)GFxResourceHandle_GetResource((void*)a2->pResourceBinding, &self->pImage);
+        Struct_140e054f0_v* v = (Struct_140e054f0_v*)GFxResourceHandle_GetResource((void*)displayContext->pResourceBinding, &self->pImage);
         if (v) return (GImageInfoBase*)(v->unk18);
     }
     return nullptr;

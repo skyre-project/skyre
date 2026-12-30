@@ -17,11 +17,11 @@ __forceinline __m128 hsum(__m128 v) {
 }
 }
 
-extern "C" void sub_140bf1d70(unsigned int n, long long a2, long long a3, float t, __m128* out) {
+extern "C" void sub_140bf1d70(unsigned int n, long long poseA /* src: GUESS (medium) */, long long poseB /* src: GUESS (medium) */, float t, __m128* out) {
     if (n) {
         __m128 vt = _mm_shuffle_ps(_mm_set_ss(t), _mm_set_ss(t), 0);
         const __m128 one = *(const __m128*)kVec4_1_copy2;
-        long long dA = a2 - (long long)out, dB = a3 - (long long)out;
+        long long dA = poseA - (long long)out, dB = poseB - (long long)out;
         do {
             const __m128* a = (const __m128*)((char*)out + dA);
             const __m128* b = (const __m128*)((char*)out + dB);

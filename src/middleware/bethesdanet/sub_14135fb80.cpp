@@ -11,10 +11,10 @@ struct MvGuard {
 };
 }
 extern "C" void bnet_DeleteObject_09e30();  // a code address (was DAT_141309e30, a zero data stub)
-extern "C" MvHolder* sub_14135fb80(MvHolder* self, long long* a2) {
+extern "C" MvHolder* sub_14135fb80(MvHolder* self, long long* source /* src: GUESS (high) */) {
     MvGuard g;
-    long long v = *a2;
-    *a2 = 0;
+    long long v = *source;
+    *source = 0;
     self->p = (void*)v;
     self->vt = (void*)(&bnet_DeleteObject_09e30);
     return self;

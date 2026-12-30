@@ -13,12 +13,12 @@ struct Struct_140c61ce0_base_el {
 extern "C" void hkSerializeMultiMap_getFirstIndex_60ad0(char* a, char* b, char* c);  // 140c60ad0
 extern "C" int hkSerializeMultiMap_removeByIndex_61a40(char* a, long long b, int c);  // 140c61a40
 
-extern "C" int sub_140c61ce0(char* self, hkDataClassDict* dataClassDict, long long* a3) {
-    int r = ((int (*)(char*, char*, char*))hkSerializeMultiMap_getFirstIndex_60ad0)(self, (char*)dataClassDict, (char*)a3);
+extern "C" int sub_140c61ce0(char* self, hkDataClassDict* dataClassDict, long long* keyPtr /* src: GUESS (medium) */) {
+    int r = ((int (*)(char*, char*, char*))hkSerializeMultiMap_getFirstIndex_60ad0)(self, (char*)dataClassDict, (char*)keyPtr);
     if (r == -1)
         return r;
     char* base = *(char**)self;
-    while (((Struct_140c61ce0_base_el*)base)[(long long)r].unk00 != *a3) {
+    while (((Struct_140c61ce0_base_el*)base)[(long long)r].unk00 != *keyPtr) {
         r = ((Struct_140c61ce0_base_el*)base)[(long long)r].unk08;
         if (r == -1)
             return r;

@@ -2330,8 +2330,8 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     }
 
     NiAVObject* root3d = (NiAVObject*)(((*(unsigned short*)&self->flags >> 10) & 1) ? (char*)collObj->sceneObject : 0);
-    float startX = NiPoint3_ZERO[0], a1f = NiPoint3_ZERO[1], a2f = NiPoint3_ZERO[2];
-    float endX = startX, b1 = a1f, b2 = a2f;
+    float startX = NiPoint3_ZERO[0], startY = NiPoint3_ZERO[1], startZ = NiPoint3_ZERO[2];
+    float endX = startX, b1 = startY, b2 = startZ;
     bhkRefObject* stored = 0;
     if (moved) {
         Vec3 pa, pb;
@@ -2341,8 +2341,8 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
         rd((char*)buf, &pb, 0xc);
         stored = body;
         startX = pa.x;
-        a1f = pa.y;
-        a2f = pa.z;
+        startY = pa.y;
+        startZ = pa.z;
         endX = pb.x;
         b1 = pb.y;
         b2 = pb.z;
@@ -2354,8 +2354,8 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     if (idx == 0xffffffffu) return;
     Struct_1402e2520_e* e = &arr->unk08[(unsigned long long)idx];
     e->unk00 = startX;
-    e->unk04 = a1f;
-    e->unk08 = a2f;
+    e->unk04 = startY;
+    e->unk08 = startZ;
     e->unk0C = endX;
     e->unk10 = b1;
     e->unk14 = b2;

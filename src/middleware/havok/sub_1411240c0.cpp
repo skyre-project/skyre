@@ -9,10 +9,10 @@ struct ArrData {
 };
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
-// Appends a2 to the pointer array at a1+0x40 (growing if full); returns the data pointer.
-extern "C" void* sub_1411240c0(hkRemoteObjectProcess* a1, hkRemoteObjectServerSideListener* listener /* name src: FO4_PDB */) {
-    ArrData* v2 = (ArrData*)&a1->listeners;
-    if (v2->count == (int)((unsigned int)a1->listeners.capacityAndFlags & 0x3fffffffu))
+// Appends a2 to the pointer array at process+0x40 (growing if full); returns the data pointer.
+extern "C" void* sub_1411240c0(hkRemoteObjectProcess* process /* src: GUESS (medium) */, hkRemoteObjectServerSideListener* listener /* name src: FO4_PDB */) {
+    ArrData* v2 = (ArrData*)&process->listeners;
+    if (v2->count == (int)((unsigned int)process->listeners.capacityAndFlags & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, v2, 8);
     void* result = v2->data;
     v2->data[v2->count++] = listener;

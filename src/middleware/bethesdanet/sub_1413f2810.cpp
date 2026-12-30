@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_1413f2810_a2) == 0x158, "Struct_1413f2810_a2 layout"
 }
 extern "C" void move_constructor_fa520(void* a, void* b);  // 1413fa520
 
-extern "C" void* sub_1413f2810(Struct_1413f2810_a1* a1, Struct_1413f2810_a2* other /* src: GUESS (medium) */) {
-    move_constructor_fa520(a1, other);
-    move_constructor_fa520(&a1->unkA8, &other->unkA8);
-    a1->unk150 = other->unk150;
-    return a1;
+extern "C" void* sub_1413f2810(Struct_1413f2810_a1* dest /* src: GUESS (high) */, Struct_1413f2810_a2* other /* src: GUESS (medium) */) {
+    move_constructor_fa520(dest, other);
+    move_constructor_fa520(&dest->unkA8, &other->unkA8);
+    dest->unk150 = other->unk150;
+    return dest;
 }

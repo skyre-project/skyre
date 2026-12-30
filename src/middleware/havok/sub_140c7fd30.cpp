@@ -12,26 +12,27 @@ extern "C" char DAT_1420bce08[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkpBvTreeStreamAgent* sub_140c7fd30(hkpBvTreeStreamAgent* a1, char a2) {
-    *(void**)a1 = hkpBvTreeStreamAgent_vftable;
-    unsigned int v4 = a1->agentTrack.sectors.capacityAndFlags;
-    a1->agentTrack.sectors.size = 0;
-    if ((int)v4 >= 0) {
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->agentTrack.sectors.data, 8 * (v4 & 0x3fffffff));
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpBvTreeStreamAgent* sub_140c7fd30(hkpBvTreeStreamAgent* agent /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    *(void**)agent = hkpBvTreeStreamAgent_vftable;
+    unsigned int sectorCap = agent->agentTrack.sectors.capacityAndFlags;
+    agent->agentTrack.sectors.size = 0;
+    if ((int)sectorCap >= 0) {
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, agent->agentTrack.sectors.data, 8 * (sectorCap & 0x3fffffff));
     }
-    a1->agentTrack.sectors.data = 0;
-    a1->agentTrack.sectors.capacityAndFlags = 0x80000000;
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(char*, int))crt_global_delete)((char*)a1, 0x50);
-        return a1;
+    agent->agentTrack.sectors.data = 0;
+    agent->agentTrack.sectors.capacityAndFlags = 0x80000000;
+    *(void**)agent = hkBaseObject_vftable;
+    if ((flags & 1) == 0)
+        return agent;
+    if ((flags & 4) != 0) {
+        ((void (*)(char*, int))crt_global_delete)((char*)agent, 0x50);
+        return agent;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v6 = (w == 0xFFFF) ? 0x50u : (unsigned int)w;
+    unsigned short w = agent->memSizeAndFlags;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x50u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree((char*)a1, v6);
-    return a1;
+    obj->blockFree((char*)agent, allocSize);
+    return agent;
 }

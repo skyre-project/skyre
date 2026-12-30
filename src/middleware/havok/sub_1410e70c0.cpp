@@ -62,40 +62,40 @@ extern "C" void* DAT_1420bce08[];
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, __m128* transform, __m128* point);  // 140aa7390
-extern "C" bool* hkQsTransform_setFromTransform_ReportSkew(__m128i* a1, bool* out, __int64 matrix);  // 140aa83c0
+extern "C" bool* hkQsTransform_setFromTransform_ReportSkew(__m128i* decomposed, bool* out, __int64 matrix);  // 140aa83c0
 extern "C" unsigned int sub_140ab6b30(char* a, char* b);
 extern "C" void hkpCompressedMeshShapeBuilder_snapGeometry_e8b30(void* self, void* mapping);  // 1410e8b30
 extern "C" void hkpCompressedMeshShapeBuilder_snapGeometry_e9570(void* self, float v);  // 1410e9570
 extern "C" long long hkpCompressedMeshShapeBuilder_MappingTree_getKeys(char* self, long long* keys, unsigned int keysBase);  // 1410e9810
 extern "C" void hkpCompressedMeshShapeBuilder_addChunk_e98a0(hkpCompressedMeshShapeBuilder* a1, void* geometry, void* a3, void* mapping);  // 1410e98a0
-extern "C" int hkpCompressedMeshShapeBuilder_addBigTriangles(hkpCompressedMeshShapeBuilder* a1, hkpCompressedMeshShape* a2);  // 1410ea560
+extern "C" int hkpCompressedMeshShapeBuilder_addBigTriangles(hkpCompressedMeshShapeBuilder* builder, hkpCompressedMeshShape* meshOut);  // 1410ea560
 extern "C" void hkpCompressedMeshShapeBuilder_filterGeometry(hkpCompressedMeshShapeBuilder* a1, void* a2);  // 1410ea6e0
-extern "C" void* hkGeometry_assign(void* p1, void* p2);  // 1410ebb50
+extern "C" void* hkGeometry_assign(void* dstPair, void* srcPair);  // 1410ebb50
 extern "C" void* hkpCompressedMeshShapeBuilder_MappingTree_DeletingDtor(void* self, unsigned char flags);  // 1410ebd60
 
-extern "C" void sub_1410e70c0(hkpCompressedMeshShapeBuilder* a1, hkGeometry* a2, clib::hkMatrix4f* a3, hkpCompressedMeshShape* mesh /* src: GUESS (low) */) {
-    a1->unkF8 = mesh;
-    a1->unk58 += a2->vertices.size;
-    a1->unk5C += a2->triangles.size;
-    hkGeometry_assign(&a1->unkD8, a2);
+extern "C" void sub_1410e70c0(hkpCompressedMeshShapeBuilder* builder /* src: GUESS (medium) */, hkGeometry* geometry /* src: GUESS (medium) */, clib::hkMatrix4f* matrixIn /* src: GUESS (medium) */, hkpCompressedMeshShape* mesh /* src: GUESS (low) */) {
+    builder->unkF8 = mesh;
+    builder->unk58 += geometry->vertices.size;
+    builder->unk5C += geometry->triangles.size;
+    hkGeometry_assign(&builder->unkD8, geometry);
 
     alignas(16) char matBuf[64];
-    sub_140ab6b30((char*)a3, matBuf);
+    sub_140ab6b30((char*)matrixIn, matBuf);
 
     __m128 xform[3];
     bool ok;
     hkQsTransform_setFromTransform_ReportSkew((__m128i*)xform, &ok, (__int64)matBuf);
 
-    for (int i = 0; i < a1->unkE0; ++i) {
-        __m128* v = &((__m128*)a1->unkD8)[(__int64)i];
+    for (int i = 0; i < builder->unkE0; ++i) {
+        __m128* v = &((__m128*)builder->unkD8)[(__int64)i];
         hkVector4_setTransformedPos_a7390(v, xform, v);
     }
 
     TempTracker* tracker = nullptr;
     int oldBase = 0;
-    if (a1->unkD0) {
+    if (builder->unkD0) {
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* heap = tls[11];
         TempTracker* raw = (TempTracker*)((hkMemoryAllocator*)heap)->blockAlloc(0x20);
@@ -110,7 +110,7 @@ extern "C" void sub_1410e70c0(hkpCompressedMeshShapeBuilder* a1, hkGeometry* a2,
             tracker = nullptr;
         }
 
-        int newSize = a2->triangles.size;
+        int newSize = geometry->triangles.size;
         int cap = tracker->capacityAndFlags & 0x3FFFFFFF;
         if (cap < newSize) {
             int doubleCap = cap * 2;
@@ -135,11 +135,11 @@ extern "C" void sub_1410e70c0(hkpCompressedMeshShapeBuilder* a1, hkGeometry* a2,
             tracker->data[j].fc = 0;
         }
 
-        a1->unkA8 = 0;
-        ArrData* remapArr = (ArrData*)&a1->unkC0;
-        int addCount = a2->triangles.size;
+        builder->unkA8 = 0;
+        ArrData* remapArr = (ArrData*)&builder->unkC0;
+        int addCount = geometry->triangles.size;
         int remapCap = remapArr->capacityAndFlags & 0x3FFFFFFF;
-        oldBase = a1->unkC8;
+        oldBase = builder->unkC8;
         int needed = remapArr->size + addCount;
         if (remapCap < needed) {
             int doubleCap = remapCap * 2;
@@ -148,24 +148,24 @@ extern "C" void sub_1410e70c0(hkpCompressedMeshShapeBuilder* a1, hkGeometry* a2,
         }
         remapArr->size += addCount;
 
-        for (int k = oldBase; k < a1->unkC8; ++k) {
+        for (int k = oldBase; k < builder->unkC8; ++k) {
             ((int*)remapArr->data)[k] = -1;
         }
     }
 
-    if (a1->unk0D) {
-        hkpCompressedMeshShapeBuilder_snapGeometry_e8b30(a1, tracker);
+    if (builder->unk0D) {
+        hkpCompressedMeshShapeBuilder_snapGeometry_e8b30(builder, tracker);
     } else {
-        hkpCompressedMeshShapeBuilder_snapGeometry_e9570(&a1->unkD8, a1->unk00);
+        hkpCompressedMeshShapeBuilder_snapGeometry_e9570(&builder->unkD8, builder->unk00);
     }
 
-    hkpCompressedMeshShapeBuilder_filterGeometry(a1, tracker);
+    hkpCompressedMeshShapeBuilder_filterGeometry(builder, tracker);
 
-    if (a1->unkF0 != 0 || a1->unk30 != 0) {
-        hkpCompressedMeshShapeBuilder_addChunk_e98a0(a1, &a1->unkD8, &mesh->chunks, tracker);
-        int idx = hkpCompressedMeshShapeBuilder_addBigTriangles(a1, mesh);
-        if (a1->unkD0) {
-            hkpCompressedMeshShapeBuilder_MappingTree_getKeys((char*)tracker, (long long*)&a1->unkC0, oldBase);
+    if (builder->unkF0 != 0 || builder->unk30 != 0) {
+        hkpCompressedMeshShapeBuilder_addChunk_e98a0(builder, &builder->unkD8, &mesh->chunks, tracker);
+        int idx = hkpCompressedMeshShapeBuilder_addBigTriangles(builder, mesh);
+        if (builder->unkD0) {
+            hkpCompressedMeshShapeBuilder_MappingTree_getKeys((char*)tracker, (long long*)&builder->unkC0, oldBase);
             if (tracker) {
                 if (tracker->p10) {
                     hkpCompressedMeshShapeBuilder_MappingTree_DeletingDtor(tracker->p10, 1);
@@ -187,12 +187,12 @@ extern "C" void sub_1410e70c0(hkpCompressedMeshShapeBuilder* a1, hkGeometry* a2,
 
             Elem20* rec = nullptr;
             for (; idx < mesh->bigTriangles.size; ++idx) {
-                char* base = (char*)a1->unkA0;
+                char* base = (char*)builder->unkA0;
                 rec = (Elem20*)((Struct_1410e70c0_rec*)rec)->unk14;
                 *(int*)((char*)rec + (size_t)base - 0x10) = idx;
                 *(int*)((char*)rec + (size_t)base - 0x4) = idx;
                 int mappedIdx = *(int*)((char*)rec + (size_t)base - 0x14) + oldBase;
-                ((int*)(a1->unkC0))[mappedIdx] = idx;
+                ((int*)(builder->unkC0))[mappedIdx] = idx;
             }
         }
     }

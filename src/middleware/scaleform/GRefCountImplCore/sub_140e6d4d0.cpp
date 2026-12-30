@@ -75,7 +75,7 @@ struct Struct_140e6d4d0_a3 {
 static_assert(sizeof(Struct_140e6d4d0_a3) == 0x10, "Struct_140e6d4d0_a3 layout");
 }
 
-extern "C" long long GHashSetBase_GFxGlyphParam_setRawCapacity(long long* a1, long long a2, unsigned long long a3);  // 140e733b0
+extern "C" long long GHashSetBase_GFxGlyphParam_setRawCapacity(long long* table, long long heapOwner, unsigned long long count);  // 140e733b0
 
 namespace {
 __forceinline void cp16(void* dst, const void* src) {

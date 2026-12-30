@@ -33,101 +33,102 @@ __forceinline float minss(float a, float b) {
 }
 }
 
-extern "C" void sub_140e87db0(GStrokerAA* self /* src: GUESS (medium) */, const float* a2, const GStrokerAA__WidthsType* a3, const GStrokerAA__JoinParamType* a4, int a5) {
-    bool hasFlag = (((const char*)a4)[0xD9] != 0) || (((const char*)a4)[0xDA] != 0);
-    float x = a2[0];
-    float y = a2[1];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e87db0(GStrokerAA* self /* src: GUESS (medium) */, const float* linePoint /* src: GUESS (medium) */, const GStrokerAA__WidthsType* widths /* src: GUESS (medium) */, const GStrokerAA__JoinParamType* joinParam /* src: GUESS (medium) */, int joinMode /* src: GUESS (medium) */) {
+    bool hasFlag = (((const char*)joinParam)[0xD9] != 0) || (((const char*)joinParam)[0xDA] != 0);
+    float x = linePoint[0];
+    float y = linePoint[1];
     float t1 = 0.0f;
 
-    if (((const char*)a4)[0xD7]) {
+    if (((const char*)joinParam)[0xD7]) {
         float vx, vy;
         if (hasFlag) {
-            vx = x + a4->dx1TotalR;
-            vy = y + a4->dy1TotalR;
+            vx = x + joinParam->dx1TotalR;
+            vy = y + joinParam->dy1TotalR;
         } else {
-            vx = a4->xMiterThisR;
-            vy = a4->yMiterThisR;
+            vx = joinParam->xMiterThisR;
+            vy = joinParam->yMiterThisR;
         }
 
-        float scale = a3->solidCoeffR;
+        float scale = widths->solidCoeffR;
         float mx = (vx - x) * scale + x;
         float my = (vy - y) * scale + y;
 
         unsigned int idx0;
         float t2;
-        if (!a5) {
-            float c0 = a4->dbSolidL;
-            float d0 = a4->dSolidMiterL - c0;
+        if (!joinMode) {
+            float c0 = joinParam->dbSolidL;
+            float d0 = joinParam->dSolidMiterL - c0;
             if (d0 == 0.0f) {
                 d0 = 1.0f;
             }
-            float p2c = a3->totalLimitL;
-            float p24 = a3->solidLimitL;
-            t1 = (minss(d0, ((p2c - c0) - a3->totalWidthL) + *(const float*)((const char*)a3 + 0x0)) + (p24 - c0)) / (d0 + d0);
+            float leftTotalLimit = widths->totalLimitL;
+            float leftSolidLimit = widths->solidLimitL;
+            t1 = (minss(d0, ((leftTotalLimit - c0) - widths->totalWidthL) + *(const float*)((const char*)widths + 0x0)) + (leftSolidLimit - c0)) / (d0 + d0);
 
-            float c1 = a4->dbTotalL;
-            float d1 = a4->dMiterThisL - c1;
+            float c1 = joinParam->dbTotalL;
+            float d1 = joinParam->dMiterThisL - c1;
             if (d1 == 0.0f) {
                 d1 = 1.0f;
             }
-            float bx = x - *(const float*)((const char*)a4 + 0x0);
-            float by = y - a4->dy1SolidL;
-            t2 = (((p24 - c1) + a3->totalWidthL - *(const float*)((const char*)a3 + 0x0)) + (p2c - c1)) / (d1 + d1);
+            float bx = x - *(const float*)((const char*)joinParam + 0x0);
+            float by = y - joinParam->dy1SolidL;
+            t2 = (((leftSolidLimit - c1) + widths->totalWidthL - *(const float*)((const char*)widths + 0x0)) + (leftTotalLimit - c1)) / (d1 + d1);
             idx0 = GStrokerAA_addVertex(
                 self,
-                (a4->xSolidMiterL - bx) * t1 + bx,
-                (a4->ySolidMiterL - by) * t1 + by,
+                (joinParam->xSolidMiterL - bx) * t1 + bx,
+                (joinParam->ySolidMiterL - by) * t1 + by,
                 self->StyleLeft);
         } else {
             idx0 = GStrokerAA_addVertex(
                 self,
-                x - *(const float*)((const char*)a4 + 0x0),
-                y - a4->dy1SolidL,
+                x - *(const float*)((const char*)joinParam + 0x0),
+                y - joinParam->dy1SolidL,
                 self->StyleLeft);
-            float c1 = a4->dbTotalL;
-            float d1 = a4->dMiterThisL - c1;
+            float c1 = joinParam->dbTotalL;
+            float d1 = joinParam->dMiterThisL - c1;
             if (d1 == 0.0f) {
                 d1 = 1.0f;
             }
-            t2 = ((a4->dbSolidL + a3->totalWidthL - *(const float*)((const char*)a3 + 0x0)) - c1) / d1;
+            t2 = ((joinParam->dbSolidL + widths->totalWidthL - *(const float*)((const char*)widths + 0x0)) - c1) / d1;
         }
 
         unsigned int idx2;
-        if (((const char*)a3)[0x36]) {
-            float bx = a2[0] - a4->dx1TotalL;
-            float by = a2[1] - a4->dy1TotalL;
+        if (((const char*)widths)[0x36]) {
+            float bx = linePoint[0] - joinParam->dx1TotalL;
+            float by = linePoint[1] - joinParam->dy1TotalL;
             idx2 = GStrokerAA_addVertex(
                 self,
-                (a4->xMiterThisL - bx) * t2 + bx,
-                (a4->yMiterThisL - by) * t2 + by,
+                (joinParam->xMiterThisL - bx) * t2 + bx,
+                (joinParam->yMiterThisL - by) * t2 + by,
                 -1);
         } else {
             idx2 = idx0;
         }
 
         unsigned int idx1;
-        if (((const char*)a3)[0x38]) {
+        if (((const char*)widths)[0x38]) {
             idx1 = GStrokerAA_addVertex(self, mx, my, self->StyleRight);
         } else {
             idx1 = idx0;
         }
 
         unsigned int idx3;
-        if (((const char*)a3)[0x37]) {
+        if (((const char*)widths)[0x37]) {
             idx3 = GStrokerAA_addVertex(self, vx, vy, -1);
         } else {
             idx3 = idx1;
         }
 
-        if (((const char*)a3)[0x34] || ((const char*)a3)[0x35]) {
+        if (((const char*)widths)[0x34] || ((const char*)widths)[0x35]) {
             GStrokerAA_addTriangle((char*)self, self->SolidL, idx1, idx0);
             GStrokerAA_addTriangle((char*)self, self->SolidL, self->SolidR, idx1);
         }
-        if (((const char*)a3)[0x36]) {
+        if (((const char*)widths)[0x36]) {
             GStrokerAA_addTriangle((char*)self, self->TotalL, self->SolidL, idx0);
             GStrokerAA_addTriangle((char*)self, self->TotalL, idx0, idx2);
         }
-        if (((const char*)a3)[0x37]) {
+        if (((const char*)widths)[0x37]) {
             GStrokerAA_addTriangle((char*)self, self->SolidR, idx3, idx1);
             GStrokerAA_addTriangle((char*)self, self->SolidR, self->TotalR, idx3);
         }
@@ -140,49 +141,49 @@ extern "C" void sub_140e87db0(GStrokerAA* self /* src: GUESS (medium) */, const 
         if (hasFlag) {
             self->SolidR = GStrokerAA_addVertex(
                 self,
-                a4->dx2SolidR + a2[0],
-                a4->dy2SolidR + a2[1],
+                joinParam->dx2SolidR + linePoint[0],
+                joinParam->dy2SolidR + linePoint[1],
                 self->StyleRight);
-            if (((const char*)a3)[0x37]) {
+            if (((const char*)widths)[0x37]) {
                 idx1 = GStrokerAA_addVertex(
                     self,
-                    a4->dx2TotalR + a2[0],
-                    a4->dy2TotalR + a2[1],
+                    joinParam->dx2TotalR + linePoint[0],
+                    joinParam->dy2TotalR + linePoint[1],
                     -1);
             }
             self->TotalR = idx1;
         }
 
-        if (a3->totalWidthL - a4->dbTotalL > ((*(const float*)&self->Tolerance) * 0.25f) * 0.25f) {
-            if (((const char*)a3)[0x38]) {
+        if (widths->totalWidthL - joinParam->dbTotalL > ((*(const float*)&self->Tolerance) * 0.25f) * 0.25f) {
+            if (((const char*)widths)[0x38]) {
                 float px, py;
-                if (!a5) {
-                    float bx = a2[0] - a4->dx2SolidL;
-                    float by = a2[1] - a4->dy2SolidL;
-                    px = (a4->xSolidMiterL - bx) * t1 + bx;
-                    py = (a4->ySolidMiterL - by) * t1 + by;
+                if (!joinMode) {
+                    float bx = linePoint[0] - joinParam->dx2SolidL;
+                    float by = linePoint[1] - joinParam->dy2SolidL;
+                    px = (joinParam->xSolidMiterL - bx) * t1 + bx;
+                    py = (joinParam->ySolidMiterL - by) * t1 + by;
                 } else {
-                    px = a2[0] - a4->dx2SolidL;
-                    py = a2[1] - a4->dy2SolidL;
+                    px = linePoint[0] - joinParam->dx2SolidL;
+                    py = linePoint[1] - joinParam->dy2SolidL;
                 }
                 idx0 = GStrokerAA_addVertex(self, px, py, self->StyleLeft);
             }
             unsigned int idx2_next;
-            if (((const char*)a3)[0x36]) {
-                float bx = a2[0] - a4->dx2TotalL;
-                float by = a2[1] - a4->dy2TotalL;
+            if (((const char*)widths)[0x36]) {
+                float bx = linePoint[0] - joinParam->dx2TotalL;
+                float by = linePoint[1] - joinParam->dy2TotalL;
                 idx2_next = GStrokerAA_addVertex(
                     self,
-                    (a4->xMiterThisL - bx) * t2 + bx,
-                    (a4->yMiterThisL - by) * t2 + by,
+                    (joinParam->xMiterThisL - bx) * t2 + bx,
+                    (joinParam->yMiterThisL - by) * t2 + by,
                     -1);
             } else {
                 idx2_next = idx0;
             }
-            if (((const char*)a3)[0x34]) {
+            if (((const char*)widths)[0x34]) {
                 GStrokerAA_addTriangle((char*)self, self->SolidR, idx0, self->SolidL);
             }
-            if (((const char*)a3)[0x36]) {
+            if (((const char*)widths)[0x36]) {
                 GStrokerAA_addTriangle((char*)self, self->SolidL, idx0, self->TotalL);
                 GStrokerAA_addTriangle((char*)self, self->TotalL, idx0, idx2_next);
             }
@@ -192,92 +193,92 @@ extern "C" void sub_140e87db0(GStrokerAA* self /* src: GUESS (medium) */, const 
     } else {
         float vx, vy;
         if (hasFlag) {
-            vx = x - a4->dx1TotalL;
-            vy = y - a4->dy1TotalL;
+            vx = x - joinParam->dx1TotalL;
+            vy = y - joinParam->dy1TotalL;
         } else {
-            vx = a4->xMiterThisL;
-            vy = a4->yMiterThisL;
+            vx = joinParam->xMiterThisL;
+            vy = joinParam->yMiterThisL;
         }
 
-        float scale = a3->solidCoeffL;
+        float scale = widths->solidCoeffL;
         float mx = (vx - x) * scale + x;
         float my = (vy - y) * scale + y;
 
         unsigned int idx0;
         float t2;
-        if (!a5) {
-            float c0 = a4->dbSolidR;
-            float d0 = a4->dSolidMiterR - c0;
+        if (!joinMode) {
+            float c0 = joinParam->dbSolidR;
+            float d0 = joinParam->dSolidMiterR - c0;
             if (d0 == 0.0f) {
                 d0 = 1.0f;
             }
-            float p30 = a3->totalLimitR;
-            float p28 = a3->solidLimitR;
-            t1 = (minss(d0, ((p30 - c0) - a3->totalWidthR) + a3->solidWidthR) + (p28 - c0)) / (d0 + d0);
+            float rightTotalLimit = widths->totalLimitR;
+            float rightSolidLimit = widths->solidLimitR;
+            t1 = (minss(d0, ((rightTotalLimit - c0) - widths->totalWidthR) + widths->solidWidthR) + (rightSolidLimit - c0)) / (d0 + d0);
 
-            float c1 = a4->dbTotalR;
-            float d1 = a4->dMiterThisR - c1;
+            float c1 = joinParam->dbTotalR;
+            float d1 = joinParam->dMiterThisR - c1;
             if (d1 == 0.0f) {
                 d1 = 1.0f;
             }
-            float bx = x + a4->dx1SolidR;
-            float by = y + a4->dy1SolidR;
-            t2 = (((p28 - c1) + a3->totalWidthR - a3->solidWidthR) + (p30 - c1)) / (d1 + d1);
+            float bx = x + joinParam->dx1SolidR;
+            float by = y + joinParam->dy1SolidR;
+            t2 = (((rightSolidLimit - c1) + widths->totalWidthR - widths->solidWidthR) + (rightTotalLimit - c1)) / (d1 + d1);
             idx0 = GStrokerAA_addVertex(
                 self,
-                (a4->xSolidMiterR - bx) * t1 + bx,
-                (a4->ySolidMiterR - by) * t1 + by,
+                (joinParam->xSolidMiterR - bx) * t1 + bx,
+                (joinParam->ySolidMiterR - by) * t1 + by,
                 self->StyleRight);
         } else {
             idx0 = GStrokerAA_addVertex(
                 self,
-                x + a4->dx1SolidR,
-                y + a4->dy1SolidR,
+                x + joinParam->dx1SolidR,
+                y + joinParam->dy1SolidR,
                 self->StyleRight);
-            float c1 = a4->dbTotalR;
-            float d1 = a4->dMiterThisR - c1;
+            float c1 = joinParam->dbTotalR;
+            float d1 = joinParam->dMiterThisR - c1;
             if (d1 == 0.0f) {
                 d1 = 1.0f;
             }
-            t2 = ((a4->dbSolidR + a3->totalWidthR - a3->solidWidthR) - c1) / d1;
+            t2 = ((joinParam->dbSolidR + widths->totalWidthR - widths->solidWidthR) - c1) / d1;
         }
 
         unsigned int idx2;
-        if (((const char*)a3)[0x37]) {
-            float bx = a4->dx1TotalR + a2[0];
-            float by = a4->dy1TotalR + a2[1];
+        if (((const char*)widths)[0x37]) {
+            float bx = joinParam->dx1TotalR + linePoint[0];
+            float by = joinParam->dy1TotalR + linePoint[1];
             idx2 = GStrokerAA_addVertex(
                 self,
-                (a4->xMiterThisR - bx) * t2 + bx,
-                (a4->yMiterThisR - by) * t2 + by,
+                (joinParam->xMiterThisR - bx) * t2 + bx,
+                (joinParam->yMiterThisR - by) * t2 + by,
                 -1);
         } else {
             idx2 = idx0;
         }
 
         unsigned int idx1;
-        if (((const char*)a3)[0x38]) {
+        if (((const char*)widths)[0x38]) {
             idx1 = GStrokerAA_addVertex(self, mx, my, self->StyleLeft);
         } else {
             idx1 = idx0;
         }
 
         unsigned int idx3;
-        if (((const char*)a3)[0x36]) {
+        if (((const char*)widths)[0x36]) {
             idx3 = GStrokerAA_addVertex(self, vx, vy, -1);
         } else {
             idx3 = idx1;
         }
 
-        if (((const char*)a3)[0x34] || ((const char*)a3)[0x35]) {
+        if (((const char*)widths)[0x34] || ((const char*)widths)[0x35]) {
             GStrokerAA_addTriangle((char*)self, self->SolidR, idx0, idx1);
             GStrokerAA_addTriangle((char*)self, self->SolidR, idx1, self->SolidL);
         }
-        if (((const char*)a3)[0x37]) {
+        if (((const char*)widths)[0x37]) {
             GStrokerAA_addTriangle((char*)self, self->TotalR, idx0, self->SolidR);
             GStrokerAA_addTriangle((char*)self, self->TotalR, idx2, idx0);
         }
-        if (((const char*)a3)[0x36]) {
+        if (((const char*)widths)[0x36]) {
             GStrokerAA_addTriangle((char*)self, self->SolidL, idx1, idx3);
             GStrokerAA_addTriangle((char*)self, self->SolidL, idx3, self->TotalL);
         }
@@ -290,49 +291,49 @@ extern "C" void sub_140e87db0(GStrokerAA* self /* src: GUESS (medium) */, const 
         if (hasFlag) {
             self->SolidL = GStrokerAA_addVertex(
                 self,
-                a2[0] - a4->dx2SolidL,
-                a2[1] - a4->dy2SolidL,
+                linePoint[0] - joinParam->dx2SolidL,
+                linePoint[1] - joinParam->dy2SolidL,
                 self->StyleLeft);
-            if (((const char*)a3)[0x36]) {
+            if (((const char*)widths)[0x36]) {
                 idx1 = GStrokerAA_addVertex(
                     self,
-                    a2[0] - a4->dx2TotalL,
-                    a2[1] - a4->dy2TotalL,
+                    linePoint[0] - joinParam->dx2TotalL,
+                    linePoint[1] - joinParam->dy2TotalL,
                     -1);
             }
             self->TotalL = idx1;
         }
 
-        if (a3->totalWidthR - a4->dbTotalR > ((*(const float*)&self->Tolerance) * 0.25f) * 0.25f) {
-            if (((const char*)a3)[0x38]) {
+        if (widths->totalWidthR - joinParam->dbTotalR > ((*(const float*)&self->Tolerance) * 0.25f) * 0.25f) {
+            if (((const char*)widths)[0x38]) {
                 float px, py;
-                if (!a5) {
-                    float bx = a2[0] + a4->dx2SolidR;
-                    float by = a2[1] + a4->dy2SolidR;
-                    px = (a4->xSolidMiterR - bx) * t1 + bx;
-                    py = (a4->ySolidMiterR - by) * t1 + by;
+                if (!joinMode) {
+                    float bx = linePoint[0] + joinParam->dx2SolidR;
+                    float by = linePoint[1] + joinParam->dy2SolidR;
+                    px = (joinParam->xSolidMiterR - bx) * t1 + bx;
+                    py = (joinParam->ySolidMiterR - by) * t1 + by;
                 } else {
-                    px = a2[0] + a4->dx2SolidR;
-                    py = a2[1] + a4->dy2SolidR;
+                    px = linePoint[0] + joinParam->dx2SolidR;
+                    py = linePoint[1] + joinParam->dy2SolidR;
                 }
                 idx0 = GStrokerAA_addVertex(self, px, py, self->StyleRight);
             }
             unsigned int idx2_next;
-            if (((const char*)a3)[0x37]) {
-                float bx = a4->dx2TotalR + a2[0];
-                float by = a4->dy2TotalR + a2[1];
+            if (((const char*)widths)[0x37]) {
+                float bx = joinParam->dx2TotalR + linePoint[0];
+                float by = joinParam->dy2TotalR + linePoint[1];
                 idx2_next = GStrokerAA_addVertex(
                     self,
-                    (a4->xMiterThisR - bx) * t2 + bx,
-                    (a4->yMiterThisR - by) * t2 + by,
+                    (joinParam->xMiterThisR - bx) * t2 + bx,
+                    (joinParam->yMiterThisR - by) * t2 + by,
                     -1);
             } else {
                 idx2_next = idx0;
             }
-            if (((const char*)a3)[0x35]) {
+            if (((const char*)widths)[0x35]) {
                 GStrokerAA_addTriangle((char*)self, self->SolidL, self->SolidR, idx0);
             }
-            if (((const char*)a3)[0x37]) {
+            if (((const char*)widths)[0x37]) {
                 GStrokerAA_addTriangle((char*)self, self->SolidR, self->TotalR, idx0);
                 GStrokerAA_addTriangle((char*)self, self->TotalR, idx2_next, idx0);
             }

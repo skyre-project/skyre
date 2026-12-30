@@ -6,7 +6,7 @@
 extern "C" unsigned __int64 bnet_StringLength(void* p);  // 14128eb90
 extern "C" long long FixedString_Assign_fd9f0(void* self, void* text, unsigned __int64 n);  // 1412fd9f0
 
-extern "C" long long sub_1412fd9b0(void* object /* src: GUESS (low) */, void* a2) {
-    unsigned __int64 stringLength = bnet_StringLength(a2);
-    return FixedString_Assign_fd9f0(object, a2, stringLength + 1);
+extern "C" long long sub_1412fd9b0(void* object /* src: GUESS (low) */, void* text /* src: GUESS (medium) */) {
+    unsigned __int64 stringLength = bnet_StringLength(text);
+    return FixedString_Assign_fd9f0(object, text, stringLength + 1);
 }

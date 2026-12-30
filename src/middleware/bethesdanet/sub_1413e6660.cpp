@@ -6,7 +6,7 @@ extern "C" int bnet_JsonNode_Find(void* json, void* str, void** out, int n);  //
 extern "C" size_t bnet_StringLength(const char* s);  // 14128eb90
 extern "C" void bnet_MemCompare();  // 14128ec60
 
-extern "C" int sub_1413e6660(void* json /* src: GUESS (medium) */, void* str /* src: GUESS (medium) */, unsigned char* a3) {
+extern "C" int sub_1413e6660(void* json /* src: GUESS (medium) */, void* str /* src: GUESS (medium) */, unsigned char* isTrue /* src: GUESS (medium) */) {
     void* slots[2];
     slots[0] = 0;
     slots[1] = 0;
@@ -15,10 +15,10 @@ extern "C" int sub_1413e6660(void* json /* src: GUESS (medium) */, void* str /* 
         size_t n = bnet_StringLength("true");
         if ((size_t)slots[1] == n &&
             ((int (*)(void*, const char*, size_t))bnet_MemCompare)(slots[0], "true", (size_t)slots[1]) == 0) {
-            *a3 = 1;
+            *isTrue = 1;
             return 0;
         }
-        *a3 = 0;
+        *isTrue = 0;
         return 0;
     }
     return r;

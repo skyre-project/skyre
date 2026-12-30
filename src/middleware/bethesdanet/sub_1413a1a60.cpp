@@ -7,10 +7,10 @@ struct Clr {
     ~Clr() { *p = 0; }
 };
 }
-extern "C" unsigned long long sub_1413a1a60(unsigned long long* a1) {
-    Clr g{a1};
-    unsigned long long fn = a1[1];
+extern "C" unsigned long long sub_1413a1a60(unsigned long long* ownedSlot /* src: GUESS (medium) */) {
+    Clr g{ownedSlot};
+    unsigned long long fn = ownedSlot[1];
     if (fn)
-        return ((FnT)fn)(*a1);
+        return ((FnT)fn)(*ownedSlot);
     return fn;
 }

@@ -23,13 +23,13 @@ struct AllocFunctorObj {
 };
 }
 
-extern "C" unsigned sub_14091eb80(Struct_14091eb80_a1* a1) {
+extern "C" unsigned sub_14091eb80(Struct_14091eb80_a1* holder /* src: GUESS (high) */) {
     try {
         AllocFunctorObj f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = a1;
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f,
-                                             a1->unk08, 8);
+        f.owner = holder;
+        return BSTArrayBase_AddUninitialized((unsigned*)&holder->unk10, (IAllocatorFunctor*)&f,
+                                             holder->unk08, 8);
     } catch (...) {
         throw;
     }

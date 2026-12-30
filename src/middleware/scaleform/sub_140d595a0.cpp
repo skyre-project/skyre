@@ -39,34 +39,35 @@ struct Struct_140d595a0_a2 {
 };
 static_assert(sizeof(Struct_140d595a0_a2) == 0x60, "Struct_140d595a0_a2 layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, long long collector);  // 140d0fbb0
+extern "C" void GASObject_ForEachChild_GC(long long owner, long long collector);  // 140d0fbb0
 extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, void* ctx);  // 140d15850
 
-extern "C" long long sub_140d595a0(void* a1p, Struct_140d595a0_a2* a2p) {
-    Struct_140d59770* a1 = (Struct_140d59770*)a1p;
-    Struct_140d595a0_a2* a2 = a2p;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d595a0(void* objHandle /* src: GUESS (medium) */, Struct_140d595a0_a2* collector /* src: GUESS (medium) */) {
+    Struct_140d59770* objRec = (Struct_140d59770*)objHandle;
+    Struct_140d595a0_a2* collectorRec = collector;
     long long result;
     unsigned long long i;
-    unsigned long long v6;
-    Struct_140d595a0_v5* v5;
+    unsigned long long entryCount;
+    Struct_140d595a0_v5* arrayHolder;
 
-    GASObject_ForEachChild_GC((long long)a1p, (long long)a2p);
-    GASFunctionRefBase_ForEachChild_GC_15850(&a1->unk80, a2p);
-    result = GASFunctionRefBase_ForEachChild_GC_15850(&a1->unk98, a2p);
-    v5 = (Struct_140d595a0_v5*)a1->unkB0;
-    if (v5) {
-        v6 = v5->unk08;
-        for (i = 0; i < v6; ++i) {
-            result = ((long long*)(*(char**)(a1->unkB0)))[i];
+    GASObject_ForEachChild_GC((long long)objHandle, (long long)collector);
+    GASFunctionRefBase_ForEachChild_GC_15850(&objRec->unk80, collector);
+    result = GASFunctionRefBase_ForEachChild_GC_15850(&objRec->unk98, collector);
+    arrayHolder = (Struct_140d595a0_v5*)objRec->unkB0;
+    if (arrayHolder) {
+        entryCount = arrayHolder->unk08;
+        for (i = 0; i < entryCount; ++i) {
+            result = ((long long*)(*(char**)(objRec->unkB0)))[i];
             if (result) {
                 Struct_140d595a0* r = (Struct_140d595a0*)result;
                 --*(int*)&r->unk10;
                 if ((r->unk10 & 0x8000000u) == 0) {
-                    *(long long*)&r->unk18 = a2->unk58->unk08->unk18;
-                    r->unk08 = a2->unk58->unk08;
-                    a2->unk58->unk08->unk18 = result;
-                    *(long long*)&a2->unk58->unk08 = result;
-                    *(long long*)&a2->unk58 = result;
+                    *(long long*)&r->unk18 = collectorRec->unk58->unk08->unk18;
+                    r->unk08 = collectorRec->unk58->unk08;
+                    collectorRec->unk58->unk08->unk18 = result;
+                    *(long long*)&collectorRec->unk58->unk08 = result;
+                    *(long long*)&collectorRec->unk58 = result;
                     r->unk10 |= 0x8000000u;
                 }
             }

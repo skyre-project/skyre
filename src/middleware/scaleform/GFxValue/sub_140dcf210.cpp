@@ -29,7 +29,7 @@ struct Val {};
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
 extern "C" Val* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" long long* GFxStaticTextSnapshotData_GetSelectedText(long long* segments, long long* out, unsigned char skipNewlines);  // 140e093e0
 extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASValue_DropRefs(GASValue* self);
@@ -37,6 +37,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dcf210(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 0x2B)) {
         GASFnCall_ThisPtrError((char*)fnCall, "TextSnapshot", 0, 0);
@@ -47,8 +48,8 @@ extern "C" void sub_140dcf210(GASFnCall* fnCall) {
     if (snapshotObject) {
         unsigned char binclNewLines;
         if (fnCall->NArgs > 0) {
-            Val* arg0 = GASFnCall_Arg(fnCall, 0);
-            binclNewLines = GASValue_ToBool((char*)arg0, (long long)fnCall->Env);
+            Val* newlineArgument = GASFnCall_Arg(fnCall, 0);
+            binclNewLines = GASValue_ToBool((char*)newlineArgument, (long long)fnCall->Env);
         } else {
             binclNewLines = 0;
         }

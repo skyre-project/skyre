@@ -23,7 +23,7 @@ extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c3
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" size_t std_vector_unsigned_char_resize(char** a1, size_t a2, void* a3);  // 1412ee950
 extern "C" void bnet_VectorChar_EmplaceReallocate(void* self, void* where, const char* val);  // 1413ddc30
-extern "C" void bnet_FixedVector_char_MoveInlineToHeap(void* a1, size_t capacity);  // 1413de0b0
+extern "C" void bnet_FixedVector_char_MoveInlineToHeap(void* self, size_t capacity);  // 1413de0b0
 extern "C" void sub_1413de150(void* self, size_t newCap);
 
 extern "C" unsigned int DAT_1420d5024;
@@ -58,7 +58,7 @@ struct FixedVec4000 {
 
 }  // namespace
 
-extern "C" DWORD sub_1413de660(void* handle /* src: GUESS (medium) */, FixedVec4000* a2) {
+extern "C" DWORD sub_1413de660(void* handle /* src: GUESS (medium) */, FixedVec4000* dest /* src: GUESS (medium) */) {
     FixedVec4000 temp;
     DWORD dwBufferLength = 0;
 
@@ -125,23 +125,23 @@ extern "C" DWORD sub_1413de660(void* handle /* src: GUESS (medium) */, FixedVec4
         }
     }
 
-    if (a2->begin != a2->end)
-        a2->end = a2->begin;
-    a2->fixed_size = 0;
+    if (dest->begin != dest->end)
+        dest->end = dest->begin;
+    dest->fixed_size = 0;
 
     char zeroChar = 0;
-    char* a2End = a2->end;
-    if (a2->begin == a2End) {
-        a2->buf[0] = 0;
-        ++a2->fixed_size;
+    char* a2End = dest->end;
+    if (dest->begin == a2End) {
+        dest->buf[0] = 0;
+        ++dest->fixed_size;
     } else {
-        if (a2->cap == a2End) {
-            bnet_VectorChar_EmplaceReallocate(a2, a2End, &zeroChar);
+        if (dest->cap == a2End) {
+            bnet_VectorChar_EmplaceReallocate(dest, a2End, &zeroChar);
         } else {
             *a2End = 0;
-            ++a2->end;
+            ++dest->end;
         }
-        a2->fixed_size = a2->end - a2->begin;
+        dest->fixed_size = dest->end - dest->begin;
     }
 
     if (temp.fixed_size != 0) {
@@ -154,11 +154,11 @@ extern "C" DWORD sub_1413de660(void* handle /* src: GUESS (medium) */, FixedVec4
         int mbLen = WideCharToMultiByte(0xFDE9u, 0, srcW, -1, nullptr, 0, nullptr, nullptr);
         size_t reqMb = static_cast<size_t>(static_cast<intptr_t>(mbLen));
         if (mbLen > 0) {
-            if (a2->begin != a2->end) {
-                FixedString_resize_68070(reinterpret_cast<unsigned long long*>(a2), reqMb);
-                a2->fixed_size = a2->end - a2->begin;
+            if (dest->begin != dest->end) {
+                FixedString_resize_68070(reinterpret_cast<unsigned long long*>(dest), reqMb);
+                dest->fixed_size = dest->end - dest->begin;
             } else {
-                size_t curA2Size = a2->fixed_size;
+                size_t curA2Size = dest->fixed_size;
                 if (reqMb > curA2Size) {
                     if (reqMb > 0xFA0u) {
                         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
@@ -175,13 +175,13 @@ extern "C" DWORD sub_1413de660(void* handle /* src: GUESS (medium) */, FixedVec4
                                     "FixedVector size exceeded original capacity, memory will be allocated");
                             }
                         }
-                        bnet_FixedVector_char_MoveInlineToHeap(a2, reqMb);
-                        FixedString_resize_68070(reinterpret_cast<unsigned long long*>(a2), reqMb);
-                        a2->fixed_size = a2->end - a2->begin;
+                        bnet_FixedVector_char_MoveInlineToHeap(dest, reqMb);
+                        FixedString_resize_68070(reinterpret_cast<unsigned long long*>(dest), reqMb);
+                        dest->fixed_size = dest->end - dest->begin;
                         goto convert_str;
                     }
                     if (curA2Size < reqMb) {
-                        char* p = &a2->buf[curA2Size];
+                        char* p = &dest->buf[curA2Size];
                         size_t rem = reqMb - curA2Size;
                         do {
                             if (p)
@@ -191,13 +191,13 @@ extern "C" DWORD sub_1413de660(void* handle /* src: GUESS (medium) */, FixedVec4
                         } while (rem != 0);
                     }
                 }
-                a2->fixed_size = reqMb;
+                dest->fixed_size = reqMb;
             }
 
         convert_str:
-            char* outBuf = a2->begin;
-            if (a2->begin == a2->end)
-                outBuf = a2->buf;
+            char* outBuf = dest->begin;
+            if (dest->begin == dest->end)
+                outBuf = dest->buf;
             if (outBuf) {
                 if (!WideCharToMultiByte(0xFDE9u, 0, srcW, -1, outBuf, reqMb, nullptr, nullptr))
                     return GetLastError();

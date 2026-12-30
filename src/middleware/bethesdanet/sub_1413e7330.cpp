@@ -12,7 +12,7 @@ extern "C" void (*DAT_143356370)(void*);
 
 struct StrBuf { void* ptr; unsigned long long b; unsigned long long end; unsigned long long d; char sso; };
 
-extern "C" unsigned int sub_1413e7330(void* json /* src: GUESS (medium) */, char* str /* src: GUESS (medium) */, unsigned long long* a3) {
+extern "C" unsigned int sub_1413e7330(void* json /* src: GUESS (medium) */, char* str /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (high) */) {
     unsigned long long range[2] = {0, 0};   // begin, length
     unsigned int rc = bnet_JsonNode_Find(json, str, range, 4);
     if (rc)
@@ -42,7 +42,7 @@ extern "C" unsigned int sub_1413e7330(void* json /* src: GUESS (medium) */, char
     const char* cs = &s.sso;
     if (s.end != (unsigned long long)s.ptr)
         cs = (const char*)s.ptr;
-    EH(*a3 = sub_1413da870(cs));
+    EH(*out = sub_1413da870(cs));
     if (s.ptr && g_bnet_ModDetails_dtor_pItem) {
         if (g_bnet_ModDetails_dtor_ptr)
             EH(g_bnet_ModDetails_dtor_ptr(s.ptr));

@@ -4,14 +4,14 @@ struct Slot {
     void* data;
     void* (*fn)(void*);
 };
-extern "C" void* sub_1412dcf00(Slot* a1) {
+extern "C" void* sub_1412dcf00(Slot* self /* src: GUESS (medium) */) {
     try {
-        if (a1->fn) {
-            void* r = a1->fn(a1->data);
-            a1->data = nullptr;
+        if (self->fn) {
+            void* r = self->fn(self->data);
+            self->data = nullptr;
             return r;
         }
-        a1->data = nullptr;
+        self->data = nullptr;
         return nullptr;
     } catch (...) {
         throw;

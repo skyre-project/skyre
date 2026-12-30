@@ -50,6 +50,7 @@ struct RefRel {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1413addd0(Struct_14134dc00* self, void** session /* src: GUESS (medium) */, void** arguments /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 1, DAT_1420d6090, 0, 0, 1);
     self->unk00 = bnet_Account_AccountInfoRequest_Base_vftable;
@@ -60,8 +61,8 @@ extern "C" char* sub_1413addd0(Struct_14134dc00* self, void** session /* src: GU
     arguments[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_ae2a0(self);
-    const wchar_t* v11 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&v11);
+    const wchar_t* acceptType = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&acceptType);
     self->unk00 = DAT_141b03f70;
     bnet_Request_AddMaskedResponseField(self, str_firstName);
     bnet_Request_AddMaskedResponseField(self, str_lastName);

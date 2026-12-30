@@ -53,7 +53,7 @@ extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddIdentityHeaders(void* self, void* a);  // 1413d3fc0
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void* GetPlatformName_18980(unsigned int v);  // 141318980
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
@@ -61,9 +61,10 @@ extern "C" void JsonWriter_BeginObject_Named(void* self, void* s);  // 141300ff0
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS (medium) */, void* a3, unsigned long long* src) {
     Struct_141436220_self* self = (Struct_141436220_self*)a1;
-    void* v11;
+    void* jsonType;
     bnet_Request_ctor_d39a0(self, 1, str_accountsRetrieveExternalAccount, 1, 0, 1);
     self->unk00 = bnet_Account_RetrieveExternalAccountRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
@@ -73,8 +74,8 @@ extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS
     src[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_36640(self);
-    v11 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v11);
+    jsonType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &jsonType);
     self->unk00 = DAT_141b16790;
     if (bnet_IsNullOrEmpty((char*)a3))
         bnet_Request_AddStandardHeaders(self);

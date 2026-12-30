@@ -4,7 +4,7 @@
 extern "C" unsigned long long bnet_StringLength(__int64 a);  // 14128eb90
 extern "C" __int64 FixedString_Assign_e6e40(__int64 self, __int64 text, unsigned long long n);  // 1412e6e40
 
-extern "C" __int64 sub_1412e6e00(__int64 a1, __int64 a2) {
-    unsigned long long stringLength = bnet_StringLength(a2);
-    return FixedString_Assign_e6e40(a1, a2, stringLength + 1);
+extern "C" __int64 sub_1412e6e00(__int64 dest /* src: GUESS (high) */, __int64 source /* src: GUESS (high) */) {
+    unsigned long long stringLength = bnet_StringLength(source);
+    return FixedString_Assign_e6e40(dest, source, stringLength + 1);
 }

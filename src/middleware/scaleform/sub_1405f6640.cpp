@@ -24,13 +24,14 @@ extern "C" long long FileStreamRequests_Start(long long a, void* b);  // 1405fe7
 extern "C" void sub_1405fa0d0(int a1, void* a2, void* a3);
 extern "C" char DAT_141900228[];
 
-extern "C" unsigned long long sub_1405f6640(Struct_1405f3c30* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, long long a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned long long sub_1405f6640(Struct_1405f3c30* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, long long streamRequest /* src: GUESS (low) */) {
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
-        void* v11[9];
-        v11[0] = std_BSFixedString_BSTArrayHeapAllocator_Ref_vftable;
-        v11[1] = (void*)sub_1405fa0d0;
-        v11[7] = v11;
-        long long r = FileStreamRequests_Start(a4, v11);
+        void* callbackTable[9];
+        callbackTable[0] = std_BSFixedString_BSTArrayHeapAllocator_Ref_vftable;
+        callbackTable[1] = (void*)sub_1405fa0d0;
+        callbackTable[7] = callbackTable;
+        long long r = FileStreamRequests_Start(streamRequest, callbackTable);
         if (r == -1LL) {
             BNETRequester_QueueRequestResponse(self, requestCode, srcName, 2);
         } else {

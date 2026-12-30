@@ -9,24 +9,24 @@ extern "C" void GArrayUnsafeBase_unsigned_char_Reserve(unsigned long long* self,
 extern "C" char DAT_141a408c0[];
 extern "C" char DAT_141a40ac0[];
 
-extern "C" void sub_140ea29b0(Struct_140ea0760* a1, Struct_140ea29b0* a2, unsigned a3, int a4, unsigned a5, unsigned a6, unsigned a7,
-                              unsigned a8) {
-    const unsigned wm1 = a5 - 1;
-    const unsigned hm1 = a6 - 1;
-    if (a7) {
-        unsigned r = a7 <= 0xFE ? a7 : 0xFE;
+extern "C" void sub_140ea29b0(Struct_140ea0760* blurCtx /* src: GUESS (medium) */, Struct_140ea29b0* bitmap /* src: GUESS (medium) */, unsigned startOffset /* src: GUESS (medium) */, int rowStart /* src: GUESS (medium) */, unsigned width /* src: GUESS (medium) */, unsigned height /* src: GUESS (medium) */, unsigned radiusX /* src: GUESS (medium) */,
+                              unsigned radiusY /* src: GUESS (medium) */) {
+    const unsigned wm1 = width - 1;
+    const unsigned hm1 = height - 1;
+    if (radiusX) {
+        unsigned r = radiusX <= 0xFE ? radiusX : 0xFE;
         unsigned mul = ((unsigned short*)DAT_141a408c0)[r];
         unsigned char shift = DAT_141a40ac0[r];
         unsigned div = 2 * r + 1;
-        GArrayUnsafeBase_unsigned_char_Reserve((unsigned long long*)&a1->unk580, div, 0);
-        unsigned char* buf = (unsigned char*)a1->unk580;
-        if (a6) {
+        GArrayUnsafeBase_unsigned_char_Reserve((unsigned long long*)&blurCtx->unk580, div, 0);
+        unsigned char* buf = (unsigned char*)blurCtx->unk580;
+        if (height) {
             unsigned minr = r <= wm1 ? r : wm1;
-            int y = a4;
-            unsigned long long rows = a6;
+            int y = rowStart;
+            unsigned long long rows = height;
             do {
-                unsigned char* src = (unsigned char*)((char*)a2->unk20 + (unsigned long long)a3 +
-                                                      (unsigned)((int)a2->unk1C * y));
+                unsigned char* src = (unsigned char*)((char*)bitmap->unk20 + (unsigned long long)startOffset +
+                                                      (unsigned)((int)bitmap->unk1C * y));
                 unsigned p = *src;
                 unsigned sumOut = 0;  // v24
                 unsigned sumIn = 0;  // v25
@@ -44,13 +44,13 @@ extern "C" void sub_140ea29b0(Struct_140ea0760* a1, Struct_140ea29b0* a2, unsign
                     sum += p * (r - i + 1);
                 }
                 unsigned sp = r;
-                unsigned char* in = (unsigned char*)((char*)a2->unk20 + (unsigned long long)a3 +
-                                                     (unsigned)((int)a2->unk1C * y)) +
+                unsigned char* in = (unsigned char*)((char*)bitmap->unk20 + (unsigned long long)startOffset +
+                                                     (unsigned)((int)bitmap->unk1C * y)) +
                                     minr;
-                unsigned char* out = (unsigned char*)((char*)a2->unk20 + (unsigned long long)a3 +
-                                                      (unsigned)((int)a2->unk1C * y));
-                unsigned long long cols = a5;
-                if (a5) {
+                unsigned char* out = (unsigned char*)((char*)bitmap->unk20 + (unsigned long long)startOffset +
+                                                      (unsigned)((int)bitmap->unk1C * y));
+                unsigned long long cols = width;
+                if (width) {
                     unsigned cnt = minr;
                     do {
                         ++out;
@@ -82,22 +82,22 @@ extern "C" void sub_140ea29b0(Struct_140ea0760* a1, Struct_140ea29b0* a2, unsign
             } while (rows);
         }
     }
-    if (a8) {
-        unsigned r = a8 <= 0xFE ? a8 : 0xFE;
+    if (radiusY) {
+        unsigned r = radiusY <= 0xFE ? radiusY : 0xFE;
         unsigned mul = ((unsigned short*)DAT_141a408c0)[r];
         unsigned char shift = DAT_141a40ac0[r];
         unsigned div = 2 * r + 1;
-        GArrayUnsafeBase_unsigned_char_Reserve((unsigned long long*)&a1->unk580, div, 0);
-        unsigned char* buf = (unsigned char*)a1->unk580;
-        if (a5) {
+        GArrayUnsafeBase_unsigned_char_Reserve((unsigned long long*)&blurCtx->unk580, div, 0);
+        unsigned char* buf = (unsigned char*)blurCtx->unk580;
+        if (width) {
             unsigned minr = r <= hm1 ? r : hm1;
-            long long pitch = (int)a2->unk1C;
-            unsigned readRow = (unsigned)a4 + minr;
+            long long pitch = (int)bitmap->unk1C;
+            unsigned readRow = (unsigned)rowStart + minr;
             unsigned long long colOff = 0;
-            unsigned long long colsLeft = a5;
+            unsigned long long colsLeft = width;
             do {
-                unsigned char* src = (unsigned char*)((char*)a2->unk20 + colOff + (unsigned long long)a3 +
-                                                      (unsigned)((int)a2->unk1C * a4));
+                unsigned char* src = (unsigned char*)((char*)bitmap->unk20 + colOff + (unsigned long long)startOffset +
+                                                      (unsigned)((int)bitmap->unk1C * rowStart));
                 unsigned p = *src;
                 unsigned sumOut = 0;
                 unsigned sumIn = 0;
@@ -115,14 +115,14 @@ extern "C" void sub_140ea29b0(Struct_140ea0760* a1, Struct_140ea29b0* a2, unsign
                     sum += p * (r - i + 1);
                 }
                 unsigned sp = r;
-                char* base = (char*)a2->unk20;
-                unsigned char* in = (unsigned char*)(base + colOff + (unsigned long long)a3 +
-                                                     (unsigned)((int)a2->unk1C * readRow));
-                unsigned char* out = (unsigned char*)(base + colOff + (unsigned long long)a3 +
-                                                      (unsigned)((int)a2->unk1C * a4));
-                if (a6) {
+                char* base = (char*)bitmap->unk20;
+                unsigned char* in = (unsigned char*)(base + colOff + (unsigned long long)startOffset +
+                                                     (unsigned)((int)bitmap->unk1C * readRow));
+                unsigned char* out = (unsigned char*)(base + colOff + (unsigned long long)startOffset +
+                                                      (unsigned)((int)bitmap->unk1C * rowStart));
+                if (height) {
                     unsigned cnt = minr;
-                    unsigned long long rows = a6;
+                    unsigned long long rows = height;
                     do {
                         unsigned s0 = mul * sum;
                         unsigned sumNext = sum - sumOut;

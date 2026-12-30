@@ -20,10 +20,10 @@ static_assert(sizeof(Struct_1413a1fb0_self) == 0x23030, "Struct_1413a1fb0_self l
 }
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
-extern "C" void* sub_1413a1fb0(Struct_1413a1fb0_self* self, void** out, void* a3) {
+extern "C" void* sub_1413a1fb0(Struct_1413a1fb0_self* self, void** out, void* status /* src: GUESS (medium) */) {
     try {
         void* unk23028;
-        self->unk23028->unk90 = a3;
+        self->unk23028->unk90 = status;
         unk23028 = self->unk23028;
         self->unk23028 = 0;
         *out = unk23028;

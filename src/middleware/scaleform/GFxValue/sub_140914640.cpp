@@ -10,21 +10,22 @@ struct Struct_140914640_a1 {
 };
 static_assert(sizeof(Struct_140914640_a1) == 0x14, "Struct_140914640_a1 layout");
 }
-extern "C" bool sub_140914640(Struct_140914640_a1* a1, unsigned long long* a2) {
-    int v2 = a1->unk10;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140914640(Struct_140914640_a1* table /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (medium) */) {
+    int count = table->unk10;
     unsigned char bl = 0;
     int r8 = 0;
     unsigned int r9 = 0xFFFFFFFFu;
     int r10;
-    if (v2 == 0) goto lbl11;
-    r10 = v2 - 1;
+    if (count == 0) goto lbl11;
+    r10 = count - 1;
     if (r10 < 0) goto lbl11;
     while (r9 == 0xFFFFFFFFu) {
         unsigned int eax = r8 + ((r10 - r8) >> 1);
-        unsigned long long rc = ((unsigned long long*)(*(char**)a1))[(unsigned long long)eax];
-        if (*a2 > rc) {
+        unsigned long long rc = ((unsigned long long*)(*(char**)table))[(unsigned long long)eax];
+        if (*key > rc) {
             r8 = (int)eax + 1;
-        } else if (*a2 >= rc) {
+        } else if (*key >= rc) {
             r9 = eax;
             bl = 1;
         } else {

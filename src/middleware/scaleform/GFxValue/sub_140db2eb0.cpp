@@ -107,8 +107,9 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /* src: GUESS (medium) */, Struct_140db2eb0_a3* pprototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
     unsigned char buffer[32];
     unsigned char flags;
@@ -153,9 +154,9 @@ extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /
     self->unk70 = DAT_141a335e8;
     Struct_140db2eb0_v13* emptyNode = (Struct_140db2eb0_v13*)((Struct_140db2eb0_stringContext*)(*stringContext))->unk2B0;
     ++emptyNode->unk10;
-    Struct_140db2eb0_v14* v14 = (Struct_140db2eb0_v14*)self->unk68;
-    if ((v14->unk10)-- == 1)
-        GASStringNode_ReleaseNode((Obj*)v14);
+    Struct_140db2eb0_v14* previousNode = (Struct_140db2eb0_v14*)self->unk68;
+    if ((previousNode->unk10)-- == 1)
+        GASStringNode_ReleaseNode((Obj*)previousNode);
     self->unk68 = emptyNode;
     flags = 1;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk70, (long long)self, (long long*)stringContext, (long long*)DAT_141a33190, (unsigned long long)&flags);

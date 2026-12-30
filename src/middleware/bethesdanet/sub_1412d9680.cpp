@@ -23,17 +23,17 @@ struct PairTmp {
 };
 }
 
-extern "C" long long sub_1412d9680(void** a1, void* a2, void* a3) {
+extern "C" long long sub_1412d9680(void** sharedRef /* src: GUESS (medium) */, void* requestSpec /* src: GUESS (medium) */, void* callbackRef /* src: GUESS (medium) */) {
     void* alloc = g_bnet_ModDetails_dtor_pItem(0x23040);
     PairTmp v;
     v.x = 0;
     v.y = 0;
-    Struct_1412d9680_p* p = (Struct_1412d9680_p*)a1[1];
+    Struct_1412d9680_p* p = (Struct_1412d9680_p*)sharedRef[1];
     if (p) {
         _InterlockedIncrement((volatile long*)&p->unk08);
-        p = (Struct_1412d9680_p*)a1[1];
+        p = (Struct_1412d9680_p*)sharedRef[1];
     }
-    v.x = a1[0];
+    v.x = sharedRef[0];
     v.y = p;
-    return bnet_Mods_UpdateContentStatusRequest_ctor(alloc, &v, a2, a3);
+    return bnet_Mods_UpdateContentStatusRequest_ctor(alloc, &v, requestSpec, callbackRef);
 }

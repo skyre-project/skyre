@@ -27,7 +27,7 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be60;
 extern "C" __m128 DAT_14325a850[];
 
-extern "C" __int64 sub_140cc8ea0(__int64* shapeA /* src: GUESS (medium) */, __int64* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */, __m128* a4, __m128* a5, Struct_140cc8ea0_a6* a6) {
+extern "C" __int64 sub_140cc8ea0(__int64* shapeA /* src: GUESS (medium) */, __int64* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */, __m128* normalOut /* src: GUESS (medium) */, __m128* pointOut /* src: GUESS (medium) */, Struct_140cc8ea0_a6* resultRec /* src: GUESS (medium) */) {
     __m128 dirs[4];
     __m128 best[3];
 
@@ -139,13 +139,13 @@ extern "C" __int64 sub_140cc8ea0(__int64* shapeA /* src: GUESS (medium) */, __in
     __m128 res1 = best[1];
     float res_w = ((float*)&best[2])[3];
 
-    *a4 = res0;
-    *a5 = res1;
+    *normalOut = res0;
+    *pointOut = res1;
 
     __m128 res2 = best[2];
-    a6->unk20 = res_w;
-    *(__m128*)a6 = res2;
-    (*(__m128*)&a6->unk10) = res0;
+    resultRec->unk20 = res_w;
+    *(__m128*)resultRec = res2;
+    (*(__m128*)&resultRec->unk10) = res0;
 
-    return (__int64)a6;
+    return (__int64)resultRec;
 }

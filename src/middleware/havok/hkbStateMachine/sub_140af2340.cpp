@@ -86,7 +86,7 @@ static_assert(sizeof(Struct_140af2340_tr) == 0x1C, "Struct_140af2340_tr layout")
 }
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
-extern "C" int hkbStateMachine_getStartStateId(char* a1, void* a2, long long unused);  // 140af8d30
+extern "C" int hkbStateMachine_getStartStateId(char* a1, void* ctx, long long unused);  // 140af8d30
 extern "C" void hkbStateMachine_setStateInternal(char* self, unsigned int stateId, unsigned long long keepPrev, void** ctx, bool recurse);  // 140af7e60
 extern "C" void* DAT_14325a898;
 extern "C" char DAT_1420bce08[];
@@ -133,6 +133,7 @@ __forceinline void report(char* a1, char* state, char* ent, const char* fmt, int
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140af2340(hkbStateMachine* self, long long* isReturnToPreviousState, long long /*unused: retail never reads r8*/) {
     hkbStateMachine* const self_ = self;
     if (*(char*)&self_->isActive)
@@ -143,7 +144,7 @@ extern "C" void sub_140af2340(hkbStateMachine* self, long long* isReturnToPrevio
         sizeTo((char*)&self->wildcardTransitionFlags, size, true);
     }
     long long reloadedSize = self_->states.size;
-    int v11 = 0;
+    int maxTransitions = 0;
     long long index = 0;
     if (reloadedSize > 0) {
         for (; index < reloadedSize; ++index) {
@@ -152,8 +153,8 @@ extern "C" void sub_140af2340(hkbStateMachine* self, long long* isReturnToPrevio
             if (tr)
                 unk18 = tr->unk18;
             long long remaining = unk18;
-            if (!(v11 > unk18))
-                v11 = unk18;
+            if (!(maxTransitions > unk18))
+                maxTransitions = unk18;
             if (unk18 > 0) {
                 long long offset = 0;
                 do {
@@ -176,8 +177,8 @@ extern "C" void sub_140af2340(hkbStateMachine* self, long long* isReturnToPrevio
                 } while (--remaining);
             }
         }
-        if (v11 > 0)
-            sizeTo((char*)&self->transitionFlags, v11, true);
+        if (maxTransitions > 0)
+            sizeTo((char*)&self->transitionFlags, maxTransitions, true);
     }
     unsigned int stateId = hkbStateMachine_getStartStateId((char*)self, isReturnToPreviousState, 0);
     hkbStateMachine_setStateInternal((char*)self, stateId, 1, (void**)isReturnToPreviousState, false);

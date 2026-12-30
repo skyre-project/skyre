@@ -34,21 +34,21 @@ extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 14125
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_14132bbd0(Struct_14132bbd0_self* self, Struct_14132bbd0_a2* a2) {
-    char* v3 = a2->unk00;
-    unsigned v14 = 2;
-    if (v3) {
-        unsigned v5 = a2->unk10;
-        if (v5) {
-            unsigned long long n = v5;
-            char* e = v3;
+extern "C" unsigned sub_14132bbd0(Struct_14132bbd0_self* self, Struct_14132bbd0_a2* entries /* src: GUESS (medium) */) {
+    char* cursor = entries->unk00;
+    unsigned result = 2;
+    if (cursor) {
+        unsigned count = entries->unk10;
+        if (count) {
+            unsigned long long n = count;
+            char* e = cursor;
             do {
                 (*(void (**)(void*, unsigned))(*(void**)e))(e, 0);
                 e += 0x2a8;
             } while (--n);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)a2);
-        a2->unk10 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)entries);
+        entries->unk10 = 0;
     }
     if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08))
         return 5;
@@ -56,10 +56,10 @@ extern "C" unsigned sub_14132bbd0(Struct_14132bbd0_self* self, Struct_14132bbd0_
     typedef Lam lam_ff_t;
     lam_ff_t& lam = *reinterpret_cast<lam_ff_t*>(lam_ff + 0x0);
     lam.vt = std_Func_impl_no_alloc_lambda_ed12f3f97c740fc4efe6fbad43373cdf_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-    lam.a = (char*)a2;
-    lam.p = &v14;
+    lam.a = (char*)entries;
+    lam.p = &result;
     *(void**)((char*)&lam + 0x38) = &lam;  // frame_fix: std::function _Impl -> its own storage
     unsigned long long key = (*(unsigned long long (**)(void*, void*))(*(char**)self + 0x20))(self, &lam);
     BSPlatform_BSAsyncRequestMap_Wait(key);
-    return v14;
+    return result;
 }

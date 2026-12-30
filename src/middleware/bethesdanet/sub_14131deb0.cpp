@@ -5,20 +5,21 @@
 #include "global_names.h"  // global names
 extern "C" long long bnet_ClaimSessionOperation_ctor(void*, void*, long long, long long, long long, long long);  // 1413b1120
 extern "C" void* DAT_143356368;
-extern "C" long long sub_14131deb0(long long* a1, long long* a2, long long* a3, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14131deb0(long long* sharedSession /* src: GUESS (medium) */, long long* tokenRef /* src: GUESS (medium) */, long long* parentRef /* src: GUESS (medium) */, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* r10 = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x1b8);
-    long long n = *a3;
+    long long n = *parentRef;
     long long r9 = n ? n + 8 : 0;
     __m128i z = _mm_setzero_si128();
     long long copy[2];
     _mm_storeu_si128((__m128i*)copy, z);
-    long long c = a1[1];
+    long long c = sharedSession[1];
     if (c) {
         _InterlockedIncrement((volatile long*)(c + 8));
-        c = a1[1];
+        c = sharedSession[1];
     }
-    long long p0 = a1[0];
-    copy[0] = p0;
+    long long sessionCopy = sharedSession[0];
+    copy[0] = sessionCopy;
     copy[1] = c;
-    return bnet_ClaimSessionOperation_ctor(r10, copy, *a2, r9, list, callback);
+    return bnet_ClaimSessionOperation_ctor(r10, copy, *tokenRef, r9, list, callback);
 }

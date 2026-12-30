@@ -18,9 +18,9 @@ extern "C" void sub_140e77a20(Struct_140e77a20* block /* src: GUESS (medium) */,
             return;
         }
         // No existing block: allocate with flag 2.
-        int allocFlags = 2;  // src: GUESS (medium)
+        int statId = 2;  // src: GUESS (medium)
         // vtable +0x70: allocate new block.
-        block->unk00 = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)allocHint, byteSize, &allocFlags);
+        block->unk00 = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)allocHint, byteSize, &statId);
         block->unk10 = count;
         return;
     } else {

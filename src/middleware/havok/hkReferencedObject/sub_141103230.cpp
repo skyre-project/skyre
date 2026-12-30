@@ -32,22 +32,23 @@ struct RefObj;
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_141103230(Struct_141103230_self* self, long long key, RefObj* val) {
-    int v4 = 0;
-    long long v8 = 0;
+    int index = 0;
+    long long scanCount = 0;
     long long n = self->unk08;
     if (n <= 0)
         return 1;
-    Struct_141103230_v7* v7 = (Struct_141103230_v7*)self->unk00;
-    while (*(long long*)v7 != key && v7->unk08 != key) {
-        ++v4;
-        ++v8;
-        ++v7;
-        if (v8 >= n)
+    Struct_141103230_v7* entryPtr = (Struct_141103230_v7*)self->unk00;
+    while (*(long long*)entryPtr != key && entryPtr->unk08 != key) {
+        ++index;
+        ++scanCount;
+        ++entryPtr;
+        if (scanCount >= n)
             return 1;
     }
     hkReferencedObject_AddReference((char*)val);
-    long long off = (long long)v4 * 0x18;
+    long long off = (long long)index * 0x18;
     RefObj* old = *(RefObj**)&((Struct_141103230_unk00*)((char*)self->unk00 + off))->unk08;
     if (old)
         hkReferencedObject_RemoveReference(old);

@@ -8,9 +8,9 @@ extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(void*, __int64, int
 extern "C" char DAT_141a3af00[];
 extern "C" char DAT_141a3af48[];
 
-extern "C" GVClass_141a3af00* sub_140de5090(GVClass_141a3af00* a1, s64 environment /* src: GUESS (medium) */) {
-    GASBitmapFilterObject_ctor(a1, environment, 6, 0);
-    *(void**)a1 = GASColorMatrixFilterObject_vftable;
-    a1->unk20 = GASColorMatrixFilterObject_vftable_GASObjectInterface;
-    return a1;
+extern "C" GVClass_141a3af00* sub_140de5090(GVClass_141a3af00* colorMatrixObject /* src: GUESS (medium) */, s64 environment /* src: GUESS (medium) */) {
+    GASBitmapFilterObject_ctor(colorMatrixObject, environment, 6, 0);
+    *(void**)colorMatrixObject = GASColorMatrixFilterObject_vftable;
+    colorMatrixObject->unk20 = GASColorMatrixFilterObject_vftable_GASObjectInterface;
+    return colorMatrixObject;
 }

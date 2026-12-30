@@ -78,7 +78,8 @@ extern "C" char DAT_1420bce08[];
 
 typedef long long (*EntryFn)(void*, void*, void*, void*, void*, long long, long long);
 
-extern "C" long long sub_140b7f0d0(hkpEntity* a1, hkpCollisionInput* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140b7f0d0(hkpEntity* entity /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */) {
     struct Buf {
         long long data;
         int count;
@@ -88,18 +89,18 @@ extern "C" long long sub_140b7f0d0(hkpEntity* a1, hkpCollisionInput* a2) {
     b.data = 0;
     b.count = 0;
     b.cap = 0x80000000u;
-    long long result = hkpLinkedCollidable_getCollisionEntriesSorted(&a1->collidable, &b);
-    int v4 = b.count;
-    int v5 = 0;
-    if (v4 > 0) {
-        long long v6 = 0;
+    long long result = hkpLinkedCollidable_getCollisionEntriesSorted(&entity->collidable, &b);
+    int pairCount = b.count;
+    int pairIdx = 0;
+    if (pairCount > 0) {
+        long long pairOff = 0;
         do {
-            Struct_140b7f0d0_v7* v7 = (Struct_140b7f0d0_v7*)*(char**)(b.data + v6);
-            result = (long long)a2->dispatcher;
-            EntryFn v8 = *(EntryFn*)&((Struct_140b7f0d0_dispatcher_el*)((Struct_140b7f0d0_dispatcher_h*)a2->dispatcher)->unk1CF0)[(unsigned char)v7->unk01].unk00[0];
-            if (v8) {
-                Struct_140b7f0d0_r8* r8 = (Struct_140b7f0d0_r8*)v7->unk18;
-                Struct_140b7f0d0_r9* r9 = (Struct_140b7f0d0_r9*)v7->unk20;
+            Struct_140b7f0d0_v7* pairRec = (Struct_140b7f0d0_v7*)*(char**)(b.data + pairOff);
+            result = (long long)input->dispatcher;
+            EntryFn entryFn = *(EntryFn*)&((Struct_140b7f0d0_dispatcher_el*)((Struct_140b7f0d0_dispatcher_h*)input->dispatcher)->unk1CF0)[(unsigned char)pairRec->unk01].unk00[0];
+            if (entryFn) {
+                Struct_140b7f0d0_r8* r8 = (Struct_140b7f0d0_r8*)pairRec->unk18;
+                Struct_140b7f0d0_r9* r9 = (Struct_140b7f0d0_r9*)pairRec->unk20;
                 signed char t = r8->unk20;
                 long long r10;
                 if (*(char*)&((Struct_140b7f0d0_r8_b*)((char*)r8 + t))->unk160 == 5) {
@@ -108,15 +109,15 @@ extern "C" long long sub_140b7f0d0(hkpEntity* a1, hkpCollisionInput* a2) {
                 } else {
                     r10 = ((Struct_140b7f0d0_r8_b*)((char*)r8 + t))->unk130;
                 }
-                char* v9 = (char*)&v7->unk30;
-                if (v7->unk00 == 4)
-                    v9 = (char*)&v7->unk40;
-                result = v8(v7, v9, r8, r9, a2, v7->unk08, r10);
-                v4 = b.count;
+                char* dataPtr = (char*)&pairRec->unk30;
+                if (pairRec->unk00 == 4)
+                    dataPtr = (char*)&pairRec->unk40;
+                result = entryFn(pairRec, dataPtr, r8, r9, input, pairRec->unk08, r10);
+                pairCount = b.count;
             }
-            ++v5;
-            v6 += 0x10;
-        } while (v5 < v4);
+            ++pairIdx;
+            pairOff += 0x10;
+        } while (pairIdx < pairCount);
     }
     int cap = b.cap;
     b.count = 0;

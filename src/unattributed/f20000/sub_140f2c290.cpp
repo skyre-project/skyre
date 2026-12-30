@@ -48,9 +48,9 @@ extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (mediu
     float scale = self->unk250;  // src: GUESS (low)
     const float* origin = (const float*)self->unk20;  // src: GUESS (low)
 
-    float p0x = scale * self->unk4C + origin[0];  // src: GUESS (low)
-    float p0y = scale * self->unk50 + origin[1];  // src: GUESS (low)
-    float p0z = scale * self->unk54 + origin[2];  // src: GUESS (low)
+    float originX = scale * self->unk4C + origin[0];  // src: GUESS (low)
+    float originY = scale * self->unk50 + origin[1];  // src: GUESS (low)
+    float originZ = scale * self->unk54 + origin[2];  // src: GUESS (low)
 
     float e1z = self->unk190;  // src: GUESS (low)
     float e1y = self->unk18C;  // src: GUESS (low)
@@ -58,9 +58,9 @@ extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (mediu
     float ny = self->unk198;  // src: GUESS (low)
     float nx = self->unk194;  // src: GUESS (low)
 
-    float d1x = pointA[0] - p0x;  // src: GUESS (medium)
-    float d1y = pointA[1] - p0y;  // src: GUESS (medium)
-    float d1z = pointA[2] - p0z;  // src: GUESS (medium)
+    float d1x = pointA[0] - originX;  // src: GUESS (medium)
+    float d1y = pointA[1] - originY;  // src: GUESS (medium)
+    float d1z = pointA[2] - originZ;  // src: GUESS (medium)
 
     float firstU = ((e1z * d1y - e1y * d1z) * nx + (e1x * d1z - e1z * d1x) * ny) + (e1y * d1x - e1x * d1y) * self->unk19C;  // src: GUESS (low)
 
@@ -84,9 +84,9 @@ extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (mediu
         }
     }
 
-    float d2z = pointB[2] - p0z;  // src: GUESS (medium)
-    float d2y = pointB[1] - p0y;  // src: GUESS (medium)
-    float d2x = pointB[0] - p0x;  // src: GUESS (medium)
+    float d2z = pointB[2] - originZ;  // src: GUESS (medium)
+    float d2y = pointB[1] - originY;  // src: GUESS (medium)
+    float d2x = pointB[0] - originX;  // src: GUESS (medium)
 
     float secondU = ((e1z * d2y - e1y * d2z) * self->unk194 + (e1x * d2z - e1z * d2x) * self->unk198) + (e1y * d2x - e1x * d2y) * self->unk19C;  // src: GUESS (low)
 

@@ -4,14 +4,14 @@ struct Sub1413af2c0Obj {
     void* obj;
     void* (*fn)(void*);
 };
-extern "C" void* sub_1413af2c0(Sub1413af2c0Obj* a1) {
+extern "C" void* sub_1413af2c0(Sub1413af2c0Obj* ownedSlot /* src: GUESS (medium) */) {
     try {
-        void* result = (void*)a1->fn;
+        void* result = (void*)ownedSlot->fn;
         if (result) {
-            result = ((void* (*)(void*))result)(a1->obj);
-            a1->obj = 0;
+            result = ((void* (*)(void*))result)(ownedSlot->obj);
+            ownedSlot->obj = 0;
         } else {
-            a1->obj = 0;
+            ownedSlot->obj = 0;
         }
         return result;
     } catch (...) {

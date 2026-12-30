@@ -6,8 +6,8 @@
 extern "C" void* crt_memmove(void* dst, const void* src, size_t n);  // 1415a97f2
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140120520(void* Src, void* a2, void* dst /* src: GUESS (medium) */) {
-    size_t size = (size_t)((char*)a2 - (char*)Src);
+extern "C" void* sub_140120520(void* Src, void* srcEnd /* src: GUESS (high) */, void* dst /* src: GUESS (medium) */) {
+    size_t size = (size_t)((char*)srcEnd - (char*)Src);
     crt_memmove(dst, Src, size);
     return (char*)dst + size;
 }

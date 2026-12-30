@@ -96,8 +96,8 @@ static_assert(sizeof(Struct_14107b650_self) == 0x30, "Struct_14107b650_self layo
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(Struct_140aaf000* self, const char*);
-extern "C" char* hkOstream_write_af170(char* a1, float f);  // 140aaf170
-extern "C" void* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* text);  // 140aaf270
+extern "C" char* hkOstream_write_af170(char* ostream, float f);  // 140aaf170
+extern "C" void* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
 extern "C" char DAT_1433377f8[];
 extern "C" void* DAT_14325a898;
 

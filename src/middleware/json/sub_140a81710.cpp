@@ -27,31 +27,31 @@ __forceinline char* str_at(Str14013a310* s, size_t idx) {
 }
 }
 
-extern "C" Str14013a310* sub_140a81710(Str14013a310* a1, unsigned int cp) {
+extern "C" Str14013a310* sub_140a81710(Str14013a310* encoded /* src: GUESS (high) */, unsigned int cp) {
     NRVOGuard guard{0};
-    a1->size = 0;
-    a1->res = 0xF;
-    a1->buf[0] = 0;
+    encoded->size = 0;
+    encoded->res = 0xF;
+    encoded->buf[0] = 0;
     guard.flag = 1;
 
     if (cp <= 0x7F) {
-        std_string_append_3a310(a1, 1 - a1->size, 0);
-        *str_at(a1, 0) = cp;
+        std_string_append_3a310(encoded, 1 - encoded->size, 0);
+        *str_at(encoded, 0) = cp;
     } else if (cp <= 0x7FF) {
-        std_string_append_3a310(a1, 2 - a1->size, 0);
-        *str_at(a1, 1) = (cp & 0x3F) | 0x80;
-        *str_at(a1, 0) = ((cp >> 6) & 0x1F) | 0xC0;
+        std_string_append_3a310(encoded, 2 - encoded->size, 0);
+        *str_at(encoded, 1) = (cp & 0x3F) | 0x80;
+        *str_at(encoded, 0) = ((cp >> 6) & 0x1F) | 0xC0;
     } else if (cp <= 0xFFFF) {
-        std_string_append_3a310(a1, 3 - a1->size, 0);
-        *str_at(a1, 2) = (cp & 0x3F) | 0x80;
-        *str_at(a1, 1) = ((cp >> 6) & 0x3F) | 0x80;
-        *str_at(a1, 0) = ((cp >> 12) & 0x0F) | 0xE0;
+        std_string_append_3a310(encoded, 3 - encoded->size, 0);
+        *str_at(encoded, 2) = (cp & 0x3F) | 0x80;
+        *str_at(encoded, 1) = ((cp >> 6) & 0x3F) | 0x80;
+        *str_at(encoded, 0) = ((cp >> 12) & 0x0F) | 0xE0;
     } else if (cp <= 0x10FFFF) {
-        std_string_append_3a310(a1, 4 - a1->size, 0);
-        *str_at(a1, 3) = (cp & 0x3F) | 0x80;
-        *str_at(a1, 2) = ((cp >> 6) & 0x3F) | 0x80;
-        *str_at(a1, 1) = ((cp >> 12) & 0x3F) | 0x80;
-        *str_at(a1, 0) = ((cp >> 18) & 0x07) | 0xF0;
+        std_string_append_3a310(encoded, 4 - encoded->size, 0);
+        *str_at(encoded, 3) = (cp & 0x3F) | 0x80;
+        *str_at(encoded, 2) = ((cp >> 6) & 0x3F) | 0x80;
+        *str_at(encoded, 1) = ((cp >> 12) & 0x3F) | 0x80;
+        *str_at(encoded, 0) = ((cp >> 18) & 0x07) | 0xF0;
     }
-    return a1;
+    return encoded;
 }

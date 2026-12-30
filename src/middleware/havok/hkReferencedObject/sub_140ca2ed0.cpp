@@ -11,18 +11,18 @@ struct Struct_140ca2ed0_a1 {
 };
 static_assert(sizeof(Struct_140ca2ed0_a1) == 0x50, "Struct_140ca2ed0_a1 layout");
 }
-extern "C" int sub_140ca2ed0(Struct_140ca2ed0_a1* a1);
+extern "C" int sub_140ca2ed0(Struct_140ca2ed0_a1* node);
 
-extern "C" int sub_140ca2ed0(Struct_140ca2ed0_a1* a1) {
-    int total = a1->unk48;
+extern "C" int sub_140ca2ed0(Struct_140ca2ed0_a1* node /* src: GUESS (medium) */) {
+    int total = node->unk48;
     int i = 0;
     if (total > 0) {
         long long off = 0;
         do {
-            total += sub_140ca2ed0((Struct_140ca2ed0_a1*)(*(void**)(off + a1->unk40)));
+            total += sub_140ca2ed0((Struct_140ca2ed0_a1*)(*(void**)(off + node->unk40)));
             off += 8;
             ++i;
-        } while (i < a1->unk48);
+        } while (i < node->unk48);
     }
     return total;
 }

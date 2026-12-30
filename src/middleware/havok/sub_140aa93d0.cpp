@@ -7,10 +7,10 @@
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" long long sub_140aa93d0(void* a1, void* data, int size, int capacity, int objSize, hkStatisticsCollector* collector) {
+extern "C" long long sub_140aa93d0(void* chunkName /* src: GUESS (medium) */, void* data, int size, int capacity, int objSize, hkStatisticsCollector* collector) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
     int allocatedSize = obj->getAllocatedSize(data, objSize * capacity);
     objSize = objSize * size;
-    return ((long long (*)(void*, int, void*, void*, int, int))(*(hkStatisticsCollector_vtbl**)collector)->addChunk)(collector, 3, a1, data, objSize, allocatedSize);
+    return ((long long (*)(void*, int, void*, void*, int, int))(*(hkStatisticsCollector_vtbl**)collector)->addChunk)(collector, 3, chunkName, data, objSize, allocatedSize);
 }

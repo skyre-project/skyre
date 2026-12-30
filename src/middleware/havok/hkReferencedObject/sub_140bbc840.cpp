@@ -38,6 +38,7 @@ typedef void* (*AllocFn)(void*, unsigned);
 }
 
 struct Opaque_140bbc840_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkaAnimationBinding* sub_140bbc840(Struct_140bbc840_a1* self, hkaAnimationBinding* animationBinding, Opaque_140bbc840_a3* mirroredSkeleton /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
@@ -61,12 +62,12 @@ extern "C" hkaAnimationBinding* sub_140bbc840(Struct_140bbc840_a1* self, hkaAnim
     if (reloadedAnimation)
         hkReferencedObject_RemoveReference(reloadedAnimation);
     result->animation = animationBinding->animation;
-    Rec v22;
-    v22.p = 0;
-    v22.n = 0;
-    v22.cap = 0xffffffffu;
-    hkaMirroredAnimation_MapTracksToBones(self, animationBinding->animation, mirroredSkeleton, &v22);
-    if ((v22.n & 0x7fffffffu) > 0) {
+    Rec trackMap;
+    trackMap.p = 0;
+    trackMap.n = 0;
+    trackMap.cap = 0xffffffffu;
+    hkaMirroredAnimation_MapTracksToBones(self, animationBinding->animation, mirroredSkeleton, &trackMap);
+    if ((trackMap.n & 0x7fffffffu) > 0) {
         int size = animationBinding->transformTrackToBoneIndices.size;
         short unk30 = self->unk30;
         int curSize = animationBinding->animation->numberOfTransformTracks;
@@ -76,21 +77,21 @@ extern "C" hkaAnimationBinding* sub_140bbc840(Struct_140bbc840_a1* self, hkaAnim
         int capacity = result->transformTrackToBoneIndices.capacityAndFlags & 0x3fffffff;
         if (capacity < curSize) {
             int doubledCapacity = 2 * capacity;
-            unsigned v18 = curSize;
+            unsigned newCap = curSize;
             if (curSize < doubledCapacity)
-                v18 = doubledCapacity;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &result->transformTrackToBoneIndices, v18, 2);
+                newCap = doubledCapacity;
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &result->transformTrackToBoneIndices, newCap, 2);
         }
         result->floatTrackToFloatSlotIndices.size = 0;
         if (curSize) {
-            long long v25;
+            long long boneIdx;
             do {
-                bool isMissing = hkMapBase_unsigned_long_long_unsigned_long_long_get(&v22, (int)index, &v25) == 0;
+                bool isMissing = hkMapBase_unsigned_long_long_unsigned_long_long_get(&trackMap, (int)index, &boneIdx) == 0;
                 int capacityAndFlags = result->transformTrackToBoneIndices.capacityAndFlags;
                 if (isMissing) {
                     if (result->transformTrackToBoneIndices.size == (capacityAndFlags & 0x3fffffff))
                         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &result->transformTrackToBoneIndices, 2);
-                    ((short*)result->transformTrackToBoneIndices.data)[result->transformTrackToBoneIndices.size] = v25;
+                    ((short*)result->transformTrackToBoneIndices.data)[result->transformTrackToBoneIndices.size] = boneIdx;
                 } else {
                     if (result->transformTrackToBoneIndices.size == (capacityAndFlags & 0x3fffffff))
                         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &result->transformTrackToBoneIndices, 2);
@@ -101,7 +102,7 @@ extern "C" hkaAnimationBinding* sub_140bbc840(Struct_140bbc840_a1* self, hkaAnim
             } while (index < (unsigned)curSize);
         }
     }
-    hkMapBase_clearAndDeallocate_a66b0(&v22, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor(&v22);
+    hkMapBase_clearAndDeallocate_a66b0(&trackMap, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(&trackMap);
     return result;
 }

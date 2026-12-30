@@ -53,10 +53,10 @@ extern "C" void* sub_140e066a0(unsigned long long* self, long long pheapAddr /* 
     if (newSize) {
         unsigned long long remaining;
         if (newSize >= 8) {
-            float v9 = (float)(long long)(newSize - 1);
+            float sizeLog = (float)(long long)(newSize - 1);
             if ((long long)(newSize - 1) < 0)
-                v9 = v9 + 1.8446744e19f;
-            remaining = 1ULL << (int)((float)(crt_logf(v9) / 0.69314718f) + 1.0f);
+                sizeLog = sizeLog + 1.8446744e19f;
+            remaining = 1ULL << (int)((float)(crt_logf(sizeLog) / 0.69314718f) + 1.0f);
         } else {
             remaining = 8;
         }

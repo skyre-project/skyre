@@ -15,13 +15,13 @@ static_assert(sizeof(Struct_140c6baa0_a1) == 0x10, "Struct_140c6baa0_a1 layout")
 
 extern "C" void BSScatterTable_Clear_6ba70(void* self);  // 140c6ba70
 
-extern "C" __int64 sub_140c6baa0(Struct_140c6baa0_a1* a1, __int64 a2) {
-    BSScatterTable_Clear_6ba70(a1);
-    if (a1->unk08 >= 0)
-        (*(void (**)(__int64, __int64, unsigned int))(*(__int64*)a2 + 0x10))(
-            a2, a1->unk00, 0x18 * (a1->unk0C + 1));
-    a1->unk0C = 0xFFFFFFFF;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
+extern "C" __int64 sub_140c6baa0(Struct_140c6baa0_a1* table /* src: GUESS (medium) */, __int64 alloc /* src: GUESS (medium) */) {
+    BSScatterTable_Clear_6ba70(table);
+    if (table->unk08 >= 0)
+        (*(void (**)(__int64, __int64, unsigned int))(*(__int64*)alloc + 0x10))(
+            alloc, table->unk00, 0x18 * (table->unk0C + 1));
+    table->unk0C = 0xFFFFFFFF;
+    table->unk00 = 0;
+    table->unk08 = 0;
     return 0;
 }

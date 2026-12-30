@@ -49,10 +49,11 @@ extern "C" void* GFxGradientData_CreateGradientImage(char* a, void* b, void* c);
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib, void* pparams, char* pimageCreator, void* prconfig, void* plog, char threadedLoading) {
     long long result = 0;
     long long imageHolder;
-    Struct_140e04e00_v15* v15;
+    Struct_140e04e00_v15* creatorRecord;
     Struct_140e04e00_v18* pres;
     char* unk18;
     alignas(8) unsigned char v21_ff[0x10];  // frame_fix: retail frame object v21 (v21,v22), class 14
@@ -60,7 +61,7 @@ extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib,
     v21_ff_t& phandle = *reinterpret_cast<v21_ff_t*>(v21_ff + 0x0);
     typedef long long v22_ff_t;
     v22_ff_t& resourceSlot = *reinterpret_cast<v22_ff_t*>(v21_ff + 0x8);
-    unsigned long long v23[2];
+    unsigned long long keyPair[2];
     alignas(8) unsigned char v24_ff[0x58];  // frame_fix: retail frame object v24 (v24,v25,v26,v27,v28,v29,v30,v31,v32,v33,v34), class 14
     typedef int v24_ff_t[2];
     v24_ff_t& createInfo = *reinterpret_cast<v24_ff_t*>(v24_ff + 0x0);
@@ -85,18 +86,18 @@ extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib,
     typedef char v34_ff_t;
     v34_ff_t& curThreadedLoading = *reinterpret_cast<v34_ff_t*>(v24_ff + 0x50);
 
-    GFxResourceKey_ctor_06930(v23, (long long*)DAT_1420ce058, (unsigned long long)self);
+    GFxResourceKey_ctor_06930(keyPair, (long long*)DAT_1420ce058, (unsigned long long)self);
     result = 0;
     phandle = 0;
     resourceSlot = 0;
-    if (GFxResourceWeakLib_BindResourceKey((char*)plib, &phandle, (long long*)v23) == 3) {
+    if (GFxResourceWeakLib_BindResourceKey((char*)plib, &phandle, (long long*)keyPair) == 3) {
         void* p = GFxGradientData_CreateGradientImage(self, pparams, plib->pImageHeap);
         imageHolder = (long long)p;
         if (!p) {
             goto fail;
         }
         unk48 = (long long)plib->pImageHeap;
-        v15 = 0;
+        creatorRecord = 0;
         curP = p;
         curPrconfig = (long long)prconfig;
         curPlog = (long long)plog;
@@ -109,7 +110,7 @@ extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib,
         imageLog = 0;
         imageHeap = 0;
         if (pimageCreator) {
-            v15 = (Struct_140e04e00_v15*)(*(long long (**)(void*, void*))(*(char**)pimageCreator + 8))(pimageCreator, createInfo);
+            creatorRecord = (Struct_140e04e00_v15*)(*(long long (**)(void*, void*))(*(char**)pimageCreator + 8))(pimageCreator, createInfo);
         }
         pres = (Struct_140e04e00_v18*)(*(void* (**)(void*, unsigned, unsigned long long))(*(char**)unk48 + 0x50))((void*)unk48, 0x38u, 0);
         if (pres) {
@@ -119,21 +120,21 @@ extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib,
             pres->unk00 = vtbl_141a3be78;
             pres->unk18 = 0;
             GFxResourceKey_ctor_06980((char*)&pres->unk20);
-            if (v15) {
-                ++v15->unk08;
+            if (creatorRecord) {
+                ++creatorRecord->unk08;
             }
             unk18 = (char*)pres->unk18;
             if (unk18) {
                 GRefCountNTSImpl_Release(unk18);
             }
-            pres->unk18 = v15;
-            GFxResourceKey_assign((void**)&pres->unk20, (void**)v23);
+            pres->unk18 = creatorRecord;
+            GFxResourceKey_assign((void**)&pres->unk20, (void**)keyPair);
             pres->unk30 = 2;
             result = (long long)pres;
             GFxResourceLib_ResourceSlot_Resolve((char*)resourceSlot, (char*)pres);
         }
-        if (v15) {
-            GRefCountNTSImpl_Release(v15);
+        if (creatorRecord) {
+            GRefCountNTSImpl_Release(creatorRecord);
         }
     fail:
         if (!result) {
@@ -150,8 +151,8 @@ extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib,
     } else if (phandle >= 2) {
         RefCountImpl_Release((void*)resourceSlot);
     }
-    if (v23[0]) {
-        (*(void (**)(void*, void*))(*(char**)v23[0] + 0x10))((void*)v23[0], (void*)v23[1]);
+    if (keyPair[0]) {
+        (*(void (**)(void*, void*))(*(char**)keyPair[0] + 0x10))((void*)keyPair[0], (void*)keyPair[1]);
     }
     return (GFxImageResource*)result;
 }

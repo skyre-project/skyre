@@ -47,8 +47,8 @@ extern "C" void std_vector_dtor_73ee0(void*);  // 141273ee0
 extern "C" void FixedString_FixedString_Move_7c470(void*, void*);  // 14137c470
 extern "C" void move_constructor_fb6b0(void*, void*);  // 1413fb6b0
 
-extern "C" void* sub_1413f2d00(void* a1, Struct_1413f2d00_src* src) {
-    Struct_1413f2d00_self* self = (Struct_1413f2d00_self*)a1;
+extern "C" void* sub_1413f2d00(void* dest /* src: GUESS (high) */, Struct_1413f2d00_src* src) {
+    Struct_1413f2d00_self* self = (Struct_1413f2d00_self*)dest;
     unsigned long long i = 0;
     self->unk00 = 0;
     self->unk08 = 0;
@@ -88,5 +88,5 @@ extern "C" void* sub_1413f2d00(void* a1, Struct_1413f2d00_src* src) {
     FixedString_FixedString_Move_7c470(&self->unk738, &src->unk738);
     self->unk798 = src->unk798;
     FixedString_FixedString_Move_7c470(&self->unk7A0, &src->unk7A0);
-    return a1;
+    return dest;
 }

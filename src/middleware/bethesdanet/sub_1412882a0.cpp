@@ -34,25 +34,25 @@ extern "C" void BSPlatform_CatalogItem_ctor(void* a, void* b);  // 141288a20
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" long long sub_1412882a0(void* unusedArg /* src: GUESS (low) */, Struct_1412882a0_a2* object /* src: GUESS (low) */, Struct_1412882a0_a3* a3) {
+extern "C" long long sub_1412882a0(void* unusedArg /* src: GUESS (low) */, Struct_1412882a0_a2* object /* src: GUESS (low) */, Struct_1412882a0_a3* source /* src: GUESS (medium) */) {
     (void)unusedArg;
     try {
-        BSPlatform_CatalogItem_ctor(object, a3);
+        BSPlatform_CatalogItem_ctor(object, source);
     } catch (...) { throw; }
     object->unk150 = 0;
     object->unk158 = 0;
-    const char* v = a3->unk150;
+    const char* v = source->unk150;
     if (!v) v = str_Empty_19;
     BSString_Set_0d710(&object->unk150, v, 0);
     object->unk160 = 0;
     object->unk168 = 0;
     object->unk170 = 0;
-    object->unk160 = a3->unk160;
-    object->unk168 = a3->unk168;
-    long long result = a3->unk170;
+    object->unk160 = source->unk160;
+    object->unk168 = source->unk168;
+    long long result = source->unk170;
     object->unk170 = result;
-    a3->unk160 = 0;
-    a3->unk168 = 0;
-    a3->unk170 = 0;
+    source->unk160 = 0;
+    source->unk168 = 0;
+    source->unk170 = 0;
     return result;
 }

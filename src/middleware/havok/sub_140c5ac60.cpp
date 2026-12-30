@@ -3,10 +3,11 @@
 #include "types/hkDataObjectImpl.h"
 extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 
-extern "C" char* sub_140c5ac60(hkDataObject__Value* self, char* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_140c5ac60(hkDataObject__Value* self, char* outRef /* src: GUESS (medium) */) {
     char* p = (char*)(void*)self->name;
     hkDataObjectImpl* obj = (hkDataObjectImpl*)(void*)self->impl;
-    char* v3 = (char*)obj->asObject(p);
-    hkRefPtr_ctor(a2, v3);
-    return a2;
+    char* childObj = (char*)obj->asObject(p);
+    hkRefPtr_ctor(outRef, childObj);
+    return outRef;
 }

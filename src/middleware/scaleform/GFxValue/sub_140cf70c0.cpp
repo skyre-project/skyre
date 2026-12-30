@@ -20,6 +20,7 @@ extern "C" void GFxValue_GFxValue_copy(void* dst, void* src);  // 140cf4240
 extern "C" void GFxValue_ReleaseManagedValue(void* elem);  // 140cf6e60
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140cf70c0(Struct_140cf70c0_a1* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
     long long unk00 = self->unk00;
     if (newCapacity == 0) {
@@ -45,9 +46,9 @@ extern "C" void sub_140cf70c0(Struct_140cf70c0_a1* self, long long pheapAddr /* 
             long long offset = 0;
             do {
                 GFxValue_GFxValue_copy((void*)(offset + newData), (void*)(offset + self->unk00));
-                clib::GFxValue* v12 = (clib::GFxValue*)(offset + self->unk00);
-                if ((v12->type & 0x40) != 0)
-                    GFxValue_ReleaseManagedValue(v12);
+                clib::GFxValue* oldElement = (clib::GFxValue*)(offset + self->unk00);
+                if ((oldElement->type & 0x40) != 0)
+                    GFxValue_ReleaseManagedValue(oldElement);
                 ++index;
                 offset += 0x18;
             } while (index < (unsigned long long)self->unk08);

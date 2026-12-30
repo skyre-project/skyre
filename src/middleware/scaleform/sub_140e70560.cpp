@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_140e70560_v2) == 0xEB8, "Struct_140e70560_v2 layout"
 
 extern "C" void sub_140e9f780(char* a, char* b);
 
-extern "C" void sub_140e70560(GFxFontCacheManager* self, char* a2) {
+extern "C" void sub_140e70560(GFxFontCacheManager* self, char* source /* src: GUESS (medium) */) {
     Struct_140e70560_v2* unk58 = (Struct_140e70560_v2*)self->pCache;
     if (unk58) {
         EnterCriticalSection((LPCRITICAL_SECTION)&unk58->unkEB0);
-        sub_140e9f780((char*)&unk58->unk90, a2);
+        sub_140e9f780((char*)&unk58->unk90, source);
         LeaveCriticalSection((LPCRITICAL_SECTION)&unk58->unkEB0);
     }
 }

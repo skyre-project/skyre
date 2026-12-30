@@ -78,17 +78,18 @@ extern "C" void hkDataClass_dtor();  // 140c5b3e0
 extern "C" char* hkDataArrayDict_create(void* a, int b, void* c, int d, int e);  // 140c612a0
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a2* memberInfo /* src: GUESS (medium) */, int arraySize /* src: GUESS (medium) */) {
     int index;
     char* newSlot;
     Struct_140c5e990_v9* memberSlot;
     char* unk10;
     Struct_140c5e990_v11* dataWorld;
-    char* v12;
-    Struct_140c5e990_v13* v13;
+    char* classRef;
+    Struct_140c5e990_v13* arrayDict;
     int unk18;
-    char* v15;
-    void* v16;
+    char* memberClass;
+    void* tempClass;
     void* memberArray;
 
     if (memberInfo->unk18 == 0)
@@ -107,12 +108,12 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
     hkDataClassImpl* obj = (hkDataClassImpl*)self->unk20;
     dataWorld = (Struct_140c5e990_v11*)obj->getWorld();
     if (unk10)
-        v12 = (char*)hkCachedHashMap_getWithDefault(dataWorld->unk10 + 8, unk10, nullptr);
+        classRef = (char*)hkCachedHashMap_getWithDefault(dataWorld->unk10 + 8, unk10, nullptr);
     else
-        v12 = 0;
-    v13 = (Struct_140c5e990_v13*)hkDataArrayDict_create(self->world, memberInfo->unk18, v12, memberInfo->unk1C, 0);
-    memberSlot->unk08 = v13;
-    ++v13->unk0C;
+        classRef = 0;
+    arrayDict = (Struct_140c5e990_v13*)hkDataArrayDict_create(self->world, memberInfo->unk18, classRef, memberInfo->unk1C, 0);
+    memberSlot->unk08 = arrayDict;
+    ++arrayDict->unk0C;
     (*(void (**)(void*, int))(*(char**)memberSlot->unk08 + 0x20))(memberSlot->unk08, arraySize);
     if ((memberInfo->unk20 != 0 || memberInfo->unk18 == 9) && arraySize > 0) {
         do {
@@ -127,11 +128,11 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
                 char* o = (char*)memberSlot->unk08;
                 (*(void (**)(void*, int, void*))(*(char**)o + 0x50))(o, index, memberInfo->unk20);
             } else if (unk18 == 9) {
-                hkDataClass_ctor((char*)&v16, v12);
+                hkDataClass_ctor((char*)&tempClass, classRef);
                 char* q = ((Struct_140c5e990_unk20*)self->unk20)->unk10;
-                v15 = (*(char* (**)(char*, void*))(*(char**)q + 0x20))(q, &v16);
-                hkRefPtr_ctor((char*)&memberArray, v15);
-                ((void (*)(void*))hkDataClass_dtor)(&v16);
+                memberClass = (*(char* (**)(char*, void*))(*(char**)q + 0x20))(q, &tempClass);
+                hkRefPtr_ctor((char*)&memberArray, memberClass);
+                ((void (*)(void*))hkDataClass_dtor)(&tempClass);
                 char* o = (char*)memberSlot->unk08;
                 (*(void (**)(void*, int, void*))(*(char**)o + 0xb0))(o, index, memberArray);
                 hkRefPtr_Release((char*)&memberArray);

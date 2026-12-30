@@ -57,6 +57,7 @@ extern "C" void std_function_Reset_move_b4070(void*, void*);  // 1412b4070
 extern "C" long long* BSFixedString_ctor_b1090(long long* dst, long long* src);  // 140eb1090
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412b2670(void* self, Struct_1412b2670_s* s) {
     Struct_1412b2670_d* d = (Struct_1412b2670_d*)self;
     d->unk00 = BSPlatform_BSAsyncRequestBase_vftable;
@@ -78,16 +79,16 @@ extern "C" void* sub_1412b2670(void* self, Struct_1412b2670_s* s) {
     d->unkA0 = t5;
     d->unkA8 = 0;
     d->unkB0 = 0;
-    char* v7 = str_Empty_19;
+    char* nameText = str_Empty_19;
     if (s->unkA8)
-        v7 = (char*)s->unkA8;
-    BSString_Set_0d710((BSStr*)&d->unkA8, v7, 0);
+        nameText = (char*)s->unkA8;
+    BSString_Set_0d710((BSStr*)&d->unkA8, nameText, 0);
     d->unkB8 = 0;
     d->unkC0 = 0;
-    char* v6 = str_Empty_19;
+    char* tagText = str_Empty_19;
     if (s->unkB8)
-        v6 = (char*)s->unkB8;
-    BSString_Set_0d710((BSStr*)&d->unkB8, v6, 0);
+        tagText = (char*)s->unkB8;
+    BSString_Set_0d710((BSStr*)&d->unkB8, tagText, 0);
     s->unk90 = 0;
     s->unk98 = 0;
     return self;

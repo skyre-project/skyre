@@ -22,25 +22,26 @@ struct Struct_140ea5940_a3 {
 };
 static_assert(sizeof(Struct_140ea5940_a3) == 0x20, "Struct_140ea5940_a3 layout");
 }
-extern "C" long long sub_140ea5940(long long map /* src: GUESS (low) */, Struct_140ea5940_a2* a2, Struct_140ea5940_a3* a3) {
-    const unsigned short* p3 = (const unsigned short*)a3;
-    if (a3->unk18 >= 8u) p3 = (const unsigned short*)a3->unk00;
-    const unsigned short* p2 = (const unsigned short*)a2;
-    if (a2->unk18 >= 8u) p2 = (const unsigned short*)a2->unk00;
-    unsigned long long n3 = a3->unk10;
-    unsigned long long n2 = a2->unk10;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140ea5940(long long map /* src: GUESS (low) */, Struct_140ea5940_a2* leftStr /* src: GUESS (medium) */, Struct_140ea5940_a3* rightStr /* src: GUESS (medium) */) {
+    const unsigned short* rightChars = (const unsigned short*)rightStr;
+    if (rightStr->unk18 >= 8u) rightChars = (const unsigned short*)rightStr->unk00;
+    const unsigned short* leftChars = (const unsigned short*)leftStr;
+    if (leftStr->unk18 >= 8u) leftChars = (const unsigned short*)leftStr->unk00;
+    unsigned long long n3 = rightStr->unk10;
+    unsigned long long n2 = leftStr->unk10;
     unsigned long long n = n2;
     if (n3 < n2) n = n3;
     while (n) {
-        unsigned short c2 = *p2;
-        unsigned short c3 = *p3;
+        unsigned short c2 = *leftChars;
+        unsigned short c3 = *rightChars;
         if (c2 != c3) {
             unsigned r = 1;
             if (c2 < c3) r = 0xFFFFFFFFu;
             return r >> 31;
         }
-        ++p2;
-        ++p3;
+        ++leftChars;
+        ++rightChars;
         --n;
     }
     if (n2 < n3) return 1;

@@ -41,8 +41,8 @@ extern "C" void hkgpMesh_reset(void* p);  // 141140120
 extern "C" char DAT_141a98ff0[];
 extern "C" char DAT_1420d2f30[];
 
-extern "C" void* sub_14113fef0(void* a1) {
-    Struct_14113fef0_self* self = (Struct_14113fef0_self*)a1;
+extern "C" void* sub_14113fef0(void* mesh /* src: GUESS (high) */) {
+    Struct_14113fef0_self* self = (Struct_14113fef0_self*)mesh;
     self->unk08 = 0x1FFFF;
     self->unk10 = 0;
     self->unk18 = 0;
@@ -66,5 +66,5 @@ extern "C" void* sub_14113fef0(void* a1) {
     self->unk10C = 0x2EDBE6FF;
     self->unk110 = 0x2EBE70E6;
     hkgpMesh_reset(self);
-    return a1;
+    return mesh;
 }

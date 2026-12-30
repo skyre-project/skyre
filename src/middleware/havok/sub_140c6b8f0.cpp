@@ -36,15 +36,16 @@ extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
 extern "C" void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(char* self, char* g, char* key, int n);  // 140c6c060
 
 // Table lookup-or-insert keyed by implPtr, result copied into a2.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium) */, char* objectOut /* src: GUESS (medium) */, char* implPtr /* src: GUESS (medium) */) {
     __m128i handleStorage;
-    __m128i v15;
+    __m128i handleKey;
     char* uniqueObject;
     if (!writer->unk00 || hkDataObject_isNull(implPtr)) goto L12;
     hkDataObject_getHandle(implPtr, (char*)&handleStorage);
-    v15 = handleStorage;
+    handleKey = handleStorage;
     {
-        int foundIndex = hkMapBase_getWithDefault_6bf10((char*)&writer->unk08, (char*)&v15, 0xFFFFFFFFu);
+        int foundIndex = hkMapBase_getWithDefault_6bf10((char*)&writer->unk08, (char*)&handleKey, 0xFFFFFFFFu);
         if (foundIndex != -1) {
             char** arr = (char**)writer->unk18;
             char* e = arr[foundIndex];
@@ -61,8 +62,8 @@ extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium
     }
     {
         unsigned int unk20 = writer->unk20;
-        v15 = handleStorage;
-        hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)&writer->unk08, hkContainerHeapAllocator_s_alloc, (char*)&v15, unk20);
+        handleKey = handleStorage;
+        hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)&writer->unk08, hkContainerHeapAllocator_s_alloc, (char*)&handleKey, unk20);
     }
     {
         hkMemoryRouter* val = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

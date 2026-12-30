@@ -11,6 +11,7 @@ extern "C" void hkClassMemberAccessor_ctor_b0160(char* out, void* a, void* b);  
 
 struct Opaque_140b34230_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b34230_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140b34230(hkVariant* oldObj /* src: FO4_PDB */ /* name src: FO4_PDB */, Opaque_140b34230_a2* oldName /* name src: FO4_PDB */, hkVariant* newObj /* src: FO4_PDB */ /* name src: FO4_PDB */, Opaque_140b34230_a4* newName /* name src: FO4_PDB */) {
     unsigned long long oldMember[4];
     unsigned long long newMember[2];
@@ -22,10 +23,10 @@ extern "C" char* sub_140b34230(hkVariant* oldObj /* src: FO4_PDB */ /* name src:
         result = hkClassMemberAccessor_isOk((char*)newMember, (char*)&isValid);
         if (*result) {
             unsigned long long v7 = hkClassMemberAccessor_getClassMember((char*)newMember);
-            unsigned int v8 = hkClassMember_getSizeInBytes((char*)v7);
-            char* v9 = (char*)hkClassMemberAccessor_asRaw((char*)oldMember);
-            char* v10 = (char*)hkClassMemberAccessor_asRaw((char*)newMember);
-            hkString_memCpy(v10, v9, (char*)(unsigned long long)v8);
+            unsigned int sizeBytes = hkClassMember_getSizeInBytes((char*)v7);
+            char* srcRaw = (char*)hkClassMemberAccessor_asRaw((char*)oldMember);
+            char* dstRaw = (char*)hkClassMemberAccessor_asRaw((char*)newMember);
+            hkString_memCpy(dstRaw, srcRaw, (char*)(unsigned long long)sizeBytes);
             return result;
         }
     }

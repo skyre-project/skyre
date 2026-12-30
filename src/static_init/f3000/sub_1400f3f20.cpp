@@ -38,8 +38,9 @@ extern "C" char DAT_14324f0e8[];
 extern "C" int DAT_14324f408;
 extern "C" unsigned int DAT_14369a278;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f3f20(void) {
-  char v2;
+  char inserted;
   void* arbiterTable;
   try {
     __int64 movementHandlerArbiter = MovementHandlerArbiter_GetSingleton();
@@ -58,7 +59,7 @@ extern "C" int sub_1400f3f20(void) {
       }
     }
     arbiterTable = (void*)&DAT_143350fc8;
-    BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, movementHandlerArbiter, (void*)&arbiterTable, (void*)&v2);
+    BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, movementHandlerArbiter, (void*)&arbiterTable, (void*)&inserted);
     DAT_143350fc8 = (void*)AutoRegisterMovementArbiterCreator_MovementHandlerArbiter_vftable;
     MovementArbiter_RegisterSaveType(0, movementHandlerArbiter);
   } catch (...) {

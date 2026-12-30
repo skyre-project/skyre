@@ -46,8 +46,8 @@ extern "C" void  UI_element_dtor(void*);  // 1415e7980
 extern "C" void  operator_delete_sized(void*, unsigned long long);  // 1415a743c: scrap/aligned free(ptr,size)
 extern "C" void  _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" void* sub_1401415f0(void* param_1, unsigned param_2) {
-    Struct_1401415f0_p* p = (Struct_1401415f0_p*)param_1;
+extern "C" void* sub_1401415f0(void* self /* src: GUESS (medium) */, unsigned freeFlag /* src: GUESS (medium) */) {
+    Struct_1401415f0_p* p = (Struct_1401415f0_p*)self;
     p->unk00 = &LoadOrderArchive_vftable;
     try {
         Sizing_mpSizer_DeleteAllChildren(p->unk58);
@@ -90,7 +90,7 @@ extern "C" void* sub_1401415f0(void* param_1, unsigned param_2) {
         DestroyElementVector((char*)&p->unk68);
         UI_element_dtor(p);
 
-        if ((param_2 & 1) != 0)
+        if ((freeFlag & 1) != 0)
             operator_delete_sized(p, 0x100);
     } catch (...) {
         throw;

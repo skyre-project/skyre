@@ -69,27 +69,28 @@ struct Pt {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_1407cead0(GetUpStartHandler* self, Actor* actor) {
     int getUpType;
     (void)((void*)self);
     FixedStrings* r = (FixedStrings*)FixedStrings_GetSingleton();
     (*(void (**)(void*, void*, int*))((char*)((((Struct_1407cead0_a1*)actor)->unk38)) + 0x88))(&(((Struct_1407cead0_a1*)actor)->unk38), &r->iGetUpType, &getUpType);
     TESObjectCELL* parentCell = actor->parentCell;
-    long long v5;
+    long long worldHandle;
     if (parentCell)
-        v5 = (long long)parentCell->GetbhkWorld();
+        worldHandle = (long long)parentCell->GetbhkWorld();
     else
-        v5 = 0;
+        worldHandle = 0;
     Struct_1407cead0_v6* object = (Struct_1407cead0_v6*)Actor_GetCharController((char*)actor);
     *(long long*)((Struct_1407cead0_v6_2*)object)->unk24C = 0;
     float t = actor->data.angle.z * kFloat_Neg0p5;
     __m128 s = sincosf_a8050(t);  // retail +0x6e: [rsp+0x28] = sin, shufps xmm2,xmm0,1 -> [rsp+0x2c] = cos
     float r0 = _mm_cvtss_f32(s);
-    Pt v15;
-    v15.x = r0;
-    v15.y = _mm_cvtss_f32(_mm_shuffle_ps(s, s, 1));
-    v15.a = 0;
-    bhkCharacterController_ApplyRotation(object, &v15);
+    Pt rotationPoint;
+    rotationPoint.x = r0;
+    rotationPoint.y = _mm_cvtss_f32(_mm_shuffle_ps(s, s, 1));
+    rotationPoint.a = 0;
+    bhkCharacterController_ApplyRotation(object, &rotationPoint);
     float k = kFloat_0p0142875;
     float zeroVector[4];
     *(int*)&zeroVector[3] = 0;
@@ -103,11 +104,11 @@ extern "C" char sub_1407cead0(GetUpStartHandler* self, Actor* actor) {
         unk21C = 2;
     object->wantState = unk21C;
     if (TaskQueueInterface_ShouldUseTaskQueue()) {
-        TaskQueueInterface_QueueTask_68e60(TaskQueueInterface_pInstance, actor, v5);
+        TaskQueueInterface_QueueTask_68e60(TaskQueueInterface_pInstance, actor, worldHandle);
     } else {
         char* mountedActor = (char*)Actor_GetCharController((char*)actor);
         if (mountedActor)
-            bhkCharacterController_SetWorld((long long*)mountedActor, v5);
+            bhkCharacterController_SetWorld((long long*)mountedActor, worldHandle);
     }
     if (getUpType) {
         if (getUpType == 1)

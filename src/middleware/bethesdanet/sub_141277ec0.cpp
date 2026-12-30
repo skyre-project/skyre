@@ -9,9 +9,9 @@ struct FlagGuard {
 };
 }
 
-extern "C" void sub_141277ec0(char* a1) {
-    if (a1) {
-        FlagGuard g = {a1};
+extern "C" void sub_141277ec0(char* flagHolder /* src: GUESS (medium) */) {
+    if (flagHolder) {
+        FlagGuard g = {flagHolder};
         if (g.p[0x18])
             g.p[0x18] = 0;
         if (g.p[0x8])

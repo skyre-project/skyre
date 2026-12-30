@@ -11,19 +11,20 @@ struct Struct_141457770_a1 {
 };
 static_assert(sizeof(Struct_141457770_a1) == 0x18, "Struct_141457770_a1 layout");
 }
-extern "C" char* std_vector_Reallocate_55ea0(char** allocator, long long a2);  // 141455ea0
+extern "C" char* std_vector_Reallocate_55ea0(char** allocator, long long capacity);  // 141455ea0
 extern "C" __declspec(noreturn) void std_vector_Xlen_564e0();
-extern "C" void* sub_141457770(Struct_141457770_a1* allocator /* src: GUESS (medium) */, unsigned long long a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141457770(Struct_141457770_a1* allocator /* src: GUESS (medium) */, unsigned long long capacity /* src: GUESS (medium) */) {
     __int64 hi;
-    __int64 v2 = allocator->unk10 - allocator->unk00;
-    _mul128(v2, 0x2AAAAAAAAAAAAAABLL, &hi);
+    __int64 bytes = allocator->unk10 - allocator->unk00;
+    _mul128(bytes, 0x2AAAAAAAAAAAAAABLL, &hi);
     __int64 t = hi >> 4;
     unsigned long long s = (unsigned long long)t >> 63;
     __int64 q = t + (__int64)s;
-    if (a2 > (unsigned long long)q) {
-        if (a2 > 0x2AAAAAAAAAAAAAALL)
+    if (capacity > (unsigned long long)q) {
+        if (capacity > 0x2AAAAAAAAAAAAAALL)
             std_vector_Xlen_564e0();
-        return std_vector_Reallocate_55ea0((char**)allocator, a2);
+        return std_vector_Reallocate_55ea0((char**)allocator, capacity);
     }
     return (void*)s;
 }

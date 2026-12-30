@@ -38,11 +38,12 @@ extern "C" char DAT_141a17680[];
 
 extern "C" void hkSerializeMultiMap_insert_61700(void* list, void* obj, void** out);  // 140c61700
 
-extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c5bc50(hkDataWorldDict* self, void** a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c5bc50(hkDataWorldDict* self, void** parentRef /* src: GUESS (medium) */) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140c5bc50_v5* unk48 = (Struct_140c5bc50_v5*)Value->heap->blockAlloc(0x28);
     unk48->unk08 = 0x28;
-    Struct_140c5bc50_v6* unk10 = (Struct_140c5bc50_v6*)*a2;
+    Struct_140c5bc50_v6* unk10 = (Struct_140c5bc50_v6*)*parentRef;
     *(unsigned long long*)&unk48->unk08 = 0xffff;
     unk48->unk00 = hkDataObjectDict_vftable;
     if (unk10)
@@ -54,9 +55,9 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c5bc50(hkDataWorldDict* se
     ++unk48->unk0C;
     char* unk00 = (char*)unk48->unk00;
     Struct_140c5bc50* tracker = (Struct_140c5bc50*)self->tracker;
-    void* v11 = unk48;
+    void* objHandle = unk48;
     void* newObject = (*(void* (**)(void*))(unk00 + 0x10))(unk48);
-    hkSerializeMultiMap_insert_61700(&tracker->unk50, newObject, &v11);
+    hkSerializeMultiMap_insert_61700(&tracker->unk50, newObject, &objHandle);
     void* result = unk48;
     if (!tracker->unk48)
         tracker->unk48 = unk48;

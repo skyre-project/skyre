@@ -117,10 +117,10 @@ extern "C" void* ActorValueList_GetActorValueName(unsigned int actorValueIndex);
 extern "C" int MagicUtilities_GetAssociatedResource(MagicItem* o, int flag);  // 1405d51c0
 extern "C" long long InventoryListUtils_ItemChangeComparator_dtor(char* self);  // 1409149e0
 extern "C" void InventoryListUtils_ItemChangeComparator_ctor(char* self);  // 1409413c0
-extern "C" void ItemCard_GetEquipValueAndWeightChange(char* a1, void* a2, float* a3, void* a4, bool a5, bool a6);  // 140941680
+extern "C" void ItemCard_GetEquipValueAndWeightChange(char* slotTable, void* entryRef, float* a3, void* valueOut, bool withSlots, bool skipWorn);  // 140941680
 extern "C" void sub_140941a60(char* worn, char** entry, float* difference, char ignoreWorn);
 extern "C" void ItemCardUpdater_BuildEffectsString(void* a1, void* a2, void* a3);  // 1409492e0
-extern "C" void ItemCard_ExpandSurvivalTags(void* a1);  // 140949980
+extern "C" void ItemCard_ExpandSurvivalTags(void* textOut);  // 140949980
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890

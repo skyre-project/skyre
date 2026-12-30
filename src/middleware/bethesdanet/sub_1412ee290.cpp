@@ -4,7 +4,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_StreamRequest_ctor_74ea0(void* p, void* self, long long x, long long y, long long z, long long w);  // 141374ea0
 
-extern "C" long long sub_1412ee290(void* a1, long long* a2, long long* a3, long long* a4, long long a5) {
+extern "C" long long sub_1412ee290(void* self /* src: GUESS (medium) */, long long* a2, long long* a3, long long* a4, long long a5) {
     void* r = g_bnet_ModDetails_dtor_pItem(0x11F0);
-    return bnet_StreamRequest_ctor_74ea0(r, a1, *a2, *a3, *a4, a5);
+    return bnet_StreamRequest_ctor_74ea0(r, self, *a2, *a3, *a4, a5);
 }

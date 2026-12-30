@@ -29,9 +29,9 @@ extern "C" char DAT_141ae8830[];
 extern "C" char DAT_141ae88c0[];
 extern "C" char DAT_141ae8910[];
 
-extern "C" void* sub_1413a4710(void* a1) {
-    Struct_1413a4710_p* p = (Struct_1413a4710_p*)a1;
-    bnet_TaskList_ctor(a1);
+extern "C" void* sub_1413a4710(void* self /* src: GUESS (medium) */) {
+    Struct_1413a4710_p* p = (Struct_1413a4710_p*)self;
+    bnet_TaskList_ctor(self);
     p->unk00 = bnet_Composite_NonThreadSafe_vftable;
     p->unk18 = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
     p->unkE0 = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
@@ -39,5 +39,5 @@ extern "C" void* sub_1413a4710(void* a1) {
     EHVectorConstructorIterator(&p->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
     p->unk00 = bnet_Sequence_NonThreadSafe_vftable;
     p->unk18 = bnet_Sequence_NonThreadSafe_vftable_for_IJobCollection;
-    return a1;
+    return self;
 }

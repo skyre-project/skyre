@@ -17,7 +17,7 @@ struct Struct_1410e67b0_a1 {
 static_assert(sizeof(Struct_1410e67b0_a1) == 0x40, "Struct_1410e67b0_a1 layout");
 }
 
-extern "C" unsigned int sub_1410e67b0(hkpCompressedMeshShape__Chunk* a1, int index /* src: GUESS (low) */, int* winding /* src: GUESS (low) */) {
+extern "C" unsigned int sub_1410e67b0(hkpCompressedMeshShape__Chunk* chunk /* src: GUESS (high) */, int index /* src: GUESS (low) */, int* winding /* src: GUESS (low) */) {
     int stripIdx = 0;
     *winding = 0;
     if (index < 0)
@@ -26,9 +26,9 @@ extern "C" unsigned int sub_1410e67b0(hkpCompressedMeshShape__Chunk* a1, int ind
     int next = index + 1;
     int end = 0;
     int start = 0;
-    int numStrips = a1->stripLengths.size;
+    int numStrips = chunk->stripLengths.size;
     if (numStrips != 0) {
-        const uint16_t* lengths = (const uint16_t*)a1->stripLengths.data;
+        const uint16_t* lengths = (const uint16_t*)chunk->stripLengths.data;
         end = *lengths;
         if (next >= end) {
             s64 i = 0;
@@ -44,7 +44,7 @@ extern "C" unsigned int sub_1410e67b0(hkpCompressedMeshShape__Chunk* a1, int ind
         }
     }
 
-    if (stripIdx < a1->stripLengths.size) {
+    if (stripIdx < chunk->stripLengths.size) {
         if (next < end - 2)
             *winding = (next - start) & 1;
         else
@@ -54,7 +54,7 @@ extern "C" unsigned int sub_1410e67b0(hkpCompressedMeshShape__Chunk* a1, int ind
             ++rem;
     }
 
-    if (next >= a1->indices.size)
+    if (next >= chunk->indices.size)
         return 0xFFFFFFFFu;
     return next;
 }

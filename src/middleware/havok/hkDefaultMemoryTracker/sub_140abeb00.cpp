@@ -6,10 +6,10 @@
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" int64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void*, uint64_t, int);  // 140aa6960
-extern "C" int64_t sub_140abeb00(hkDefaultMemoryTracker* a1, uint64_t key /* src: GUESS (medium) */) {
-    char* cs = (char*)&a1->criticalSection;
+extern "C" int64_t sub_140abeb00(hkDefaultMemoryTracker* tracker /* src: GUESS (high) */, uint64_t key /* src: GUESS (medium) */) {
+    char* cs = (char*)&tracker->criticalSection;
     EnterCriticalSection(cs);
-    int64_t r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&a1->classAllocMap, key, 0);
+    int64_t r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&tracker->classAllocMap, key, 0);
     LeaveCriticalSection(cs);
     return r;
 }

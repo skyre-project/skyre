@@ -25,11 +25,11 @@ struct Ent {
 };
 }
 
-extern "C" void sub_141393d70(Struct_141393d70_a1* a1) {
+extern "C" void sub_141393d70(Struct_141393d70_a1* self /* src: GUESS (medium) */) {
     Guard g;
     unsigned long long i = 0;
-    if (a1->unk18) {
-        Ent* e = (Ent*)&a1->unk30;
+    if (self->unk18) {
+        Ent* e = (Ent*)&self->unk30;
         do {
             void (*f)(void*) = e->fn;
             if (f)
@@ -37,6 +37,6 @@ extern "C" void sub_141393d70(Struct_141393d70_a1* a1) {
             e->a = 0;
             ++i;
             ++e;
-        } while (i < a1->unk18);
+        } while (i < self->unk18);
     }
 }

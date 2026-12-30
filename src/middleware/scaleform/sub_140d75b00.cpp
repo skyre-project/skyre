@@ -42,7 +42,7 @@ extern "C" void sub_140d75f10(char* a);
 extern "C" void GWaitable_AddWaitHandler(void* a, void* fn, void* ctx);  // 140d758e0
 extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
 
-extern "C" void* sub_140d75b00(void* self, int a2) {
+extern "C" void* sub_140d75b00(void* self, int initialCount /* src: GUESS (medium) */) {
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     Struct_140d75b00_rbx* rbx = (Struct_140d75b00_rbx*)mm->vtbl->Alloc_A(mm, 0x30, 0);
     if (!rbx)
@@ -65,7 +65,7 @@ extern "C" void* sub_140d75b00(void* self, int a2) {
     rbx->unk00 = GSemaphoreWaitableIncrement_vftable;
     rbx->unk20 = self;
     rbx->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
-    rbx->unk28 = a2;
+    rbx->unk28 = initialCount;
     GWaitable_AddWaitHandler(self, (void*)sub_140d75f10, rbx);
     return rbx;
 }

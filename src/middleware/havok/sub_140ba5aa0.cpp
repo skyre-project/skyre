@@ -24,16 +24,16 @@ extern "C" char DAT_1419fa610[];
 extern "C" char DAT_1419fa628[];
 extern "C" char DAT_1419fa640[];
 
-extern "C" hkpDisableEntityCollisionFilter* sub_140ba5aa0(hkpDisableEntityCollisionFilter* a1) {
-    hkpCollisionFilter_ctor((char*)a1);
-    *(void**)(a1) = hkpDisableEntityCollisionFilter_vftable;
-    ((Struct_140ba5aa0_a1*)a1)->unk10 = hkpDisableEntityCollisionFilter_vftable_10;
-    ((Struct_140ba5aa0_a1*)a1)->unk18 = hkpDisableEntityCollisionFilter_vftable_18;
-    ((Struct_140ba5aa0_a1*)a1)->unk20 = hkpDisableEntityCollisionFilter_vftable_20;
-    ((Struct_140ba5aa0_a1*)a1)->unk28 = hkpDisableEntityCollisionFilter_vftable_28;
-    ((Struct_140ba5aa0_a1*)a1)->unk48 = hkpDisableEntityCollisionFilter_vftable_48;
-    a1->disabledEntities.data = 0;
-    a1->disabledEntities.size = 0;
-    a1->disabledEntities.capacityAndFlags = 0x80000000u;
-    return a1;
+extern "C" hkpDisableEntityCollisionFilter* sub_140ba5aa0(hkpDisableEntityCollisionFilter* self /* src: GUESS (high) */) {
+    hkpCollisionFilter_ctor((char*)self);
+    *(void**)(self) = hkpDisableEntityCollisionFilter_vftable;
+    ((Struct_140ba5aa0_a1*)self)->unk10 = hkpDisableEntityCollisionFilter_vftable_10;
+    ((Struct_140ba5aa0_a1*)self)->unk18 = hkpDisableEntityCollisionFilter_vftable_18;
+    ((Struct_140ba5aa0_a1*)self)->unk20 = hkpDisableEntityCollisionFilter_vftable_20;
+    ((Struct_140ba5aa0_a1*)self)->unk28 = hkpDisableEntityCollisionFilter_vftable_28;
+    ((Struct_140ba5aa0_a1*)self)->unk48 = hkpDisableEntityCollisionFilter_vftable_48;
+    self->disabledEntities.data = 0;
+    self->disabledEntities.size = 0;
+    self->disabledEntities.capacityAndFlags = 0x80000000u;
+    return self;
 }

@@ -47,7 +47,7 @@ struct Pair {
 };
 }
 
-extern "C" void* sub_1412a7e20(void* a1, Struct_1412a7e20_a2c* sourceCallback) {
+extern "C" void* sub_1412a7e20(void* out /* src: GUESS (medium) */, Struct_1412a7e20_a2c* sourceCallback) {
     Struct_1412a7e20_obj* obj = (Struct_1412a7e20_obj*)g_bnet_ModDetails_dtor_pItem(0x19F8);
     obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
     void* cn = sourceCallback->unk08;
@@ -91,7 +91,7 @@ extern "C" void* sub_1412a7e20(void* a1, Struct_1412a7e20_a2c* sourceCallback) {
     obj->unk78 = sourceCallback->unk78;
     obj->unk19E8 = sourceCallback->unk19E8;
     obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
-    *(void**)a1 = obj;
-    ((void**)a1)[1] = (void*)bnet_DeleteObject_a8f60;
-    return a1;
+    *(void**)out = obj;
+    ((void**)out)[1] = (void*)bnet_DeleteObject_a8f60;
+    return out;
 }

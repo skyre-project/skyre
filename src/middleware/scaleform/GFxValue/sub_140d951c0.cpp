@@ -97,18 +97,18 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 
-extern "C" void sub_140d951c0(Struct_140d951c0* a1, const GFxTextHighlightInfo* a2) {
-    Struct_140d951c0_ctx* ctx = (Struct_140d951c0_ctx*)a1->unk30;
+extern "C" void sub_140d951c0(Struct_140d951c0* ctxHolder /* src: GUESS (medium) */, const GFxTextHighlightInfo* highlightInfo /* src: GUESS (medium) */) {
+    Struct_140d951c0_ctx* ctx = (Struct_140d951c0_ctx*)ctxHolder->unk30;
     Struct_140d951c0_gstate* gstate = ctx->unkF0;
     void* heap = gstate->unk520;
     void** mem = (*(void** (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0);
     GASObject* obj;
     if (mem)
-        obj = (GASObject*)GASObject_ctor_10f50(mem, (char*)a1->unk30);
+        obj = (GASObject*)GASObject_ctor_10f50(mem, (char*)ctxHolder->unk30);
     else
         obj = 0;
 
-    unsigned char flags = a2->Flags;
+    unsigned char flags = highlightInfo->Flags;
     if ((flags & 7) != 0) {
         const char* styleStr = 0;
         switch (flags & 7) {
@@ -131,7 +131,7 @@ extern "C" void sub_140d951c0(Struct_140d951c0* a1, const GFxTextHighlightInfo* 
             goto after_style;
         }
 
-        Struct_140d951c0_ctx1* ctx1 = (Struct_140d951c0_ctx1*)a1->unk30;
+        Struct_140d951c0_ctx1* ctx1 = (Struct_140d951c0_ctx1*)ctxHolder->unk30;
         char* pool1 = ctx1->unkF0->unk4F8;
         Obj* strNode = (Obj*)GASStringManager_CreateConstStringNode(pool1, styleStr, strlen(styleStr), 0);
         char propFlags = 0;
@@ -142,7 +142,7 @@ extern "C" void sub_140d951c0(Struct_140d951c0* a1, const GFxTextHighlightInfo* 
         val.u.ptr = strNode;
         ++strNode->refCount;
 
-        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)a1->unk30;
+        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->unk30;
         char* pool2 = ((Struct_140d951c0_unkF0_2*)ctx2->unkF0)->unk4F8;
         Obj* nameNode = (Obj*)GASStringManager_CreateConstStringNode(pool2, "underlineStyle", 14, 0);
         ++nameNode->refCount;
@@ -162,9 +162,9 @@ extern "C" void sub_140d951c0(Struct_140d951c0* a1, const GFxTextHighlightInfo* 
     }
 
 after_style:
-    if (((const unsigned char)a2->Flags & 0x20) != 0) {
-        unsigned int color = *(const unsigned int*)&a2->UnderlineColor & 0xFFFFFF;
-        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)a1->unk30;
+    if (((const unsigned char)highlightInfo->Flags & 0x20) != 0) {
+        unsigned int color = *(const unsigned int*)&highlightInfo->UnderlineColor & 0xFFFFFF;
+        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->unk30;
         GASValue val;
         val.type = 3;
         char propFlags = 0;
@@ -186,9 +186,9 @@ after_style:
         GASValue_dtor((char*)&val);
     }
 
-    if (((const unsigned char)a2->Flags & 8) != 0) {
-        unsigned int color = *(const unsigned int*)((const char*)a2 + 0) & 0xFFFFFF;
-        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)a1->unk30;
+    if (((const unsigned char)highlightInfo->Flags & 8) != 0) {
+        unsigned int color = *(const unsigned int*)((const char*)highlightInfo + 0) & 0xFFFFFF;
+        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->unk30;
         GASValue val;
         val.type = 3;
         char propFlags = 0;
@@ -210,9 +210,9 @@ after_style:
         GASValue_dtor((char*)&val);
     }
 
-    if (((const unsigned char)a2->Flags & 0x10) != 0) {
-        unsigned int color = *(const unsigned int*)&a2->TextColor & 0xFFFFFF;
-        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)a1->unk30;
+    if (((const unsigned char)highlightInfo->Flags & 0x10) != 0) {
+        unsigned int color = *(const unsigned int*)&highlightInfo->TextColor & 0xFFFFFF;
+        Struct_140d951c0_ctx2* ctx2 = (Struct_140d951c0_ctx2*)ctxHolder->unk30;
         GASValue val;
         val.type = 3;
         char propFlags = 0;
@@ -234,7 +234,7 @@ after_style:
         GASValue_dtor((char*)&val);
     }
 
-    GASValue_SetAsObject((char*)a1->unk08, (char*)obj);
+    GASValue_SetAsObject((char*)ctxHolder->unk08, (char*)obj);
     if (obj) {
         int rc = obj->RefCount;
         if ((rc & 0x3FFFFFF) != 0) {

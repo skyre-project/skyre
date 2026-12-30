@@ -58,8 +58,8 @@ struct Obj2680 : Base0 {
 };
 }
 
-extern "C" char* sub_1413f2680(char* a1, char* a2) noexcept {
-    __assume(a1 != nullptr);
-    new (a1) Obj2680(a1, a2);
-    return a1;
+extern "C" char* sub_1413f2680(char* self /* src: GUESS (high) */, char* a2) noexcept {
+    __assume(self != nullptr);
+    new (self) Obj2680(self, a2);
+    return self;
 }

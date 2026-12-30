@@ -17,8 +17,8 @@ struct VObj;
 
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 
-extern "C" bool sub_1405702b0(Struct_1405702b0_a1* object /* src: GUESS (low) */, void* a2, char* pval) {
+extern "C" bool sub_1405702b0(Struct_1405702b0_a1* object /* src: GUESS (low) */, void* key /* src: GUESS (medium) */, char* pval) {
     unsigned v = object->unkA0;
-    return GFxValue_ObjectInterface_GetMember((void**)object->unk98, (VObj*)object->unkA8, a2, pval,
+    return GFxValue_ObjectInterface_GetMember((void**)object->unk98, (VObj*)object->unkA8, key, pval,
                                               ((unsigned char)v & 0x8f) == 8);
 }

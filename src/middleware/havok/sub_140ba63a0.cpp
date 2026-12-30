@@ -23,13 +23,13 @@ static_assert(sizeof(Struct_140ba63a0_a4) == 0x30, "Struct_140ba63a0_a4 layout")
 extern "C" void hkpGroupCollisionFilter_isCollisionEnabled_a60c0(char* self, bool* out, unsigned int v, int r);  // 140ba60c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool* sub_140ba63a0(char* self, bool* a2, void* unusedArg2 /* src: GUESS (low) */, Struct_140ba63a0_a4* object /* src: GUESS (low) */, int unusedArg4 /* src: GUESS (low) */, char* a6, unsigned int a7) {
-    int infoB = (*(int (**)(void*, unsigned int))(*(char**)a6 + 0x20))(a6, a7);
+extern "C" bool* sub_140ba63a0(char* self, bool* outOk /* src: GUESS (medium) */, void* unusedArg2 /* src: GUESS (low) */, Struct_140ba63a0_a4* object /* src: GUESS (low) */, int unusedArg4 /* src: GUESS (low) */, char* filterCtx /* src: GUESS (medium) */, unsigned int infoKey /* src: GUESS (medium) */) {
+    int infoB = (*(int (**)(void*, unsigned int))(*(char**)filterCtx + 0x20))(filterCtx, infoKey);
     Struct_140ba63a0_i* i = (Struct_140ba63a0_i*)object->unk18;
     while (i) {
         object = (Struct_140ba63a0_a4*)i;
         i = (Struct_140ba63a0_i*)i->unk18;
     }
-    hkpGroupCollisionFilter_isCollisionEnabled_a60c0(self - 0x18, a2, object->unk2C, infoB);
-    return a2;
+    hkpGroupCollisionFilter_isCollisionEnabled_a60c0(self - 0x18, outOk, object->unk2C, infoB);
+    return outOk;
 }

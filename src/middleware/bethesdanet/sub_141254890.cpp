@@ -36,8 +36,8 @@ struct Rel {
 };
 }
 
-extern "C" __int64 sub_141254890(Struct_141254890_a1* self /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (low) */, __int64 a3, Struct_141254890_a4* a4) {
-    Rel g{(char*)a4};
+extern "C" __int64 sub_141254890(Struct_141254890_a1* self /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (low) */, __int64 a3, Struct_141254890_a4* callbackHolder /* src: GUESS (low) */) {
+    Rel g{(char*)callbackHolder};
     __int64 result = -1;
     // (fix 2026-10-27 split-local: retail v12 @rsp+0x28 0x40 as ONE object; v13 = buf+0x38, read by sub_1412c5eb0)
     alignas(16) unsigned char buf[0x40];
@@ -47,7 +47,7 @@ extern "C" __int64 sub_141254890(Struct_141254890_a1* self /* src: GUESS (medium
             if (c) {
                 __int64& copy = *reinterpret_cast<__int64*>(buf + 0x38);
                 copy = 0;
-                void** o = (void**)a4->unk38;
+                void** o = (void**)callbackHolder->unk38;
                 if (o) {
                     copy = (*(__int64 (**)(void*, void*))(*(char**)o))(o, buf);
                     c = self->unkE0;

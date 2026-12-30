@@ -47,42 +47,42 @@ extern "C" unsigned int sub_1412fe180(char* a);
 extern "C" void JsonWriter_EndObject(void* self);  // 1413010b0
 extern "C" void sub_1413d4070();
 
-extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** a2, void* priceId /* src: GUESS (medium) */, void* a4, void* a5) {
+extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** sharedSession /* src: GUESS (medium) */, void* priceId /* src: GUESS (medium) */, void* annotationText /* src: GUESS (medium) */, void* callbackRef /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Purchase, 1, 0, 0);
     self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    void** src = (void**)a5;
+    void** src = (void**)callbackRef;
     self->unk23028 = src[0];
     self->unk23030 = src[1];
     src[0] = 0;
     src[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_73540(self);
-    a5 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &a5);
+    callbackRef = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &callbackRef);
     self->unk00 = DAT_141afa7b8;
     bnet_Request_AddStandardHeaders(self);
-    Struct_1413731a0_c* c = (Struct_1413731a0_c*)a2[1];
+    Struct_1413731a0_c* c = (Struct_1413731a0_c*)sharedSession[1];
     if (c)
         _InterlockedIncrement((volatile long*)&c->unk08);
-    SP s48 = {a2[0], a2[1]};
+    SP s48 = {sharedSession[0], sharedSession[1]};
     bnet_Request_AddSessionToken(self, s48, false);
     ((void (*)(void*))sub_1413d4070)(self);
     bnet_Request_AddNumberHeader(self);
     bnet_Request_AddGameSessionHeader(self);
-    c = (Struct_1413731a0_c*)a2[1];
+    c = (Struct_1413731a0_c*)sharedSession[1];
     if (c)
         _InterlockedIncrement((volatile long*)&c->unk08);
-    SP s38 = {a2[0], a2[1]};
+    SP s38 = {sharedSession[0], sharedSession[1]};
     bnet_Request_AddPersistentUserIdHeader(self, s38);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WritePriceId_738d0(&self->unk21FB8, priceId);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_annotation, a4);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_annotation, annotationText);
     void* librarySettings = bnet_GetLibrarySettings();
     sub_1412fe180((char*)librarySettings);
     JsonWriter_EndObject(&self->unk21FB8);
-    volatile long* rdi = (volatile long*)a2[1];
+    volatile long* rdi = (volatile long*)sharedSession[1];
     if (rdi) {
         if (_InterlockedExchangeAdd(rdi + 2, -1) == 1) {
             (**(void (***)(volatile long*))rdi)(rdi);

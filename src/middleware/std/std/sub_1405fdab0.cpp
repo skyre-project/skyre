@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1405fdab0_cb) == 0x10, "Struct_1405fdab0_cb layout")
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void sub_1405fdab0(void** a1) {
-    void* obj = a1[10];
+extern "C" void sub_1405fdab0(void** self /* src: GUESS (low) */) {
+    void* obj = self[10];
     if (obj) {
         Struct_1405fdab0_cb* cb = (Struct_1405fdab0_cb*)obj;
         if (_InterlockedExchangeAdd((volatile long*)&cb->unk08, -1) == 1) {
@@ -24,6 +24,6 @@ extern "C" void sub_1405fdab0(void** a1) {
                 (*(void (**)(void*))(*(char**)obj + 8))(obj);
         }
     }
-    FreeBlockAndNull(a1 + 7);
-    FreeBlockAndNull(a1 + 3);
+    FreeBlockAndNull(self + 7);
+    FreeBlockAndNull(self + 3);
 }

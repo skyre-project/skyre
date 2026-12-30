@@ -8,25 +8,26 @@ extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412a3560(void* unused, unsigned long long n) {
-    unsigned long long v2 = n * 0x60;
+    unsigned long long byteCount = n * 0x60;
     unsigned long long paddedSize;
     void* rawBlock;
     void* savedBlock;
     if (n > 0x2AAAAAAAAAAAAAAull) {
-        v2 = ~0ull;
+        byteCount = ~0ull;
         goto large;
     }
-    if (v2 >= 0x1000)
+    if (byteCount >= 0x1000)
         goto large;
-    if (v2 == 0)
+    if (byteCount == 0)
         return 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, v2, 0, false);
+    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, byteCount, 0, false);
 large:
-    paddedSize = v2 + 0x27;
-    if (paddedSize < v2)
+    paddedSize = byteCount + 0x27;
+    if (paddedSize < byteCount)
         paddedSize = ~0ull;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);

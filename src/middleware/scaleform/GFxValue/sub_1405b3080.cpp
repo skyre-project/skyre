@@ -41,7 +41,7 @@ extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* 
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" bool ContentMenu_StartDownloadOfObject(void* self, Struct_140572d50* a, int n, const char* s);
-extern "C" void ModManagerMenu_StartSubscribe(void* a1);  // 1405b2690
+extern "C" void ModManagerMenu_StartSubscribe(void* movieRef);  // 1405b2690
 
 extern "C" char DAT_1418f4878[];
 extern "C" char DAT_1418f4810[];
@@ -52,6 +52,7 @@ extern "C" char DAT_143211220[];
 extern "C" void* DAT_143211208;
 extern "C" int DAT_143211194;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_1405b3080(Struct_140572d50* object /* src: GUESS (low) */) {
     Frame f;
     EhScope scope;
@@ -78,10 +79,10 @@ extern "C" long long sub_1405b3080(Struct_140572d50* object /* src: GUESS (low) 
             f.v18 = 0;
             GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, str_contentId, (char*)&f.v17,
                                                (object->unk08 & 0x8f) == 8);
-            const char* v3 = str_Empty_19;
+            const char* stagingPath = str_Empty_19;
             if (g_strModsStagingPath)
-                v3 = (const char*)g_strModsStagingPath;
-            if (ContentMenu_StartDownloadOfObject(g_ContentMenu, object, 7, v3)) {
+                stagingPath = (const char*)g_strModsStagingPath;
+            if (ContentMenu_StartDownloadOfObject(g_ContentMenu, object, 7, stagingPath)) {
                 f.v14 = 0;
                 f.v15 = 3;
                 f.v16 = 0;

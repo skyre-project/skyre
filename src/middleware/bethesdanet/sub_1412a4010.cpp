@@ -68,17 +68,17 @@ struct CallbackObj {
 
 }  // namespace
 
-extern "C" uint64_t sub_1412a4010(uint64_t* a1, Struct_1412a4010_a2* callback /* src: GUESS (medium) */) {
+extern "C" uint64_t sub_1412a4010(uint64_t* request /* src: GUESS (medium) */, Struct_1412a4010_a2* callback /* src: GUESS (medium) */) {
     Struct_1412a4010_v4* object = (Struct_1412a4010_v4*)callback;
     uint64_t id = ~0ULL;
-    if (*a1 && *(uint8_t*)(*a1 + 0xA)) {
-        const char* v6 = (const char*)(a1 + 2);
+    if (*request && *(uint8_t*)(*request + 0xA)) {
+        const char* v6 = (const char*)(request + 2);
         const char* copy = v6;
-        if (a1[5] >= 0x10)
+        if (request[5] >= 0x10)
             copy = *(const char**)v6;
         if (copy && *copy) {
             CallbackObj cb;
-            cb.captured_a1 = a1;
+            cb.captured_a1 = request;
             cb.callable_vtbl = vtbl_141ad88b0;
             cb.fn_ptr = &cb.callable_vtbl;
             cb.fn_dtor = DestroyObject_b1140;

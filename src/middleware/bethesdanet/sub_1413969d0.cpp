@@ -58,13 +58,14 @@ struct Pair {
 };
 }
 
-extern "C" uint64_t* sub_1413969d0(Struct_1413969d0_a1* a1, uint64_t* a2) {
-    Struct_1413969d0_v4* v4 = (Struct_1413969d0_v4*)g_bnet_ModDetails_dtor_pItem(0xab0);
-    v4->unk00 = off_141B00400;
-    Struct_1413969d0_rsi* rsi = (Struct_1413969d0_rsi*)&v4->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t* sub_1413969d0(Struct_1413969d0_a1* source /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */) {
+    Struct_1413969d0_v4* newCallback = (Struct_1413969d0_v4*)g_bnet_ModDetails_dtor_pItem(0xab0);
+    newCallback->unk00 = off_141B00400;
+    Struct_1413969d0_rsi* rsi = (Struct_1413969d0_rsi*)&newCallback->unk08;
     ((long long*)rsi)[0] = 0;
     ((long long*)rsi)[1] = 0;
-    Struct_1413969d0_rbx* rbx = (Struct_1413969d0_rbx*)&a1->unk08;
+    Struct_1413969d0_rbx* rbx = (Struct_1413969d0_rbx*)&source->unk08;
     if ((long long*)rsi != (long long*)rbx) {
         long long rcx = ((long long*)rbx)[0];
         if (rcx && (char*)rcx == (char*)&rbx->unk10) {
@@ -78,20 +79,20 @@ extern "C" uint64_t* sub_1413969d0(Struct_1413969d0_a1* a1, uint64_t* a2) {
             tmp.ptr = 0;
             void (*del2)(long long) = (void (*)(long long))((long long*)rbx)[1];
             ((long long*)rbx)[1] = 0;
-            long long p2 = ((long long*)rbx)[0];
+            long long oldObject = ((long long*)rbx)[0];
             ((long long*)rbx)[0] = 0;
             if (del2) {
-                del2(p2);
+                del2(oldObject);
                 del2(0);
             }
         } else {
             bnet_OwnedPointer_assign_91900((long long*)rsi, (long long*)rbx);
         }
     }
-    bnet_CallbackParams_CallbackParams_CopyResponse((char*)&v4->unk78, (char*)&a1->unk78);
-    v4->unkAA8 = a1->unkAA8;
-    v4->unk00 = off_141B00418;
-    a2[0] = (uint64_t)v4;
-    a2[1] = (uint64_t)&bnet_DeleteObject_8bb10;
-    return a2;
+    bnet_CallbackParams_CallbackParams_CopyResponse((char*)&newCallback->unk78, (char*)&source->unk78);
+    newCallback->unkAA8 = source->unkAA8;
+    newCallback->unk00 = off_141B00418;
+    out[0] = (uint64_t)newCallback;
+    out[1] = (uint64_t)&bnet_DeleteObject_8bb10;
+    return out;
 }

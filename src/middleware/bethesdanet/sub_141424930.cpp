@@ -95,12 +95,13 @@ struct ErrBuf {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141424930(Struct_141424930_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_141424930_a3* object /* src: GUESS (low) */) {
     void* curOut = out;
     OnResponse_24d00(self, (char*)object);
-    unsigned long long v6 = bnet_ResultFromCoreError(object->status, object->code, object->context);
+    unsigned long long resultCode = bnet_ResultFromCoreError(object->status, object->code, object->context);
     if (bnet_HttpResponse_HasError((char*)object)) {
-        (*(void (**)(char*, void**, unsigned long long))(*(unsigned long long*)self + 0x20))((char*)self, out, v6);
+        (*(void (**)(char*, void**, unsigned long long))(*(unsigned long long*)self + 0x20))((char*)self, out, resultCode);
     } else {
         UniquePair uniquePair{0, nullptr};
         RawVec rawVec{nullptr, nullptr, nullptr, 0};
@@ -126,7 +127,7 @@ extern "C" void** sub_141424930(Struct_141424930_a1* self /* src: GUESS (medium)
             }
         }
         Struct_141424930_obj* obj = (Struct_141424930_obj*)self->unk23028;
-        obj->unk90 = v6;
+        obj->unk90 = resultCode;
         Struct_141424930_v12* unk23028 = (Struct_141424930_v12*)self->unk23028;
         bnet_OwnedPointer_assign_246a0((long long*)&unk23028->unk80, &uniquePair.ptr);
         unk23028->unk4C8 = 1;

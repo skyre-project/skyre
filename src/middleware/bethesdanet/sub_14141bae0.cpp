@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" void* std_vector_dtor_1af00(char* a1);  // 14141af00
+extern "C" void* std_vector_dtor_1af00(char* self);  // 14141af00
 extern "C" void bnet_FixedVector_clear_1ba40(void* self);  // 14141ba40
 extern "C" char* std_Move_unchecked(void* src_first, void* src_last, void* dst);  // 141419870
 

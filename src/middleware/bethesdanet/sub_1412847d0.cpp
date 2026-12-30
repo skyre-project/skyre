@@ -29,7 +29,8 @@ extern "C" void* bnet_DeleteObject_7f180(void* p);  // 14127f180
 extern "C" char* bnet_CallbackParams_ctor_81040(char* self, char* other);  // 141281040
 extern "C" long long* bnet_std_Functional_assign_82620(long long* target, long long* source);  // 141282620
 
-extern "C" void** sub_1412847d0(Struct_14127e770* self /* src: GUESS (medium) */, void** a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1412847d0(Struct_14127e770* self /* src: GUESS (medium) */, void** outSlot /* src: GUESS (medium) */) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     newCallback->unk08 = 0;
@@ -40,8 +41,8 @@ extern "C" void** sub_1412847d0(Struct_14127e770* self /* src: GUESS (medium) */
         if (sourceCallable && sourceCallable == (char*)&self->unk18) {
             {
                 CbOut out;
-                void* v7 = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &out, ((Struct_1412847d0_v4*)newCallback)->unk18, 0x60);
-                bnet_std_Functional_assign_82620((long long*)&newCallback->unk08, (long long*)v7);
+                void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &out, ((Struct_1412847d0_v4*)newCallback)->unk18, 0x60);
+                bnet_std_Functional_assign_82620((long long*)&newCallback->unk08, (long long*)copiedCallable);
             }
             void (*unk10)(void*) = (void (*)(void*))self->unk10;
             self->unk10 = 0;
@@ -58,7 +59,7 @@ extern "C" void** sub_1412847d0(Struct_14127e770* self /* src: GUESS (medium) */
     bnet_CallbackParams_ctor_81040((char*)&newCallback->unk78, (char*)&self->unk78);
     newCallback->unk4C8 = self->unk4C8;
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
-    a2[0] = newCallback;
-    a2[1] = (void*)bnet_DeleteObject_7f180;
-    return a2;
+    outSlot[0] = newCallback;
+    outSlot[1] = (void*)bnet_DeleteObject_7f180;
+    return outSlot;
 }

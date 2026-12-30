@@ -41,7 +41,7 @@ __forceinline float hsum3(__m128 v) {
 }
 }
 
-extern "C" long long sub_141128c20(__m128* a1, Struct_141128c20_a2* planes /* src: GUESS (medium) */, int firstPlane /* src: GUESS (medium) */, int secondPlane /* src: GUESS (medium) */, __m128* lineStart /* src: GUESS (medium) */, __m128* lineEnd /* src: GUESS (medium) */) {
+extern "C" long long sub_141128c20(__m128* lineDir /* src: GUESS (medium) */, Struct_141128c20_a2* planes /* src: GUESS (medium) */, int firstPlane /* src: GUESS (medium) */, int secondPlane /* src: GUESS (medium) */, __m128* lineStart /* src: GUESS (medium) */, __m128* lineEnd /* src: GUESS (medium) */) {
     int index = 0;
     char isInitialized = 0;
     *(long long*)&((Struct_141128c20_a5*)lineStart)->unk10 = -1LL;
@@ -57,7 +57,7 @@ extern "C" long long sub_141128c20(__m128* a1, Struct_141128c20_a2* planes /* sr
                     __m128 intersection = out.v;
                     if (!isInitialized) {
                         isInitialized = 1;
-                        __m128 farPoint = _mm_add_ps(_mm_mul_ps(*(__m128*)DAT_141a98a30, *a1), out.v);
+                        __m128 farPoint = _mm_add_ps(_mm_mul_ps(*(__m128*)DAT_141a98a30, *lineDir), out.v);
                         *lineEnd = farPoint;
                         *lineStart = _mm_xor_ps(farPoint, *(__m128*)kMask_AllS);
                     }

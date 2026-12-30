@@ -16,9 +16,10 @@ static_assert(sizeof(Struct_140c71620_a1) == 0x10, "Struct_140c71620_a1 layout")
 extern "C" long long hkMapBase_hkDataObject_Handle_int_findKey_70ec0(void* self, void* key);  // 140c70ec0
 extern "C" void hkMapBase_hkDataObject_Handle_int_remove_Slot(void* self, long long index);  // 140c71660
 
-extern "C" long long sub_140c71620(Struct_140c71620_a1* self /* src: GUESS (medium) */, __m128i* a2) {
-    __m128i v5 = *a2;
-    long long iterator = hkMapBase_hkDataObject_Handle_int_findKey_70ec0(self, &v5);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140c71620(Struct_140c71620_a1* self /* src: GUESS (medium) */, __m128i* keyIn /* src: GUESS (medium) */) {
+    __m128i keyCopy = *keyIn;
+    long long iterator = hkMapBase_hkDataObject_Handle_int_findKey_70ec0(self, &keyCopy);
     if ((int)iterator > self->unk0C)
         return 1;
     hkMapBase_hkDataObject_Handle_int_remove_Slot(self, iterator);

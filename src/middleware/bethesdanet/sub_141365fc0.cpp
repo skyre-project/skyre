@@ -48,21 +48,22 @@ extern "C" char str_141b0d650[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* a2, __m128i* a3, unsigned long long* a4) {
-    __m128i v7 = _mm_loadu_si128(a3);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* sharedSession /* src: GUESS (medium) */, __m128i* requestSpec /* src: GUESS (medium) */, unsigned long long* callbackRef /* src: GUESS (medium) */) {
+    __m128i specCopy = _mm_loadu_si128(requestSpec);
     unsigned long long urlStorage[506];
     unsigned long long copy[2];
-    wchar_t* v14;
+    wchar_t* acceptType;
     volatile long* rc;
     Struct_141365fc0_v12* controlBlock;
 
     Struct_141365fc0_v8* url = (Struct_141365fc0_v8*)bnet_Url_ctor((char*)urlStorage, str_ugcmodsV2Content_7);
-    bnet_Url_AppendPath((char*)urlStorage, (const char*)_mm_cvtsi128_si64(v7));
+    bnet_Url_AppendPath((char*)urlStorage, (const char*)_mm_cvtsi128_si64(specCopy));
     bnet_Url_AppendPath((char*)urlStorage, str_resetDraft);
-    const char* v9 = "true";
-    if (!(unsigned char)_mm_cvtsi128_si32(_mm_srli_si128(v7, 8)))
-        v9 = "false";
-    bnet_Url_AppendParameter(urlStorage, str_keepBinaries, (void*)v9);
+    const char* boolText = "true";
+    if (!(unsigned char)_mm_cvtsi128_si32(_mm_srli_si128(specCopy, 8)))
+        boolText = "false";
+    bnet_Url_AppendParameter(urlStorage, str_keepBinaries, (void*)boolText);
 
     void* arg;
     if (((unsigned long long*)url)[2] == url->unk00)
@@ -73,15 +74,15 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* a2, __
 
     rbx->unk00 = bnet_Mods_ContentRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&rbx->unk21FB8);
-    rbx->unk23028 = a4[0];
-    rbx->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    rbx->unk23028 = callbackRef[0];
+    rbx->unk23030 = callbackRef[1];
+    callbackRef[0] = 0;
+    callbackRef[1] = 0;
     rbx->unk23038 = 0;
     bnet_Request_AddAgentHeader_4ffd0((char*)rbx);
 
-    v14 = (wchar_t*)wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)rbx, wstr_Accept, (void**)&v14);
+    acceptType = (wchar_t*)wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)rbx, wstr_Accept, (void**)&acceptType);
 
     if (urlStorage[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -95,17 +96,17 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* a2, __
 
     copy[0] = 0;
     copy[1] = 0;
-    unsigned long long sessionBlock = a2[1];
+    unsigned long long sessionBlock = sharedSession[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)(sessionBlock + 8));
-        sessionBlock = a2[1];
+        sessionBlock = sharedSession[1];
     }
-    copy[0] = a2[0];
+    copy[0] = sharedSession[0];
     copy[1] = sessionBlock;
     bnet_Request_AddSessionToken(rbx, copy, 0);
     bnet_Request_AddHeader_d4050(rbx, str_ApplicationJson);
 
-    controlBlock = (Struct_141365fc0_v12*)a2[1];
+    controlBlock = (Struct_141365fc0_v12*)sharedSession[1];
     if (controlBlock) {
         rc = (volatile long*)&controlBlock->unk08;
         if (_InterlockedExchangeAdd(rc, -1) == 1) {

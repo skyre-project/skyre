@@ -10,6 +10,7 @@ extern "C" void hkpMultiThreadedSimulation_dtor_da160(void* p);  // 1410da160
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpMultiThreadedSimulation* sub_1410dd350(hkpMultiThreadedSimulation* self, char flags) {
     hkpMultiThreadedSimulation_dtor_da160(self);
     if (!(flags & 1))
@@ -19,9 +20,9 @@ extern "C" hkpMultiThreadedSimulation* sub_1410dd350(hkpMultiThreadedSimulation*
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned v5 = (memSizeAndFlags == 0xFFFF) ? 0x1C0u : (unsigned)memSizeAndFlags;
+    unsigned allocSize = (memSizeAndFlags == 0xFFFF) ? 0x1C0u : (unsigned)memSizeAndFlags;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = tls->heap;
-    o->blockFree(self, v5);
+    o->blockFree(self, allocSize);
     return self;
 }

@@ -12,9 +12,9 @@ static_assert(sizeof(Struct_140de9fd0_a1) == 0xB8, "Struct_140de9fd0_a1 layout")
 }
 
 // Returns float at this+0xB4 read under the critical section at this+0x70.
-extern "C" float sub_140de9fd0(Struct_140de9fd0_a1* a1) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&a1->unk70);
-    float v = a1->unkB4;
-    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unk70);
+extern "C" float sub_140de9fd0(Struct_140de9fd0_a1* self /* src: GUESS (high) */) {
+    EnterCriticalSection((LPCRITICAL_SECTION)&self->unk70);
+    float v = self->unkB4;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->unk70);
     return v;
 }

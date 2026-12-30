@@ -47,13 +47,14 @@ struct Obj;
 extern "C" long long GFxSprite_AddDisplayObject(void* a, void* b, void** c, int d, void* e, int f, int g, void* h, void* i);  // 140d5b9b0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d47680(GFxPlaceObjectUnpacked* self, GFxSprite* obj) {
     Struct_140d47680_p* p = (Struct_140d47680_p*)((void* (*)(GFxSprite*))obj->vtbl->vf1C)(obj);
-    Struct_140d47680_v7* v7 = (p->unkF0)->unk10;
-    ++v7->unk10;
-    long long result = GFxSprite_AddDisplayObject(obj, &self->Pos_Filters, (void**)&v7, 0, 0, -1, 4, 0, 0);
-    Struct_140d47680_v5* v5 = (Struct_140d47680_v5*)v7;
-    if (--v5->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v5);
+    Struct_140d47680_v7* nameNode = (p->unkF0)->unk10;
+    ++nameNode->unk10;
+    long long result = GFxSprite_AddDisplayObject(obj, &self->Pos_Filters, (void**)&nameNode, 0, 0, -1, 4, 0, 0);
+    Struct_140d47680_v5* releaseRef = (Struct_140d47680_v5*)nameNode;
+    if (--releaseRef->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)releaseRef);
     return result;
 }

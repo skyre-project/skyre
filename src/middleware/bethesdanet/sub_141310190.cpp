@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141310190_r) == 0xC, "Struct_141310190_r layout");
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" long long MtxPurchaseRequest_ctor(void*, void*, long long, long long);  // 1413a0860
 
-extern "C" long long sub_141310190(long long* a1, long long entry /* src: GUESS (medium) */, long long a3) {
+extern "C" long long sub_141310190(long long* sharedSession /* src: GUESS (medium) */, long long entry /* src: GUESS (medium) */, long long a3) {
     void* p = g_bnet_ModDetails_dtor_pItem(0x23040);
     struct Pair {
         long long a;
@@ -25,12 +25,12 @@ extern "C" long long sub_141310190(long long* a1, long long entry /* src: GUESS 
     Pair v;
     v.a = 0;
     v.b = 0;
-    Struct_141310190_r* r = (Struct_141310190_r*)a1[1];
+    Struct_141310190_r* r = (Struct_141310190_r*)sharedSession[1];
     if (r) {
         _InterlockedIncrement((volatile long*)&r->unk08);
-        r = (Struct_141310190_r*)a1[1];
+        r = (Struct_141310190_r*)sharedSession[1];
     }
-    long long first = *a1;
+    long long first = *sharedSession;
     v.b = (long long)r;
     v.a = first;
     return MtxPurchaseRequest_ctor(p, &v, entry, a3);

@@ -50,28 +50,28 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" void hkpSerializedTrack1nInfo_dtor(char* a1);  // 140ba6760
+extern "C" void hkpSerializedTrack1nInfo_dtor(char* track);  // 140ba6760
 extern "C" int hkpSaveContactPointsUtil_serializeEntry(char* p, int zero, void* input, int* outStep, int* outUnused, char** outPtr, SubRecord* rec);  // 140baa520
 
 struct Opaque_140baa910_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140baa910(ArrData* a1, Opaque_140baa910_a2* input /* src: GUESS (medium) */, OutContainer* a3, int a4_scratch) {
-    int req = a1->size;
-    int cap = a3->blocks.capAndFlags & 0x3FFFFFFF;
+extern "C" int sub_140baa910(ArrData* srcArr /* src: GUESS (medium) */, Opaque_140baa910_a2* input /* src: GUESS (medium) */, OutContainer* outContainer /* src: GUESS (medium) */, int a4_scratch) {
+    int req = srcArr->size;
+    int cap = outContainer->blocks.capAndFlags & 0x3FFFFFFF;
     if (cap < req) {
         if (req < cap * 2) {
             req = cap * 2;
         }
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &a3->blocks, req, 8);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &outContainer->blocks, req, 8);
     }
 
     int idx = 0;
-    if (a1->size <= 0) {
+    if (srcArr->size <= 0) {
         return 0;
     }
 
     int step = 0;
     for (int64_t off = 0;; off += 8) {
-        Block512* src = *(Block512**)((char*)a1->data + off);
+        Block512* src = *(Block512**)((char*)srcArr->data + off);
         char* end = (char*)((Struct_140baa910_src*)src)->unk10 + (uint32_t)src->size;
         char* cur = (char*)((Struct_140baa910_src*)src)->unk10;
         while (cur < end) {
@@ -104,10 +104,10 @@ extern "C" int sub_140baa910(ArrData* a1, Opaque_140baa910_a2* input /* src: GUE
             if (rec->f8 != 0) {
                 rec->f20 = idx;
                 rec->f24 = (int)(uintptr_t)matchPtr - (int)(uintptr_t)src - 0x10;
-                if (a3->records.size == (a3->records.capAndFlags & 0x3FFFFFFF)) {
-                    hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &a3->records, 8);
+                if (outContainer->records.size == (outContainer->records.capAndFlags & 0x3FFFFFFF)) {
+                    hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &outContainer->records, 8);
                 }
-                *((SubRecord**)a3->records.data + a3->records.size++) = rec;
+                *((SubRecord**)outContainer->records.data + outContainer->records.size++) = rec;
             } else {
                 hkpSerializedTrack1nInfo_dtor((char*)rec);
                 void** tlsFree = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -118,10 +118,10 @@ extern "C" int sub_140baa910(ArrData* a1, Opaque_140baa910_a2* input /* src: GUE
             cur += step;
         }
 
-        if (a3->blocks.size == (a3->blocks.capAndFlags & 0x3FFFFFFF)) {
-            hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &a3->blocks, 8);
+        if (outContainer->blocks.size == (outContainer->blocks.capAndFlags & 0x3FFFFFFF)) {
+            hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &outContainer->blocks, 8);
         }
-        ++a3->blocks.size;
+        ++outContainer->blocks.size;
 
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* heap = tls[11];
@@ -131,10 +131,10 @@ extern "C" int sub_140baa910(ArrData* a1, Opaque_140baa910_a2* input /* src: GUE
         } else {
             dst = nullptr;
         }
-        *(Block512**)((char*)a3->blocks.data + off) = dst;
-        **(Block512**)((char*)a3->blocks.data + off) = *src;
+        *(Block512**)((char*)outContainer->blocks.data + off) = dst;
+        **(Block512**)((char*)outContainer->blocks.data + off) = *src;
 
-        if (++idx >= a1->size) {
+        if (++idx >= srcArr->size) {
             return 0;
         }
     }

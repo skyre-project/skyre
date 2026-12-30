@@ -17,8 +17,9 @@ extern "C" HANDLE DAT_143280850;
 extern "C" void* DAT_143280d98;
 extern "C" void* DAT_143280d90;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140ea6920(void) {
-    HANDLE* v0;
+    HANDLE* cursor;
     if (g_bPadLibraryInitialized == 1) {
         sub_140ea46a0();
         g_bPadEnumerateThreadRunning = 0;
@@ -28,15 +29,15 @@ extern "C" char sub_140ea6920(void) {
             g_hPadEnumerateThread = nullptr;
         }
         g_bPadReadThreadsAllowed = 0;
-        v0 = (HANDLE*)g_PadDeviceThreads;
+        cursor = (HANDLE*)g_PadDeviceThreads;
         do {
-            if (*v0) {
-                if (WaitForSingleObject(*v0, 0x1388) == 0x102)
-                    TerminateThread(*v0, 0);
-                *v0 = nullptr;
+            if (*cursor) {
+                if (WaitForSingleObject(*cursor, 0x1388) == 0x102)
+                    TerminateThread(*cursor, 0);
+                *cursor = nullptr;
             }
-            ++v0;
-        } while ((char*)v0 < g_PadOtherPaths);
+            ++cursor;
+        } while ((char*)cursor < g_PadOtherPaths);
         g_bPadWriteThreadRunning = 0;
         ReleaseSemaphore(g_hPadWriteSemaphore, 1, nullptr);
         if (g_hPadWriteThread) {

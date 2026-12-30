@@ -68,7 +68,7 @@ struct Obj;
 struct Arr;
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
-extern "C" void GArrayDataBase_GASString_Resize(Arr* self, unsigned long long a2);  // 140d007c0
+extern "C" void GArrayDataBase_GASString_Resize(Arr* self, unsigned long long newSize);  // 140d007c0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -78,14 +78,15 @@ extern "C" long long GFxMovieRoot_ResolveInvokeAlias(char* self, void* pstr);  /
 extern "C" char GFxMovieRoot_InvokeAlias(long long* self, char* methodName, long long c, char* d, unsigned int e);  // 140d4b180
 extern "C" char GFxSprite_Invoke(long long ctx, char* b, char* d, unsigned int e);  // 140d62f20
 
-extern "C" __declspec(safebuffers) long long sub_140d00380(GFxMovieRoot* self /* src: GUESS (medium) */, char* pmethodName, char* arguments /* src: GUESS (medium) */, unsigned int a4) {
-    unsigned int numArgs = a4;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __declspec(safebuffers) long long sub_140d00380(GFxMovieRoot* self /* src: GUESS (medium) */, char* pmethodName, char* arguments /* src: GUESS (medium) */, unsigned int argCount /* src: GUESS (medium) */) {
+    unsigned int numArgs = argCount;
     long long unk58 = (long long)(void*)self->pLevel0Movie;
     if (!unk58)
         return 0;
     char presult[32];
     presult[0] = 0;
-    int argumentIndex = (int)a4 - 1;
+    int argumentIndex = (int)argCount - 1;
     Struct_140d00380_v11* environment = (Struct_140d00380_v11*)(*(long long* (**)(void*))(*(char**)unk58 + 0xE0))((void*)unk58);
     if ((int)(numArgs - 1) >= 0) {
         char* gfxVal = (char*)&((GFxValue*)arguments)[argumentIndex];
@@ -111,12 +112,12 @@ extern "C" __declspec(safebuffers) long long sub_140d00380(GFxMovieRoot* self /*
         i = GFxMovieRoot_InvokeAlias((long long*)self, pmethodName, invokeAlias, presult, numArgs);
     else
         i = GFxSprite_Invoke((long long)(void*)self->pLevel0Movie, pmethodName, presult, numArgs);
-    long long* v16 = &environment->unk10;
+    long long* stackCursor = &environment->unk10;
     for (; numArgs; --numArgs) {
-        GASValue_dtor((char*)*v16);
-        *v16 -= 0x20;
+        GASValue_dtor((char*)*stackCursor);
+        *stackCursor -= 0x20;
         if ((unsigned long long)environment->unk10 < (unsigned long long)environment->unk18)
-            GASPagedStack_GASValue_32_PopPage(v16);
+            GASPagedStack_GASValue_32_PopPage(stackCursor);
     }
     long long result = 0;
     if (i) {
@@ -138,9 +139,9 @@ extern "C" __declspec(safebuffers) long long sub_140d00380(GFxMovieRoot* self /*
         Struct_140d00380_v25* savedResultText = (Struct_140d00380_v25*)resultText;
         long long slotArray = ((Struct_140d00380_unk24A8*)(int64_t)self->pRetValHolder)->unk10;
         ++savedResultText->unk10;
-        Struct_140d00380_v27* v27 = (Struct_140d00380_v27*)*(long long*)(slotArray + slotOffset);
-        if (--v27->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v27);
+        Struct_140d00380_v27* previousNode = (Struct_140d00380_v27*)*(long long*)(slotArray + slotOffset);
+        if (--previousNode->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)previousNode);
         *(long long*)(slotArray + slotOffset) = (long long)savedResultText;
         Struct_140d00380_v29* releasedResult = (Struct_140d00380_v29*)resultText;
         if (--releasedResult->unk10 == 0)

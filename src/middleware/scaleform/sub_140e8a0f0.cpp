@@ -86,28 +86,28 @@ __forceinline void pushTri(StrokeObj* obj, uint32_t a, uint32_t b, uint32_t c) {
 
 }  // namespace
 
-extern "C" void sub_140e8a0f0(StrokeObj* self /* src: GUESS (medium) */, const float* a2, const float* a3, float a4, const StyleInfo* a5, bool a6) {
+extern "C" void sub_140e8a0f0(StrokeObj* self /* src: GUESS (medium) */, const float* current /* src: GUESS (medium) */, const float* previous /* src: GUESS (medium) */, float segLength /* src: GUESS (medium) */, const StyleInfo* styleInfo /* src: GUESS (medium) */, bool atEnd /* src: GUESS (medium) */) {
     float w0;
     float w1;
     float w2;
     float w3;
 
-    if (a6) {
-        w0 = a5->f04;
-        w1 = a5->f00;
-        w2 = a5->f10;
-        w3 = a5->f0C;
+    if (atEnd) {
+        w0 = styleInfo->f04;
+        w1 = styleInfo->f00;
+        w2 = styleInfo->f10;
+        w3 = styleInfo->f0C;
     } else {
-        w0 = a5->f00;
-        w1 = a5->f04;
-        w2 = a5->f0C;
-        w3 = a5->f10;
+        w0 = styleInfo->f00;
+        w1 = styleInfo->f04;
+        w2 = styleInfo->f0C;
+        w3 = styleInfo->f10;
     }
 
-    float x2 = a2[0];
-    float y2 = a2[1];
-    float dx = (x2 - a3[0]) / a4;
-    float dy = (a3[1] - y2) / a4;
+    float x2 = current[0];
+    float y2 = current[1];
+    float dx = (x2 - previous[0]) / segLength;
+    float dy = (previous[1] - y2) / segLength;
 
     float dx_w0 = dx * w0;
     float dy_w0 = dy * w0;
@@ -120,35 +120,35 @@ extern "C" void sub_140e8a0f0(StrokeObj* self /* src: GUESS (medium) */, const f
 
     float ang0 = atan2f(-dy_w2, -dx_w2);
     float span = (ang0 + 3.1415927f) - ang0;
-    float stepMax = acosf(a5->f14 / (self->tol28 * 0.25f + a5->f14));
+    float stepMax = acosf(styleInfo->f14 / (self->tol28 * 0.25f + styleInfo->f14));
     int steps = (int)(span / (stepMax + stepMax)) + 1;
     float dAng = span / (float)steps;
     float ang = ang0 + dAng;
 
-    if (a6) {
+    if (atEnd) {
         self->idx98 = self->idx9C;
         self->idxA0 = self->idxA4;
     } else {
         uint32_t v = GStrokerAA_addVertex(self, x2 - dy_w0, y2 - dx_w0, self->col10);
         self->idx9C = v;
         self->idx98 = v;
-        if (a5->b36 || a5->b37) {
-            v = GStrokerAA_addVertex(self, a2[0] - dy_w2, a2[1] - dx_w2, -1);
+        if (styleInfo->b36 || styleInfo->b37) {
+            v = GStrokerAA_addVertex(self, current[0] - dy_w2, current[1] - dx_w2, -1);
         }
         self->idxA4 = v;
         self->idxA0 = v;
     }
 
-    float cx_outer = (dy_w3 - dy_w2) * 0.5f + a2[0];
-    float cx_inner = (dy_w1 - dy_w0) * 0.5f + a2[0];
-    float cy_inner = (dx_w1 - dx_w0) * 0.5f + a2[1];
-    float cy_outer = (dx_w3 - dx_w2) * 0.5f + a2[1];
+    float cx_outer = (dy_w3 - dy_w2) * 0.5f + current[0];
+    float cx_inner = (dy_w1 - dy_w0) * 0.5f + current[0];
+    float cy_inner = (dx_w1 - dx_w0) * 0.5f + current[1];
+    float cy_outer = (dx_w3 - dx_w2) * 0.5f + current[1];
 
     for (int i = 0; i < steps; ++i) {
         float c = cosf(ang);
         float s = sinf(ang);
-        float r_outer = a5->f14;
-        float r_inner = a5->f08;
+        float r_outer = styleInfo->f14;
+        float r_inner = styleInfo->f08;
 
         float py_outer = r_outer * s + cy_outer;
         float py_inner = r_inner * s + cy_inner;
@@ -156,35 +156,35 @@ extern "C" void sub_140e8a0f0(StrokeObj* self /* src: GUESS (medium) */, const f
         float px_inner = r_inner * c + cx_inner;
 
         uint32_t idx_in;
-        if (a5->b38) {
-            uint32_t col = a6 ? self->col10 : self->col14;
+        if (styleInfo->b38) {
+            uint32_t col = atEnd ? self->col10 : self->col14;
             idx_in = pushVertex(self, px_inner, py_inner, col);
         } else {
             idx_in = self->idx98;
         }
 
         uint32_t idx_out;
-        if (a5->b36 || a5->b37) {
+        if (styleInfo->b36 || styleInfo->b37) {
             idx_out = pushVertex(self, px_outer, py_outer, 0xFFFFFFFFu);
         } else {
             idx_out = idx_in;
         }
 
-        if (a6) {
-            if (a5->b34 || a5->b35) {
+        if (atEnd) {
+            if (styleInfo->b34 || styleInfo->b35) {
                 pushTri(self, self->idx98, idx_in, self->idx9C);
             }
-            if (a5->b36 || a5->b37) {
+            if (styleInfo->b36 || styleInfo->b37) {
                 pushTri(self, self->idx98, self->idxA0, idx_out);
                 pushTri(self, self->idx98, idx_out, idx_in);
             }
             self->idx98 = idx_in;
             self->idxA0 = idx_out;
         } else {
-            if (a5->b34 || a5->b35) {
+            if (styleInfo->b34 || styleInfo->b35) {
                 pushTri(self, self->idx98, self->idx9C, idx_in);
             }
-            if (a5->b36 || a5->b37) {
+            if (styleInfo->b36 || styleInfo->b37) {
                 pushTri(self, self->idx9C, self->idxA4, idx_out);
                 pushTri(self, self->idx9C, idx_out, idx_in);
             }

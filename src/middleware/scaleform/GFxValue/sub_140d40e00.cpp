@@ -20,8 +20,8 @@ extern "C" char DAT_141a2ad40[];
 extern "C" char DAT_141a2ad10[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d40e00(GFxLoadQueueEntryMT_LoadMovie* a1, char flags) {
-    GFxLoadQueueEntryMT_LoadMovie* self = a1;
+extern "C" void* sub_140d40e00(GFxLoadQueueEntryMT_LoadMovie* loadEntry /* src: GUESS (high) */, char flags) {
+    GFxLoadQueueEntryMT_LoadMovie* self = loadEntry;
     (*(void**)self) = DAT_141a2ad40;
     Opaque_140d40e00_v4* unk40 = (Opaque_140d40e00_v4*)((void*)self->pOldChar);
     if (unk40)
@@ -38,10 +38,10 @@ extern "C" void* sub_140d40e00(GFxLoadQueueEntryMT_LoadMovie* a1, char flags) {
         GFxLoadStates_delete_40be0(unk20, 1);
     if (flags & 1) {
         if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, loadEntry);
+            return loadEntry;
         }
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x58);
+        ((void (*)(void*, unsigned int))crt_global_delete)(loadEntry, 0x58);
     }
-    return a1;
+    return loadEntry;
 }

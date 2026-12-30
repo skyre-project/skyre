@@ -26,30 +26,31 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" unsigned char GSysFile_IsValid(void* p);  // 140e9c120
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140e6b270(char* str /* src: GUESS (medium) */, void* imageCreator /* src: GUESS (medium) */, void* pimageHeap) {
-    void* v14[3];
+    void* sysFileObj[3];
     void* path;
     void** sourceImage;
     GImage* object = 0;
     unsigned long long sysFile;
     GString_ctor_fc860(&path, str);
-    GSysFile_ctor_9bd40(v14, &path, 0x21, 0x1B6);
+    GSysFile_ctor_9bd40(sysFileObj, &path, 0x21, 0x1B6);
     if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)path & ~(uintptr_t)3) + 8), -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)path & ~(uintptr_t)3));
-    if (GSysFile_IsValid(v14)) {
-        sourceImage = (void**)(*(void* (**)(void*, void*))(*(char**)imageCreator + 8))(imageCreator, v14);
+    if (GSysFile_IsValid(sysFileObj)) {
+        sourceImage = (void**)(*(void* (**)(void*, void*))(*(char**)imageCreator + 8))(imageCreator, sysFileObj);
         if (!sourceImage) {
             sysFile = 0;
             goto L16;
         }
         if (!(*(unsigned char (**)(void*))((char*)*sourceImage + 0x50))(sourceImage)) {
             unsigned convertedImage = (*(unsigned (**)(void*))((char*)*sourceImage + 0x28))(sourceImage);
-            unsigned v9 = (*(unsigned (**)(void*))((char*)*sourceImage + 0x30))(sourceImage);
-            GImage* v10 = GImage_CreateImage(2, v9, convertedImage, pimageHeap);
-            object = v10;
-            if (!v10) goto L14;
+            unsigned imageWidth = (*(unsigned (**)(void*))((char*)*sourceImage + 0x30))(sourceImage);
+            GImage* newImage = GImage_CreateImage(2, imageWidth, convertedImage, pimageHeap);
+            object = newImage;
+            if (!newImage) goto L14;
             int index = 0;
-            if (!v10->Height) goto L14;
+            if (!newImage->Height) goto L14;
             while ((*(unsigned (**)(void*, void*))((char*)*sourceImage + 0x38))(sourceImage,
                                                                                 (char*)(void*)object->pData + (unsigned)(index * object->Pitch))) {
                 if ((unsigned)++index >= object->Height) goto L14;
@@ -64,7 +65,7 @@ extern "C" long long sub_140e6b270(char* str /* src: GUESS (medium) */, void* im
     }
     sysFile = 0;
 L16:
-    if (v14[2]) RefCountImpl_Release(v14[2]);
-    GRefCountImplCore_dtor_f3100(v14);
+    if (sysFileObj[2]) RefCountImpl_Release(sysFileObj[2]);
+    GRefCountImplCore_dtor_f3100(sysFileObj);
     return sysFile;
 }

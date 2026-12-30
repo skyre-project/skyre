@@ -77,49 +77,50 @@ extern "C" void sub_140b9dda0(char* a, char* b);
 extern "C" void hkpPhantom_removePhantomListener(char* s, void* key);  // 140b6f620
 extern "C" float crt_cosf(float x);  // 1415a98e8
 
-extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* val /* src: GUESS (medium) */, hkpCharacterProxyCinfo* a2) {
-    hkReferencedObject_AddReference(*(char**)&a2->shapePhantom);
-    char* v4 = (char*)val->shapePhantom;
-    if (v4)
-        hkReferencedObject_RemoveReference((RefObj*)v4);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* val /* src: GUESS (medium) */, hkpCharacterProxyCinfo* cinfo /* src: GUESS (medium) */) {
+    hkReferencedObject_AddReference(*(char**)&cinfo->shapePhantom);
+    char* oldShape = (char*)val->shapePhantom;
+    if (oldShape)
+        hkReferencedObject_RemoveReference((RefObj*)oldShape);
 
-    *(__m128*)&val->unk60 = *(__m128*)((unsigned char*)&a2->velocity);
-    val->dynamicFriction = *(int*)&a2->dynamicFriction;
-    val->staticFriction = *(int*)&a2->staticFriction;
-    val->keepContactTolerance = *(int*)&a2->keepContactTolerance;
-    val->extraUpStaticFriction = *(int*)&a2->extraUpStaticFriction;
-    val->extraDownStaticFriction = *(int*)&a2->extraDownStaticFriction;
-    val->keepDistance = *(int*)&a2->keepDistance;
-    val->shapePhantom = *(char**)&a2->shapePhantom;
-    val->contactAngleSensitivity = *(int*)&a2->contactAngleSensitivity;
-    val->userPlanes = *(int*)&a2->userPlanes;
-    val->maxCharacterSpeedForSolver = *(int*)&a2->maxCharacterSpeedForSolver;
-    val->characterStrength = *(int*)&a2->characterStrength;
-    val->characterMass = *(int*)&a2->characterMass;
-    val->maxSlopeCosine = crt_cosf(a2->maxSlope);
-    val->penetrationRecoverySpeed = *(int*)&a2->penetrationRecoverySpeed;
-    val->maxCastIterations = a2->maxCastIterations;
-    val->refreshManifoldInCheckSupport = *(unsigned char*)&a2->refreshManifoldInCheckSupport;
+    *(__m128*)&val->unk60 = *(__m128*)((unsigned char*)&cinfo->velocity);
+    val->dynamicFriction = *(int*)&cinfo->dynamicFriction;
+    val->staticFriction = *(int*)&cinfo->staticFriction;
+    val->keepContactTolerance = *(int*)&cinfo->keepContactTolerance;
+    val->extraUpStaticFriction = *(int*)&cinfo->extraUpStaticFriction;
+    val->extraDownStaticFriction = *(int*)&cinfo->extraDownStaticFriction;
+    val->keepDistance = *(int*)&cinfo->keepDistance;
+    val->shapePhantom = *(char**)&cinfo->shapePhantom;
+    val->contactAngleSensitivity = *(int*)&cinfo->contactAngleSensitivity;
+    val->userPlanes = *(int*)&cinfo->userPlanes;
+    val->maxCharacterSpeedForSolver = *(int*)&cinfo->maxCharacterSpeedForSolver;
+    val->characterStrength = *(int*)&cinfo->characterStrength;
+    val->characterMass = *(int*)&cinfo->characterMass;
+    val->maxSlopeCosine = crt_cosf(cinfo->maxSlope);
+    val->penetrationRecoverySpeed = *(int*)&cinfo->penetrationRecoverySpeed;
+    val->maxCastIterations = cinfo->maxCastIterations;
+    val->refreshManifoldInCheckSupport = *(unsigned char*)&cinfo->refreshManifoldInCheckSupport;
 
-    __m128 v6 = *(__m128*)((unsigned char*)&a2->up);
-    __m128 v7 = _mm_mul_ps(v6, v6);
-    __m128 t = _mm_add_ss(_mm_shuffle_ps(v7, v7, 0x55), v7);
-    __m128 v9 = _mm_shuffle_ps(v7, v7, 0xAA);
-    v9 = _mm_add_ss(v9, t);
-    __m128 v11 = _mm_shuffle_ps(v9, v9, 0);
-    __m128 r = _mm_rsqrt_ss(v11);
-    __m128 mask = _mm_cmpeq_ss(v11, _mm_setzero_ps());
+    __m128 upVec = *(__m128*)((unsigned char*)&cinfo->up);
+    __m128 upSquares = _mm_mul_ps(upVec, upVec);
+    __m128 t = _mm_add_ss(_mm_shuffle_ps(upSquares, upSquares, 0x55), upSquares);
+    __m128 upSumSq = _mm_shuffle_ps(upSquares, upSquares, 0xAA);
+    upSumSq = _mm_add_ss(upSumSq, t);
+    __m128 upSumSqSplat = _mm_shuffle_ps(upSumSq, upSumSq, 0);
+    __m128 r = _mm_rsqrt_ss(upSumSqSplat);
+    __m128 mask = _mm_cmpeq_ss(upSumSqSplat, _mm_setzero_ps());
     __m128 c05 = _mm_set_ss(0.5f);
     __m128 c3 = _mm_set_ss(3.0f);
     __m128 t1 = _mm_mul_ss(c05, r);
-    __m128 t2 = _mm_mul_ss(_mm_mul_ss(v11, r), r);
+    __m128 t2 = _mm_mul_ss(_mm_mul_ss(upSumSqSplat, r), r);
     t1 = _mm_mul_ss(t1, _mm_sub_ss(c3, t2));
-    __m128 v14 = _mm_andnot_ps(mask, t1);
-    v14 = _mm_shuffle_ps(v14, v14, 0);
-    *(__m128*)&val->unk90 = _mm_mul_ps(v14, v6);
+    __m128 invUpLen = _mm_andnot_ps(mask, t1);
+    invUpLen = _mm_shuffle_ps(invUpLen, invUpLen, 0);
+    *(__m128*)&val->unk90 = _mm_mul_ps(invUpLen, upVec);
 
     if (((Struct_140b9cef0_unk80*)val->shapePhantom)->unk10)
-        sub_140b9dda0((char*)val, (char*)((Struct_140b9cef0_a2_2*)a2)->unk10);
+        sub_140b9dda0((char*)val, (char*)((Struct_140b9cef0_a2_2*)cinfo)->unk10);
 
     *(__m128*)&val->unk70 = _mm_setzero_ps();
     if (val->unk38 > 0) {
@@ -144,10 +145,10 @@ extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* val /* src: GUESS (medium) */
     val->unk48 = 0;
     val->unk28 = 0;
 
-    hkpWorldObject* v20 = (hkpWorldObject*)val->shapePhantom;
-    if (v20->properties.size > 0) {
-        int n = v20->properties.size;
-        char* p = (char*)v20->properties.data;
+    hkpWorldObject* worldObj = (hkpWorldObject*)val->shapePhantom;
+    if (worldObj->properties.size > 0) {
+        int n = worldObj->properties.size;
+        char* p = (char*)worldObj->properties.data;
         int i = 0;
         do {
             if (*(int*)p == 0x1300)
@@ -156,5 +157,5 @@ extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* val /* src: GUESS (medium) */
             p += 16;
         } while (i < n);
     }
-    hkpWorldObject_SetProperty(v20, 0x1300, val);
+    hkpWorldObject_SetProperty(worldObj, 0x1300, val);
 }

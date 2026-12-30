@@ -115,6 +115,7 @@ __forceinline float PlaneDistance(__m128 plane, __m128 p) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
     if (self->unk1C4 != 0)
         return self->unk1C4 == 0;
@@ -182,9 +183,9 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
                 const __m128 scale = *(__m128*)((Struct_1410f67e0_self*)self)->unk120;
                 const __m128 offset = *(__m128*)((Struct_1410f67e0_self*)self)->unk100;
                 do {
-                    const __m128 p0 = VertexPos(tri[2], scale, offset);
-                    const __m128 e2 = _mm_sub_ps(VertexPos(tri[4], scale, offset), p0);
-                    const __m128 e1 = _mm_sub_ps(VertexPos(tri[3], scale, offset), p0);
+                    const __m128 triOrigin = VertexPos(tri[2], scale, offset);
+                    const __m128 e2 = _mm_sub_ps(VertexPos(tri[4], scale, offset), triOrigin);
+                    const __m128 e1 = _mm_sub_ps(VertexPos(tri[3], scale, offset), triOrigin);
                     __m128 n = Cross(e2, e1);
                     const __m128 len2 = Splat(_mm_set_ss(HSum3(_mm_mul_ps(n, n))));
                     const __m128 t = _mm_sub_ps(kVec4_Zero, len2);
@@ -196,7 +197,7 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
                     }
                     float pl[4];
                     _mm_storeu_ps(pl, n);
-                    pl[3] = -HSum3(_mm_mul_ps(n, p0));
+                    pl[3] = -HSum3(_mm_mul_ps(n, triOrigin));
                     const float dist = PlaneDistance(_mm_loadu_ps(pl), com);
                     if (!(maxDist > dist))
                         maxDist = dist;

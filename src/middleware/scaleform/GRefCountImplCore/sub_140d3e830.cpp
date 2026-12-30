@@ -121,6 +121,7 @@ __forceinline void* HeapAlloc(void* heap, unsigned size) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* memContext /* src: GUESS (medium) */) {
     (((Struct_140d3e830_a1*)self)->unk00) = (unsigned long long)vtbl_1418ef390;
     (((Struct_140d3e830_a1*)self)->unk00) = (unsigned long long)vtbl_141a2ade8;
@@ -265,12 +266,12 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     do {
         *unk2648 = 0;
         GMemoryHeap* g = GMemory_pGlobalHeap;
-        unsigned long long v10 = (unsigned long long)g->vtbl->GetAllocHeap(g, unk2648);
+        unsigned long long allocHeap = (unsigned long long)g->vtbl->GetAllocHeap(g, unk2648);
         *(unsigned long long*)((char*)unk2660 - 0x10) = 0;
         unk2648 += 0x50;
         *(unsigned long long*)((char*)unk2660 - 8) = 0;
         *(unsigned long long*)unk2660 = 0;
-        unk2660->unk08 = v10;
+        unk2660->unk08 = allocHeap;
         unk2660->unk10 = 0;
         unk2660->unk18 = 0;
         unk2660->unk20 = 0;
@@ -337,10 +338,10 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
         unk10E4 += 0x688;
     }
 
-    void* v32 = HeapAlloc(self->pHeap, 0x568);
+    void* globalMem = HeapAlloc(self->pHeap, 0x568);
     void* v33 = 0;
-    if (v32)
-        v33 = GASGlobalContext_ctor(v32, self, memContext->unk20);
+    if (globalMem)
+        v33 = GASGlobalContext_ctor(globalMem, self, memContext->unk20);
     void* globalContext = self->pGlobalContext;
     if (globalContext)
         GRefCountNTSImpl_Release(globalContext);
@@ -368,14 +369,14 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
         newListener->unk08 = 1;
         newListener->unk00 = (unsigned long long)vtbl_141a2ac20;
         newListener->unk10 = (unsigned long long)vtbl_141a2ac28;
-        unsigned long long v42 = (unsigned long long)&(unsigned long long)reloadedStateBag->unk10;
+        unsigned long long listenerBase = (unsigned long long)&(unsigned long long)reloadedStateBag->unk10;
         newListener->unk18 = 0;
         if (!reloadedStateBag)
-            v42 = 0;
+            listenerBase = 0;
         newListener->unk20 = 0;
         newListener->unk28 = 0;
         newListener->unk30 = 0;
-        newListener->unk38 = v42;
+        newListener->unk38 = listenerBase;
     }
     GFxFontManagerStates* fontManagerStates = self->pFontManagerStates;
     if (fontManagerStates)

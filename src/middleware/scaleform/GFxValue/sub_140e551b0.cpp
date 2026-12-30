@@ -54,21 +54,22 @@ struct StackObj {
 };
 }
 
-extern "C" void sub_140e551b0(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr((void**)a1, 0x1F)) {
-        GASFnCall_ThisPtrError((char*)a1, "StyleSheet", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e551b0(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x1F)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "StyleSheet", 0, 0);
         return;
     }
 
-    char* v2 = (char*)a1->ThisPtr;
-    char* v3 = v2 ? (v2 - 0x20) : nullptr;
-    if (v3 && a1->NArgs >= 1) {
-        char* v4 = GASFnCall_Arg((void**)a1, 0);
-        Struct_140e551b0_v5* v5 = (Struct_140e551b0_v5*)GASValue_ToObject(v4, (char*)a1->Env);
-        if (v5) {
-            Struct_140e551b0_ctx* ctx = (Struct_140e551b0_ctx*)a1->Env;
+    char* thisRaw = (char*)fnCall->ThisPtr;
+    char* sheetBase = thisRaw ? (thisRaw - 0x20) : nullptr;
+    if (sheetBase && fnCall->NArgs >= 1) {
+        char* argValue = GASFnCall_Arg((void**)fnCall, 0);
+        Struct_140e551b0_v5* childObject = (Struct_140e551b0_v5*)GASValue_ToObject(argValue, (char*)fnCall->Env);
+        if (childObject) {
+            Struct_140e551b0_ctx* ctx = (Struct_140e551b0_ctx*)fnCall->Env;
             Struct_140e551b0_r8_base* r8_base = (Struct_140e551b0_r8_base*)ctx->unkF0;
-            GASObject* v6 = GASEnvironment_OperatorNew_2c5e0(
+            GASObject* newObject = GASEnvironment_OperatorNew_2c5e0(
                 ctx,
                 r8_base->unk550,
                 &r8_base->unk110,
@@ -76,11 +77,11 @@ extern "C" void sub_140e551b0(GASFnCall* a1) {
                 0xFFFFFFFF);
 
             StackObj so;
-            so.ctx = (char*)a1->Env;
-            so.obj = (char*)v6;
+            so.ctx = (char*)fnCall->Env;
+            so.obj = (char*)newObject;
             so.vtbl = &off_141A3FA08;
 
-            char* target = (char*)&v5->unk20;
+            char* target = (char*)&childObject->unk20;
             (*(void (**)(char*, char*, StackObj*, uint64_t, uint64_t))(*(uint64_t*)target + 0x40))(
                 target,
                 so.ctx + 0xF0,
@@ -88,14 +89,14 @@ extern "C" void sub_140e551b0(GASFnCall* a1) {
                 0,
                 0);
 
-            GASValue_SetAsObject((char*)a1->Result, (char*)v6);
+            GASValue_SetAsObject((char*)fnCall->Result, (char*)newObject);
 
             so.vtbl = &off_141A23598;
-            if (v6) {
-                uint32_t rc = (uint32_t)(int32_t)v6->RefCount;
+            if (newObject) {
+                uint32_t rc = (uint32_t)(int32_t)newObject->RefCount;
                 if ((rc & 0x3FFFFFF) != 0) {
-                    v6->RefCount = rc - 1;
-                    GRefCountBaseGC_323_ReleaseInternal((char*)v6);
+                    newObject->RefCount = rc - 1;
+                    GRefCountBaseGC_323_ReleaseInternal((char*)newObject);
                 }
             }
         }

@@ -18,12 +18,13 @@ extern "C" char DAT_1417e16e8[];
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1401373d0(Struct_1401373d0_a1* object /* src: GUESS (low) */, void* element /* src: GUESS (medium) */) {
   try {
-    void* v5[4];
-    v5[0] = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    v5[1] = object;
-    unsigned r = BSTArrayBase_AddUninitialized((unsigned*)&object->unk10, (IAllocatorFunctor*)v5, object->unk08, 8);
+    void* allocFunctor[4];
+    allocFunctor[0] = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocFunctor[1] = object;
+    unsigned r = BSTArrayBase_AddUninitialized((unsigned*)&object->unk10, (IAllocatorFunctor*)allocFunctor, object->unk08, 8);
     if (r != 0xFFFFFFFF)
       ((void**)object->unk00)[r] = element;
     return r;

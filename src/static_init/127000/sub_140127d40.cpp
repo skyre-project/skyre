@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140127d40_a1) == 0x28, "Struct_140127d40_a1 layout")
 }
 extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
-extern "C" void sub_140127d40(Struct_140127d40_a1* a1) {
-    if (!*(char*)&a1->unk0C) {
-        a1->unk18 = 0;
-        ReleaseMenuTexture((void**)&a1->unk10);
-        a1->unk20 = 0;
+extern "C" void sub_140127d40(Struct_140127d40_a1* state /* src: GUESS (medium) */) {
+    if (!*(char*)&state->unk0C) {
+        state->unk18 = 0;
+        ReleaseMenuTexture((void**)&state->unk10);
+        state->unk20 = 0;
     }
 }

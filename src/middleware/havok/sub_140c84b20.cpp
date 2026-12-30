@@ -74,11 +74,11 @@ struct ContactPoint {
 }
 
 extern "C" void sub_140c84b20(
-    hkpCapsuleCapsuleAgent* a1,
-    __m128** a2,
-    __m128** a3,
-    hkpProcessCollisionInput* a4,
-    hkpProcessCollisionOutput* a5) {
+    hkpCapsuleCapsuleAgent* agent /* src: GUESS (medium) */,
+    __m128** bodyA /* src: GUESS (medium) */,
+    __m128** bodyB /* src: GUESS (medium) */,
+    hkpProcessCollisionInput* input /* src: GUESS (medium) */,
+    hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     Struct_140c84b20_tls* tls = (Struct_140c84b20_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c84b20_cur* cur = (Struct_140c84b20_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -92,15 +92,15 @@ extern "C" void sub_140c84b20(
     __m128 ptsA[2];
     ContactPoint contacts[3];
 
-    float tol = a4->tolerance;
+    float tol = input->tolerance;
     contacts[0].sepNormal.m128_f32[3] = tol;
     contacts[1].sepNormal.m128_f32[3] = tol;
     contacts[2].sepNormal.m128_f32[3] = tol;
 
-    __m128* shapeA = a2[0];
-    __m128* shapeB = a3[0];
+    __m128* shapeA = bodyA[0];
+    __m128* shapeB = bodyB[0];
 
-    __m128* xfA = a2[2];
+    __m128* xfA = bodyA[2];
     __m128 aCol0 = xfA[0];
     __m128 aCol1 = xfA[1];
     __m128 aCol2 = xfA[2];
@@ -116,7 +116,7 @@ extern "C" void sub_140c84b20(
                 aCol3));
     }
 
-    __m128* xfB = a3[2];
+    __m128* xfB = bodyB[2];
     __m128 bCol0 = xfB[0];
     __m128 bCol1 = xfB[1];
     __m128 bCol2 = xfB[2];
@@ -140,32 +140,32 @@ extern "C" void sub_140c84b20(
         contacts);
 
     ContactPoint* cp = contacts;
-    uint16_t* ids = &a1->contactPointId[0];
+    uint16_t* ids = &agent->contactPointId[0];
     ContactPoint* cpArg = contacts;
     intptr_t count = 3;
     do {
-        if (a4->tolerance > cp->sepNormal.m128_f32[3]) {
+        if (input->tolerance > cp->sepNormal.m128_f32[3]) {
             if (*ids == 0xFFFF) {
-                hkpContactMgr* mgr = a1->contactMgr;
+                hkpContactMgr* mgr = agent->contactMgr;
                 typedef uint16_t(__fastcall * AddFn)(void*, __m128**, __m128**, uintptr_t, uintptr_t*, uint64_t, void*);
-                uint16_t id = (*(AddFn*)(*(uintptr_t*)mgr + 0x18))(mgr, a2, a3, (uintptr_t)a4, (uintptr_t*)a5, 0, cpArg);
+                uint16_t id = (*(AddFn*)(*(uintptr_t*)mgr + 0x18))(mgr, bodyA, bodyB, (uintptr_t)input, (uintptr_t*)output, 0, cpArg);
                 *ids = id;
                 if (id == 0xFFFF) {
                     goto next_iter;
                 }
             }
-            hkpProcessCdPoint* out = a5->firstFreeContactPoint;
+            hkpProcessCdPoint* out = output->firstFreeContactPoint;
             __m128 r0 = cp->pos;
-            *(uintptr_t*)&a5->firstFreeContactPoint = (uintptr_t)out + 0x30;
+            *(uintptr_t*)&output->firstFreeContactPoint = (uintptr_t)out + 0x30;
             *(__m128*)out = r0;
             (*(__m128*)&out->contact.separatingNormal.x) = cp->sepNormal;
             out->contactPointId = *ids;
         } else {
             uint16_t id = *ids;
             if (id != 0xFFFF) {
-                hkpContactMgr* mgr = a1->contactMgr;
+                hkpContactMgr* mgr = agent->contactMgr;
                 typedef void(__fastcall * RemFn)(void*, uintptr_t, uintptr_t);
-                (*(RemFn*)(*(uintptr_t*)mgr + 0x28))(mgr, id, (uintptr_t)a5->constraintOwner);
+                (*(RemFn*)(*(uintptr_t*)mgr + 0x28))(mgr, id, (uintptr_t)output->constraintOwner);
                 *ids = 0xFFFF;
             }
         }

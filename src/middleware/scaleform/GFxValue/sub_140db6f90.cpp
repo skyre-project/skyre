@@ -79,37 +79,38 @@ extern "C" char DAT_141a34180[];
 extern "C" char DAT_141a279a8[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium) */) {
     Struct_140db6f90_self* self = fnCall;
     Struct_140db6f90_obj* obj = (Struct_140db6f90_obj*)((char* (*)(char*))(void*)&GASEnvironment_GetMovieRoot)((char*)self->unk30);
     Struct_140db6f90_v4* testStream = (Struct_140db6f90_v4*)(*(char* (**)(char*, int))(obj->unk10 + 0x18))((char*)&obj->unk10, 0x24);
     int randomText;
-    unsigned long long v8[2];
-    unsigned long long v9[12];
+    unsigned long long stringBuffer[2];
+    unsigned long long streamBuffer[12];
     if (testStream) {
         RefCountImpl_Release(testStream);
         if (testStream->unk18) {
-            GString_ctor_fc9d0(v8);
-            (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk08)(testStream, str_random, v8);
-            randomText = strtoul_a98f4((const char*)((v8[0] & 0xFFFFFFFFFFFFFFFCull) + 0xC), 0, 10);
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140db6f90_xFFFFFFFFFFFFFFFCull*)(v8[0] & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v8[0] & 0xFFFFFFFFFFFFFFFCull));
+            GString_ctor_fc9d0(stringBuffer);
+            (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk08)(testStream, str_random, stringBuffer);
+            randomText = strtoul_a98f4((const char*)((stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull) + 0xC), 0, 10);
+            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140db6f90_xFFFFFFFFFFFFFFFCull*)(stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull));
         } else {
             randomText = RandomCMWCNext();
-            BSMemStream_ctor(v9, randomText);
-            GLongFormatter_Convert(v9);
-            (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk10)(testStream, str_random, (void*)v9[5]);
-            v9[3] = (unsigned long long)vftable_GString_InitStruct;
-            sub_140d70770((void**)v9);
+            BSMemStream_ctor(streamBuffer, randomText);
+            GLongFormatter_Convert(streamBuffer);
+            (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk10)(testStream, str_random, (void*)streamBuffer[5]);
+            streamBuffer[3] = (unsigned long long)vftable_GString_InitStruct;
+            sub_140d70770((void**)streamBuffer);
         }
     } else {
         randomText = RandomCMWCNext();
     }
-    Struct_140db6f90_v6* v6 = (Struct_140db6f90_v6*)self->unk08;
+    Struct_140db6f90_v6* resultSlot = (Struct_140db6f90_v6*)self->unk08;
     unsigned char result = randomText;
-    if (v6->T >= 5u)
-        GASValue_DropRefs((unsigned char*)v6);
-    v6->unk08 = (double)(long long)(unsigned int)randomText / 4294967295.0;
-    v6->T = 3;
+    if (resultSlot->T >= 5u)
+        GASValue_DropRefs((unsigned char*)resultSlot);
+    resultSlot->unk08 = (double)(long long)(unsigned int)randomText / 4294967295.0;
+    resultSlot->T = 3;
     return (char)result;
 }

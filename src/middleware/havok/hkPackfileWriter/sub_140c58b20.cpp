@@ -25,8 +25,8 @@ extern "C" char DAT_14325b1b0[];
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
-extern "C" void* sub_140c58b20(hkPackfileWriter* a1, Options* options /* name src: FO4_PDB */ /* src: FO4_PDB */) {
-    hkPackfileWriter* s = a1;
+extern "C" void* sub_140c58b20(hkPackfileWriter* self /* src: GUESS (high) */, Options* options /* name src: FO4_PDB */ /* src: FO4_PDB */) {
+    hkPackfileWriter* s = self;
     *(unsigned int*)&s->memSizeAndFlags = 0x1ffff;
     *(void**)s = hkPackfileWriter_vftable;
     s->pendingWrites.data = 0;
@@ -70,5 +70,5 @@ extern "C" void* sub_140c58b20(hkPackfileWriter* a1, Options* options /* name sr
     hkMapBase_insert_a6a60((Map*)&s->knownObjects, hkContainerHeapAllocator_s_alloc, (unsigned long long)hkClassEnumClass, 0xFFFFFFFFFFFFFFFFULL);
     hkMapBase_insert_a6a60((Map*)&s->knownObjects, hkContainerHeapAllocator_s_alloc, (unsigned long long)hkClassMemberClass, 0xFFFFFFFFFFFFFFFFULL);
     hkMapBase_insert_a6a60((Map*)&s->knownObjects, hkContainerHeapAllocator_s_alloc, (unsigned long long)hkClassClass, 0xFFFFFFFFFFFFFFFFULL);
-    return a1;
+    return self;
 }

@@ -57,11 +57,11 @@ struct hkpReportContactMgr : public hkpDynamicsContactMgr {
     // flat union member was: const hkpReportContactMgr_vtbl* vtbl;         // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD uint64_t addContactPointImpl_140b7e580(uint64_t a2, uint64_t a3, uint64_t a4, uint64_t a5, uint64_t a6, void* a7__p); // sub_140b7e580
-    SKD_METHOD unsigned __int64 removeContactPointImpl_140b7e730(short a2, __int64 a3); // sub_140b7e730
+    SKD_METHOD uint64_t addContactPointImpl_140b7e580(uint64_t ctxA /* src: GUESS (medium) */, uint64_t ctxB /* src: GUESS (medium) */, uint64_t propsIn /* src: GUESS (medium) */, uint64_t ownerRec /* src: GUESS (medium) */, uint64_t gskCache /* src: GUESS (medium) */, void* a7__p); // sub_140b7e580
+    SKD_METHOD unsigned __int64 removeContactPointImpl_140b7e730(short cpId /* src: GUESS (medium) */, __int64 constraintOwner /* src: GUESS (medium) */); // sub_140b7e730
     SKD_METHOD unsigned long long processContactImpl_140b7e7b0(char* collidableA /* src: GUESS (medium) */, char* collidableB /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, void** input); // sub_140b7e7b0
-    SKD_METHOD int addToiImpl_140b7e8c0(void* a2, void* a3, void* a4, void* a5, float value /* src: GUESS (low) */, void* contactPoint /* src: GUESS (medium) */, void* a8, float* a9, char* out /* src: GUESS (medium) */); // sub_140b7e8c0
-    SKD_METHOD unsigned __int64 removeToiImpl_140b7e9f0(__int64 a2, __int64 a3); // sub_140b7e9f0
+    SKD_METHOD int addToiImpl_140b7e8c0(void* bodyA /* src: GUESS (medium) */, void* bodyB /* src: GUESS (medium) */, void* inputIn /* src: GUESS (medium) */, void* outputRec /* src: GUESS (medium) */, float value /* src: GUESS (low) */, void* contactPoint /* src: GUESS (medium) */, void* gskCache /* src: GUESS (medium) */, float* projVel /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */); // sub_140b7e8c0
+    SKD_METHOD unsigned __int64 removeToiImpl_140b7e9f0(__int64 constraintOwner /* src: GUESS (medium) */, __int64 propsIn /* src: GUESS (medium) */); // sub_140b7e9f0
     SKD_METHOD unsigned long long confirmToi_140b7ea80(unsigned long long* toiEvent /* src: GUESS (medium) */, float value /* src: GUESS (low) */); // sub_140b7ea80
     SKD_METHOD __int64 createContactMgr(char* collidableA /* src: GUESS (medium) */, char* collidableB /* src: GUESS (medium) */); // sub_140b7eb80
     SKD_METHOD void* Destruct_140b7ebf0(char flags);    // sub_140b7ebf0

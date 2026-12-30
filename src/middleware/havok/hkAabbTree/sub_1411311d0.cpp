@@ -17,21 +17,22 @@ static_assert(sizeof(Struct_1411311d0_a1) == 0x20, "Struct_1411311d0_a1 layout")
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_1411311d0(Struct_1411311d0_a1* a1) {
-    int v1 = a1->unk1C;
-    a1->unk18 = 0;
-    if (v1 >= 0) {
-        ((void* (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk10, 2 * ((unsigned int)v1 & 0x3FFFFFFFu));
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1411311d0(Struct_1411311d0_a1* self /* src: GUESS (medium) */) {
+    int capacity = self->unk1C;
+    self->unk18 = 0;
+    if (capacity >= 0) {
+        ((void* (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk10, 2 * ((unsigned int)capacity & 0x3FFFFFFFu));
     }
-    a1->unk10 = 0;
-    a1->unk1C = 0x80000000;
-    unsigned int r = a1->unk0C;
+    self->unk10 = 0;
+    self->unk1C = 0x80000000;
+    unsigned int r = self->unk0C;
     long long result = r;
-    a1->unk08 = 0;
+    self->unk08 = 0;
     if ((int)r >= 0) {
-        result = (long long)((void* (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk00, 0x30 * (r & 0x3FFFFFFFu));
+        result = (long long)((void* (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk00, 0x30 * (r & 0x3FFFFFFFu));
     }
-    a1->unk0C = (int)0x80000000;
-    a1->unk00 = 0;
+    self->unk0C = (int)0x80000000;
+    self->unk00 = 0;
     return result;
 }

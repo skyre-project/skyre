@@ -59,7 +59,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
-extern "C" long long BSPathingSearchAreaRestrictions_Read(char* a1, PathingStreamLoadGame* arStream);  // 141251e50
+extern "C" long long BSPathingSearchAreaRestrictions_Read(char* self, PathingStreamLoadGame* arStream);  // 141251e50
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void BSTArray_ConstructDefaultItems_bb900(void* arr, int start, unsigned int count);  // 1407bb900
 extern "C" void BSPathingAvoidNode_Read(void* elem, BSPathingStreamRead* stream);  // 1411fe7f0

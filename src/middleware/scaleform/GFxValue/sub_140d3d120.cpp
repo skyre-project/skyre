@@ -110,6 +110,7 @@ extern "C" GFxMovieRoot__InvokeAliasInfo* GFxMovieRoot_InvokeAliasInfo_ctor(char
 extern "C" long long* GFxMovieRoot_InvokeAliasInfo_assign(long long* self, long long* invokeAliasInfo);  // 140d404f0
 extern "C" void BSTHashMap_GrowIfNeeded_450b0(void* hashSet, void* allocator);  // 140d450b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: GUESS (medium) */, __int64* key /* src: GUESS (medium) */, uint64_t hashValue /* src: GUESS (medium) */) {
     BSTHashMap_GrowIfNeeded_450b0(self, pmemAddr);
     uint64_t slotIndex = *(uint64_t*)(*self + 8) & hashValue;
@@ -141,9 +142,9 @@ extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: 
         GFxMovieRoot_InvokeAliasInfo_ctor((char*)((uint64_t)entry + 0x20), (__int64*)((uint64_t)occupiedEntry + 0x20));
         Struct_140d3d120_v18* keyNode = (Struct_140d3d120_v18*)key[0];
         ++keyNode->unk10;
-        Struct_140d3d120_v19* v19 = (Struct_140d3d120_v19*)occupiedEntry->unk18;
-        if ((v19->unk10)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v19);
+        Struct_140d3d120_v19* dropNodeA = (Struct_140d3d120_v19*)occupiedEntry->unk18;
+        if ((dropNodeA->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)dropNodeA);
         occupiedEntry->unk18 = (uint64_t)keyNode;
         void* res = GFxMovieRoot_InvokeAliasInfo_assign((long long*)((uint64_t)occupiedEntry + 0x20), key + 1);
         occupiedEntry->unk10 = freeIndex;
@@ -160,9 +161,9 @@ extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: 
         *chainLink = freeIndex;
         Struct_140d3d120_v24* reloadedKeyNode = (Struct_140d3d120_v24*)key[0];
         ++reloadedKeyNode->unk10;
-        Struct_140d3d120_v25* v25 = (Struct_140d3d120_v25*)occupiedEntry->unk18;
-        if ((v25->unk10)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v25);
+        Struct_140d3d120_v25* dropNodeB = (Struct_140d3d120_v25*)occupiedEntry->unk18;
+        if ((dropNodeB->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)dropNodeB);
         occupiedEntry->unk18 = (uint64_t)reloadedKeyNode;
         void* res = GFxMovieRoot_InvokeAliasInfo_assign((long long*)((uint64_t)occupiedEntry + 0x20), key + 1);
         occupiedEntry->unk10 = 0xFFFFFFFFFFFFFFFFULL;

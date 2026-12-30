@@ -8,9 +8,9 @@ extern "C" void GWaitConditionImpl_NotifyAll(char** self);  // 140e14720
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d81740(GFxMovieDataDef__LoadTaskData* a1) {
-    GFxLoadUpdateSync* frameUpdate = a1->pFrameUpdate;
+extern "C" void sub_140d81740(GFxMovieDataDef__LoadTaskData* loadSync /* src: GUESS (high) */) {
+    GFxLoadUpdateSync* frameUpdate = loadSync->pFrameUpdate;
     GMutex_Lock((char*)&frameUpdate->Mutex);
-    GWaitConditionImpl_NotifyAll((char**)&a1->pFrameUpdate->WC);
+    GWaitConditionImpl_NotifyAll((char**)&loadSync->pFrameUpdate->WC);
     GMutex_Unlock((char*)&frameUpdate->Mutex);
 }

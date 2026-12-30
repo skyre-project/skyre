@@ -35,8 +35,9 @@ struct CsLeave {
 };
 }
 
-extern "C" void* sub_14129a080(void* a1, void** s) {
-    Struct_14129a080_d* d = (Struct_14129a080_d*)a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14129a080(void* dest /* src: GUESS (medium) */, void** s) {
+    Struct_14129a080_d* d = (Struct_14129a080_d*)dest;
     d->unk08 = s[1];
     s[1] = (void*)-1;
     void** unk10 = (void**)&d->unk10;
@@ -44,14 +45,14 @@ extern "C" void* sub_14129a080(void* a1, void** s) {
     CsLeave g = {0};
     Struct_14129a080_v5* lockedList = (Struct_14129a080_v5*)s[3];
     void* listOwner = lockedList;
-    void* v7;
+    void* lockHandle;
     if (lockedList) {
-        v7 = &lockedList->unk10;
-        ((void (*)(void*))bnet_CriticalSection_Lock)(v7);
-        g.cs = v7;
+        lockHandle = &lockedList->unk10;
+        ((void (*)(void*))bnet_CriticalSection_Lock)(lockHandle);
+        g.cs = lockHandle;
         listOwner = s[3];
     } else {
-        v7 = (void*)0x10;
+        lockHandle = (void*)0x10;
     }
     unk10[1] = listOwner;
     void* nextNode = s[2];
@@ -62,5 +63,5 @@ extern "C" void* sub_14129a080(void* a1, void** s) {
     s[4] = 0;
     s[2] = 0;
     s[3] = 0;
-    return a1;
+    return dest;
 }

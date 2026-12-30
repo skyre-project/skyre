@@ -21,9 +21,9 @@ struct Rel {
 };
 }
 
-extern "C" unsigned long long* sub_141284b30(Struct_141284b30_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_141284b30(Struct_141284b30_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Rel g;
-    unsigned long long* p = bnet_std_Functional_CopyableCallable_CopyInto_7f3c0(&g.v, (char*)&self->unk08, a3, room);
+    unsigned long long* p = bnet_std_Functional_CopyableCallable_CopyInto_7f3c0(&g.v, (char*)&self->unk08, source, room);
     *out = p[0];
     out[1] = p[1];
     p[0] = 0;

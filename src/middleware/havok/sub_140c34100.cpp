@@ -85,7 +85,7 @@ struct KeyStream;
 
 extern "C" void hkpCollidable_BoundingVolumeData_ctor(void* self);  // 140b3b520
 extern "C" char* hkpListShape_ctor_3ffa0(char* self, char* shapeArray, int numShapes, int reference);  // 140b3ffa0
-extern "C" int32_t* hkpCollectionCollectionAgent3_process_midphase(void** a1, int32_t* a2, KeyStream* a3);  // 140c32bf0
+extern "C" int32_t* hkpCollectionCollectionAgent3_process_midphase(void** agent, int32_t* keyCountOut, KeyStream* keyStream);  // 140c32bf0
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
 extern "C" uint32_t DAT_14325a8e0;
@@ -144,7 +144,7 @@ struct alignas(16) CollectorObj {
 static_assert(sizeof(CollectorObj) == 0x90, "hkpListShape on the stack");
 }
 
-extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* a1, int32_t* a2, KeyStream* a3) {
+extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* bodyPair /* src: GUESS (medium) */, int32_t* outKeys /* src: GUESS (medium) */, KeyStream* keyStream /* src: GUESS (medium) */) {
     Struct_140c34100_tls* tls = (Struct_140c34100_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34100_cur* cur = (Struct_140c34100_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -155,18 +155,18 @@ extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* a1, int32_t* a2, KeyStrea
     }
 
     QueryCtx ctx;
-    uint64_t* src0 = (uint64_t*)a1->unk00;
+    uint64_t* src0 = (uint64_t*)bodyPair->unk00;
     ctx.p0 = src0;
-    ctx.p8 = a1->unk08;
-    ctx.p10 = a1->unk10;
-    ctx.p18 = a1->unk18;
-    ctx.p20 = a1->unk20;
-    ctx.m30 = *(__m128*)&((Struct_140c34100_a0*)a1)->unk30[0];
-    ctx.m40 = *(__m128*)&((Struct_140c34100_a0*)a1)->unk40[0];
-    ctx.m50 = *(__m128*)&((Struct_140c34100_a0*)a1)->unk50[0];
-    ctx.m60 = *(__m128*)&((Struct_140c34100_a0*)a1)->unk60[0];
-    ctx.f70 = a1->unk70;
-    ctx.m80 = *(__m128*)&((Struct_140c34100_a0*)a1)->unk80[0];
+    ctx.p8 = bodyPair->unk08;
+    ctx.p10 = bodyPair->unk10;
+    ctx.p18 = bodyPair->unk18;
+    ctx.p20 = bodyPair->unk20;
+    ctx.m30 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->unk30[0];
+    ctx.m40 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->unk40[0];
+    ctx.m50 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->unk50[0];
+    ctx.m60 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->unk60[0];
+    ctx.f70 = bodyPair->unk70;
+    ctx.m80 = *(__m128*)&((Struct_140c34100_a0*)bodyPair)->unk80[0];
 
     uint64_t shapeKey = *src0;
 
@@ -190,7 +190,7 @@ extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* a1, int32_t* a2, KeyStrea
     CollectorObj collector;
     char* res = hkpListShape_ctor_3ffa0((char*)&collector, (char*)&shapeKey, 1, 0);
 
-    uint64_t* s0 = (uint64_t*)a1->unk00;
+    uint64_t* s0 = (uint64_t*)bodyPair->unk00;
     if (s0[3] == 0) {
         node.f30[0] = _mm_loadu_ps((const float*)(s0 + 6));
         node.f30[1] = _mm_loadu_ps((const float*)(s0 + 8));
@@ -204,7 +204,7 @@ extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* a1, int32_t* a2, KeyStrea
     ctx.p0 = &node;
     node.f8 = 0xFFFFFFFF;
 
-    int32_t* ret = hkpCollectionCollectionAgent3_process_midphase(&ctx.p0, a2, a3);
+    int32_t* ret = hkpCollectionCollectionAgent3_process_midphase(&ctx.p0, outKeys, keyStream);
 
     int cap = collector.arr.capAndFlags;
     if (cap >= 0) {

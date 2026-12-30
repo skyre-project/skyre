@@ -8,7 +8,7 @@ struct SrcObj;
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
-extern "C" unsigned char ModManager_InstallFromFileList(void* a1);  // 1405b3840
+extern "C" unsigned char ModManager_InstallFromFileList(void* stream);  // 1405b3840
 extern "C" void ModManager_GetDownloadPath(SrcObj* a1, void* a2, void* a3);  // 1406476e0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 

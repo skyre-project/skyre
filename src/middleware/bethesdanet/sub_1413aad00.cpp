@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1413aad00_v4) == 0xCB0, "Struct_1413aad00_v4 layout"
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char off_141B03460[];
 extern "C" char off_141B03478[];
-extern "C" void* bnet_CallbackParams_CallbackParams_CopyUpgrade(char* a1, char* a2);  // 1413a7e90
+extern "C" void* bnet_CallbackParams_CallbackParams_CopyUpgrade(char* a1, char* source);  // 1413a7e90
 extern "C" long long* bnet_OwnedPointer_assign_a89d0(long long* self, long long* other);  // 1413a89d0
 extern "C" void* bnet_DeleteObject_a6b10(void* callback);  // 1413a6b10
 
@@ -57,15 +57,16 @@ struct EmbeddedFunc {
 
 }  // namespace
 
-extern "C" void** sub_1413aad00(Struct_1413aad00_a1* a1, void** a2) {
-    Struct_1413aad00_v4* v4 = (Struct_1413aad00_v4*)g_bnet_ModDetails_dtor_pItem(0xCB0);
-    v4->unk00 = off_141B03460;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1413aad00(Struct_1413aad00_a1* source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+    Struct_1413aad00_v4* copiedFunc = (Struct_1413aad00_v4*)g_bnet_ModDetails_dtor_pItem(0xCB0);
+    copiedFunc->unk00 = off_141B03460;
 
-    EmbeddedFunc* dst = (EmbeddedFunc*)&v4->unk08;
+    EmbeddedFunc* dst = (EmbeddedFunc*)&copiedFunc->unk08;
     dst->ptr = nullptr;
     dst->del = nullptr;
 
-    EmbeddedFunc* src = (EmbeddedFunc*)&a1->unk08;
+    EmbeddedFunc* src = (EmbeddedFunc*)&source->unk08;
     if (dst != src) {
         void* p = src->ptr;
         if (p && p == src->storage) {
@@ -89,10 +90,10 @@ extern "C" void** sub_1413aad00(Struct_1413aad00_a1* a1, void** a2) {
         }
     }
 
-    bnet_CallbackParams_CallbackParams_CopyUpgrade((char*)&v4->unk78, (char*)&a1->unk78);
-    v4->unkCA8 = a1->unkCA8;
-    v4->unk00 = off_141B03478;
-    a2[0] = v4;
-    a2[1] = (void*)bnet_DeleteObject_a6b10;
-    return a2;
+    bnet_CallbackParams_CallbackParams_CopyUpgrade((char*)&copiedFunc->unk78, (char*)&source->unk78);
+    copiedFunc->unkCA8 = source->unkCA8;
+    copiedFunc->unk00 = off_141B03478;
+    out[0] = copiedFunc;
+    out[1] = (void*)bnet_DeleteObject_a6b10;
+    return out;
 }

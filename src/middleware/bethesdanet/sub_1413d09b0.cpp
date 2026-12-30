@@ -5,11 +5,11 @@
 extern "C" char* std_vector_Reallocate_d05d0(char** self, long long capacity);  // 1413d05d0
 extern "C" __declspec(noreturn) void std_vector_Xlen_d06d0();
 
-extern "C" void sub_1413d09b0(char** a1, uint64_t a2) {
-    int64_t cap = (a1[2] - a1[0]) / 0x760;
-    if (a2 > (uint64_t)cap) {
-        if (a2 > 0x22B63CBEEA4E1AULL)
+extern "C" void sub_1413d09b0(char** self /* src: GUESS (high) */, uint64_t capacity /* src: GUESS (high) */) {
+    int64_t cap = (self[2] - self[0]) / 0x760;
+    if (capacity > (uint64_t)cap) {
+        if (capacity > 0x22B63CBEEA4E1AULL)
             std_vector_Xlen_d06d0();
-        std_vector_Reallocate_d05d0(a1, (long long)a2);
+        std_vector_Reallocate_d05d0(self, (long long)capacity);
     }
 }

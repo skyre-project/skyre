@@ -27,21 +27,21 @@ extern "C" void hkAlgorithm_quickSortRecursive_50120(void** data, int lo, int hi
 extern "C" void* DAT_1420bce08;
 
 }  // namespace
-extern "C" void sub_1411467e0(hkgpMesh* a1, ArrData* a2, bool a3) {
+extern "C" void sub_1411467e0(hkgpMesh* mesh /* src: GUESS (medium) */, ArrData* facesOut /* src: GUESS (medium) */, bool resetTag /* src: GUESS (medium) */) {
     uint8_t pred = 0;  // HARMLESS: empty comparator by value (retail reads its never-written rcx home slot [rsp+30h])
-    int cap = a2->capAndFlags & 0x3FFFFFFF;
-    a2->size = 0;
-    int req = a1->unk38;
+    int cap = facesOut->capAndFlags & 0x3FFFFFFF;
+    facesOut->size = 0;
+    int req = mesh->unk38;
     if (cap < req)
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, a2, req, 8);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, facesOut, req, 8);
 
-    for (Struct_1411467e0_f* f = (Struct_1411467e0_f*)a1->unk30; f; f = (Struct_1411467e0_f*)f->unk00) {
-        if (a3)
+    for (Struct_1411467e0_f* f = (Struct_1411467e0_f*)mesh->unk30; f; f = (Struct_1411467e0_f*)f->unk00) {
+        if (resetTag)
             f->unk54 = -1;
-        a2->data[a2->size++] = f;
+        facesOut->data[facesOut->size++] = f;
     }
 
-    int count = a2->size;
+    int count = facesOut->size;
     if (count > 1)
-        hkAlgorithm_quickSortRecursive_50120(a2->data, 0, count - 1, pred);
+        hkAlgorithm_quickSortRecursive_50120(facesOut->data, 0, count - 1, pred);
 }

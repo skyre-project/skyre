@@ -29,8 +29,8 @@ extern "C" __m128 DAT_14183dd50;
 
 extern "C" bool sub_1410fb930(
     Struct_1410fb930_self* self,
-    const __m128* p0,
-    const __m128* p1,
+    const __m128* segStart /* src: GUESS (medium) */,
+    const __m128* segEnd /* src: GUESS (medium) */,
     float* t0,
     float* t1,
     float eps) {
@@ -55,9 +55,9 @@ extern "C" bool sub_1410fb930(
         hkOstream_dtor_aeed0(stream);
     }
 
-    __m128 curP0 = *p0;
+    __m128 curP0 = *segStart;
     int idx = 0;
-    __m128 curP1 = *p1;
+    __m128 curP1 = *segEnd;
     *t0 = 0.0f;
     *t1 = 1.0f;
 
@@ -124,15 +124,15 @@ extern "C" bool sub_1410fb930(
             }
 
             __m128 one = kVec4_1_copy2;
-            __m128 vP1 = *p1;
+            __m128 vP1 = *segEnd;
 
             __m128 t0_v = _mm_load_ss(t0);
             t0_v = _mm_shuffle_ps(t0_v, t0_v, 0x00);
-            curP0 = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, t0_v), *p0), _mm_mul_ps(vP1, t0_v));
+            curP0 = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, t0_v), *segStart), _mm_mul_ps(vP1, t0_v));
 
             __m128 t1_v = _mm_load_ss(t1);
             t1_v = _mm_shuffle_ps(t1_v, t1_v, 0x00);
-            curP1 = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, t1_v), *p0), _mm_mul_ps(vP1, t1_v));
+            curP1 = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, t1_v), *segStart), _mm_mul_ps(vP1, t1_v));
         }
 
         ++idx;

@@ -50,6 +50,7 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413d41d0(Struct_1413d41d0_self* self, void* arg) {
     Str s;
     s.p = 0;
@@ -69,9 +70,9 @@ extern "C" void sub_1413d41d0(Struct_1413d41d0_self* self, void* arg) {
     t.len = 0;
     t.sso[0] = 0;
     FixedString_Assign_OrWarn_d4bc0(&t, p);
-    unsigned long long v7 = self->unk219E0 + 1;
-    if (v7 <= 0xA) {
-        Struct_1413d41d0_slot* slot = (Struct_1413d41d0_slot*)((char*)&self->unk219B8 + 0x30 * v7);
+    unsigned long long slotIndex = self->unk219E0 + 1;
+    if (slotIndex <= 0xA) {
+        Struct_1413d41d0_slot* slot = (Struct_1413d41d0_slot*)((char*)&self->unk219B8 + 0x30 * slotIndex);
         slot->unk08 = 0;
         slot->unk10 = 0;
         FixedString_Append_79590(slot, t.sso, t.len);

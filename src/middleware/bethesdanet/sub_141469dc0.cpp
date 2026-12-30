@@ -28,13 +28,14 @@ struct Guard {
 }
 
 // sub_141469dc0: move-out a 16-byte pair from sub_14145de00 result, zero source, run guard cleanup
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141469dc0(Struct_141469dc0_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    Pair* v5 = (Pair*)bnet_std_Functional_ctor_5de00(&g, &self->unk08, buffer, room);
+    Pair* pairResult = (Pair*)bnet_std_Functional_ctor_5de00(&g, &self->unk08, buffer, room);
     Pair* o = (Pair*)out;
-    o->a = v5->a;
-    o->b = v5->b;
-    v5->a = 0;
-    v5->b = 0;
+    o->a = pairResult->a;
+    o->b = pairResult->b;
+    pairResult->a = 0;
+    pairResult->b = 0;
     return out;
 }

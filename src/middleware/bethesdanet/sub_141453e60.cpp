@@ -35,7 +35,7 @@ struct Struct_141453e60_a1 {
 static_assert(sizeof(Struct_141453e60_a1) == 0x38, "Struct_141453e60_a1 layout");
 }
 
-extern "C" void std_vector_dtor_73040(long long a1);  // 141473040
+extern "C" void std_vector_dtor_73040(long long self);  // 141473040
 
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -49,11 +49,11 @@ struct ScopeEH {
 };
 }
 
-extern "C" void sub_141453e60(Struct_141453e60_a1* a1) {
+extern "C" void sub_141453e60(Struct_141453e60_a1* self /* src: GUESS (high) */) {
     ScopeEH eh{nullptr};
     uint64_t i = 0;
-    if (a1->unk18 > 0) {
-        Struct_141453e60_cur* cur = (Struct_141453e60_cur*)&a1->unk30;
+    if (self->unk18 > 0) {
+        Struct_141453e60_cur* cur = (Struct_141453e60_cur*)&self->unk30;
         do {
             if (cur->unk280 != 0) {
                 cur->unk280 = 0;
@@ -70,6 +70,6 @@ extern "C" void sub_141453e60(Struct_141453e60_a1* a1) {
             }
             ++i;
             ++cur;
-        } while (i < a1->unk18);
+        } while (i < self->unk18);
     }
 }

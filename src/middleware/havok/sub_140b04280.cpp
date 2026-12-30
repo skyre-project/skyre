@@ -12,19 +12,20 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void** hkbBlenderGenerator_dtor_01690(hkbBlenderGenerator*);  // 140b01690
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140b04280(hkbPoseMatchingGenerator* self) {
-    HavokPoseMatchEntry* v4 = (HavokPoseMatchEntry*)self->poseMatchingUtility;
+    HavokPoseMatchEntry* poseEntry = (HavokPoseMatchEntry*)self->poseMatchingUtility;
     *(void**)self = hkbPoseMatchingGenerator_vftable;
-    if (v4) {
-        int v6 = v4->flags;
-        v4->poseIndex = 0;
-        if (v6 >= 0)
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(v4->data, (unsigned int)((v6 & 0x3fffffff) << 5));
-        v4->data = 0;
-        v4->flags = 0x80000000u;
+    if (poseEntry) {
+        int entryFlags = poseEntry->flags;
+        poseEntry->poseIndex = 0;
+        if (entryFlags >= 0)
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(poseEntry->data, (unsigned int)((entryFlags & 0x3fffffff) << 5));
+        poseEntry->data = 0;
+        poseEntry->flags = 0x80000000u;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        obj->blockFree(v4, 0x30);
+        obj->blockFree(poseEntry, 0x30);
     }
     return hkbBlenderGenerator_dtor_01690(self);
 }

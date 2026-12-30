@@ -23,12 +23,12 @@ static_assert(sizeof(Struct_140c601c0_buf) == 0xC, "Struct_140c601c0_buf layout"
 extern "C" void hkDataObjectDict_writeAccess(void* self, void* out, void* key, int n);  // 140c5f220
 
 struct Opaque_140c601c0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c601c0(hkDataObjectDict* a1 /* src: LE_MAP */, Opaque_140c601c0_a2* handle /* name src: FO4_PDB */, hkDataObjectImpl* value /* name src: FO4_PDB */) {
+extern "C" long long sub_140c601c0(hkDataObjectDict* self /* src: LE_MAP */, Opaque_140c601c0_a2* handle /* name src: FO4_PDB */, hkDataObjectImpl* value /* name src: FO4_PDB */) {
     if (value)
         ++value->count;
     char buf[16];
-    hkDataObjectDict_writeAccess(a1, buf, handle, 8);
-    long long result = (long long)a1->unk18;
+    hkDataObjectDict_writeAccess(self, buf, handle, 8);
+    long long result = (long long)self->unk18;
     ((Struct_140c601c0_result_el*)result)[(long long)((Struct_140c601c0_buf*)buf)->unk08].unk08 = value;
     return result;
 }

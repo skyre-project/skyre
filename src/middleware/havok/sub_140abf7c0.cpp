@@ -8,8 +8,8 @@ struct Opaque_140abf7c0_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140abf7c0(Opaque_140abf7c0_a1* self, unsigned char* key /* src: GUESS (medium) */) {
     char* index = hkCachedHashMap_findKey_bf190(self, (char*)key);
-    bool v5;
-    if (!*sub_140abf740(self, (char*)&v5, index))
+    bool validFlag;
+    if (!*sub_140abf740(self, (char*)&validFlag, index))
         return 1;
     hkMapBase_unsigned_long_long_remove_Slot(self, index);
     return 0;

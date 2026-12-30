@@ -92,7 +92,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void hkMapBase_dtor();  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
@@ -106,7 +106,7 @@ extern "C" char* hkStructureLayout_ctor(char* a, char* b);  // 140b2f450
 extern "C" void hkObjectCopier_ctor(void* self, void* layoutIn, void* layoutOut, unsigned int flags);  // 140b2fc50
 extern "C" void hkObjectCopier_dtor_2fc90(void** a);  // 140b2fc90
 extern "C" bool hkObjectCopier_copyObject(void* self, unsigned long long dataIn, void* typeIn, void* dataOut, void* typeOut, void* relocations);  // 140b2fcb0
-extern "C" void hkRelocationInfo_dtor(char* a1);  // 140b32080
+extern "C" void hkRelocationInfo_dtor(char* self);  // 140b32080
 
 extern "C" char* sub_140b2da30(
     unsigned long long dataIn /* name src: FO4_PDB */,

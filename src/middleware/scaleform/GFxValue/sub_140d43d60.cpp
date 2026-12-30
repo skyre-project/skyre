@@ -184,8 +184,8 @@ extern "C" unsigned char GFxFontManagerStates_CheckStateChange(char* self, long 
 // ActionControl 6, Log 4, FontLib 0x13, FontMap 0x15, FontProvider 0x14, Translator 3, RenderConfig 1}.
 extern "C" char DAT_141a2b130[];
 extern "C" long long Scaleform_GFx_FontManager_CleanCache(char* self);  // 140dfafd0
-extern "C" long long GFxSprite_ExecuteFrame0Events(char* a1);  // 140d5df40
-extern "C" long long GFxMovieRoot_DoActions(char* a1);  // 140d46b60
+extern "C" long long GFxSprite_ExecuteFrame0Events(char* sprite);  // 140d5df40
+extern "C" long long GFxMovieRoot_DoActions(char* movieRoot);  // 140d46b60
 extern "C" long long GFxMovieRoot_ProcessUnloadQueue(GFxMovieRoot* self);  // 140d4f680
 extern "C" void GFxMovieRoot_ProcessLoadQueue(GFxMovieRoot* self);  // 140d4ea30
 extern "C" unsigned long long GTimer_GetProfileTicks();  // 140df0ed0
@@ -196,7 +196,7 @@ extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
 extern "C" long long GArray_GASValue_2_GArrayDefaultPolicy_dtor(char* self);  // 140d3f180
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* self);  // 140cf6c80
-extern "C" long long GArrayBase_GArrayData_GFxASCharacter_Clear(unsigned long long* a1);  // 140d452f0
+extern "C" long long GArrayBase_GArrayData_GFxASCharacter_Clear(unsigned long long* dataBlock);  // 140d452f0
 extern "C" int GFxSprite_GetLoadingFrame(GFxSprite* a);  // 140d612b0
 extern "C" void GASIntervalTimer_Invoke(void* a, GFxMovieRoot* b, float c);  // 140d77130
 extern "C" void GFxASCharacter_AddToOptimizedPlayList(void* a, GFxMovieRoot* b);  // 140d310b0
@@ -225,15 +225,16 @@ typedef void (*FrameCb)(void*, int, float);
 // walk the pending-dirty list at +0x2b68 style: used by the three variants below
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchUpCount) {
-    int* v3 = (int*)&self->Flags;
-    if (*v3 & 0x100000) return 0.05f;
+    int* flagsRef = (int*)&self->Flags;
+    if (*flagsRef & 0x100000) return 0.05f;
     if (!self->MovieLevels_Size) {
         char* level0Def = (char*)self->pLevel0Def;
         if (level0Def) return 1.0f / ((float (*)(void*))VT(level0Def, 0x48))(level0Def);
         return 0.0f;
     }
-    *v3 |= 0x200;
+    *flagsRef |= 0x200;
     char* unk10 = (char*)&self->pStateBag->unk10;
     float clampedDelta = (0.0f > deltaT) ? 0.0f : deltaT;
     unsigned long long r[10];
@@ -252,13 +253,13 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
     *(unsigned long long*)&self->pFSCommandHandler = r[1];
     userEventHandler = (char*)self->pExtIntfHandler;
     if (userEventHandler) RefCountImpl_Release(userEventHandler);
-    char* v18 = (char*)r[3];
+    char* stateRec = (char*)r[3];
     *(unsigned long long*)&self->pExtIntfHandler = r[2];
     userEventHandler = (char*)self->pCachedLog;
     if (userEventHandler) RefCountImpl_Release(userEventHandler);
     *(unsigned long long*)&self->pCachedLog = r[4];
-    unsigned long long v21 = r[9];
-    if ((unsigned long long)self->pRenderConfig != v21) {
+    unsigned long long renderConfigNew = r[9];
+    if ((unsigned long long)self->pRenderConfig != renderConfigNew) {
         unsigned index = 0;
         if (self->MovieLevels_Size) {
             unsigned long long idx = 0;
@@ -267,38 +268,38 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                 ((void (*)(void*))VT(unk08, 0x180))(unk08);
                 idx = ++index;
             } while ((unsigned long long)index < self->MovieLevels_Size);
-            v21 = r[9];
+            renderConfigNew = r[9];
         }
     }
     char* renderConfig = (char*)self->pRenderConfig;
     if (renderConfig) RefCountImpl_Release(renderConfig);
-    char* v26 = (char*)r[5];
-    char* v27 = (char*)r[7];
-    char* v29 = (char*)r[8];
-    long long v31 = r[6];
-    *(unsigned long long*)&self->pRenderConfig = v21;
-    unsigned char changedProviders = GFxFontManagerStates_CheckStateChange((char*)self->pFontManagerStates, (long long)v26, v31, (long long)v27, (long long)v29);
-    if (v29) RefCountImpl_Release(v29);
-    if (v27) RefCountImpl_Release(v27);
-    if (v31) RefCountImpl_Release((void*)v31);
-    if (v26) RefCountImpl_Release(v26);
-    unsigned dirtyFlags = *v3 | 2;
-    *v3 = dirtyFlags;
+    char* fontLib = (char*)r[5];
+    char* translator = (char*)r[7];
+    char* fontTable = (char*)r[8];
+    long long fontMap = r[6];
+    *(unsigned long long*)&self->pRenderConfig = renderConfigNew;
+    unsigned char changedProviders = GFxFontManagerStates_CheckStateChange((char*)self->pFontManagerStates, (long long)fontLib, fontMap, (long long)translator, (long long)fontTable);
+    if (fontTable) RefCountImpl_Release(fontTable);
+    if (translator) RefCountImpl_Release(translator);
+    if (fontMap) RefCountImpl_Release((void*)fontMap);
+    if (fontLib) RefCountImpl_Release(fontLib);
+    unsigned dirtyFlags = *flagsRef | 2;
+    *flagsRef = dirtyFlags;
     unsigned finalFlags;
-    if (v18) {
-        unsigned verboseFlags = (*(unsigned char*)&((Struct_140d43d60_v18*)v18)->unk18 & 1) ? (dirtyFlags | 4) : (dirtyFlags & 0xFFFFFFFB);
+    if (stateRec) {
+        unsigned verboseFlags = (*(unsigned char*)&((Struct_140d43d60_v18*)stateRec)->unk18 & 1) ? (dirtyFlags | 4) : (dirtyFlags & 0xFFFFFFFB);
         self->Flags = verboseFlags;
-        unsigned actionFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)v18)->unk18 >> 1) & 1) ? (verboseFlags | 0x40) : (verboseFlags & 0xFFFFFFBF);
-        *v3 = actionFlags;
-        unsigned errorFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)v18)->unk18 >> 2) & 1) ? (actionFlags | 8) : (actionFlags & 0xFFFFFFF7);
-        *v3 = errorFlags;
-        unsigned fileNameFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)v18)->unk18 >> 4) & 1) ? (errorFlags | 0x20) : (errorFlags & 0xFFFFFFDF);
-        *v3 = fileNameFlags;
-        finalFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)v18)->unk18 >> 3) & 1) ? (fileNameFlags | 0x10) : (fileNameFlags & 0xFFFFFFEF);
+        unsigned actionFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->unk18 >> 1) & 1) ? (verboseFlags | 0x40) : (verboseFlags & 0xFFFFFFBF);
+        *flagsRef = actionFlags;
+        unsigned errorFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->unk18 >> 2) & 1) ? (actionFlags | 8) : (actionFlags & 0xFFFFFFF7);
+        *flagsRef = errorFlags;
+        unsigned fileNameFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->unk18 >> 4) & 1) ? (errorFlags | 0x20) : (errorFlags & 0xFFFFFFDF);
+        *flagsRef = fileNameFlags;
+        finalFlags = ((*(unsigned*)&((Struct_140d43d60_v18*)stateRec)->unk18 >> 3) & 1) ? (fileNameFlags | 0x10) : (fileNameFlags & 0xFFFFFFEF);
     } else {
         finalFlags = dirtyFlags & 0xFFFFFF83;
     }
-    *v3 = finalFlags;
+    *flagsRef = finalFlags;
     for (char* i = (char*)self->unk70; i != (char*)&self->RootMovieDefNodes; i = ((Struct_GFxMovieRoot_unk70*)i)->unk08) {
         if (!((Struct_GFxMovieRoot_unk70*)i)->unk28) {
             char* movieDefinition = ((Struct_GFxMovieRoot_unk70*)i)->unk18;
@@ -324,7 +325,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
         self->Flags = flags & 0xFFFFFFFD;
     } else {
         if ((flags & 0x100) != 0 && GFxSprite_GetLoadingFrame(self->pLevel0Movie)) {
-            *v3 &= ~0x100u;
+            *flagsRef &= ~0x100u;
             long long remaining = *(int*)&self->MovieLevels_Size;
             if (remaining > 0) {
                 long long position = 0x10 * remaining - 0x10;
@@ -350,9 +351,9 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
             unsigned long long* intervalTimers = (unsigned long long*)&self->IntervalTimers;
             int innerIndex = 0;
             for (unsigned long long j = 0; j < unk2630; ++j) {
-                char* v63 = ((char**)(*intervalTimers))[j];
-                if (v63 && ((Struct_140d43d60_a0*)v63)->unk68) {
-                    GASIntervalTimer_Invoke(v63, self, self->FrameTime);
+                char* timerRec = ((char**)(*intervalTimers))[j];
+                if (timerRec && ((Struct_140d43d60_a0*)timerRec)->unk68) {
+                    GASIntervalTimer_Invoke(timerRec, self, self->FrameTime);
                     unsigned long long timeLeft = ((Struct_140d43d60_a0*)(((char**)(*intervalTimers))[j]))->unk50 - self->TimeElapsed;
                     float timeLeftF = timeLeft;
                     float q = timeLeftF / 1000.0f;
@@ -423,11 +424,11 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
         bool goto146 = false;
         if (elapsed < ft) {
             float frac = elapsed / ft;
-            unsigned currentFlags = *v3;
+            unsigned currentFlags = *flagsRef;
             if (currentFlags & 0x80000) {
                 Struct_140d43d60_v88* playListHead = (Struct_140d43d60_v88*)self->pPlayListHead;
                 self->pPlayListOptHead = 0;
-                *v3 = currentFlags & 0xFFF7FFFF;
+                *flagsRef = currentFlags & 0xFFF7FFFF;
                 while (playListHead) {
                     unsigned char unk96 = playListHead->unk96;
                     playListHead->unkE8 &= ~0x80000u;
@@ -462,11 +463,11 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                 float newRemainder = isSet ? (timeRemainder - reloadedFrameTime) : (float)fmod(timeRemainder, reloadedFrameTime);
                 self->TimeRemainder = newRemainder;
                 float frac = (newRemainder < reloadedFrameTime) ? (newRemainder / reloadedFrameTime) : 0.0f;
-                unsigned currentFlags = *v3;
+                unsigned currentFlags = *flagsRef;
                 if (currentFlags & 0x80000) {
                     Struct_140d43d60_v88* playListHead = (Struct_140d43d60_v88*)self->pPlayListHead;
                     self->pPlayListOptHead = 0;
-                    *v3 = currentFlags & 0xFFF7FFFF;
+                    *flagsRef = currentFlags & 0xFFF7FFFF;
                     while (playListHead) {
                         unsigned char unk96 = playListHead->unk96;
                         playListHead->unkE8 &= ~0x80000u;
@@ -493,7 +494,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                 if (forceFrameCatchUp) self->ForceFrameCatchUp = --forceFrameCatchUp;
                 int framesLeft = frameCatchUpCount--;
                 if ((!framesLeft || self->TimeRemainder < self->FrameTime) && !forceFrameCatchUp) {
-                    *v3 |= 0x80;
+                    *flagsRef |= 0x80;
                     GASRefCountCollector_AdvanceFrame((unsigned int*)self->MemContext->ASGC, (unsigned*)&self->NumAdvancesSinceCollection, (unsigned*)((Struct_140d43d60_a1*)self)->unk34);
                     goto146 = true;
                     break;
@@ -531,7 +532,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                     ++index;
                 } while (index < self->FocusGroupsCnt);
             }
-            *v3 &= ~2u;
+            *flagsRef &= ~2u;
             unsigned long long elapsedTicks = GTimer_GetProfileTicks() - profileTicks;
             float elapsedTicksF = elapsedTicks;
             float t = frameTime - (elapsedTicksF / 1000000.0f);
@@ -540,6 +541,6 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
             result = (m < lim) ? m : lim;
         }
     }
-    if (v18) RefCountImpl_Release(v18);
+    if (stateRec) RefCountImpl_Release(stateRec);
     return result;
 }

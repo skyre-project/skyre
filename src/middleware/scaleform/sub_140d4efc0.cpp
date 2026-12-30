@@ -180,7 +180,7 @@ extern "C" void EmptyFunction_d5b70(char* a1, char* a2, unsigned a3, long long a
 extern "C" long long GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GFxMovieRoot_CheckMouseCursorType(void* self, unsigned int mouseIndex, void* topmostCharacter);  // 140d451a0
-extern "C" void GFxMovieRoot_QueueSetFocusTo(char* a1, long long a2, long long a3, unsigned controllerIdx, unsigned fmt);  // 140d4f710
+extern "C" void GFxMovieRoot_QueueSetFocusTo(char* movieRoot, long long focusTarget, long long imeOwner, unsigned controllerIdx, unsigned fmt);  // 140d4f710
 extern "C" long long GFx_GenerateMouseButtonEvents(unsigned a1, void* a2, unsigned a3);  // 140dd75b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -211,12 +211,13 @@ inline void dropWeak(void* node) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environment, Struct_140d4efc0_v5* object /* src: GUESS (low) */, unsigned* miceProceededMask) {
     Struct_140d4efc0_v5* savedObject = object;
     *miceProceededMask |= 1u << object->unk10;
     long long controllerIdx = object->unk10;
     long long stateOffset = 0x30 * controllerIdx;
-    char* v8 = (char*)&self->unk9A8 + stateOffset;
+    char* mouseState = (char*)&self->unk9A8 + stateOffset;
     unsigned char stateFlags = ((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9D4 | 0x10;
     unsigned oldButtons = *(unsigned*)&((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9C0;
     ((Struct_140d4efc0_self*)((char*)self + stateOffset))->unk9D4 = stateFlags;
@@ -246,18 +247,18 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
     Struct_140d4efc0_v19* pch = (Struct_140d4efc0_v19*)GFxMovieRoot_GetTopMostEntity((char*)self, &mousePosition.x, controllerIdx, false, 0);
     if (pch)
         ++pch->unk08;
-    GFxMouseState_SetTopmostEntity(v8, pch);
+    GFxMouseState_SetTopmostEntity(mouseState, pch);
     unsigned buttonsState = ((Struct_140d4efc0_a1_el*)self)[controllerIdx + 0x34].unk00;
     if (savedObject->unk0C) {
-        char* v22 = (*(char* (**)(char*, int))((Struct_140d4efc0_unk10*)self->unk10)->unk18)((char*)&self->unk10, 0x1b);
-        if (v22) {
-            if ((*(unsigned char (**)(char*, char*))(*(char**)v22 + 0x90))(v22, (char*)self)) {
+        char* imeHandler = (*(char* (**)(char*, int))((Struct_140d4efc0_unk10*)self->unk10)->unk18)((char*)&self->unk10, 0x1b);
+        if (imeHandler) {
+            if ((*(unsigned char (**)(char*, char*))(*(char**)imeHandler + 0x90))(imeHandler, (char*)self)) {
                 if ((savedObject->unk0F & 0xc0) != 0 || !savedObject->unk0C)
-                    EmptyFunction_d5b70(v22, (char*)self, buttonsState, (long long)pch);
+                    EmptyFunction_d5b70(imeHandler, (char*)self, buttonsState, (long long)pch);
                 else
-                    GFxIMEManager_OnMouseDown(v22, (long long)self, buttonsState, (long long)pch);
+                    GFxIMEManager_OnMouseDown(imeHandler, (long long)self, buttonsState, (long long)pch);
             }
-            RefCountImpl_Release(v22);
+            RefCountImpl_Release(imeHandler);
         }
     }
     unsigned short buttonFlags = savedObject->unk0C;
@@ -386,26 +387,26 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
     if ((savedObject->unk0F & 0xc0) == 0) {
         unsigned short releasedFlags = savedObject->unk0C;
         if (releasedFlags && (releasedFlags & 1) != 0) {
-            char* v51 = 0;
+            char* focusHolder = 0;
             long long focusSlotIndex = *(unsigned char*)(controllerIdx + (char*)&self->unk2B4C) + 0x7b;
             char* base = (char*)((Struct_140d4efc0_a1_el_2*)self)[focusSlotIndex].unk00;
-            Struct_140d4efc0_v54* v54 = (Struct_140d4efc0_v54*)*(char**)base;
-            if (v54) {
-                Struct_140d4efc0_v55* unk08 = v54->unk08;
+            Struct_140d4efc0_v54* focusSlot = (Struct_140d4efc0_v54*)*(char**)base;
+            if (focusSlot) {
+                Struct_140d4efc0_v55* unk08 = focusSlot->unk08;
                 if (unk08) {
-                    v51 = (char*)unk08;
+                    focusHolder = (char*)unk08;
                     ++unk08->unk08;
                     ++unk08->unk08;
-                    GRefCountNTSImpl_Release(v51);
+                    GRefCountNTSImpl_Release(focusHolder);
                 } else {
-                    dropWeak(v54);
+                    dropWeak(focusSlot);
                     *(long long*)base = 0;
                 }
             }
-            if ((char*)pch != v51) {
+            if ((char*)pch != focusHolder) {
                 bool call = false;
                 long long ch = 0;
-                if (v51 && (*(unsigned char (**)(char*))(*(char**)v51 + 0x1c0))(v51)) {
+                if (focusHolder && (*(unsigned char (**)(char*))(*(char**)focusHolder + 0x1c0))(focusHolder)) {
                     if (pch && (*(unsigned char (**)(long long))(*(char**)pch + 0x1c0))((long long)pch))
                         wasHandled = 0, ch = (long long)pch;
                     else
@@ -418,14 +419,14 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
                 if (call)
                     GFxMovieRoot_QueueSetFocusTo((char*)self, ch, (long long)pch, controllerIdx, 1);
             }
-            if (v51)
-                GRefCountNTSImpl_Release(v51);
+            if (focusHolder)
+                GRefCountNTSImpl_Release(focusHolder);
         }
     }
-    unsigned v57 = 1;
+    unsigned generateFlags = 1;
     if (((Struct_140d4efc0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk558 == 1)
-        v57 = 0x10;
-    long long result = GFx_GenerateMouseButtonEvents(controllerIdx, v8, v57);
+        generateFlags = 0x10;
+    long long result = GFx_GenerateMouseButtonEvents(controllerIdx, mouseState, generateFlags);
     if (pch)
         return GRefCountNTSImpl_Release(pch);
     return result;

@@ -43,36 +43,37 @@ static_assert(sizeof(Struct_140115d20_v5) == 0x28, "Struct_140115d20_v5 layout")
 }
 struct Node;
 extern "C" char* StringInternMap_CreateNode(void* a, void* b, long long** c);  // 140116010
-extern "C" Node** MapU64_InsertHint(void* a1, Node** out, Node* where, unsigned long long* key, Node* nn);  // 140116050
+extern "C" Node** MapU64_InsertHint(void* treeRoot, Node** out, Node* where, unsigned long long* key, Node* nn);  // 140116050
 extern "C" char* DAT_14369ad38;
 
-extern "C" void* sub_140115d20(void* a1, char* out /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */) {
-    Struct_140115d20_v4* v4;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140115d20(void* keyId /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */) {
+    Struct_140115d20_v4* lowerNode;
     Struct_140115d20_v5* unk08;
     void* insertPos;
-    v4 = (Struct_140115d20_v4*)g_pNode_3;
+    lowerNode = (Struct_140115d20_v4*)g_pNode_3;
     unk08 = (Struct_140115d20_v5*)((Struct_140115d20_DAT_14369ad38*)g_pNode_3)->unk08;
     if (((char*)unk08)[0x19])
         goto LABEL_10;
-    a1 = (void*)*keyPtr;
+    keyId = (void*)*keyPtr;
     do {
-        if (unk08->unk20 >= (unsigned long long)a1) {
-            v4 = (Struct_140115d20_v4*)(char*)unk08;
+        if (unk08->unk20 >= (unsigned long long)keyId) {
+            lowerNode = (Struct_140115d20_v4*)(char*)unk08;
             unk08 = (Struct_140115d20_v5*)unk08->unk00;
         } else {
             unk08 = (Struct_140115d20_v5*)unk08->unk10;
         }
     } while (!((char*)unk08)[0x19]);
-    if ((char*)v4 == g_pNode_3 || (unsigned long long)a1 < v4->unk20) {
+    if ((char*)lowerNode == g_pNode_3 || (unsigned long long)keyId < lowerNode->unk20) {
 LABEL_10:
         insertPos = keyPtr;
-        Struct_140115d20_v7* newNode = (Struct_140115d20_v7*)StringInternMap_CreateNode(a1, g_pNode_3, (long long**)&insertPos);
-        MapU64_InsertHint(a1, (Node**)&insertPos, (Node*)v4, (unsigned long long*)&newNode->unk20, (Node*)newNode);
+        Struct_140115d20_v7* newNode = (Struct_140115d20_v7*)StringInternMap_CreateNode(keyId, g_pNode_3, (long long**)&insertPos);
+        MapU64_InsertHint(keyId, (Node**)&insertPos, (Node*)lowerNode, (unsigned long long*)&newNode->unk20, (Node*)newNode);
         *(void**)out = insertPos;
         out[8] = 1;
         return out;
     } else {
-        *(char**)out = (char*)v4;
+        *(char**)out = (char*)lowerNode;
         out[8] = 0;
         return out;
     }

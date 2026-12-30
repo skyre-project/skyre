@@ -13,11 +13,11 @@ struct Struct_140ad7fa0_world {
 }
 extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 extern "C" char* hkbWorld_getListeners(void*);  // 140ad9890
-extern "C" void sub_140ad7fa0(hkbCharacter* self, hkbBehaviorGraph* p2) {
+extern "C" void sub_140ad7fa0(hkbCharacter* self, hkbBehaviorGraph* graph /* src: GUESS (high) */) {
     hkbBehaviorGraph* old = self->behaviorGraph;
-    if (p2 != 0) p2->AddReference();
+    if (graph != 0) graph->AddReference();
     if (self->behaviorGraph != 0) hkReferencedObject_RemoveReference(self->behaviorGraph);
-    self->behaviorGraph = p2;
+    self->behaviorGraph = graph;
     if (self->world != 0) {
         int i = 0;
         if (((Struct_140ad7fa0_world*)(hkbWorld_getListeners(self->world)))->unk08 > 0) {

@@ -31,6 +31,7 @@ static_assert(sizeof(Struct_140bf8090_a2) == 0x18, "Struct_140bf8090_a2 layout")
 
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140bf8090(Struct_140bf8090_a1* self, Struct_140bf8090_a2* object /* src: GUESS (low) */) {
     self->unk0C = 0x80000000u;
     self->unk00 = 0;
@@ -41,9 +42,9 @@ extern "C" __int64 sub_140bf8090(Struct_140bf8090_a1* self, Struct_140bf8090_a2*
         if (self->unk0C >= 0) {
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk00, (unsigned)((self->unk0C & 0x3fffffff) << 4));
         }
-        int v8 = 0x10 * object->unk08;
-        self->unk00 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v8);
-        self->unk0C = v8 / 0x10;
+        int allocBytes = 0x10 * object->unk08;
+        self->unk00 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
+        self->unk0C = allocBytes / 0x10;
     }
     __m128* unk00 = (__m128*)self->unk00;
     int unk08 = object->unk08;

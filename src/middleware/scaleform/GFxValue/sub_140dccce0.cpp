@@ -53,12 +53,13 @@ struct Obj;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_140dccce0(Struct_140dccce0_a1* self /* src: GUESS (medium) */, Struct_140dccce0_a2* object /* src: GUESS (low) */) {
     Struct_140dccce0_v2* unk00 = (Struct_140dccce0_v2*)object->unk00;
     ++unk00->unk10;
-    Struct_140dccce0_v5* v5 = (Struct_140dccce0_v5*)self->unk00;
-    if (--v5->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v5);
+    Struct_140dccce0_v5* previousName = (Struct_140dccce0_v5*)self->unk00;
+    if (--previousName->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)previousName);
     self->unk00 = (long long)unk00;
     Struct_140dccce0_v7* unk10 = (Struct_140dccce0_v7*)object->unk10;
     if (unk10)

@@ -20,21 +20,22 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 extern "C" void GASArrayObject_Resize(void* self, int n);  // 140d6d6a0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d6d900(Struct_140d6d900_self* self, int idx, GASValue* src) {
     long long i = idx;
-    int v11;
+    int statId;
     self->unk94 = 0;
     if (idx >= self->unk78)
         GASArrayObject_Resize(self, idx + 1);
     if (!((void**)self->unk70)[i]) {
-        v11 = 0x143;
-        unsigned char* v8 = (unsigned char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x20, &v11);
-        unsigned char* v9 = v8;
-        if (v8)
-            *v8 = 0;
+        statId = 0x143;
+        unsigned char* newElement = (unsigned char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x20, &statId);
+        unsigned char* newSlot = newElement;
+        if (newElement)
+            *newElement = 0;
         else
-            v9 = nullptr;
-        ((void**)self->unk70)[i] = v9;
+            newSlot = nullptr;
+        ((void**)self->unk70)[i] = newSlot;
     }
     GASValue_assign(((unsigned char**)self->unk70)[i], (unsigned char*)src);
 }

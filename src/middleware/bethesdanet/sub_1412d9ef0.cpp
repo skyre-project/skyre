@@ -5,7 +5,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Mods_UpdateFirstPartyEntitlementsRequest_ctor_73ff0(void* p, long long a, long long b, long long c);  // 141373ff0
 
-extern "C" long long sub_1412d9ef0(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_1412d9ef0(long long* a1, long long a2, long long callbackRef /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_Mods_UpdateFirstPartyEntitlementsRequest_ctor_73ff0(memory, *a1, a2, a3);
+    return bnet_Mods_UpdateFirstPartyEntitlementsRequest_ctor_73ff0(memory, *a1, a2, callbackRef);
 }

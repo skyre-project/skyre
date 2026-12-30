@@ -14,7 +14,7 @@ struct Struct_140951260_s {
 };
 static_assert(sizeof(Struct_140951260_s) == 0x40, "Struct_140951260_s layout");
 }
-extern "C" char sub_140951260(Struct_140951260_s* self, Opaque_140951260_a2* a2) {
+extern "C" char sub_140951260(Struct_140951260_s* self, Opaque_140951260_a2* form /* src: GUESS (medium) */) {
     Struct_140951260_s* s = self;
     unsigned n = s->unk38;
     unsigned i = 0;
@@ -25,7 +25,7 @@ extern "C" char sub_140951260(Struct_140951260_s* self, Opaque_140951260_a2* a2)
             if (idx != 0xFFFFFFFF) break;
             idx = cur;
             i++;
-            if (((void**)s->unk28)[cur] != a2)
+            if (((void**)s->unk28)[cur] != form)
                 idx = 0xFFFFFFFF;
         } while (i < n);
     }

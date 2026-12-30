@@ -9,10 +9,10 @@ struct sub_141300d00_loc {
 extern "C" void bnet_FixedVector_push_back_013c0(void* self, int* p);  // 1413013c0
 extern "C" char bnet_FixedString_Append_00740(void* self, const char* s);  // 141300740
 extern "C" char DAT_1419b6820[];
-extern "C" char sub_141300d00(bnet::JsonWriter* a1) {
+extern "C" char sub_141300d00(bnet::JsonWriter* self /* src: GUESS (medium) */) {
     sub_141300d00_loc loc;
     loc.v = 1;
     loc.c = 0;
-    bnet_FixedVector_push_back_013c0(&a1->open, &loc.v);
-    return bnet_FixedString_Append_00740(a1, DAT_1419b6820);
+    bnet_FixedVector_push_back_013c0(&self->open, &loc.v);
+    return bnet_FixedString_Append_00740(self, DAT_1419b6820);
 }

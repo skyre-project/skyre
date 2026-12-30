@@ -24,14 +24,14 @@ extern "C" void* DAT_14325a898;
 extern "C" char DAT_1420bce00[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_140abada0(hkBsdSocket* a1, unsigned int hostshort /* src: GUESS (medium) */) {
+extern "C" int sub_140abada0(hkBsdSocket* bsdSocket /* src: GUESS (medium) */, unsigned int hostshort /* src: GUESS (medium) */) {
     struct {
         unsigned short fam;
         unsigned short port;
         unsigned int z;
         char pad[8];
     } name;
-    void* v11[4];
+    void* errStream[4];
     // retail rsp+0x60..0xf0: ONE inplace string buffer {data +0, size +8, capacity|flags +0xC, inline 0x80 bytes +0x10}
     // (0x80000080 = don't-deallocate | 128). As separate locals the capacity word was constant-folded and the free of a
     // grown buffer (DAT_1420bce00 vfn +0x20, retail +0x19c..+0x1b6) was dropped; the inline bytes were one char.
@@ -41,36 +41,36 @@ extern "C" int sub_140abada0(hkBsdSocket* a1, unsigned int hostshort /* src: GUE
         int capFlags;
         char inl[0x80];
     } sb;
-    char v16[256];
+    char hostName[256];
     char buf[520];
     int optval;
 
-    if (a1->createSocket())
+    if (bsdSocket->createSocket())
         return 1;
     name.z = 0;
     name.fam = 2;
     name.port = htons_ac736(hostshort);
     optval = 1;
-    setsockopt_ac766(a1->socket, 0xFFFF, 4, (const char*)&optval, 4);
-    if (bind_ac71e(a1->socket, &name, 0x10) == -1 ||
-        listen_ac748(a1->socket, 2) == -1) {
-        a1->close();
+    setsockopt_ac766(bsdSocket->socket, 0xFFFF, 4, (const char*)&optval, 4);
+    if (bind_ac71e(bsdSocket->socket, &name, 0x10) == -1 ||
+        listen_ac748(bsdSocket->socket, 2) == -1) {
+        bsdSocket->close();
         return 1;
     } else {
         sb.capFlags = 0x80000080;
         sb.data = sb.inl;
         sb.size = 1;
         sb.inl[0] = 0;
-        gethostname_ac778(v16, 0x100);
-        hkStringBuf_assign((char*)&sb, v16);
-        hkErrStream_ctor(v11, buf, 0x200);
-        void* v7 = hkOstream_write_char_const((char*)v11, str_ListeningOnHost);
-        Struct_140aaf000* v8 = hkOstream_isOk((char*)v7, &sb);
-        void* v9 = hkOstream_write_char_const((char*)v8, str_port);
-        hkOstream_write_int((char*)v9, hostshort);
+        gethostname_ac778(hostName, 0x100);
+        hkStringBuf_assign((char*)&sb, hostName);
+        hkErrStream_ctor(errStream, buf, 0x200);
+        void* msgStream = hkOstream_write_char_const((char*)errStream, str_ListeningOnHost);
+        Struct_140aaf000* hostStream = hkOstream_isOk((char*)msgStream, &sb);
+        void* portStream = hkOstream_write_char_const((char*)hostStream, str_port);
+        hkOstream_write_int((char*)portStream, hostshort);
         void* obj = hkSingleton_hkError_s_instance;
         ((hkError*)obj)->message(0, -1, buf, str_SystemIoSocketBsdHkBsdSocketCpp, 0x198);
-        hkOstream_dtor_aeed0(v11);
+        hkOstream_dtor_aeed0(errStream);
         sb.size = 0;
         if (sb.capFlags >= 0)
             ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(sb.data, (unsigned int)(sb.capFlags & 0x3FFFFFFF));

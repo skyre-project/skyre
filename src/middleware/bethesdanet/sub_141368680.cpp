@@ -53,7 +53,7 @@ struct Cleanup {
 };
 }
 
-extern "C" void* sub_141368680(void* self, unsigned int platform /* src: GUESS (medium) */, Struct_141368680_a3* query /* src: GUESS (medium) */, const wchar_t* a4) {
+extern "C" void* sub_141368680(void* self, unsigned int platform /* src: GUESS (medium) */, Struct_141368680_a3* query /* src: GUESS (medium) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     unsigned long long urlStorage[506];
     unsigned long long cookie = security_cookie ^ (unsigned long long)(&urlStorage);
     {
@@ -62,7 +62,7 @@ extern "C" void* sub_141368680(void* self, unsigned int platform /* src: GUESS (
         if (searchCollectionUrl->unk10 == searchCollectionUrl->unk00)
             unk00 = (char*)&searchCollectionUrl->unk20;
         Cleanup g{urlStorage};
-        bnet_Mods_ListCollectionRequest_Base_ctor(self, 0xA, unk00, 0, a4, false, false);
+        bnet_Mods_ListCollectionRequest_Base_ctor(self, 0xA, unk00, 0, contentType, false, false);
     }
     *(void**)self = DAT_141af8360;
     bnet_Request_AddStandardHeaders(self);

@@ -17,16 +17,16 @@ struct PendCall {
 };
 }
 
-extern "C" void* sub_141327f30(void* object /* src: GUESS (low) */, void* a2, void** a3) {
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, a2);
-    *(void**)((char*)*a3 + 0x298) = a2;
-    *(void**)((char*)*a3 + 0x78) = ((void**)object)[1];
+extern "C" void* sub_141327f30(void* object /* src: GUESS (low) */, void* result /* src: GUESS (medium) */, void** pending /* src: GUESS (medium) */) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, result);
+    *(void**)((char*)*pending + 0x298) = result;
+    *(void**)((char*)*pending + 0x78) = ((void**)object)[1];
     {
         PendCall pc;
-        pc.obj = (long long)*a3;
-        pc.fn = (void (*)(long long))a3[1];
-        *a3 = 0;
-        a3[1] = 0;
+        pc.obj = (long long)*pending;
+        pc.fn = (void (*)(long long))pending[1];
+        *pending = 0;
+        pending[1] = 0;
         char queueStorage;
         long long* callbackQueue = bnet_GetCallbackQueue((long long*)&queueStorage);
         bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, &pc.obj);

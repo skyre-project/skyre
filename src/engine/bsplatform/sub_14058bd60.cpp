@@ -94,8 +94,8 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" void BSPlatform_BSContentDetails_GetRecords150(void* a1, void* a2);  // 1412760c0
-extern "C" void BSPlatform_BSContentDetails_GetNamePairs180(void* a1, void* a2);  // 1412766f0
+extern "C" void BSPlatform_BSContentDetails_GetRecords150(void* source, void* dest);  // 1412760c0
+extern "C" void BSPlatform_BSContentDetails_GetNamePairs180(void* source, void* dest);  // 1412766f0
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long size);  // 1415a743c
 extern "C" long long sub_1415bf470(char* self, char* form);
 extern "C" void* sub_1415bf520(void* self, void* a2);

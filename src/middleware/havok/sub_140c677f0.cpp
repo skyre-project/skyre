@@ -72,17 +72,17 @@ struct Item10 {
 }  // namespace
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" unsigned int Copier_addObjectToDo(Struct_140c66710* a1, void* a2, void* a3);  // 140c67ff0
+extern "C" unsigned int Copier_addObjectToDo(Struct_140c66710* copier, void* outRec, void* keyIn);  // 140c67ff0
 
 extern "C" void** DAT_1420bce08;
 
-extern "C" uint32_t sub_140c677f0(Struct_140c66710* a1, Struct_140c677f0_a2* a2) {
+extern "C" uint32_t sub_140c677f0(Struct_140c66710* copier /* src: GUESS (medium) */, Struct_140c677f0_a2* pending /* src: GUESS (medium) */) {
     int32_t i = 0;
-    if (a2->unk18 > 0) {
+    if (pending->unk18 > 0) {
         int64_t off = 0;
         do {
-            char* srcBase = (char*)a2->unk10;
-            Struct_140c677f0_dstObj* dstObj = (Struct_140c677f0_dstObj*)a1->unk70;
+            char* srcBase = (char*)pending->unk10;
+            Struct_140c677f0_dstObj* dstObj = (Struct_140c677f0_dstObj*)copier->unk70;
             uint32_t idx = *(uint32_t*)&((Struct_140c677f0_srcBase*)((char*)srcBase + off))->unk08;
             if (idx != 0xFFFFFFFFu) {
                 Item10 tmp;
@@ -109,16 +109,16 @@ extern "C" uint32_t sub_140c677f0(Struct_140c66710* a1, Struct_140c677f0_a2* a2)
             }
             ++i;
             off += 0x10;
-        } while (i < a2->unk18);
+        } while (i < pending->unk18);
     }
 
     int32_t j = 0;
-    if (a2->unk08 <= 0) {
+    if (pending->unk08 <= 0) {
         return 0;
     }
     int64_t off2 = 0;
     for (;;) {
-        Struct_140c677f0_elem* elem = (Struct_140c677f0_elem*)((char*)a2->unk00 + off2);
+        Struct_140c677f0_elem* elem = (Struct_140c677f0_elem*)((char*)pending->unk00 + off2);
         struct {
             uint64_t p;
             uint8_t b0;
@@ -128,12 +128,12 @@ extern "C" uint32_t sub_140c677f0(Struct_140c66710* a1, Struct_140c677f0_a2* a2)
         localKey.p = elem->unk10;
         localKey.b0 = elem->unk18;
         localKey.b1 = elem->unk19;
-        if (Copier_addObjectToDo(a1, &localKey, elem) == 1) {
+        if (Copier_addObjectToDo(copier, &localKey, elem) == 1) {
             return 1;
         }
         ++j;
         off2 += 0x20;
-        if (j >= a2->unk08) {
+        if (j >= pending->unk08) {
             return 0;
         }
     }

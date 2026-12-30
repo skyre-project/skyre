@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_140bb15e0_tlsData) == 0x60, "Struct_140bb15e0_tlsDat
 extern "C" void hkReferencedObject_AddReference(void*);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 extern "C" void hkStringBuf_ctor_ad370(void*, void*);  // 140aad370
-extern "C" int hkString_strCmp(const char* a1, const char* a2);  // 140aa58f0
+extern "C" int hkString_strCmp(const char* a1, const char* second);  // 140aa58f0
 extern "C" char* DAT_14325bb90;
 extern "C" void* DAT_1420c59e8;
 extern "C" char DAT_1420bce00[];

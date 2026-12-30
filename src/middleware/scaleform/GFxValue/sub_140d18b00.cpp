@@ -32,12 +32,13 @@ extern "C" void* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" double G_strtod(char* s, char** endp);  // 140cfc330
 extern "C" double GASNumberUtil_NaN();  // 140d0b210
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d18b00(GASFnCall* object /* src: GUESS (low) */) {
     if (object->NArgs >= 1) {
         long long ctx = (long long)object->Env;
-        char* v3 = (char*)GASFnCall_Arg((char*)object, 0);
+        char* argSlot = (char*)GASFnCall_Arg((char*)object, 0);
         Struct_140d18b00_v10* textValue;
-        GASValue_ToStringImpl(v3, (long long*)&textValue, ctx, -1, 0);
+        GASValue_ToStringImpl(argSlot, (long long*)&textValue, ctx, -1, 0);
         char* unk00 = (char*)textValue->unk00;
         char* EndPtr = 0;
         double quietNaN = G_strtod(unk00, &EndPtr);
@@ -48,8 +49,8 @@ extern "C" void sub_140d18b00(GASFnCall* object /* src: GUESS (low) */) {
             GASValue_DropRefs((unsigned char*)unk08);
         unk08->unk08 = quietNaN;
         unk08->T = 3;
-        Struct_140d18b00_v10* v7 = textValue;
-        if ((v7->unk10)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v7);
+        Struct_140d18b00_v10* textRef = textValue;
+        if ((textRef->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)textRef);
     }
 }

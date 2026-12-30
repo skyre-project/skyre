@@ -22,7 +22,7 @@ extern "C" void* DAT_143356370;
 extern "C" char DAT_141b139d0[];
 extern "C" void* bnet_Url_Url_WithFlags(void* a, const char* b, unsigned char c);  // 1413e59d0
 extern "C" void* bnet_GetCountryCode(int a);  // 141317430
-extern "C" void bnet_Legal_ListDocumentsRequest_Base_ctor(void* self, unsigned int a2, void* a3, void* a4, const wchar_t* a5, bool a6, bool a7);  // 1414241f0
+extern "C" void bnet_Legal_ListDocumentsRequest_Base_ctor(void* self, unsigned int requestId, void* argument, void* queue, const wchar_t* urlText, bool a6, bool a7);  // 1414241f0
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void sub_1413d4070();
@@ -41,23 +41,24 @@ struct TmpGuard {
 };
 }
 
-extern "C" void* sub_141424430(void** self, unsigned int a2, int country /* src: GUESS (medium) */, Struct_141424430_a4* object /* src: GUESS (low) */, const wchar_t* a5) {
-    unsigned long long v15[506];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141424430(void** self, unsigned int language /* src: GUESS (medium) */, int country /* src: GUESS (medium) */, Struct_141424430_a4* object /* src: GUESS (low) */, const wchar_t* urlText /* src: GUESS (medium) */) {
+    unsigned long long urlBuffer[506];
     {
-        TmpGuard g = {v15};
-        long long* urlWithFlags = (long long*)bnet_Url_Url_WithFlags(v15, "/legal_documents/required", 0x26);
-        char* v10 = (char*)((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(a2);
-        bnet_Url_AppendParameter(v15, "language", v10);
+        TmpGuard g = {urlBuffer};
+        long long* urlWithFlags = (long long*)bnet_Url_Url_WithFlags(urlBuffer, "/legal_documents/required", 0x26);
+        char* languageTag = (char*)((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(language);
+        bnet_Url_AppendParameter(urlBuffer, "language", languageTag);
         char* unk00 = object->unk00;
         if (object->unk10 == unk00)
             unk00 = (char*)&object->unk20;
-        bnet_Url_AppendParameter(v15, "format", unk00);
+        bnet_Url_AppendParameter(urlBuffer, "format", unk00);
         char* countryCode = (char*)bnet_GetCountryCode(country);
-        bnet_Url_AppendParameter(v15, "country", countryCode);
-        long long v13 = *urlWithFlags;
+        bnet_Url_AppendParameter(urlBuffer, "country", countryCode);
+        long long urlPath = *urlWithFlags;
         if (urlWithFlags[2] == *urlWithFlags)
-            v13 = (long long)(urlWithFlags + 4);
-        bnet_Legal_ListDocumentsRequest_Base_ctor(self, 1u, (void*)v13, nullptr, a5, false, false);
+            urlPath = (long long)(urlWithFlags + 4);
+        bnet_Legal_ListDocumentsRequest_Base_ctor(self, 1u, (void*)urlPath, nullptr, urlText, false, false);
     }
     *self = DAT_141b139d0;
     bnet_Request_AddStandardHeaders(self);

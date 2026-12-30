@@ -5,7 +5,7 @@
 #include <string.h>
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
-extern "C" char* bnet_MakeOperation_AndQueueCallback_db1b0(char* self, long long a2, long long* a3);  // 1412db1b0
+extern "C" char* bnet_MakeOperation_AndQueueCallback_db1b0(char* self, long long error, long long* a3);  // 1412db1b0
 extern "C" void* bnet_StartStreamDownload(void* a1, unsigned long long* a2, void* a3);  // 1412ef760
 extern "C" long long bnet_FixedVector_dtor_93bc0(long long* self);  // 141293bc0
 

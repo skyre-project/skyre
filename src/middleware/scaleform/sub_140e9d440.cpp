@@ -38,7 +38,8 @@ static_assert(sizeof(Struct_140e9d440_e) == 0x38, "Struct_140e9d440_e layout");
 
 extern "C" long long GHashSetBase_setRawCapacity_a2540(Struct_140e9e790* self, void* pheapAddr, unsigned long long newSize);  // 140ea2540
 
-extern "C" Struct_140e9ebb0* sub_140e9d440(Struct_140e9e790* self /* src: GUESS (medium) */, void* pheapAddr /* src: GUESS (medium) */, Struct_140e9d440_a3* a3, unsigned long long a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Struct_140e9ebb0* sub_140e9d440(Struct_140e9e790* self /* src: GUESS (medium) */, void* pheapAddr /* src: GUESS (medium) */, Struct_140e9d440_a3* entrySource /* src: GUESS (medium) */, unsigned long long hashKey /* src: GUESS (medium) */) {
     Struct_140e9ebb0* t = self->unk00;
     if (!t) {
         GHashSetBase_setRawCapacity_a2540(self, pheapAddr, 8);
@@ -48,51 +49,51 @@ extern "C" Struct_140e9ebb0* sub_140e9d440(Struct_140e9e790* self /* src: GUESS 
         if (5 * cap > 4 * mask + 4)
             GHashSetBase_setRawCapacity_a2540(self, pheapAddr, 2 * mask + 2);
     }
-    unsigned long long v10 = a4 & self->unk00->unk08;
+    unsigned long long bucket = hashKey & self->unk00->unk08;
     ++*(unsigned long long*)self->unk00;
     Struct_140e9ebb0* base = self->unk00;
-    long long v12 = ((Struct_140e9d440_base_el*)base)[v10].unk10;
-    Struct_140e9d440_e* e = (Struct_140e9d440_e*)((Struct_140e9d440_base_el*)base)[v10].unk00;
+    long long nextLink = ((Struct_140e9d440_base_el*)base)[bucket].unk10;
+    Struct_140e9d440_e* e = (Struct_140e9d440_e*)((Struct_140e9d440_base_el*)base)[bucket].unk00;
     Struct_140e9ebb0* result;
-    if (v12 == -2) {
+    if (nextLink == -2) {
         e->unk10 = -1;
-        _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)a3->unk00));
-        result = (Struct_140e9ebb0*)a3->unk08;
+        _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)entrySource->unk00));
+        result = (Struct_140e9ebb0*)entrySource->unk08;
         e->unk30 = result->unk00;
     } else {
-        unsigned long long r = v10;
+        unsigned long long r = bucket;
         do {
             r = base->unk08 & (r + 1);
         } while (((Struct_140e9d440_base_el*)base)[r].unk10 != -2);
         Struct_140e9d440_e* p = (Struct_140e9d440_e*)((Struct_140e9d440_base_el*)base)[r].unk00;
-        long long v16 = e->unk18;
-        if (v16 == (long long)v10) {
-            p->unk10 = v12;
+        long long otherBucket = e->unk18;
+        if (otherBucket == (long long)bucket) {
+            p->unk10 = nextLink;
             p->unk18 = e->unk18;
             _mm_storeu_si128((__m128i*)&p->unk20, _mm_loadu_si128((const __m128i*)&e->unk20));
             p->unk30 = e->unk30;
-            _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)a3->unk00));
-            e->unk30 = *(long long*)a3->unk08;
+            _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)entrySource->unk00));
+            e->unk30 = *(long long*)entrySource->unk08;
             e->unk10 = r;
             result = (Struct_140e9ebb0*)r;
         } else {
-            Struct_140e9ebb0* q = (Struct_140e9ebb0*)(&((Struct_140e9d440_base_el*)base)[v16].unk10);
+            Struct_140e9ebb0* q = (Struct_140e9ebb0*)(&((Struct_140e9d440_base_el*)base)[otherBucket].unk10);
             long long i = q->unk00;
-            while (i != (long long)v10) {
+            while (i != (long long)bucket) {
                 q = (Struct_140e9ebb0*)(&((Struct_140e9d440_base_el*)base)[i].unk10);
                 i = q->unk00;
             }
-            p->unk10 = v12;
+            p->unk10 = nextLink;
             p->unk18 = e->unk18;
             _mm_storeu_si128((__m128i*)&p->unk20, _mm_loadu_si128((const __m128i*)&e->unk20));
             p->unk30 = e->unk30;
             q->unk00 = (long long)r;
-            _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)a3->unk00));
-            result = (Struct_140e9ebb0*)a3->unk08;
+            _mm_storeu_si128((__m128i*)&e->unk20, _mm_loadu_si128((const __m128i*)entrySource->unk00));
+            result = (Struct_140e9ebb0*)entrySource->unk08;
             e->unk30 = result->unk00;
             e->unk10 = -1;
         }
     }
-    e->unk18 = v10;
+    e->unk18 = bucket;
     return result;
 }

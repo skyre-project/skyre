@@ -64,7 +64,7 @@ struct hkpBallAndSocketConstraintData : public hkpConstraintData {
     // ---- class methods ----
     SKD_METHOD void setBodyToNotify_140b65c70(uint8_t shift); // sub_140b65c70
     SKD_METHOD void setSolvingMethod_140b65cd0(int a2); // sub_140b65cd0
-    SKD_METHOD int setInertiaStabilizationFactor_140b65d00(float a2); // sub_140b65d00
+    SKD_METHOD int setInertiaStabilizationFactor_140b65d00(float factor /* src: GUESS (high) */); // sub_140b65d00
     SKD_METHOD void getRuntimeInfo_140b65d50(bool wantRuntime, uint32_t* infoOut); // sub_140b65d50
 };
 

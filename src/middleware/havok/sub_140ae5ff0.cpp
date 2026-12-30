@@ -18,6 +18,7 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140ae5ff0(void) {
     volatile Tmp t;
     t.vt = hkbNode_vftable;
@@ -25,7 +26,7 @@ extern "C" void** sub_140ae5ff0(void) {
     t.a = 0;
     t.b = 0x80000000u;
     t.c = 0;
-    char v1[144];
-    hkStringPtr_ctor_a77c0(v1);
+    char scratch[144];
+    hkStringPtr_ctor_a77c0(scratch);
     return (void**)hkbComputeRotationToTargetModifier_vftable;
 }

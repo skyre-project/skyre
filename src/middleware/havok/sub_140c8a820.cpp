@@ -103,6 +103,7 @@ struct Ctx {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3* input, void* mgr) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
@@ -112,38 +113,38 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     memory->unk00 = hkpTransformAgent_vftable;
 
     __m128* transform = bodyB[2];
-    Struct_140c8a820_p10* p10 = (Struct_140c8a820_p10*)transform;
+    Struct_140c8a820_p10* transformRec = (Struct_140c8a820_p10*)transform;
     Struct_140c8a820_h* h = (Struct_140c8a820_h*)*bodyB;
     Struct_140c8a820_v13* unk28 = (Struct_140c8a820_v13*)h->unk28;
     __m128* childTransform = *bodyB + 5;
 
-    V25 v25;
-    v25.m[0] = transform[0];
-    v25.m[1] = transform[1];
-    v25.m[2] = transform[2];
-    v25.m[3] = transform[3];
-    v25.m[4] = transform[4];
-    v25.m[5] = transform[5];
-    v25.m[6] = transform[6];
-    v25.m[7] = transform[7];
-    v25.m[8] = transform[8];
-    v25.m[9] = transform[9];
-    v25.f = p10->unkA0;
-    v25.s1 = p10->unkA4;
-    v25.s2 = p10->unkA6;
-    v25.s3 = p10->unkA8;
-    v25.c1 = p10->unkAA;
-    v25.c2 = p10->unkAB;
-    v25.c3 = p10->unkAC;
+    V25 childXf;
+    childXf.m[0] = transform[0];
+    childXf.m[1] = transform[1];
+    childXf.m[2] = transform[2];
+    childXf.m[3] = transform[3];
+    childXf.m[4] = transform[4];
+    childXf.m[5] = transform[5];
+    childXf.m[6] = transform[6];
+    childXf.m[7] = transform[7];
+    childXf.m[8] = transform[8];
+    childXf.m[9] = transform[9];
+    childXf.f = transformRec->unkA0;
+    childXf.s1 = transformRec->unkA4;
+    childXf.s2 = transformRec->unkA6;
+    childXf.s3 = transformRec->unkA8;
+    childXf.c1 = transformRec->unkAA;
+    childXf.c2 = transformRec->unkAB;
+    childXf.c3 = transformRec->unkAC;
 
-    hkTransform_setMul(&v25, transform, childTransform);
+    hkTransform_setMul(&childXf, transform, childTransform);
 
     Struct_140c8a820_v17* unk00 = (Struct_140c8a820_v17*)input->unk00;
     Struct_140c8a820_v18* shapeA = (Struct_140c8a820_v18*)bodyA[0];
     Ctx ctx;
     ctx.v21 = (unsigned long long)unk28;
     ctx.v22 = 0;
-    ctx.v23 = &v25;
+    ctx.v23 = &childXf;
     ctx.v24 = bodyB;
 
     char* unk6B0 = (char*)&unk00->unk6B0;

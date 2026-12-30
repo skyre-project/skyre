@@ -7,8 +7,8 @@ extern "C" char DAT_1417c8ed8[];  // api-ms-win-crt-runtime-l1-1-0.dll _invalid_
 typedef void (*sub_10000000000000188_fn)(void);
 #define sub_10000000000000188 ((sub_10000000000000188_fn) * (void**)import_invalid_parameter_noinfo_noreturn)
 
-extern "C" void sub_1412a3640(void* unusedArg /* src: GUESS (low) */, char* block /* src: GUESS (medium) */, unsigned long long a3) {
-    unsigned long long size = 0x60 * a3;
+extern "C" void sub_1412a3640(void* unusedArg /* src: GUESS (low) */, char* block /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */) {
+    unsigned long long size = 0x60 * count;
     if (size >= 0x1000) {
         size += 0x27;
         char* p = *(char**)(block - 8);

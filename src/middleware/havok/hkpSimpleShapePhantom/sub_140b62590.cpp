@@ -30,18 +30,19 @@ struct Struct_140b62590_v6_el {
 }
 typedef long long (*sub_140b62590_fn)(void*, void*, void*, void*);
 
-extern "C" long long sub_140b62590(hkpSimpleShapePhantom* a1, hkpCdPointCollector* a2 /* src: LE_MAP */, hkpCollisionInput* a3 /* src: LE_MAP */) {
-    hkpSimpleShapePhantom* self = (hkpSimpleShapePhantom*)a1;
-    char* v3 = (char*)a3;
-    if (!a3)
-        v3 = *(char**)&self->world->collisionInput;
-    char* v6 = *(char**)v3;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140b62590(hkpSimpleShapePhantom* shapePhantom /* src: GUESS (high) */, hkpCdPointCollector* pointCollector /* src: LE_MAP */, hkpCollisionInput* cdInput /* src: LE_MAP */) {
+    hkpSimpleShapePhantom* self = (hkpSimpleShapePhantom*)shapePhantom;
+    char* input = (char*)cdInput;
+    if (!cdInput)
+        input = *(char**)&self->world->collisionInput;
+    char* dispatcher = *(char**)input;
     long long result = (unsigned int)(self->collisionDetails.size - 1);
     for (long long i = (int)result; i >= 0; --i) {
-        char* v9 = ((char**)self->collisionDetails.data)[i];
-        unsigned char b = *(unsigned char*)(v6 + (long long)*(int*)&self->collidable.shape->type * 32 + ((Struct_140b62590_v9*)(*(char**)v9))->unk18 + 0x2B0);
-        sub_140b62590_fn fn = *(sub_140b62590_fn*)&((Struct_140b62590_v6_el*)((Struct_140b62590_v6_h*)v6)->unkAC0)[(long long)b].unk00[0];
-        result = fn((char*)&self->collidable, v9, v3, a2);
+        char* detail = ((char**)self->collisionDetails.data)[i];
+        unsigned char b = *(unsigned char*)(dispatcher + (long long)*(int*)&self->collidable.shape->type * 32 + ((Struct_140b62590_v9*)(*(char**)detail))->unk18 + 0x2B0);
+        sub_140b62590_fn fn = *(sub_140b62590_fn*)&((Struct_140b62590_v6_el*)((Struct_140b62590_v6_h*)dispatcher)->unkAC0)[(long long)b].unk00[0];
+        result = fn((char*)&self->collidable, detail, input, pointCollector);
     }
     return result;
 }

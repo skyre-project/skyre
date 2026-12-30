@@ -54,6 +54,7 @@ extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long c
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d1dfd0(GASExecutionContext* self) {
     Struct_140d1dfd0_v15* environment = (Struct_140d1dfd0_v15*)self->environment;
     unsigned long long unk10 = (unsigned long long)environment->unk10;
@@ -61,7 +62,7 @@ extern "C" void sub_140d1dfd0(GASExecutionContext* self) {
     if (unk10 <= environment->unk18)
         unk28 = (char*)environment->unk28;
     char buffer[48];
-    char v24[32];
+    char scratch[32];
     struct Out {
         long long p;
         Struct_140d1dfd0_v13* q;
@@ -72,20 +73,20 @@ extern "C" void sub_140d1dfd0(GASExecutionContext* self) {
         GASValue_ToFunction(unk28, (long long*)&s, (long long)environment);
         Struct_140d1dfd0_v5* object = (Struct_140d1dfd0_v5*)s.p;
         if (object) {
-            long long v7 = GASValue_ToObjectInterface((char*)unk10, (long long)self->environment);
+            long long targetIface = GASValue_ToObjectInterface((char*)unk10, (long long)self->environment);
             object = (Struct_140d1dfd0_v5*)s.p;
-            if (v7) {
+            if (targetIface) {
                 GASEnvironment* unk00 = (GASEnvironment*)self->environment;
-                v24[0] = 0;
+                scratch[0] = 0;
                 if ((*(unsigned char (**)(void*, long long, long long, char*))(((Struct_140d1dfd0_p*)s.p)->unk20 + 0x58))(
-                        (char*)(s.p + 0x20), (long long)&*(long long*)&unk00->StringContext_pContext, (long long)(*(int64_t*)&unk00->StringContext_pContext) + 0x278, v24)) {
-                    long long targetObject = GASValue_ToObject(v24, (long long*)self->environment);
-                    if ((*(unsigned char (**)(void*, long long, long long, unsigned char))(*(char**)v7 + 0x90))(
-                            (void*)v7, (long long)self->environment, targetObject, 1)) {
-                        GASValue_SetAsObjectInterface(buffer, (char*)v7);
+                        (char*)(s.p + 0x20), (long long)&*(long long*)&unk00->StringContext_pContext, (long long)(*(int64_t*)&unk00->StringContext_pContext) + 0x278, scratch)) {
+                    long long targetObject = GASValue_ToObject(scratch, (long long*)self->environment);
+                    if ((*(unsigned char (**)(void*, long long, long long, unsigned char))(*(char**)targetIface + 0x90))(
+                            (void*)targetIface, (long long)self->environment, targetObject, 1)) {
+                        GASValue_SetAsObjectInterface(buffer, (char*)targetIface);
                     }
                 }
-                GASValue_dtor(v24);
+                GASValue_dtor(scratch);
                 object = (Struct_140d1dfd0_v5*)s.p;
             }
         }
@@ -110,30 +111,30 @@ extern "C" void sub_140d1dfd0(GASExecutionContext* self) {
             }
         }
     }
-    GASEnvironment* v15 = (GASEnvironment*)self->environment;
-    char* v16 = (char*)(*(void**)&v15->Stack);
-    if ((unsigned long long)(v16 - 0x40) >= (unsigned long long)v15->Stack_pPageStart) {
-        GASValue_dtor(v16);
-        *(long long*)&v15->Stack -= 0x20;
-        GASValue_dtor((char*)(*(void**)&v15->Stack));
-        *(long long*)&v15->Stack -= 0x20;
+    GASEnvironment* envState = (GASEnvironment*)self->environment;
+    char* topSlot = (char*)(*(void**)&envState->Stack);
+    if ((unsigned long long)(topSlot - 0x40) >= (unsigned long long)envState->Stack_pPageStart) {
+        GASValue_dtor(topSlot);
+        *(long long*)&envState->Stack -= 0x20;
+        GASValue_dtor((char*)(*(void**)&envState->Stack));
+        *(long long*)&envState->Stack -= 0x20;
     } else {
         int remaining = 2;
         do {
-            GASValue_dtor((char*)(*(void**)&v15->Stack));
-            *(long long*)&v15->Stack -= 0x20;
-            if ((unsigned long long)(*(void**)&v15->Stack) < (unsigned long long)v15->Stack_pPageStart)
-                GASPagedStack_GASValue_32_PopPage((long long*)&v15->Stack);
+            GASValue_dtor((char*)(*(void**)&envState->Stack));
+            *(long long*)&envState->Stack -= 0x20;
+            if ((unsigned long long)(*(void**)&envState->Stack) < (unsigned long long)envState->Stack_pPageStart)
+                GASPagedStack_GASValue_32_PopPage((long long*)&envState->Stack);
             --remaining;
         } while (remaining);
     }
     GASEnvironment* currentEnvironment = (GASEnvironment*)self->environment;
     *(long long*)&currentEnvironment->Stack += 0x20;
-    unsigned long long v19 = (unsigned long long)(*(void**)&currentEnvironment->Stack);
-    if (v19 >= (unsigned long long)(*(void**)&currentEnvironment->Stack_pPageEnd)) {
+    unsigned long long pushSlot = (unsigned long long)(*(void**)&currentEnvironment->Stack);
+    if (pushSlot >= (unsigned long long)(*(void**)&currentEnvironment->Stack_pPageEnd)) {
         GASPagedStack_GASValue_32_PushPage((long long*)&currentEnvironment->Stack);
-        v19 = (unsigned long long)(*(void**)&currentEnvironment->Stack);
+        pushSlot = (unsigned long long)(*(void**)&currentEnvironment->Stack);
     }
-    GASValue_ctor_0b700((char*)v19, buffer);
+    GASValue_ctor_0b700((char*)pushSlot, buffer);
     GASValue_dtor(buffer);
 }

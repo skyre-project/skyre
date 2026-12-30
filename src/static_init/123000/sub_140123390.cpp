@@ -2,6 +2,6 @@
 // sub_140123390: forwards (*a1)(*a2, *a3, a4, *a5) as a tail call.
 typedef long long (*FnThunk140123390)(unsigned long long, unsigned int, long long, unsigned int);
 
-extern "C" long long sub_140123390(void** a1, unsigned long long* a2, unsigned int* a3, long long a4, unsigned int* a5) {
-    return ((FnThunk140123390)(*a1))(*a2, *a3, a4, *a5);
+extern "C" long long sub_140123390(void** callTarget /* src: GUESS (low) */, unsigned long long* a2, unsigned int* a3, long long a4, unsigned int* a5) {
+    return ((FnThunk140123390)(*callTarget))(*a2, *a3, a4, *a5);
 }

@@ -13,25 +13,26 @@ static_assert(sizeof(Struct_14125d5d0_a1) == 0x1E0, "Struct_14125d5d0_a1 layout"
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
-extern "C" void sub_14125d5d0(Struct_14125d5d0_a1* a1, int a2) {
-    unsigned int n = a1->unk1D8;
-    int* v4 = n ? (int*)a1->unk1C8 : 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14125d5d0(Struct_14125d5d0_a1* self /* src: GUESS (medium) */, int removeKey /* src: GUESS (medium) */) {
+    unsigned int n = self->unk1D8;
+    int* cursor = n ? (int*)self->unk1C8 : 0;
     for (;;) {
-        int* end = n ? (int*)a1->unk1C8 + n : 0;
-        if (v4 == end)
+        int* end = n ? (int*)self->unk1C8 + n : 0;
+        if (cursor == end)
             break;
-        if (*v4 == a2) {
-            char* begin = (char*)a1->unk1C8;
-            int idx = ((char*)v4 - begin) >> 2;
+        if (*cursor == removeKey) {
+            char* begin = (char*)self->unk1C8;
+            int idx = ((char*)cursor - begin) >> 2;
             if (n == 1) {
                 if (begin)
-                    a1->unk1D8 = 0;
+                    self->unk1D8 = 0;
             } else {
-                BSTArrayBase_MoveItems(&a1->unk1D8, begin, idx, idx + 1, (int)n - idx - 1, 4);
-                --*(int*)&a1->unk1D8;
+                BSTArrayBase_MoveItems(&self->unk1D8, begin, idx, idx + 1, (int)n - idx - 1, 4);
+                --*(int*)&self->unk1D8;
             }
             return;
         }
-        ++v4;
+        ++cursor;
     }
 }

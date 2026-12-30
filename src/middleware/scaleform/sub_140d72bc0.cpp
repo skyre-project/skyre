@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140d72bc0_v3) == 0x10, "Struct_140d72bc0_v3 layout")
 }
 extern "C" void GMsgFormat_Evaluate(void* self, unsigned long long idx);  // 140d71780
 extern "C" __int64 GString_AssignString_fe010(__int64* handle, char* a2, __int64 size);  // 140cfe010
-extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long p3);  // 140cfdf30
+extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long byteCount);  // 140cfdf30
 extern "C" void GStringBuffer_Reserve(char* self, unsigned long long size);  // 140cff2e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)

@@ -64,11 +64,11 @@ static_assert(sizeof(Struct_140d1bf40_v9) == 0x10, "Struct_140d1bf40_v9 layout")
 }
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
 
-extern "C" unsigned long long sub_140d1bf40(unsigned long long* table /* src: GUESS (low) */, unsigned long long* a2) {
+extern "C" unsigned long long sub_140d1bf40(unsigned long long* table /* src: GUESS (low) */, unsigned long long* keyRef /* src: GUESS (high) */) {
     Struct_140d1bf40_v2* hashTable = (Struct_140d1bf40_v2*)*table;
     if (!hashTable) return 0xFFFFFFFFFFFFFFFFull;
     unsigned long long unk08 = hashTable->unk08;
-    unsigned long long homeSlot = (unsigned long long)((Struct_140d1bf40_a2*)(*(unsigned long long*)*a2))->unk14 & unk08;
+    unsigned long long homeSlot = (unsigned long long)((Struct_140d1bf40_a2*)(*(unsigned long long*)*keyRef))->unk14 & unk08;
     unsigned long long unk00 = homeSlot;
     Struct_140d1bf40_v9* entry = (Struct_140d1bf40_v9*)&((Struct_140d1bf40_unk10_el*)(&hashTable->unk10))[homeSlot];
     if (entry->unk00 == 0xFFFFFFFFFFFFFFFEull ||
@@ -77,7 +77,7 @@ extern "C" unsigned long long sub_140d1bf40(unsigned long long* table /* src: GU
     for (;;) {
         Struct_140d1bf40_v10* entryKey = (Struct_140d1bf40_v10*)entry->unk08;
         if ((hashTable->unk08 & (unsigned long long)entryKey->unk14) == homeSlot) {
-            unsigned long long searchKey = *a2;
+            unsigned long long searchKey = *keyRef;
             if (entryKey->unk08 == 0) {
                 GASString_ResolveLowercase_Impl((unsigned long long*)entry->unk08);
                 entryKey = (Struct_140d1bf40_v10*)entry->unk08;

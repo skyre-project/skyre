@@ -4,17 +4,17 @@
 typedef void (*sub_1412ac090_F1)(void*);
 typedef void* (*sub_1412ac090_F2)(void*);
 
-extern "C" void* sub_1412ac090(Struct_1412817b0* a1) {
+extern "C" void* sub_1412ac090(Struct_1412817b0* block /* src: GUESS (medium) */) {
     try {
-        sub_1412ac090_F1 f = *(sub_1412ac090_F1*)&a1->unk88;
+        sub_1412ac090_F1 f = *(sub_1412ac090_F1*)&block->unk88;
         if (f)
-            f(a1->unk80);
-        a1->unk80 = 0;
-        sub_1412ac090_F2 g = *(sub_1412ac090_F2*)&a1->unk10;
+            f(block->unk80);
+        block->unk80 = 0;
+        sub_1412ac090_F2 g = *(sub_1412ac090_F2*)&block->unk10;
         void* r = 0;
         if (g)
-            r = g(a1->unk08);
-        a1->unk08 = 0;
+            r = g(block->unk08);
+        block->unk08 = 0;
         return r;
     } catch (...) {
         throw;

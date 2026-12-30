@@ -3,11 +3,12 @@
 #include "types/Struct_141281810.h"
 typedef void* (*FnP)(void*);
 typedef void (*FnV)(void*);
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412a1660(Struct_141281810* self) {
     try {
-        FnV v2 = *(FnV*)&self->unk88;
-        if (v2)
-            v2(self->unk80);
+        FnV savedFn = *(FnV*)&self->unk88;
+        if (savedFn)
+            savedFn(self->unk80);
         self->unk80 = 0;
         void* r = self->unk10;
         if (r)

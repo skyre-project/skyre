@@ -101,7 +101,8 @@ static_assert(sizeof(Struct_140d06040_v4) == 0x38, "Struct_140d06040_v4 layout")
 
 extern "C" void GHashSetBase_setRawCapacity_08720(long long* t, void* arg, unsigned long long n);  // 140d08720
 
-extern "C" void sub_140d06040(long long* self, void* a2, __m128i* key /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d06040(long long* self, void* tableArg /* src: GUESS (medium) */, __m128i* key /* src: GUESS (medium) */) {
     Struct_140d06040_v4* resourceNode = (Struct_140d06040_v4*)*((void***)key + 1);
     unsigned long long keyHash = 0;
     void* heldKey[2];  // one {ptr, arg} pair at rsp+0x20 (retail reads v11[1] through &v31)
@@ -154,17 +155,17 @@ extern "C" void sub_140d06040(long long* self, void* a2, __m128i* key /* src: GU
     }
 
     Struct_140d06040_v14* tableData = (Struct_140d06040_v14*)*self;
-    unsigned long long v15;
+    unsigned long long newCapacity;
     if (tableData) {
         unsigned long long sizeMask = tableData->unk08;
         if (5 * tableData->unk00 <= 4 * sizeMask + 4) {
             goto place;
         }
-        v15 = 2 * sizeMask + 2;
+        newCapacity = 2 * sizeMask + 2;
     } else {
-        v15 = 8;
+        newCapacity = 8;
     }
-    GHashSetBase_setRawCapacity_08720(self, a2, v15);
+    GHashSetBase_setRawCapacity_08720(self, tableArg, newCapacity);
 
 place:
     unsigned long long hashMask = ((Struct_140d06040_self*)(*self))->unk08;
@@ -175,9 +176,9 @@ place:
     long long unk10 = unk00->unk10;
     if (unk10 == -2) {
         unk00->unk10 = -1;
-        __m128i v23 = _mm_loadu_si128(key);
+        __m128i keyCopy = _mm_loadu_si128(key);
         unk00->unk18 = slotIndex;
-        _mm_storeu_si128((__m128i*)&unk00->unk20, v23);
+        _mm_storeu_si128((__m128i*)&unk00->unk20, keyCopy);
         return;
     }
 
@@ -192,10 +193,10 @@ place:
         freeEntry->unk10 = unk10;
         freeEntry->unk18 = unk00->unk18;
         _mm_storeu_si128((__m128i*)&freeEntry->unk20, _mm_loadu_si128((const __m128i*)&unk00->unk20));
-        __m128i v27 = _mm_loadu_si128(key);
+        __m128i replacedKey = _mm_loadu_si128(key);
         unk00->unk10 = freeIndex;
         unk00->unk18 = slotIndex;
-        _mm_storeu_si128((__m128i*)&unk00->unk20, v27);
+        _mm_storeu_si128((__m128i*)&unk00->unk20, replacedKey);
     } else {
         unsigned long long* chainLink = (unsigned long long*)(&((Struct_140d06040_v19_el*)saved)[unk18].unk10);
         for (unsigned long long i = *chainLink; i != slotIndex; i = *chainLink) {
@@ -205,9 +206,9 @@ place:
         freeEntry->unk18 = unk00->unk18;
         _mm_storeu_si128((__m128i*)&freeEntry->unk20, _mm_loadu_si128((const __m128i*)&unk00->unk20));
         *chainLink = freeIndex;
-        __m128i v30 = _mm_loadu_si128(key);
+        __m128i chainedKey = _mm_loadu_si128(key);
         unk00->unk10 = -1;
         unk00->unk18 = slotIndex;
-        _mm_storeu_si128((__m128i*)&unk00->unk20, v30);
+        _mm_storeu_si128((__m128i*)&unk00->unk20, chainedKey);
     }
 }

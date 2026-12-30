@@ -3,7 +3,7 @@
 extern "C" void bnet_SharedState_Lock_67130(void* self, void* out);  // 141467130
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 
-extern "C" bool sub_141468bd0(void* a1) {
+extern "C" bool sub_141468bd0(void* state /* src: GUESS (medium) */) {
     struct Out {
         char* obj;
         char* cs;
@@ -11,7 +11,7 @@ extern "C" bool sub_141468bd0(void* a1) {
     Out o;
     bool r;
     try {
-        bnet_SharedState_Lock_67130(a1, &o);
+        bnet_SharedState_Lock_67130(state, &o);
         if (!o.obj) {
             r = true;
         } else if ((*(unsigned char (**)(void*))(*(char**)o.obj + 0x28))(o.obj)) {

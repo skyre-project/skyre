@@ -10,9 +10,9 @@ extern "C" void std_Destroy_range_0xAC78(char* a, char* b, char* c);  // 1413f42
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" char* sub_141403290(long long* allocator /* src: GUESS (medium) */, long long a2) {
+extern "C" char* sub_141403290(long long* allocator /* src: GUESS (medium) */, long long capacity /* src: GUESS (medium) */) {
     long long usedCount = (allocator[1] - allocator[0]) / 0xAC78;
-    long long byteCount = 0xAC78 * a2;
+    long long byteCount = 0xAC78 * capacity;
     char* newBuffer = ((char* (*)(long long))g_bnet_ModDetails_dtor_pItem)(byteCount);
     char* newBegin = newBuffer;
     try {

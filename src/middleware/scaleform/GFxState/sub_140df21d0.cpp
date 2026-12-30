@@ -3,9 +3,9 @@
 #include "types/GMemoryHeap.h"
 #include "types/GFxMeshCache.h"
 
-extern "C" void* sub_140df21d0(GFxMeshCache* a1, void* a2) {
-    a1->MemLimit = a2;
-    a1->LimHandler_CachePtr = a1;
-    a1->pHeap->vtbl->SetLimitHandler(a1->pHeap, &a1->LimHandler);
-    return ((void* (*)(void*, void*))a1->pHeap->vtbl->SetLimit)(a1->pHeap, a1->MemLimit);
+extern "C" void* sub_140df21d0(GFxMeshCache* cache /* src: GUESS (high) */, void* limit /* src: GUESS (high) */) {
+    cache->MemLimit = limit;
+    cache->LimHandler_CachePtr = cache;
+    cache->pHeap->vtbl->SetLimitHandler(cache->pHeap, &cache->LimHandler);
+    return ((void* (*)(void*, void*))cache->pHeap->vtbl->SetLimit)(cache->pHeap, cache->MemLimit);
 }

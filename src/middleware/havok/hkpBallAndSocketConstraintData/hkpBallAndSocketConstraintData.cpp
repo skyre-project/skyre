@@ -26,14 +26,14 @@ void hkpBallAndSocketConstraintData::setSolvingMethod_140b65cd0(int a2) {
 }
 
 // sub_140b65d00  name: hkpBallAndSocketConstraintData::setInertiaStabilizationFactor  // src: LE_MAP (?setInertiaStabilizationFactor@hkpBallAndSocketConstraintData@@UAE?AW4hkResult@@M@Z, matched by vtable slot 0x7 of hkpBallAndSocketConstraintData)
-// sub_140b65d00: clamps float a2 to [0.0f, 1.0f], stores at a1 + 0x6C, and returns 0.
-int hkpBallAndSocketConstraintData::setInertiaStabilizationFactor_140b65d00(float a2) {
+// sub_140b65d00: clamps float factor to [0.0f, 1.0f], stores at a1 + 0x6C, and returns 0.
+int hkpBallAndSocketConstraintData::setInertiaStabilizationFactor_140b65d00(float factor /* src: GUESS (high) */) {
     SKD_FN(140b65d00);
-    if (a2 < 0.0f) {
+    if (factor < 0.0f) {
         this->atoms.ballSocket.inertiaStabilizationFactor = 0.0f;
         return 0;
     }
-    this->atoms.ballSocket.inertiaStabilizationFactor = a2 >= 1.0f ? 1.0f : a2;
+    this->atoms.ballSocket.inertiaStabilizationFactor = factor >= 1.0f ? 1.0f : factor;
     return 0;
 }
 

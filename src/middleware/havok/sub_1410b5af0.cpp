@@ -57,7 +57,8 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_1410b5af0(hkBallAndSocketConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, Struct_1410b5af0_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410b5af0(hkBallAndSocketConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, Struct_1410b5af0_a3* cloneOpts /* src: GUESS (medium) */) {
     Struct_1410b5af0_v4* socketConstraintData = (Struct_1410b5af0_v4*)oldData;
     unsigned int idx = g_tls_index;
     char* tls = ((char**)__readgsqword(0x58))[idx];
@@ -70,14 +71,14 @@ extern "C" void sub_1410b5af0(hkBallAndSocketConstraintCinfo* self /* src: GUESS
         p->memSizeAndFlags = 0x70;
         socketConstraintData = (Struct_1410b5af0_v4*)hkpBallAndSocketConstraintData_ctor((char*)p);
     }
-    __m128 v11 = _mm_loadu_ps((float*)&unk08->unk30);
-    _mm_storeu_ps((float*)&socketConstraintData->unk30, v11);
+    __m128 srcVec = _mm_loadu_ps((float*)&unk08->unk30);
+    _mm_storeu_ps((float*)&socketConstraintData->unk30, srcVec);
     _mm_storeu_ps((float*)&socketConstraintData->unk40, _mm_loadu_ps((float*)&unk08->unk40));
-    __m128 scale = _mm_set_ss(a3->unk68);
+    __m128 scale = _mm_set_ss(cloneOpts->unk68);
     if (_mm_cvtss_f32(scale) != 1.0f) {
         __m128 scaleVector = _mm_shuffle_ps(scale, scale, 0);
-        _mm_storeu_ps((float*)&socketConstraintData->unk30, _mm_mul_ps(scaleVector, v11));
+        _mm_storeu_ps((float*)&socketConstraintData->unk30, _mm_mul_ps(scaleVector, srcVec));
         _mm_storeu_ps((float*)&socketConstraintData->unk40, _mm_mul_ps(_mm_loadu_ps((float*)&socketConstraintData->unk40), scaleVector));
     }
-    hkConstraintCinfo_CloneData(self, socketConstraintData, a3);
+    hkConstraintCinfo_CloneData(self, socketConstraintData, cloneOpts);
 }

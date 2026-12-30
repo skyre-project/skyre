@@ -28,23 +28,23 @@ struct CdBodyTemp {
 };
 }  // namespace
 
-extern "C" void sub_140c7b2b0(hkpBvAgent* a1, hkpCdBody* a2, hkpCdBody* a3 /* src: LE_MAP */, hkpCollisionInput* a4 /* src: LE_MAP */, hkpConstraintOwner* a5 /* src: LE_MAP */) {
-    void* motion = a2->motion;
-    Struct_140c7b2b0_shapeContainer* shapeContainer = (Struct_140c7b2b0_shapeContainer*)a2->shape;
-    hkpCollisionAgent* bvAgent = a1->boundingVolumeAgent;
+extern "C" void sub_140c7b2b0(hkpBvAgent* self /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: LE_MAP */, hkpCollisionInput* input /* src: LE_MAP */, hkpConstraintOwner* owner /* src: LE_MAP */) {
+    void* motion = bodyA->motion;
+    Struct_140c7b2b0_shapeContainer* shapeContainer = (Struct_140c7b2b0_shapeContainer*)bodyA->shape;
+    hkpCollisionAgent* bvAgent = self->boundingVolumeAgent;
 
     CdBodyTemp temp;
-    temp.parent = a2;
+    temp.parent = bodyA;
     temp.motion = motion;
     temp.shape = shapeContainer->unk20;
     temp.shapeKey = 0xFFFFFFFF;
 
-    bvAgent->updateShapeCollectionFilter((hkpCdBody*)&temp, a3, a4, a5);
+    bvAgent->updateShapeCollectionFilter((hkpCdBody*)&temp, bodyB, input, owner);
 
-    hkpCollisionAgent* childAgent = a1->childAgent;
+    hkpCollisionAgent* childAgent = self->childAgent;
     if (childAgent) {
         temp.shape = shapeContainer->unk30;
         temp.shapeKey = 0;
-        childAgent->updateShapeCollectionFilter((hkpCdBody*)&temp, a3, a4, a5);
+        childAgent->updateShapeCollectionFilter((hkpCdBody*)&temp, bodyB, input, owner);
     }
 }

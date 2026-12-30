@@ -32,28 +32,28 @@ struct CollInput;
 
 extern "C" __int64 hkListAgent3_create(__int64 a1, __int64 a2, __int64 a3);  // 140c30a10
 extern "C" void sub_140c31000(char* a, char* b, char* c, char* d, unsigned long long e);
-extern "C" int32_t* hkpCollectionCollectionAgent3_process_midphase(void** a1, int32_t* a2, KeyStream* a3);  // 140c32bf0
-extern "C" unsigned int* hkpCollectionCollectionAgent3_process_postMidphase(void** a1, unsigned int* a2, void* a3, void* a4);  // 140c33050
-extern "C" char* hkpCollectionCollectionAgent3_process(const CollInput* a1, void* a2, char* a3, void* a4, void* a5);  // 140c33280
+extern "C" int32_t* hkpCollectionCollectionAgent3_process_midphase(void** agent, int32_t* keyCountOut, KeyStream* keyStream);  // 140c32bf0
+extern "C" unsigned int* hkpCollectionCollectionAgent3_process_postMidphase(void** agent, unsigned int* keyCountIn, void* keyStream, void* keyConsumer);  // 140c33050
+extern "C" char* hkpCollectionCollectionAgent3_process(const CollInput* collInput, void* a2, char* agentSlot, void* a4, void* outBuf);  // 140c33280
 extern "C" void hkpCollectionCollectionAgent3_updateFilter(char* a1, char* agentData, long long* bodyA, long long* bodyB, long long input, long long contactMgr, long long constraintOwner);  // 140c337b0
 extern "C" long long hkpCollectionCollectionAgent3_calcStatistics(void* a1, void* agentData, void* input, void* collector);  // 140c33830
 extern "C" void sub_140c33890(char* a, char* b, char* c);
 extern "C" void hkpAgent_WarpTime_338b0(void* a1, void* a2, float a3, float a4);  // 140c338b0
 
-extern "C" void sub_140c33720(Struct_140c33720_a1* a1) {
-    a1->unk00 = (void*)&hkListAgent3_create;
-    a1->unk58 = (void*)&hkpCollectionCollectionAgent3_process;
-    a1->unk60 = (void*)&hkpCollectionCollectionAgent3_process_midphase;
-    a1->unk68 = (void*)&hkpCollectionCollectionAgent3_process_postMidphase;
-    a1->unk30 = (void*)&hkpCollectionCollectionAgent3_updateFilter;
-    a1->unk38 = (void*)&hkpCollectionCollectionAgent3_calcStatistics;
-    a1->unk40 = (void*)&sub_140c33890;
-    a1->unk48 = (void*)&hkpAgent_WarpTime_338b0;
-    a1->unk08 = (void*)&sub_140c31000;
-    a1->unk50 = 0;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    a1->unk70 = 1;
+extern "C" void sub_140c33720(Struct_140c33720_a1* funcTable /* src: GUESS (high) */) {
+    funcTable->unk00 = (void*)&hkListAgent3_create;
+    funcTable->unk58 = (void*)&hkpCollectionCollectionAgent3_process;
+    funcTable->unk60 = (void*)&hkpCollectionCollectionAgent3_process_midphase;
+    funcTable->unk68 = (void*)&hkpCollectionCollectionAgent3_process_postMidphase;
+    funcTable->unk30 = (void*)&hkpCollectionCollectionAgent3_updateFilter;
+    funcTable->unk38 = (void*)&hkpCollectionCollectionAgent3_calcStatistics;
+    funcTable->unk40 = (void*)&sub_140c33890;
+    funcTable->unk48 = (void*)&hkpAgent_WarpTime_338b0;
+    funcTable->unk08 = (void*)&sub_140c31000;
+    funcTable->unk50 = 0;
+    funcTable->unk10 = 0;
+    funcTable->unk18 = 0;
+    funcTable->unk20 = 0;
+    funcTable->unk28 = 0;
+    funcTable->unk70 = 1;
 }

@@ -24,12 +24,12 @@ extern "C" void* hkStringPtr_ctor_a7740(unsigned long long* out, unsigned long l
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 
-extern "C" long long sub_140c01260(Struct_140c00dd0* a1, unsigned long long* a2, int a3, long long a4) {
-    Struct_140c00dd0* self = (Struct_140c00dd0*)a1;
+extern "C" long long sub_140c01260(Struct_140c00dd0* namedMap /* src: GUESS (medium) */, unsigned long long* a2, int nameCount /* src: GUESS (medium) */, long long a4) {
+    Struct_140c00dd0* self = (Struct_140c00dd0*)namedMap;
     long long result = 0;
-    if (a3 > 0) {
+    if (nameCount > 0) {
         long long i = 0;
-        long long n = a3;
+        long long n = nameCount;
         do {
             long long idx = self->unk08;
             unsigned long long tmp;

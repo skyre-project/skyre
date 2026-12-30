@@ -27,7 +27,7 @@ extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" char DAT_141ae16b8[];
 extern "C" char DAT_141ae16d8[];
 
-extern "C" void* sub_1412d1140(void** a1) {
+extern "C" void* sub_1412d1140(void** source /* src: GUESS (medium) */) {
     try {
         Struct_1412a0270* result = (Struct_1412a0270*)g_bnet_ModDetails_dtor_pItem(0x4d0);
         result->unk00 = bnet_detail_CallbackImpl_1_std_shared_ptr_bnet_ChunkUploadedResult_bnet_HttpResponseInfo_vftable;
@@ -36,7 +36,7 @@ extern "C" void* sub_1412d1140(void** a1) {
         void** movedPair;
         unsigned char cleanupFlags;
         void* unk08;
-        void* src = a1[1];
+        void* src = source[1];
         if (src) {
             movedPair = (void**)(*(void* (**)(void*, void*, void*, int))(*(char**)src + 0x10))(src, copiedCallable, ((Struct_1412d1140_v2*)result)->unk18, 0x60);
             cleanupFlags = 1;
@@ -69,8 +69,8 @@ extern "C" void* sub_1412d1140(void** a1) {
         result->unk2C0 = 0;
         result->unk4C0 = 0;
         result->unk4C8 = 0;
-        *(void**)&result->unk78 = a1[0xF];
-        *(void**)&result->unk4C0 = a1[0x98];
+        *(void**)&result->unk78 = source[0xF];
+        *(void**)&result->unk4C0 = source[0x98];
         result->unk00 = bnet_Callback_std_shared_ptr_bnet_ChunkUploadedResult_bnet_HttpResponseInfo_vftable;
         return result;
     } catch (...) {

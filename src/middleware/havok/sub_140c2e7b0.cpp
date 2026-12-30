@@ -151,6 +151,7 @@ __forceinline __m128 splat_add(char* p, __m128 vec) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140c2e7b0(void*** self /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */, Struct_140c2e7b0_a3* manifold, void* unusedArg /* src: GUESS (low) */, void* a5) {
     trace(str_TtBoxBox3);
 
@@ -161,7 +162,7 @@ extern "C" char* sub_140c2e7b0(void*** self /* src: GUESS (medium) */, char* out
     char** unk10 = (char**)unk08->unk10;
     __m128 rotationRowA = *(__m128*)((Struct_140c2e7b0_a1*)self)->unk30;
     __m128 rotationRowB = *(__m128*)((Struct_140c2e7b0_a1*)self)->unk40;
-    __m128 v17 = splat_add((char*)&unk08->unk00->unk20, *(__m128*)((Struct_140c2e7b0_unk00*)unk08->unk00)->unk30);
+    __m128 centerB = splat_add((char*)&unk08->unk00->unk20, *(__m128*)((Struct_140c2e7b0_unk00*)unk08->unk00)->unk30);
     char** collisionInput = (char**)unk00->unk10;
     __m128 halfExtentsA = splat_add((char*)&unk00->unk00->unk20, *(__m128*)((Struct_140c2e7b0_unk00*)unk00->unk00)->unk30);
     Struct_140c2e7b0_v20* unk18 = A->unk18;
@@ -185,8 +186,8 @@ extern "C" char* sub_140c2e7b0(void*** self /* src: GUESS (medium) */, char* out
     f.v28 = rotationRowA;
     f.v29 = rotationRowB;
     f.v32 = halfExtentsA;
-    f.v33 = v17;
-    f.v36 = _mm_add_ps(radiusVector, v17);
+    f.v33 = centerB;
+    f.v36 = _mm_add_ps(radiusVector, centerB);
     f.v34 = radiusVector;
 
     hkpBoxBoxCollisionDetection_calcManifold(&f, manifold);

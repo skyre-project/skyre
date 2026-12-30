@@ -61,7 +61,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" int FindAnimationGraphChannel(void* a, void* b, unsigned int c, void* d);  // 140bc21e0
-extern "C" void BShkbAnimationGraph_SetVariables(char* self, char* a2);  // 140bcf570
+extern "C" void BShkbAnimationGraph_SetVariables(char* self, char* updateList);  // 140bcf570
 extern "C" void sub_140bcedb0(char* self, char* a2, char* cameraPosition);
 extern "C" long long sub_140bcf360(void* a1, void* a2);
 extern "C" long long BShkbAnimationGraph_GenerateImpl(char* self, char* updateData);  // 140bcf480
@@ -114,7 +114,8 @@ __forceinline char** ArrEnd(char* a1) {
 }
 }
 
-extern "C" void sub_140bc0680(BSAnimationGraphManager* a1, AnimationUpdateData* a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140bc0680(BSAnimationGraphManager* self /* src: GUESS (high) */, AnimationUpdateData* animUpdate /* src: GUESS (high) */) {
     // one BSScrapArray (retail rsp+0x48): {heap, elems, cap} with the size at +0x18
     struct {
         ScrapHolder h;
@@ -132,60 +133,60 @@ extern "C" void sub_140bc0680(BSAnimationGraphManager* a1, AnimationUpdateData* 
     fn.holder = &holder;
     BSTArrayBase_InitialReserve(arrHdr, &fn, 0x20, 0x10);
     fn.vtbl = vtbl_1417e1408;
-    BSAutoLock_BSSpinLock_ctor(&guard1, (volatile unsigned long*)&a1->updateLock);
+    BSAutoLock_BSSpinLock_ctor(&guard1, (volatile unsigned long*)&self->updateLock);
 
-    unsigned int nEvt = a1->boundChannels.size;
+    unsigned int nEvt = self->boundChannels.size;
     if (nEvt) {
-        char** p = (char**)a1->boundChannels.data;
+        char** p = (char**)self->boundChannels.data;
         char** end = p + nEvt;
         for (; p != end; ++p) {
-            bool miss = (unsigned int)FindAnimationGraphChannel(&a1->bumpedChannels, *p + 0x10, 0, &v40) == 0xFFFFFFFFu;
+            bool miss = (unsigned int)FindAnimationGraphChannel(&self->bumpedChannels, *p + 0x10, 0, &v40) == 0xFFFFFFFFu;
             (*(void(__fastcall**)(void*, bool))(**(char***)p + 8))(*p, miss);
         }
     }
 
-    for (char **p = ArrBegin((char*)a1), **e = ArrEnd((char*)a1); p != e; ++p)
-        BShkbAnimationGraph_SetVariables(*p, (char*)&a1->boundChannels);
+    for (char **p = ArrBegin((char*)self), **e = ArrEnd((char*)self); p != e; ++p)
+        BShkbAnimationGraph_SetVariables(*p, (char*)&self->boundChannels);
 
-    void* ctx = a2->graphManager;
+    void* ctx = animUpdate->graphManager;
     if (ctx)
         (*(void(__fastcall**)(void*))(*(char**)ctx + 8))(ctx);
 
     {
-        char** p = ArrBegin((char*)a1);
-        char** e = ArrEnd((char*)a1);
+        char** p = ArrBegin((char*)self);
+        char** e = ArrEnd((char*)self);
         unsigned int j = 0;
         for (; p != e; ++p, ++j) {
             char* out = (char*)&holder;
-            if (j != a1->activeGraph) out = nullptr;
-            sub_140bcedb0(*p, (char*)a2, out);
+            if (j != self->activeGraph) out = nullptr;
+            sub_140bcedb0(*p, (char*)animUpdate, out);
         }
     }
     ReleaseGuard(guard1);
 
-    for (char **p = ArrBegin((char*)a1), **e = ArrEnd((char*)a1); p != e; ++p) {
+    for (char **p = ArrBegin((char*)self), **e = ArrEnd((char*)self); p != e; ++p) {
         if (((Struct_140bc0680_a0*)(*p))->unk78)
             sub_140bcf360(*p, &holder);
     }
 
     Struct_140bc0680_worker* worker = (Struct_140bc0680_worker*)g_pDeferredUpdate;
     if (worker && worker->unk430) {
-        void* v41 = a1;
-        if (a1) {
-            _InterlockedIncrement((volatile long*)&a1->_refCount);
+        void* retainedManager = self;
+        if (self) {
+            _InterlockedIncrement((volatile long*)&self->_refCount);
             worker = (Struct_140bc0680_worker*)g_pDeferredUpdate;
         }
-        while (!(*(unsigned char(__fastcall**)(void*, void**))(worker->unk00)->unk10)(worker, &v41))
+        while (!(*(unsigned char(__fastcall**)(void*, void**))(worker->unk00)->unk10)(worker, &retainedManager))
             Sleep(0);
         ReleaseSemaphore(worker->unk428, 1, nullptr);
-        Struct_140bc0680_obj* obj = (Struct_140bc0680_obj*)v41;
+        Struct_140bc0680_obj* obj = (Struct_140bc0680_obj*)retainedManager;
         if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
             (*(void(__fastcall**)(void*, int))(obj->unk00))(obj, 1);
     } else {
-        char v39 = a2->forceUpdate;
-        BSAutoLock_BSSpinLock_ctor(&guard2, (volatile unsigned long*)&a1->updateLock);
-        for (char **p = ArrBegin((char*)a1), **e = ArrEnd((char*)a1); p != e; ++p)
-            BShkbAnimationGraph_GenerateImpl(*p, &v39);
+        char forceFlag = animUpdate->forceUpdate;
+        BSAutoLock_BSSpinLock_ctor(&guard2, (volatile unsigned long*)&self->updateLock);
+        for (char **p = ArrBegin((char*)self), **e = ArrEnd((char*)self); p != e; ++p)
+            BShkbAnimationGraph_GenerateImpl(*p, &forceFlag);
         ReleaseGuard(guard2);
     }
 

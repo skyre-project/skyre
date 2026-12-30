@@ -93,8 +93,8 @@ struct hkDataArrayNative : public hkDataArrayImpl {
     int32_t unk3C;                            // 3C
 
     // ---- class methods ----
-    SKD_METHOD int asInt_140c64da0(int a2);             // sub_140c64da0
-    SKD_METHOD float asReal_140c65160(int a2);          // sub_140c65160
+    SKD_METHOD int asInt_140c64da0(int index /* src: GUESS (high) */);             // sub_140c64da0
+    SKD_METHOD float asReal_140c65160(int index /* src: GUESS (high) */);          // sub_140c65160
     SKD_METHOD uint64_t asString_140c65220(int index /* src: GUESS (low) */); // sub_140c65220
     SKD_METHOD char* asVec_140c652c0(int index);        // sub_140c652c0
 };

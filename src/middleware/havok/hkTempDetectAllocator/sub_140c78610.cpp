@@ -13,13 +13,14 @@ struct Struct_140c78610_unk00_el {
 }
 extern "C" void hkMapBase_unsigned_int64_int_resizeTable(Struct_140c78610* map, long long allocator, unsigned int newcap);  // 140c78e10
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140c78610(Struct_140c78610* self, long long allocator /* src: GUESS (medium) */, unsigned long long key, int val) {
     unsigned int cap = self->unk0C;
     if ((int)((self->unk08 & 0x7fffffffu) * 2u) > (int)cap)
         hkMapBase_unsigned_int64_int_resizeTable(self, allocator, 2 * cap + 2);
     unsigned int mask = self->unk0C;
     char* data = (char*)self->unk00;
-    unsigned int v10 = 1;
+    unsigned int isNew = 1;
     unsigned int idx = mask & (0x9E3779B1u * (unsigned int)(key >> 4));
     unsigned long long* e = (unsigned long long*)ARRAY_ELEMENT(Struct_140c78610_unk00_el, data, idx);
     if (*e != 0xFFFFFFFFFFFFFFFFull) {
@@ -29,11 +30,11 @@ extern "C" unsigned int sub_140c78610(Struct_140c78610* self, long long allocato
             if (*e == 0xFFFFFFFFFFFFFFFFull)
                 goto LABEL_8;
         }
-        v10 = 0;
+        isNew = 0;
     }
 LABEL_8:
-    self->unk08 += v10;
+    self->unk08 += isNew;
     ARRAY_ELEMENT(Struct_140c78610_unk00_el, data, idx)->unk00 = key;
     ARRAY_ELEMENT(Struct_140c78610_unk00_el, self->unk00, idx)->unk08 = val;
-    return v10;
+    return isNew;
 }

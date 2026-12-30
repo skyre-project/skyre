@@ -43,34 +43,35 @@ extern "C" void std_Tree_lower_bound(void* map, void** out, Struct_140123fa0* ke
 extern "C" void* std_Tree_Buynode_25820(void*, void*, void** key);  // 140125820
 extern "C" void std_Tree_Emplace_hint_unique(void*, void** out, void* where, void* key, void* node);  // 140125880
 
-extern "C" char* sub_1401255e0(char* a1, Struct_1401255e0_a2* out /* src: GUESS (medium) */, Struct_140123fa0* object /* src: GUESS (low) */) {
-    std_Tree_lower_bound(a1, (void**)&a1, object);
-    Struct_1401255e0_v7* v7 = (Struct_1401255e0_v7*)a1;
-    if ((char*)v7 != *(char**)g_pMapNode) {
-        const char* unk20 = (char*)&v7->unk20;
-        if (*(size_t*)&v7->unk38 >= 0x10) unk20 = *(const char**)&v7->unk20;
-        const char* v9 = (char*)object;
-        if (*(size_t*)&object->unk18 >= 0x10) v9 = *(const char**)object;
-        size_t whereLength = *(size_t*)&v7->unk30;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_1401255e0(char* treeRoot /* src: GUESS (medium) */, Struct_1401255e0_a2* out /* src: GUESS (medium) */, Struct_140123fa0* object /* src: GUESS (low) */) {
+    std_Tree_lower_bound(treeRoot, (void**)&treeRoot, object);
+    Struct_1401255e0_v7* lowerNode = (Struct_1401255e0_v7*)treeRoot;
+    if ((char*)lowerNode != *(char**)g_pMapNode) {
+        const char* unk20 = (char*)&lowerNode->unk20;
+        if (*(size_t*)&lowerNode->unk38 >= 0x10) unk20 = *(const char**)&lowerNode->unk20;
+        const char* keyChars = (char*)object;
+        if (*(size_t*)&object->unk18 >= 0x10) keyChars = *(const char**)object;
+        size_t whereLength = *(size_t*)&lowerNode->unk30;
         size_t size = *(size_t*)&object->unk10;
         if (whereLength < size) size = whereLength;
-        int order = memcmp(v9, unk20, size);
+        int order = memcmp(keyChars, unk20, size);
         if (order) {
             if (order >= 0) {
-                out->unk00 = (char*)v7;
+                out->unk00 = (char*)lowerNode;
                 out->unk08 = 0;
                 return (char*)out;
             }
         } else if (*(size_t*)&object->unk10 >= whereLength) {
-            out->unk00 = (char*)v7;
+            out->unk00 = (char*)lowerNode;
             out->unk08 = 0;
             return (char*)out;
         }
     }
-    a1 = (char*)object;
-    Struct_1401255e0_v13* staticInitRecord = (Struct_1401255e0_v13*)std_Tree_Buynode_25820(0, 0, (void**)&a1);
-    std_Tree_Emplace_hint_unique(0, (void**)&a1, v7, (char*)&staticInitRecord->unk20, staticInitRecord);
-    out->unk00 = a1;
+    treeRoot = (char*)object;
+    Struct_1401255e0_v13* staticInitRecord = (Struct_1401255e0_v13*)std_Tree_Buynode_25820(0, 0, (void**)&treeRoot);
+    std_Tree_Emplace_hint_unique(0, (void**)&treeRoot, lowerNode, (char*)&staticInitRecord->unk20, staticInitRecord);
+    out->unk00 = treeRoot;
     out->unk08 = 1;
     return (char*)out;
 }

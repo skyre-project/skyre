@@ -90,8 +90,8 @@ struct TempHolder {
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long GFxValue_Clear(char* self);  // 14093cfe0
-extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, void* env, const unsigned char* a3, char* tag);  // 140cf3700
-extern "C" void GArrayDataBase_GASString_Resize(Arr* self, unsigned long long a2);  // 140d007c0
+extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, void* env, const unsigned char* source, char* tag);  // 140cf3700
+extern "C" void GArrayDataBase_GASString_Resize(Arr* self, unsigned long long newSize);  // 140d007c0
 extern "C" unsigned int Scaleform_UTF8Util_DecodeNextChar_Advance0(const char** p);  // 140d048a0
 extern "C" GASStringNode* GASStringManager_CreateStringNode_09c80(void* self, const char* str);  // 140d09c80
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
@@ -102,9 +102,9 @@ extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" unsigned char GASEnvironment_GetVariable(char* self, void* varname, unsigned char* presult, void* pwithStack, void* ppnewTarget, void* powner, int excludeFlags);  // 140d27e80
 
-extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: GUESS (medium) */, int a4, Struct_140d49150_a5_el* a5, unsigned int a6) {
-    int64_t type = a2;
-    GFxSprite* clip = a1->pLevel0Movie;
+extern "C" bool sub_140d49150(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, int varType /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, int startIndex /* src: GUESS (medium) */, Struct_140d49150_a5_el* outBuffer /* src: GUESS (medium) */, unsigned int maxCount /* src: GUESS (medium) */) {
+    int64_t type = varType;
+    GFxSprite* clip = movieRoot->pLevel0Movie;
     if (!clip)
         return false;
 
@@ -124,20 +124,20 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: 
             if (obj) {
                 uintptr_t obj20 = (unsigned long long)&obj->unk20[0];
                 if ((*(unsigned int (**)(uintptr_t))(*(uintptr_t*)obj20 + 0x10))(obj20) == 7) {
-                    TempHolder* holder = (TempHolder*)a1->pRetValHolder;
+                    TempHolder* holder = (TempHolder*)movieRoot->pRetValHolder;
                     holder->CurIndex = 0;
-                    GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)a1->pRetValHolder)->unk10, 1);
+                    GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)movieRoot->pRetValHolder)->unk10, 1);
 
                     unsigned int arrLen = obj->unk78;
                     switch (type) {
                     case 0: {
-                        unsigned int count = a6;
-                        if (arrLen < a6)
+                        unsigned int count = maxCount;
+                        if (arrLen < maxCount)
                             count = arrLen;
                         if (count) {
-                            int* dst = (int*)a5;
+                            int* dst = (int*)outBuffer;
                             for (unsigned int i = 0; i < count; ++i, ++dst) {
-                                Val* elem = ((Val**)obj->unk70)[(int)(i + a4)];
+                                Val* elem = ((Val**)obj->unk70)[(int)(i + startIndex)];
                                 int v = elem ? (int)GASValue_ToNumber(elem, (char*)env) : 0;
                                 *dst = v;
                             }
@@ -145,13 +145,13 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: 
                         break;
                     }
                     case 2: {
-                        unsigned int count = a6;
-                        if (arrLen < a6)
+                        unsigned int count = maxCount;
+                        if (arrLen < maxCount)
                             count = arrLen;
                         if (count) {
-                            float* dst = (float*)a5;
+                            float* dst = (float*)outBuffer;
                             for (unsigned int i = 0; i < count; ++i, ++dst) {
-                                Val* elem = ((Val**)obj->unk70)[(int)(i + a4)];
+                                Val* elem = ((Val**)obj->unk70)[(int)(i + startIndex)];
                                 float v = elem ? (float)GASValue_ToNumber(elem, (char*)env) : 0.0f;
                                 *dst = v;
                             }
@@ -159,13 +159,13 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: 
                         break;
                     }
                     case 1: {
-                        unsigned int count = a6;
-                        if (arrLen < a6)
+                        unsigned int count = maxCount;
+                        if (arrLen < maxCount)
                             count = arrLen;
                         if (count) {
-                            double* dst = (double*)a5;
+                            double* dst = (double*)outBuffer;
                             for (unsigned int i = 0; i < count; ++i, ++dst) {
-                                Val* elem = ((Val**)obj->unk70)[(int)(i + a4)];
+                                Val* elem = ((Val**)obj->unk70)[(int)(i + startIndex)];
                                 double v = elem ? GASValue_ToNumber(elem, (char*)env) : 0.0;
                                 *dst = v;
                             }
@@ -173,16 +173,16 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: 
                         break;
                     }
                     case 5: {
-                        unsigned int count = a6;
-                        if (arrLen < a6)
+                        unsigned int count = maxCount;
+                        if (arrLen < maxCount)
                             count = arrLen;
                         if (count) {
                             for (unsigned int i = 0; i < count; ++i) {
-                                const unsigned char* elem = ((const unsigned char**)obj->unk70)[(int)(i + a4)];
-                                char* dst = (char*)a5[i].unk00;
+                                const unsigned char* elem = ((const unsigned char**)obj->unk70)[(int)(i + startIndex)];
+                                char* dst = (char*)outBuffer[i].unk00;
                                 GFxValue_Clear(dst);
                                 if (elem)
-                                    GFxMovieRoot_ASValue2GFxValue(a1, env, elem, dst);
+                                    GFxMovieRoot_ASValue2GFxValue(movieRoot, env, elem, dst);
                                 else
                                     GFxValue_Clear(dst);
                             }
@@ -190,23 +190,23 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: 
                         break;
                     }
                     case 3: {
-                        unsigned int count = a6;
-                        if (arrLen < a6)
+                        unsigned int count = maxCount;
+                        if (arrLen < maxCount)
                             count = arrLen;
                         unsigned int resizeCount = count < 1 ? 1 : count;
-                        GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)a1->pRetValHolder)->unk10, resizeCount);
+                        GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)movieRoot->pRetValHolder)->unk10, resizeCount);
                         if (count) {
-                            const char** dst = (const char**)a5;
+                            const char** dst = (const char**)outBuffer;
                             for (unsigned int i = 0; i < count; ++i, ++dst) {
-                                char* elem = ((char**)obj->unk70)[(int)(i + a4)];
+                                char* elem = ((char**)obj->unk70)[(int)(i + startIndex)];
                                 if (elem) {
                                     GASStringNode* s = nullptr;
                                     GASValue_ToStringImpl(elem, (long long*)&s, (long long)env, -1, 0);
                                     *dst = s->pData;
-                                    TempHolder* h = (TempHolder*)a1->pRetValHolder;
+                                    TempHolder* h = (TempHolder*)movieRoot->pRetValHolder;
                                     uint64_t idx = h->CurIndex;
                                     h->CurIndex = idx + 1;
-                                    GASString* table = ((TempHolder*)a1->pRetValHolder)->pStrings;
+                                    GASString* table = ((TempHolder*)movieRoot->pRetValHolder)->pStrings;
                                     GASStringNode* newNode = s;
                                     ++newNode->RefCount;
                                     GASStringNode* oldNode = table[idx].pNode;
@@ -223,19 +223,19 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: 
                         break;
                     }
                     case 4: {
-                        unsigned int count = a6;
-                        if (arrLen < a6)
+                        unsigned int count = maxCount;
+                        if (arrLen < maxCount)
                             count = arrLen;
                         unsigned int resizeCount = count < 1 ? 1 : count;
-                        GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)a1->pRetValHolder)->unk10, resizeCount);
+                        GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)movieRoot->pRetValHolder)->unk10, resizeCount);
                         unsigned int totalChars = 0;
                         if (arrLen) {
                             for (unsigned int i = 0; i < arrLen; ++i) {
-                                char* elem = ((char**)obj->unk70)[(int)(i + a4)];
+                                char* elem = ((char**)obj->unk70)[(int)(i + startIndex)];
                                 if (elem) {
                                     GASStringNode* s = nullptr;
                                     GASValue_ToStringImpl(elem, (long long*)&s, (long long)env, -1, 0);
-                                    GASString* table = ((TempHolder*)a1->pRetValHolder)->pStrings;
+                                    GASString* table = ((TempHolder*)movieRoot->pRetValHolder)->pStrings;
                                     GASStringNode* newNode = s;
                                     ++newNode->RefCount;
                                     GASStringNode* oldNode = table[i].pNode;
@@ -249,7 +249,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: 
                                 }
                             }
                         }
-                        TempHolder* h = (TempHolder*)a1->pRetValHolder;
+                        TempHolder* h = (TempHolder*)movieRoot->pRetValHolder;
                         unsigned int neededBytes = (2 * totalChars + 0xFFF) & 0xFFFFF000u;
                         unsigned int curBytes = h->WideBufferSize;
                         if (curBytes < neededBytes || (curBytes > neededBytes && curBytes - neededBytes > 0x1000)) {
@@ -265,10 +265,10 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: 
                         }
                         wchar_t* writePtr = h->pWideBuffer;
                         if (count) {
-                            const wchar_t** dst = (const wchar_t**)a5;
+                            const wchar_t** dst = (const wchar_t**)outBuffer;
                             for (unsigned int i = 0; i < count; ++i) {
                                 wchar_t* startPtr = writePtr;
-                                const char* utf8Ptr = ((TempHolder*)a1->pRetValHolder)->pStrings[i].pNode->pData;
+                                const char* utf8Ptr = ((TempHolder*)movieRoot->pRetValHolder)->pStrings[i].pNode->pData;
                                 for (unsigned int ch = Scaleform_UTF8Util_DecodeNextChar_Advance0(&utf8Ptr); ch != 0; ch = Scaleform_UTF8Util_DecodeNextChar_Advance0(&utf8Ptr)) {
                                     *writePtr++ = ch;
                                 }
@@ -276,7 +276,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: 
                                 dst[i] = startPtr;
                             }
                         }
-                        GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)a1->pRetValHolder)->unk10, 1);
+                        GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)movieRoot->pRetValHolder)->unk10, 1);
                         break;
                     }
                     default:

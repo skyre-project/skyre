@@ -9,18 +9,18 @@ struct Slot {
 };
 }
 
-extern "C" void* sub_1412dcd80(Slot* a1) {
-    void* (*fn)(void*) = a1->fn;
+extern "C" void* sub_1412dcd80(Slot* self /* src: GUESS (medium) */) {
+    void* (*fn)(void*) = self->fn;
     if (fn) {
         void* r;
         try {
-            r = fn(a1->obj);
+            r = fn(self->obj);
         } catch (...) {
             throw;
         }
-        a1->obj = 0;
+        self->obj = 0;
         return r;
     }
-    a1->obj = 0;
+    self->obj = 0;
     return 0;
 }

@@ -11,14 +11,15 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a172e0[];
 extern "C" char DAT_141820b98[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140c5b960(void** dict /* src: GUESS (low) */) {
-    void* v1 = dict[2];
+    void* tracker = dict[2];
     *dict = hkDataWorldDict_vftable;
-    if (v1) {
-        hkDataWorldDict_ObjectTracker_dtor(v1);
+    if (tracker) {
+        hkDataWorldDict_ObjectTracker_dtor(tracker);
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        obj->blockFree(v1, 0xD0);
+        obj->blockFree(tracker, 0xD0);
         *dict = hkBaseObject_vftable;
     } else {
         *dict = hkBaseObject_vftable;

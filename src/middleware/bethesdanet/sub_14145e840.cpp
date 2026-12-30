@@ -4,9 +4,9 @@
 extern "C" char DAT_141b1d890[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_14145e840(void** a1) {
+extern "C" void* sub_14145e840(void** callback /* src: GUESS (medium) */) {
     void** result = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     *result = bnet_std_Functional_IsHttpReplyComplete_vftable;
-    result[1] = *a1;
+    result[1] = *callback;
     return result;
 }

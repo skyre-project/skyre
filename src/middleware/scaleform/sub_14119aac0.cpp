@@ -6,12 +6,13 @@ extern "C" void png_warning_a16f0(PngReadContext* obj, char* s);  // 1411a16f0
 extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
 extern "C" long long png_write_init_3(void* p, const char* s, int z);  // 14119ad00
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14119aac0(PngReadContext* p) {
-    void* v3;
+    void* pngCtx;
     char Buffer[80];
     if (!p)
         return 0;
-    v3 = p;
+    pngCtx = p;
     p->warningHandler = 0;
     crt_sprintf(Buffer, "Application was compiled with png.h from libpng-%.20s", "1.0.6 or earlier");
     png_warning_a16f0(p, Buffer);
@@ -23,5 +24,5 @@ extern "C" long long sub_14119aac0(PngReadContext* p) {
     p->errorHandler = 0;
     p->flags = 0;
     png_error(p, "The info struct allocated by the application for writing is too small.");
-    return png_write_init_3(&v3, "1.0.6 or earlier", 0);
+    return png_write_init_3(&pngCtx, "1.0.6 or earlier", 0);
 }

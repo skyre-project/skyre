@@ -4268,7 +4268,7 @@ void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned f
     core1_tlsAllocTag = 0x70;
 
     Struct_14068fb70_lVar10* interruptPackage = 0;
-    char handleBufA[4], local_a4[4], local_a0[4], local_9c[4];
+    char handleBufA[4], local_a4[4], local_a0[4], actorHandleBuf[4];
     char targetHandleBuf[8];
     char locationBuf[24];
     char targetDataBuf[32];
@@ -4456,7 +4456,7 @@ void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned f
         } else {
             unsigned alarmHandle = ((Struct_14068fb70_sourceRef*)sourceRef)->unk0C;
             AIProcess_SetTarget(((long long*)this)[0x1f], targetActor, &alarmHandle);
-            long long u = (long long)this->GetActorHandle((unsigned*)local_9c);
+            long long u = (long long)this->GetActorHandle((unsigned*)actorHandleBuf);
             Crime_AddtoActorKnowList(sourceRef, u);
         }
         ((AIProcess*)((long long*)this)[0x1f])->SetProcedureIndexRunning(flags);

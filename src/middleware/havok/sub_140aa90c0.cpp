@@ -6,20 +6,20 @@ extern "C" char* hkClass_getDeclaredMember(void* a, char* b);  // 140ab1b80
 extern "C" char* isPlainMember(char* a, char* b);  // 140aa8fa0
 
 struct Opaque_140aa90c0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140aa90c0(char* a1, Opaque_140aa90c0_a2* a2) {
+extern "C" char* sub_140aa90c0(char* allPlain /* src: GUESS (medium) */, Opaque_140aa90c0_a2* classData /* src: GUESS (medium) */) {
     char isPlain;
     unsigned int innerIndex = 0;
-    int numMembers = hkClass_getNumDeclaredMembers(a2);
+    int numMembers = hkClass_getNumDeclaredMembers(classData);
     char r = 1;
     if (numMembers > 0) {
         do {
-            char* v6 = hkClass_getDeclaredMember(a2, (char*)(size_t)innerIndex);
+            char* v6 = hkClass_getDeclaredMember(classData, (char*)(size_t)innerIndex);
             if (!*isPlainMember(&isPlain, v6)) {
                 r = 0;
                 break;
             }
         } while ((int)++innerIndex < numMembers);
     }
-    *a1 = r;
-    return a1;
+    *allPlain = r;
+    return allPlain;
 }

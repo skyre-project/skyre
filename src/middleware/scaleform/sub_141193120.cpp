@@ -7,8 +7,8 @@ struct Opaque_141193120_a4;
 struct Opaque_141193120_a3;
 // Opaque_141193120_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141193120_a2;
-extern "C" long long GHeapGranulator_Free(void* obj, void* a2, void* a3, void* alignSize);  // 1411a4ff0
+extern "C" long long GHeapGranulator_Free(void* obj, void* address, void* size, void* alignSize);  // 1411a4ff0
 
-extern "C" long long sub_141193120(GVClass_141ab7960* self, Opaque_141193120_a2* a2, Opaque_141193120_a3* a3, Opaque_141193120_a4* alignSize) {
-    return GHeapGranulator_Free(self->unk08, a2, a3, alignSize);
+extern "C" long long sub_141193120(GVClass_141ab7960* self, Opaque_141193120_a2* block /* src: GUESS (low) */, Opaque_141193120_a3* blockInfo /* src: GUESS (low) */, Opaque_141193120_a4* alignSize) {
+    return GHeapGranulator_Free(self->unk08, block, blockInfo, alignSize);
 }

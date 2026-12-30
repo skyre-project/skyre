@@ -51,6 +51,7 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" char* GASFnCall_Arg(GASFnCall* a, int b);
 extern "C" void Scaleform_Render_Text_DocView_AppendText_48710(void* a, void* b, long long c);  // 140e48710
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d8b350(GASFnCall* self /* src: GUESS (medium) */) {
     char* unk10 = (char*)(void*)self->ThisPtr;
     if (unk10 && (*(unsigned (**)(char*))(*(char**)unk10 + 0x10))(unk10) == 4) {
@@ -60,9 +61,9 @@ extern "C" void sub_140d8b350(GASFnCall* self /* src: GUESS (medium) */) {
         char* unk170 = (char*)textCharacter->unk170;
         if ((!unk170 || !*(long long*)unk170) && (*(int*)(uint32_t*)&self->NArgs) >= 1) {
             long long ctx = (long long)(Struct_140d192f0*)self->Env;
-            char* v7 = GASFnCall_Arg(self, 0);
+            char* argValue = GASFnCall_Arg(self, 0);
             Struct_140d8b350_v11* object;
-            GASValue_ToStringImpl(v7, (long long*)&object, ctx, -1, 0);
+            GASValue_ToStringImpl(argValue, (long long*)&object, ctx, -1, 0);
             Scaleform_Render_Text_DocView_AppendText_48710(textCharacter->unk118, object->unk00, -1);
             Struct_140d8b350_v8* movieRoot = (Struct_140d8b350_v8*)(*(void* (**)(void*))(textCharacter->unk00)->unkA8)(textCharacter);
             if (movieRoot)

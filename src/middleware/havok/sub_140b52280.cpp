@@ -10,18 +10,18 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkpParametricCurve* sub_140b52280(hkpParametricCurve* a1, char a2) {
-    *(char**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(char*, unsigned int))crt_global_delete)((char*)a1, 0x10);
-        return a1;
+extern "C" hkpParametricCurve* sub_140b52280(hkpParametricCurve* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    *(char**)self = hkBaseObject_vftable;
+    if ((flags & 1) == 0)
+        return self;
+    if ((flags & 4) != 0) {
+        ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0x10);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
+    unsigned short w = self->memSizeAndFlags;
     unsigned int sz = (w == 0xFFFF) ? 0x10u : (unsigned int)w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = value->heap;
-    mgr->blockFree(a1, sz);
-    return a1;
+    mgr->blockFree(self, sz);
+    return self;
 }

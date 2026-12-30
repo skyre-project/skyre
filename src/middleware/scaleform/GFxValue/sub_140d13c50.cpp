@@ -36,7 +36,7 @@ struct Pair {
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void*);  // 140d0df40
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 
 extern "C" char sub_140d13c50(GASPrototypeBase* self, GASObject* pthis, GASStringContext* stringContext, GASValue* ctor) {
     Pair out;

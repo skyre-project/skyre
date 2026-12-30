@@ -4,7 +4,8 @@
 #include "global_names.h"  // global names
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" __int64 bnet_Mods_LookupContentRequest_ctor(void* p, __int64 a, __int64 b);  // 1413569e0
-extern "C" __int64 sub_1412d89b0(__int64* a1, __int64 a2) {
-    void* v4 = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_Mods_LookupContentRequest_ctor(v4, *a1, a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1412d89b0(__int64* a1, __int64 callbackRef /* src: GUESS (medium) */) {
+    void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
+    return bnet_Mods_LookupContentRequest_ctor(requestMem, *a1, callbackRef);
 }

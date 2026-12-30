@@ -37,11 +37,11 @@ extern "C" void** DAT_1420bce08;
 extern "C" __m128 DAT_1419ba490;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void* hkgpConvexHull_BuildConfig_ctor(void* self);  // 1410f0e20
-extern "C" void* hkgpConvexHull_ctor(void* a1);  // 1410f0e90
-extern "C" void** hkgpConvexHull_dtor_f0f00(void** a1);  // 1410f0f00
-extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* points, void* config);  // 1410f1130
+extern "C" void* hkgpConvexHull_ctor(void* self);  // 1410f0e90
+extern "C" void** hkgpConvexHull_dtor_f0f00(void** self);  // 1410f0f00
+extern "C" unsigned int hkgpConvexHull_build_f1130(void* hull, ArrSrc* points, void* config);  // 1410f1130
 extern "C" unsigned char* hkgpConvexHull_buildMassProperties(void* self, unsigned char* out, long long point, char usePlanes, float a5);  // 1410f30e0
 extern "C" __int64 MakeCube(__m128* box);  // 141123450
 extern "C" Aabb* hkgpMesh_getBoundingBox(void* self, Aabb* result);  // 1411401a0
@@ -49,9 +49,9 @@ extern "C" void hkgpMesh_fetchPositions_404e0(void* self, ArrData* positions);  
 extern "C" float hkgpMesh_squaredDistanceToPoint(void* a1, void* point, __m128* a3, bool* out);  // 141143300
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_1411493a0(hkgpMesh* a1, int a2, float a3, ArrData* a4, bool a5) {
-    void* v49[6];
-    hkgpConvexHull_ctor(v49);
+extern "C" void** sub_1411493a0(hkgpMesh* mesh /* src: GUESS (medium) */, int depthLimit /* src: GUESS (medium) */, float scaleOut /* src: GUESS (medium) */, ArrData* boxesOut /* src: GUESS (medium) */, bool invertTest /* src: GUESS (medium) */) {
+    void* hullCtx[6];
+    hkgpConvexHull_ctor(hullCtx);
 
     union {
         ArrData arr;
@@ -61,7 +61,7 @@ extern "C" void** sub_1411493a0(hkgpMesh* a1, int a2, float a3, ArrData* a4, boo
     u50.arr.data = nullptr;
     u50.arr.size = 0;
     u50.arr.capacityAndFlags = 0x80000000;
-    hkgpMesh_fetchPositions_404e0(a1, &u50.arr);
+    hkgpMesh_fetchPositions_404e0(mesh, &u50.arr);
 
     union {
         ArrSrc src;
@@ -72,14 +72,14 @@ extern "C" void** sub_1411493a0(hkgpMesh* a1, int a2, float a3, ArrData* a4, boo
     u70.src.size = u50.arr.size;
     u70.src.elemSize = 0x10;
 
-    __m128 v48;
-    void* config = hkgpConvexHull_BuildConfig_ctor(&v48);
-    unsigned int v10 = hkgpConvexHull_build_f1130(v49, &u70.src, config);
+    __m128 massCfg;
+    void* config = hkgpConvexHull_BuildConfig_ctor(&massCfg);
+    unsigned int hullVertCount = hkgpConvexHull_build_f1130(hullCtx, &u70.src, config);
 
     int cap50 = u50.arr.capacityAndFlags;
     u50.arr.size = 0;
 
-    if (v10 == 3) {
+    if (hullVertCount == 3) {
         if (cap50 >= 0) {
             (*(void (**)(void***, void*, unsigned int))((Struct_1411493a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
                 &hkContainerHeapAllocator_s_alloc, u50.arr.data, (cap50 & 0x3FFFFFFF) << 4);
@@ -91,15 +91,15 @@ extern "C" void** sub_1411493a0(hkgpMesh* a1, int a2, float a3, ArrData* a4, boo
         stackArr.capacityAndFlags = 0x80000000;
 
         Aabb box;
-        Aabb* v11 = hkgpMesh_getBoundingBox(a1, &box);
+        Aabb* meshBox = hkgpMesh_getBoundingBox(mesh, &box);
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &stackArr, 0x20);
 
         int sz = stackArr.size;
         Aabb* base = (Aabb*)stackArr.data;
         Aabb* dst = base + sz;
         if (dst) {
-            dst->min = v11->min;
-            dst->max = v11->max;
+            dst->min = meshBox->min;
+            dst->max = meshBox->max;
             sz = stackArr.size;
             base = (Aabb*)stackArr.data;
         }
@@ -136,30 +136,30 @@ extern "C" void** sub_1411493a0(hkgpMesh* a1, int a2, float a3, ArrData* a4, boo
             struct {
                 unsigned char b[4];
                 float distSq;
-            } v43;
-            _mm_store_ss(&v43.distSq, add2);
+            } distProbe;
+            _mm_store_ss(&distProbe.distSq, add2);
 
-            float dist = hkgpMesh_squaredDistanceToPoint(a1, &u50.vec, &v48, &flag);
-            bool skip = a5 ? !flag : flag;
+            float dist = hkgpMesh_squaredDistanceToPoint(mesh, &u50.vec, &massCfg, &flag);
+            bool skip = invertTest ? !flag : flag;
 
-            if (dist > v43.distSq) {
+            if (dist > distProbe.distSq) {
                 if (!skip) {
-                    unsigned char* res = hkgpConvexHull_buildMassProperties(v49, v43.b, (long long)&u50.vec, 0, _mm_cvtss_f32(zero));
+                    unsigned char* res = hkgpConvexHull_buildMassProperties(hullCtx, distProbe.b, (long long)&u50.vec, 0, _mm_cvtss_f32(zero));
                     if (*res != 0) {
-                        int outCap = a4->capacityAndFlags & 0x3FFFFFFF;
+                        int outCap = boxesOut->capacityAndFlags & 0x3FFFFFFF;
                         __m128 outVec = u50.vec;
-                        float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist))) * a3;
+                        float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist))) * scaleOut;
                         u70.vec = outVec;
                         u70.vec.m128_f32[3] = r;
-                        if (a4->size == outCap) {
-                            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, a4, 0x10);
+                        if (boxesOut->size == outCap) {
+                            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, boxesOut, 0x10);
                         }
-                        *((__m128*)a4->data + a4->size) = u70.vec;
-                        a4->size++;
+                        *((__m128*)boxesOut->data + boxesOut->size) = u70.vec;
+                        boxesOut->size++;
                     }
                 }
             } else {
-                if (depth < a2) {
+                if (depth < depthLimit) {
                     __m128 maxZ = _mm_load_ss(&box.max.m128_f32[2]);
                     int i = 0;
                     __m128 maxY = _mm_load_ss(&box.max.m128_f32[1]);
@@ -233,5 +233,5 @@ extern "C" void** sub_1411493a0(hkgpMesh* a1, int a2, float a3, ArrData* a4, boo
         }
     }
 
-    return hkgpConvexHull_dtor_f0f00(v49);
+    return hkgpConvexHull_dtor_f0f00(hullCtx);
 }

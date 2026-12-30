@@ -96,7 +96,7 @@ static_assert(sizeof(Struct_140b2a690_monitorStream) == 0x20, "Struct_140b2a690_
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-extern "C" void* hkpWorld_castRay(void* a1, void* input, void* collector);  // 140b599e0
+extern "C" void* hkpWorld_castRay(void* world, void* input, void* collector);  // 140b599e0
 
 extern "C" unsigned int DAT_14325a8e0;  // TLS slot of the monitor stream
 extern "C" const char DAT_1419e56c0[];  // "TtcastRay"

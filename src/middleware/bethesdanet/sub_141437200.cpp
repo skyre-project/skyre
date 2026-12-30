@@ -21,7 +21,7 @@ extern "C" char DAT_141b16988[];
 extern "C" char DAT_141b16a10[];
 
 extern "C" void SessionTokenRequest_ctor(char* self, const char* s, unsigned z, void* p, unsigned n);  // 14145a330
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" unsigned long long bnet_UserRegistry_FindKey(void* p);  // 141305380
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void sub_1413d70d0(char* a, unsigned long long b);

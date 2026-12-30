@@ -85,7 +85,7 @@ extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, long long* sr
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
@@ -104,9 +104,10 @@ extern "C" char DAT_141a310d0[];
 extern "C" char DAT_141a310d8[];
 extern "C" char DAT_141a31160[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* src /* src: GUESS (medium) */, long long* object /* src: GUESS (low) */) {
     CtxPair stringContext;
-    void* v20[4];
+    void* keyValues[4];
     int flags;
     char* flagsOrObject;
 
@@ -115,17 +116,17 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* src /* src: GUESS (medi
     void* heap1 = (void*)object[0xA4];
     stringContext.ctx = object;
     stringContext.flag = 8;
-    GASCFunctionObject* v6 = (GASCFunctionObject*)(*(AllocFn*)(*(char**)heap1 + 0x50))(heap1, 0x70, 0);
-    if (v6) {
-        GASCFunctionObject_ctor_16080((void**)v6, (void**)&stringContext, (void*)&GASMatrixCtorFunction_GlobalCtor);
-        v6->__vftable = DAT_141a310d8;
-        v6->objectInterfaceVtable = DAT_141a31160;
+    GASCFunctionObject* functionObject = (GASCFunctionObject*)(*(AllocFn*)(*(char**)heap1 + 0x50))(heap1, 0x70, 0);
+    if (functionObject) {
+        GASCFunctionObject_ctor_16080((void**)functionObject, (void**)&stringContext, (void*)&GASMatrixCtorFunction_GlobalCtor);
+        functionObject->__vftable = DAT_141a310d8;
+        functionObject->objectInterfaceVtable = DAT_141a31160;
     } else {
-        v6 = nullptr;
+        functionObject = nullptr;
     }
 
     *(char*)&src->unk10 = 0;
-    ((long long*)src)[0] = (long long)v6;
+    ((long long*)src)[0] = (long long)functionObject;
     ((long long*)src)[1] = 0;
 
     void* heap2 = (void*)object[0xA4];
@@ -137,9 +138,9 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* src /* src: GUESS (medi
         pthis->objectInterfaceVtable = GASMatrixObject_vftable_GASObjectInterface;
         if (pthis->pProto == nullptr) {
             *(unsigned char*)&flags = 3;
-            *(unsigned char*)v20 = 0xA;
-            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&stringContext, stringContext.ctx + 0x50, (char*)v20, (unsigned char*)&flags);
-            GASValue_dtor((char*)v20);
+            *(unsigned char*)keyValues = 0xA;
+            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&stringContext, stringContext.ctx + 0x50, (char*)keyValues, (unsigned char*)&flags);
+            GASValue_dtor((char*)keyValues);
         }
         if (prototype) {
             prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFFu;
@@ -176,14 +177,14 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* src /* src: GUESS (medi
 
     flagsOrObject = (char*)pthis;
     flags = 0xD;
-    v20[0] = &flags;
-    v20[1] = &flagsOrObject;
+    keyValues[0] = &flags;
+    keyValues[1] = &flagsOrObject;
 
     unsigned char* kb = (unsigned char*)&flags;
     unsigned long long h1 = (unsigned long long)kb[3] * 0x1003Full + (unsigned long long)kb[2];
     unsigned long long h2 = h1 * 0x1003Full + (unsigned long long)kb[1];
     unsigned long long h3 = h2 * 0x1003Full + 0xB8908FFCB768F005ull + (unsigned long long)kb[0];
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)(object + 0xA0), object + 0xA0, v20, h3);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)(object + 0xA0), object + 0xA0, keyValues, h3);
 
     Struct_140da35a0_v11* heldObject = (Struct_140da35a0_v11*)flagsOrObject;
     if (heldObject) {
@@ -197,10 +198,10 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* src /* src: GUESS (medi
     GASCFunctionObject* cFunctionObject = (GASCFunctionObject*)object[0xA5];
     *(unsigned char*)&flags = 0;
     Struct_140d17a90* unk20 = (Struct_140d17a90*)cFunctionObject->objectInterfaceVtable;
-    unsigned char* value = GASValue_ctor_0baa0((unsigned char*)v20, (long long*)src);
+    unsigned char* value = GASValue_ctor_0baa0((unsigned char*)keyValues, (long long*)src);
     typedef void(__fastcall * VFunc50)(char*, CtxPair*, long long*, unsigned char*, int*);
     (((VFunc50)unk20->unk50))((char*)object[0xA5] + 0x20, &stringContext, object + 0xF, value, &flags);
-    GASValue_dtor((char*)v20);
+    GASValue_dtor((char*)keyValues);
 
     if (pthis) {
         unsigned int rc = pthis->RefCount;

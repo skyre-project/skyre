@@ -7,10 +7,10 @@ struct ResetGuard {
     ~ResetGuard() { *p = 0; }
 };
 }
-extern "C" void* sub_14135e640(void** a1) {
-    ResetGuard g{a1};
-    void* (*f)(void*) = (void* (*)(void*))a1[1];
+extern "C" void* sub_14135e640(void** ownedSlot /* src: GUESS (medium) */) {
+    ResetGuard g{ownedSlot};
+    void* (*f)(void*) = (void* (*)(void*))ownedSlot[1];
     if (f)
-        return f(a1[0]);
+        return f(ownedSlot[0]);
     return f;
 }

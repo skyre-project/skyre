@@ -14,9 +14,10 @@ extern "C" void bnet_Request_AddHeader_49860(char* self, void* unused, void* arg
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413bc590(char* self /* src: GUESS (medium) */) {
-    void* v9[1016];
-    WOut* v2 = bnet_Request_BuildAgentText((WOut*)v9);
+    void* agentStorage[1016];
+    WOut* agentText = bnet_Request_BuildAgentText((WOut*)agentStorage);
     struct Hdr {
         u64 lo;
         u64 hi;
@@ -32,7 +33,7 @@ extern "C" void* sub_1413bc590(char* self /* src: GUESS (medium) */) {
     h.v8 = 0;
     u64 n = wcslen16((const u16*)L"X-BNET-Agent");
     FixedStringW_48_Append((i64*)&h, (const u16*)L"X-BNET-Agent", n);
-    bnet_Request_AddHeader_49860(self, &h, v2);
+    bnet_Request_AddHeader_49860(self, &h, agentText);
     FP_1413bc590 result = (FP_1413bc590)g_bnet_ModDetails_dtor_ptr;
     if (h.lo) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
@@ -43,9 +44,9 @@ extern "C" void* sub_1413bc590(char* self /* src: GUESS (medium) */) {
         h.hi = 0;
         h.v6 = 0;
     }
-    if (v9[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (agentStorage[0] && g_bnet_ModDetails_dtor_pItem) {
         if (result)
-            return result(v9[0]);
+            return result(agentStorage[0]);
     }
     return (void*)result;
 }

@@ -15,10 +15,10 @@ extern "C" long long hkRootLevelContainer_findObjectByType(long long* self, void
 extern "C" long long hkRootLevelContainer_findObjectByName(long long* self, void* x, long long key);  // 140b2f090
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" hkpPhysicsData* sub_140b98200(hkStreamReader* a1, long long* a2) {
-    if (!a1 || !a2)
+extern "C" hkpPhysicsData* sub_140b98200(hkStreamReader* stream /* src: GUESS (medium) */, long long* outRoot /* src: GUESS (medium) */) {
+    if (!stream || !outRoot)
         return nullptr;
-    long long* p = hkSerializeUtil_load_2ab70(a1, 0, 0, 0);
+    long long* p = hkSerializeUtil_load_2ab70(stream, 0, 0, 0);
     if (!p)
         return nullptr;
     long long* h = hkResource_getContents_hkRootLevelContainer(p);
@@ -44,6 +44,6 @@ extern "C" hkpPhysicsData* sub_140b98200(hkStreamReader* a1, long long* a2) {
         }
     }
     if (r)
-        *a2 = (long long)p;
+        *outRoot = (long long)p;
     return (hkpPhysicsData*)r;
 }

@@ -107,7 +107,8 @@ extern "C" char DAT_1419c09c0[];
 extern "C" void hkpMoppLongRayVirtualMachine_queryLongRay(void*, void*, void*, void*, void*, void*);  // 140b91060
 
 struct Opaque_140b413f0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140b413f0(hkpMoppBvTreeShape* self, char* a2, Opaque_140b413f0_a3* a3, Struct_140b413f0_a4* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_140b413f0(hkpMoppBvTreeShape* self, char* hitFlag /* src: GUESS (low) */, Opaque_140b413f0_a3* a3, Struct_140b413f0_a4* rayCtx /* src: GUESS (low) */) {
     Struct_140b413f0_tls* tls = (Struct_140b413f0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b413f0_cur* cur = (Struct_140b413f0_cur*)tls->unk08;
     if ((char*)cur < (char*)tls->unk18) {
@@ -116,27 +117,27 @@ extern "C" char* sub_140b413f0(hkpMoppBvTreeShape* self, char* a2, Opaque_140b41
         cur->unk08 = (unsigned)t;
         tls->unk08 = (char*)&cur->unk10;
     }
-    ++a4->unk40;
-    int v11 = (int)self->moppDataSize;
-    void* v12 = self->moppData;
-    Struct_140b413f0_v13* v13 = (Struct_140b413f0_v13*)self->child.childShape;
+    ++rayCtx->unk40;
+    int moppSize = (int)self->moppDataSize;
+    void* moppBase = self->moppData;
+    Struct_140b413f0_v13* childBody = (Struct_140b413f0_v13*)self->child.childShape;
     __declspec(align(16)) char buf[0x40];
     __m128 x = _mm_load_ps((float*)&self->codeInfoCopy);
     _mm_store_ps((float*)&((Struct_140b413f0_buf*)buf)->unk10[0], x);
-    ((Struct_140b413f0_buf*)buf)->unk20 = v12;
-    ((Struct_140b413f0_buf*)buf)->unk28 = v11;
-    ((Struct_140b413f0_buf*)buf)->unk2C = v11;
+    ((Struct_140b413f0_buf*)buf)->unk20 = moppBase;
+    ((Struct_140b413f0_buf*)buf)->unk28 = moppSize;
+    ((Struct_140b413f0_buf*)buf)->unk2C = moppSize;
     buf[0x30] = 2;
     // retail: obj = [rsp+0x30 .. 0xc0), 16-aligned; sub_140b91060 writes up to +0x8c and uses movaps on +0x30
     __declspec(align(16)) char obj[0x90];
     ((Struct_140b413f0_obj*)obj)->unk50 = 0;
     ((Struct_140b413f0_obj*)obj)->unk58 = 0;
-    if (v13)
-        v13 = (Struct_140b413f0_v13*)&v13->unk20;
-    hkpMoppLongRayVirtualMachine_queryLongRay(obj, a2, v13, buf, a3, a4);
-    --a4->unk40;
-    if (*a2)
-        *ARRAY_ELEMENT(int, (((Struct_140b413f0_a4_2*)a4)->unk20), (a4->unk40)) = 0;
+    if (childBody)
+        childBody = (Struct_140b413f0_v13*)&childBody->unk20;
+    hkpMoppLongRayVirtualMachine_queryLongRay(obj, hitFlag, childBody, buf, a3, rayCtx);
+    --rayCtx->unk40;
+    if (*hitFlag)
+        *ARRAY_ELEMENT(int, (((Struct_140b413f0_a4_2*)rayCtx)->unk20), (rayCtx->unk40)) = 0;
     Struct_140b413f0_tls2* tls2 = (Struct_140b413f0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b413f0_cur2* cur2 = (Struct_140b413f0_cur2*)tls2->unk08;
     if ((char*)cur2 < (char*)tls2->unk18) {
@@ -145,5 +146,5 @@ extern "C" char* sub_140b413f0(hkpMoppBvTreeShape* self, char* a2, Opaque_140b41
         cur2->unk08 = (unsigned)t2;
         tls2->unk08 = (char*)&cur2->unk10;
     }
-    return a2;
+    return hitFlag;
 }

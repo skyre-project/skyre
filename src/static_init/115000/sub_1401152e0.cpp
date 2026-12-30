@@ -36,15 +36,15 @@ static_assert(sizeof(Struct_1401152e0_v5) == 0x28, "Struct_1401152e0_v5 layout")
 }
 struct Node;
 extern "C" char* StringInternMap_CreateNode(void* a, void* b, long long** c);  // 140116010
-extern "C" Node** MapU64_InsertHint(void* a1, Node** out, Node* where, unsigned long long* key, Node* nn);  // 140116050
+extern "C" Node** MapU64_InsertHint(void* treeRoot, Node** out, Node* where, unsigned long long* key, Node* nn);  // 140116050
 extern "C" char* DAT_14369ad38;
 
-extern "C" char* sub_1401152e0(void* a1, char* out /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */) {
+extern "C" char* sub_1401152e0(void* nodeKey /* src: GUESS (low) */, char* out /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */) {
   void* insertPos;
   void* junk = nullptr;    // HARMLESS: rcx is the dead this of the global std::map (sub_140116050 never reads it meaningfully)
   Struct_1401152e0_v4* object = (Struct_1401152e0_v4*)g_pNode_3;
   Struct_1401152e0_v5* unk08 = (Struct_1401152e0_v5*)object->unk08;
-  void* kv = a1;
+  void* kv = nodeKey;
   if (((char*)unk08)[0x19])
     goto L10;
   {

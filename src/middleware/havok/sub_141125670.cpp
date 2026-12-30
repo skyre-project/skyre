@@ -46,7 +46,7 @@ extern "C" char str_141a986f0[];
 extern "C" char DAT_1419c09c0[];
 
 struct Opaque_141125670_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_141125670(Opaque_141125670_lpCriticalSection* lpCriticalSection, Struct_141125670_a2* a2) {
+extern "C" unsigned int sub_141125670(Opaque_141125670_lpCriticalSection* lpCriticalSection, Struct_141125670_a2* pairJob /* src: GUESS (medium) */) {
     Struct_141125670_tv* tv = (Struct_141125670_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141125670_c* c = (Struct_141125670_c*)tv->unk08;
     if ((unsigned long long)c < tv->unk18) {
@@ -54,7 +54,7 @@ extern "C" unsigned int sub_141125670(Opaque_141125670_lpCriticalSection* lpCrit
         c->unk08 = __rdtsc();
         tv->unk08 = (unsigned long long)&c->unk10;
     }
-    hkCpuPairLinearCastImplementation(a2, a2->unk20, a2->unk48, a2->unk50);
+    hkCpuPairLinearCastImplementation(pairJob, pairJob->unk20, pairJob->unk48, pairJob->unk50);
     tv = (Struct_141125670_tv*)TlsGetValue(hkMonitorStream_m_instance);
     c = (Struct_141125670_c*)tv->unk08;
     if ((unsigned long long)c < tv->unk18) {
@@ -62,5 +62,5 @@ extern "C" unsigned int sub_141125670(Opaque_141125670_lpCriticalSection* lpCrit
         c->unk08 = __rdtsc();
         tv->unk08 = (unsigned long long)&c->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a2, a2, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, pairJob, pairJob, 0);
 }

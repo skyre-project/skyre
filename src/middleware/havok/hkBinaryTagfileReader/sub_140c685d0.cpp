@@ -12,18 +12,19 @@ static_assert(sizeof(Struct_140c685d0_a1) == 0x10, "Struct_140c685d0_a1 layout")
 }
 extern "C" void hkIArchive_readArrayGeneric(void*, void*, unsigned int, unsigned int);  // 140cc05c0
 
-extern "C" unsigned int sub_140c685d0(Struct_140c685d0_a1* a1) {
-    char* unk08 = (char*)&a1->unk08;
-    char v7;
-    hkIArchive_readArrayGeneric(unk08, &v7, 1u, 1u);
-    int signBit = (unsigned char)v7 & 1;
-    unsigned long long result = ((unsigned long long)(unsigned char)v7 >> 1) & 0x7FFFFFFFFFFFFFBFULL;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" unsigned int sub_140c685d0(Struct_140c685d0_a1* archive /* src: GUESS (high) */) {
+    char* unk08 = (char*)&archive->unk08;
+    char curByte;
+    hkIArchive_readArrayGeneric(unk08, &curByte, 1u, 1u);
+    int signBit = (unsigned char)curByte & 1;
+    unsigned long long result = ((unsigned long long)(unsigned char)curByte >> 1) & 0x7FFFFFFFFFFFFFBFULL;
     int i = 6;
-    while ((signed char)v7 < 0) {
-        hkIArchive_readArrayGeneric(unk08, &v7, 1u, 1u);
+    while ((signed char)curByte < 0) {
+        hkIArchive_readArrayGeneric(unk08, &curByte, 1u, 1u);
         int sh = i;
         i += 7;
-        result |= (unsigned long long)((unsigned char)v7 & 0x7F) << sh;
+        result |= (unsigned long long)((unsigned char)curByte & 0x7F) << sh;
     }
     if (signBit)
         return 0 - result;

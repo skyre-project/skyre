@@ -15,12 +15,12 @@ struct Frame {
 };
 }
 
-extern "C" long long sub_140c3c540(hkLoader* a1, long long filename /* name src: FO4_PDB */, hkClass* expectedClass /* src: FO4_PDB */ /* name src: FO4_PDB */, hkTypeInfoRegistry* finish /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+extern "C" long long sub_140c3c540(hkLoader* loader /* src: GUESS (medium) */, long long filename /* name src: FO4_PDB */, hkClass* expectedClass /* src: FO4_PDB */ /* name src: FO4_PDB */, hkTypeInfoRegistry* finish /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     Frame f;
     long long r;
     hkIstream_ctor_59d60(f.v10, filename);
     if (*hkIstream_isOk(f.v10, f.v9)) {
-        hkLoader* self = a1;
+        hkLoader* self = loader;
         r = (long long)self->load((hkStreamReader*)f.v11, expectedClass, finish);
     } else {
         r = 0;

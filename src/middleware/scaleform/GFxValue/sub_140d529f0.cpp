@@ -68,6 +68,7 @@ extern "C" void GFxMovieRoot_GFxValue2ASValue(char* a, void* b, char* c);  // 14
 extern "C" char GASEnvironment_SetVariable(char* o, char** pp, char* out, long long*, bool f);  // 140d2e740
 extern "C" void GFxMovieRoot_AddStickyVariable(GFxMovieRoot* a, char** pp, char* out, int m);  // 140d42a40
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d529f0(GFxMovieRoot* self, long long ppathToVar, GFxValue* value, int setType) {
     GFxSprite* level0Movie = self->pLevel0Movie;
     if (!level0Movie)
@@ -90,13 +91,13 @@ extern "C" char sub_140d529f0(GFxMovieRoot* self, long long ppathToVar, GFxValue
     pdestVal[0] = 0;
     GFxMovieRoot_GFxValue2ASValue((char*)self, value, pdestVal);
     GFxSprite* obj58 = self->pLevel0Movie;
-    char* v13 = ((char* (*)(void*))obj58->vtbl->vf1C)(obj58);
-    char result = GASEnvironment_SetVariable(v13, (char**)&path, pdestVal, 0, setType == 0);
+    char* environment = ((char* (*)(void*))obj58->vtbl->vf1C)(obj58);
+    char result = GASEnvironment_SetVariable(environment, (char**)&path, pdestVal, 0, setType == 0);
     if ((!result && setType) || setType == 2)
         GFxMovieRoot_AddStickyVariable(self, (char**)&path, pdestVal, setType);
     GASValue_dtor(pdestVal);
-    Struct_140d529f0_v15* v15 = (Struct_140d529f0_v15*)path;
-    if (--v15->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v15);
+    Struct_140d529f0_v15* pathNode = (Struct_140d529f0_v15*)path;
+    if (--pathNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)pathNode);
     return result;
 }

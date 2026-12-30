@@ -396,7 +396,7 @@ extern "C" char* sub_140b7f3d0(char* a, char* b);
 extern "C" char* hkpDefaultWorldMaintenanceMgr_ctor(char* a);  // 140b80a30
 extern "C" char* hkpTypedBroadPhaseDispatcher_ctor(char* a);  // 140c03c70
 extern "C" void sub_140c05380(float a, float b);
-extern "C" __int64 hk3AxisSweep_Create(__int64 a1, __int64 a2, unsigned int a3);  // 140c07700
+extern "C" __int64 hk3AxisSweep_Create(__int64 minBounds, __int64 maxBounds, unsigned int markerCount);  // 140c07700
 
 extern "C" char vtbl_1419f4f58[];
 extern "C" char vtbl_1419f4f78[];
@@ -542,8 +542,8 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium)
         v7 = 0;
     }
 
-    char* p38 = (char*)hkThreadAlloc(0x38);
-    char* pE8 = p38 ? sub_140b7f3d0(p38, (char*)world) : nullptr;
+    char* list = (char*)hkThreadAlloc(0x38);
+    char* pE8 = list ? sub_140b7f3d0(list, (char*)world) : nullptr;
 
     uint32_t v11 = cinfo->unk80;
     __m128 v12 = *(__m128*)((Struct_140b531c0_cinfo_2*)cinfo)->unk30;

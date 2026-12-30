@@ -41,17 +41,18 @@ struct ResReq {
 };
 }
 
-extern "C" void* sub_140d06ac0(GFxResourceWeakLib* self, GFxResourceLib* a2) {
-    Struct_140d06ac0_a1* a1 = (Struct_140d06ac0_a1*)self;
-    a1->unk00 = GRefCountImplCore_vftable;
-    a1->unk08 = 1;
-    a1->unk00 = GFxResourceWeakLib_vftable;
-    GLock_ctor(&a1->unk18, 0);
-    a1->unk40 = 0;
-    a1->unk48 = 0;
-    a1->unk10 = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140d06ac0(GFxResourceWeakLib* self, GFxResourceLib* ownerLib /* src: GUESS (medium) */) {
+    Struct_140d06ac0_a1* weakLibBase = (Struct_140d06ac0_a1*)self;
+    weakLibBase->unk00 = GRefCountImplCore_vftable;
+    weakLibBase->unk08 = 1;
+    weakLibBase->unk00 = GFxResourceWeakLib_vftable;
+    GLock_ctor(&weakLibBase->unk18, 0);
+    weakLibBase->unk40 = 0;
+    weakLibBase->unk48 = 0;
+    weakLibBase->unk10 = ownerLib;
     int v = 4;
-    if (a2 && (char)a2->DebugFlag != 0)
+    if (ownerLib && (char)ownerLib->DebugFlag != 0)
         v = 0x1004;
     ResReq req;
     req.flags = v;
@@ -63,9 +64,9 @@ extern "C" void* sub_140d06ac0(GFxResourceWeakLib* self, GFxResourceLib* a2) {
     req.f30 = 7;
     req.f38 = 0;
     void* res = GMemory_pGlobalHeap->vtbl->CreateHeap(GMemory_pGlobalHeap, str_ResourceLibImages, &req);
-    void* old = a1->unk48;
+    void* old = weakLibBase->unk48;
     if (old)
         (*(void (**)(void*))(*(char**)old + 0x40))(old);
-    a1->unk48 = res;
+    weakLibBase->unk48 = res;
     return self;
 }

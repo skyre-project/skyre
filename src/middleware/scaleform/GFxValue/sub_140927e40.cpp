@@ -20,7 +20,7 @@ struct Struct_140927e40_a1 {
 }
 
 extern "C" const char* TESForm_GetFullName(void* form);  // 1401e8460
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(char* self, long long a2, long long* a3, char showAll);  // 140927d50
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(char* self, long long a2, long long* ingredientList, char showAll);  // 140927d50
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -74,9 +74,9 @@ struct GFxValue {
 
 }  // namespace
 
-extern "C" void sub_140927e40(char* a1) {
+extern "C" void sub_140927e40(char* menu /* src: GUESS (medium) */) {
     GFxValue arr;
-    void* movie = ((Struct_140927e40_a1*)a1)->unk18;
+    void* movie = ((Struct_140927e40_a1*)menu)->unk18;
     (*reinterpret_cast<void (**)(void*, GFxValue*)>(*reinterpret_cast<char**>(movie) + 0x70))(movie, &arr);
 
     char** defaults[3];
@@ -89,13 +89,13 @@ extern "C" void sub_140927e40(char* a1) {
     do {
         void*** entry = nullptr;
         const char* name;
-        if (i < ((Struct_140927e40_a1*)a1)->unk130) {
-            char* idxBase = a1 + 0x120;
-            if (((Struct_140927e40_a1*)a1)->unk118 >= 0) {
-                idxBase = ((Struct_140927e40_a1*)a1)->unk120;
+        if (i < ((Struct_140927e40_a1*)menu)->unk130) {
+            char* idxBase = menu + 0x120;
+            if (((Struct_140927e40_a1*)menu)->unk118 >= 0) {
+                idxBase = ((Struct_140927e40_a1*)menu)->unk120;
             }
             unsigned int idx = *reinterpret_cast<unsigned int*>(idxBase + static_cast<size_t>(i) * 4);
-            entry = reinterpret_cast<void***>(((Struct_140927e40_a1*)a1)->unk100 + static_cast<size_t>(idx) * 0x10);
+            entry = reinterpret_cast<void***>(((Struct_140927e40_a1*)menu)->unk100 + static_cast<size_t>(idx) * 0x10);
             if (entry) {
                 name = TESForm_GetFullName(**entry);
                 goto have_name;
@@ -104,7 +104,7 @@ extern "C" void sub_140927e40(char* a1) {
         name = (*defPtr)[1];
 
     have_name:
-        void* view = ((Struct_140927e40_a1*)a1)->unk18;
+        void* view = ((Struct_140927e40_a1*)menu)->unk18;
         if (view && (arr.type & 0x8F) == 7) {
             GFxValue elem;
             (*reinterpret_cast<void (**)(void*, GFxValue*, void*, void*, int)>(*reinterpret_cast<char**>(view) + 0x68))(
@@ -118,5 +118,5 @@ extern "C" void sub_140927e40(char* a1) {
         ++defPtr;
     } while (i < 3);
 
-    CraftingSubMenus_CraftingSubMenu_UpdateIngredients(a1, sRequirementsText, reinterpret_cast<long long*>(&arr), 0);
+    CraftingSubMenus_CraftingSubMenu_UpdateIngredients(menu, sRequirementsText, reinterpret_cast<long long*>(&arr), 0);
 }

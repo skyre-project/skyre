@@ -48,6 +48,7 @@ struct MeshGeometry {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c3a380(VolumeIntegrals* self, const MeshGeometry* geom, const __m128* offset) {
     int64_t count = geom->numTris;
     self->T0 = self->T1[0] = self->T1[1] = self->T1[2] = self->T2[0] = self->T2[1] = self->T2[2] = self->TP[0] = self->TP[1] = self->TP[2] = 0.0f;
@@ -69,14 +70,14 @@ extern "C" void sub_140c3a380(VolumeIntegrals* self, const MeshGeometry* geom, c
             int64_t i2 = _mm_cvtsi128_si32(_mm_srli_si128(idxVec, 8));
 
             __m128 v[3];
-            __m128 v0 = _mm_add_ps(vertsBase[i0], off);
-            __m128 v1 = _mm_add_ps(vertsBase[i1], off);
-            v[0] = v0;
-            v[1] = v1;
-            __m128 d1 = _mm_sub_ps(v1, v0);
-            __m128 v2 = _mm_add_ps(vertsBase[i2], off);
-            v[2] = v2;
-            __m128 d2 = _mm_sub_ps(v2, v0);
+            __m128 vertA = _mm_add_ps(vertsBase[i0], off);
+            __m128 vertB = _mm_add_ps(vertsBase[i1], off);
+            v[0] = vertA;
+            v[1] = vertB;
+            __m128 d1 = _mm_sub_ps(vertB, vertA);
+            __m128 vertC = _mm_add_ps(vertsBase[i2], off);
+            v[2] = vertC;
+            __m128 d2 = _mm_sub_ps(vertC, vertA);
 
             __m128 cross = _mm_sub_ps(
                 _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xD2), _mm_shuffle_ps(d1, d1, 0xC9)),

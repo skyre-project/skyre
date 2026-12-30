@@ -15,6 +15,7 @@ extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14147e190(Struct_14147db50* self) {
     if (self) {
         self->unk00 = bnet_SecureSocket_ConnectOp_vftable;
@@ -26,11 +27,11 @@ extern "C" void sub_14147e190(Struct_14147db50* self) {
             f(self->unk240);
         self->unk240 = 0;
         std_shared_ptr_dtor_84e80((void**)&self->unk228);
-        void* v3 = self->unk170;
-        if (v3) {
+        void* buffer = self->unk170;
+        if (buffer) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr(v3);
+                    g_bnet_ModDetails_dtor_ptr(buffer);
             }
             self->unk170 = 0;
             self->unk178 = 0;

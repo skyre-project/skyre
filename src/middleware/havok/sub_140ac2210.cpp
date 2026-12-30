@@ -10,8 +10,8 @@ struct Struct_140ac2210_r {
 };
 static_assert(sizeof(Struct_140ac2210_r) == 0x18, "Struct_140ac2210_r layout");
 }
-extern "C" void* sub_140ac2210(hkMemoryTracker* a1, void* name /* name src: FO4_PDB */) {
-    Struct_140ac2210_r* r = (Struct_140ac2210_r*)a1->findTypeDefinition((const char*)name);  // retail forwards rdx untouched
+extern "C" void* sub_140ac2210(hkMemoryTracker* tracker /* src: GUESS (high) */, void* name /* name src: FO4_PDB */) {
+    Struct_140ac2210_r* r = (Struct_140ac2210_r*)tracker->findTypeDefinition((const char*)name);  // retail forwards rdx untouched
     if (!r || *(char*)&r->unk13 != 1) return 0;
     return r;
 }

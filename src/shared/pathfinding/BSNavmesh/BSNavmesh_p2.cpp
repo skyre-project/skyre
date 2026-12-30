@@ -250,19 +250,19 @@ void BSNavmesh::CollectTrianglesOverlappingObject(float** objRef /* src: GUESS (
     }
 
     Corners qbox;  // src: GUESS (medium) query box corners
-    float a3x = halfExt[0];
-    float a3y = halfExt[1];
-    qbox.c[0] = obj[0x19] - a3x;
-    qbox.c[1] = obj[0x1A] - a3y;
+    float extentX = halfExt[0];
+    float extentY = halfExt[1];
+    qbox.c[0] = obj[0x19] - extentX;
+    qbox.c[1] = obj[0x1A] - extentY;
     qbox.c[2] = obj[0x1B];
-    qbox.c[3] = obj[0x19] - a3x;
-    qbox.c[4] = a3y + obj[0x1D];
+    qbox.c[3] = obj[0x19] - extentX;
+    qbox.c[4] = extentY + obj[0x1D];
     qbox.c[5] = obj[0x1B];
-    qbox.c[6] = a3x + obj[0x1C];
-    qbox.c[7] = a3y + obj[0x1D];
+    qbox.c[6] = extentX + obj[0x1C];
+    qbox.c[7] = extentY + obj[0x1D];
     qbox.c[8] = obj[0x1B];
-    qbox.c[9] = a3x + obj[0x1C];
-    qbox.c[10] = obj[0x1A] - a3y;
+    qbox.c[9] = extentX + obj[0x1C];
+    qbox.c[10] = obj[0x1A] - extentY;
     qbox.c[11] = obj[0x1B];
 
     float zPadHi = *(float*)fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding;  // src: GUESS (low) Z window upper pad

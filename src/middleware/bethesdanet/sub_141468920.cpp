@@ -29,16 +29,16 @@ struct Buf {
 };
 }
 
-extern "C" long long sub_141468920(Struct_141468920_a1* a1, long long* a2) {
+extern "C" long long sub_141468920(Struct_141468920_a1* self /* src: GUESS (medium) */, long long* keyRecord /* src: GUESS (medium) */) {
     Key k;
-    k.a = a2[0];
-    k.b[0] = a2[1];
-    k.b[1] = a2[2];
-    k.c = a2[3];
+    k.a = keyRecord[0];
+    k.b[0] = keyRecord[1];
+    k.b[1] = keyRecord[2];
+    k.c = keyRecord[3];
     Buf b;
-    FixedString_FixedString_Move_60320(b.v, a2 + 4);
-    b.v[0x44] = a2[0x48];
-    long long r = bnet_WebSocketJob_OnReceive(a1->unk08, &k);
+    FixedString_FixedString_Move_60320(b.v, keyRecord + 4);
+    b.v[0x44] = keyRecord[0x48];
+    long long r = bnet_WebSocketJob_OnReceive(self->unk08, &k);
     if (b.v[0] && g_bnet_ModDetails_dtor_pItem) {
         r = g_bnet_ModDetails_dtor_ptr;
         if (g_bnet_ModDetails_dtor_ptr)

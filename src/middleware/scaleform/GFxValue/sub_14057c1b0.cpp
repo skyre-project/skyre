@@ -40,23 +40,23 @@ extern "C" long long sub_14057c1b0(unsigned int code /* src: GUESS (medium) */) 
             unsigned b;
             const char* c;
         } rec;
-        char* v3 = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(code);
+        char* resultText = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(code);
         s.p = 0;
         s.n = 0;
-        BSString_Set_0d710((BSStr*)&s, v3, 0);
+        BSString_Set_0d710((BSStr*)&s, resultText, 0);
         if (code == 0x61) {
             BSString_Append_497e0(&s, str_STEAM);
         } else {
             unsigned int shownMenuErrorCode = GetShownMenuErrorCode(code);
-            char* v5 = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(shownMenuErrorCode);
-            BSString_Set_0d710((BSStr*)&s, v5, 0);
+            char* shownText = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(shownMenuErrorCode);
+            BSString_Set_0d710((BSStr*)&s, shownText, 0);
         }
         GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue_2, g_BNetAccountMenu_InitState_ptr, 0, str_BackToLogin, 0, 0, (g_LoginMenu_ResetGlobals_int_2 & 0x8f) == 8);
-        const char* v7 = s.p;
-        const char* v6 = v7 ? v7 : (const char*)str_Empty_19;
+        const char* ownedText = s.p;
+        const char* message = ownedText ? ownedText : (const char*)str_Empty_19;
         rec.a = 0;
         rec.b = 4;
-        rec.c = v6;
+        rec.c = message;
         GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_ShowLoginScreenAfterFailure, (char*)&rec, 1, (g_LoginMenu_ResetGlobals_int & 0x8f) == 8);
         if (!IsLoginError(code))
             BNetLogin_LogOut();
@@ -65,10 +65,10 @@ extern "C" long long sub_14057c1b0(unsigned int code /* src: GUESS (medium) */) 
             GFxValue_ObjectInterface_ObjectRelease(rec.a, (char*)&rec, (int*)rec.c);
             rec.a = 0;
         }
-        if (v7) {
+        if (ownedText) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)v7, false);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)ownedText, false);
         }
     }
     return result;

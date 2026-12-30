@@ -33,16 +33,16 @@ struct Struct_140b4da20_a1 {
 static_assert(sizeof(Struct_140b4da20_a1) == 0x168, "Struct_140b4da20_a1 layout");
 }
 
-extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* a1, bool* a2) {
-    Struct_140b4da20_shape* shape = (Struct_140b4da20_shape*)a1->unk20;
+extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* self /* src: GUESS (medium) */, bool* outRes /* src: GUESS (medium) */) {
+    Struct_140b4da20_shape* shape = (Struct_140b4da20_shape*)self->unk20;
     if (!shape) {
-        *a2 = false;
-        return a2;
+        *outRes = false;
+        return outRes;
     }
 
     bool res = true;
     int type = *(int*)&shape->unk18;
-    uint8_t motionType = a1->unk160;
+    uint8_t motionType = self->unk160;
 
     if (static_cast<uint8_t>(motionType - 4) > 1u && ((type - 8) & ~2) == 0) {
         char* child = (*reinterpret_cast<char* (**)(char*)>(*reinterpret_cast<char**>(shape) + 0x20))((char*)shape);
@@ -51,7 +51,7 @@ extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* a1, bool* a2) {
     }
 
     if (type == 0x18 || type == 7) {
-        char* target = (char*)&a1->unk20->unk20;
+        char* target = (char*)&self->unk20->unk20;
         int count = (*reinterpret_cast<int (**)(char*)>(*reinterpret_cast<char**>(target) + 0x8))(target);
         if (count > 100)
             res = false;
@@ -64,6 +64,6 @@ extern "C" bool* sub_140b4da20(Struct_140b4da20_a1* a1, bool* a2) {
             res = false;
     }
 
-    *a2 = res;
-    return a2;
+    *outRes = res;
+    return outRes;
 }

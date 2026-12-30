@@ -253,7 +253,7 @@ static_assert(sizeof(Struct_140557ad0_agentRecord) == 0x28, "Struct_140557ad0_ag
 }
 extern "C" void* Actor_GetCharController(char* a);  // 140675310
 extern "C" NiAVObject* AIProcess_GetHeadNode(AIProcess* a);  // 140727440
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" float DAT_1420b3c18;
 namespace {
 

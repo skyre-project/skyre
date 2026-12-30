@@ -24,6 +24,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1412c32a0(_Ref_count_obj* self) {
     Struct_1412c32a0_b* b = (Struct_1412c32a0_b*)&self->unk10;
     FreeBlockAndNull((void**)&b->unk90);
@@ -34,9 +35,9 @@ extern "C" void sub_1412c32a0(_Ref_count_obj* self) {
     }
     ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&b->unk70);
     ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&b->unk60);
-    char* v3 = (char*)b->unk38;
-    if (v3) {
-        (*(void (**)(void*, bool))(*(char**)v3 + 0x20))(v3, v3 != (char*)b);
+    char* heldRef = (char*)b->unk38;
+    if (heldRef) {
+        (*(void (**)(void*, bool))(*(char**)heldRef + 0x20))(heldRef, heldRef != (char*)b);
         b->unk38 = 0;
     }
 }

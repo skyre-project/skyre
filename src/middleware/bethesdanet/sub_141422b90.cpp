@@ -5,7 +5,7 @@
 extern "C" void* (*DAT_143356368)(int);
 extern "C" long long bnet_ChunkRequest_ctor(void* obj, long long a1, unsigned int v, long long a3);  // 141470200
 
-extern "C" long long sub_141422b90(long long streamRequest /* src: GUESS (medium) */, unsigned int* a2, long long a3) {
+extern "C" long long sub_141422b90(long long streamRequest /* src: GUESS (medium) */, unsigned int* chunkSize /* src: GUESS (medium) */, long long a3) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x1A8);
-    return bnet_ChunkRequest_ctor(memory, streamRequest, *a2, a3);
+    return bnet_ChunkRequest_ctor(memory, streamRequest, *chunkSize, a3);
 }

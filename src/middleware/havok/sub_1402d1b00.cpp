@@ -34,6 +34,7 @@ extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141823fe8[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_1402d1b00(bhkEntityListener* self) {
     HavokListenerListNode* unk10 = self->trackedObjects;
     char* unk00;
@@ -54,11 +55,11 @@ extern "C" void** sub_1402d1b00(bhkEntityListener* self) {
         }
         unk10->prev = unk10;
         *(char**)*(char**)&self->trackedObjects = (char*)self->trackedObjects;
-        char* v6 = (char*)self->trackedObjects;
-        if (v6) {
+        char* listHead = (char*)self->trackedObjects;
+        if (listHead) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v6, 0);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(listHead, 0);
             self->trackedObjects = nullptr;
         }
     }

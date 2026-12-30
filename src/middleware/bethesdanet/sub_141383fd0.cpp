@@ -28,11 +28,11 @@ static_assert(sizeof(Struct_141383fd0_a2) == 0x448, "Struct_141383fd0_a2 layout"
 }
 extern "C" void FixedStringW_FixedStringW_Copy_83ca0(void* dst, void* src);  // 141383ca0
 
-extern "C" void* sub_141383fd0(Struct_141383fd0_a1* a1, Struct_141383fd0_a2* other /* src: GUESS (medium) */) {
-    FixedStringW_FixedStringW_Copy_83ca0(a1, other);
-    FixedStringW_FixedStringW_Copy_83ca0(&a1->unk220, &other->unk220);
-    a1->unk440 = other->unk440;
-    a1->unk442 = other->unk442;
-    a1->unk444 = other->unk444;
-    return a1;
+extern "C" void* sub_141383fd0(Struct_141383fd0_a1* dest /* src: GUESS (high) */, Struct_141383fd0_a2* other /* src: GUESS (medium) */) {
+    FixedStringW_FixedStringW_Copy_83ca0(dest, other);
+    FixedStringW_FixedStringW_Copy_83ca0(&dest->unk220, &other->unk220);
+    dest->unk440 = other->unk440;
+    dest->unk442 = other->unk442;
+    dest->unk444 = other->unk444;
+    return dest;
 }

@@ -102,12 +102,13 @@ struct PtrGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_14139d820(void** object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, Struct_14139d820_a3* reply /* src: GUESS (medium) */) {
     void* respNode = out;
     sub_14139dbc0(object, reply);
-    long long v6 = bnet_CommerceResultFromHttpStatus(reply->status, reply->code, reply->context);
+    long long statusResult = bnet_CommerceResultFromHttpStatus(reply->status, reply->code, reply->context);
     if (bnet_HttpResponse_HasError((char*)reply)) {
-        (*(void (**)(void**, void**, long long))(*(char**)object + 0x20))(object, out, v6);
+        (*(void (**)(void**, void**, long long))(*(char**)object + 0x20))(object, out, statusResult);
     } else {
         char* json = bnet_HttpResponse_GetJson((char*)reply);
         int err = ((int (*)(char*, const char*, void**))FindJsonMemberDefault)(json, "platform.response", &respNode);
@@ -142,16 +143,16 @@ extern "C" void** sub_14139d820(void** object /* src: GUESS (low) */, void** out
             errBuf.unk8 = 0;
             errBuf.msg[0] = 0;
 
-            long long v14;
-            ConvertBalance((const char*)respNode, (char*)ptr, &v14, (const char*)&errBuf);
-            if (v14) {
+            long long errorCode;
+            ConvertBalance((const char*)respNode, (char*)ptr, &errorCode, (const char*)&errBuf);
+            if (errorCode) {
                 (*(void (**)(void**, char*))(*(char**)object + 0x30))(object, errBuf.msg);
-                (*(void (**)(void**, void**, long long))(*(char**)object + 0x20))(object, out, v14);
+                (*(void (**)(void**, void**, long long))(*(char**)object + 0x20))(object, out, errorCode);
                 Delete_9cf20((void**)ptr);
                 guard.deleter = nullptr;
             } else {
                 Struct_14139d820_v9_pre* v9_pre = (Struct_14139d820_v9_pre*)object[0x4605];
-                v9_pre->unk90 = v6;
+                v9_pre->unk90 = statusResult;
                 Struct_14139d820_v9* balanceOwner = (Struct_14139d820_v9*)object[0x4605];
                 void* (*old_del)(void**) = *(void* (**)(void**))((Struct_14139d820_v9_2*)balanceOwner)->unk88;
                 *(void* (**)(void**))((Struct_14139d820_v9_2*)balanceOwner)->unk88 = &Delete_9cf20;

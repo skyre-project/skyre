@@ -33,17 +33,17 @@ struct Entry {
 };
 }  // namespace
 
-extern "C" void sub_140af3740(void* a1, void** a2, Entry* a3) {
+extern "C" void sub_140af3740(void* a1, void** ctxHolder /* src: GUESS (medium) */, Entry* entry /* src: GUESS (medium) */) {
     (void)a1;
-    Struct_140af3740_ctx* ctx = (Struct_140af3740_ctx*)((Struct_140af3740_a2*)(*a2))->unk58;
+    Struct_140af3740_ctx* ctx = (Struct_140af3740_ctx*)((Struct_140af3740_a2*)(*ctxHolder))->unk58;
     int32_t** idxTable = (int32_t**)ctx->unkA8;
-    int32_t targetIdx = (*idxTable)[a3->idx74];
-    a3->flag89 = 1;
+    int32_t targetIdx = (*idxTable)[entry->idx74];
+    entry->flag89 = 1;
     Entry** entries = (Entry**)ctx->unk98;
     Entry* target = &(*entries)[targetIdx];
     if (target->flag89 != 0) {
-        a3->idx68 = target->idx68;
+        entry->idx68 = target->idx68;
     } else {
-        a3->idx68 = targetIdx;
+        entry->idx68 = targetIdx;
     }
 }

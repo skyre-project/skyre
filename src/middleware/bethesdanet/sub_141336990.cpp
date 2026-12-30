@@ -19,8 +19,8 @@ struct CtrlBlock {
 }
 
 // sub_141336990: release a refcounted control block held at obj+8 (use/weak counts).
-extern "C" void sub_141336990(Struct_141336990_a1* a1) {
-    CtrlBlock* p = (CtrlBlock*)a1->unk08;
+extern "C" void sub_141336990(Struct_141336990_a1* self /* src: GUESS (high) */) {
+    CtrlBlock* p = (CtrlBlock*)self->unk08;
     if (p) {
         if (_InterlockedExchangeAdd(&p->use, -1) == 1) {
             (*(void (**)(void*))(*(char**)p + 0))(p);

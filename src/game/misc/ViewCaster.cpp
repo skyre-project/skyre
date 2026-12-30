@@ -321,7 +321,7 @@ extern "C" void bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter* sel
 extern "C" void bhkRefObject_SetPosition(char* self, void* arg);
 extern "C" void bhkWorld_LockForRead(char* a);
 extern "C" void bhkWorld_UnlockForRead(char* a);
-extern "C" void hkpWorld_LinearCast(hkpWorld* self, void* param_2, void* param_3, void* param_4, void* param_5);
+extern "C" void hkpWorld_LinearCast(hkpWorld* self, void* collidable, void* castInput, void* collector, void* startCollector);
 extern "C" void QuickSortRecords_96300(void* collector);
 extern "C" char* TESHavokUtilities_FindCollidableObject(char* p);
 extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);

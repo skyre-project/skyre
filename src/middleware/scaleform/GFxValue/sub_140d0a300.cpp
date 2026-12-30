@@ -21,15 +21,16 @@ extern "C" void GString_assign_fd550(unsigned long long* p, void* src);  // 140c
 extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" GASStringNode* sub_140d0a300(GASStringManager* self, void* src /* src: GUESS (medium) */) {
-    unsigned long long v6;
-    GString_ctor_fc9d0(&v6);
-    GString_assign_fd550(&v6, src);
+    unsigned long long sourceCopy;
+    GString_ctor_fc9d0(&sourceCopy);
+    GString_assign_fd550(&sourceCopy, src);
     void** r = GASStringManager_CreateStringNode_0a130((long long)self,
-                                                       (char*)&((GString__DataDesc*)(v6 & ~3ULL))->Data[0],
-                                                       *(unsigned long long*)(v6 & ~3ULL) & 0x7fffffffffffffffULL);
-    if (_InterlockedExchangeAdd(&((GString__DataDesc*)(v6 & ~3ULL))->RefCount, -1) == 1) {
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v6 & ~3ULL));
+                                                       (char*)&((GString__DataDesc*)(sourceCopy & ~3ULL))->Data[0],
+                                                       *(unsigned long long*)(sourceCopy & ~3ULL) & 0x7fffffffffffffffULL);
+    if (_InterlockedExchangeAdd(&((GString__DataDesc*)(sourceCopy & ~3ULL))->RefCount, -1) == 1) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(sourceCopy & ~3ULL));
     }
     return (GASStringNode*)r;
 }

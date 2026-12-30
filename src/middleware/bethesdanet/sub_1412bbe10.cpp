@@ -19,19 +19,20 @@ struct Struct_1412bbe10_src {
 };
 static_assert(sizeof(Struct_1412bbe10_src) == 0x40, "Struct_1412bbe10_src layout");
 }
-extern "C" void* sub_1412bbe10(void* a1, void* a2);
-extern "C" void* sub_1412bbe10(void* a1, void* a2) {
-    Struct_1412bbe10_self* self = (Struct_1412bbe10_self*)a1;
-    Struct_1412bbe10_src* src = (Struct_1412bbe10_src*)a2;
+extern "C" void* sub_1412bbe10(void* dest, void* source);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412bbe10(void* dest /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
+    Struct_1412bbe10_self* self = (Struct_1412bbe10_self*)dest;
+    Struct_1412bbe10_src* src = (Struct_1412bbe10_src*)source;
     self->unk38 = 0;
     void* v = src->unk38;
     if (v) {
-        if (v == a2) {
-            self->unk38 = (*(void* (**)(void*, void*))(*(char**)v + 8))(v, a1);
-            void* v6 = src->unk38;
-            if (v6) {
-                bool b = v6 != a2;
-                (*(void (**)(void*, bool))(*(char**)v6 + 0x20))(v6, b);
+        if (v == source) {
+            self->unk38 = (*(void* (**)(void*, void*))(*(char**)v + 8))(v, dest);
+            void* movedFn = src->unk38;
+            if (movedFn) {
+                bool b = movedFn != source;
+                (*(void (**)(void*, bool))(*(char**)movedFn + 0x20))(movedFn, b);
                 src->unk38 = 0;
             }
         } else {
@@ -39,5 +40,5 @@ extern "C" void* sub_1412bbe10(void* a1, void* a2) {
             src->unk38 = 0;
         }
     }
-    return a1;
+    return dest;
 }

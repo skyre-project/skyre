@@ -4,15 +4,15 @@
 extern "C" void std_allocator_construct(void*, void*, void*);  // 1412bbc60
 extern "C" void std_Destroy_range_bb990(void*, void*, void*);  // 1412bb990
 
-extern "C" void* sub_1412bbbd0(char* a1, char* a2, char* object /* src: GUESS (low) */, void* a4) {
-    char* i = a1;
-    if (a1 != a2) {
+extern "C" void* sub_1412bbbd0(char* begin /* src: GUESS (medium) */, char* end /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, void* allocator /* src: GUESS (medium) */) {
+    char* i = begin;
+    if (begin != end) {
         do {
-            std_allocator_construct(a4, object, i);
+            std_allocator_construct(allocator, object, i);
             object += 0x88;
             i += 0x88;
-        } while (i != a2);
+        } while (i != end);
     }
-    std_Destroy_range_bb990(object, object, a4);
+    std_Destroy_range_bb990(object, object, allocator);
     return object;
 }

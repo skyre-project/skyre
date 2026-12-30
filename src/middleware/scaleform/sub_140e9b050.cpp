@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140e9b050_a1) == 0x78, "Struct_140e9b050_a1 layout")
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void G_QuickSortSliced_98d50(long long* a1, long long lo, long long hi, char* a4);  // 140e98d50
+extern "C" void G_QuickSortSliced_98d50(long long* a1, long long lo, long long hi, char* keyBase);  // 140e98d50
 extern "C" unsigned int GEdgeAA_findAdjacentTriangle(void* self, unsigned int key);  // 140e9bbb0
 
 extern "C" void sub_140e9b050(Struct_140e9b050_a1* self /* src: GUESS (medium) */) {

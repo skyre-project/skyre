@@ -6,17 +6,18 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
 extern "C" void* DAT_14325a8f8;
 
-// Conditional critical-section-guarded refcount decrement on a1 (+8 word, +0xA word, +0 dword).
-extern "C" void sub_140aa99d0(clib::hkMultiThreadCheck* a1) {
-    if (!(a1->markCount & 0x8000)) {
-        void* v2 = hkMultiThreadCheck_m_criticalSection;
-        if (v2) {
-            EnterCriticalSection(v2);
-            a1->markBitStack >>= 1;
-            (a1->markCount)--;
-            if (a1->markCount == 0)
-                a1->threadId = 0xfffffff1;
-            LeaveCriticalSection(v2);
+// Conditional critical-section-guarded refcount decrement on check (+8 word, +0xA word, +0 dword).
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140aa99d0(clib::hkMultiThreadCheck* check /* src: GUESS (high) */) {
+    if (!(check->markCount & 0x8000)) {
+        void* criticalSection = hkMultiThreadCheck_m_criticalSection;
+        if (criticalSection) {
+            EnterCriticalSection(criticalSection);
+            check->markBitStack >>= 1;
+            (check->markCount)--;
+            if (check->markCount == 0)
+                check->threadId = 0xfffffff1;
+            LeaveCriticalSection(criticalSection);
         }
     }
 }

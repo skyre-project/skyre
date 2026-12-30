@@ -31,17 +31,18 @@ struct Node18 {
 }
 
 // sub_140ab28b0  name: hkStackTracer::CallTree::insertCallStack  // src: LE_MAP (?insertCallStack@CallTree@hkStackTracer@@QAEHPBKH@Z, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 7.6)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140ab28b0: inserts path of 64-bit keys into 24-byte node array and increments terminal count
-int hkStackTracer__CallTree::insertCallStack(const uint64_t* a2, int a3) {
+int hkStackTracer__CallTree::insertCallStack(const uint64_t* callStack /* src: GUESS (high) */, int depth /* src: GUESS (high) */) {
     SKD_FN(140ab28b0);
-    Tree* a1 = (Tree*)this;
-    if (a1->root == -1) {
-        a1->root = hkStackTracer_CallTree_getFreeNode(a1);
+    Tree* self = (Tree*)this;
+    if (self->root == -1) {
+        self->root = hkStackTracer_CallTree_getFreeNode(self);
     }
-    int cur = a1->root;
-    for (s64 i = a3 - 1; i >= 0; --i) {
-        Node* base = a1->nodes;
-        uint64_t key = a2[i];
+    int cur = self->root;
+    for (s64 i = depth - 1; i >= 0; --i) {
+        Node* base = self->nodes;
+        uint64_t key = callStack[i];
         int child = base[cur].firstChild;
         int found = -1;
         while (child > 0) {
@@ -52,17 +53,17 @@ int hkStackTracer__CallTree::insertCallStack(const uint64_t* a2, int a3) {
             child = base[child].nextSibling;
         }
         if (found == -1) {
-            found = hkStackTracer_CallTree_getFreeNode(a1);
-            Node* n = &a1->nodes[found];
+            found = hkStackTracer_CallTree_getFreeNode(self);
+            Node* n = &self->nodes[found];
             n->key = key;
             n->parent = cur;
             n->firstChild = -1;
-            n->nextSibling = a1->nodes[cur].firstChild;
-            a1->nodes[cur].firstChild = found;
+            n->nextSibling = self->nodes[cur].firstChild;
+            self->nodes[cur].firstChild = found;
         }
         cur = found;
     }
-    ++a1->nodes[cur].count;
+    ++self->nodes[cur].count;
     return cur;
 }
 

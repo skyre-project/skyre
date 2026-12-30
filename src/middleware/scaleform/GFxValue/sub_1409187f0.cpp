@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1409187f0_unk00_el) == 0x30, "Struct_1409187f0_unk00
 }
 
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
-extern "C" void CraftingSmithingItem_WriteToMovie(void* a1, void* a2, CraftingSubMenus__SmithingMenu* a3);  // 1409270f0
+extern "C" char GFxValue_ObjectInterface_GetElement(void** rootHandle, void* arrayObj, int index, void* tag);  // 140cf5820
+extern "C" void CraftingSmithingItem_WriteToMovie(void* itemMovie, void* entry, CraftingSubMenus__SmithingMenu* menu);  // 1409270f0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 
@@ -41,7 +41,7 @@ struct GFxVal {
 };
 }
 
-extern "C" void sub_1409187f0(CraftingSubMenus__SmithingMenu* self /* src: GUESS (medium) */, Struct_1409217e0* object /* src: GUESS (low) */, bool a3) {
+extern "C" void sub_1409187f0(CraftingSubMenus__SmithingMenu* self /* src: GUESS (medium) */, Struct_1409217e0* object /* src: GUESS (low) */, bool refreshFlag /* src: GUESS (medium) */) {
     if (((self->itemList.type & 0x8Fu) - 6 <= 2) && ((self->entryList.type & 0x8Fu) == 7)) {
         unsigned int i = 0;
         if (GFxValue_ObjectInterface_GetArraySize((char*)self->entryList.objectInterface, (char*)self->entryList.value) != 0) {
@@ -57,7 +57,7 @@ extern "C" void sub_1409187f0(CraftingSubMenus__SmithingMenu* self /* src: GUESS
             } while (i < GFxValue_ObjectInterface_GetArraySize((char*)self->entryList.objectInterface, (char*)self->entryList.value));
         }
     }
-    GFxVal arg(a3);
+    GFxVal arg(refreshFlag);
     GFxValue_ObjectInterface_Invoke(
         (void**)self->craftingMenu.objectInterface,
         (char*)self->craftingMenu.value,

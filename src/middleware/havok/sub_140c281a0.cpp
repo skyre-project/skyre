@@ -12,8 +12,9 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" void* sub_140c281a0(hkTraceStream* a1, char a2) {
-    hkTraceStream* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140c281a0(hkTraceStream* trace /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkTraceStream* self = trace;
     int v2 = self->titles.capacityAndFlags;
     self->titles.size = 0;
     if (v2 >= 0) {
@@ -22,16 +23,16 @@ extern "C" void* sub_140c281a0(hkTraceStream* a1, char a2) {
     self->titles.data = 0;
     self->titles.capacityAndFlags = 0x80000000u;
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x30);
-        return a1;
+    if ((deleteFlags & 1) == 0)
+        return trace;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(trace, 0x30);
+        return trace;
     }
-    unsigned short v5 = self->memSizeAndFlags;
-    unsigned int v6 = (v5 == 0xFFFF) ? 0x30u : (unsigned int)v5;
+    unsigned short storedSize = self->memSizeAndFlags;
+    unsigned int blockSize = (storedSize == 0xFFFF) ? 0x30u : (unsigned int)storedSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(trace, blockSize);
+    return trace;
 }

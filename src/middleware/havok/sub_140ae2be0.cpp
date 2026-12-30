@@ -17,8 +17,9 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkbDelayedModifier* sub_140ae2be0(hkbDelayedModifier* self, unsigned char a2, hkReferencedObject* referencedObject, hkpSimulationIsland* simulationIsland) {
-    unsigned char flags = a2;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbDelayedModifier* sub_140ae2be0(hkbDelayedModifier* self, unsigned char deleteFlags /* src: GUESS (high) */, hkReferencedObject* referencedObject, hkpSimulationIsland* simulationIsland) {
+    unsigned char flags = deleteFlags;
     hkbModifier* modifier = self->modifier;
     if (modifier)
         hkReferencedObject_RemoveReference((RefObj*)modifier);
@@ -32,13 +33,13 @@ extern "C" hkbDelayedModifier* sub_140ae2be0(hkbDelayedModifier* self, unsigned 
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v8;
+    unsigned int allocSize;
     if (memSizeAndFlags == 0xFFFF)
-        v8 = 0x68;
+        allocSize = 0x68;
     else
-        v8 = memSizeAndFlags;
+        allocSize = memSizeAndFlags;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, v8);
+    obj->blockFree(self, allocSize);
     return self;
 }

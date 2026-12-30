@@ -46,10 +46,10 @@ struct Tmp {
 };
 }
 
-extern "C" long long* sub_141331110(long long* a1, unsigned long long* a2) {
+extern "C" long long* sub_141331110(long long* out /* src: GUESS (medium) */, unsigned long long* source /* src: GUESS (medium) */) {
     Struct_141331110_v4* newCallback = (Struct_141331110_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_Bundle_bnet_HttpResponseInfo_vftable;
-    unsigned long long callable = a2[1];
+    unsigned long long callable = source[1];
     Tmp t10;
     Tmp t12;
     Tmp* movedPair;
@@ -88,10 +88,10 @@ extern "C" long long* sub_141331110(long long* a1, unsigned long long* a2) {
     newCallback->unk2C0 = 0;
     newCallback->unk4C0 = 0;
     newCallback->unk4C8 = 0;
-    newCallback->unk78 = a2[0xF];
-    newCallback->unk4C0 = a2[0x98];
+    newCallback->unk78 = source[0xF];
+    newCallback->unk4C0 = source[0x98];
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_Bundle_bnet_HttpResponseInfo_vftable;
-    *(char**)a1 = (char*)newCallback;
-    a1[1] = (long long)(void*)bnet_DeleteObject_31d30;
-    return a1;
+    *(char**)out = (char*)newCallback;
+    out[1] = (long long)(void*)bnet_DeleteObject_31d30;
+    return out;
 }

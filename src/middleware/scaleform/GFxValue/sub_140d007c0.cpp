@@ -16,19 +16,19 @@ extern "C" void GArrayDataBase_GASString_Reserve(void* self, void* self2, unsign
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d007c0(Arr* self /* src: GUESS (medium) */, unsigned long long a2) {
+extern "C" void sub_140d007c0(Arr* self /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (high) */) {
     Arr* pheapAddr = self;
-    unsigned long long v2 = self->size;
-    unsigned long long v9;
-    if (a2 >= v2) {
-        if (a2 >= self->cap) {
-            v9 = a2 + (a2 >> 2);
+    unsigned long long oldSize = self->size;
+    unsigned long long reserveCount;
+    if (newSize >= oldSize) {
+        if (newSize >= self->cap) {
+            reserveCount = newSize + (newSize >> 2);
             goto LABEL_10;
         }
     } else {
-        Obj** p = self->data + (v2 - 1);
-        unsigned long long n = v2 - a2;
-        if (v2 != a2) {
+        Obj** p = self->data + (oldSize - 1);
+        unsigned long long n = oldSize - newSize;
+        if (oldSize != newSize) {
             do {
                 Obj* o = *p;
                 if (--o->rc == 0)
@@ -37,17 +37,17 @@ extern "C" void sub_140d007c0(Arr* self /* src: GUESS (medium) */, unsigned long
                 n--;
             } while (n);
         }
-        if (a2 < (self->cap >> 1)) {
-            v9 = a2;
+        if (newSize < (self->cap >> 1)) {
+            reserveCount = newSize;
             self = pheapAddr;
         LABEL_10:
-            GArrayDataBase_GASString_Reserve(self, pheapAddr, v9);
+            GArrayDataBase_GASString_Reserve(self, pheapAddr, reserveCount);
         }
     }
-    pheapAddr->size = a2;
-    if (a2 > v2) {
-        Obj** q = pheapAddr->data + v2;
-        for (unsigned long long i = a2 - v2; i; --i) {
+    pheapAddr->size = newSize;
+    if (newSize > oldSize) {
+        Obj** q = pheapAddr->data + oldSize;
+        for (unsigned long long i = newSize - oldSize; i; --i) {
             Obj* f = pheapAddr->fill;
             *q++ = f;
             ++f->rc;

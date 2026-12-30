@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_1412d32f0_p) == 0x20, "Struct_1412d32f0_p layout");
 
 extern "C" char* bnet_CallbackParams_ctor_d1760(char* self, char* other);  // 1412d1760
 extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long key);  // 1412b4840
-extern "C" long long BSPlatform_OnUploadStarted(unsigned long long a1, int a2, char* a3);  // 1412d3900
-extern "C" long long BSPlatform_BSUploadRequest_OnChunkUploaded(char* a1, void* a2);  // 1412d3e60
+extern "C" long long BSPlatform_OnUploadStarted(unsigned long long requestId, int status, char* uploadTask);  // 1412d3900
+extern "C" long long BSPlatform_BSUploadRequest_OnChunkUploaded(char* uploadTask, void* chunkResult);  // 1412d3e60
 
 namespace {
 struct RefBlock {
@@ -48,8 +48,8 @@ struct ResultHolder {
 };
 }  // namespace
 
-extern "C" void sub_1412d32f0(char** a1, char* a2) {
-    ResultHolder res(a2);
+extern "C" void sub_1412d32f0(char** a1, char* completion /* src: GUESS (medium) */) {
+    ResultHolder res(completion);
     int err = BSPlatform_GetBNetResultFromError(res.err);
     if (err) {
         Struct_1412d32f0_p* p = (Struct_1412d32f0_p*)a1[1];

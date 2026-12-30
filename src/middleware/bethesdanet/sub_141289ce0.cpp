@@ -10,10 +10,10 @@ extern "C" void* std_vector_Change_array_89790(void* a, unsigned long long buf, 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141289ce0(unsigned long long* object /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (medium) */) {
     long long size = (long long)(object[1] - object[0]) / 0x178LL;
-    unsigned long long v5 = 0x178ULL * capacity;
+    unsigned long long allocBytes = 0x178ULL * capacity;
     if (capacity > 0xAE4C415C9882B9ULL)
-        v5 = 0xFFFFFFFFFFFFFFFFULL;
-    unsigned long long block = MemoryManager_AllocAligned_0ec50(v5);
+        allocBytes = 0xFFFFFFFFFFFFFFFFULL;
+    unsigned long long block = MemoryManager_AllocAligned_0ec50(allocBytes);
     try {
         std_Uninitialized_copy_8a4e0((void*)object, (void*)object[0], (void*)object[1], (void*)block);
     } catch (...) {

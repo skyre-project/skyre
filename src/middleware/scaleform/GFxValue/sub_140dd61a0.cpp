@@ -26,19 +26,19 @@ static_assert(sizeof(Struct_140dd61a0_b) == 0x20, "Struct_140dd61a0_b layout");
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GRefCountCollector_323_RemoveFromRoots(GRefCountCollector_323* pool, char* e);  // 140cf6f90
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, GRefCountCollector_323* prcc);  // 140d0fee0
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long owner, GRefCountCollector_323* prcc);  // 140d0fee0
 extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool);  // 140d159d0
 
-extern "C" char sub_140dd61a0(Struct_140d84db0* a1, GRefCountCollector_323* collector /* src: GUESS (low) */) {
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)a1, collector);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&a1->unk78, (char*)collector);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&a1->unk90, (char*)collector);
-    Struct_140dd61a0_arr* arr = (Struct_140dd61a0_arr*)a1->unkA8;
+extern "C" char sub_140dd61a0(Struct_140d84db0* objectBase /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (low) */) {
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)objectBase, collector);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk78, (char*)collector);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk90, (char*)collector);
+    Struct_140dd61a0_arr* arr = (Struct_140dd61a0_arr*)objectBase->unkA8;
     if (!arr) return 0;
     unsigned long long n = arr->unk08;
     if (!n) return 0;
     for (unsigned long long i = 0; i < n; ++i) {
-        char* arr2 = a1->unkA8;
+        char* arr2 = objectBase->unkA8;
         Struct_140dd61a0_b* b = (Struct_140dd61a0_b*)((char**)(*(char**)arr2))[i];
         if (!b) continue;
         unsigned* rc = (unsigned*)&b->unk10;

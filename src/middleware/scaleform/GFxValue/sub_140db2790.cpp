@@ -30,15 +30,16 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
 extern "C" void** GASString_ToLower(void* p, void** out);  // 140d0ac40
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_140d0cbf0* sub_140db2790(GASFnCall* fnCall) {
-    Struct_140db2790_v10* v10;
+    Struct_140db2790_v10* lowerHolder;
     if (!GASFnCall_CheckThisPtr(fnCall, 8)) {
         GASFnCall_ThisPtrError((char*)fnCall, "String", 0, 0);
         return 0;
     }
     Struct_140db2790_v3* thisObject = (Struct_140db2790_v3*)fnCall->ThisPtr;
-    void* v4 = thisObject ? (void*)&thisObject->unk48 : (void*)0x68;
-    void** lowercaseText = GASString_ToLower(v4, (void**)&v10);
+    void* stringBase = thisObject ? (void*)&thisObject->unk48 : (void*)0x68;
+    void** lowercaseText = GASString_ToLower(stringBase, (void**)&lowerHolder);
     GASValue* resultValue = fnCall->Result;
     if (resultValue->T >= 5u)
         GASValue_DropRefs(resultValue);
@@ -46,8 +47,8 @@ extern "C" Struct_140d0cbf0* sub_140db2790(GASFnCall* fnCall) {
     Struct_140d0cbf0* result = (Struct_140d0cbf0*)*lowercaseText;
     resultValue->unk08 = result;
     ++result->unk10;
-    Obj* v8 = (Obj*)v10;
-    if ((v10->unk10)-- == 1)
-        GASStringNode_ReleaseNode(v8);
+    Obj* lowerNode = (Obj*)lowerHolder;
+    if ((lowerHolder->unk10)-- == 1)
+        GASStringNode_ReleaseNode(lowerNode);
     return result;
 }

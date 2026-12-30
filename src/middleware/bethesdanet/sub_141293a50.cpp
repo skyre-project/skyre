@@ -5,10 +5,10 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141ad3f90[];
 extern "C" char DAT_141ad3fb8[];
 
-extern "C" void** sub_141293a50(void** a1) {
+extern "C" void** sub_141293a50(void** source /* src: GUESS (medium) */) {
     void** result = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     result[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne_5;
-    result[1] = *a1;
+    result[1] = *source;
     result[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_std_shared_ptr_bne_6;
     return result;
 }

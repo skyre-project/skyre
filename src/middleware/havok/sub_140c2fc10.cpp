@@ -173,9 +173,9 @@ extern "C" unsigned int DAT_14325a8e0;  // hkMonitorStream TLS index
 extern "C" unsigned int DAT_14325a844;  // hkMemoryRouter TLS index
 extern "C" char DAT_1419c09c0[];  // "Et" monitor end tag
 
-extern "C" float** hkPredGskAgent3_sepNormal(float*** self, int64_t a2, unsigned char* cache, __m128* a4);  // 140c2f850
+extern "C" float** hkPredGskAgent3_sepNormal(float*** self, int64_t a2, unsigned char* cache, __m128* contactOut);  // 140c2f850
 extern "C" void hkVector4_setRotatedDir(__m128* result, const __m128* columns, const __m128* direction);  // 140aa7180
-extern "C" float hkPredGskfAgent3_getFatCapsuleDistance(Struct_140c2fc10* a1, char* a2, unsigned char* a3);  // 140c30790
+extern "C" float hkPredGskfAgent3_getFatCapsuleDistance(Struct_140c2fc10* fatPair, char* a2, unsigned char* agentState);  // 140c30790
 extern "C" void hkGskManifold_cleanup(unsigned char* a1, void** contactMgr, long long a3);  // 140c9a310
 extern "C" void havok_processToi(void*** agent, float allowedPenetration, float minSeparation, float toiSeparation, uint8_t* cache, __m128* separatingNormal, char* output);  // 140c9b230
 extern "C" float hkpCylinderShape_GetCylRadius(char* a);  // 140b42a40
@@ -266,20 +266,21 @@ __forceinline void ToWorld(__m128* v, int last, const __m128* t) {
 
 }  // namespace
 
-extern "C" char* sub_140c2fc10(Struct_140c2fc10* a1, char* entry /* src: GUESS (medium) */, Struct_140c2fc10_a3* a3, __m128* a4, Struct_140c99eb0* output /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) */, char* entry /* src: GUESS (medium) */, Struct_140c2fc10_a3* agentState /* src: GUESS (medium) */, __m128* contactOut /* src: GUESS (medium) */, Struct_140c99eb0* output /* src: GUESS (medium) */) {
     MonStart();
-    unsigned char fl = ((unsigned char*)a3)[0xb];
-    float distAtT1 = a1->unk70;
-    CdBody** slots[2] = {(CdBody**)a1, (CdBody**)&a1->unk08};
-    Struct_140c2fc10_cache* cache = (Struct_140c2fc10_cache*)&a3->unk0C;
+    unsigned char fl = ((unsigned char*)agentState)[0xb];
+    float distAtT1 = fatPair->unk70;
+    CdBody** slots[2] = {(CdBody**)fatPair, (CdBody**)&fatPair->unk08};
+    Struct_140c2fc10_cache* cache = (Struct_140c2fc10_cache*)&agentState->unk0C;
     int capsule[2] = {fl & 1, fl & 2};
     int expanded[2] = {fl & 4, fl & 8};
     CdBody* saved[2] = {0, 0};
     CdBody entries[2];
     __m128 sep;
-    __m128 v104;
+    __m128 rotDir;
     GskVerts gv;
-    hkPredGskAgent3_sepNormal((float***)a1, (int64_t)entry, (unsigned char*)a3, &sep);
+    hkPredGskAgent3_sepNormal((float***)fatPair, (int64_t)entry, (unsigned char*)agentState, &sep);
 
     for (int i = 0; i < 2; ++i) {
         if (!capsule[i])
@@ -294,45 +295,45 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* a1, char* entry /* src: GUESS (
         float inv = (0.5f * rr) * (3.0f - (len * rr) * rr);
         if (len == 0.0f)
             inv = 0.0f;
-        v104 = _mm_mul_ps(d, _mm_set1_ps(inv));
-        hkVector4_setRotatedDir(&v104, (const __m128*)body->motion, &v104);
-        __m128 p = _mm_mul_ps(sep, v104);
+        rotDir = _mm_mul_ps(d, _mm_set1_ps(inv));
+        hkVector4_setRotatedDir(&rotDir, (const __m128*)body->motion, &rotDir);
+        __m128 p = _mm_mul_ps(sep, rotDir);
         float dot = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55)) + _mm_cvtss_f32(p);
         dot = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xaa)) + dot;
         float ad = fabsf(dot);
         if (expanded[i]) {
             if (!(ad > 0.1f))
                 continue;
-            if (hkPredGskfAgent3_getFatCapsuleDistance(a1, entry, (unsigned char*)a3) >= 0.0f)
+            if (hkPredGskfAgent3_getFatCapsuleDistance(fatPair, entry, (unsigned char*)agentState) >= 0.0f)
                 continue;
             expanded[i] = 0;
-            ((unsigned char*)a3)[0xb] &= (unsigned char)~(4 << i);
+            ((unsigned char*)agentState)[0xb] &= (unsigned char)~(4 << i);
         } else {
-            if (ad >= 0.05f && !(hkPredGskfAgent3_getFatCapsuleDistance(a1, entry, (unsigned char*)a3) > 0.01f))
+            if (ad >= 0.05f && !(hkPredGskfAgent3_getFatCapsuleDistance(fatPair, entry, (unsigned char*)agentState) > 0.01f))
                 continue;
             expanded[i] = 1;
-            ((unsigned char*)a3)[0xb] |= (unsigned char)(4 << i);
+            ((unsigned char*)agentState)[0xb] |= (unsigned char)(4 << i);
         }
-        hkGskManifold_cleanup((unsigned char*)cache, (void**)a1->unk20, output->unk08);
+        hkGskManifold_cleanup((unsigned char*)cache, (void**)fatPair->unk20, output->unk08);
         entry[2] = cache->unk02;
     }
 
-    Struct_140c9a890* cin = (Struct_140c9a890*)a1->unk18;
+    Struct_140c9a890* cin = (Struct_140c9a890*)fatPair->unk18;
     Struct_140c2fc10_cfg* cfg = (Struct_140c2fc10_cfg*)cin->unk70;
     bool done = false;
     int gsk = 0;
     float sepW;
     if (cfg->unk10 != 0) {
-        CdBody* ra = (CdBody*)a1->unk00;
+        CdBody* ra = (CdBody*)fatPair->unk00;
         while (ra->parent)
             ra = ra->parent;
-        CdBody* rb = (CdBody*)a1->unk08;
+        CdBody* rb = (CdBody*)fatPair->unk08;
         while (rb->parent)
             rb = rb->parent;
         float fb = ((Struct_140c2fc10_rb*)rb)->unk68;
         float fa = ((Struct_140c2fc10_rb*)ra)->unk68;
         float x = fb < fa ? fb : fa;
-        float w = ((float*)a4)[3];
+        float w = ((float*)contactOut)[3];
         float t2 = x * cfg->unk1C + w;
         float t0 = x * cfg->unk18;
         t2 = t2 < t0 ? t2 : t0;
@@ -340,24 +341,24 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* a1, char* entry /* src: GUESS (
             float t3 = x * cfg->unk2C + w;
             float t1 = x * cfg->unk28;
             t3 = t3 < t1 ? t3 : t1;
-            havok_processToi((void***)a1, x, t2, t3, (unsigned char*)a3, a4, (char*)output);
+            havok_processToi((void***)fatPair, x, t2, t3, (unsigned char*)agentState, contactOut, (char*)output);
             sepW = ((float*)&sep)[3];
             goto L47;
         }
     }
     sepW = ((float*)&sep)[3];
-    if (!(distAtT1 > cfg->unk0C) || (((unsigned char*)a3)[0xb] & 0x10))
+    if (!(distAtT1 > cfg->unk0C) || (((unsigned char*)agentState)[0xb] & 0x10))
         goto L47;
     if (sepW >= cin->unk10)
         goto L47;
-    ((float*)a4)[3] = distAtT1;
+    ((float*)contactOut)[3] = distAtT1;
     if (cache->unk02 == 0)
         goto L72;
     Expand(expanded, slots, entries, saved);
     {
-        CdBody* A = (CdBody*)a1->unk00;
-        CdBody* B = (CdBody*)a1->unk08;
-        float tol = ((Struct_140c2fc10_unk18*)a1->unk18)->unk10;
+        CdBody* A = (CdBody*)fatPair->unk00;
+        CdBody* B = (CdBody*)fatPair->unk08;
+        float tol = ((Struct_140c2fc10_unk18*)fatPair->unk18)->unk10;
         gv.tol = tol;
         Struct_140c2fc10_shA* shA = (Struct_140c2fc10_shA*)A->shape;
         Struct_140c2fc10_shB* shB = (Struct_140c2fc10_shB*)B->shape;
@@ -365,7 +366,7 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* a1, char* entry /* src: GUESS (
         gv.rA = shA->unk20;
         gv.rB = shB->unk20;
         float s = (gv.rA + tol) + gv.rB;
-        gv.normal = *a4;
+        gv.normal = *contactOut;
         gv.sumSq = s * s;
         if (cache->unk02) {
             unsigned char nA = cache->unk00;
@@ -377,8 +378,8 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* a1, char* entry /* src: GUESS (
             (*(void (**)(char*, unsigned short*, unsigned, __m128*))(*(char**)shB + 0x78))((char*)shB, ids + nA2, cache->unk01, vb);
             ToWorld(vb, (int)cache->unk01 - 1, (const __m128*)B->motion);
         }
-        gsk = hkGskManifold_verifyAndGetPoints((unsigned char*)cache, gv.v, 0, (__m128**)output, (int64_t)a1->unk20);
-        if (gsk != 0 && (((unsigned char*)a3)[0xb] & 0x80)) {
+        gsk = hkGskManifold_verifyAndGetPoints((unsigned char*)cache, gv.v, 0, (__m128**)output, (int64_t)fatPair->unk20);
+        if (gsk != 0 && (((unsigned char*)agentState)[0xb] & 0x80)) {
             *(long long*)&output->unk00 += (long long)cache->unk02 * -0x30;
             sepW = ((float*)&sep)[3];
             goto L47;
@@ -395,19 +396,19 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* a1, char* entry /* src: GUESS (
     }
 
 L47:
-    if (sepW >= ((Struct_140c2fc10_unk18*)a1->unk18)->unk10) {
+    if (sepW >= ((Struct_140c2fc10_unk18*)fatPair->unk18)->unk10) {
         if (cache->unk02)
-            hkGskManifold_cleanup((unsigned char*)cache, (void**)a1->unk20, output->unk08);
+            hkGskManifold_cleanup((unsigned char*)cache, (void**)fatPair->unk20, output->unk08);
     } else {
         if (!done)
             Expand(expanded, slots, entries, saved);
-        unsigned char* hdr = (unsigned char*)a3;
+        unsigned char* hdr = (unsigned char*)agentState;
         int e0 = expanded[0];
         int e1 = expanded[1];
         if (e0 || e1) {
-            Struct_140c2fc10_b* b = (Struct_140c2fc10_b*)&v104;
-            b->unk00 = a3->unk00;
-            b->unk08 = a3->unk08;
+            Struct_140c2fc10_b* b = (Struct_140c2fc10_b*)&rotDir;
+            b->unk00 = agentState->unk00;
+            b->unk08 = agentState->unk08;
             hdr = (unsigned char*)b;
             unsigned short* w = (unsigned short*)b;
             unsigned char cl;
@@ -435,9 +436,9 @@ L47:
                 }
             }
         }
-        hkGskAgentUtil_processCollisionNoTim(a1, entry, a3, hdr, (unsigned char*)cache, a4, gsk, output);
+        hkGskAgentUtil_processCollisionNoTim(fatPair, entry, agentState, hdr, (unsigned char*)cache, contactOut, gsk, output);
     }
-    *a4 = sep;
+    *contactOut = sep;
 
 L72:
     for (int i = 0; i < 2; ++i) {
@@ -451,5 +452,5 @@ L72:
     entry[2] = cache->unk02;
     MonEnd();
     long long n = (long long)(int)(2 * (cache->unk00 + cache->unk01 + 4 * cache->unk02) + 4);
-    return (char*)a3 + ((n + 0x1b) & ~0xfLL);
+    return (char*)agentState + ((n + 0x1b) & ~0xfLL);
 }

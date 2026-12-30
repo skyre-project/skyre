@@ -78,8 +78,8 @@ struct ArgStruct {
 
 }  // namespace
 
-extern "C" void sub_1413aa9c0(Struct_1413aa9c0_a1* self /* src: GUESS (medium) */, ArgStruct* a2) {
-    ArgStruct local(*a2);
+extern "C" void sub_1413aa9c0(Struct_1413aa9c0_a1* self /* src: GUESS (medium) */, ArgStruct* source /* src: GUESS (medium) */) {
+    ArgStruct local(*source);
     Struct_1413aa9c0_v5* unk08 = self->unk08;
     if (local.f18 == 0) {
         if (local.ptr->unk18 == 0) {

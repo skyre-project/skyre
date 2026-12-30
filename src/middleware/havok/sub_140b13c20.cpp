@@ -199,7 +199,7 @@ extern "C" void hkbGeneratorOutput_setAllPoseBonesValid(char** output);  // 140a
 extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* output, void* skeleton, void* transforms);  // 140ad87b0
 extern "C" unsigned char* hkaLookAtIkSolver_solve(void* outFlag, void* setup, void* targetWS, float weight, void* boneXf, void* limits);  // 140bfd980
 
-extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src: FO4_PDB */, long long* inOut /* name src: FO4_PDB */) {
+extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium) */, char** context /* name src: FO4_PDB */, long long* inOut /* name src: FO4_PDB */) {
     Struct_140b13c20_tls* tls = (Struct_140b13c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b13c20_cur* cur = (Struct_140b13c20_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -217,11 +217,11 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src:
     if (numBones == 0)
         return;
 
-    short headIdx = a1->headIndex;
+    short headIdx = modifier->headIndex;
     if (headIdx < 0)
         return;
 
-    short neckIdx = a1->neckIndex;
+    short neckIdx = modifier->neckIndex;
     if (neckIdx < 0)
         return;
 
@@ -231,7 +231,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src:
     if ((int)neckIdx >= numBones)
         return;
 
-    bool isOn = *(unsigned char*)&a1->isOn != 0;
+    bool isOn = *(unsigned char*)&modifier->isOn != 0;
     Struct_140b13c20_skel* skel = (Struct_140b13c20_skel*)((Struct_140b13c20_x50*)(((Struct_140b13c20_context*)(*context))->unk50))->unk20;
 
     PoseObj pose;
@@ -309,7 +309,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src:
     void** localOut = (void**)hkaPose_accessUnsyncedPoseLocalSpace(&pose);
     hkbGeneratorOutputUtils_getPoseLocalSpace(inOut, skel, *localOut);
 
-    int hIdx = a1->headIndex;
+    int hIdx = modifier->headIndex;
     uint32_t* bFlags = (uint32_t*)pose.boneFlags.data;
     Xf* headXf;
     if ((bFlags[hIdx] & 2) != 0) {
@@ -319,7 +319,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src:
         headXf = (Xf*)(pose.modelPose.data)[(intptr_t)hIdx].unk00;
     }
 
-    int nIdx = a1->neckIndex;
+    int nIdx = modifier->neckIndex;
     Xf* neckXf;
     if ((bFlags[nIdx] & 2) != 0) {
         neckXf = hkaPose_calculateBoneModelSpace((void**)&pose, nIdx);
@@ -344,7 +344,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src:
 
     __m128 headRot = headXf->vec[1];
     __m128 headRotW = _mm_shuffle_ps(headRot, headRot, 0xFF);
-    __m128 senseAxis = (*(__m128*)&a1->headForwardLS.x);
+    __m128 senseAxis = (*(__m128*)&modifier->headForwardLS.x);
     __m128 prod = _mm_mul_ps(senseAxis, headRot);
     __m128 dot = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0xAA), _mm_add_ss(_mm_shuffle_ps(prod, prod, 0x55), prod));
     dot = _mm_shuffle_ps(dot, dot, 0);
@@ -354,7 +354,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src:
     __m128 cross = _mm_mul_ps(_mm_sub_ps(c1, c2), headRotW);
 
     V4 targetPos;
-    targetPos.v = *(__m128*)&a1->targetWS.x;
+    targetPos.v = *(__m128*)&modifier->targetWS.x;
 
     __m128 w2m = _mm_add_ps(_mm_mul_ps(headRotW, headRotW), kVec4_Neg0p5);
     __m128 rotSenseHalf = _mm_add_ps(cross, _mm_add_ps(_mm_mul_ps(w2m, senseAxis), _mm_mul_ps(dot, headRot)));
@@ -373,37 +373,37 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src:
         float dotVal = _mm_cvtss_f32(dSum);
         *(float*)&outFlag = dotVal;
         if (dotVal >= 0.0f) {
-            if (a1->lookAtWeight > 0.0f) {
-                __m128 newTargetGain = _mm_load_ss(&a1->newTargetGain);
+            if (modifier->lookAtWeight > 0.0f) {
+                __m128 newTargetGain = _mm_load_ss(&modifier->newTargetGain);
                 newTargetGain = _mm_shuffle_ps(newTargetGain, newTargetGain, 0);
                 __m128 invGain = _mm_sub_ps(kVec4_1_copy2, newTargetGain);
-                (*(__m128*)&a1->lookAtLastTargetWS.x) = _mm_add_ps(_mm_mul_ps(invGain, (*(__m128*)&a1->lookAtLastTargetWS.x)), _mm_mul_ps(targetPos.v, newTargetGain));
+                (*(__m128*)&modifier->lookAtLastTargetWS.x) = _mm_add_ps(_mm_mul_ps(invGain, (*(__m128*)&modifier->lookAtLastTargetWS.x)), _mm_mul_ps(targetPos.v, newTargetGain));
             } else {
-                (*(__m128*)&a1->lookAtLastTargetWS.x) = targetPos.v;
+                (*(__m128*)&modifier->lookAtLastTargetWS.x) = targetPos.v;
             }
             targetGain = kFloat_1_copy10;
-            gain = a1->onGain;
+            gain = modifier->onGain;
         } else {
-            gain = a1->offGain;
+            gain = modifier->offGain;
         }
     } else {
-        gain = a1->offGain;
+        gain = modifier->offGain;
     }
 
-    float curWeight = a1->lookAtWeight;
+    float curWeight = modifier->lookAtWeight;
     float newWeight = (targetGain - curWeight) * gain + curWeight;
-    a1->lookAtWeight = newWeight;
+    modifier->lookAtWeight = newWeight;
 
     if (newWeight < kFloat_0p01_copy3) {
-        *(int*)&a1->lookAtWeight = 0;
-        *(unsigned char*)&a1->isTargetInsideLimitCone = 0;
+        *(int*)&modifier->lookAtWeight = 0;
+        *(unsigned char*)&modifier->isTargetInsideLimitCone = 0;
     } else {
         LookAtParams setup;
-        setup.fwdLS = *(__m128*)&a1->headForwardLS.x;
-        setup.eyePosHS = *(__m128*)&a1->eyePositionHS.x;
+        setup.fwdLS = *(__m128*)&modifier->headForwardLS.x;
+        setup.eyePosHS = *(__m128*)&modifier->eyePositionHS.x;
 
         float deg2rad = kFloat_0p01745329;
-        __m128 upAxis = (*(__m128*)&a1->neckForwardLS.x);
+        __m128 upAxis = (*(__m128*)&modifier->neckForwardLS.x);
         __m128 uProd = _mm_mul_ps(neckRot, upAxis);
         __m128 nRotW = _mm_shuffle_ps(neckRot, neckRot, 0xFF);
         __m128 nRotC9 = _mm_shuffle_ps(neckRot, neckRot, 0xC9);
@@ -423,15 +423,15 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src:
         uLenSq = _mm_shuffle_ps(uLenSq, uLenSq, 0);
         __m128 uRsqrt = _mm_rsqrt_ss(uLenSq);
         __m128 uZero = _mm_cmpeq_ss(uLenSq, zero);
-        setup.limitAngle = a1->limitAngleDegrees * deg2rad;
+        setup.limitAngle = modifier->limitAngleDegrees * deg2rad;
         __m128 uInvLen = _mm_mul_ss(_mm_mul_ss(half, uRsqrt), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(uLenSq, uRsqrt), uRsqrt)));
         __m128 uScale = _mm_andnot_ps(uZero, uInvLen);
         setup.upWS = _mm_mul_ps(rotUp, _mm_shuffle_ps(uScale, uScale, 0));
 
         Struct_140b13c20_r12_2* r12_2 = (Struct_140b13c20_r12_2*)*inOut;
-        hkQuaternion_RotatePointAboutAxis(&targetWS, (V4*)((char*)r12_2 + r12_2->unk14), (V4*)&a1->lookAtLastTargetWS);
+        hkQuaternion_RotatePointAboutAxis(&targetWS, (V4*)((char*)r12_2 + r12_2->unk14), (V4*)&modifier->lookAtLastTargetWS);
 
-        __m128 limAxis = (*(__m128*)&a1->neckRightLS.x);
+        __m128 limAxis = (*(__m128*)&modifier->neckRightLS.x);
         __m128 lProd = _mm_mul_ps(neckRot, limAxis);
         __m128 lDot = _mm_add_ss(_mm_shuffle_ps(lProd, lProd, 0xAA), _mm_add_ss(_mm_shuffle_ps(lProd, lProd, 0x55), lProd));
         lDot = _mm_shuffle_ps(lDot, lDot, 0);
@@ -447,16 +447,16 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src:
         __m128 rightWS = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(rotLim, rotLim, 0xC9), upD2), _mm_mul_ps(_mm_shuffle_ps(rotLim, rotLim, 0xD2), upC9));
 
         LimitParams limits;
-        limits.left = a1->limitAngleUp * deg2rad;
-        limits.right = a1->limitAngleDown * deg2rad;
-        limits.up = a1->limitAngleLeft * deg2rad;
-        limits.down = a1->limitAngleRight * deg2rad;
+        limits.left = modifier->limitAngleUp * deg2rad;
+        limits.right = modifier->limitAngleDown * deg2rad;
+        limits.up = modifier->limitAngleLeft * deg2rad;
+        limits.down = modifier->limitAngleRight * deg2rad;
         limits.rightWS = rightWS;
 
-        LimitParams* limPtr = *(unsigned char*)&a1->individualLimitsOn != 0 ? &limits : nullptr;
-        __m128* boneXf = hkaPose_accessBoneModelSpace((long long*)&pose, a1->headIndex, 1);
-        unsigned char* res = hkaLookAtIkSolver_solve(&outFlag, &setup, &targetWS, a1->lookAtWeight, boneXf, limPtr);
-        *(unsigned char*)&a1->isTargetInsideLimitCone = *res;
+        LimitParams* limPtr = *(unsigned char*)&modifier->individualLimitsOn != 0 ? &limits : nullptr;
+        __m128* boneXf = hkaPose_accessBoneModelSpace((long long*)&pose, modifier->headIndex, 1);
+        unsigned char* res = hkaLookAtIkSolver_solve(&outFlag, &setup, &targetWS, modifier->lookAtWeight, boneXf, limPtr);
+        *(unsigned char*)&modifier->isTargetInsideLimitCone = *res;
 
         void** syncedOut = (void**)hkaPose_getSyncedPoseLocalSpace(&pose);
         Struct_140b13c20_r12_3* r12_3 = (Struct_140b13c20_r12_3*)*inOut;

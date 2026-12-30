@@ -11,8 +11,9 @@ static_assert(sizeof(Struct_140dc6e60_a1) == 0x10, "Struct_140dc6e60_a1 layout")
 }
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
-extern "C" void sub_140dc6e60(Struct_140dc6e60_a1* a1) {
-    unsigned char* v1 = (unsigned char*)a1->unk08;
-    GASValue_DropRefs(v1);
-    *v1 = 1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140dc6e60(Struct_140dc6e60_a1* stateObject /* src: GUESS (high) */) {
+    unsigned char* resultSlot = (unsigned char*)stateObject->unk08;
+    GASValue_DropRefs(resultSlot);
+    *resultSlot = 1;
 }

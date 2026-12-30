@@ -5,18 +5,18 @@ extern "C" void* bnet_ChunkBuffer_Free(void*);  // 141471110
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141423390(void* a1) {
+extern "C" void* sub_141423390(void* self /* src: GUESS (high) */) {
     void* result = 0;
-    if (a1) {
+    if (self) {
         try {
-            result = bnet_ChunkBuffer_Free(a1);
+            result = bnet_ChunkBuffer_Free(self);
         } catch (...) {
             throw;
         }
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (g_bnet_ModDetails_dtor_ptr)
-                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1);
+                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
         }
     }
     return result;

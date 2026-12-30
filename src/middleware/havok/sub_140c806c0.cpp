@@ -92,6 +92,7 @@ struct MoppQueryInput {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c806c0(hkpCdBody* bodyA, hkpCdBody* bodyB, __m128* input, hkpCdPointCollector* collector, hkpCdPointCollector* startCollector) {
     Struct_140c806c0_tls* tls = (Struct_140c806c0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c806c0_cur* cur = (Struct_140c806c0_cur*)tls->unk08;
@@ -110,7 +111,7 @@ extern "C" void* sub_140c806c0(hkpCdBody* bodyA, hkpCdBody* bodyB, __m128* input
     hkpShape* shape = bodyA->shape;
     shape->getAabbImpl(transform, ((Struct_140c806c0_a3*)input)->unk10, aabb);
 
-    __m128 v13 = input[6];
+    __m128 stepVec = input[6];
     __m128* motion = (__m128*)bodyB->motion;
     __m128 extents = aabb[1];
     __m128 halfVector = hkQuadRealHalf;
@@ -138,9 +139,9 @@ extern "C" void* sub_140c806c0(hkpCdBody* bodyA, hkpCdBody* bodyB, __m128* input
 
     __m128 stepWorld = _mm_add_ps(
         _mm_add_ps(
-            _mm_mul_ps(secondColumn, _mm_shuffle_ps(v13, v13, 0x55)),
-            _mm_mul_ps(_mm_shuffle_ps(v13, v13, 0x00), firstColumn)),
-        _mm_mul_ps(_mm_shuffle_ps(v13, v13, 0xAA), _mm_shuffle_ps(rotationRowA, translation, 0xE4)));
+            _mm_mul_ps(secondColumn, _mm_shuffle_ps(stepVec, stepVec, 0x55)),
+            _mm_mul_ps(_mm_shuffle_ps(stepVec, stepVec, 0x00), firstColumn)),
+        _mm_mul_ps(_mm_shuffle_ps(stepVec, stepVec, 0xAA), _mm_shuffle_ps(rotationRowA, translation, 0xE4)));
 
     query.vec0 = oneVector;
     query.vec2 = extents;

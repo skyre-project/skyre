@@ -13,19 +13,19 @@ extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_4e500(void* self);  // 14134e500
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
 
-extern "C" void* sub_141356040(void* self, int a2, void* a3, int a4, const wchar_t* a5, unsigned char a6, unsigned char a7) {
+extern "C" void* sub_141356040(void* self, int requestId /* src: GUESS (medium) */, void* a3, int a4, const wchar_t* callbackRef /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     Struct_14134dc00* p = (Struct_14134dc00*)self;
-    bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
+    bnet_Request_ctor_d39a0(self, requestId, a3, a4, a6, a7);
     p->unk00 = bnet_Mods_CollectionRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&p->unk21FB8);
-    void** v = (void**)a5;
+    void** v = (void**)callbackRef;
     p->unk23028 = v[0];
     p->unk23030 = v[1];
     v[0] = 0;
     v[1] = 0;
     p->unk23038 = 0;
     bnet_Request_AddAgentHeader_4e500(p);
-    a5 = (const wchar_t*)wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)p, wstr_Accept, (void**)&a5);
+    callbackRef = (const wchar_t*)wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)p, wstr_Accept, (void**)&callbackRef);
     return self;
 }

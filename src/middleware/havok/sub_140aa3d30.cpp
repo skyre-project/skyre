@@ -8,8 +8,8 @@
 
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" __int64 sub_140aa3d30(hkContainerDebugAllocator__Allocator* a1, unsigned int a2) {
+extern "C" __int64 sub_140aa3d30(hkContainerDebugAllocator__Allocator* a1, unsigned int bytes /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->debug;
-    return (__int64)obj->blockAlloc(a2);
+    return (__int64)obj->blockAlloc(bytes);
 }

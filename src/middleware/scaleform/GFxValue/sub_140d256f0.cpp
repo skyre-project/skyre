@@ -7,16 +7,17 @@
 extern "C" void GRefCountCollector_Collect(void* self, void* out);  // 140cf3f60
 extern "C" void GArrayPagedBase_GRefCountBaseGC_10_5_GAllocatorPagedLH_POD_ClearAndRelease(void* slot);  // 140d1ec80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_140d256f0(GASRefCountCollector* self) {
-    unsigned int v1 = *(unsigned int*)&self->Roots_Size;
+    unsigned int rootCount = *(unsigned int*)&self->Roots_Size;
     s64 pstat = 0;
     GRefCountCollector_Collect(self, &pstat);
-    unsigned int unk70 = v1;
-    if (v1 < self->PeakRootCount)
+    unsigned int unk70 = rootCount;
+    if (rootCount < self->PeakRootCount)
         unk70 = self->PeakRootCount;
     self->FrameCnt = 0;
     self->PeakRootCount = unk70;
-    self->LastRootCount = v1;
+    self->LastRootCount = rootCount;
     if (!(self->Flags & 1) && self->Roots_Size == 0)
         GArrayPagedBase_GRefCountBaseGC_10_5_GAllocatorPagedLH_POD_ClearAndRelease(&self->Roots_Size);
     unsigned int r = self->PresetMaxRootCount;

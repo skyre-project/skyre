@@ -55,21 +55,21 @@ static_assert(sizeof(Struct_140e7cd50_slot) == 0x28, "Struct_140e7cd50_slot layo
 
 extern "C" void* GHashSet_UInt16_SetRawCapacity(void** self, long long heapOwner, unsigned long long count);  // 140e81ef0
 
-extern "C" void sub_140e7cd50(void** a1, long long heapOwner /* src: GUESS (medium) */, const uint16_t* key /* src: GUESS (low) */, uint64_t hash /* src: GUESS (low) */) {
-    Struct_140e7cd50_hdr* table = (Struct_140e7cd50_hdr*)*a1;
+extern "C" void sub_140e7cd50(void** tableSlot /* src: GUESS (medium) */, long long heapOwner /* src: GUESS (medium) */, const uint16_t* key /* src: GUESS (low) */, uint64_t hash /* src: GUESS (low) */) {
+    Struct_140e7cd50_hdr* table = (Struct_140e7cd50_hdr*)*tableSlot;
     if (!table) {
-        GHashSet_UInt16_SetRawCapacity(a1, heapOwner, 8);
+        GHashSet_UInt16_SetRawCapacity(tableSlot, heapOwner, 8);
     } else {
         uint64_t mask = table->unk08;
         if (table->unk00 * 5 > mask * 4 + 4) {
-            GHashSet_UInt16_SetRawCapacity(a1, heapOwner, mask * 2 + 2);
+            GHashSet_UInt16_SetRawCapacity(tableSlot, heapOwner, mask * 2 + 2);
         }
     }
 
-    Struct_140e7cd50_hdr* hdr = (Struct_140e7cd50_hdr*)*a1;
+    Struct_140e7cd50_hdr* hdr = (Struct_140e7cd50_hdr*)*tableSlot;
     uint64_t idx = hash & hdr->unk08;
     ++hdr->unk00;
-    Struct_140e7cd50_base* base = (Struct_140e7cd50_base*)*a1;
+    Struct_140e7cd50_base* base = (Struct_140e7cd50_base*)*tableSlot;
     Struct_140e7cd50_slot* slot = (Struct_140e7cd50_slot*)((Struct_140e7cd50_base_el*)base)[idx].unk00;
     int64_t next = slot->unk10;
     uint16_t val;

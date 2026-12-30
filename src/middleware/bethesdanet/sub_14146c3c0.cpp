@@ -21,8 +21,8 @@ extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" size_t bnet_WideToUtf8(char* Dst, size_t SizeInBytes, wchar_t* a3, size_t Size);  // 14128f120
-extern "C" void FixedStringW_59_Append(void* self, const unsigned short* from, unsigned long long a3);  // 1414640a0
+extern "C" size_t bnet_WideToUtf8(char* Dst, size_t SizeInBytes, wchar_t* source, size_t Size);  // 14128f120
+extern "C" void FixedStringW_59_Append(void* self, const unsigned short* from, unsigned long long charCount);  // 1414640a0
 extern "C" int crt_memcpy_s_6e6c0(void* to, size_t room, const void* from, size_t size);  // 14146e6c0
 
 extern "C" unsigned int DAT_1420d5024;
@@ -61,18 +61,19 @@ struct TempFixedWString {
 
 }  // namespace
 
-extern "C" void sub_14146c3c0(unsigned long long* a1, const unsigned short* a2, unsigned long long a3) {
-    a1[3] = 0;
-    char* v5 = (char*)(a1 + 4);
-    *v5 = 0;
-    a1[1] = a1[0];
-    if (!a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14146c3c0(unsigned long long* dest /* src: GUESS (medium) */, const unsigned short* source /* src: GUESS (medium) */, unsigned long long wideCount /* src: GUESS (medium) */) {
+    dest[3] = 0;
+    char* inlineBuf = (char*)(dest + 4);
+    *inlineBuf = 0;
+    dest[1] = dest[0];
+    if (!wideCount) {
         return;
     }
 
-    TempFixedWString tmp(a2, a3);
-    size_t v8 = bnet_WideToUtf8(nullptr, 0, tmp.c_str(), a3);
-    if (v8 == (size_t)-1) {
+    TempFixedWString tmp(source, wideCount);
+    size_t encodedCount = bnet_WideToUtf8(nullptr, 0, tmp.c_str(), wideCount);
+    if (encodedCount == (size_t)-1) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 4)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 4) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT((void*)4, "FixedString Error: StringUtil::WCharToChar() count failed: Dump: %ls", tmp.c_str());
@@ -84,26 +85,26 @@ extern "C" void sub_14146c3c0(unsigned long long* a1, const unsigned short* a2, 
         return;
     }
 
-    if (a1[2] != a1[0]) {
-        FixedString_resize_68070(a1, v8 + 1);
-    } else if (v8 > 0x3B) {
-        FixedString_resize_68070(a1, v8 + 1);
-        crt_memcpy_s_6e6c0((void*)a1[0], a1[2] - a1[0], v5, a1[3] + 1);
+    if (dest[2] != dest[0]) {
+        FixedString_resize_68070(dest, encodedCount + 1);
+    } else if (encodedCount > 0x3B) {
+        FixedString_resize_68070(dest, encodedCount + 1);
+        crt_memcpy_s_6e6c0((void*)dest[0], dest[2] - dest[0], inlineBuf, dest[3] + 1);
     } else {
-        size_t oldLen = a1[3];
-        if (v8 > oldLen) {
-            memset((char*)((Struct_14146c3c0_a1*)a1)->unk20 + oldLen, 0, v8 - oldLen + 1);
+        size_t oldLen = dest[3];
+        if (encodedCount > oldLen) {
+            memset((char*)((Struct_14146c3c0_a1*)dest)->unk20 + oldLen, 0, encodedCount - oldLen + 1);
         } else {
-            *((char*)((Struct_14146c3c0_a1*)a1)->unk20 + v8) = 0;
+            *((char*)((Struct_14146c3c0_a1*)dest)->unk20 + encodedCount) = 0;
         }
     }
 
-    a1[3] = v8;
+    dest[3] = encodedCount;
     wchar_t* w = tmp.c_str();
-    if (a1[2] != a1[0]) {
-        v5 = (char*)a1[0];
+    if (dest[2] != dest[0]) {
+        inlineBuf = (char*)dest[0];
     }
-    if (bnet_WideToUtf8(v5, v8 + 1, w, a3) == (size_t)-1) {
+    if (bnet_WideToUtf8(inlineBuf, encodedCount + 1, w, wideCount) == (size_t)-1) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 4)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 4) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT((void*)4, "FixedString Error: StringUtil::WCharToChar() failed: Dump: %ls", tmp.c_str());

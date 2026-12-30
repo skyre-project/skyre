@@ -29,16 +29,17 @@ __forceinline void ReadU32(Holder& h, unsigned int* dst) {
 extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, TESFile* rec);  // 1401ceac0
 extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14014e3a0(unsigned int* out, TESFile* rec) {
     Holder h;
     TESFileChunkBuffer_ctor(&h, rec);
 
-    unsigned int v0;
-    unsigned int v1;
-    ReadU32(h, &v0);
-    ReadU32(h, &v1);
-    out[0] = v0;
-    out[1] = v1;
+    unsigned int firstWord;
+    unsigned int secondWord;
+    ReadU32(h, &firstWord);
+    ReadU32(h, &secondWord);
+    out[0] = firstWord;
+    out[1] = secondWord;
 
     ReadU32(h, &out[2]);
     ReadU32(h, &out[3]);
@@ -49,22 +50,22 @@ extern "C" void sub_14014e3a0(unsigned int* out, TESFile* rec) {
     unsigned int* cur = h.cur;
     unsigned int* next = cur + 1;
     if ((unsigned long long)next <= h.base + h.size) {
-        volatile unsigned int v7 = *cur;
+        volatile unsigned int extraWordA = *cur;
         if (h.swap) {
-            v7 = _byteswap_ulong(v7);
+            extraWordA = _byteswap_ulong(extraWordA);
         }
-        *(unsigned long long*)&out[8] = v7;
+        *(unsigned long long*)&out[8] = extraWordA;
         h.cur = next;
     }
 
     cur = h.cur;
     next = cur + 1;
     if ((unsigned long long)next <= h.base + h.size) {
-        volatile unsigned int v8 = *cur;
+        volatile unsigned int extraWordB = *cur;
         if (h.swap) {
-            v8 = _byteswap_ulong(v8);
+            extraWordB = _byteswap_ulong(extraWordB);
         }
-        *(unsigned long long*)&out[10] = v8;
+        *(unsigned long long*)&out[10] = extraWordB;
         h.cur = next;
     }
 

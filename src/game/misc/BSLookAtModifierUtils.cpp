@@ -232,7 +232,7 @@ struct RingBuf;
 }
 extern "C" void* hkaPose_getSyncedPoseLocalSpace(void* pose);
 extern "C" Xf* hkaPose_calculateBoneModelSpace(Struct_140aa0a10* self, int idx);
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);
 extern "C" void hkString_memCpy(char* a, char* b, char* c);
 extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const HashTable* table, uint64_t key, uint64_t defaultVal);
@@ -241,7 +241,7 @@ extern "C" void hkQuaternion_RotatePointAboutAxis(V4* o, V4* rec, V4* point);
 extern "C" void hkOstream_dtor_aeed0(void** self);
 extern "C" void* hkOstream_write_char_const(char* self, const char* a2);
 extern "C" void hkbEventQueue_Reserve(RingBuf* b, int want);
-extern "C" float BSLookAtModifierUtils_aimBone(void* self, void* boneData, void* a3, bool isActive, void* a5, float maximumAngle);
+extern "C" float BSLookAtModifierUtils_aimBone(void* self, void* boneData, void* pose, bool isActive, void* targetPos, float maximumAngle);
 extern "C" float acosf_a98fa(float x);
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" void* DAT_14325a898;

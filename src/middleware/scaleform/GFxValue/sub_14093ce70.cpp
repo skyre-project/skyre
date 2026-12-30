@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 extern "C" char* ClearArrayEntries(char** arrayBase, unsigned start, unsigned count);  // 14093c860
-extern "C" __int64 BSTArray_GFxValue_ConstructElements(__int64* a1, unsigned int start, unsigned int numElements);  // 14093c910
+extern "C" __int64 BSTArray_GFxValue_ConstructElements(__int64* elements, unsigned int start, unsigned int numElements);  // 14093c910
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890

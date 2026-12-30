@@ -7,12 +7,12 @@
 extern "C" long long GASObject_Finalize_GC(void* self);  // 140d125c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140dcd740(GASSharedObject* a1) {
-    volatile long* rc = (volatile long*)((a1->Name & 0xFFFFFFFFFFFFFFFCull) + 8);
+extern "C" long long sub_140dcd740(GASSharedObject* sharedObject /* src: GUESS (high) */) {
+    volatile long* rc = (volatile long*)((sharedObject->Name & 0xFFFFFFFFFFFFFFFCull) + 8);
     if (_InterlockedExchangeAdd(rc, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (char*)rc - 8);
-    rc = (volatile long*)((a1->LocalPath & 0xFFFFFFFFFFFFFFFCull) + 8);
+    rc = (volatile long*)((sharedObject->LocalPath & 0xFFFFFFFFFFFFFFFCull) + 8);
     if (_InterlockedExchangeAdd(rc, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (char*)rc - 8);
-    return GASObject_Finalize_GC(a1);
+    return GASObject_Finalize_GC(sharedObject);
 }

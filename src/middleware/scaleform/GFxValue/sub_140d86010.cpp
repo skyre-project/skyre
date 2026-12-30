@@ -79,8 +79,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141a2d918[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* environment, GFxASCharacter* asCharacter, int a4, int a5) {
-    int unk04 = a5;
+extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* environment, GFxASCharacter* asCharacter, int bytesLoaded /* src: GUESS (medium) */, int bytesTotal /* src: GUESS (medium) */) {
+    int unk04 = bytesTotal;
     long long ppath;
     // splitlocal_fix: retail stack record rsp+0x88..0x90 {v24 +0x0, v25 +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v24[0x8 + 0x10];
@@ -96,7 +96,7 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
     long long descNode;
     Struct_140d86010_v12* entry;
     void* key;
-    unsigned long long stack, reloadedStack, v16;
+    unsigned long long stack, reloadedStack, characterSlot;
     int firstArgBottomIndex;
     char* pthis;
 
@@ -112,11 +112,11 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
         if (!descNode)
             entry = 0;
         if (entry) {
-            entry->unk00 = a4;
+            entry->unk00 = bytesLoaded;
             entry->unk04 = unk04;
         } else {
             pmemAddr[0] = (unsigned long long)&ppath;
-            copy = a4;
+            copy = bytesLoaded;
             progressBytes = unk04;
             pmemAddr[1] = (unsigned long long)&copy;
             key = GString_BernsteinHashFunctionCIS((ppath & 0xFFFFFFFFFFFFFFFCull) + 0xC,
@@ -144,15 +144,15 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
         reloadedStack = (unsigned long long)environment->Stack;
     }
     *(unsigned char*)reloadedStack = 4;
-    ((Struct_140d86010_v14*)reloadedStack)->unk08 = a4;
+    ((Struct_140d86010_v14*)reloadedStack)->unk08 = bytesLoaded;
 
     *(long long*)&environment->Stack += 0x20;
-    v16 = (unsigned long long)environment->Stack;
-    if (v16 >= environment->Stack_pPageEnd) {
+    characterSlot = (unsigned long long)environment->Stack;
+    if (characterSlot >= environment->Stack_pPageEnd) {
         GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
-        v16 = (unsigned long long)environment->Stack;
+        characterSlot = (unsigned long long)environment->Stack;
     }
-    GASValue_ctor_0bc90((void*)v16, asCharacter);
+    GASValue_ctor_0bc90((void*)characterSlot, asCharacter);
 
     firstArgBottomIndex = (((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + 0x20 * environment->Stack_Pages_Size - 0x20;
     constStringNode = (Struct_140d86010_v26*)GASStringManager_CreateConstStringNode(

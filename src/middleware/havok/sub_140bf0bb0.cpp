@@ -48,34 +48,35 @@ alignas(16) const unsigned kElem2[4] = {0x3E99999A, 0x3E99999A, 0x3CF5C28F, 0x3D
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" void sub_140c45260(void* list, void* out);
 
-extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* a1, hkaRagdollInstance* a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* self /* src: GUESS (high) */, hkaRagdollInstance* ragdoll /* src: GUESS (high) */) {
     int i = 0;
-    *(int*)&a1->unk0C = 0x80000000;
-    a1->unk00 = nullptr;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
-    a1->unk1C = 0x80000000;
-    a1->unk38 = 0;
-    a1->unk40 = 0;
-    a1->unk48 = nullptr;
-    a1->unk50 = 0;
-    a1->unk54 = 0x80000000;
-    a1->unk58 = a2;
-    a1->unk60 = nullptr;
-    a1->unk68 = 0;
-    *(int*)&a1->unk6C = 0x80000000;
-    a2->AddReference();
+    *(int*)&self->unk0C = 0x80000000;
+    self->unk00 = nullptr;
+    self->unk08 = 0;
+    self->unk10 = 0;
+    self->unk18 = 0;
+    self->unk1C = 0x80000000;
+    self->unk38 = 0;
+    self->unk40 = 0;
+    self->unk48 = nullptr;
+    self->unk50 = 0;
+    self->unk54 = 0x80000000;
+    self->unk58 = ragdoll;
+    self->unk60 = nullptr;
+    self->unk68 = 0;
+    *(int*)&self->unk6C = 0x80000000;
+    ragdoll->AddReference();
 
-    int cap0 = a1->unk0C & 0x3fffffff;
+    int cap0 = self->unk0C & 0x3fffffff;
     if (cap0 < 1) {
         int c = 2 * cap0;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, a1, c > 1 ? c : 1, 0x30);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, self, c > 1 ? c : 1, 0x30);
     }
-    long long sz = a1->unk08;
+    long long sz = self->unk08;
     int n = 1 - (int)sz;
     if (n > 0) {
-        unsigned int* e = (unsigned int*)&((Struct_140bf0bb0_unk00_el*)a1->unk00)[sz];
+        unsigned int* e = (unsigned int*)&((Struct_140bf0bb0_unk00_el*)self->unk00)[sz];
         for (long long k = n; k; --k, e += 12) {
             if (e) {
                 e[0] = 0x3E2E147B;
@@ -93,77 +94,77 @@ extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* a1, hkaRagdollInstance* a2) {
             }
         }
     }
-    a1->unk08 = 1;
-    Struct_140bf0bb0_base* base = (Struct_140bf0bb0_base*)*(char**)&a1->unk00;
+    self->unk08 = 1;
+    Struct_140bf0bb0_base* base = (Struct_140bf0bb0_base*)*(char**)&self->unk00;
     memcpy(base, kElem0, 0x10);
     memcpy(&base->unk10, kElem1, 0x10);
     memcpy(&base->unk20, kElem2, 0x10);
 
-    int v9 = a2->rigidBodies.size;
-    int flags = a1->unk6C;
-    if (v9 == *(int*)&a2->skeleton->bones.size) {
+    int bodyCount = ragdoll->rigidBodies.size;
+    int flags = self->unk6C;
+    if (bodyCount == *(int*)&ragdoll->skeleton->bones.size) {
         int c = flags & 0x3fffffff;
-        if (c < v9) {
+        if (c < bodyCount) {
             int c2 = 2 * c;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &a1->unk60, v9 < c2 ? c2 : v9, 2);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->unk60, bodyCount < c2 ? c2 : bodyCount, 2);
         }
-        int cnt = v9 - a1->unk68;
-        unsigned short* p = &((unsigned short*)a1->unk60)[a1->unk68];
+        int cnt = bodyCount - self->unk68;
+        unsigned short* p = &((unsigned short*)self->unk60)[self->unk68];
         if (cnt > 0)
             for (long long k = cnt; k; --k) *p++ = 0xFFFF;
-        a1->unk68 = v9;
-        Struct_140bf0bb0_sk* sk = (Struct_140bf0bb0_sk*)*(char**)&a2->skeleton;
+        self->unk68 = bodyCount;
+        Struct_140bf0bb0_sk* sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
         if (sk->unk30 > 0) {
             long long off = 0;
             do {
                 off += 2;
                 ++i;
-                *(unsigned short*)(off + (char*)a1->unk60 - 2) = *(unsigned short*)(off + sk->unk18 - 2);
-                sk = (Struct_140bf0bb0_sk*)*(char**)&a2->skeleton;
+                *(unsigned short*)(off + (char*)self->unk60 - 2) = *(unsigned short*)(off + sk->unk18 - 2);
+                sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
             } while (i < sk->unk30);
         }
     } else {
         int c = flags & 0x3fffffff;
-        if (c < v9) {
+        if (c < bodyCount) {
             int c2 = 2 * c;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &a1->unk60, v9 < c2 ? c2 : v9, 2);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->unk60, bodyCount < c2 ? c2 : bodyCount, 2);
         }
-        int cnt = v9 - a1->unk68;
-        unsigned short* p = &((unsigned short*)a1->unk60)[a1->unk68];
+        int cnt = bodyCount - self->unk68;
+        unsigned short* p = &((unsigned short*)self->unk60)[self->unk68];
         if (cnt > 0)
             for (long long k = cnt; k; --k) *p++ = 0xFFFF;
-        a1->unk68 = v9;
-        Struct_140bf0bb0_sk* sk = (Struct_140bf0bb0_sk*)*(char**)&a2->skeleton;
+        self->unk68 = bodyCount;
+        Struct_140bf0bb0_sk* sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
         if (sk->unk30 > 0) {
             long long off = 0;
             do {
-                char* tbl = (char*)a2->boneToRigidBodyMap.data;
+                char* tbl = (char*)ragdoll->boneToRigidBodyMap.data;
                 long long dst = *(int*)(tbl + off);
                 if ((int)dst >= 0) {
                     long long cur = i;
-                    int v22 = 0xFFFF;
+                    int mappedIndex = 0xFFFF;
                     do {
                         cur = ((short*)sk->unk18)[(int)cur];
                         if ((int)cur < 0) break;
-                        v22 = ((int*)tbl)[cur];
-                    } while (v22 < 0);
-                    ((unsigned short*)a1->unk60)[dst] = v22;
+                        mappedIndex = ((int*)tbl)[cur];
+                    } while (mappedIndex < 0);
+                    ((unsigned short*)self->unk60)[dst] = mappedIndex;
                 }
-                sk = (Struct_140bf0bb0_sk*)*(char**)&a2->skeleton;
+                sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
                 ++i;
                 off += 4;
             } while (i < sk->unk30);
         }
     }
-    a1->unk20 = v9;
-    a1->unk28 = (long long)a2->rigidBodies.data;
-    a1->unk30 = (long long)a1->unk60;
-    int c3 = a1->unk54 & 0x3fffffff;
-    if (c3 < v9) {
+    self->unk20 = bodyCount;
+    self->unk28 = (long long)ragdoll->rigidBodies.data;
+    self->unk30 = (long long)self->unk60;
+    int c3 = self->unk54 & 0x3fffffff;
+    if (c3 < bodyCount) {
         int c2 = 2 * c3;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &a1->unk48, v9 < c2 ? c2 : v9, 0x40);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->unk48, bodyCount < c2 ? c2 : bodyCount, 0x40);
     }
-    a1->unk50 = v9;
-    sub_140c45260(&a1->unk20, a1->unk48);
-    return (char*)a1;
+    self->unk50 = bodyCount;
+    sub_140c45260(&self->unk20, self->unk48);
+    return (char*)self;
 }

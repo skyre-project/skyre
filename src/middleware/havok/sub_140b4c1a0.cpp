@@ -18,21 +18,22 @@ static_assert(sizeof(Struct_140b4c1a0_self) == 0x1C, "Struct_140b4c1a0_self layo
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b4c1a0(hkpWorldObject* self) {
-    unsigned short v1 = ((Struct_140b4c1a0_self*)self)->unk1A;
-    if (!(v1 & 0x8000)) {
+    unsigned short worldCap = ((Struct_140b4c1a0_self*)self)->unk1A;
+    if (!(worldCap & 0x8000)) {
         hkpWorld* rbx = self->world;
         hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o = tv->heap;
-        unsigned int sz = (unsigned int)(v1 & 0x3fff) * 8;
+        unsigned int sz = (unsigned int)(worldCap & 0x3fff) * 8;
         o->blockFree(rbx, sz);
     }
-    unsigned short v5 = self->referenceCount;
-    if (!(v5 & 0x8000)) {
+    unsigned short refCap = self->referenceCount;
+    if (!(refCap & 0x8000)) {
         char* rbx2 = *(char**)self;
         hkMemoryRouter* tv2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o2 = tv2->heap;
-        unsigned int sz2 = (unsigned int)(v5 & 0x3fff) * 8;
+        unsigned int sz2 = (unsigned int)(refCap & 0x3fff) * 8;
         o2->blockFree(rbx2, sz2);
     }
 }

@@ -3,7 +3,7 @@
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(char* self);  // 140ee51a0
 extern "C" long long hkConstraintCinfo_LoadBinary(long long self, long long stream);  // 141091110
 
-extern "C" long long sub_1410ecb50(long long a1, long long stream /* src: GUESS (medium) */) {
+extern "C" long long sub_1410ecb50(long long cinfo /* src: GUESS (medium) */, long long stream /* src: GUESS (medium) */) {
     NiStream_ReadMultipleLinkIDs((char*)stream);
-    return hkConstraintCinfo_LoadBinary(a1, stream);
+    return hkConstraintCinfo_LoadBinary(cinfo, stream);
 }

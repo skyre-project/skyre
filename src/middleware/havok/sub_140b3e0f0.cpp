@@ -11,6 +11,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b3e0f0(hkpMultiRayShape* multiRayShape, char flags) {
     hkpMultiRayShape* self = multiRayShape;
     int capacityAndFlags = self->rays.capacityAndFlags;
@@ -28,9 +29,9 @@ extern "C" void* sub_140b3e0f0(hkpMultiRayShape* multiRayShape, char flags) {
         return multiRayShape;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned v6 = (memSizeAndFlags == 0xFFFF) ? 0x38u : (unsigned)memSizeAndFlags;
+    unsigned allocSize = (memSizeAndFlags == 0xFFFF) ? 0x38u : (unsigned)memSizeAndFlags;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(multiRayShape, v6);
+    obj->blockFree(multiRayShape, allocSize);
     return multiRayShape;
 }

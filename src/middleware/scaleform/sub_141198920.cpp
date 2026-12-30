@@ -41,7 +41,7 @@ extern "C" void png_read_finish_row(void* a);  // 1411ab3f0
 extern "C" void png_error(void* a, const char* msg);  // 1411a14b0
 extern "C" void png_do_read_transformations(void* a);  // 14119e4b0
 
-extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, char* row /* src: GUESS (medium) */, char* p3) {
+extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, char* row /* src: GUESS (medium) */, char* extraRow /* src: GUESS (low) */) {
     if (png == 0) return;
     if ((*(unsigned char*)&png->unk150 & 0x40) == 0) png_read_start_row((char*)png);
     // outcome: 0 = default (row fill), 1 = break (normal tail), 2 = tail-with-cond, 3 = early return
@@ -68,7 +68,7 @@ extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, c
                 outcome = 0;
                 break;
             }
-            if (p3 == 0) {
+            if (extraRow == 0) {
                 outcome = 3;
                 break;
             }
@@ -85,7 +85,7 @@ extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, c
             break;
         case 4:
             if ((png->unk1F0 & 3) != 2) {
-                if (p3 == 0) {
+                if (extraRow == 0) {
                     outcome = 3;
                     break;
                 }
@@ -117,8 +117,8 @@ extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, c
     }
     if (outcome == 1 || outcome == 2) {
         unsigned char mode = png->unk254;
-        if (outcome == 1) bVar6 = (p3 == 0);
-        if (!bVar6) png_combine_row(png, p3, DAT_141ab81c0[mode]);
+        if (outcome == 1) bVar6 = (extraRow == 0);
+        if (!bVar6) png_combine_row(png, extraRow, DAT_141ab81c0[mode]);
         png_read_finish_row(png);
         return;
     }
@@ -184,7 +184,7 @@ extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, c
     unsigned int fillv;
     if (png->unk253 == 0 || (*(unsigned char*)&png->unk154 & 2) == 0) {
         if (row != 0) png_combine_row(png, row, 0xff);
-        if (p3 == 0) {
+        if (extraRow == 0) {
             png_read_finish_row(png);
             if (png->unk2F8 != 0)
                 ((void (*)(void*, unsigned int, unsigned int))png->unk2F8)(png, png->unk1F0,
@@ -194,7 +194,7 @@ extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, c
         fillv = 0xff;
     } else {
         if (png->unk254 < 6) png_do_read_interlace(png);
-        if (p3 != 0) png_combine_row(png, p3, DAT_141ab81c0[png->unk254]);
+        if (extraRow != 0) png_combine_row(png, extraRow, DAT_141ab81c0[png->unk254]);
         if (row == 0) {
             png_read_finish_row(png);
             if (png->unk2F8 != 0)
@@ -203,9 +203,9 @@ extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, c
             return;
         }
         fillv = DAT_141ab81a0[png->unk254];
-        p3 = row;
+        extraRow = row;
     }
-    png_combine_row(png, p3, fillv);
+    png_combine_row(png, extraRow, fillv);
     png_read_finish_row(png);
     if (png->unk2F8 != 0)
         ((void (*)(void*, unsigned int, unsigned int))png->unk2F8)(png, png->unk1F0,

@@ -14,17 +14,18 @@ struct Struct_140e6c980_unk10 {
 static_assert(sizeof(Struct_140e6c980_unk10) == 0x18, "Struct_140e6c980_unk10 layout");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e6c980(GImageInfoBaseImpl* self, char* prenderer) {
     void* result = self->pTexture;
     if (result)
         return result;
     void* newTexture = (*(void* (**)(void*))(*(char**)prenderer + 0x10))(prenderer);
     GTexture* texture = self->pTexture;
-    void* v7 = newTexture;
+    void* createdTexture = newTexture;
     if (texture && _InterlockedExchangeAdd((volatile long*)&texture->RefCount, -1) == 1)
         texture->vtbl->__vecDelDtor(texture, 1);
-    self->pTexture = (GTexture*)v7;
-    if (v7) {
+    self->pTexture = (GTexture*)createdTexture;
+    if (createdTexture) {
         bool created = (*(bool (**)(void*, void*))((Struct_140e6c980_unk10*)self->__vftable_10)->unk10)(&self->__vftable_10, prenderer);
         GTexture* reloadedTexture = self->pTexture;
         if (created) {
@@ -35,9 +36,9 @@ extern "C" void* sub_140e6c980(GImageInfoBaseImpl* self, char* prenderer) {
                 if (_InterlockedExchangeAdd((volatile long*)&reloadedTexture->RefCount, -1) == 1)
                     reloadedTexture->vtbl->__vecDelDtor(reloadedTexture, 1);
             }
-            v7 = 0;
+            createdTexture = 0;
             self->pTexture = 0;
         }
     }
-    return v7;
+    return createdTexture;
 }

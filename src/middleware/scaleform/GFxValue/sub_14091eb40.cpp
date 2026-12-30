@@ -26,13 +26,13 @@ struct AllocFn {
 };
 }
 
-// sub_14091eb40: builds BSTArrayHeapAllocator functor for a1 and forwards to sub_140ce0a20
-extern "C" unsigned sub_14091eb40(Struct_14091eb40_a1* a1) {
+// sub_14091eb40: builds BSTArrayHeapAllocator functor for holder and forwards to sub_140ce0a20
+extern "C" unsigned sub_14091eb40(Struct_14091eb40_a1* holder /* src: GUESS (high) */) {
     try {
         AllocFn f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = (char*)a1;
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f, a1->unk08, 8);
+        f.owner = (char*)holder;
+        return BSTArrayBase_AddUninitialized((unsigned*)&holder->unk10, (IAllocatorFunctor*)&f, holder->unk08, 8);
     } catch (...) {
         throw;
     }

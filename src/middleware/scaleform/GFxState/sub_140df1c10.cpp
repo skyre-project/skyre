@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140df1c10_p) == 0x30, "Struct_140df1c10_p layout");
 extern "C" void GFxMeshCache_Clear(void* p);  // 140df1b40
 extern "C" void GFxRenderGen_ClearAndRelease(void* p);  // 140e69540
 
-extern "C" void sub_140df1c10(GFxMeshCacheManager* a1) {
-    GFxMeshCacheManager* p = a1;
+extern "C" void sub_140df1c10(GFxMeshCacheManager* manager /* src: GUESS (high) */) {
+    GFxMeshCacheManager* p = manager;
     GFxMeshCache_Clear(p->pMeshCache);
     GFxRenderGen_ClearAndRelease(p->pRenderGen);
 }

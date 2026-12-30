@@ -19,7 +19,7 @@ extern "C" unsigned long long bnet_StringLength(long long a);  // 14128eb90
 extern "C" void GetPath_dbed0(long long* out, long long* in);  // 1413dbed0
 extern "C" void bnet_Uri_GetPath(long long* out, long long* in);  // 1413dc330
 extern "C" void FixedString_2047_Append(void* str, long long from, long long size);  // 1412716a0
-extern "C" void* bnet_HttpTransportBase_ctor_dba50(void* self, int a2, void* a3, unsigned short a4, void* path, void* a6, char a7);  // 1413dba50
+extern "C" void* bnet_HttpTransportBase_ctor_dba50(void* self, int method, void* a3, unsigned short a4, void* path, void* a6, char a7);  // 1413dba50
 extern "C" void bnet_Request_AddHeader_d4050(void* a, const void* b);  // 1413d4050
 extern "C" void* bnet_DeleteObject_42550(void* p);  // 141342550
 extern "C" char DAT_141af10c0[];
@@ -71,8 +71,8 @@ struct StrB {  // releases and resets in dtor
 };
 }
 
-extern "C" long long* sub_141342b60(long long* self, long long str /* src: GUESS (medium) */, long long a3, long long a4,
-                                    long long* a5, char a6, char a7) {
+extern "C" long long* sub_141342b60(long long* self, long long str /* src: GUESS (medium) */, long long chunkSize /* src: GUESS (medium) */, long long pathBuf /* src: GUESS (medium) */,
+                                    long long* callback /* src: GUESS (medium) */, char secure /* src: GUESS (medium) */, char useOctetStream /* src: GUESS (medium) */) {
     unsigned short port = bnet_GetPortOfUrl(str, 0x1bb);
     unsigned long long stringLength = bnet_StringLength(str);
     long long in[2];
@@ -94,11 +94,11 @@ extern "C" long long* sub_141342b60(long long* self, long long str /* src: GUESS
     if (s2.cur != s2.begin)
         d2 = s2.begin;
     Struct_141342b60_obj* obj = (Struct_141342b60_obj*)g_bnet_ModDetails_dtor_pItem(0x21fd8);
-    bnet_HttpTransportBase_ctor_dba50(obj, 2, d2, port, d1, (void*)a4, a6);
+    bnet_HttpTransportBase_ctor_dba50(obj, 2, d2, port, d1, (void*)pathBuf, secure);
     obj->unk00 = bnet_UploadChunkRequest_vftable;
-    (*(void (**)(long long*, void*))(*(char**)a5 + 0x18))(a5, &obj->unk21FC0);
-    ((long long*)obj)[0x43FA] = a3;
-    if (a7)
+    (*(void (**)(long long*, void*))(*(char**)callback + 0x18))(callback, &obj->unk21FC0);
+    ((long long*)obj)[0x43FA] = chunkSize;
+    if (useOctetStream)
         bnet_Request_AddHeader_d4050(obj, str_applicationOctetStream);
     self[0] = (long long)obj;
     self[1] = (long long)bnet_DeleteObject_42550;

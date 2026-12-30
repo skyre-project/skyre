@@ -50,10 +50,10 @@ extern "C" unsigned long long* sub_141328600(Struct_141328600_a1* dst /* src: GU
     ((unsigned long long*)dst)[1] = ((unsigned long long*)dst)[0];
     if (((unsigned long long*)other)[2] != ((unsigned long long*)other)[0]) {
         if ((unsigned long long*)dst != (unsigned long long*)other) {
-            unsigned long long v4 = ((unsigned long long*)dst)[0];
-            if (v4) {
+            unsigned long long oldBuffer = ((unsigned long long*)dst)[0];
+            if (oldBuffer) {
                 if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr(v4);
+                    g_bnet_ModDetails_dtor_ptr(oldBuffer);
                 ((unsigned long long*)dst)[0] = 0;
                 ((unsigned long long*)dst)[1] = 0;
                 ((unsigned long long*)dst)[2] = 0;
@@ -68,8 +68,8 @@ extern "C" unsigned long long* sub_141328600(Struct_141328600_a1* dst /* src: GU
         ((unsigned long long*)dst)[3] = ((unsigned long long*)other)[3];
     } else {
         unsigned long long size = ((unsigned long long*)other)[3];
-        const char* v6 = (const char*)&other->unk20;
-        if (!v6) {
+        const char* sourceText = (const char*)&other->unk20;
+        if (!sourceText) {
             if (size && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3)
                     bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3,
@@ -99,14 +99,14 @@ extern "C" unsigned long long* sub_141328600(Struct_141328600_a1* dst /* src: GU
                     *((char*)dst + ((unsigned long long*)dst)[3] + 0x20) = 0;
                     goto done;
                 }
-                v6 = (const char*)&other->unk20;
+                sourceText = (const char*)&other->unk20;
             }
             FixedString_resize_68070((unsigned long long*)dst, newLen + 1);
             if (!cap) {
                 crt_memcpy_s_2aeb0((void*)((unsigned long long*)dst)[0], ((unsigned long long*)dst)[2] - ((unsigned long long*)dst)[0], &dst->unk20, off);
                 *(char*)&dst->unk20 = 0;
             }
-            crt_memcpy_s_2aeb0((char*)((unsigned long long*)dst)[0] + off, ((unsigned long long*)dst)[2] - ((unsigned long long*)dst)[0] - off, v6, size);
+            crt_memcpy_s_2aeb0((char*)((unsigned long long*)dst)[0] + off, ((unsigned long long*)dst)[2] - ((unsigned long long*)dst)[0] - off, sourceText, size);
             *((char*)((unsigned long long*)dst)[0] + newLen) = 0;
             ((unsigned long long*)dst)[3] = newLen;
         }

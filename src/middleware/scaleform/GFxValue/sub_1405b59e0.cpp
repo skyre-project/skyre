@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_1405b59e0_a2) == 0x10, "Struct_1405b59e0_a2 layout")
 }
 
 extern "C" char DAT_143211220[];
-extern "C" void ContentMenu_GetMovieMember(void* desc, void* a1, void* pval);  // 1405702b0
+extern "C" void ContentMenu_GetMovieMember(void* desc, void* key, void* pval);  // 1405702b0
 
-extern "C" bool sub_1405b59e0(void* a1, Struct_1405b59e0_a2* pval /* src: GUESS (medium) */) {
-    ContentMenu_GetMovieMember(g_ContentMenu, a1, pval);
+extern "C" bool sub_1405b59e0(void* contentId /* src: GUESS (medium) */, Struct_1405b59e0_a2* pval /* src: GUESS (medium) */) {
+    ContentMenu_GetMovieMember(g_ContentMenu, contentId, pval);
     return (*(unsigned char*)&pval->unk08 & 0x8F) != 0;
 }

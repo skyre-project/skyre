@@ -3,11 +3,12 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpCachingShapePhantom.h"
 #include "global_names.h"  // global names
-extern "C" void** hkpPhantom_dtor_6f4f0(void* a1);  // 140b6f4f0
+extern "C" void** hkpPhantom_dtor_6f4f0(void* phantom);  // 140b6f4f0
 extern "C" char DAT_1419f4688[];
 extern "C" char DAT_1419f5600[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140b660e0(hkpCachingShapePhantom* self) {
     // a stack hkpConstraintOwner: vtable, hkReferencedObject word 0x1ffff, then hkpConstraintInfoSpu2 (4 ints at
     // +0x10) which the contact manager's remove path (sub_140b7d730 -> sub_140b7d010) decrements at +0x14..+0x1f
@@ -24,10 +25,10 @@ extern "C" void** sub_140b660e0(hkpCachingShapePhantom* self) {
     Owner o;
     o.v = 0x1FFFF;
     o.vt = hkpConstraintOwner_vftable;
-    int v2 = self->collisionDetails.size - 1;
-    long long i = v2;
-    if (v2 >= 0) {
-        long long off = 0x10LL * v2;
+    int lastIdx = self->collisionDetails.size - 1;
+    long long i = lastIdx;
+    if (lastIdx >= 0) {
+        long long off = 0x10LL * lastIdx;
         do {
             void* obj = *(void**)((char*)self->collisionDetails.data + off);
             (*(void (**)(void*, void*))(*(char**)obj + 0x38))(obj, &o);
@@ -35,10 +36,10 @@ extern "C" void** sub_140b660e0(hkpCachingShapePhantom* self) {
             off -= 0x10;
         } while (i >= 0);
     }
-    int v5 = self->collisionDetails.capacityAndFlags;
+    int capFlags = self->collisionDetails.capacityAndFlags;
     self->collisionDetails.size = 0;
-    if (v5 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->collisionDetails.data, ((unsigned)v5 & 0x3FFFFFFFu) << 4);
+    if (capFlags >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->collisionDetails.data, ((unsigned)capFlags & 0x3FFFFFFFu) << 4);
     }
     self->collisionDetails.data = 0;
     self->collisionDetails.capacityAndFlags = 0x80000000;

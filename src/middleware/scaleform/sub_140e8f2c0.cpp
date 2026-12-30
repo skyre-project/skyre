@@ -62,10 +62,11 @@ struct Elem64 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsigned numEdges, int step, unsigned leftStyle, unsigned rightStyle) {
     Struct_140e8ed20* unk98 = (Struct_140e8ed20*)&self->unk98;
-    unsigned v7 = self->unk98;
-    unsigned firstEdgeIndex = v7;
+    unsigned edgeBase = self->unk98;
+    unsigned firstEdgeIndex = edgeBase;
     unsigned index = 0;
     if (numEdges) {
         do {
@@ -75,12 +76,12 @@ extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsig
             r.a = start;
             start += step;
             r.b = start;
-            char* p18 = t[(unsigned long long)old >> 10];
-            char* p19 = t[(unsigned long long)start >> 10];
-            float fx = ARRAY_ELEMENT(Struct_140e8f2c0_p19_el, p19, (start & 0x3ff))->unk00;
-            float fy = ARRAY_ELEMENT(Struct_140e8f2c0_p19_el, p19, (start & 0x3ff))->unk04;
-            float ax = ARRAY_ELEMENT(Struct_140e8f2c0_p18_el, p18, (old & 0x3ff))->unk00;
-            float ay = ARRAY_ELEMENT(Struct_140e8f2c0_p18_el, p18, (old & 0x3ff))->unk04;
+            char* startPage = t[(unsigned long long)old >> 10];
+            char* endPage = t[(unsigned long long)start >> 10];
+            float fx = ARRAY_ELEMENT(Struct_140e8f2c0_p19_el, endPage, (start & 0x3ff))->unk00;
+            float fy = ARRAY_ELEMENT(Struct_140e8f2c0_p19_el, endPage, (start & 0x3ff))->unk04;
+            float ax = ARRAY_ELEMENT(Struct_140e8f2c0_p18_el, startPage, (old & 0x3ff))->unk00;
+            float ay = ARRAY_ELEMENT(Struct_140e8f2c0_p18_el, startPage, (old & 0x3ff))->unk04;
             float dy = fy - ay;
             unsigned long long unk00 = unk98->unk00;
             unsigned long long pageIndex = unk00 >> 10;
@@ -101,12 +102,12 @@ extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsig
             }
             ++index;
         } while (index < numEdges);
-        v7 = firstEdgeIndex;
+        edgeBase = firstEdgeIndex;
     }
     unsigned long long* unkB8 = &self->unkB8;
     unsigned long long chainCount = (long long)self->unkB8;
     unsigned long long chainPage = chainCount >> 6;
-    char* firstEdge = ((char**)self->unkB0)[(unsigned long long)v7 >> 10] + 0x18 * (unsigned long long)(v7 & 0x3ff);
+    char* firstEdge = ((char**)self->unkB0)[(unsigned long long)edgeBase >> 10] + 0x18 * (unsigned long long)(edgeBase & 0x3ff);
     Elem64 e;
     e.p = firstEdge;
     e.z0 = 0;

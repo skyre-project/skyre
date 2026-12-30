@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_14130e940_mgr2) == 0xDA20, "Struct_14130e940_mgr2 la
 
 extern "C" void std_shared_ptr_dtor_81f80(char* self);  // 141281f80
 extern "C" bool bnet_AsyncResult_IsSet(char* a);  // 1412ed930
-extern "C" long long bnet_Telemetry_SendGameStart(long long a1, long long a2, void* a3);  // 1412f67d0
-extern "C" long long sub_1412f6ff0(long long a1, long long a2, long long ticks, long long a4);
+extern "C" long long bnet_Telemetry_SendGameStart(long long a1, long long a2, void* callback);  // 1412f67d0
+extern "C" long long sub_1412f6ff0(long long self, long long a2, long long ticks, long long callback);
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void DestroyObject_0f110(void*** a);  // 14130f110
 extern "C" void DestroyObject_0f120(void*** a);  // 14130f120

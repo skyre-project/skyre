@@ -17,13 +17,13 @@ struct IAllocatorFunctor;
 struct FunctorLocal { void* vt; void* self; };
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" unsigned sub_1401123a0(Struct_1401123a0_a1* a1) {
+extern "C" unsigned sub_1401123a0(Struct_1401123a0_a1* stringArray /* src: GUESS (medium) */) {
     try {
         FunctorLocal f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.self = a1;
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f,
-                             a1->unk08, 0x10);
+        f.self = stringArray;
+        return BSTArrayBase_AddUninitialized((unsigned*)&stringArray->unk10, (IAllocatorFunctor*)&f,
+                             stringArray->unk08, 0x10);
     } catch (...) {
         throw;
     }

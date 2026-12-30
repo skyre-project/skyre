@@ -30,34 +30,34 @@ struct BaseGuard {
 };
 }
 
-extern "C" void* sub_14108f110(hkAvoidBox* a1, unsigned int a2) {
+extern "C" void* sub_14108f110(hkAvoidBox* self /* src: GUESS (medium) */, unsigned int freeFlags /* src: GUESS (medium) */) {
     {
-        BaseGuard base(((char*)a1));
-        volatile long* refObj = (volatile long*)(void*)a1->unk148;
+        BaseGuard base(((char*)self));
+        volatile long* refObj = (volatile long*)(void*)self->unk148;
         if (refObj && _InterlockedExchangeAdd(refObj + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)refObj + 8))(refObj);
         }
-        *(int*)&a1->unk138 = 0;
-        int cap = (int)a1->unk13C;
+        *(int*)&self->unk138 = 0;
+        int cap = (int)self->unk13C;
         if (cap >= 0) {
             unsigned int byteSize = (cap & 0x3FFFFFFF) * 4;
-            void* data = (void*)a1->unk130;
+            void* data = (void*)self->unk130;
             (*(void (**)(void*, void*, unsigned int))((Struct_14108f110_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, data, byteSize);
         }
-        *(void**)&a1->unk130 = nullptr;
-        *(int*)&a1->unk13C = 0x80000000;
+        *(void**)&self->unk130 = nullptr;
+        *(int*)&self->unk13C = 0x80000000;
     }
 
-    if (a2 & 1) {
-        if (a2 & 4) {
-            ((void (*)(void*, unsigned int))(uintptr_t)crt_global_delete)(a1, 0x1F0);
+    if (freeFlags & 1) {
+        if (freeFlags & 4) {
+            ((void (*)(void*, unsigned int))(uintptr_t)crt_global_delete)(self, 0x1F0);
         } else {
-            uint16_t memSize = a1->memSizeAndFlags;
+            uint16_t memSize = self->memSizeAndFlags;
             unsigned int sz = (memSize == 0xFFFF) ? 0x1F0 : memSize;
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* alloc = tls->heap;
-            alloc->blockFree(a1, sz);
+            alloc->blockFree(self, sz);
         }
     }
-    return a1;
+    return self;
 }

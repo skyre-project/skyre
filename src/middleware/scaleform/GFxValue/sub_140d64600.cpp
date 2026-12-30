@@ -31,21 +31,22 @@ struct Struct_140d64600_v6 {
 };
 static_assert(sizeof(Struct_140d64600_v6) == 0xF0, "Struct_140d64600_v6 layout");
 }
-extern "C" __int64 sub_140d64600(GFxSprite* a1, unsigned int a2) {
-    unsigned long long n = a1->DisplayList_DisplayObjectArray_Size;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __int64 sub_140d64600(GFxSprite* sprite /* src: GUESS (low) */, unsigned int maskBits /* src: GUESS (low) */) {
+    unsigned long long n = sprite->DisplayList_DisplayObjectArray_Size;
     __int64 result = 0;
     unsigned long long i = 0;
     if (n) {
         do {
-            Struct_140d64600_v6* v6 = 0;
-            Struct_140d64600_v7* v7 = (Struct_140d64600_v7*)((char**)a1->DisplayList_DisplayObjectArray)[i];
-            unsigned char b = v7->unk96;
+            Struct_140d64600_v6* eligibleChild = 0;
+            Struct_140d64600_v7* childEntry = (Struct_140d64600_v7*)((char**)sprite->DisplayList_DisplayObjectArray)[i];
+            unsigned char b = childEntry->unk96;
             unsigned char s = b >> 7;
             result = s;
-            v6 = (Struct_140d64600_v6*)((s & 1) ? (char*)v7 : 0);
-            if (v6) {
-                v6->unkEE = a2;
-                result = (*(__int64 (**)(void*, unsigned int))(v6->unk00)->unk260)(v6, a2);
+            eligibleChild = (Struct_140d64600_v6*)((s & 1) ? (char*)childEntry : 0);
+            if (eligibleChild) {
+                eligibleChild->unkEE = maskBits;
+                result = (*(__int64 (**)(void*, unsigned int))(eligibleChild->unk00)->unk260)(eligibleChild, maskBits);
             }
             ++i;
         } while (i < n);

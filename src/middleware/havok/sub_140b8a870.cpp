@@ -36,7 +36,7 @@ struct alignas(16) BodyTemp {
 }
 
 struct Opaque_140b8a870_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b8a870(__m128* a1, float a2, Opaque_140b8a870_a3* a3, __m128* a4, __m128* a5, void* a6, float* a7) {
+extern "C" void sub_140b8a870(__m128* frame /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */, Opaque_140b8a870_a3* solveIn /* src: GUESS (medium) */, __m128* motionA /* src: GUESS (medium) */, __m128* motionB /* src: GUESS (medium) */, void* hooks /* src: GUESS (medium) */, float* impulseOut /* src: GUESS (medium) */) {
     BodyTemp bodyA;
     BodyTemp bodyB;
     VelPair velA;
@@ -48,10 +48,10 @@ extern "C" void sub_140b8a870(__m128* a1, float a2, Opaque_140b8a870_a3* a3, __m
     __m128 out2;
     alignas(16) unsigned char jac[448];
 
-    __m128 timeVec = _mm_set_ss(a2);
+    __m128 timeVec = _mm_set_ss(dt);
 
-    __m128* msA = a4 + 2;
-    bodyA.invInertia = a4[13];
+    __m128* msA = motionA + 2;
+    bodyA.invInertia = motionA[13];
 
     __m128 dtA = _mm_sub_ss(timeVec, _mm_set_ss(msA[4].m128_f32[3]));
     dtA = _mm_mul_ss(dtA, _mm_set_ss(msA[5].m128_f32[3]));
@@ -59,27 +59,27 @@ extern "C" void sub_140b8a870(__m128* a1, float a2, Opaque_140b8a870_a3* a3, __m
 
     __m128 one = kVec4_1_copy2;
     __m128 posA = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, dtA), msA[4]), _mm_mul_ps(msA[5], dtA));
-    bodyA.relPos = _mm_sub_ps(a1[0], posA);
+    bodyA.relPos = _mm_sub_ps(frame[0], posA);
 
-    (*(void(__fastcall**)(__m128*, unsigned char*))(*(uint64_t*)a4 + 0x50))(a4, bodyA.mat);
+    (*(void(__fastcall**)(__m128*, unsigned char*))(*(uint64_t*)motionA + 0x50))(motionA, bodyA.mat);
     bodyA.motionState = msA;
 
-    __m128* msB = a5 + 2;
-    __m128 dtB = _mm_sub_ss(timeVec, _mm_set_ss(a5[6].m128_f32[3]));
+    __m128* msB = motionB + 2;
+    __m128 dtB = _mm_sub_ss(timeVec, _mm_set_ss(motionB[6].m128_f32[3]));
     dtB = _mm_mul_ss(dtB, _mm_set_ss(msB[5].m128_f32[3]));
-    bodyB.invInertia = a5[13];
+    bodyB.invInertia = motionB[13];
     dtB = _mm_shuffle_ps(dtB, dtB, 0);
 
     __m128 posB = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, dtB), msB[4]), _mm_mul_ps(msB[5], dtB));
-    bodyB.relPos = _mm_sub_ps(a1[0], posB);
+    bodyB.relPos = _mm_sub_ps(frame[0], posB);
 
-    (*(void(__fastcall**)(__m128*, unsigned char*))(*(uint64_t*)a5 + 0x50))(a5, bodyB.mat);
+    (*(void(__fastcall**)(__m128*, unsigned char*))(*(uint64_t*)motionB + 0x50))(motionB, bodyB.mat);
 
-    __m128 n = a1[1];
-    velA.lin = a4[14];
-    velA.ang = a4[15];
-    velB.lin = a5[14];
-    velB.ang = a5[15];
+    __m128 n = frame[1];
+    velA.lin = motionA[14];
+    velA.ang = motionA[15];
+    velB.lin = motionB[14];
+    velB.ang = motionB[15];
 
     __m128 invDtA = _mm_load_ss(&msA[5].m128_f32[3]);
     invDtA = _mm_shuffle_ps(invDtA, invDtA, 0);
@@ -144,30 +144,30 @@ extern "C" void sub_140b8a870(__m128* a1, float a2, Opaque_140b8a870_a3* a3, __m
         _mm_mul_ps(_mm_shuffle_ps(t1, t1, 0xC9), n_zxy));
     basis.t2 = t2;
 
-    (*(void(__fastcall**)(void*, __m128*, BodyTemp*, VelPair*, BodyTemp*, VelPair*))(*(uint64_t*)a6 + 0x70))(
-        a6, a1, &bodyA, &velA, &bodyB, &velB);
+    (*(void(__fastcall**)(void*, __m128*, BodyTemp*, VelPair*, BodyTemp*, VelPair*))(*(uint64_t*)hooks + 0x70))(
+        hooks, frame, &bodyA, &velA, &bodyB, &velB);
 
     hkSimpleConstraintUtilInitInfo(&bodyA, &bodyB, &basis, jac);
 
-    float imp = hkSimpleConstraintUtil_Collide(jac, a3, &velA, &velB);
-    a7[0] = imp;
+    float imp = hkSimpleConstraintUtil_Collide(jac, solveIn, &velA, &velB);
+    impulseOut[0] = imp;
 
-    (*(void(__fastcall**)(void*, __m128*, float, BodyTemp*, VelPair*, BodyTemp*, VelPair*))(*(uint64_t*)a6 + 0x78))(
-        a6, a1, imp, &bodyA, &velA, &bodyB, &velB);
+    (*(void(__fastcall**)(void*, __m128*, float, BodyTemp*, VelPair*, BodyTemp*, VelPair*))(*(uint64_t*)hooks + 0x78))(
+        hooks, frame, imp, &bodyA, &velA, &bodyB, &velB);
 
     hkSimpleConstraintUtil_getPointVelocity(jac, &stepA, &velB, &out1);
     hkSimpleConstraintUtil_getPointVelocity(jac, &velA, &stepB, &out2);
 
-    a7[1] = out1.m128_f32[0];
-    a7[2] = out2.m128_f32[0];
+    impulseOut[1] = out1.m128_f32[0];
+    impulseOut[2] = out2.m128_f32[0];
 
-    if (a4[1].m128_i8[0] != 5) {
-        (*(void(__fastcall**)(__m128*, __m128*))(*(uint64_t*)a4 + 0x80))(a4, &velA.lin);
-        (*(void(__fastcall**)(__m128*, __m128*))(*(uint64_t*)a4 + 0x88))(a4, &velA.ang);
+    if (motionA[1].m128_i8[0] != 5) {
+        (*(void(__fastcall**)(__m128*, __m128*))(*(uint64_t*)motionA + 0x80))(motionA, &velA.lin);
+        (*(void(__fastcall**)(__m128*, __m128*))(*(uint64_t*)motionA + 0x88))(motionA, &velA.ang);
     }
 
-    if (a5[1].m128_i8[0] != 5) {
-        (*(void(__fastcall**)(__m128*, __m128*))(*(uint64_t*)a5 + 0x80))(a5, &velB.lin);
-        (*(void(__fastcall**)(__m128*, __m128*))(*(uint64_t*)a5 + 0x88))(a5, &velB.ang);
+    if (motionB[1].m128_i8[0] != 5) {
+        (*(void(__fastcall**)(__m128*, __m128*))(*(uint64_t*)motionB + 0x80))(motionB, &velB.lin);
+        (*(void(__fastcall**)(__m128*, __m128*))(*(uint64_t*)motionB + 0x88))(motionB, &velB.ang);
     }
 }

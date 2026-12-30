@@ -19,9 +19,9 @@ struct Loader {
 extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2c70(char* self, void* a2);  // 140be2c70
 extern "C" void* BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0
 extern "C" void* hkbCharacter_accessAnimationBindingSet(hkbCharacter* self);  // 140ad7d40
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, char* outPath);  // 140ec0e50
 extern "C" void BShkbUtils_LinkNodesToAnimations(char* a1, void* a2, void* a3, char* a4, void* a5, void* a6, unsigned long long a7);  // 140be5db0
-extern "C" bool sub_140be4800(char* a1, char* a2, void* a3);
+extern "C" bool sub_140be4800(char* behaviorGraph, char* character, void* eventMap);
 
 extern "C" char vtbl_141a08df8[];
 extern "C" char vtbl_141a08e58[];
@@ -76,20 +76,21 @@ struct PathBuffer {
 }  // namespace
 
 struct Opaque_140bdec20_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_140bdec20(const char* a1, hkbCharacter* a2, bool a3, Opaque_140bdec20_a4* a4, void* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140bdec20(const char* basePath /* src: GUESS (medium) */, hkbCharacter* character /* src: GUESS (medium) */, bool useLoader /* src: GUESS (medium) */, Opaque_140bdec20_a4* eventMap /* src: GUESS (medium) */, void* a5) {
     NullAssetLoader nullLoader;
     FullLoader fullLoader(a5);
 
     void* activeLoader = &fullLoader.storage;
-    if (!a3)
+    if (!useLoader)
         activeLoader = &nullLoader;
 
-    char* f58 = (char*)a2->behaviorGraph;
-    hkbCharacterSetup* f50 = a2->setup;
+    char* f58 = (char*)character->behaviorGraph;
+    hkbCharacterSetup* f50 = character->setup;
     hkbCharacterData* f40 = f50->data;
-    hkbProjectData* f60 = a2->projectData;
+    hkbProjectData* f60 = character->projectData;
 
-    void* ctx = hkbCharacter_accessAnimationBindingSet(a2);
+    void* ctx = hkbCharacter_accessAnimationBindingSet(character);
 
     hkbProjectStringData* f20 = f60->stringData;
     PathBuffer path;
@@ -97,26 +98,26 @@ extern "C" unsigned int sub_140bdec20(const char* a1, hkbCharacter* a2, bool a3,
     path.len = 0;
 
     const void* rawPath = (const void*)((uint64_t)f20->animationPath._data & ~1ULL);
-    BShkbUtils_BuildResourcePath(a1, rawPath, path.buf);
+    BShkbUtils_BuildResourcePath(basePath, rawPath, path.buf);
 
     char* target = (char*)f40->stringData;
     if (target) {
         char* name = &str_Empty_19;
         if (path.str)
             name = path.str;
-        BShkbUtils_LinkNodesToAnimations(target, ctx, activeLoader, f58, name, a4, 0);
+        BShkbUtils_LinkNodesToAnimations(target, ctx, activeLoader, f58, name, eventMap, 0);
     }
 
-    hkbAnimationBindingSet* node = (hkbAnimationBindingSet*)a2->animationBindingSet;
+    hkbAnimationBindingSet* node = (hkbAnimationBindingSet*)character->animationBindingSet;
     if (!node) {
-        hkbCharacterSetup* p50 = a2->setup;
-        if (p50)
-            node = p50->animationBindingSet;
+        hkbCharacterSetup* charSetup = character->setup;
+        if (charSetup)
+            node = charSetup->animationBindingSet;
         else
             node = nullptr;
     }
 
     unsigned int result = node->bindings.size;
-    sub_140be4800((char*)a2->behaviorGraph, (char*)a2, a4);
+    sub_140be4800((char*)character->behaviorGraph, (char*)character, eventMap);
     return result;
 }

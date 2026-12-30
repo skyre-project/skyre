@@ -33,6 +33,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void sub_1405763a0(void*);
 extern "C" void BSScaleformExternalTexture_ReleaseRefs_Thunk(void*);  // 1405763d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140576840(Struct_140576840_self* self, unsigned int count, void* a3) {
     if (self->unk08) {
         self->unk10 = a3;
@@ -42,21 +43,21 @@ extern "C" void sub_140576840(Struct_140576840_self* self, unsigned int count, v
     unsigned long long rbp = count;
     unsigned long long hi;
     unsigned long long lo = _umul128(rbp, 0x28, &hi);
-    unsigned long long v6 = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;
-    unsigned long long v8 = v6 + 8;
-    if (v8 < v6)
-        v8 = 0xFFFFFFFFFFFFFFFFULL;
+    unsigned long long byteCount = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;
+    unsigned long long allocSize = byteCount + 8;
+    if (allocSize < byteCount)
+        allocSize = 0xFFFFFFFFFFFFFFFFULL;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_140576840_p* p = (Struct_140576840_p*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, v8, 0, 0);
-    char* v10;
+    Struct_140576840_p* p = (Struct_140576840_p*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, allocSize, 0, 0);
+    char* elements;
     if (p) {
         p->unk00 = rbp;
-        v10 = (char*)&p->unk08;
-        EHVectorConstructorIterator(v10, 0x28, rbp, sub_1405763a0, BSScaleformExternalTexture_ReleaseRefs_Thunk);
+        elements = (char*)&p->unk08;
+        EHVectorConstructorIterator(elements, 0x28, rbp, sub_1405763a0, BSScaleformExternalTexture_ReleaseRefs_Thunk);
     } else {
-        v10 = 0;
+        elements = 0;
     }
-    self->unk08 = v10;
+    self->unk08 = elements;
     self->unk10 = a3;
 }

@@ -131,6 +131,7 @@ inline void ResetLayer(long long* v) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140bcc4b0(BShkbAnimationGraph* self) {
     long long* firstOutput = (long long*)self->generatorOutputs[0];
     if (firstOutput)
@@ -138,7 +139,7 @@ extern "C" void sub_140bcc4b0(BShkbAnimationGraph* self) {
     long long* secondOutput = (long long*)self->generatorOutputs[1];
     if (secondOutput)
         Destroy(secondOutput);
-    int v10 = ((Struct_140bcc4b0_x20*)(((Struct_140bcc4b0_unk50*)self->characterInstance.unk50)->unk20))->unk30;
+    int trackCount = ((Struct_140bcc4b0_x20*)(((Struct_140bcc4b0_unk50*)self->characterInstance.unk50)->unk20))->unk30;
     int numPoses;
     if (self->characterInstance.unk30 && hkbRagdollDriver_getRagdoll((long long)self->characterInstance.unk30)) {
         if (self->characterInstance.unk30)
@@ -150,8 +151,8 @@ extern "C" void sub_140bcc4b0(BShkbAnimationGraph* self) {
     }
     int numAttributes = hkbBehaviorGraph_getNumAttributes(self->behaviorGraph);
     int numHandIks = ((Struct_140bcc4b0_x20*)(((Struct_140bcc4b0_unk50*)self->characterInstance.unk50)->unk20))->unk60;
-    self->generatorOutputs[0] = new Obj16(v10, numPoses, numAttributes, 0, 0x15, numHandIks);
-    self->generatorOutputs[1] = new Obj16(v10, numPoses, numAttributes, 0, 0x15, numHandIks);
+    self->generatorOutputs[0] = new Obj16(trackCount, numPoses, numAttributes, 0, 0x15, numHandIks);
+    self->generatorOutputs[1] = new Obj16(trackCount, numPoses, numAttributes, 0, 0x15, numHandIks);
     long long* firstLayer = (long long*)self->generatorOutputs[0];
     ResetLayer(firstLayer);
     long long* secondLayer = (long long*)self->generatorOutputs[1];

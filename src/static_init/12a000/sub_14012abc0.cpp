@@ -5,9 +5,9 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void* DAT_14369ae78;
 extern "C" int DAT_14369ae88;
 
-extern "C" void sub_14012abc0(char a2) {
+extern "C" void sub_14012abc0(char freeFlag /* src: GUESS (medium) */) {
     if (g_pEntry_3) {
-        if (a2)
+        if (freeFlag)
             BSTArrayHeapAllocator_Deallocate(&g_pEntry_3);
         g_TESFileContainer_KillAll_BSTArrayBase = 0;
     }

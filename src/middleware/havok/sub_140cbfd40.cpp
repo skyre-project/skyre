@@ -10,14 +10,14 @@ struct Pair16 {
 };
 }
 
-extern "C" void sub_140cbfd40(hkPackfileData* a1, uint64_t a2) {
-    int idx = a1->unk80 - 1;
+extern "C" void sub_140cbfd40(hkPackfileData* packData /* src: GUESS (medium) */, uint64_t targetKey /* src: GUESS (medium) */) {
+    int idx = packData->unk80 - 1;
     intptr_t i = idx;
     if (idx >= 0) {
         do {
-            Pair16* base = (Pair16*)(void*)a1->unk78;
-            if (base[i].b == a2) {
-                int newCount = --a1->unk80;
+            Pair16* base = (Pair16*)(void*)packData->unk78;
+            if (base[i].b == targetKey) {
+                int newCount = --packData->unk80;
                 if (newCount != idx) {
                     uint64_t* dst = (uint64_t*)&base[i];
                     intptr_t diff = (char*)&base[newCount] - (char*)dst;

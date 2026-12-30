@@ -5,14 +5,15 @@
 
 extern "C" float crt_sqrtf(float);  // 1415a9a7a
 
-extern "C" float sub_140e040f0(float* a1, float a2, float a3) {
-    float v3 = a1[2];
-    float v4 = a1[1];
-    float d3 = a3 - v3;
-    float d2 = a2 - v4;
-    float cross = v3 * d2 - v4 * d3;
-    float disc = (d3 * d3 + d2 * d2) * a1[3] - cross * cross;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float sub_140e040f0(float* edgeCoeffs /* src: GUESS (medium) */, float pointX /* src: GUESS (medium) */, float pointY /* src: GUESS (medium) */) {
+    float edgeX = edgeCoeffs[2];
+    float edgeY = edgeCoeffs[1];
+    float d3 = pointY - edgeX;
+    float d2 = pointX - edgeY;
+    float cross = edgeX * d2 - edgeY * d3;
+    float disc = (d3 * d3 + d2 * d2) * edgeCoeffs[3] - cross * cross;
     float s = crt_sqrtf((float)fabs((double)disc));
-    float dot = v3 * d3 + v4 * d2;
-    return (s + dot) * a1[4];
+    float dot = edgeX * d3 + edgeY * d2;
+    return (s + dot) * edgeCoeffs[4];
 }

@@ -24,13 +24,13 @@ static_assert(sizeof(Struct_14014ddb0_a2) == 0xC4, "Struct_14014ddb0_a2 layout")
 extern "C" unsigned char MagicItem_HasEffect(void*, unsigned int);  // 140151480
 extern "C" char DAT_142076030[];
 
-extern "C" bool sub_14014ddb0(Struct_14014ddb0_a1* target /* src: GUESS (medium) */, Struct_14014ddb0_a2* a2) {
+extern "C" bool sub_14014ddb0(Struct_14014ddb0_a1* target /* src: GUESS (medium) */, Struct_14014ddb0_a2* effectItem /* src: GUESS (low) */) {
     if (target->unk68 == 0)
         return true;
-    long long idx = a2->unkC0;
+    long long idx = effectItem->unkC0;
     if (*(int*)(g_EffectItem_GetScript_data + idx * 24) == 0)
         return true;
-    if (((a2->unk68 >> 18) & 1) == 0)
+    if (((effectItem->unk68 >> 18) & 1) == 0)
         return true;
     return MagicItem_HasEffect(target, 0x40000) == 0;
 }

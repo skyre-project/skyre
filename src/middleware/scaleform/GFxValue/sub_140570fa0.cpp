@@ -45,10 +45,10 @@ struct Frame {
 };
 }
 
-extern "C" __int64 sub_140570fa0(Struct_140570fa0_a1* menu /* src: GUESS (medium) */, __int64 a2, __int64 idx /* src: GUESS (medium) */, Struct_140570fa0_a4* movieObject /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140570fa0(Struct_140570fa0_a1* menu /* src: GUESS (medium) */, __int64 userContent /* src: GUESS (medium) */, __int64 idx /* src: GUESS (medium) */, Struct_140570fa0_a4* movieObject /* src: GUESS (medium) */) {
     Guard g;
     Frame f;
-    void* image = BSPlatform_BSUserContent_GetImage((char*)a2, (unsigned long long*)&f.v10, idx);
+    void* image = BSPlatform_BSUserContent_GetImage((char*)userContent, (unsigned long long*)&f.v10, idx);
     int imageIndex = BSTArray_BSTSmartPointer_Add((char*)&menu->unkE0, image);
     volatile long* controlBlock = f.v11;
     if (controlBlock) {

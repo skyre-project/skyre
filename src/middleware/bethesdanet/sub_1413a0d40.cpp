@@ -38,11 +38,11 @@ extern "C" void JsonWriter_WritePriceId_a1220(char* self, void* a);  // 1413a122
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_EndObject(char* self);  // 1413010b0
 
-extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** a2, void* priceId /* src: GUESS (medium) */, void* a4, void** a5) {
+extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** sessionPair /* src: GUESS (medium) */, void* priceId /* src: GUESS (medium) */, void* annotationText /* src: GUESS (medium) */, void** source /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x13, str_mtxPurchase, 1, 0, 0);
     self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-    void** p = a5;
+    void** p = source;
     self->unk23028 = p[0];
     self->unk23030 = p[1];
     p[0] = 0;
@@ -57,12 +57,12 @@ extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** a2, void* priceId 
     void* tokenSession[2];
     tokenSession[0] = 0;
     tokenSession[1] = 0;
-    Struct_1413a0d40_c* c = (Struct_1413a0d40_c*)a2[1];
+    Struct_1413a0d40_c* c = (Struct_1413a0d40_c*)sessionPair[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_1413a0d40_c*)a2[1];
+        c = (Struct_1413a0d40_c*)sessionPair[1];
     }
-    tokenSession[0] = a2[0];
+    tokenSession[0] = sessionPair[0];
     tokenSession[1] = c;
     bnet_Request_AddSessionToken(self, tokenSession, 0);
     bnet_Request_AddNumberHeader(self);
@@ -71,21 +71,21 @@ extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** a2, void* priceId 
     void* userSession[2];
     userSession[0] = 0;
     userSession[1] = 0;
-    c = (Struct_1413a0d40_c*)a2[1];
+    c = (Struct_1413a0d40_c*)sessionPair[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_1413a0d40_c*)a2[1];
+        c = (Struct_1413a0d40_c*)sessionPair[1];
     }
-    userSession[0] = a2[0];
+    userSession[0] = sessionPair[0];
     userSession[1] = c;
     bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WritePriceId_a1220((char*)&self->unk21FB8, priceId);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_annotation, a4);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_annotation, annotationText);
     JsonWriter_EndObject((char*)&self->unk21FB8);
 
-    volatile long* controlBlock = (volatile long*)a2[1];
+    volatile long* controlBlock = (volatile long*)sessionPair[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);

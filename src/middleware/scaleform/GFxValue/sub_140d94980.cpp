@@ -50,15 +50,15 @@ static_assert(sizeof(Struct_140d94980_v7) == 0x18, "Struct_140d94980_v7 layout")
 extern "C" void GArrayData_GRangeData_GAllocatorLH_GArrayDefaultPolicy_Resize(Struct_140d990a0* self, unsigned long long n);  // 140d99230
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
 
-extern "C" unsigned long long sub_140d94980(Struct_140d990a0* self /* src: GUESS (medium) */, u64 a2, Struct_140d94980_a3* object /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_140d94980(Struct_140d990a0* self /* src: GUESS (medium) */, u64 insertIndex /* src: GUESS (medium) */, Struct_140d94980_a3* object /* src: GUESS (low) */) {
     GArrayData_GRangeData_GAllocatorLH_GArrayDefaultPolicy_Resize(self, (unsigned long long)self->unk08 + 1);
     s64 unk08 = (unsigned long long)self->unk08;
-    if (a2 < unk08 - 1) {
-        crt_memmove((char*)&((Struct_140d94980_unk00_el*)((Struct_140d94980_unk00_h*)self->unk00)->unk18)[a2],
-                    (char*)&((Struct_140d94980_unk00_el_b*)self->unk00)[a2],
-                    0x18 * (unk08 - a2) - 0x18);
+    if (insertIndex < unk08 - 1) {
+        crt_memmove((char*)&((Struct_140d94980_unk00_el*)((Struct_140d94980_unk00_h*)self->unk00)->unk18)[insertIndex],
+                    (char*)&((Struct_140d94980_unk00_el_b*)self->unk00)[insertIndex],
+                    0x18 * (unk08 - insertIndex) - 0x18);
     }
-    Struct_140d94980_v7* entry = (Struct_140d94980_v7*)&((Struct_140d94980_unk00_el_b*)self->unk00)[a2];
+    Struct_140d94980_v7* entry = (Struct_140d94980_v7*)&((Struct_140d94980_unk00_el_b*)self->unk00)[insertIndex];
     s64 rangeLength = object->unk08;
     entry->unk00 = object->unk00;
     entry->unk08 = rangeLength;

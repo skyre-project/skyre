@@ -36,46 +36,47 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxFontResource* sub_140d921a0(GFxEditTextCharacter* self) {
     Struct_140d921a0_v1* unk110 = (Struct_140d921a0_v1*)self->unk110;
     if (unk110->unk30 == 0)
         return nullptr;
     union {
-        void* v9;
+        void* fontResource;
         char v9_room[0x10];
     };  // stackobj: retail rsp0-0x18 next 0x10 room 0x10; sub_140d93e90 touches 0x10 through it
-    GFxResourceBinding_GetResourceData(self->unk120, &v9, &unk110->unk20);
+    GFxResourceBinding_GetResourceData(self->unk120, &fontResource, &unk110->unk20);
     char* result = nullptr;
-    if (v9) {
-        if (((*(unsigned (**)(void*))(*(char**)v9 + 0x10))(v9) & 0xff00) == 0x200) {
-            result = (char*)v9;
+    if (fontResource) {
+        if (((*(unsigned (**)(void*))(*(char**)fontResource + 0x10))(fontResource) & 0xff00) == 0x200) {
+            result = (char*)fontResource;
         } else {
-            char* v5 = (char*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetLog)(self);
-            if (v5) {
-                RefCountImpl_AddRef(v5);
-                GFxLogBase_LogError_FromSubobject(v5 + 0x18,
+            char* logSink = (char*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetLog)(self);
+            if (logSink) {
+                RefCountImpl_AddRef(logSink);
+                GFxLogBase_LogError_FromSubobject(logSink + 0x18,
                                                   str_ErrorFontIdIsReferringToNonFontResource,
                                                   ((Struct_140d921a0_unk110*)self->unk110)->unk30,
                                                   *(uint16_t*)self->Id,
                                                   (((Struct_140d921a0_unk110*)self->unk110)->unk60 & ~3ULL) + 0xc);
-                RefCountImpl_Release(v5);
+                RefCountImpl_Release(logSink);
             }
             result = nullptr;
         }
     } else {
-        char* v5 = (char*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetLog)(self);
-        if (v5) {
-            RefCountImpl_AddRef(v5);
-            GFxLogBase_LogError_FromSubobject(v5 + 0x18,
+        char* logSink = (char*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetLog)(self);
+        if (logSink) {
+            RefCountImpl_AddRef(logSink);
+            GFxLogBase_LogError_FromSubobject(logSink + 0x18,
                                               str_ErrorResourceForFontIdIsNotFoundInText,
                                               ((Struct_140d921a0_unk110*)self->unk110)->unk30,
                                               *(uint16_t*)self->Id,
                                               (((Struct_140d921a0_unk110*)self->unk110)->unk60 & ~3ULL) + 0xc);
-            RefCountImpl_Release(v5);
+            RefCountImpl_Release(logSink);
         }
         result = nullptr;
     }
-    if (v9)
-        GFxResource_Release_07fb0((void**)v9);
+    if (fontResource)
+        GFxResource_Release_07fb0((void**)fontResource);
     return (GFxFontResource*)result;
 }

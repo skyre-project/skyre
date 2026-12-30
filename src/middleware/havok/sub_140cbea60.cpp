@@ -29,32 +29,33 @@ struct alignas(16) Q16 {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long* sub_140cbea60(long long* object /* src: GUESS (low) */, long long* copy /* src: GUESS (low) */, long long* sourceObject /* src: GUESS (medium) */) {
     if (hkDataObject_isNull((char*)sourceObject)) {
         hkRefPtr_ctor((char*)copy, 0);
         return copy;
     }
-    Q16 v16, v14, clonedObject, newHandleStorage, handleStorage, classHandle[1];
+    Q16 srcKey, keyHandle, clonedObject, newHandleStorage, handleStorage, classHandle[1];
     unsigned long long newObject[2];
-    v14 = *(Q16*)hkDataObject_getHandle((char*)sourceObject, (char*)&v16);
-    if (!hkMapBase_remove_66e90((char*)(object + 2), (char*)&v14, (char*)&clonedObject)) {
+    keyHandle = *(Q16*)hkDataObject_getHandle((char*)sourceObject, (char*)&srcKey);
+    if (!hkMapBase_remove_66e90((char*)(object + 2), (char*)&keyHandle, (char*)&clonedObject)) {
         char* obj = *(char**)object;
         (*(void (**)(void*, void*, void*))(*(char**)obj + 0x50))(obj, copy, &clonedObject);
         return copy;
     }
-    char* sourceClass = hkDataObject_getClass((char*)sourceObject, (char*)&v14);
+    char* sourceClass = hkDataObject_getClass((char*)sourceObject, (char*)&keyHandle);
     char* classname = ((char* (*)(char*))hkDataClass_getName)(sourceClass);
-    char* v9 = hkDataWorldCloner_findDestClass((char*)object, classname);
-    hkDataClass_ctor((char*)&classHandle[0], v9);
+    char* destClass = hkDataWorldCloner_findDestClass((char*)object, classname);
+    hkDataClass_ctor((char*)&classHandle[0], destClass);
     hkDataClass_dtor();
     char* obj = *(char**)object;
-    char* v10 = (*(char* (**)(void*, void*))(*(char**)obj + 0x20))(obj, &classHandle[0]);
-    hkRefPtr_ctor((char*)newObject, v10);
+    char* newRef = (*(char* (**)(void*, void*))(*(char**)obj + 0x20))(obj, &classHandle[0]);
+    hkRefPtr_ctor((char*)newObject, newRef);
     Q16 newHandle = *(Q16*)hkDataObject_getHandle((char*)newObject, (char*)&newHandleStorage);
     Q16* handle = (Q16*)hkDataObject_getHandle((char*)sourceObject, (char*)&handleStorage);
-    v14 = newHandle;
-    v16 = *handle;
-    hkMapBase_hkDataObject_Handle_hkDataObject_Handle_insert_67350((char*)(object + 2), hkContainerHeapAllocator_s_alloc, (char*)&v16, (char*)&v14);
+    keyHandle = newHandle;
+    srcKey = *handle;
+    hkMapBase_hkDataObject_Handle_hkDataObject_Handle_insert_67350((char*)(object + 2), hkContainerHeapAllocator_s_alloc, (char*)&srcKey, (char*)&keyHandle);
     hkDataWorldCloner_cloneMembers((char*)object, (char*)newObject, (char*)sourceObject);
     hkDataObject_ctor_5a910((char*)copy, (char*)newObject);
     hkRefPtr_Release((char*)newObject);

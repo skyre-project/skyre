@@ -71,61 +71,62 @@ struct ScopedPair {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_14141b470(
-    uint64_t a1,
+    uint64_t sessionId /* src: GUESS (medium) */,
     uint64_t* out /* src: GUESS (medium) */,
     char* object /* src: GUESS (low) */,
     __m128* systemsPtr /* src: GUESS (medium) */,
-    uint64_t* a5,
-    void* a6) {
-    uint64_t savedTime = *a5;
+    uint64_t* timestamp /* src: GUESS (medium) */,
+    void* locker /* src: GUESS (medium) */) {
+    uint64_t savedTime = *timestamp;
     ScopedPair scopedPair;
-    (*(void (**)(void*, ScopedPair*))(*(char**)a6 + 0x20))(a6, &scopedPair);
+    (*(void (**)(void*, ScopedPair*))(*(char**)locker + 0x20))(locker, &scopedPair);
 
     const char* text = bnet_Session_GetText_Locked_08c10(object);
 
-    void* p0 = scopedPair.ptr;
+    void* heldPtr = scopedPair.ptr;
     void (*d0)(void*) = scopedPair.del;
     scopedPair.ptr = nullptr;
     scopedPair.del = nullptr;
 
-    Struct_14141b470_v13* v13 = (Struct_14141b470_v13*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    char* rdx = (char*)&v13->unk08;
-    Struct_14141b470_rcx* rcx = (Struct_14141b470_rcx*)&v13->unk18;
-    rcx->unk08 = a1;
+    Struct_14141b470_v13* request = (Struct_14141b470_v13*)g_bnet_ModDetails_dtor_pItem(0x4d0);
+    char* rdx = (char*)&request->unk08;
+    Struct_14141b470_rcx* rcx = (Struct_14141b470_rcx*)&request->unk18;
+    rcx->unk08 = sessionId;
     rcx->unk10 = savedTime;
-    rcx->unk18 = p0;
+    rcx->unk18 = heldPtr;
     *(void (**)(void*))((Struct_14141b470_rcx_2*)rcx)->unk20 = d0;
     *(void**)rcx = off_141B123B8;
     *(void**)rdx = rcx;
     *(void (**)(void***))(rdx + 0x8) = DestroyObject_1b8a0;
 
-    v13->unk78 = ~0ULL;
-    v13->unk80 = 0;
-    v13->unk88 = 0;
-    v13->unk90 = 0;
-    v13->unk98 = ~0ULL;
-    v13->unkA8 = 0;
-    v13->unkB0 = 0;
-    v13->unk2B8 = 0;
-    v13->unk2C0 = 0;
-    v13->unk4C0 = 0;
-    v13->unk4C8 = 0;
-    v13->unk00 = off_141B00498;
+    request->unk78 = ~0ULL;
+    request->unk80 = 0;
+    request->unk88 = 0;
+    request->unk90 = 0;
+    request->unk98 = ~0ULL;
+    request->unkA8 = 0;
+    request->unkB0 = 0;
+    request->unk2B8 = 0;
+    request->unk2C0 = 0;
+    request->unk4C0 = 0;
+    request->unk4C8 = 0;
+    request->unk00 = off_141B00498;
 
-    ScopedPair v16;
-    v16.ptr = v13;
-    v16.del = bnet_DeleteObject_8bad0;
+    ScopedPair requestGuard;
+    requestGuard.ptr = request;
+    requestGuard.del = bnet_DeleteObject_8bad0;
 
-    unsigned long long* v14 = (unsigned long long*)g_bnet_ModDetails_dtor_pItem(0x23040);
-    __m128 v29 = _mm_loadu_ps((const float*)systemsPtr);
-    out[0] = (uint64_t)SystemNotificationsRequest_ctor(v14, (unsigned long long)text, &v29, (unsigned long long*)&v16);
+    unsigned long long* notifyRequest = (unsigned long long*)g_bnet_ModDetails_dtor_pItem(0x23040);
+    __m128 systemsCopy = _mm_loadu_ps((const float*)systemsPtr);
+    out[0] = (uint64_t)SystemNotificationsRequest_ctor(notifyRequest, (unsigned long long)text, &systemsCopy, (unsigned long long*)&requestGuard);
     out[1] = (uint64_t)bnet_DeleteObject_899b0;
 
-    if (v16.del)
-        v16.del(v16.ptr);
-    v16.ptr = nullptr;
-    v16.del = nullptr;
+    if (requestGuard.del)
+        requestGuard.del(requestGuard.ptr);
+    requestGuard.ptr = nullptr;
+    requestGuard.del = nullptr;
 
     return out;
 }

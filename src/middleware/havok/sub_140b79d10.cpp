@@ -5,12 +5,12 @@
 extern "C" char DAT_1419f5d58[];
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 
-extern "C" char* sub_140b79d10(hkpMalleableConstraintData* a1, int a2) {
-    *(char**)a1 = hkpMalleableConstraintData_vftable;
-    if (a2) {
-        hkpBridgeConstraintAtom_init((char*)&a1->atoms, (char*)a1->atoms.bridgeAtom.constraintData);
-        if (*(volatile int*)&a2)
-            hkpBridgeConstraintAtom_init((char*)&a1->atoms, (char*)a1);
+extern "C" char* sub_140b79d10(hkpMalleableConstraintData* self /* src: GUESS (high) */, int flag /* src: GUESS (high) */) {
+    *(char**)self = hkpMalleableConstraintData_vftable;
+    if (flag) {
+        hkpBridgeConstraintAtom_init((char*)&self->atoms, (char*)self->atoms.bridgeAtom.constraintData);
+        if (*(volatile int*)&flag)
+            hkpBridgeConstraintAtom_init((char*)&self->atoms, (char*)self);
     }
-    return (char*)a1;
+    return (char*)self;
 }

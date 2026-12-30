@@ -13,8 +13,9 @@ static_assert(sizeof(Struct_141346a50_a1) == 0x58, "Struct_141346a50_a1 layout")
 extern "C" void bnet_Buffer_Close_463c0(void* p);  // 1413463c0
 extern "C" void* bnet_Buffer_Close_81e30(void* p);  // 141281e30
 
-extern "C" void* sub_141346a50(Struct_141346a50_a1* a1) {
-    char* v1 = (char*)&a1->unk10;
-    bnet_Buffer_Close_463c0(&a1->unk50);
-    return bnet_Buffer_Close_81e30(v1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141346a50(Struct_141346a50_a1* self /* src: GUESS (medium) */) {
+    char* inner = (char*)&self->unk10;
+    bnet_Buffer_Close_463c0(&self->unk50);
+    return bnet_Buffer_Close_81e30(inner);
 }

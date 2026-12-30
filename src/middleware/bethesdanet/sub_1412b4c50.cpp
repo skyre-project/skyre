@@ -8,6 +8,7 @@
 extern "C" int wcstombs_s(size_t*, char*, size_t, const wchar_t*, size_t);
 extern "C" long long bnet_ParseCountry(void*);  // 1413161b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412b4c50() {
     wchar_t GeoData[16];
     char Dst[16];
@@ -24,10 +25,10 @@ extern "C" long long sub_1412b4c50() {
     unsigned long long* dq = (unsigned long long*)Dst;
     dq[0] = 0;
     dq[1] = 0;
-    size_t v1 = -1;
+    size_t charCount = -1;
     do
-        ++v1;
-    while (GeoData[v1]);
-    wcstombs_s(&PtNumOfCharConverted, Dst, 0x10, GeoData, v1);
+        ++charCount;
+    while (GeoData[charCount]);
+    wcstombs_s(&PtNumOfCharConverted, Dst, 0x10, GeoData, charCount);
     return bnet_ParseCountry(Dst);
 }

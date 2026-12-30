@@ -98,17 +98,17 @@ struct ErrorBuf {
 
 }  // namespace
 
-extern "C" void** sub_14134cec0(Struct_14134cec0_a1* a1, void** a2, Struct_14134cec0_a3* response /* src: GUESS (medium) */) {
-    const char* jsonNode = reinterpret_cast<const char*>(a2);
-    bnet_Request_KeepResponse_4d290(a1, response);
+extern "C" void** sub_14134cec0(Struct_14134cec0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134cec0_a3* response /* src: GUESS (medium) */) {
+    const char* jsonNode = reinterpret_cast<const char*>(out);
+    bnet_Request_KeepResponse_4d290(self, response);
     long long errStatus = bnet_Mods_MapError(
         *(int*)&response->status,
         *(int*)&response->unk10,
         *(void**)&response->context);
 
     if (bnet_HttpResponse_HasError((char*)response)) {
-        (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(a1) + 0x20))(
-            (char*)a1, a2, errStatus);
+        (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(self) + 0x20))(
+            (char*)self, out, errStatus);
     } else {
         long long parseErr = 0;
         ErrorBuf errBuf;
@@ -117,8 +117,8 @@ extern "C" void** sub_14134cec0(Struct_14134cec0_a1* a1, void** a2, Struct_14134
 
         char* root = bnet_HttpResponse_GetJson((char*)response);
         if (FindJsonMemberDefault(root, "platform", reinterpret_cast<char*>(&jsonNode))) {
-            (*reinterpret_cast<void (**)(char*, const char*)>(*reinterpret_cast<char**>(a1) + 0x30))(
-                (char*)a1, "\"platform\" not found in Json");
+            (*reinterpret_cast<void (**)(char*, const char*)>(*reinterpret_cast<char**>(self) + 0x30))(
+                (char*)self, "\"platform\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
                     bnet_Log_BDK_Internal(
@@ -131,8 +131,8 @@ extern "C" void** sub_14134cec0(Struct_14134cec0_a1* a1, void** a2, Struct_14134
                         "JSON response error in MediaUploadStatusRequest: \"platform\" not found");
                 }
             }
-            (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(a1) + 0x20))(
-                (char*)a1, a2, 0x1000000010001LL);
+            (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(self) + 0x20))(
+                (char*)self, out, 0x1000000010001LL);
         } else {
             alignas(16) char rawPayload[sizeof(UploadStatusPayload)];
             memset(rawPayload, 0, sizeof(rawPayload));
@@ -145,24 +145,24 @@ extern "C" void** sub_14134cec0(Struct_14134cec0_a1* a1, void** a2, Struct_14134
                 reinterpret_cast<const char*>(&errBuf));
 
             if (parseErr) {
-                (*reinterpret_cast<void (**)(char*, char*)>(*reinterpret_cast<char**>(a1) + 0x30))(
-                    (char*)a1, errBuf.text);
-                (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(a1) + 0x20))(
-                    (char*)a1, a2, parseErr);
+                (*reinterpret_cast<void (**)(char*, char*)>(*reinterpret_cast<char**>(self) + 0x30))(
+                    (char*)self, errBuf.text);
+                (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(self) + 0x20))(
+                    (char*)self, out, parseErr);
             } else {
-                Struct_14134cec0_target* target = (Struct_14134cec0_target*)*(char**)&a1->unk23028;
+                Struct_14134cec0_target* target = (Struct_14134cec0_target*)*(char**)&self->unk23028;
                 sub_14134b7b0((char*)&target->unk80, reinterpret_cast<char*>(payload));
                 bnet_FixedString_assign_4b6e0((char*)&target->unk628, reinterpret_cast<char*>(&payload->str));
                 *(uint8_t*)&target->unkAA8 = 1;
-                *reinterpret_cast<uint64_t*>(*(char**)&a1->unk23028 + 0x670) = 0;
-                void* res = *(void**)&a1->unk23028;
-                *(void**)&a1->unk23028 = nullptr;
-                a2[0] = res;
-                a2[1] = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
+                *reinterpret_cast<uint64_t*>(*(char**)&self->unk23028 + 0x670) = 0;
+                void* res = *(void**)&self->unk23028;
+                *(void**)&self->unk23028 = nullptr;
+                out[0] = res;
+                out[1] = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
             }
 
             payload->UploadStatusPayload::~UploadStatusPayload();
         }
     }
-    return a2;
+    return out;
 }

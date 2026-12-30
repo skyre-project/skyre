@@ -225,7 +225,7 @@ extern "C" char DAT_1419c09c0[];
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkMapBase_dtor(void* m);  // 140aa6510
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_clear(char* map);  // 140aa6680
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
@@ -236,7 +236,7 @@ extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 extern "C" char* hkpLinkedCollidable_GetCollisionEntriesAddress_03970(char* a);  // 140c03970
 extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, __int64 a2, __int64 a3, __int64 a4);  // 140c05d80
 
-extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionInput* input /* src: GUESS (medium) */, Struct_1410d6810_a3* map /* src: GUESS (medium) */) {
+extern "C" void sub_1410d6810(hkpContinuousSimulation* sim /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, Struct_1410d6810_a3* map /* src: GUESS (medium) */) {
     Struct_1410d6810_tls* tls = (Struct_1410d6810_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d6810_cur* cur = (Struct_1410d6810_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -247,7 +247,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionIn
     }
 
     int idx = 0;
-    ++*(uint32_t*)&a1->world->criticalOperationsLockCount;
+    ++*(uint32_t*)&sim->world->criticalOperationsLockCount;
     int64_t hashMod = map->unk0C;
 
     Map visited;
@@ -282,7 +282,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionIn
                     Struct_1410d6810_entry* entry = (Struct_1410d6810_entry*)*(uint64_t*)(offset + list->unk00);
                     if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&visited, (uint64_t)entry, 0)) {
                         int64_t typeOff = (int64_t)entry->unk10 << 6;
-                        Struct_1410d6810_world* world = (Struct_1410d6810_world*)a1->world;
+                        Struct_1410d6810_world* world = (Struct_1410d6810_world*)sim->world;
                         bool zeroTime = (island->unk1CC == 0.0f);
                         uint64_t filter = world->unkD8;
                         if (*(uint32_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->unk2760 == 0 ||
@@ -364,7 +364,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionIn
         } while (i < todo.size);
     }
 
-    hkpWorld* world = a1->world;
+    hkpWorld* world = sim->world;
     if (--*(uint32_t*)&world->criticalOperationsLockCount == 0 && *(uint8_t*)&world->blockExecutingPendingOperations == 0) {
         if (world->pendingOperationsCount != 0)
             hkpWorld_executePendingOperations((char*)world);

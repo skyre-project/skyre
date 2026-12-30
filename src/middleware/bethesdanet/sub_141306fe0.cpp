@@ -7,18 +7,19 @@ extern "C" long long std_Destroy_range_02db0(char* first, char* last);  // 14130
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_141306fe0(char** a1, char* block /* src: GUESS (low) */, uint64_t size /* src: GUESS (low) */, uint64_t capacity /* src: GUESS (low) */) {
-    char* v6 = a1[0];
-    if (v6) {
-        ((long long (*)(char*, char*, char**))std_Destroy_range_02db0)(v6, a1[1], a1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141306fe0(char** storage /* src: GUESS (medium) */, char* block /* src: GUESS (low) */, uint64_t size /* src: GUESS (low) */, uint64_t capacity /* src: GUESS (low) */) {
+    char* oldBegin = storage[0];
+    if (oldBegin) {
+        ((long long (*)(char*, char*, char**))std_Destroy_range_02db0)(oldBegin, storage[1], storage);
         if (g_bnet_ModDetails_dtor_pItem) {
             void (*free_fn)(void*) = g_bnet_ModDetails_dtor_ptr;
             if (free_fn) {
-                free_fn(a1[0]);
+                free_fn(storage[0]);
             }
         }
     }
-    a1[0] = block;
-    a1[1] = block + (size << 4);
-    a1[2] = block + (capacity << 4);
+    storage[0] = block;
+    storage[1] = block + (size << 4);
+    storage[2] = block + (capacity << 4);
 }

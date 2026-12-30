@@ -8,15 +8,16 @@ extern "C" unsigned int scePad_FindHandle(unsigned int, long long*, bool);  // 1
 extern "C" unsigned int sub_140ea4bd0(char* a);
 extern "C" void libpadGiantUnlock();  // 140ea4a30
 
-extern "C" unsigned int sub_140e7bb10(unsigned int a1) {
-    long long v4 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140e7bb10(unsigned int handle /* src: GUESS (medium) */) {
+    long long padRecord = 0;
     if (!g_bScePadInitialized[0])
         return 0x80920005u;
     if (libpadGiantLock())
         return 0x809200ffu;
-    if (crt_libpadCheckValidHandle(a1) >= 0) {
-        if (!scePad_FindHandle(a1, &v4, true))
-            sub_140ea4bd0((char*)(v4 + 0x118));
+    if (crt_libpadCheckValidHandle(handle) >= 0) {
+        if (!scePad_FindHandle(handle, &padRecord, true))
+            sub_140ea4bd0((char*)(padRecord + 0x118));
         libpadGiantUnlock();
         return 0;
     } else {

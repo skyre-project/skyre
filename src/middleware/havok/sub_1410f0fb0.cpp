@@ -4,7 +4,7 @@
 extern "C" void hkgpConvexHullImpl_reset(void* p, int flag);  // 141100be0
 extern "C" void hkgpConvexHull_deleteUserObject(hkgpConvexHull* self);  // 1410f10d0
 
-extern "C" void sub_1410f0fb0(hkgpConvexHull* a1) {
-    hkgpConvexHullImpl_reset(a1->data, 0);
-    hkgpConvexHull_deleteUserObject(a1);
+extern "C" void sub_1410f0fb0(hkgpConvexHull* self /* src: GUESS (high) */) {
+    hkgpConvexHullImpl_reset(self->data, 0);
+    hkgpConvexHull_deleteUserObject(self);
 }

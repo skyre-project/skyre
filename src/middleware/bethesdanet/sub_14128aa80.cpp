@@ -24,18 +24,19 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" unsigned long long DAT_1420da488;
 
-extern "C" void* sub_14128aa80(char* a1, const void* mid /* src: GUESS (medium) */, unsigned int a3) {
-    unsigned long long v7[230];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14128aa80(char* outBuf /* src: GUESS (medium) */, const void* mid /* src: GUESS (medium) */, unsigned int numValue /* src: GUESS (medium) */) {
+    unsigned long long formatBuf[230];
     unsigned long long cookie = security_cookie ^ (unsigned long long)_AddressOfReturnAddress();
-    JsonWriter_BeginMember(a1);
-    JsonWriter_WriteKey(a1, mid);
-    Struct_14128aa80_p* p = (Struct_14128aa80_p*)FixedString_FixedString_Format_fff60(v7, a3);
+    JsonWriter_BeginMember(outBuf);
+    JsonWriter_WriteKey(outBuf, mid);
+    Struct_14128aa80_p* p = (Struct_14128aa80_p*)FixedString_FixedString_Format_fff60(formatBuf, numValue);
     const char* s = (p->unk10 == p->unk00) ? (const char*)&p->unk20 : (const char*)p->unk00;
-    void* ret = FixedString_Append_8b8d0((Buf*)a1, s);
-    if (v7[0] && g_bnet_ModDetails_dtor_pItem) {
+    void* ret = FixedString_Append_8b8d0((Buf*)outBuf, s);
+    if (formatBuf[0] && g_bnet_ModDetails_dtor_pItem) {
         void* f = g_bnet_ModDetails_dtor_ptr;
         if (f)
-            ret = ((void* (*)(unsigned long long))f)(v7[0]);
+            ret = ((void* (*)(unsigned long long))f)(formatBuf[0]);
     }
     crt_security_check_cookie(cookie ^ (unsigned long long)_AddressOfReturnAddress());
     return ret;

@@ -42,23 +42,24 @@ struct Struct_140c7bc10_self {
 static_assert(sizeof(Struct_140c7bc10_self) == 0x3050, "Struct_140c7bc10_self layout");
 }
 
-extern "C" unsigned char hkpBvAgent_processCollision(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c7a4f0
+extern "C" unsigned char hkpBvAgent_processCollision(void* agent, void* bodyPair, void* bodyB, void* input, void* output);  // 140c7a4f0
 extern "C" char DAT_1418ea790[];
 
 struct Opaque_140c7bc10_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char sub_140c7bc10(Opaque_140c7bc10_a1* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProcessCollisionInput* a4, hkpProcessCollisionOutput* a5) {
-    Struct_140c7bc10_self_2* self = (Struct_140c7bc10_self_2*)a5;
-    __m128* v5 = *(__m128**)self;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140c7bc10(Opaque_140c7bc10_a1* agent /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpProcessCollisionInput* collisionInput /* src: GUESS (medium) */, hkpProcessCollisionOutput* collisionOutput /* src: GUESS (medium) */) {
+    Struct_140c7bc10_self_2* self = (Struct_140c7bc10_self_2*)collisionOutput;
+    __m128* oldEnd = *(__m128**)self;
     float v6 = self->unk3030;
-    unsigned char r = hkpBvAgent_processCollision(a1, a3, a2, a4, a5);
-    if ((char*)v5 < *(char**)self) {
-        __m128* v8 = v5 + 1;
+    unsigned char r = hkpBvAgent_processCollision(agent, bodyA, bodyB, collisionInput, collisionOutput);
+    if ((char*)oldEnd < *(char**)self) {
+        __m128* cursor = oldEnd + 1;
         do {
-            v8[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*v8, *v8, 0xFF), *v8), v8[-1]);
-            *v8 = _mm_xor_ps(*v8, *(__m128*)kMask_SSS0);
-            v8 += 3;
-            r = (unsigned char)((char*)v8 - 0x10);
-        } while ((char*)(v8 - 1) < *(char**)self);
+            cursor[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*cursor, *cursor, 0xFF), *cursor), cursor[-1]);
+            *cursor = _mm_xor_ps(*cursor, *(__m128*)kMask_SSS0);
+            cursor += 3;
+            r = (unsigned char)((char*)cursor - 0x10);
+        } while ((char*)(cursor - 1) < *(char**)self);
     }
     if (v6 != self->unk3030) {
         *(__m128*)self->unk3020 = _mm_xor_ps(*(__m128*)self->unk3020, *(__m128*)kMask_SSS0);

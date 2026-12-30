@@ -27,7 +27,7 @@ struct Struct_140c747c0_data {
 static_assert(sizeof(Struct_140c747c0_data) == 0x10, "Struct_140c747c0_data layout");
 }
 
-extern "C" int hkString_strCmp(const char* a1, const char* a2);  // 140aa58f0
+extern "C" int hkString_strCmp(const char* a1, const char* second);  // 140aa58f0
 extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
 extern "C" char* hkDataClass_ctor(char* a, char* b);  // 140c5b3d0
@@ -109,12 +109,13 @@ struct ModList {
 
 }  // namespace
 
-extern "C" int sub_140c747c0(void** a1, ModList* a2) {
-    if (a2->size <= 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140c747c0(void** handler /* src: GUESS (medium) */, ModList* modList /* src: GUESS (medium) */) {
+    if (modList->size <= 0)
         return 0;
 
-    for (int i = 0; i < a2->size; ++i) {
-        ModEntry* entry = a2->data[i];
+    for (int i = 0; i < modList->size; ++i) {
+        ModEntry* entry = modList->data[i];
         const char* name = entry->name0;
         if (!name)
             name = entry->name8;
@@ -127,17 +128,17 @@ extern "C" int sub_140c747c0(void** a1, ModList* a2) {
             arg.capacityAndFlags = 0x80000000u;
             arg.name = name;
             arg.unk10 = nullptr;
-            char* existing = (*(char* (**)(void*, const char*))((char*)*a1 + 0x48))(a1, name);
+            char* existing = (*(char* (**)(void*, const char*))((char*)*handler + 0x48))(handler, name);
             if (existing)
                 return 1;
-            (*(void (**)(void*, CreateArg*))((char*)*a1 + 0x18))(a1, &arg);
+            (*(void (**)(void*, CreateArg*))((char*)*handler + 0x18))(handler, &arg);
         }
 
-        char* target = (*(char* (**)(void*, const char*))((char*)*a1 + 0x48))(a1, name);
+        char* target = (*(char* (**)(void*, const char*))((char*)*handler + 0x48))(handler, name);
         RefHandle hTarget(target);
 
         if (entry->name0 && entry->name8 && hkString_strCmp(entry->name0, entry->name8)) {
-            (*(void (**)(void*, RefHandle*, const char*))((char*)*a1 + 0x58))(a1, &hTarget, entry->name8);
+            (*(void (**)(void*, RefHandle*, const char*))((char*)*handler + 0x58))(handler, &hTarget, entry->name8);
             name = entry->name8;
         }
 
@@ -146,8 +147,8 @@ extern "C" int sub_140c747c0(void** a1, ModList* a2) {
             switch (op->type) {
             case 1: {
                 Struct_140c747c0_d* d = (Struct_140c747c0_d*)op->data;
-                (*(void (**)(void*, RefHandle*, void*, unsigned int, void*, unsigned int, void*))((char*)*a1 + 0x78))(
-                    a1,
+                (*(void (**)(void*, RefHandle*, void*, unsigned int, void*, unsigned int, void*))((char*)*handler + 0x78))(
+                    handler,
                     &hTarget,
                     d->unk00,
                     d->unk08,
@@ -158,23 +159,23 @@ extern "C" int sub_140c747c0(void** a1, ModList* a2) {
             }
             case 2: {
                 Struct_140c747c0_d* d = (Struct_140c747c0_d*)op->data;
-                (*(void (**)(void*, RefHandle*, void*))((char*)*a1 + 0x90))(a1, &hTarget, d->unk00);
+                (*(void (**)(void*, RefHandle*, void*))((char*)*handler + 0x90))(handler, &hTarget, d->unk00);
                 break;
             }
             case 3: {
                 Struct_140c747c0_d* d = (Struct_140c747c0_d*)op->data;
-                (*(void (**)(void*, RefHandle*, void*, void*))((char*)*a1 + 0x88))(a1, &hTarget, d->unk00, ((void**)d)[1]);
+                (*(void (**)(void*, RefHandle*, void*, void*))((char*)*handler + 0x88))(handler, &hTarget, d->unk00, ((void**)d)[1]);
                 break;
             }
             case 4: {
                 Struct_140c747c0_d* d = (Struct_140c747c0_d*)op->data;
-                (*(void (**)(void*, RefHandle*, void*, void*))((char*)*a1 + 0x80))(a1, &hTarget, d->unk00, ((void**)d)[1]);
+                (*(void (**)(void*, RefHandle*, void*, void*))((char*)*handler + 0x80))(handler, &hTarget, d->unk00, ((void**)d)[1]);
                 break;
             }
             case 5: {
                 void (*fn)(ItemHandle*) = *(void (**)(ItemHandle*))(&((Struct_140c747c0_data*)op->data)->unk08);
                 HkArrayPtr arr;
-                (*(void (**)(void*, const char*, HkArrayPtr*))((char*)*a1 + 0x98))(a1, name, &arr);
+                (*(void (**)(void*, const char*, HkArrayPtr*))((char*)*handler + 0x98))(handler, name, &arr);
                 for (int k = 0; k < arr.size; ++k) {
                     ItemHandle item(arr.data[k]);
                     fn(&item);
@@ -183,21 +184,21 @@ extern "C" int sub_140c747c0(void** a1, ModList* a2) {
             }
             case 6: {
                 const char* subName = *(const char**)op->data;
-                char* found = (*(char* (**)(void*, const char*))((char*)*a1 + 0x48))(a1, subName);
+                char* found = (*(char* (**)(void*, const char*))((char*)*handler + 0x48))(handler, subName);
                 RefHandle hSub(found);
                 HkArrayPtr arr;
-                (*(void (**)(void*, const char*, HkArrayPtr*))((char*)*a1 + 0xA0))(a1, name, &arr);
+                (*(void (**)(void*, const char*, HkArrayPtr*))((char*)*handler + 0xA0))(handler, name, &arr);
                 for (int k = 0; k < arr.size; ++k) {
                     ItemHandle item(arr.data[k]);
-                    (*(void (**)(void*, ItemHandle*, RefHandle*))((char*)*a1 + 0xA8))(a1, &item, &hSub);
+                    (*(void (**)(void*, ItemHandle*, RefHandle*))((char*)*handler + 0xA8))(handler, &item, &hSub);
                 }
                 break;
             }
             case 8: {
                 const char* subName = ((Struct_140c747c0_data*)op->data)->unk08;
-                char* found = subName ? (*(char* (**)(void*, const char*))((char*)*a1 + 0x48))(a1, subName) : nullptr;
+                char* found = subName ? (*(char* (**)(void*, const char*))((char*)*handler + 0x48))(handler, subName) : nullptr;
                 RefHandle hSub(found);
-                (*(void (**)(void*, RefHandle*, RefHandle*))((char*)*a1 + 0x70))(a1, &hTarget, &hSub);
+                (*(void (**)(void*, RefHandle*, RefHandle*))((char*)*handler + 0x70))(handler, &hTarget, &hSub);
                 break;
             }
             default:
@@ -205,13 +206,13 @@ extern "C" int sub_140c747c0(void** a1, ModList* a2) {
             }
         }
 
-        int v14 = entry->unk14;
-        if (v14 == -1) {
-            (*(void (**)(void*, RefHandle*))((char*)*a1 + 0x60))(a1, &hTarget);
+        int newVersion = entry->unk14;
+        if (newVersion == -1) {
+            (*(void (**)(void*, RefHandle*))((char*)*handler + 0x60))(handler, &hTarget);
         } else {
-            int v10 = entry->unk10;
-            if (v10 != -1 && v10 != v14) {
-                (*(void (**)(void*, RefHandle*))((char*)*a1 + 0x68))(a1, &hTarget);
+            int oldVersion = entry->unk10;
+            if (oldVersion != -1 && oldVersion != newVersion) {
+                (*(void (**)(void*, RefHandle*))((char*)*handler + 0x68))(handler, &hTarget);
             }
         }
     }

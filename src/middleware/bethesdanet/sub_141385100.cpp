@@ -13,8 +13,8 @@ extern "C" __int64 bnet_StringLength(void* p);  // 14128eb90
 extern "C" void FixedStringW_Assign_84e20(void* dst, void* src, unsigned long long);  // 141384e20
 extern "C" __int64 bnet_ServerAddress_Set(void* address, unsigned short port, void* self);  // 1413851e0
 
-extern "C" __int64 sub_141385100(void* object /* src: GUESS (low) */, void* a2, unsigned short port /* src: GUESS (medium) */, Struct_141385100_a4* addressText /* src: GUESS (medium) */) {
-    unsigned __int64 n = bnet_StringLength(a2);
-    FixedStringW_Assign_84e20(&addressText->unk220, a2, n + 1);
+extern "C" __int64 sub_141385100(void* object /* src: GUESS (low) */, void* hostText /* src: GUESS (medium) */, unsigned short port /* src: GUESS (medium) */, Struct_141385100_a4* addressText /* src: GUESS (medium) */) {
+    unsigned __int64 n = bnet_StringLength(hostText);
+    FixedStringW_Assign_84e20(&addressText->unk220, hostText, n + 1);
     return bnet_ServerAddress_Set(object, port, addressText);
 }

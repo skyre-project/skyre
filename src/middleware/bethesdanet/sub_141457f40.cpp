@@ -31,15 +31,15 @@ struct ScopedClone {
 };
 }
 
-extern "C" uint64_t* sub_141457f40(uintptr_t a1, uintptr_t a2, uint64_t* a3) {
-    uint64_t* dst = a3;
-    if (a1 != a2) {
+extern "C" uint64_t* sub_141457f40(uintptr_t a1, uintptr_t last /* src: GUESS (medium) */, uint64_t* dest /* src: GUESS (medium) */) {
+    uint64_t* dst = dest;
+    if (a1 != last) {
         Struct_141457f40_src_off* src_off = (Struct_141457f40_src_off*)(a1 + 0x10);
-        ptrdiff_t d_38 = (uintptr_t)a3 - a1 + 0x38;
-        ptrdiff_t d_08 = (uintptr_t)a3 - a1 + 0x08;
-        ptrdiff_t d_10 = (uintptr_t)a3 - a1 + 0x10;
-        ptrdiff_t d_m8 = (uintptr_t)a3 - a1 - 0x08;
-        ptrdiff_t d_30 = (uintptr_t)a3 - a1 + 0x30;
+        ptrdiff_t d_38 = (uintptr_t)dest - a1 + 0x38;
+        ptrdiff_t d_08 = (uintptr_t)dest - a1 + 0x08;
+        ptrdiff_t d_10 = (uintptr_t)dest - a1 + 0x10;
+        ptrdiff_t d_m8 = (uintptr_t)dest - a1 - 0x08;
+        ptrdiff_t d_30 = (uintptr_t)dest - a1 + 0x30;
         do {
             *(uint64_t*)(d_08 + (uintptr_t)src_off) = 0;
             *(uint8_t*)(d_10 + (uintptr_t)src_off) = 0;
@@ -70,7 +70,7 @@ extern "C" uint64_t* sub_141457f40(uintptr_t a1, uintptr_t a2, uint64_t* a3) {
 
             dst += 10;
             ++src_off;
-        } while ((uintptr_t)src_off - 0x10 != a2);
+        } while ((uintptr_t)src_off - 0x10 != last);
     }
     return dst;
 }

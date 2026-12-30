@@ -42,8 +42,8 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GLock_dtor();  // 140d6eb90
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140df1590(Struct_140df1590_self* a1, char flags /* src: GUESS (medium) */) {
-    Struct_140df1590_self* self = a1;
+extern "C" void* sub_140df1590(Struct_140df1590_self* cache /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+    Struct_140df1590_self* self = cache;
     self->unk00 = GFxMeshCache_vftable;
     {
         void* obj = self->unk10;
@@ -53,7 +53,7 @@ extern "C" void* sub_140df1590(Struct_140df1590_self* a1, char flags /* src: GUE
         void* obj = self->unk10;
         (*(void (**)(void*, int))(*(char**)obj + 0x28))(obj, 0);
     }
-    GFxMeshCache_Clear(a1);
+    GFxMeshCache_Clear(cache);
     DeleteCriticalSection((LPCRITICAL_SECTION)&self->unkB8);
     {
         Struct_140df1590_node* node = (Struct_140df1590_node*)self->unk80;
@@ -78,13 +78,13 @@ extern "C" void* sub_140df1590(Struct_140df1590_self* a1, char flags /* src: GUE
         }
     }
     self->unk20 = GMemoryHeap_LimitHandler_vftable;
-    GRefCountImplCore_dtor_f3100((void**)a1);
+    GRefCountImplCore_dtor_f3100((void**)cache);
     if (flags & 1) {
         if (!(flags & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, cache);
+            return cache;
         }
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0xF8);
+        ((void (*)(void*, unsigned int))crt_global_delete)(cache, 0xF8);
     }
-    return a1;
+    return cache;
 }

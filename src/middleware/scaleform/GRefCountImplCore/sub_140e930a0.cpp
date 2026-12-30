@@ -20,6 +20,6 @@ struct Struct_140e930a0_a2 {
 };
 static_assert(sizeof(Struct_140e930a0_a2) == 0x18, "Struct_140e930a0_a2 layout");
 }
-extern "C" unsigned int sub_140e930a0(const Struct_140e930a0_a1* a1, const Struct_140e930a0_a2* a2) {
-    return (unsigned int)(bool)((const unsigned int)a1->unk14 < (const unsigned int)a2->unk14);
+extern "C" unsigned int sub_140e930a0(const Struct_140e930a0_a1* lhsRec /* src: GUESS (high) */, const Struct_140e930a0_a2* rhsRec /* src: GUESS (high) */) {
+    return (unsigned int)(bool)((const unsigned int)lhsRec->unk14 < (const unsigned int)rhsRec->unk14);
 }

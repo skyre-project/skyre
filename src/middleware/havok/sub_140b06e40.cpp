@@ -25,17 +25,17 @@ extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
 extern "C" char DAT_1419de6c8[];
 extern "C" char DAT_1419df580[];
 
-extern "C" void* sub_140b06e40(hkbComputeRotationToTargetModifier* a1, Struct_140b06e40_mod* mod /* name src: FO4_PDB */) {
-    hkbNode_ctor((void**)a1, (char*)mod);
-    (*(void**)a1) = hkbModifier_vftable;
-    *(unsigned char*)&a1->enable = mod->unk48;
-    (*(void**)a1) = hkbComputeRotationToTargetModifier_vftable;
-    (*(__m128*)(unsigned char*)&a1->rotationOut) = *(__m128*)mod->unk50;
-    (*(__m128*)(unsigned char*)&a1->targetPosition) = *(__m128*)mod->unk60;
-    (*(__m128*)(unsigned char*)&a1->currentPosition) = *(__m128*)mod->unk70;
-    (*(__m128*)(unsigned char*)&a1->currentRotation) = *(__m128*)mod->unk80;
-    (*(__m128*)(unsigned char*)&a1->localAxisOfRotation) = *(__m128*)mod->unk90;
-    (*(__m128*)(unsigned char*)&a1->localFacingDirection) = *(__m128*)mod->unkA0;
-    *(unsigned char*)&a1->resultIsDelta = mod->unkB0;
-    return a1;
+extern "C" void* sub_140b06e40(hkbComputeRotationToTargetModifier* self /* src: GUESS (high) */, Struct_140b06e40_mod* mod /* name src: FO4_PDB */) {
+    hkbNode_ctor((void**)self, (char*)mod);
+    (*(void**)self) = hkbModifier_vftable;
+    *(unsigned char*)&self->enable = mod->unk48;
+    (*(void**)self) = hkbComputeRotationToTargetModifier_vftable;
+    (*(__m128*)(unsigned char*)&self->rotationOut) = *(__m128*)mod->unk50;
+    (*(__m128*)(unsigned char*)&self->targetPosition) = *(__m128*)mod->unk60;
+    (*(__m128*)(unsigned char*)&self->currentPosition) = *(__m128*)mod->unk70;
+    (*(__m128*)(unsigned char*)&self->currentRotation) = *(__m128*)mod->unk80;
+    (*(__m128*)(unsigned char*)&self->localAxisOfRotation) = *(__m128*)mod->unk90;
+    (*(__m128*)(unsigned char*)&self->localFacingDirection) = *(__m128*)mod->unkA0;
+    *(unsigned char*)&self->resultIsDelta = mod->unkB0;
+    return self;
 }

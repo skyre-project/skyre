@@ -36,18 +36,18 @@ extern "C" __m128 DAT_141867480;
 extern "C" __m128 DAT_141867490;
 
 }  // namespace
-extern "C" void* sub_141105150(int64_t a1, int64_t a2, __m128* a3) {
-    Struct_141105150* res = (Struct_141105150*)hkbBehaviorClient_getCharacterStateById(a1, a2);
+extern "C" void* sub_141105150(int64_t clientRef /* src: GUESS (medium) */, int64_t stateId /* src: GUESS (medium) */, __m128* boundsOut /* src: GUESS (medium) */) {
+    Struct_141105150* res = (Struct_141105150*)hkbBehaviorClient_getCharacterStateById(clientRef, stateId);
     __m128 minV = kVec4_3p40282e38;
     __m128 maxV = kVec4_Neg3p40282e38;
-    a3[0] = minV;
-    a3[1] = maxV;
+    boundsOut[0] = minV;
+    boundsOut[1] = maxV;
     if (!res)
         return res;
 
     __m128 baseVec = *reinterpret_cast<__m128*>((char*)((Struct_141105150_res*)res)->unkC0);
-    a3[0] = _mm_min_ps(minV, baseVec);
-    a3[1] = _mm_max_ps(maxV, baseVec);
+    boundsOut[0] = _mm_min_ps(minV, baseVec);
+    boundsOut[1] = _mm_max_ps(maxV, baseVec);
 
     int32_t count = res->unkF8;
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -69,16 +69,16 @@ extern "C" void* sub_141105150(int64_t a1, int64_t a2, __m128* a3) {
 
     int32_t i = 0;
     if (res->unkF8 > 0) {
-        __m128 curMax = a3[1];
+        __m128 curMax = boundsOut[1];
         __m128* ptr = reinterpret_cast<__m128*>(buf);
         do {
             ++i;
             __m128 v = *ptr;
-            __m128 curMin = _mm_min_ps(a3[0], v);
+            __m128 curMin = _mm_min_ps(boundsOut[0], v);
             ptr += 3;
-            a3[0] = curMin;
+            boundsOut[0] = curMin;
             curMax = _mm_max_ps(curMax, ptr[-3]);
-            a3[1] = curMax;
+            boundsOut[1] = curMax;
         } while (i < res->unkF8);
     }
 

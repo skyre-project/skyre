@@ -22,27 +22,27 @@ struct Struct_140b70700_a3 {
 static_assert(sizeof(Struct_140b70700_a3) == 0x58, "Struct_140b70700_a3 layout");
 }
 
-extern "C" void sub_140b70700(Struct_140b70700_atom* atom, void* a2, __m128* a3, __m128* a4, __m128* a5, __m128* a6) {
+extern "C" void sub_140b70700(Struct_140b70700_atom* atom, void* a2, __m128* posA /* src: GUESS (medium) */, __m128* rotA /* src: GUESS (medium) */, __m128* posB /* src: GUESS (medium) */, __m128* rotB /* src: GUESS (medium) */) {
     __m128 va = *(__m128*)atom->unk30;
-    __m128* ma = (__m128*)((Struct_140b70700_a3*)a3)->unk50;
+    __m128* ma = (__m128*)((Struct_140b70700_a3*)posA)->unk50;
     __m128 ax = _mm_mul_ps(_mm_shuffle_ps(va, va, 0x00), ma[0]);
     __m128 ay = _mm_mul_ps(_mm_shuffle_ps(va, va, 0x55), ma[1]);
     __m128 az = _mm_mul_ps(_mm_shuffle_ps(va, va, 0xAA), ma[2]);
-    __m128* mb = (__m128*)((Struct_140b70700_a3*)a5)->unk50;
+    __m128* mb = (__m128*)((Struct_140b70700_a3*)posB)->unk50;
     __m128 ra = _mm_add_ps(_mm_add_ps(ay, ax), az);
     __m128 vb = *(__m128*)atom->unk40;
     __m128 bx = _mm_mul_ps(_mm_shuffle_ps(vb, vb, 0x00), mb[0]);
     __m128 by = _mm_mul_ps(_mm_shuffle_ps(vb, vb, 0x55), mb[1]);
     __m128 bz = _mm_mul_ps(_mm_shuffle_ps(vb, vb, 0xAA), mb[2]);
     __m128 rb = _mm_add_ps(_mm_add_ps(by, bx), bz);
-    a3[0] = _mm_sub_ps(a3[0], ra);
-    a5[0] = _mm_sub_ps(a5[0], rb);
-    __m128 wa = a4[1];
-    __m128 wb = a6[1];
+    posA[0] = _mm_sub_ps(posA[0], ra);
+    posB[0] = _mm_sub_ps(posB[0], rb);
+    __m128 wa = rotA[1];
+    __m128 wb = rotB[1];
     __m128 ca = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(ra, ra, 0xC9), _mm_shuffle_ps(wa, wa, 0xD2)),
                            _mm_mul_ps(_mm_shuffle_ps(ra, ra, 0xD2), _mm_shuffle_ps(wa, wa, 0xC9)));
     __m128 cb = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(rb, rb, 0xC9), _mm_shuffle_ps(wb, wb, 0xD2)),
                            _mm_mul_ps(_mm_shuffle_ps(rb, rb, 0xD2), _mm_shuffle_ps(wb, wb, 0xC9)));
-    a4[0] = _mm_sub_ps(a4[0], ca);
-    a6[0] = _mm_sub_ps(a6[0], cb);
+    rotA[0] = _mm_sub_ps(rotA[0], ca);
+    rotB[0] = _mm_sub_ps(rotB[0], cb);
 }

@@ -74,24 +74,24 @@ __forceinline void SetArgMember(
 
 }  // namespace
 
-extern "C" void sub_140dc8c40(GASFnCall* a1) {
-    GASObjectInterface* thisPtr = (GASObjectInterface*)a1->ThisPtr;
+extern "C" void sub_140dc8c40(GASFnCall* fnCall /* src: GUESS (high) */) {
+    GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
     Struct_140dc8c40_tfObj* tfObj;
     if (thisPtr &&
         ((unsigned int (*)(GASObjectInterface*))thisPtr->vtbl->GASObjectInterface_02)(thisPtr) == 0x1E &&
-        !((unsigned char (*)(GASObjectInterface*))a1->ThisPtr->vtbl->GASObjectInterface_10)(a1->ThisPtr)) {
-        char* p = (char*)a1->ThisPtr;
+        !((unsigned char (*)(GASObjectInterface*))fnCall->ThisPtr->vtbl->GASObjectInterface_10)(fnCall->ThisPtr)) {
+        char* p = (char*)fnCall->ThisPtr;
         tfObj = (Struct_140dc8c40_tfObj*)(p ? (p - 0x20) : nullptr);
         if (tfObj) {
             tfObj->unk10 = (tfObj->unk10 + 1) & 0x8FFFFFFFu;
         }
     } else {
-        GASEnvironment* env = a1->Env;
+        GASEnvironment* env = fnCall->Env;
         GASGlobalContext* ctx = env->StringContext_pContext;
         GMemoryHeap* heap = (GMemoryHeap*)((void*)ctx->pHeap);
         char* mem = (char*)heap->vtbl->Alloc_A(heap, 0xD0, 0);
         if (mem) {
-            tfObj = (Struct_140dc8c40_tfObj*)GASTextFormatObject_ctor(mem, (char*)a1->Env);
+            tfObj = (Struct_140dc8c40_tfObj*)GASTextFormatObject_ctor(mem, (char*)fnCall->Env);
         } else {
             tfObj = nullptr;
         }
@@ -100,33 +100,33 @@ extern "C" void sub_140dc8c40(GASFnCall* a1) {
     char flags;
     GASStringNode* strNode;
 
-    if (a1->NArgs >= 1) {
-        char** envContextPtr = (char**)&a1->Env->StringContext_pContext;
-        SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "font", 4, 0, &strNode, &flags);
-        if (a1->NArgs >= 2) {
-            SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "size", 4, 1, &strNode, &flags);
-            if (a1->NArgs >= 3) {
-                SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "color", 5, 2, &strNode, &flags);
-                if (a1->NArgs >= 4) {
-                    SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "bold", 4, 3, &strNode, &flags);
-                    if (a1->NArgs >= 5) {
-                        SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "italic", 6, 4, &strNode, &flags);
-                        if (a1->NArgs >= 6) {
-                            SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "underline", 9, 5, &strNode, &flags);
-                            if (a1->NArgs >= 7) {
-                                SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "url", 3, 6, &strNode, &flags);
-                                if (a1->NArgs >= 8) {
-                                    SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "target", 6, 7, &strNode, &flags);
-                                    if (a1->NArgs >= 9) {
-                                        SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "align", 5, 8, &strNode, &flags);
-                                        if (a1->NArgs >= 10) {
-                                            SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "leftMargin", 10, 9, &strNode, &flags);
-                                            if (a1->NArgs >= 11) {
-                                                SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "rightMargin", 11, 10, &strNode, &flags);
-                                                if (a1->NArgs >= 12) {
-                                                    SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "indent", 6, 11, &strNode, &flags);
-                                                    if (a1->NArgs >= 13) {
-                                                        SetArgMember((char*)a1, (char*)tfObj, envContextPtr, "leading", 7, 12, &strNode, &flags);
+    if (fnCall->NArgs >= 1) {
+        char** envContextPtr = (char**)&fnCall->Env->StringContext_pContext;
+        SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "font", 4, 0, &strNode, &flags);
+        if (fnCall->NArgs >= 2) {
+            SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "size", 4, 1, &strNode, &flags);
+            if (fnCall->NArgs >= 3) {
+                SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "color", 5, 2, &strNode, &flags);
+                if (fnCall->NArgs >= 4) {
+                    SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "bold", 4, 3, &strNode, &flags);
+                    if (fnCall->NArgs >= 5) {
+                        SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "italic", 6, 4, &strNode, &flags);
+                        if (fnCall->NArgs >= 6) {
+                            SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "underline", 9, 5, &strNode, &flags);
+                            if (fnCall->NArgs >= 7) {
+                                SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "url", 3, 6, &strNode, &flags);
+                                if (fnCall->NArgs >= 8) {
+                                    SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "target", 6, 7, &strNode, &flags);
+                                    if (fnCall->NArgs >= 9) {
+                                        SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "align", 5, 8, &strNode, &flags);
+                                        if (fnCall->NArgs >= 10) {
+                                            SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "leftMargin", 10, 9, &strNode, &flags);
+                                            if (fnCall->NArgs >= 11) {
+                                                SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "rightMargin", 11, 10, &strNode, &flags);
+                                                if (fnCall->NArgs >= 12) {
+                                                    SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "indent", 6, 11, &strNode, &flags);
+                                                    if (fnCall->NArgs >= 13) {
+                                                        SetArgMember((char*)fnCall, (char*)tfObj, envContextPtr, "leading", 7, 12, &strNode, &flags);
                                                     }
                                                 }
                                             }
@@ -141,7 +141,7 @@ extern "C" void sub_140dc8c40(GASFnCall* a1) {
         }
     }
 
-    GASValue_SetAsObject((char*)a1->Result, (char*)tfObj);
+    GASValue_SetAsObject((char*)fnCall->Result, (char*)tfObj);
     if (tfObj) {
         unsigned int rc = tfObj->unk10;
         if ((rc & 0x3FFFFFFu) != 0) {

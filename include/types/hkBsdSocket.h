@@ -53,7 +53,7 @@ struct hkBsdSocket : public hkSocket {
     uint64_t socket;                          // 40
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* ctor(long long a2);       // sub_140abaa80
+    SKD_METHOD void* ctor(long long handle /* src: GUESS (high) */);       // sub_140abaa80
     SKD_METHOD int createSocket();                     // sub_140abb1f0
 };
 

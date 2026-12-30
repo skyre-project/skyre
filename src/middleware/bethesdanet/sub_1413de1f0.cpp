@@ -160,90 +160,90 @@ struct HeaderFixedWString {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1413de1f0(
-    Struct_1413de1f0_a1* a1,
-    Struct_1413de1f0_a2* a2,
-    void* a3,
-    unsigned char a4,
-    void** a5) {
-    const wchar_t* verb = g_HttpMethodNames[a1->unk3B0];
-    void* hConnect = a2->unk08;
-    unsigned long dwFlags = ((unsigned long)a4 << 8) | (a2->unk10 != 0 ? 0x800000u : 0u);
-    const wchar_t* objName = (*(const wchar_t* (**)(char*))(*(unsigned long long*)a1 + 0x70))((char*)a1);
+    Struct_1413de1f0_a1* self /* src: GUESS (medium) */,
+    Struct_1413de1f0_a2* connection /* src: GUESS (medium) */,
+    void* callback /* src: GUESS (medium) */,
+    unsigned char flags /* src: GUESS (medium) */,
+    void** requestHandle /* src: GUESS (medium) */) {
+    const wchar_t* verb = g_HttpMethodNames[self->unk3B0];
+    void* hConnect = connection->unk08;
+    unsigned long dwFlags = ((unsigned long)flags << 8) | (connection->unk10 != 0 ? 0x800000u : 0u);
+    const wchar_t* objName = (*(const wchar_t* (**)(char*))(*(unsigned long long*)self + 0x70))((char*)self);
 
     void* hReq = WinHttpOpenRequest(hConnect, verb, objName, nullptr, nullptr, nullptr, dwFlags);
-    *a5 = hReq;
+    *requestHandle = hReq;
     if (!hReq) {
         long long err = bnet_ErrorFromLastWindowsError();
-        if (*a5) {
-            WinHttpCloseHandle(*a5);
+        if (*requestHandle) {
+            WinHttpCloseHandle(*requestHandle);
         }
-        *a5 = nullptr;
+        *requestHandle = nullptr;
         return err;
     }
 
-    if (a2->unk10 && !a1->unk21F98) {
+    if (connection->unk10 && !self->unk21F98) {
         char* librarySettings = (char*)bnet_GetLibrarySettings();
         if (sub_1412fe130(librarySettings)) {
             long long certErr = 0;
             Struct_1413de1f0_v15* globalContext = (Struct_1413de1f0_v15*)bnet_GetGlobalContext();
             void* certCtx = bnet_FindClientCertificate(globalContext->unk1A70, &certErr);
-            void* curHandle = *a5;
+            void* curHandle = *requestHandle;
             if (!certCtx) {
                 if (curHandle) {
                     WinHttpCloseHandle(curHandle);
                 }
-                *a5 = nullptr;
+                *requestHandle = nullptr;
                 return certErr;
             }
             if (!WinHttpSetOption(curHandle, 0x2Fu, certCtx, 0x28u)) {
                 certErr = bnet_ErrorFromLastWindowsError();
-                if (*a5) {
-                    WinHttpCloseHandle(*a5);
+                if (*requestHandle) {
+                    WinHttpCloseHandle(*requestHandle);
                 }
-                *a5 = nullptr;
+                *requestHandle = nullptr;
                 return certErr;
             }
-            Struct_1413de1f0_v20* v20 = (Struct_1413de1f0_v20*)bnet_GetGlobalContext();
-            sub_1412fd790(v20->unk1A70, (char*)certCtx);
+            Struct_1413de1f0_v20* context = (Struct_1413de1f0_v20*)bnet_GetGlobalContext();
+            sub_1412fd790(context->unk1A70, (char*)certCtx);
         }
     }
 
-    if (a1->unk21798) {
-        if (!WinHttpSetTimeouts(*a5, -1, -1, -1, -1)) {
+    if (self->unk21798) {
+        if (!WinHttpSetTimeouts(*requestHandle, -1, -1, -1, -1)) {
             long long err = bnet_ErrorFromLastWindowsError();
-            if (*a5) {
-                WinHttpCloseHandle(*a5);
+            if (*requestHandle) {
+                WinHttpCloseHandle(*requestHandle);
             }
-            *a5 = nullptr;
+            *requestHandle = nullptr;
             return err;
         }
-    } else if (a1->unk217A8) {
-        int timeout = a1->unk217A0;
-        if (!WinHttpSetTimeouts(*a5, -1, timeout, timeout, timeout)) {
+    } else if (self->unk217A8) {
+        int timeout = self->unk217A0;
+        if (!WinHttpSetTimeouts(*requestHandle, -1, timeout, timeout, timeout)) {
             long long err = bnet_ErrorFromLastWindowsError();
-            if (*a5) {
-                WinHttpCloseHandle(*a5);
+            if (*requestHandle) {
+                WinHttpCloseHandle(*requestHandle);
             }
-            *a5 = nullptr;
+            *requestHandle = nullptr;
             return err;
         }
     }
 
-    if ((*(bool (**)(char*))(*(unsigned long long*)a1 + 0x78))((char*)a1)) {
+    if ((*(bool (**)(char*))(*(unsigned long long*)self + 0x78))((char*)self)) {
         unsigned int secFlags = 0x3300;
-        WinHttpSetOption(*a5, 0x1Fu, &secFlags, 4u);
+        WinHttpSetOption(*requestHandle, 0x1Fu, &secFlags, 4u);
     }
 
     HeaderFixedWString hdrStr;
     unsigned short* curData = nullptr;
 
-    char* begin = a1->unk1378;
+    char* begin = self->unk1378;
     char* end;
-    if (begin == a1->unk1380) {
-        begin = (char*)&a1->unk1398;
-        end = (char*)&a1->unk1398 + (a1->unk1390 * 0x2040ull);
+    if (begin == self->unk1380) {
+        begin = (char*)&self->unk1398;
+        end = (char*)&self->unk1398 + (self->unk1390 * 0x2040ull);
     } else {
-        end = begin + (a1->unk1390 * 0x2040ull);
+        end = begin + (self->unk1390 * 0x2040ull);
     }
 
     for (Struct_1413de1f0_it* it = (Struct_1413de1f0_it*)begin; (char*)it != end;) {
@@ -287,12 +287,12 @@ extern "C" long long sub_1413de1f0(
             hPtr = (const wchar_t*)hdrStr.data;
         }
 
-        if (WinHttpAddRequestHeaders(*a5, hPtr, hdrStr.len, 0x10000000u) < 0) {
+        if (WinHttpAddRequestHeaders(*requestHandle, hPtr, hdrStr.len, 0x10000000u) < 0) {
             long long err = bnet_ErrorFromLastWindowsError();
-            if (*a5) {
-                WinHttpCloseHandle(*a5);
+            if (*requestHandle) {
+                WinHttpCloseHandle(*requestHandle);
             }
-            *a5 = nullptr;
+            *requestHandle = nullptr;
             return err;
         }
 
@@ -303,12 +303,12 @@ extern "C" long long sub_1413de1f0(
         curData = hdrStr.data;
     }
 
-    if (WinHttpSetStatusCallback(*a5, a3, 0x97E0C00u, 0) == (void*)-1LL) {
+    if (WinHttpSetStatusCallback(*requestHandle, callback, 0x97E0C00u, 0) == (void*)-1LL) {
         long long err = bnet_ErrorFromLastWindowsError();
-        if (*a5) {
-            WinHttpCloseHandle(*a5);
+        if (*requestHandle) {
+            WinHttpCloseHandle(*requestHandle);
         }
-        *a5 = nullptr;
+        *requestHandle = nullptr;
         return err;
     }
 

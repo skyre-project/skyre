@@ -5,13 +5,13 @@
 
 // sub_140b78290  name: hkpStiffSpringChainData::getRuntimeInfo  // src: LE_MAP (?getRuntimeInfo@hkpStiffSpringChainData@@UBEXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z, matched by vtable slot 0xc of hkpStiffSpringChainData)
 // Queries byte size (8 * count) and element count from offset +0x38 into an out-pair, or zeroes it.
-void hkpStiffSpringChainData::getRuntimeInfo_140b78290(bool a2, uint32_t* a3) {
+void hkpStiffSpringChainData::getRuntimeInfo_140b78290(bool wantInfo /* src: GUESS (medium) */, uint32_t* runtimeInfo /* src: GUESS (medium) */) {
     SKD_FN(140b78290);
-    if (a2) {
+    if (wantInfo) {
         uint32_t count = this->infos.size;
-        a3[1] = count;
-        a3[0] = count * 8;
+        runtimeInfo[1] = count;
+        runtimeInfo[0] = count * 8;
     } else {
-        *reinterpret_cast<uint64_t*>(a3) = 0;
+        *reinterpret_cast<uint64_t*>(runtimeInfo) = 0;
     }
 }

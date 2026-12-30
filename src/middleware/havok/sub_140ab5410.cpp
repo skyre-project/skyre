@@ -28,10 +28,11 @@ static_assert(sizeof(Struct_140ab5410_a1) == 0x60, "Struct_140ab5410_a1 layout")
 
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140ab5410(hkSimpleLocalFrame* self, __m128* target /* name src: FO4_PDB */, float maxDistance /* name src: FO4_PDB */, hkLocalFrameCollector* obj /* src: LE_MAP */) {
-    hkSimpleLocalFrame* a1 = self;
-    __m128 v5 = _mm_sub_ps(*target, *(__m128*)(*(unsigned char(*)[16])((char*)((Struct_140ab5410_a1_2*)a1)->unk40)));
-    __m128 p = _mm_mul_ps(v5, v5);
+    hkSimpleLocalFrame* frame = self;
+    __m128 delta = _mm_sub_ps(*target, *(__m128*)(*(unsigned char(*)[16])((char*)((Struct_140ab5410_a1_2*)frame)->unk40)));
+    __m128 p = _mm_mul_ps(delta, delta);
     float s = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55)) + _mm_cvtss_f32(p);
     __m128 q = _mm_shuffle_ps(p, p, 0xAA);
     float t = _mm_cvtss_f32(q) + s;
@@ -40,18 +41,18 @@ extern "C" __int64 sub_140ab5410(hkSimpleLocalFrame* self, __m128* target /* nam
     if (!(len > maxDistance)) {
         result = ((__int64 (*)(void*, void*, float))(*(hkLocalFrameCollector_vtbl**)obj)->addFrame)(obj, self, len);
     }
-    if (a1->children.size > 0) {
+    if (frame->children.size > 0) {
         __m128 out;
-        hkVector4_setTransformedInversePos(&out, (__m128*)&a1->transform, target);
+        hkVector4_setTransformedInversePos(&out, (__m128*)&frame->transform, target);
         int i = 0;
-        if (a1->children.size > 0) {
+        if (frame->children.size > 0) {
             __int64 off = 0;
             do {
-                void* o = *(void**)((char*)a1->children.data + off);
+                void* o = *(void**)((char*)frame->children.data + off);
                 result = (*(__int64 (**)(void*, __m128*, float, void*))(*(char**)o + 0x30))(o, &out, maxDistance, obj);
                 ++i;
                 off += 8;
-            } while (i < a1->children.size);
+            } while (i < frame->children.size);
         }
     }
     return result;

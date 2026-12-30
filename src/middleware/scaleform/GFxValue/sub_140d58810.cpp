@@ -29,8 +29,8 @@ extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" unsigned int sub_140d35d50(char* a);
 extern "C" void GFxDrawingContext_Clear(void* a);  // 140e06d90
 
-extern "C" long long sub_140d58810(char* a1) {
-    Struct_140d58810_result* result = (Struct_140d58810_result*)GFx_SpriteGetTarget(a1);
+extern "C" long long sub_140d58810(char* fnCall /* src: GUESS (medium) */) {
+    Struct_140d58810_result* result = (Struct_140d58810_result*)GFx_SpriteGetTarget(fnCall);
     Struct_140d58810_v2* sprite = (Struct_140d58810_v2*)result;
     if (result) {
         void* p = sprite->unk320;

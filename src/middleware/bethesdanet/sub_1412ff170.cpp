@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_1412ff170_a1) == 0x58, "Struct_1412ff170_a1 layout")
 extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 
-extern "C" void sub_1412ff170(Struct_1412ff170_a1* a1) {
-    ((void (*)(void*))bnet_CriticalSection_Lock)(&a1->unk10);
-    ((void (*)(void*))bnet_CriticalSection_Lock)(&a1->unk50);
-    a1->unk08 ^= 1u;
-    ((void (*)(void*))bnet_CriticalSection_Unlock)(&a1->unk50);
-    ((void (*)(void*))bnet_CriticalSection_Unlock)(&a1->unk10);
+extern "C" void sub_1412ff170(Struct_1412ff170_a1* self /* src: GUESS (medium) */) {
+    ((void (*)(void*))bnet_CriticalSection_Lock)(&self->unk10);
+    ((void (*)(void*))bnet_CriticalSection_Lock)(&self->unk50);
+    self->unk08 ^= 1u;
+    ((void (*)(void*))bnet_CriticalSection_Unlock)(&self->unk50);
+    ((void (*)(void*))bnet_CriticalSection_Unlock)(&self->unk10);
 }

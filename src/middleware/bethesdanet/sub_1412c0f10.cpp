@@ -20,26 +20,26 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(void* obj, long long a2, void* pa3, void* pva, void* pva1);  // 1412c1750
 
-extern "C" uint64_t* sub_1412c0f10(uint64_t* a1, Struct_1412c0f10_a2* object /* src: GUESS (low) */, int a3, ...) {
+extern "C" uint64_t* sub_1412c0f10(uint64_t* out /* src: GUESS (low) */, Struct_1412c0f10_a2* object /* src: GUESS (low) */, int count /* src: GUESS (low) */, ...) {
     va_list va1;
-    va_start(va1, a3);
+    va_start(va1, count);
     va_list va;
-    va_start(va, a3);
+    va_start(va, count);
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0xB0u, 0, 0);
     long long refCountObj;
     if (memory)
-        refCountObj = (long long)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(memory, (long long)object, &a3, &va, &va1);
+        refCountObj = (long long)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(memory, (long long)object, &count, &va, &va1);
     else
         refCountObj = 0;
-    a1[0] = refCountObj + 0x10;
-    a1[1] = refCountObj;
+    out[0] = refCountObj + 0x10;
+    out[1] = refCountObj;
     long long unk38 = object->unk38;
     if (unk38) {
         bool ne = (char*)unk38 != (char*)object;
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))((void*)unk38, ne);
         object->unk38 = 0;
     }
-    return a1;
+    return out;
 }

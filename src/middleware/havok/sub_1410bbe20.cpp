@@ -62,7 +62,7 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_1410bbe20(hkBreakableConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, char* a3) {
+extern "C" void sub_1410bbe20(hkBreakableConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, char* cloneOpts /* src: GUESS (medium) */) {
     TagScope scope(0x32);
     Struct_1410bbe20_v8* unk08 = (Struct_1410bbe20_v8*)self->unk08;
     Struct_1410bbe20_v4* breakableData = (Struct_1410bbe20_v4*)oldData;
@@ -80,7 +80,7 @@ extern "C" void sub_1410bbe20(hkBreakableConstraintCinfo* self /* src: GUESS (me
     }
     char* unk30 = (char*)unk08->unk30;
     if (unk30) {
-        RefObj* refObj = (RefObj*)bhkConstraintManager_Clone(unk30, a3);
+        RefObj* refObj = (RefObj*)bhkConstraintManager_Clone(unk30, cloneOpts);
         if (refObj) {
             ahkpBreakableConstraintData_ctor((char*)breakableData, refObj);
             hkReferencedObject_RemoveReference(refObj);
@@ -88,5 +88,5 @@ extern "C" void sub_1410bbe20(hkBreakableConstraintCinfo* self /* src: GUESS (me
     }
     *(float*)&breakableData->unk3C = unk08->unk3C;
     *(uint8_t*)&breakableData->unk40 = unk08->unk40;
-    reinterpret_cast<void(__fastcall*)(char*, char*, char*)>(&hkConstraintCinfo_CloneData)((char*)self, (char*)breakableData, a3);
+    reinterpret_cast<void(__fastcall*)(char*, char*, char*)>(&hkConstraintCinfo_CloneData)((char*)self, (char*)breakableData, cloneOpts);
 }

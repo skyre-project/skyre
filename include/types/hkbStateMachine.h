@@ -114,25 +114,25 @@ struct hkbStateMachine : public hkbGenerator {
     unsigned char _pad_104[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Destruct_140ae1750(char a2);       // sub_140ae1750
-    SKD_METHOD void* Destruct_140ae17d0(unsigned int a2, void* a3, void* a4); // sub_140ae17d0
-    SKD_METHOD __int64 Destruct_140ae1850(char a2);     // sub_140ae1850
+    SKD_METHOD void* Destruct_140ae1750(char flags /* src: GUESS (medium) */);       // sub_140ae1750
+    SKD_METHOD void* Destruct_140ae17d0(unsigned int flags /* src: GUESS (medium) */, void* extraArgs /* src: GUESS (medium) */, void* extraState /* src: GUESS (medium) */); // sub_140ae17d0
+    SKD_METHOD __int64 Destruct_140ae1850(char flags /* src: GUESS (medium) */);     // sub_140ae1850
     SKD_METHOD char* ctor(hkbStateMachine* sm /* name src: FO4_PDB */, char* rootBehavior /* name src: FO4_PDB */); // sub_140af1b10
-    SKD_METHOD bool isThereNextClosestStateId(unsigned long long /*unused rdx*/, int a3, int* out); // sub_140af50e0
+    SKD_METHOD bool isThereNextClosestStateId(unsigned long long /*unused rdx*/, int eventId /* src: GUESS (medium) */, int* out); // sub_140af50e0
     SKD_METHOD bool canTransition(char* rdx);           // sub_140af51f0
-    SKD_METHOD void sub_140af7c00(void* a2, bool a3);   // sub_140af7c00
+    SKD_METHOD void sub_140af7c00(void* context /* src: GUESS (medium) */, bool forceFlag /* src: GUESS (medium) */);   // sub_140af7c00
     SKD_METHOD long long removeTransitionsToState(unsigned int stateId); // sub_140af7d10
     SKD_METHOD void setSyncVariable(long long* p, unsigned v); // sub_140af8b20
     SKD_METHOD void* getCurrentActiveChild();                   // sub_140af8c70
     SKD_METHOD int getRandomState(int* stateIndices, int numStates, char* behaviorGraph); // sub_140af9070
-    SKD_METHOD void setCurrentStateID(unsigned int v, void* a3); // sub_140af94f0
+    SKD_METHOD void setCurrentStateID(unsigned int v, void* context /* src: GUESS (medium) */); // sub_140af94f0
     SKD_METHOD void sendCurrentStateOnEnter(void* a);             // sub_140af9520
     SKD_METHOD void sendCurrentStateOnExit(void* arContext /* name src: FO4_PDB */); // sub_140af9570
     SKD_METHOD void Destruct_140af1fb0();               // sub_140af1fb0
     SKD_METHOD int getMaxNumChildren_140af29f0(char flags /* src: GUESS (low) */); // sub_140af29f0
     SKD_METHOD bool isValid_140af2d60(void* a2__p);     // sub_140af2d60
     SKD_METHOD uint64_t getStateIndex(int index /* src: GUESS (high) */, unsigned long long unusedArg /* src: GUESS (low) */); // sub_140af4a30
-    SKD_METHOD void findValidTransitions(hkbStateMachine* a2, uint16_t a3, int32_t a4, int32_t a5, bool a6, bool a7, bool a8, hkbContext* a9, void* a10__p); // sub_140af5390
+    SKD_METHOD void findValidTransitions(hkbStateMachine* owner /* src: GUESS (medium) */, uint16_t stateKey /* src: GUESS (medium) */, int32_t eventKey /* src: GUESS (medium) */, int32_t targetStateId /* src: GUESS (medium) */, bool skipEvent /* src: GUESS (medium) */, bool skipState /* src: GUESS (medium) */, bool strictMode /* src: GUESS (medium) */, hkbContext* context /* src: GUESS (medium) */, void* a10__p); // sub_140af5390
 };
 
 static_assert(sizeof(hkbStateMachine) == 0x108, "hkbStateMachine layout");

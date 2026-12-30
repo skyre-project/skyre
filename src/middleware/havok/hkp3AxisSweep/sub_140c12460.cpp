@@ -6,13 +6,14 @@
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140c12460(clib::hkArray* a1) {
-    int v1 = a1->capacityAndFlags;
-    a1->size = 0;
-    if (v1 >= 0) {
-        unsigned n = (unsigned)v1 & 0x3fffffffu;
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->data, n * 4u);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140c12460(clib::hkArray* array /* src: GUESS (high) */) {
+    int capFlags = array->capacityAndFlags;
+    array->size = 0;
+    if (capFlags >= 0) {
+        unsigned n = (unsigned)capFlags & 0x3fffffffu;
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, array->data, n * 4u);
     }
-    a1->data = 0;
-    a1->capacityAndFlags = 0x80000000u;
+    array->data = 0;
+    array->capacityAndFlags = 0x80000000u;
 }

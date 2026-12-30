@@ -636,27 +636,27 @@ void ActorMagicCaster::ModifyInitialAnimationState_1405c1b20() {
     ActorMagicCaster* outer = reinterpret_cast<ActorMagicCaster*>(reinterpret_cast<char*>(this) - 0x48);
     ActorMagicCaster* casterSub = this;
     if (outer->loadGameSubBuffer.buffer.buffer) {
-        // ONE 0x50 BGSLoadFormBuffer (retail rsp0-0x58): v4 = its +0x0 part (ctor sub_140637820), v5 = its +0x28 part
+        // ONE 0x50 BGSLoadFormBuffer (retail rsp0-0x58): loadFormBuffer = its +0x0 part (ctor sub_140637820), loadFormData = its +0x28 part
         // (sub_140637370, retail rsp0-0x30); sub_140638680 uses it to +0x4c
         struct {
             void* head[5];
             char tail[0x28];
         } buf;
         static_assert(sizeof(buf) == 0x50, "retail size");
-        void*(&v4)[5] = buf.head;
-        char(&v5)[0x28] = buf.tail;
+        void*(&loadFormBuffer)[5] = buf.head;
+        char(&loadFormData)[0x28] = buf.tail;
         void* streamArgs[3];
         try {
             BGSLoadGameBuffer_ctor((char*)&buf);
-            BGSLoadFormData_ctor(v5);
-            v4[0] = BGSLoadFormBuffer_vftable;
+            BGSLoadFormData_ctor(loadFormData);
+            loadFormBuffer[0] = BGSLoadFormBuffer_vftable;
             BGSLoadGameSubBuffer_CreateLoadFormData((void**)&outer->loadGameSubBuffer.buffer.buffer, (long long)&buf, nullptr);
             streamArgs[0] = AnimationStreamLoadGame_vftable;
-            streamArgs[1] = v4;
+            streamArgs[1] = loadFormBuffer;
             IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((char**)casterSub, (char**)streamArgs);
             MemoryManager_FreeAndNull_c2b90((void**)&outer->loadGameSubBuffer.buffer.buffer);
             IAnimationStreamRead_dtor(streamArgs);
-            BGSLoadGameBuffer_dtor(v4);
+            BGSLoadGameBuffer_dtor(loadFormBuffer);
         } catch (...) {
             throw;
         }

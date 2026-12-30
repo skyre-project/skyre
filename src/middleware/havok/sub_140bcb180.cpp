@@ -35,7 +35,7 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_140bcb180(Struct_140bcb180_a1* self /* src: GUESS (medium) */, float timestep /* src: GUESS (medium) */, char* eventQueue /* src: GUESS (medium) */, void (*function /* src: GUESS (medium) */)(char*), char* a5) {
+extern "C" void sub_140bcb180(Struct_140bcb180_a1* self /* src: GUESS (medium) */, float timestep /* src: GUESS (medium) */, char* eventQueue /* src: GUESS (medium) */, void (*function /* src: GUESS (medium) */)(char*), char* payload /* src: GUESS (medium) */) {
     char* tls = *((char**)__readgsqword(0x58) + g_tls_index);
     TagScope g(tls, 0x3A);
     char* unk238 = (char*)self->physicsWorld;
@@ -48,6 +48,6 @@ extern "C" void sub_140bcb180(Struct_140bcb180_a1* self /* src: GUESS (medium) *
     hkbContext_ctor(buffer, (char*)&self->unkC0, worldInterface, nullptr, 0ULL);
     (*(void (**)(char*, char*, float))(*(char**)(self->behaviorGraph) + 0x28))((char*)self->behaviorGraph, buffer, timestep);
     if (!self->unk243 && function)
-        function(a5);
+        function(payload);
     BShkbAnimationGraph_UseContextEventQueue((char*)self, (long long*)buffer, eventQueue);
 }

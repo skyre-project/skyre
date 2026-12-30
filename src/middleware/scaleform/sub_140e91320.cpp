@@ -44,7 +44,7 @@ struct Struct_140e91320_base {
 static_assert(sizeof(Struct_140e91320_base) == 0x10, "Struct_140e91320_base layout");
 }
 
-extern "C" long long GArrayPagedBase_allocatePage_8efa0(char* a1, unsigned long long a2);  // 140e8efa0
+extern "C" long long GArrayPagedBase_allocatePage_8efa0(char* container, unsigned long long page);  // 140e8efa0
 
 extern "C" long long sub_140e91320(GTessellator* self, GTessellator__MonotoneType* tessellatorMonotoneType, int vertex) {
     unsigned long long vertexRecord[2];

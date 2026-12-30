@@ -127,6 +127,7 @@ struct SmartReq {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14098f910(UISaveLoadManager* self /* src: GUESS (medium) */, void** movieObject /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     if (!*movieObject || (self->entryList.type & 0x8F) != 7 || self->batchSize <= 0) {
         UISaveLoadManager_PopulateEntryList(self, movieObject);
@@ -134,15 +135,15 @@ extern "C" void sub_14098f910(UISaveLoadManager* self /* src: GUESS (medium) */,
     }
 
     BGSSaveLoadManager* mgr = (BGSSaveLoadManager*)pSaveLoadManager;
-    unsigned int v3 = mgr->displayCharacterID;
-    bool v4 = (*(unsigned char*)&mgr->displayCharacterModded & 1) != 0;
+    unsigned int displayId = mgr->displayCharacterID;
+    bool displayModded = (*(unsigned char*)&mgr->displayCharacterModded & 1) != 0;
     self->nextSaveIndex = 0;
 
     if (flag) {
         struct {
             unsigned int id;
             unsigned int flags;
-        } v22 = {0, 0};
+        } charKey = {0, 0};
 
         Struct_14098f910_arr* arr = (Struct_14098f910_arr*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
         if (arr->unk10 != 0) {
@@ -153,34 +154,34 @@ extern "C" void sub_14098f910(UISaveLoadManager* self /* src: GUESS (medium) */,
             if (elem) {
                 SaveEntryTemp temp;
                 BSSaveDataSystemUtility_Entry_ParseFileName(&temp, *elem);
-                v22.id = BSSaveDataSystemUtility_Entry_GetCharacterID((char*)&temp);
+                charKey.id = BSSaveDataSystemUtility_Entry_GetCharacterID((char*)&temp);
                 if (temp.flag21)
-                    v22.flags |= 1u;
+                    charKey.flags |= 1u;
                 else
-                    v22.flags &= ~1u;
+                    charKey.flags &= ~1u;
             }
         }
-        if (v22.id != 0) {
-            BGSSaveLoadManager_UpdateCurrentCharacter(pSaveLoadManager, (char*)&v22);
-            v3 = v22.id;
-            v4 = (v22.flags & 1) != 0;
+        if (charKey.id != 0) {
+            BGSSaveLoadManager_UpdateCurrentCharacter(pSaveLoadManager, (char*)&charKey);
+            displayId = charKey.id;
+            displayModded = (charKey.flags & 1) != 0;
         }
     }
 
     struct {
         unsigned int id;
         unsigned int flags;
-    } v23;
+    } requestKey;
 
-    unsigned int f = (v3 != 0xFFFFFFFF) ? 2 : 0;
-    if (v4)
+    unsigned int f = (displayId != 0xFFFFFFFF) ? 2 : 0;
+    if (displayModded)
         f |= 4u;
     else
         f &= ~4u;
-    v23.flags = f;
-    v23.id = v3;
+    requestKey.flags = f;
+    requestKey.id = displayId;
 
-    BuildSaveListRequest* req = new BuildSaveListRequest(*(uint64_t*)&v23);
+    BuildSaveListRequest* req = new BuildSaveListRequest(*(uint64_t*)&requestKey);
     SmartReq sp(req);
     BGSSaveLoadManager_QueueRequest(pSaveLoadManager, &sp);
 }

@@ -10,7 +10,8 @@
 extern "C" char DAT_143356368[];
 extern "C" __int64 bnet_StreamRequest_ctor(__int64, __int64, __int64, __int64, __int64);  // 141374f40
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1412ee300(__int64 a1, __int64* a2, __int64* a3, __int64 a4) {
-    __int64 v8 = (__int64)(*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x11F0);
-    return bnet_StreamRequest_ctor(v8, a1, *a2, *a3, a4);
+    __int64 requestMem = (__int64)(*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x11F0);
+    return bnet_StreamRequest_ctor(requestMem, a1, *a2, *a3, a4);
 }

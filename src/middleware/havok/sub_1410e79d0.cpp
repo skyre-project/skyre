@@ -41,7 +41,7 @@ struct ElemRec {
     int d[9];
 };
 
-extern "C" int sub_1410e79d0(Struct_1410e79d0_a1* a1, hkpCompressedMeshShape* mesh /* src: GUESS (low) */) {
+extern "C" int sub_1410e79d0(Struct_1410e79d0_a1* builder /* src: GUESS (medium) */, hkpCompressedMeshShape* mesh /* src: GUESS (low) */) {
     ElemRec e;
     e.d[0] = 0;
     e.d[1] = mesh->chunks.size;
@@ -50,15 +50,15 @@ extern "C" int sub_1410e79d0(Struct_1410e79d0_a1* a1, hkpCompressedMeshShape* me
     e.d[4] = 0;
     e.d[5] = mesh->convexPieces.size;
     e.d[6] = 0;
-    e.d[7] = a1->unkC8;
+    e.d[7] = builder->unkC8;
     e.d[8] = 0;
-    Struct_1410e79d0_arr* arr = (Struct_1410e79d0_arr*)&a1->unkB0;
-    if (a1->unkB8 == (a1->unkBC & 0x3fffffff))
+    Struct_1410e79d0_arr* arr = (Struct_1410e79d0_arr*)&builder->unkB0;
+    if (builder->unkB8 == (builder->unkBC & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 0x24);
     char* dst = (char*)&((Struct_1410e79d0_arr_el*)(*(char**)arr))[(long long)arr->unk08];
     if (dst) {
         *(ElemRec*)dst = e;
     }
     ++arr->unk08;
-    return a1->unkB8 - 1;
+    return builder->unkB8 - 1;
 }

@@ -93,7 +93,8 @@ struct Struct_140e9fb10_tab {
 static_assert(sizeof(Struct_140e9fb10_tab) == 0x18, "Struct_140e9fb10_tab layout");
 }
 
-extern "C" void sub_140e9fb10(Struct_140e9fb10_self* self, void** a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e9fb10(Struct_140e9fb10_self* self, void** sink /* src: GUESS (medium) */) {
     float out[4];
     void** slotAddr;
     long long idx;
@@ -123,18 +124,18 @@ extern "C" void sub_140e9fb10(Struct_140e9fb10_self* self, void** a2) {
         out[2] = r->unk28 + r->unk2C;
         out[3] = r->unk2A + r->unk2E;
         unsigned flags = (unsigned)(r->unk10->unk40) & 0x3FFF;
-        (*(void (**)(void*, void*, float*, unsigned))((*(char**)a2) + 8))(
-            a2, ((Struct_140e9fb10_t_el*)t)[idx].unk20, out, flags);
-        unsigned long long v13 = ((Struct_140e9fb10_slotAddr*)(*slotAddr))->unk08;
-        if ((long long)idx <= (long long)v13) {
+        (*(void (**)(void*, void*, float*, unsigned))((*(char**)sink) + 8))(
+            sink, ((Struct_140e9fb10_t_el*)t)[idx].unk20, out, flags);
+        unsigned long long lastIdx = ((Struct_140e9fb10_slotAddr*)(*slotAddr))->unk08;
+        if ((long long)idx <= (long long)lastIdx) {
             ++idx;
-            if ((unsigned long long)idx <= v13) {
+            if ((unsigned long long)idx <= lastIdx) {
                 char* e2 = (char*)&((Struct_140e9fb10_140e9fb10_el*)(*slotAddr))[idx].unk10[0];
                 do {
                     if (*(unsigned long long*)e2 != 0xFFFFFFFFFFFFFFFEull) break;
                     ++idx;
                     e2 += 0x28;
-                } while ((unsigned long long)idx <= v13);
+                } while ((unsigned long long)idx <= lastIdx);
             }
         }
     }

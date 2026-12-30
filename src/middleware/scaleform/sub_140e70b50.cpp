@@ -76,10 +76,10 @@ extern "C" void GFxPathPacker_CurveToAbs(char* a, int controlX, int controlY, in
 extern "C" void GFxPathPacker_Pack(char* a, char* b, char* c);  // 140e29220
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" void FloatPairTable_ScaleAndOffset(char* table, float scaleX, float scaleY, float offsetX, float offsetY);  // 140e63630
-extern "C" char sub_140e72e50(char* a1, char* a2);
+extern "C" char sub_140e72e50(char* a1, char* shape);
 extern "C" void TessellateCompoundShapePaths(char* a1, char* a2, unsigned a3, char* a4, char forceBoth);  // 140e83cf0
 extern "C" void GMatrix2D_Transform(char* a1, float* out, float* in);  // 140d03e90
-extern "C" char* GFxShapeNoStyles_ctor(void* self, unsigned a2);  // 140e24970
+extern "C" char* GFxShapeNoStyles_ctor(void* self, unsigned shapeId);  // 140e24970
 extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -130,6 +130,7 @@ inline void BuildOutlines(char* a1, char* v13, char* path, bool scaled) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e70b50(GFxFontCacheManagerImpl* self, GFxShapeNoStyles* dst, GFxShapeBase* source, void* bbox, char fauxBold, char fauxItalic, float offx, float offy, int outline) {
     if (!source) return;
     alignas(16) char path[0x60];
@@ -141,11 +142,11 @@ extern "C" void sub_140e70b50(GFxFontCacheManagerImpl* self, GFxShapeNoStyles* d
     char* curSource = (char*)source;
     sub_140e247a0(path);
     char curFauxBold = fauxBold;
-    char* v13 = 0;
+    char* outlinePath = 0;
     float product = self->FauxBoldRatio * 1024.0f;
     bool built = false;
     if (fauxBold) {
-        v13 = NewPath();
+        outlinePath = NewPath();
         ((GetMatrixFn)((void**)source->__vftable)[0x30 / 8])(source, (char*)&self->TmpShape1_CurveTolerance, 10.0f);
         FloatPairTable_ScaleAndOffset((char*)&self->TmpShape1_CurveTolerance, 1.0f, 1000.0f, 0.0f, 0.0f);
         if (!sub_140e72e50((char*)self, (char*)&self->TmpShape1_CurveTolerance)) product = -product;
@@ -156,12 +157,12 @@ extern "C" void sub_140e70b50(GFxFontCacheManagerImpl* self, GFxShapeNoStyles* d
         self->Stroker_LineJoin = 0;
         GCompoundShape_ctor((char*)&self->TmpShape2_CurveTolerance);
         TessellateCompoundShapePaths((char*)&self->Stroker_Width, (char*)&self->TmpShape1_CurveTolerance, 0xFFFFFFFFu, (char*)&self->TmpShape2_CurveTolerance, 0);
-        BuildOutlines((char*)self, v13, path, true);
+        BuildOutlines((char*)self, outlinePath, path, true);
         built = true;
     } else {
         float savedOutline = (float)(unsigned int)outline;
         if (savedOutline > 0.0f) {
-            v13 = NewPath();
+            outlinePath = NewPath();
             ((GetMatrixFn)((void**)source->__vftable)[0x30 / 8])(source, (char*)&self->TmpShape1_CurveTolerance, 10.0f);
             float unkE94 = ((savedOutline * self->OutlineRatio) * 1024.0f) * 0.5f;
             self->Stroker_Width = unkE94;
@@ -170,13 +171,13 @@ extern "C" void sub_140e70b50(GFxFontCacheManagerImpl* self, GFxShapeNoStyles* d
             self->Stroker_LineJoin = 0;
             GCompoundShape_ctor((char*)&self->TmpShape2_CurveTolerance);
             TessellateCompoundShapePaths((char*)&self->Stroker_Width, (char*)&self->TmpShape1_CurveTolerance, 0xFFFFFFFFu, (char*)&self->TmpShape2_CurveTolerance, 1);
-            BuildOutlines((char*)self, v13, path, false);
+            BuildOutlines((char*)self, outlinePath, path, false);
             built = true;
         }
     }
     if (built) {
         curFauxBold = fauxBold;
-        curSource = v13;
+        curSource = outlinePath;
     }
 
     void* pathIterator = ((void* (*)(void*))(*(void***)curSource)[0x90 / 8])(curSource);
@@ -207,13 +208,13 @@ extern "C" void sub_140e70b50(GFxFontCacheManagerImpl* self, GFxShapeNoStyles* d
                 if (st.type <= 2) {
                     if (((Struct_140e70b50_path*)path)->unk38) GFxPathPacker_Pack(path, (char*)&dst->PathAllocator, (char*)&dst->Paths);
                 } else if (st.type == 3) {
-                    float v37 = st.p[2] + savedOffx;
-                    float v38 = st.p[3] + savedOffy;
+                    float anchorX = st.p[2] + savedOffx;
+                    float anchorY = st.p[3] + savedOffy;
                     if (st.flag) {
                         float controlX = st.p[0] + savedOffx;
                         float controlY = st.p[1] + savedOffy;
-                        anchorPoint[0] = v37;
-                        anchorPoint[1] = v38;
+                        anchorPoint[0] = anchorX;
+                        anchorPoint[1] = anchorY;
                         workPoint[0] = controlX;
                         workPoint[1] = controlY;
                         if (savedFauxItalic) {
@@ -223,25 +224,25 @@ extern "C" void sub_140e70b50(GFxFontCacheManagerImpl* self, GFxShapeNoStyles* d
                             workPoint[0] = o1[0];
                             workPoint[1] = o1[1];
                             GMatrix2D_Transform((char*)&self->ItalicMtx_M_, o2, anchorPoint);
-                            v37 = o2[0];
-                            v38 = o2[1];
+                            anchorX = o2[0];
+                            anchorY = o2[1];
                             controlY = workPoint[1];
                             controlX = workPoint[0];
                             anchorPoint[0] = o2[0];
                             anchorPoint[1] = o2[1];
                         }
-                        GFxPathPacker_CurveToAbs(path, controlX, controlY, v37, v38);
+                        GFxPathPacker_CurveToAbs(path, controlX, controlY, anchorX, anchorY);
                     } else {
-                        workPoint[0] = v37;
-                        workPoint[1] = v38;
+                        workPoint[0] = anchorX;
+                        workPoint[1] = anchorY;
                         if (savedFauxItalic) {
                             GMatrix2D_Transform((char*)&self->ItalicMtx_M_, tmp, workPoint);
-                            v37 = tmp[0];
-                            v38 = tmp[1];
+                            anchorX = tmp[0];
+                            anchorY = tmp[1];
                             workPoint[0] = tmp[0];
                             workPoint[1] = tmp[1];
                         }
-                        sub_140e291b0(path, v37, v38);
+                        sub_140e291b0(path, anchorX, anchorY);
                     }
                 }
             }
@@ -249,7 +250,7 @@ extern "C" void sub_140e70b50(GFxFontCacheManagerImpl* self, GFxShapeNoStyles* d
     }
     if (curFauxBold || savedFauxItalic) ((void (*)(void*, void*))(*(void***)dst)[0x28 / 8])(dst, bbox);
     GRefCountNTSImpl_Release(pathIterator);
-    if (v13) GFxResource_Release_2b2b0(v13);
+    if (outlinePath) GFxResource_Release_2b2b0(outlinePath);
     GMemoryHeap* heap = GMemory_pGlobalHeap;
     ((void (*)(void*, void*))(*(void***)heap)[0x60 / 8])(heap, ((Struct_140e70b50_path*)path)->unk20);
 }

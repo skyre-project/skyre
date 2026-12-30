@@ -4,9 +4,9 @@
 #include "types/GFxSprite.h"
 extern "C" void GFxDisplayList_Clear(void* p);  // 140d3a740
 
-extern "C" GFxMovieRoot* sub_140d5d6a0(GFxSprite* a1) {
-    GFxDisplayList_Clear(&a1->DisplayList_DisplayObjectArray);
-    GFxMovieRoot* result = a1->pRoot;
+extern "C" GFxMovieRoot* sub_140d5d6a0(GFxSprite* sprite /* src: GUESS (medium) */) {
+    GFxDisplayList_Clear(&sprite->DisplayList_DisplayObjectArray);
+    GFxMovieRoot* result = sprite->pRoot;
     result->Flags |= 0x400u;
     return result;
 }

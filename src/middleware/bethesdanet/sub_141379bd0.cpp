@@ -94,12 +94,12 @@ struct EntryPair {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_141379bd0(void** a1, void** out /* src: GUESS (medium) */, Struct_141379bd0_a3* object /* src: GUESS (low) */) {
+extern "C" void** sub_141379bd0(void** self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_141379bd0_a3* object /* src: GUESS (low) */) {
     long long tmp_out = (long long)out;
     uint32_t unk10 = object->code;
     uint32_t unk0C = object->status;
 
-    const char* text = (*(const char* (**)(void**, uint32_t, uint32_t))(*(char**)a1 + 0x28))(a1, unk0C, unk10);
+    const char* text = (*(const char* (**)(void**, uint32_t, uint32_t))(*(char**)self + 0x28))(self, unk0C, unk10);
     long long* errorMessage = bnet_HttpResponse_GetErrorMessage((char*)object, &tmp_out);
 
     char buffer[0x210];
@@ -118,26 +118,26 @@ extern "C" void** sub_141379bd0(void** a1, void** out /* src: GUESS (medium) */,
     entry.s2_buf[0] = 0;
     FixedString_Append_28a50((char*)&entry.s2_ptr, text);
 
-    Struct_141379bd0_obj* obj = (Struct_141379bd0_obj*)a1[0x43fa];
+    Struct_141379bd0_obj* obj = (Struct_141379bd0_obj*)self[0x43fa];
     bnet_HttpResponseInfo_ctor((char*)&obj->unkA0, (char*)&entry);
 
-    void* v11;
+    void* resultObject;
     {
         typedef void* (*Fn33f8a0)(uint32_t, uint32_t, int64_t);
-        v11 = ((Fn33f8a0)(void*)&bnet_ResultFromHttpStatus_Thunk)(object->status, object->code, object->context);
+        resultObject = ((Fn33f8a0)(void*)&bnet_ResultFromHttpStatus_Thunk)(object->status, object->code, object->context);
     }
 
     unsigned char* unk1E28 = (unsigned char*)object->unk1E28;
-    unsigned char* v13 = unk1E28 + (uint64_t)object->context;
+    unsigned char* rangeEnd = unk1E28 + (uint64_t)object->context;
 
     {
         Vec24 vec;
         vec.p0 = nullptr;
         vec.p1 = 0;
         vec.p2 = 0;
-        std_vector_ctor_767a0((uint64_t*)&vec, unk1E28, v13);
+        std_vector_ctor_767a0((uint64_t*)&vec, unk1E28, rangeEnd);
 
-        Struct_141379bd0_v14* operation = (Struct_141379bd0_v14*)a1[0x43fa];
+        Struct_141379bd0_v14* operation = (Struct_141379bd0_v14*)self[0x43fa];
         Vec24* unk80 = (Vec24*)&operation->unk80;
         if (unk80 != &vec) {
             if (unk80->p0 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -151,12 +151,12 @@ extern "C" void** sub_141379bd0(void** a1, void** out /* src: GUESS (medium) */,
     }
 
     if (bnet_HttpResponse_HasError((char*)object)) {
-        (*(void (**)(void**, void**, void*))(*(char**)a1 + 0x20))(a1, out, v11);
+        (*(void (**)(void**, void**, void*))(*(char**)self + 0x20))(self, out, resultObject);
     } else {
-        Struct_141379bd0_p* p = (Struct_141379bd0_p*)a1[0x43fa];
-        p->unk98 = v11;
-        void* answerOperation = a1[0x43fa];
-        a1[0x43fa] = nullptr;
+        Struct_141379bd0_p* p = (Struct_141379bd0_p*)self[0x43fa];
+        p->unk98 = resultObject;
+        void* answerOperation = self[0x43fa];
+        self[0x43fa] = nullptr;
         out[0] = answerOperation;
         out[1] = (void*)&bnet_DeleteObject_09e30;
     }

@@ -22,18 +22,19 @@ static_assert(sizeof(Struct_140d07f30_a1) == 0x18, "Struct_140d07f30_a1 layout")
 // Lock-guarded child lookup/insert with refcount bump on a2 (sub_140d07f30).
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
-extern "C" long long GHashSet_GFxResource_Get(long long* a1, unsigned long long* a2);  // 140d062c0
+extern "C" long long GHashSet_GFxResource_Get(long long* tableRef, unsigned long long* keyPtr);  // 140d062c0
 extern "C" void GHashSet_GFxResource_Add(void* a, void* b, void* c);  // 140d05f10
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d07f30(Struct_140d07f30_a1* self, GFxResource* pres) {
-    unsigned long long v7 = (unsigned long long)pres;
+    unsigned long long resKey = (unsigned long long)pres;
     char* cs = (char*)((Struct_140d07f30_a1_2*)self)->unk18;
     EnterCriticalSection(cs);
     self = (Struct_140d07f30_a1*)self->unk10;
     if (self) {
         ++self;
-        if (!GHashSet_GFxResource_Get((long long*)self, &v7)) {
-            GHashSet_GFxResource_Add(self, self, &v7);
+        if (!GHashSet_GFxResource_Get((long long*)self, &resKey)) {
+            GHashSet_GFxResource_Add(self, self, &resKey);
             _InterlockedExchangeAdd((volatile long*)&pres->RefCount, 1);
         }
     }

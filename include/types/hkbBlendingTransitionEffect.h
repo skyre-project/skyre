@@ -111,7 +111,7 @@ struct hkbBlendingTransitionEffect : public hkbTransitionEffect {
     SKD_METHOD char* ctor_1b630(hkbBlendingTransitionEffect* bte /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b1b630
     SKD_METHOD char* ctor_1b6b0(float duration, short flags, char endMode); // sub_140b1b6b0
     SKD_METHOD __int64 Activate_1b750(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b1b750
-    SKD_METHOD void getChildren_1b7f0(char a2, char* a3);   // sub_140b1b7f0
+    SKD_METHOD void getChildren_1b7f0(char updateFlags /* src: GUESS (medium) */, char* childInfo /* src: GUESS (medium) */);   // sub_140b1b7f0
     SKD_METHOD bool canRecycleOutput_1ba10();                    // sub_140b1ba10
     SKD_METHOD bool isDone_1ba40();                    // sub_140b1ba40
     SKD_METHOD long long update(char** contextPointer, float timestep, char* generator); // sub_140b1bff0

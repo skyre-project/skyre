@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_140c7e470_a1) == 0x18, "Struct_140c7e470_a1 layout")
 
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
 
-// Builds a temp via sub_140aa4460 and dispatches vtable slot +0x38 on *a1 with a float from a3.
-extern "C" long long sub_140c7e470(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkAabb* a4) {
+// Builds a temp via sub_140aa4460 and dispatches vtable slot +0x38 on *bodyA with a float from input.
+extern "C" long long sub_140c7e470(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, hkAabb* aabbOut /* src: GUESS (medium) */) {
     alignas(16) char v[72];
-    hkTransform_setMulInverseMul_a4460((__m128*)v, (__m128*)a2->motion, (__m128*)a1->motion);
-    hkpShape* obj = a1->shape;
+    hkTransform_setMulInverseMul_a4460((__m128*)v, (__m128*)bodyB->motion, (__m128*)bodyA->motion);
+    hkpShape* obj = bodyA->shape;
     return ((long long (*)(hkpShape*, void*, float, hkAabb*))(*(const hkpShape_vtbl**)obj)->getAabbImpl)(
-        obj, v, a3->tolerance, a4);
+        obj, v, input->tolerance, aabbOut);
 }

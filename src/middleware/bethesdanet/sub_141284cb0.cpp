@@ -25,9 +25,9 @@ struct CbHolder {
 };
 }
 
-extern "C" unsigned long long* sub_141284cb0(Struct_141284cb0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_141284cb0(Struct_141284cb0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */, unsigned long long roomSize /* src: GUESS (medium) */) {
     CbHolder h;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_7f800(&h, &self->unk08, a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_7f800(&h, &self->unk08, source, roomSize);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

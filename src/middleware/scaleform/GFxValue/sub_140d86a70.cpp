@@ -21,10 +21,10 @@ extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(char* a, char* b);  // 140d0
 extern "C" char DAT_141a2d580[];
 extern "C" char DAT_141a2ed48[];
 
-extern "C" __int64 sub_140d86a70(GASLoadVarsProto* a1) {
-    if (!GASFnCall_CheckThisPtr((void**)a1, 0x1B))
-        return sub_140d0dd80_r((char*)a1, str_LoadVars, nullptr, nullptr);
-    Struct_140d86a70_result* result = (Struct_140d86a70_result*)sub_140d0cfd0_r((char*)a1);
+extern "C" __int64 sub_140d86a70(GASLoadVarsProto* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x1B))
+        return sub_140d0dd80_r((char*)fnCall, str_LoadVars, nullptr, nullptr);
+    Struct_140d86a70_result* result = (Struct_140d86a70_result*)sub_140d0cfd0_r((char*)fnCall);
     if (result)
         return GFxLogBase_GFxLog_LogScriptError((char*)&result->unk18, str_LoadVarsAddRequestHeaderIsNotImplemented);
     return (__int64)result;

@@ -30,9 +30,9 @@ extern "C" char* sub_140e4fe30(GFxTextDocView* self /* src: GUESS (high) */, uns
     self->EndSelection = valueB;
     if (needsInit) {
         // Allocation tag passed to the memory manager.
-        int allocTag = 0x144;  // src: GUESS (low)
+        int statId = 0x144;  // src: GUESS (low)
         GMemoryHeap* memoryManager = GMemory_pGlobalHeap;  // src: GUESS (medium)
-        BSScaleformMovieLoadSubTask* newObj = (BSScaleformMovieLoadSubTask*)(char*)memoryManager->vtbl->AllocAutoHeap_E(memoryManager, self, 0x108, &allocTag);  // src: GUESS (medium)
+        BSScaleformMovieLoadSubTask* newObj = (BSScaleformMovieLoadSubTask*)(char*)memoryManager->vtbl->AllocAutoHeap_E(memoryManager, self, 0x108, &statId);  // src: GUESS (medium)
         BSScaleformMovieLoadSubTask* obj;  // src: GUESS (medium)
         if (newObj) {
             sub_140e75ec0((char*)newObj);

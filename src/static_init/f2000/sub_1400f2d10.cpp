@@ -13,17 +13,18 @@ extern "C" void BSTScatterTable_Insert_a6be0(void* a, unsigned* b, void*** c, ch
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
-extern "C" int sub_1400f2d10(void* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_1400f2d10(void* singletonSrc /* src: GUESS (medium) */) {
     int savedID = MovementMessageFreezeDirection_GetClassType_icrc;
     if (!MovementMessageFreezeDirection_GetClassType_icrc) {
         BSCRC32_GenerateCRC_e2240((unsigned*)&MovementMessageFreezeDirection_GetClassType_icrc, str_MovementMessageFreezeDirection, 0);
         savedID = MovementMessageFreezeDirection_GetClassType_icrc;
     }
-    int v5 = savedID;
+    int typeID = savedID;
     DAT_143350ab8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_BSTSmartPointerPathingFac;
     void** factory = &DAT_143350ab8;
     char inserted;
-    BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20(a1) + 8, (unsigned*)&v5, (void***)&factory, &inserted, 0xFFFFFFFFFFFFFFFEull);
+    BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20(singletonSrc) + 8, (unsigned*)&typeID, (void***)&factory, &inserted, 0xFFFFFFFFFFFFFFFEull);
     DAT_143350ab8 = (void*)AutoRegisterPathing_MovementMessageFreezeDirection_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vft;
     return crt_atexit(sub_1417b6b10);
 }

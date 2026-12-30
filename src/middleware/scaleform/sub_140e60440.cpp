@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_140e60440_a1) == 0x24, "Struct_140e60440_a1 layout")
 }
 
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" long long FuncTreeItem_Write(void* a1, void* text, unsigned int version);  // 140e601b0
-extern "C" unsigned long long writeString(char* a1, unsigned long long* taggedPtr);  // 140e626f0
+extern "C" long long FuncTreeItem_Write(void* node, void* text, unsigned int version);  // 140e601b0
+extern "C" unsigned long long writeString(char* stream, unsigned long long* taggedPtr);  // 140e626f0
 
 namespace {
 
@@ -79,20 +79,20 @@ __forceinline HashIter MakeIter(HashTableData** table) {
 
 }  // namespace
 
-extern "C" void sub_140e60440(GFxAmpFunctionTreeStats* a1, GFile* text /* src: GUESS (medium) */, unsigned int version /* src: GUESS (medium) */) {
+extern "C" void sub_140e60440(GFxAmpFunctionTreeStats* stats /* src: GUESS (medium) */, GFile* text /* src: GUESS (medium) */, unsigned int version /* src: GUESS (medium) */) {
     uint64_t buf;
 
-    writeString((char*)text, (unsigned long long*)&a1->ViewName);
+    writeString((char*)text, (unsigned long long*)&stats->ViewName);
 
-    *(uint32_t*)&buf = ((Struct_140e60440_a1*)a1)->unk20;
+    *(uint32_t*)&buf = ((Struct_140e60440_a1*)stats)->unk20;
     (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 4);
 
-    for (uint64_t i = 0; i < *(uint64_t*)&((Struct_140e60440_a1*)a1)->unk20; ++i) {
-        void* elem = ((void**)(*(uint64_t*)&a1->FunctionRoots))[i];
+    for (uint64_t i = 0; i < *(uint64_t*)&((Struct_140e60440_a1*)stats)->unk20; ++i) {
+        void* elem = ((void**)(*(uint64_t*)&stats->FunctionRoots))[i];
         FuncTreeItem_Write(elem, text, version);
     }
 
-    HashTableData** tablePtr = (HashTableData**)&a1->FunctionInfo;
+    HashTableData** tablePtr = (HashTableData**)&stats->FunctionInfo;
     HashTableData* d = *tablePtr;
     uint64_t count = d ? d->count : 0;
     *(uint32_t*)&buf = count;

@@ -22,11 +22,11 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void ReleaseEntryArray_0bf00(void* p);  // 14010bf00
 
-extern "C" void* sub_140119920(DownloadProgressBar* a1, char a2) {
-    *(void**)a1 = (void*)DownloadProgressBar_vftable;
-    Struct_140119920_rbx* rbx = (Struct_140119920_rbx*)*(char**)&a1->unk88;
+extern "C" void* sub_140119920(DownloadProgressBar* progressBar /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+    *(void**)progressBar = (void*)DownloadProgressBar_vftable;
+    Struct_140119920_rbx* rbx = (Struct_140119920_rbx*)*(char**)&progressBar->unk88;
     if (rbx) {
-        unsigned n = a1->unk88.size;
+        unsigned n = progressBar->unk88.size;
         if (n) {
             char* p = (char*)&rbx->unk08;
             unsigned i = n;
@@ -37,19 +37,19 @@ extern "C" void* sub_140119920(DownloadProgressBar* a1, char a2) {
                 --i;
             } while (i);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)&a1->unk88);
-        a1->unk88.size = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)&progressBar->unk88);
+        progressBar->unk88.size = 0;
     }
-    ReleaseEntryArray_0bf00((char*)&a1->unk88);
-    char* b = *(char**)&a1->unk78;
+    ReleaseEntryArray_0bf00((char*)&progressBar->unk88);
+    char* b = *(char**)&progressBar->unk78;
     if (b) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(b, false);
-        *(void**)&a1->unk78 = 0;
+        *(void**)&progressBar->unk78 = 0;
     }
-    a1->UI_element::Destruct();
-    if (a2 & 1)
-        operator_delete_sized((char*)a1, 0xa0);
-    return ((void*)a1);
+    progressBar->UI_element::Destruct();
+    if (freeFlag & 1)
+        operator_delete_sized((char*)progressBar, 0xa0);
+    return ((void*)progressBar);
 }

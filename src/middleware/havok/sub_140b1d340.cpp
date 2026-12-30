@@ -12,8 +12,8 @@ static_assert(sizeof(Struct_140b1d340_s) == 0x10, "Struct_140b1d340_s layout");
 }
 extern "C" void hkStringPtr_dtor(void* elem);  // 140aa77d0
 
-extern "C" void sub_140b1d340(char** a1) {
-    Struct_140b1d340_s* s = (Struct_140b1d340_s*)*a1;
+extern "C" void sub_140b1d340(char** container /* src: GUESS (medium) */) {
+    Struct_140b1d340_s* s = (Struct_140b1d340_s*)*container;
     int i = s->unk08 - 1;
     if (i >= 0) {
         void** base = (void**)s->unk00;

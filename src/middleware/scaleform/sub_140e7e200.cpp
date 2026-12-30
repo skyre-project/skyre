@@ -32,49 +32,50 @@ struct Struct_140e7e200_ep {
 };
 static_assert(sizeof(Struct_140e7e200_ep) == 0x18, "Struct_140e7e200_ep layout");
 }
-extern "C" long long GFxFontCompactor_SerializeGlyph(void* self, unsigned char a2);  // 140e7e310
+extern "C" long long GFxFontCompactor_SerializeGlyph(void* self, unsigned char dedupe);  // 140e7e310
 extern "C" long long GHashSet_UInt16_Add(void* self, void* heapOwner, void* key);  // 140e7c510
 
-extern "C" long long sub_140e7e200(Struct_140e7e200_a1* self /* src: GUESS (medium) */, unsigned int a2, unsigned int a3, unsigned char a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140e7e200(Struct_140e7e200_a1* self /* src: GUESS (medium) */, unsigned int leftCode /* src: GUESS (medium) */, unsigned int rightCode /* src: GUESS (medium) */, unsigned char serializeFlag /* src: GUESS (medium) */) {
     long long result;
     unsigned long long n;
     unsigned long long cnt;
     long long* blk;
     unsigned short* sp;
-    unsigned short v19;
+    unsigned short pairCode;
     Struct_140e7e200_tbl* tbl;
     unsigned long long k;
     unsigned long long e;
     Struct_140e7e200_ep* ep;
-    long long v15;
+    long long nextEntry;
 
-    result = GFxFontCompactor_SerializeGlyph(self, a4);
+    result = GFxFontCompactor_SerializeGlyph(self, serializeFlag);
     n = self->unk98 - 1;
     cnt = *(unsigned long long*)&self->unk98;
     if (n < cnt) {
         blk = ((long long**)self->unkB0)[(n >> 6)];
         sp = (unsigned short*)(&((unsigned long long*)blk)[n & 0x3f]);
-        v19 = a2;
-        sp[0] = a2;
-        sp[1] = a3;
+        pairCode = leftCode;
+        sp[0] = leftCode;
+        sp[1] = rightCode;
         tbl = (Struct_140e7e200_tbl*)self->unk90;
         if (!tbl)
             goto fail;
-        k = ((unsigned char)a2 + 0x1003F * (((unsigned char*)&v19)[1] + 0x150A2C3BULL)) & tbl->unk08;
+        k = ((unsigned char)leftCode + 0x1003F * (((unsigned char*)&pairCode)[1] + 0x150A2C3BULL)) & tbl->unk08;
         e = k + 2 * (k + 1);
         ep = (Struct_140e7e200_ep*)(&((unsigned long long*)tbl)[e]);
         if (ep->unk00 == 0xFFFFFFFFFFFFFFFEULL || ep->unk08 != k)
             goto fail;
-        while (ep->unk08 != k || ep->unk10 != (unsigned short)a2) {
-            v15 = ep->unk00;
-            if (v15 == -1)
+        while (ep->unk08 != k || ep->unk10 != (unsigned short)leftCode) {
+            nextEntry = ep->unk00;
+            if (nextEntry == -1)
                 goto fail;
-            ep = (Struct_140e7e200_ep*)(&((unsigned long long*)tbl)[(v15 + 2 * (v15 + 1))]);
+            ep = (Struct_140e7e200_ep*)(&((unsigned long long*)tbl)[(nextEntry + 2 * (nextEntry + 1))]);
         }
-        if (v15 < 0 || (result = (long long)(&((unsigned long long*)tbl)[3 * v15 + 4])) == 0) {
+        if (nextEntry < 0 || (result = (long long)(&((unsigned long long*)tbl)[3 * nextEntry + 4])) == 0) {
         fail:
-            v19 = a2;
-            return GHashSet_UInt16_Add(&self->unk90, &self->unk90, &v19);
+            pairCode = leftCode;
+            return GHashSet_UInt16_Add(&self->unk90, &self->unk90, &pairCode);
         }
     }
     return result;

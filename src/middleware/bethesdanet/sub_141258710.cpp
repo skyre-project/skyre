@@ -15,15 +15,15 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(void* a, unsigned int b);  // 14128c1a0
-extern "C" void* bnet_DeleteObject_585b0(void* a1);  // 1412585b0
+extern "C" void* bnet_DeleteObject_585b0(void* self);  // 1412585b0
 extern "C" char DAT_141acd660[];
 extern "C" char DAT_141acd688[];
 extern "C" char DAT_141acd8d0[];
 extern "C" unsigned int DAT_1420d5024;
 extern "C" char DAT_143356368[];
 
-extern "C" void** sub_141258710(void** self, void** functionPtr /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, unsigned long long a4) {
-    if (a4 < 0x10) {
+extern "C" void** sub_141258710(void** self, void** functionPtr /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, unsigned long long storageSize /* src: GUESS (low) */) {
+    if (storageSize < 0x10) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 0)
                 bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x10u);

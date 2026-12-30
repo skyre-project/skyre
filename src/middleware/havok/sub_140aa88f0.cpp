@@ -21,18 +21,19 @@ static_assert(sizeof(Struct_140aa88f0_p) == 0x28, "Struct_140aa88f0_p layout");
 extern "C" DWORD DAT_14325a8e0;
 extern "C" DWORD DAT_14325a844;
 
-extern "C" BOOL sub_140aa88f0(Struct_140aa88f0_p* a1) {
-    Struct_140aa88f0_p* p = a1;
-    LPVOID v4 = TlsGetValue(hkMonitorStream_m_instance);
-    char* v3 = (char*)p->unk00;
-    if (v3 && p->unk20) {
-        unsigned int n = (unsigned int)p->unk10 - (unsigned int)(unsigned long long)v3;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" BOOL sub_140aa88f0(Struct_140aa88f0_p* monitorState /* src: GUESS (high) */) {
+    Struct_140aa88f0_p* p = monitorState;
+    LPVOID monitorStream = TlsGetValue(hkMonitorStream_m_instance);
+    char* buffer = (char*)p->unk00;
+    if (buffer && p->unk20) {
+        unsigned int n = (unsigned int)p->unk10 - (unsigned int)(unsigned long long)buffer;
         hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = t->debug;
-        obj->bufFree(v3, n);
+        obj->bufFree(buffer, n);
     }
     hkMemoryRouter* t2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj2 = t2->debug;
-    obj2->blockFree(v4, 0x28);
+    obj2->blockFree(monitorStream, 0x28);
     return TlsSetValue(hkMonitorStream_m_instance, nullptr);
 }

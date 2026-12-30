@@ -56,7 +56,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" double G_strtod(char* String, char** EndPtr);  // 140cfc330
 extern "C" int GString_CompareNoCase(const char* s1, const char* s2);  // 140cfe2f0
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
-extern "C" int GASString_LocaleCompare_CaseCheck(char*** a1, char* putf8str, unsigned long long a3, char caseSensitive);  // 140d0a4e0
+extern "C" int GASString_LocaleCompare_CaseCheck(char*** stringHolder, char* putf8str, unsigned long long knownLength, char caseSensitive);  // 140d0a4e0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -82,17 +82,18 @@ struct FnCall {
 
 }  // namespace
 
-extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (medium) */, GASValue* leftValue /* src: GUESS (medium) */, GASValue* rightValue /* src: GUESS (medium) */) {
     Val dummy;
     Val resVal;
 
-    char* v3 = a2 ? (char*)a2 : (char*)&dummy;
+    char* leftOperand = leftValue ? (char*)leftValue : (char*)&dummy;
     dummy.type = 0;
-    char* v4 = a3 ? (char*)a3 : (char*)&dummy;
+    char* rightOperand = rightValue ? (char*)rightValue : (char*)&dummy;
     int result = 0;
 
-    if (a1->Func_Function) {
-        Struct_140d6b410_env* env = (Struct_140d6b410_env*)a1->Env;
+    if (sortFunctor->Func_Function) {
+        Struct_140d6b410_env* env = (Struct_140d6b410_env*)sortFunctor->Env;
         resVal.type = 0;
 
         env->unk10 += 0x20;
@@ -101,27 +102,27 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3
             GASPagedStack_GASValue_32_PushPage((long long*)&env->unk10);
             sp1 = env->unk10;
         }
-        GASValue_ctor_0b700((char*)sp1, v4);
+        GASValue_ctor_0b700((char*)sp1, rightOperand);
 
-        Struct_140d6b410_env2* env2 = (Struct_140d6b410_env2*)a1->Env;
+        Struct_140d6b410_env2* env2 = (Struct_140d6b410_env2*)sortFunctor->Env;
         *(unsigned long long*)&env2->unk10 += 0x20;
         unsigned long long sp2 = (unsigned long long)env2->unk10;
         if (sp2 >= env2->unk20) {
             GASPagedStack_GASValue_32_PushPage((long long*)&env2->unk10);
             sp2 = (unsigned long long)env2->unk10;
         }
-        GASValue_ctor_0b700((char*)sp2, v3);
+        GASValue_ctor_0b700((char*)sp2, leftOperand);
 
-        Struct_140d6b410_env2* env3 = (Struct_140d6b410_env2*)a1->Env;
+        Struct_140d6b410_env2* env3 = (Struct_140d6b410_env2*)sortFunctor->Env;
         int count = 2;
         int firstArg = (int)(((long long)env3->unk10 - env3->unk18) >> 5) + (env3->unk38 << 5) - 0x20;
 
         FnCall fn;
         fn.result = &resVal;
-        long long thisP = a1->This;
-        long long funcObj = (long long)a1->Func_Function;
+        long long thisP = sortFunctor->This;
+        long long funcObj = (long long)sortFunctor->Func_Function;
         fn.env = (long long)env3;
-        long long localThis = (long long)a1->Func_LocalFrame;
+        long long localThis = (long long)sortFunctor->Func_LocalFrame;
         fn.firstArgIdx = firstArg;
         fn.vftable = vtbl_141a23588;
         fn.thisPtr = thisP;
@@ -133,7 +134,7 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3
         (*(void(__fastcall**)(long long, FnCall*, long long, long long))(*(long long*)funcObj + 0x50))(
             funcObj, &fn, localThis, 0);
 
-        Struct_140d6b410_env2* env4 = (Struct_140d6b410_env2*)a1->Env;
+        Struct_140d6b410_env2* env4 = (Struct_140d6b410_env2*)sortFunctor->Env;
         do {
             GASValue_dtor((char*)env4->unk10);
             *(unsigned long long*)&env4->unk10 -= 0x20;
@@ -143,8 +144,8 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3
         } while (count);
 
         if (fn.result) {
-            double d = GASValue_ToNumber(fn.result, (char*)a1->Env);
-            int flags = a1->Flags;
+            double d = GASValue_ToNumber(fn.result, (char*)sortFunctor->Env);
+            int flags = sortFunctor->Flags;
             fn.vftable = vtbl_141a23588;
             int cmp = d;
             if (flags & 2)
@@ -152,24 +153,24 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3
 
             unsigned char f = fn.flags;
             if ((f & 2) == 0) {
-                Struct_140d6b410_p1* p1 = (Struct_140d6b410_p1*)fn.fn1;
-                if (p1) {
-                    int rc = p1->unk10;
+                Struct_140d6b410_p1* primaryRef = (Struct_140d6b410_p1*)fn.fn1;
+                if (primaryRef) {
+                    int rc = primaryRef->unk10;
                     if (rc & 0x3FFFFFF) {
-                        p1->unk10 = rc - 1;
-                        GRefCountBaseGC_323_ReleaseInternal((char*)p1);
+                        primaryRef->unk10 = rc - 1;
+                        GRefCountBaseGC_323_ReleaseInternal((char*)primaryRef);
                         f = fn.flags;
                     }
                 }
             }
             fn.fn1 = 0;
             if ((f & 1) == 0) {
-                Struct_140d6b410_p1* p2 = (Struct_140d6b410_p1*)fn.fn2;
-                if (p2) {
-                    int rc = p2->unk10;
+                Struct_140d6b410_p1* secondaryRef = (Struct_140d6b410_p1*)fn.fn2;
+                if (secondaryRef) {
+                    int rc = secondaryRef->unk10;
                     if (rc & 0x3FFFFFF) {
-                        p2->unk10 = rc - 1;
-                        GRefCountBaseGC_323_ReleaseInternal((char*)p2);
+                        secondaryRef->unk10 = rc - 1;
+                        GRefCountBaseGC_323_ReleaseInternal((char*)secondaryRef);
                     }
                 }
             }
@@ -181,24 +182,24 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3
             unsigned char f = fn.flags;
             fn.vftable = vtbl_141a23588;
             if ((f & 2) == 0) {
-                Struct_140d6b410_p1* p1 = (Struct_140d6b410_p1*)fn.fn1;
-                if (p1) {
-                    int rc = p1->unk10;
+                Struct_140d6b410_p1* primaryRef = (Struct_140d6b410_p1*)fn.fn1;
+                if (primaryRef) {
+                    int rc = primaryRef->unk10;
                     if (rc & 0x3FFFFFF) {
-                        p1->unk10 = rc - 1;
-                        GRefCountBaseGC_323_ReleaseInternal((char*)p1);
+                        primaryRef->unk10 = rc - 1;
+                        GRefCountBaseGC_323_ReleaseInternal((char*)primaryRef);
                         f = fn.flags;
                     }
                 }
             }
             fn.fn1 = 0;
             if ((f & 1) == 0) {
-                Struct_140d6b410_p1* p2 = (Struct_140d6b410_p1*)fn.fn2;
-                if (p2) {
-                    int rc = p2->unk10;
+                Struct_140d6b410_p1* secondaryRef = (Struct_140d6b410_p1*)fn.fn2;
+                if (secondaryRef) {
+                    int rc = secondaryRef->unk10;
                     if (rc & 0x3FFFFFF) {
-                        p2->unk10 = rc - 1;
-                        GRefCountBaseGC_323_ReleaseInternal((char*)p2);
+                        secondaryRef->unk10 = rc - 1;
+                        GRefCountBaseGC_323_ReleaseInternal((char*)secondaryRef);
                     }
                 }
             }
@@ -215,15 +216,15 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3
     Obj* strObj1 = 0;
     char* endPtr = 0;
 
-    if ((((long long*)a1)[1] & 0x10) != 0) {
+    if ((((long long*)sortFunctor)[1] & 0x10) != 0) {
         const long long numMask = 0x3FF680000000000LL;
-        long long env = a1->Env;
+        long long env = sortFunctor->Env;
         bool okA;
-        if ((unsigned char)(*v3 - 3) <= 1u) {
-            numA = GASValue_ToNumber((Val*)v3, (char*)env);
+        if ((unsigned char)(*leftOperand - 3) <= 1u) {
+            numA = GASValue_ToNumber((Val*)leftOperand, (char*)env);
             okA = true;
         } else {
-            GASValue_ToStringImpl(v3, (long long*)&strObj1, env, -1, 0);
+            GASValue_ToStringImpl(leftOperand, (long long*)&strObj1, env, -1, 0);
             Obj* o1 = strObj1;
             char* s1 = o1->str;
             if (s1 && (unsigned char)*s1 <= 0x39u && _bittest64(&numMask, *s1)) {
@@ -243,11 +244,11 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3
         }
 
         bool okB;
-        if ((unsigned char)(*v4 - 3) <= 1u) {
-            numB = GASValue_ToNumber((Val*)v4, (char*)a1->Env);
+        if ((unsigned char)(*rightOperand - 3) <= 1u) {
+            numB = GASValue_ToNumber((Val*)rightOperand, (char*)sortFunctor->Env);
             okB = true;
         } else {
-            GASValue_ToStringImpl(v4, (long long*)&strObj1, a1->Env, -1, 0);
+            GASValue_ToStringImpl(rightOperand, (long long*)&strObj1, sortFunctor->Env, -1, 0);
             Obj* o2 = strObj1;
             char* s2 = o2->str;
             if (s2 && (unsigned char)*s2 <= 0x39u && _bittest64(&numMask, *s2)) {
@@ -272,7 +273,7 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3
                 cmp = -1;
             if (numA > numB)
                 cmp = 1;
-            if (((long long*)a1)[1] & 2)
+            if (((long long*)sortFunctor)[1] & 2)
                 cmp = -cmp;
             result = cmp;
             GASValue_dtor((char*)&dummy);
@@ -281,10 +282,10 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3
     }
 
     Obj* strObjA = (Obj*)endPtr;
-    GASValue_ToStringImpl(v3, (long long*)&strObjA, a1->Env, -1, 0);
-    GASValue_ToStringImpl(v4, (long long*)&strObj1, a1->Env, -1, 0);
+    GASValue_ToStringImpl(leftOperand, (long long*)&strObjA, sortFunctor->Env, -1, 0);
+    GASValue_ToStringImpl(rightOperand, (long long*)&strObj1, sortFunctor->Env, -1, 0);
 
-    int flags = a1->Flags;
+    int flags = sortFunctor->Flags;
     Obj* oB;
     if (flags & 0x400) {
         char* sB = strObj1->str;
@@ -310,7 +311,7 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* a1, GASValue* a2, GASValue* a3
         }
     }
 
-    int finalCmp = (((long long*)a1)[1] & 2) ? -result : result;
+    int finalCmp = (((long long*)sortFunctor)[1] & 2) ? -result : result;
     if (oB->refCount-- == 1)
         GASStringNode_ReleaseNode(oB);
     Obj* oA = strObjA;

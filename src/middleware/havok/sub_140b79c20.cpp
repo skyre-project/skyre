@@ -16,13 +16,14 @@ struct OutInfo {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b79c20(hkpMalleableConstraintData* self, const __m128* queryInput /* src: GUESS (medium) */, __int64 out) {
     OutInfo info;
     __m128 buf[10];
 
-    __m128 v0 = _mm_loadu_ps((const float*)&queryInput[0]);
+    __m128 firstRow = _mm_loadu_ps((const float*)&queryInput[0]);
     __m128 secondRow = _mm_loadu_ps((const float*)&queryInput[1]);
-    _mm_storeu_ps((float*)&buf[0], v0);
+    _mm_storeu_ps((float*)&buf[0], firstRow);
     __m128 thirdRow = _mm_loadu_ps((const float*)&queryInput[2]);
     _mm_storeu_ps((float*)&buf[1], secondRow);
     __m128 fourthRow = _mm_loadu_ps((const float*)&queryInput[3]);

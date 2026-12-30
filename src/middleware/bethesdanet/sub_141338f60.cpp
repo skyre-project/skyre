@@ -42,23 +42,24 @@ struct Pair {
 };
 }
 
-extern "C" long long* sub_141338f60(long long* a1, long long* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_141338f60(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_141338f60_obj* obj = (Struct_141338f60_obj*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_Bundle_bnet_HttpResponseInfo_vftable;
-    Pair p1;
-    Pair p2;
+    Pair defaultPair;
+    Pair callPair;
     long long* movedPair;
     unsigned char cleanupFlags;
     long long unk08;
-    if (a1[1]) {
-        char* self = (char*)a1[1];
+    if (source[1]) {
+        char* self = (char*)source[1];
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned int, unsigned int))(*(char**)self + 0x10))(
-            self, &p2, &obj->unk18, 0x60u, 0u);
+            self, &callPair, &obj->unk18, 0x60u, 0u);
         cleanupFlags = 4;
         unk08 = *movedPair;
     } else {
-        p1.fn = nullptr;
-        movedPair = (long long*)&p1;
+        defaultPair.fn = nullptr;
+        movedPair = (long long*)&defaultPair;
         cleanupFlags = 8;
         unk08 = 0;
     }
@@ -68,11 +69,11 @@ extern "C" long long* sub_141338f60(long long* a1, long long* a2) {
     movedPair[1] = 0;
     if ((cleanupFlags & 8) != 0) {
         cleanupFlags &= ~8u;
-        if (p1.fn)
-            p1.fn(p1.a);
+        if (defaultPair.fn)
+            defaultPair.fn(defaultPair.a);
     }
-    if ((cleanupFlags & 4) != 0 && p2.fn)
-        p2.fn(p2.a);
+    if ((cleanupFlags & 4) != 0 && callPair.fn)
+        callPair.fn(callPair.a);
     obj->unk78 = -1;
     obj->unk80 = 0;
     obj->unk88 = 0;
@@ -84,10 +85,10 @@ extern "C" long long* sub_141338f60(long long* a1, long long* a2) {
     obj->unk2C0 = 0;
     obj->unk4C0 = 0;
     obj->unk4C8 = 0;
-    obj->unk78 = a1[0xF];
-    obj->unk4C0 = a1[0x98];
+    obj->unk78 = source[0xF];
+    obj->unk4C0 = source[0x98];
     obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_Bundle_bnet_HttpResponseInfo_vftable;
-    *(char**)a2 = (char*)obj;
-    a2[1] = (long long)bnet_DeleteObject_31d30;
-    return a2;
+    *(char**)out = (char*)obj;
+    out[1] = (long long)bnet_DeleteObject_31d30;
+    return out;
 }

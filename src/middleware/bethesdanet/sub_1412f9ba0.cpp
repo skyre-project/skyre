@@ -5,19 +5,20 @@ extern "C" void* std_Tree_erase_ffa30(void* a, void* b, void* c, void* d);  // 1
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-// Retail takes ONE argument; v3 is its rcx home slot ([rsp+40h]). As an invented 5th parameter it sat in the
+// Retail takes ONE argument; eraseOut is its rcx home slot ([rsp+40h]). As an invented 5th parameter it sat in the
 // caller's stack-argument area.
-extern "C" void* sub_1412f9ba0(void** a1) {
-    char v3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412f9ba0(void** self /* src: GUESS (medium) */) {
+    char eraseOut;
     void* result;
     try {
-        void* obj = a1[0];
+        void* obj = self[0];
         void* vt = *(void**)obj;
-        result = std_Tree_erase_ffa30(a1, &v3, vt, obj);
+        result = std_Tree_erase_ffa30(self, &eraseOut, vt, obj);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (g_bnet_ModDetails_dtor_ptr)
-                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1[0]);
+                return ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(self[0]);
         }
     } catch (...) {
         throw;

@@ -37,18 +37,19 @@ extern "C" void* bnet_User_GetPersistentUuid(void* p);  // 141305620
 extern "C" long long bnet_Request_AddHeader_FixedString(void* self, void* tbl, void* out);  // 1413d32b0
 extern "C" char DAT_1420d6210[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1413d3f00(void* object /* src: GUESS (low) */, SP* session /* src: GUESS (medium) */) {
-    SP v7;
-    v7.p = 0;
-    v7.c = 0;
+    SP sessionCopy;
+    sessionCopy.p = 0;
+    sessionCopy.c = 0;
     volatile Struct_1413d3f00_r8* r8 = (Struct_1413d3f00_r8*)session->c;
     if (r8) {
         _InterlockedIncrement((volatile long*)&r8->unk08);
         r8 = (Struct_1413d3f00_r8*)session->c;
     }
-    v7.p = session->p;
-    v7.c = &r8->unk00;
-    std_shared_ptr_ReleaseAndTest(&v7);
+    sessionCopy.p = session->p;
+    sessionCopy.c = &r8->unk00;
+    std_shared_ptr_ReleaseAndTest(&sessionCopy);
     void* text = bnet_User_GetPersistentUuid(session->p);
     long long result = bnet_Request_AddHeader_FixedString(object, DAT_1420d6210, &text);
     volatile Struct_1413d3f00_v6* controlBlock = (Struct_1413d3f00_v6*)session->c;

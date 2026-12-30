@@ -27,17 +27,18 @@ static_assert(sizeof(Struct_140a84820_out) == 0x20, "Struct_140a84820_out layout
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" char DAT_141b58020[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_140a84820(Struct_140a84820_self* self, Struct_140a84820_out* out, int idx) {
-    char* v5 = 0;
-    if (self->unk10 && (v5 = ((char**)self->unk10)[idx]) != 0) {
+    char* cstr = 0;
+    if (self->unk10 && (cstr = ((char**)self->unk10)[idx]) != 0) {
         out->unk10 = 0;
         unsigned long long n = 0xFFFFFFFFFFFFFFFFull;
         out->unk18 = 0xF;
         out->unk00 = 0;
         do {
             ++n;
-        } while (v5[n]);
-        std_string_assign_0d1b0((long long*)out, v5, n);
+        } while (cstr[n]);
+        std_string_assign_0d1b0((long long*)out, cstr, n);
         return (long long*)out;
     } else {
         out->unk10 = 0;

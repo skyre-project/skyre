@@ -39,13 +39,14 @@ extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
 extern "C" int sub_140609510(void* a, const char* b);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_1405ff540(char* src /* src: GUESS (medium) */, __int64 size /* src: GUESS (low) */) {
     try {
-        // splitlocal_fix: retail stack record rsp+0x30..0x144 {v14 +0x0, String +0x108, v16 +0x110} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x30..0x144 {pathBuf +0x0, String +0x108, v16 +0x110} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v14[0x0 + 0x120];
         using slf_v14_t0 = char[264];
-        slf_v14_t0& v14 = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v14_t0) <= 0x108, "splitlocal_fix: v14 overruns its retail slot");
+        slf_v14_t0& pathBuf = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x0 + 0x0);
+        static_assert(sizeof(slf_v14_t0) <= 0x108, "splitlocal_fix: pathBuf overruns its retail slot");
         using slf_v14_t1 = char*;
         slf_v14_t1& String = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x0 + 0x108);
         static_assert(sizeof(slf_v14_t1) <= 0x8, "splitlocal_fix: String overruns its retail slot");
@@ -55,13 +56,13 @@ extern "C" __int64 sub_1405ff540(char* src /* src: GUESS (medium) */, __int64 si
         String = nullptr;
         nameLength = 0;
         Struct_1405ff540_obj* obj;
-        BSString_Assign_9ebc0(v14, src, 0);
-        char* v3 = str_Empty_19;
-        BSResource_NormalizePath(String ? String : str_Empty_19, v14, 0);
+        BSString_Assign_9ebc0(pathBuf, src, 0);
+        char* fallbackName = str_Empty_19;
+        BSResource_NormalizePath(String ? String : str_Empty_19, pathBuf, 0);
         if (String)
             _strlwr_s(String, (unsigned)(unsigned short)nameLength + 1);
-        const char* v6 = (char*)BSGameDataSystemUtility_QInstance() + 0x454;
-        BSString_Format_c9390(v14, "%s%s", v6, String ? String : str_Empty_19);
+        const char* dataRoot = (char*)BSGameDataSystemUtility_QInstance() + 0x454;
+        BSString_Format_c9390(pathBuf, "%s%s", dataRoot, String ? String : str_Empty_19);
         int mapResult = sub_140609510(g_pInstalledContent, String ? String : str_Empty_19);
         if (mapResult && mapResult != 7)
             return 0;
@@ -75,8 +76,8 @@ extern "C" __int64 sub_1405ff540(char* src /* src: GUESS (medium) */, __int64 si
             obj->unk140 = 0;
             obj->unk148 = 0;
             if (String)
-                v3 = String;
-            BSString_Assign_9ebc0((char*)&obj->unk38, v3, 0);
+                fallbackName = String;
+            BSString_Assign_9ebc0((char*)&obj->unk38, fallbackName, 0);
             obj->unk150 = size;
             obj->unk158 = 0;
         } else {

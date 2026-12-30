@@ -124,7 +124,7 @@ static __forceinline void expandOut(int* out, const CompAabb* c) {
 
 }  // namespace
 
-extern "C" int sub_140c33ba0(Struct_140c32100* node, hkAabb* a2, void** shapes, Struct_140c33ba0_info* info, IntAabb* out) {
+extern "C" int sub_140c33ba0(Struct_140c32100* node, hkAabb* queryBox /* src: GUESS (medium) */, void** shapes, Struct_140c33ba0_info* info, IntAabb* out) {
     const long long expand = ((Struct_140c33ba0_unk70*)info->unk70)->unk10;
     int count = 0;
 
@@ -150,7 +150,7 @@ extern "C" int sub_140c33ba0(Struct_140c32100* node, hkAabb* a2, void** shapes, 
                 return count;
             goto sort;
         }
-        if (node->unk30 <= node->unk40 && a2) {
+        if (node->unk30 <= node->unk40 && queryBox) {
             if ((int)expand)
                 expandOut((int*)out, self);
             else

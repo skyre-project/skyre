@@ -4,9 +4,9 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" long long BSPlatform_MakeContentFolder(void* self, unsigned v, const char* src, void* out);  // 14125b990
 
-extern "C" long long sub_14125b890(int* object /* src: GUESS (low) */, int contentType /* src: GUESS (medium) */, const char* a3) {
+extern "C" long long sub_14125b890(int* object /* src: GUESS (low) */, int contentType /* src: GUESS (medium) */, const char* folderPath /* src: GUESS (medium) */) {
     object[1] = contentType;
     object[0] = 2;
-    BSString_Set_0d710((BSStr*)(object + 2), a3, 0);
-    return BSPlatform_MakeContentFolder(object, object[1], a3, object + 6);
+    BSString_Set_0d710((BSStr*)(object + 2), folderPath, 0);
+    return BSPlatform_MakeContentFolder(object, object[1], folderPath, object + 6);
 }

@@ -107,15 +107,16 @@ __forceinline R vcall(void* o, int off, A... a) {
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue* value, Struct_140d2e740_a4* pwithStack, bool doDisplayErrors) {
     char res[32];
     char buffer[32];
-    long long v7 = (long long)value;
+    long long valueAddr = (long long)value;
     void* envObj = self->Target;
     Struct_140d2e740_e* e = (Struct_140d2e740_e*)vcall<long long>(envObj, 0xA8);
     if ((unsigned char)(e->unk25E0 >> 2) & 1) {
         Struct_140d2e740_ref* ref;
-        char* tmp = (char*)GASValue_ctor_0b700(buffer, (char*)v7);
+        char* tmp = (char*)GASValue_ctor_0b700(buffer, (char*)valueAddr);
         GASValue_ToDebugString(tmp, (long long*)&ref, (long long)self);
         GASValue_dtor(buffer);
         GFxLogBase_LogAction((long long)self, "-------------- %s = %s\n", (const char*)**path, (const char*)ref->unk00);
@@ -150,7 +151,7 @@ extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue*
                 long long* targetObject = (long long*)GASValue_ToObjectInterface(res, (long long)self);
                 if (targetObject) {
                     char flag = 0;
-                    ((void (*)(void*, void*, void*, long long, char*))(*(void**)(*(char**)targetObject + 0x18)))(targetObject, self, &varName, v7, &flag);
+                    ((void (*)(void*, void*, void*, long long, char*))(*(void**)(*(char**)targetObject + 0x18)))(targetObject, self, &varName, valueAddr, &flag);
                     GASValue_dtor(buffer);
                     if (--varName->unk10 == 0)
                         GASStringNode_ReleaseNode((Obj*)varName);
@@ -192,21 +193,21 @@ LABEL_10:
                 if (--i < 0) goto LABEL_35;
             }
             char flag = 0;
-            ((void (*)(void*, void*, void*, long long, char*))(*(void**)(*(char**)scopeObject + 0x18)))(scopeObject, self, path, v7, &flag);
+            ((void (*)(void*, void*, void*, long long, char*))(*(void**)(*(char**)scopeObject + 0x18)))(scopeObject, self, path, valueAddr, &flag);
             GASValue_dtor(buffer);
             return true;
         }
     LABEL_35:
-        v7 = (long long)value;
+        valueAddr = (long long)value;
     }
     {
         long long local = GASEnvironment_FindLocal((char*)self, (u64*)path);
         if (local) {
-            GASValue_assign((unsigned char*)local, (unsigned char*)v7);
+            GASValue_assign((unsigned char*)local, (unsigned char*)valueAddr);
         } else {
             char* targetInterface = (char*)&((GFxASCharacter*)(*(void**)&self->Target))->unk98;
             char flag = 0;
-            ((void (*)(void*, void*, void*, long long, char*))(*(void**)(*(char**)targetInterface + 0x18)))(targetInterface, self, path, v7, &flag);
+            ((void (*)(void*, void*, void*, long long, char*))(*(void**)(*(char**)targetInterface + 0x18)))(targetInterface, self, path, valueAddr, &flag);
         }
         return true;
     }

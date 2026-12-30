@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_140d27890_v) == 0x18, "Struct_140d27890_v layout");
 }
 extern "C" int sub_140d278d0(void*);
 
-extern "C" unsigned long long* sub_140d27890(void* self, unsigned long long* out /* src: GUESS (medium) */, char** a3) {
+extern "C" unsigned long long* sub_140d27890(void* self, unsigned long long* out /* src: GUESS (medium) */, char** baseRef /* src: GUESS (high) */) {
     int idx = sub_140d278d0(self);
-    char* base = *a3;
+    char* base = *baseRef;
     Struct_140d27890_v* v = (Struct_140d27890_v*)((char**)((Struct_140d27890_base_h*)base)->unk10)[(long long)idx];
     *out = (unsigned long long)v;
     ++v->unk10;

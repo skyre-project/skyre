@@ -3,11 +3,11 @@
 #include "types/Struct_140e8db10.h"
 #include <stdint.h>
 
-extern "C" uint32_t sub_140e91030(const Struct_140e8db10* a1) {
-    uint32_t idx = (const uint32_t)a1->unk1AC;
-    uint32_t minIdx = (const uint32_t)a1->unk1A8;
+extern "C" uint32_t sub_140e91030(const Struct_140e8db10* tessellator /* src: GUESS (medium) */) {
+    uint32_t idx = (const uint32_t)tessellator->unk1AC;
+    uint32_t minIdx = (const uint32_t)tessellator->unk1A8;
     if (idx >= minIdx) {
-        const uint32_t* arr = (const uint32_t* const)a1->unk190;
+        const uint32_t* arr = (const uint32_t* const)tessellator->unk190;
         do {
             if (arr[idx] != 0)
                 return idx;

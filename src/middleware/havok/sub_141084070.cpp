@@ -35,25 +35,26 @@ extern "C" float DAT_1417fde5c;
 extern "C" __m128 DAT_141a04870;
 extern "C" __m128 DAT_141a04880;
 
-extern "C" void sub_141084070(__m128* a1, __m128* mat /* src: GUESS (medium) */, float a3, __m128* a4) {
-    float v22 = _mm_cvtss_f32(a1[7]);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141084070(__m128* boxState /* src: GUESS (low) */, __m128* mat /* src: GUESS (medium) */, float padIn /* src: GUESS (low) */, __m128* boundsOut /* src: GUESS (low) */) {
+    float cachedVal = _mm_cvtss_f32(boxState[7]);
     __m128 minB;
-    if (v22 != kFloat_3p40282e38 && *hkTransform_isApproximatelyEqual(a1 + 3, reinterpret_cast<bool*>(&v22), mat, kFloat_0p001)) {
-        minB = a1[7];
-        a4[0] = minB;
-        a4[1] = a1[8];
+    if (cachedVal != kFloat_3p40282e38 && *hkTransform_isApproximatelyEqual(boxState + 3, reinterpret_cast<bool*>(&cachedVal), mat, kFloat_0p001)) {
+        minB = boxState[7];
+        boundsOut[0] = minB;
+        boundsOut[1] = boxState[8];
     } else {
         minB = kVec4_3p40282e38_3p40282e38_3p40282e38_0;
         __m128 maxB = kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0;
-        a4[0] = minB;
-        a4[1] = maxB;
-        uint32_t count = *(uint32_t*)&((Struct_141084070_a0*)a1)->unkBC;
+        boundsOut[0] = minB;
+        boundsOut[1] = maxB;
+        uint32_t count = *(uint32_t*)&((Struct_141084070_a0*)boxState)->unkBC;
         if (count != 0) {
             uint64_t offset = 0;
             uint64_t rem = count;
             float scale = kFloat_0p0142875;
             do {
-                uint64_t base = *(uint64_t*)&((Struct_141084070_a0*)a1)->unkB0;
+                uint64_t base = *(uint64_t*)&((Struct_141084070_a0*)boxState)->unkB0;
                 Struct_141084070_data* data = (Struct_141084070_data*)*reinterpret_cast<char**>(base + offset);
                 uint16_t numVerts = *(uint16_t*)&data->unk10;
                 float* verts = *(float**)&data->unk28;
@@ -61,33 +62,33 @@ extern "C" void sub_141084070(__m128* a1, __m128* mat /* src: GUESS (medium) */,
                     float* p = verts + 2;
                     uint64_t vrem = numVerts;
                     do {
-                        __m128 v20;
-                        __m128 v21;
-                        reinterpret_cast<float*>(&v20)[0] = p[-2] * scale;
-                        reinterpret_cast<float*>(&v20)[1] = p[-1] * scale;
+                        __m128 localPt;
+                        __m128 worldPt;
+                        reinterpret_cast<float*>(&localPt)[0] = p[-2] * scale;
+                        reinterpret_cast<float*>(&localPt)[1] = p[-1] * scale;
                         float z = p[0];
-                        reinterpret_cast<uint32_t*>(&v20)[3] = 0;
-                        __m128 tmp = _mm_shuffle_ps(v20, v20, 0xD2);
+                        reinterpret_cast<uint32_t*>(&localPt)[3] = 0;
+                        __m128 tmp = _mm_shuffle_ps(localPt, localPt, 0xD2);
                         tmp = _mm_move_ss(tmp, _mm_set_ss(z * scale));
-                        v20 = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), a1[9]);
-                        hkVector4_setTransformedPos_a71c0(&v21, mat, &v20);
+                        localPt = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), boxState[9]);
+                        hkVector4_setTransformedPos_a71c0(&worldPt, mat, &localPt);
                         p += 3;
-                        minB = _mm_min_ps(a4[0], v21);
-                        __m128 mx = _mm_max_ps(a4[1], v21);
-                        a4[0] = minB;
-                        a4[1] = mx;
+                        minB = _mm_min_ps(boundsOut[0], worldPt);
+                        __m128 mx = _mm_max_ps(boundsOut[1], worldPt);
+                        boundsOut[0] = minB;
+                        boundsOut[1] = mx;
                         --vrem;
                     } while (vrem != 0);
                 } else {
-                    minB = a4[0];
+                    minB = boundsOut[0];
                 }
                 offset += 0x10;
                 --rem;
             } while (rem != 0);
         }
     }
-    __m128 tol = _mm_set_ss(a3 + ((Struct_141084070_a0*)a1)->unkA0);
+    __m128 tol = _mm_set_ss(padIn + ((Struct_141084070_a0*)boxState)->unkA0);
     __m128 ext = _mm_shuffle_ps(tol, tol, 0);
-    a4[0] = _mm_sub_ps(minB, ext);
-    a4[1] = _mm_add_ps(ext, a4[1]);
+    boundsOut[0] = _mm_sub_ps(minB, ext);
+    boundsOut[1] = _mm_add_ps(ext, boundsOut[1]);
 }

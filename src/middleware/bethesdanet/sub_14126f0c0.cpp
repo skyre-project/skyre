@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_14126f0c0_a1) == 0x28, "Struct_14126f0c0_a1 layout")
 extern "C" void bnet_Optional_Reset_Checked8(void* p);  // 141272550
 extern "C" void bnet_Optional_Reset_Checked4(void* p);  // 141272730
 
-extern "C" void sub_14126f0c0(Struct_14126f0c0_a1* a1) {
+extern "C" void sub_14126f0c0(Struct_14126f0c0_a1* self /* src: GUESS (medium) */) {
     try {
-        if (*(char*)&a1->unk24)
-            bnet_Optional_Reset_Checked4(&a1->unk20);
-        if (*(char*)&a1->unk18)
-            bnet_Optional_Reset_Checked8(&a1->unk10);
+        if (*(char*)&self->unk24)
+            bnet_Optional_Reset_Checked4(&self->unk20);
+        if (*(char*)&self->unk18)
+            bnet_Optional_Reset_Checked8(&self->unk10);
     } catch (...) {
         throw;
     }

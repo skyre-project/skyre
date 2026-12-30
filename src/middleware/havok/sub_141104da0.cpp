@@ -41,7 +41,7 @@ struct Frame {
 }
 
 struct Opaque_141104da0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_141104da0(Struct_141104da0_a1* display /* src: GUESS (medium) */, void* a2, Opaque_141104da0_a3* a3, const char* src /* src: GUESS (medium) */, int a5) {
+extern "C" void* sub_141104da0(Struct_141104da0_a1* display /* src: GUESS (medium) */, void* nodeRef /* src: GUESS (medium) */, Opaque_141104da0_a3* propName /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, int propFlag /* src: GUESS (medium) */) {
     Frame f;
     f.vt = hkbSetNodePropertyCommand_vftable;
     f.flags = 0x1ffff;
@@ -50,10 +50,10 @@ extern "C" void* sub_141104da0(Struct_141104da0_a1* display /* src: GUESS (mediu
     hkStringBuf_ctor_ad370((char*)&f.s, src);
     if (hkStringBuf_startsWith((char*)&f.s, DAT_141a97e90))
         hkStringBuf_chompStart((char*)&f.s, 2);
-    f.a2 = a2;
-    hkStringPtr_ctor_a77f0(&f.o1, a3);
+    f.a2 = nodeRef;
+    hkStringPtr_ctor_a77f0(&f.o1, propName);
     hkStringPtr_ctor_a77f0(&f.o2, f.s);
-    f.a5 = a5;
+    f.a5 = propFlag;
     f.s1 = 0;
     if (f.s2 >= 0)
         ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(f.s, (unsigned)(f.s2 & 0x3fffffff));

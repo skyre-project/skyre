@@ -1307,10 +1307,10 @@ void CombatManager::UpdateCombatMusic() {
         TESForm* found = BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (medium)
         if (found)
           recordPtr = (char*)found + 0x20;
-        void* v9b = recordPtr;  // src: GUESS (low) (copy of the record slot passed to dispatch)
+        void* stopMusicRecord = recordPtr;  // src: GUESS (low) (copy of the record slot passed to dispatch)
         int v10b = 1;  // src: GUESS (low) (second slot of the dispatch record)
         BSMusicManager* dispatchObj2 = (BSMusicManager*)DAT_1431A57A0;  // src: GUESS (medium)
-        ((void (*)(void*, void*, int))(*(BSMusicManager_vtbl**)(dispatchObj2))->ProcessEvent)(dispatchObj2, &v9b, 0);
+        ((void (*)(void*, void*, int))(*(BSMusicManager_vtbl**)(dispatchObj2))->ProcessEvent)(dispatchObj2, &stopMusicRecord, 0);
         return;
       }
     }

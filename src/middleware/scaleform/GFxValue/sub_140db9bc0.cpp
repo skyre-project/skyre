@@ -35,15 +35,16 @@ extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
 extern "C" void GASArrayObject_RemoveElements(char* self, int idx, int flag);  // 140d6d290
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140db9bc0(GASEnvironment* environment, GASEnvironment* pthis, GASObjectInterface* plistener) {
     if (pthis && plistener) {
         long long vftable = (long long)pthis->__vftable;
         long long globalContext = (int64_t)environment->StringContext_pContext;
-        unsigned int v16[10];
-        *(char*)v16 = 0;
+        unsigned int lookupBuffer[10];
+        *(char*)lookupBuffer = 0;
         if ((*(unsigned char (**)(long long*, char*, long long, unsigned int*, int))(vftable + 0x58))(
-                (long long*)pthis, (char*)&environment->StringContext_pContext, globalContext + 0x298, v16, 0)) {
-            Struct_140db9bc0_v8* listenerList = (Struct_140db9bc0_v8*)GASValue_ToObject((char*)v16, (long long*)environment);
+                (long long*)pthis, (char*)&environment->StringContext_pContext, globalContext + 0x298, lookupBuffer, 0)) {
+            Struct_140db9bc0_v8* listenerList = (Struct_140db9bc0_v8*)GASValue_ToObject((char*)lookupBuffer, (long long*)environment);
             Struct_140db9bc0_v8* object = listenerList;
             char result;
             unsigned int unk10;
@@ -55,9 +56,9 @@ extern "C" char sub_140db9bc0(GASEnvironment* environment, GASEnvironment* pthis
                     long long lastIndex = start;
                     if (start >= 0) {
                         for (;;) {
-                            char* v12 = (char*)((long long*)object->unk70)[lastIndex];
-                            if (v12) {
-                                if (GASValue_ToObjectInterface(v12, (long long)environment) == (long long)plistener)
+                            char* listenerEntry = (char*)((long long*)object->unk70)[lastIndex];
+                            if (listenerEntry) {
+                                if (GASValue_ToObjectInterface(listenerEntry, (long long)environment) == (long long)plistener)
                                     break;
                             }
                             --start;
@@ -84,10 +85,10 @@ extern "C" char sub_140db9bc0(GASEnvironment* environment, GASEnvironment* pthis
             }
             result = 0;
         LABEL_14:
-            GASValue_dtor((char*)v16);
+            GASValue_dtor((char*)lookupBuffer);
             return result;
         }
-        GASValue_dtor((char*)v16);
+        GASValue_dtor((char*)lookupBuffer);
         return 0;
     }
     return 0;

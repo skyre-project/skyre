@@ -194,11 +194,11 @@ extern "C" void sub_140ce80e0(char* a, __int64 aw2, __int64 aw3, __int64 aw4);
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* self, const char* text);  // 14125b430
 extern "C" int* sub_14125b580(int* self, char* text);
-extern "C" void BSPlatform_BSUserContent_Reset_75330(char* a1);  // 141275330
+extern "C" void BSPlatform_BSUserContent_Reset_75330(char* self);  // 141275330
 extern "C" void BSPlatform_ContentTable_SetEntry(void* a1, Rec* a2, void* a3, const char* src, Arr* array);  // 141277cd0
 extern "C" void CopyTrimmedText_7b1e0(char* Source, BSStr* result);  // 14127b1e0
 extern "C" unsigned int BSPlatform_GetPlatformFlag(uint64_t typeCode);  // 1412b4530
-extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, long long source);  // 1412ea760
+extern "C" void** BSTSmartPointer_assign_MakeShared(void** dest, long long source);  // 1412ea760
 
 namespace {
 struct Temp580 {

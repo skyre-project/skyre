@@ -153,9 +153,9 @@ extern "C" char vtbl_141a3fab0[];
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GStringLH_ctor_fd1b0(void* self);  // 140cfd1b0
 extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
-extern "C" void GArrayDataBase_Reserve_8_eb4f0(void** array, void* a2, unsigned long long newCapacity);  // 140deb4f0
+extern "C" void GArrayDataBase_Reserve_8_eb4f0(void** array, void* heapOwner, unsigned long long newCapacity);  // 140deb4f0
 extern "C" void* GFxMovieStats_ctor(void* self);  // 140e57e60
-extern "C" void GFxAmpMovieFunctionTreeStats_Read(void* a1, void* a2, unsigned int a3);  // 140e5cd10
+extern "C" void GFxAmpMovieFunctionTreeStats_Read(void* a1, void* stream, unsigned int a3);  // 140e5cd10
 extern "C" void sub_140e5d1d0(void* a1, void* a2, unsigned int a3);
 extern "C" void Node_Load(void* record, void* reader, unsigned int version);  // 140e5d570
 extern "C" void GFxAmpMovieSourceLineStats_Read(void* a1, void* a2, unsigned int a3);  // 140e5da80
@@ -499,9 +499,9 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                 if (nameLength) {
                     uint64_t cnt = nameLength;
                     do {
-                        int8_t v151;
-                        ReadVal(text, v151);
-                        GString_AppendChar((unsigned long long*)&elem->unk18, (unsigned int)(int)v151);
+                        int8_t nameChar;
+                        ReadVal(text, nameChar);
+                        GString_AppendChar((unsigned long long*)&elem->unk18, (unsigned int)(int)nameChar);
                         --cnt;
                     } while (cnt);
                 }

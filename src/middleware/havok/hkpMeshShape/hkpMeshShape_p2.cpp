@@ -31,7 +31,7 @@ struct Obj {
 }
 extern "C" void* DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);
-extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
+extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);
 
 // sub_140c55ff0  name: hkpMeshShape::InitWeldingInfo  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xb of hkpShapeCollection; the name our header has for it from CommonLib; LE: initWeldingInfo)
 // sub_140c55ff0: sets mode byte at +0x68 and either frees or resizes the uint16_t hkArray at +0x58

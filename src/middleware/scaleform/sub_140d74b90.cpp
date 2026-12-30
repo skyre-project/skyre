@@ -25,24 +25,25 @@ extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 extern "C" void GWaitCondition_Notify(char* self);  // 140e14680
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140d74b90(GSemaphore* self /* src: GUESS (medium) */) {
     GMutex_Lock((char*)&self->unk28);
     if (self->unk24 > 0)
         --self->unk24;
     GWaitCondition_Notify((char*)&self->unk50);
     volatile LONG* unk10 = (volatile LONG*)self->unk10;
-    char* v3 = 0;
+    char* handlerOwner = 0;
     volatile LONG* object = 0;
     volatile LONG* curUnk10 = 0;
     if (unk10) {
-        v3 = (char*)self->unk10;
+        handlerOwner = (char*)self->unk10;
         _InterlockedExchangeAdd(unk10, 1);
         object = unk10;
         curUnk10 = unk10;
     }
     GMutex_Unlock((char*)&self->unk28);
     if (curUnk10)
-        GWaitable_HandlerArray_CallWaitHandlers(v3);
+        GWaitable_HandlerArray_CallWaitHandlers(handlerOwner);
     unsigned int unk24 = self->unk24;
     if (object && _InterlockedExchangeAdd(object, -1) == 1) {
         ((void (*)(void*))GLock_dtor)(((Struct_140d74b90_v7*)object)->unk20);

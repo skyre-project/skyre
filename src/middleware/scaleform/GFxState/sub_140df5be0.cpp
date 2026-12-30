@@ -11,7 +11,7 @@ struct Struct_140df5be0_tbl {
 };
 static_assert(sizeof(Struct_140df5be0_tbl) == 0x18, "Struct_140df5be0_tbl layout");
 }
-extern "C" char* sub_140df5be0(GFxLoaderImpl__GFxStateBag* a1) {
-    Struct_140df5be0_tbl* tbl = (Struct_140df5be0_tbl*)a1->unk18;
+extern "C" char* sub_140df5be0(GFxLoaderImpl__GFxStateBag* self /* src: GUESS (high) */) {
+    Struct_140df5be0_tbl* tbl = (Struct_140df5be0_tbl*)self->unk18;
     return tbl ? (char*)&tbl->unk10 : 0;
 }

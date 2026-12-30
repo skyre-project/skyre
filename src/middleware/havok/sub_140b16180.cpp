@@ -99,12 +99,12 @@ __forceinline void cleanup_arr(ArrData& arr) {
 }
 }  // namespace
 
-extern "C" char sub_140b16180(hkbKeyframeBonesModifier* a1, unsigned long long* a2) {
+extern "C" char sub_140b16180(hkbKeyframeBonesModifier* modifier /* src: GUESS (medium) */, unsigned long long* errorOut /* src: GUESS (medium) */) {
     int count = 0;
-    if (a1->variableBindingSet == nullptr) {
-        count = a1->keyframeInfo.size;
+    if (modifier->variableBindingSet == nullptr) {
+        count = modifier->keyframeInfo.size;
     }
-    hkbBoneIndexArray* sub = a1->keyframedBonesList;
+    hkbBoneIndexArray* sub = modifier->keyframedBonesList;
     if (sub && sub->variableBindingSet == nullptr) {
         count += sub->boneIndices.size;
     }
@@ -132,14 +132,14 @@ extern "C" char sub_140b16180(hkbKeyframeBonesModifier* a1, unsigned long long* 
     arr.initialStorage = cur;
 
     int curSize;
-    if (a1->variableBindingSet != nullptr || a1->keyframeInfo.size <= 0) {
+    if (modifier->variableBindingSet != nullptr || modifier->keyframeInfo.size <= 0) {
         curSize = arr.size;
     } else {
         int i = 0;
         curSize = arr.size;
         int64_t off = 0;
         do {
-            char* base = (char*)a1->keyframeInfo.data;
+            char* base = (char*)modifier->keyframeInfo.data;
             if (curSize == (arr.capacityAndFlags & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &arr, 2);
                 curSize = arr.size;
@@ -149,10 +149,10 @@ extern "C" char sub_140b16180(hkbKeyframeBonesModifier* a1, unsigned long long* 
             off += 0x30;
             curSize = arr.size + 1;
             arr.size = curSize;
-        } while (i < a1->keyframeInfo.size);
+        } while (i < modifier->keyframeInfo.size);
     }
 
-    hkbBoneIndexArray* sub2 = a1->keyframedBonesList;
+    hkbBoneIndexArray* sub2 = modifier->keyframedBonesList;
     if (sub2 && sub2->variableBindingSet == nullptr) {
         int i = 0;
         if (sub2->boneIndices.size > 0) {
@@ -167,7 +167,7 @@ extern "C" char sub_140b16180(hkbKeyframeBonesModifier* a1, unsigned long long* 
                 arr.data[curSize] = *(int16_t*)(base + off);
                 off += 2;
                 curSize = arr.size + 1;
-                sub2 = a1->keyframedBonesList;
+                sub2 = modifier->keyframedBonesList;
                 arr.size = curSize;
             } while (i < sub2->boneIndices.size);
         }
@@ -211,7 +211,7 @@ extern "C" char sub_140b16180(hkbKeyframeBonesModifier* a1, unsigned long long* 
                 return 1;
             }
         }
-        hkStringPtr_ctor_a77f0(a2, (unsigned long long)errMsg, -1);
+        hkStringPtr_ctor_a77f0(errorOut, (unsigned long long)errMsg, -1);
         cleanup_map(map);
         cleanup_arr(arr);
         return 0;

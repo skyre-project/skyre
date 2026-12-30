@@ -34,14 +34,14 @@ struct BnetGuard {
 };
 }
 
-extern "C" bool sub_140573820(Struct_140573820_a1* menu /* src: GUESS (medium) */, int a2) {
+extern "C" bool sub_140573820(Struct_140573820_a1* menu /* src: GUESS (medium) */, int errorCode /* src: GUESS (high) */) {
     BnetGuard g;
     g.rec.a = 0;
     g.rec.b = 4;
     g.rec.c = "BNET_UNKNOWN_ERROR";
-    menu->unk120 = a2;
-    bool result = a2 == 0;
-    if (a2) {
+    menu->unk120 = errorCode;
+    bool result = errorCode == 0;
+    if (errorCode) {
         GFxValue_ObjectInterface_Invoke((void**)menu->unk68, (char*)menu->unk78, 0,
                                         "ShowLoginScreen_AfterFailure", (char*)&g.rec, 1,
                                         (menu->unk70 & 0x8F) == 8);

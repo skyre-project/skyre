@@ -39,7 +39,7 @@ extern "C" void GFxValue_ctor_75550(void*);  // 140575550
 extern "C" void GFxValue_Release(void*);  // 140575960
 extern "C" bgs__saveload__Request* BGSSaveLoadRequest_ctor(bgs__saveload__Request* self, int flags, int id);  // 140632b30
 extern "C" void BGSSaveLoadManager_QueueRequest(BGSSaveLoadManager* global, void* pp);  // 1406259e0
-extern "C" void MainMenu_FillCharacterList(char* self, Struct_14098f170* a3);  // 14098f600
+extern "C" void MainMenu_FillCharacterList(char* self, Struct_14098f170* source);  // 14098f600
 extern "C" void UISaveLoadManager_RequestSaveList(UISaveLoadManager* self, void* movieObject, int flag);  // 14098f910
 extern "C" void UISaveLoadManager_PopulateEntryList(UISaveLoadManager* self, Struct_14098f170* movieObject);  // 14098fb90
 struct BSScaleformExternalTexture;

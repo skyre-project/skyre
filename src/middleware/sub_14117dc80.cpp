@@ -21,8 +21,8 @@ struct Struct_14117dc80_a1 {
 static_assert(sizeof(Struct_14117dc80_a1) == 0xD0, "Struct_14117dc80_a1 layout");
 }
 
-extern "C" void sub_14117dc80(Struct_14117dc80_a1* a1, __int64 a2) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&a1->unk98);
-    a1->pEngine->unk748 = a2;
-    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unk98);
+extern "C" void sub_14117dc80(Struct_14117dc80_a1* heap /* src: GUESS (low) */, __int64 engineSetting /* src: GUESS (low) */) {
+    EnterCriticalSection((LPCRITICAL_SECTION)&heap->unk98);
+    heap->pEngine->unk748 = engineSetting;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&heap->unk98);
 }

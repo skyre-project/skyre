@@ -27,7 +27,7 @@ extern "C" char DAT_141a23588[];
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long*);  // 140d0df40
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 
 namespace {
 struct RefTmp {

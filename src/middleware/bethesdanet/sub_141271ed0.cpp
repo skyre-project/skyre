@@ -9,13 +9,13 @@ extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 14
 extern "C" unsigned int DAT_1420d5024;
 extern "C" char DAT_141acd380[];
 // FixedString warning dispatch (bnet fixed-string asserts)
-extern "C" void sub_141271ed0(void*, bool a2, const char* a3) {
-    if (a2)
+extern "C" void sub_141271ed0(void*, bool condition /* src: GUESS (medium) */, const char* message /* src: GUESS (medium) */) {
+    if (condition)
         return;
     if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3))
         return;
     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
-        bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", a3);
+        bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", message);
     if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
-        bnet_ReportLog_bdk_memory((void*)3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", a3);
+        bnet_ReportLog_bdk_memory((void*)3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", message);
 }

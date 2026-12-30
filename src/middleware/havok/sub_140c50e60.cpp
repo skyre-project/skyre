@@ -41,26 +41,26 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(void* self, const char* str);  // 140aaf000
-extern "C" void* hkOstream_write_af170(void* a1, float f);  // 140aaf170
+extern "C" void* hkOstream_write_af170(void* ostream, float f);  // 140aaf170
 extern "C" void hkaDefaultAnimatedReferenceFrame_extractMotion(const ExtractionInfo* info, const QsTransform* transform, __m128* prevOut, __m128* out);  // 140c51bc0
 extern "C" void hkaDefaultAnimatedReferenceFrame_sample(QsTransform* out, float time, const __m128* transforms, int numTransforms, float duration);  // 140c51d50
 
-extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedReferenceFrame* a1, const ExtractionInfo* options /* src: GUESS (medium) */) {
+extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedReferenceFrame* frame /* src: GUESS (medium) */, const ExtractionInfo* options /* src: GUESS (medium) */) {
     int i = 0;
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1FFFF;
-    (*(void**)a1) = vtbl_141a0c048;
-    a1->referenceFrameSamples.data = nullptr;
-    a1->referenceFrameSamples.size = 0;
-    a1->referenceFrameSamples.capacityAndFlags = 0x80000000u;
+    *(unsigned int*)&frame->memSizeAndFlags = 0x1FFFF;
+    (*(void**)frame) = vtbl_141a0c048;
+    frame->referenceFrameSamples.data = nullptr;
+    frame->referenceFrameSamples.size = 0;
+    frame->referenceFrameSamples.capacityAndFlags = 0x80000000u;
 
     int numSamples = options->numSamples;
     if (numSamples == -1)
         numSamples = options->numReferenceFrameTransforms;
 
-    (*(__m128*)&a1->up.x) = options->up;
-    (*(__m128*)&a1->forward.x) = options->forward;
+    (*(__m128*)&frame->up.x) = options->up;
+    (*(__m128*)&frame->forward.x) = options->forward;
     float duration = options->duration;
-    a1->duration = duration;
+    frame->duration = duration;
 
     const __m128* transforms = options->referenceFrameTransforms;
     __m128 firstTrans = transforms[0];
@@ -121,14 +121,14 @@ extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedRef
         }
     }
 
-    int cap = a1->referenceFrameSamples.capacityAndFlags & 0x3FFFFFFF;
+    int cap = frame->referenceFrameSamples.capacityAndFlags & 0x3FFFFFFF;
     if (cap < numSamples) {
         int newCap = cap * 2;
         if (numSamples >= newCap)
             newCap = numSamples;
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->referenceFrameSamples, newCap, 0x10);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&frame->referenceFrameSamples, newCap, 0x10);
     }
-    a1->referenceFrameSamples.size = numSamples;
+    frame->referenceFrameSamples.size = numSamples;
 
     intptr_t count = numSamples;
     if (count > 0) {
@@ -168,7 +168,7 @@ extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedRef
             hkaDefaultAnimatedReferenceFrame_extractMotion(options, &relTransform, &prevVec, (__m128*)ostream);
             __m128 res = *(__m128*)ostream;
             ++i;
-            char* dataPtr = (char*)a1->referenceFrameSamples.data;
+            char* dataPtr = (char*)frame->referenceFrameSamples.data;
             prevVec = res;
             *(__m128*)(dataPtr + offset) = res;
             offset += 0x10;
@@ -176,5 +176,5 @@ extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedRef
         } while (count != 0);
     }
 
-    return a1;
+    return frame;
 }

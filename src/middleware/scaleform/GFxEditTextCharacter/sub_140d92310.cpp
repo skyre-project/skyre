@@ -121,23 +121,24 @@ struct U {
 typedef long long (*VFn0)(void*);
 typedef long long (*AllocFn)(void* heap, char* owner, unsigned size, int* tag);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS (medium) */,
                                    GFxTextFormat* effectRec /* src: GUESS (medium) */,
                                    unsigned short* paramRec /* src: GUESS (medium) */) {
-    alignas(8) unsigned char v30_ff[0x10];  // frame_fix: retail frame object v30 (v30), class 20
+    alignas(8) unsigned char v30_ff[0x10];  // frame_fix: retail frame object resource (resource), class 20
     typedef void** v30_ff_t;
-    v30_ff_t& v30 = *reinterpret_cast<v30_ff_t*>(v30_ff + 0x0);
+    v30_ff_t& resource = *reinterpret_cast<v30_ff_t*>(v30_ff + 0x0);
     GFxTextFormat_InitByDefaultValues(effectRec);
     GFxTextParagraphFormat_InitByDefaultValues(paramRec);
     Struct_140d92310_fontDef* fontDef = (Struct_140d92310_fontDef*)textField->unk110;  // src: GUESS (medium)
     if (fontDef->unk30) {
-        GFxResourceBinding_GetResourceData((long long)textField->unk120, &v30, (long long)&fontDef->unk20);
-        if (v30) {
-            if (((*(VFn0*)((char*)*v30 + 0x10))(v30) & 0xFF00) == 0x200) {
-                Struct_140d4fb80* fontRes = (Struct_140d4fb80*)v30;  // src: GUESS (medium)
-                if (!v30)
+        GFxResourceBinding_GetResourceData((long long)textField->unk120, &resource, (long long)&fontDef->unk20);
+        if (resource) {
+            if (((*(VFn0*)((char*)*resource + 0x10))(resource) & 0xFF00) == 0x200) {
+                Struct_140d4fb80* fontRes = (Struct_140d4fb80*)resource;  // src: GUESS (medium)
+                if (!resource)
                     goto LABEL_21;
-                void* fontObj = v30[3];
+                void* fontObj = resource[3];
                 long long fontHandle = (*(VFn0*)(*(char**)fontObj + 0x78))(fontObj);  // src: GUESS (low)
                 GFxTextFormat_SetFontName(effectRec, fontHandle, -1ll);
                 if (*(char*)&((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk70 >= 0) {
@@ -194,8 +195,8 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                 RefCountImpl_Release(logMsgMissing);
             }
         }
-        if (v30)
-            GFxResource_Release_07fb0((long long)v30);
+        if (resource)
+            GFxResource_Release_07fb0((long long)resource);
     }
 LABEL_21:
     unsigned short fontSize = 0xFFFF;  // src: GUESS (medium)

@@ -100,7 +100,7 @@ extern "C" void sub_141447230(Struct_141447230_a1* self /* src: GUESS (medium) *
     Pair pair;
     Pair itemHolder;
     Req O;
-    unsigned long long v14;
+    unsigned long long networkHandle;
 
     if (((char*)self)[0x72])
         return;
@@ -123,7 +123,7 @@ extern "C" void sub_141447230(Struct_141447230_a1* self /* src: GUESS (medium) *
         if (itemHolder.fn)
             itemHolder.fn(itemHolder.a);
     } else {
-        v14 = (unsigned long long)network;
+        networkHandle = (unsigned long long)network;
         unsigned long long unk1050 = self->unk1050;
         unsigned long long unk1038 = self->unk1038;
         if (unk1038 == self->unk1040)
@@ -132,15 +132,15 @@ extern "C" void sub_141447230(Struct_141447230_a1* self /* src: GUESS (medium) *
         if (unk78 == self->unk80)
             unk78 = (char*)&self->unk98;
         char* obj18 = (char*)&self->unk18;
-        long long v10 = (*(long long (**)(char*))(*(char**)obj18 + 0x10))(obj18);
-        HttpResponse_ctor(O.raw, v10, unk78, unk1038, unk1050, &v14);
+        long long transport = (*(long long (**)(char*))(*(char**)obj18 + 0x10))(obj18);
+        HttpResponse_ctor(O.raw, transport, unk78, unk1038, unk1050, &networkHandle);
         tr = self->unk40;
         bnet_HttpResponse_Log(O.raw, &tr->unk21BC8, &tr->unk21DB0);
         if (sub_1413e2380(O.raw))
             bnet_LogNetworkError(O.raw, self->unk40);
         tr = self->unk40;
-        void** v11 = (*(void** (**)(char*, Pair*, char*))(*(char**)tr + 0x18))((char*)tr, &pair, O.raw);
-        sub_141446cc0((char*)self, v11);
+        void** responseItem = (*(void** (**)(char*, Pair*, char*))(*(char**)tr + 0x18))((char*)tr, &pair, O.raw);
+        sub_141446cc0((char*)self, responseItem);
         if (pair.fn)
             pair.fn(pair.a);
         bnet_JsonNode_ClearChildren(O.raw + 0x1E00);

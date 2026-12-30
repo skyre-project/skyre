@@ -29,31 +29,32 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GArrayDataBase_Reserve_8_8f4b0(void*, void*, unsigned long long);  // 14118f4b0
 
 // Enter critical section at +0x7b0, release/reset owned slot at +0x798, leave section.
-extern "C" void sub_14118eaf0(Struct_14118eaf0_a1* a1) {
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&a1->unk7B0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14118eaf0(Struct_14118eaf0_a1* renderer /* src: GUESS (low) */) {
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&renderer->unk7B0;
     EnterCriticalSection(cs);
     unsigned int i = 0;
-    if (a1->unk7A0) {
+    if (renderer->unk7A0) {
         do {
-            void* o = ((void**)a1->unk798)[i];
+            void* o = ((void**)renderer->unk798)[i];
             (*(void (**)(void*))(*(char**)o + 0x10))(o);
             i++;
-        } while ((unsigned long long)i < a1->unk7A0);
+        } while ((unsigned long long)i < renderer->unk7A0);
     }
-    Struct_14118eaf0_v6* v6 = (Struct_14118eaf0_v6*)&a1->unk798;
-    unsigned long long v7 = v6->unk10;
-    if (v6->unk08) {
-        if ((v7 & 0xFFFFFFFFFFFFFFFEULL) != 0) {
-            if (v6->unk00) {
+    Struct_14118eaf0_v6* slotVec = (Struct_14118eaf0_v6*)&renderer->unk798;
+    unsigned long long tagBits = slotVec->unk10;
+    if (slotVec->unk08) {
+        if ((tagBits & 0xFFFFFFFFFFFFFFFEULL) != 0) {
+            if (slotVec->unk00) {
                 GMemoryHeap* g = GMemory_pGlobalHeap;
-                g->vtbl->Free(g, (void*)(v6->unk00));
-                v6->unk00 = 0;
+                g->vtbl->Free(g, (void*)(slotVec->unk00));
+                slotVec->unk00 = 0;
             }
-            v6->unk10 = 0;
+            slotVec->unk10 = 0;
         }
-    } else if (!v7) {
-        GArrayDataBase_Reserve_8_8f4b0(v6, v6, 0);
+    } else if (!tagBits) {
+        GArrayDataBase_Reserve_8_8f4b0(slotVec, slotVec, 0);
     }
-    v6->unk08 = 0;
+    slotVec->unk08 = 0;
     LeaveCriticalSection(cs);
 }

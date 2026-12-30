@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_1413c0130_p) == 0x70, "Struct_1413c0130_p layout");
 
 extern "C" void* crt_memset(void* dst, int c, size_t n);  // 1415a97f8
 
-extern "C" void* sub_1413c0130(void* a1) {
-    Struct_1413c0130_p* p = (Struct_1413c0130_p*)a1;
+extern "C" void* sub_1413c0130(void* self /* src: GUESS (medium) */) {
+    Struct_1413c0130_p* p = (Struct_1413c0130_p*)self;
     crt_memset(&p->unk21, 0, 0x87);
     p->unk00 = 0;
     p->unk08 = 0;
@@ -41,5 +41,5 @@ extern "C" void* sub_1413c0130(void* a1) {
     p->unk68 = 0;
     _ReadWriteBarrier();
     p->unk50 = p->unk48;
-    return a1;
+    return self;
 }

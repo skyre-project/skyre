@@ -49,19 +49,19 @@ struct CsHold {
 };
 }
 
-extern "C" void** sub_141467130(void** a1, void** out /* src: GUESS (medium) */) {
-    if (!a1[1]) {
+extern "C" void** sub_141467130(void** handle /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+    if (!handle[1]) {
         out[0] = 0;
         out[1] = 0;
         return out;
     }
-    Struct_141467130_v4* outerState = (Struct_141467130_v4*)a1[1];
+    Struct_141467130_v4* outerState = (Struct_141467130_v4*)handle[1];
     CsHold outer((char*)&outerState->unk10);
-    Struct_141467130_v6* innerState = (Struct_141467130_v6*)a1[1];
+    Struct_141467130_v6* innerState = (Struct_141467130_v6*)handle[1];
     void* sharedObject = 0;
     if (innerState) {
         cs_enter(&innerState->unk10);
-        sharedObject = a1[0];
+        sharedObject = handle[0];
         cs_leave(&innerState->unk10);
     }
     if (!sharedObject) {
@@ -69,8 +69,8 @@ extern "C" void** sub_141467130(void** a1, void** out /* src: GUESS (medium) */)
         out[1] = 0;
         return out;
     }
-    Struct_141467130_v8* objectState = (Struct_141467130_v8*)((void**)a1[0])[3];
-    out[0] = a1[0];
+    Struct_141467130_v8* objectState = (Struct_141467130_v8*)((void**)handle[0])[3];
+    out[0] = handle[0];
     out[1] = objectState;
     if (objectState)
         cs_enter(&objectState->unk10);

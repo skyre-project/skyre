@@ -8,10 +8,11 @@ struct Opaque_140d0be40_v2;
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d0be40(GASValueGuard* self) {
-    Opaque_140d0be40_v2* v2 = (Opaque_140d0be40_v2*)(self->pChar);
-    if (v2)
-        GRefCountNTSImpl_Release(v2);
+    Opaque_140d0be40_v2* charHandle = (Opaque_140d0be40_v2*)(self->pChar);
+    if (charHandle)
+        GRefCountNTSImpl_Release(charHandle);
     if ((unsigned char)self->Value_T >= 5)
         return GASValue_DropRefs((unsigned char*)&self->Value_T);
 }

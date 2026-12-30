@@ -2,11 +2,11 @@
 // sub_141346a10: if (*flag) { result = WSACleanup(); *flag = 0; } return result;
 extern "C" __declspec(dllimport) int WSACleanup(void);
 
-extern "C" int sub_141346a10(char* a1) {
+extern "C" int sub_141346a10(char* wsaInitialized /* src: GUESS (medium) */) {
     int result;
-    if (*a1) {
+    if (*wsaInitialized) {
         result = WSACleanup();
-        *a1 = 0;
+        *wsaInitialized = 0;
     }
     return result;
 }

@@ -15,24 +15,24 @@ typedef void (*Fn1a8)(void*, void*, int, float, bool);
 inline void** Vt(void* o) { return *(void***)o; }
 }
 
-extern "C" void sub_1411890d0(GVClass_141ab7768* self /* src: GUESS (medium) */, int a2) {
+extern "C" void sub_1411890d0(GVClass_141ab7768* self /* src: GUESS (medium) */, int clearMode /* src: GUESS (medium) */) {
     if (!self->unkC0) return;
     __m128 clearColor = *(const __m128*)kVec4_1;
     self->unk4A0 = 1;
     (*(Fn118*)((char*)Vt(Ob((char*)self)) + 0x118))(Ob((char*)self), self->unk410, &clearColor, -1);
     void* unk470;
-    if (a2 == 0) {
+    if (clearMode == 0) {
         (*(Fn1a8*)((char*)Vt(Ob((char*)self)) + 0x1A8))(Ob((char*)self), self->unkE0, 2, 0.0f, false);
         (*(Fn120*)((char*)Vt(Ob((char*)self)) + 0x120))(Ob((char*)self), self->unk470, 1);
         unk470 = self->unk470;
         self->unk4A4 = 1;
         self->unk4A8 = unk470;
-    } else if (a2 == 1) {
+    } else if (clearMode == 1) {
         (*(Fn120*)((char*)Vt(Ob((char*)self)) + 0x120))(Ob((char*)self), self->unk478, self->unk4A4);
         unk470 = self->unk478;
         ++self->unk4A4;
         self->unk4A8 = unk470;
-    } else if (a2 == 2) {
+    } else if (clearMode == 2) {
         (*(Fn120*)((char*)Vt(Ob((char*)self)) + 0x120))(Ob((char*)self), self->unk480, self->unk4A4);
         unk470 = self->unk480;
         --self->unk4A4;

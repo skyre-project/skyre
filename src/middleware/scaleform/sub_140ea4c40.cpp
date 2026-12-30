@@ -35,19 +35,19 @@ static_assert(sizeof(Struct_140ea4c40_a1) == 0x130, "Struct_140ea4c40_a1 layout"
 extern "C" int pad_UpdateGyroBias(void* p, unsigned short a, unsigned short b, unsigned short c, void* out, void* out2);  // 140eac180
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140ea4c40(Struct_140ea4c40_a1* object /* src: GUESS (low) */, Struct_140ea3ae0* dataOut /* src: GUESS (medium) */, Struct_140ea4c40* a3) {
+extern "C" long long sub_140ea4c40(Struct_140ea4c40_a1* object /* src: GUESS (low) */, Struct_140ea3ae0* dataOut /* src: GUESS (medium) */, Struct_140ea4c40* inputReport /* src: GUESS (low) */) {
     unsigned int unk128 = object->unk128;
     float newBias[4];
     unsigned char buffer[16];
     if ((object->unk48 & 1) != 0 && unk128 >= 0xA &&
-        pad_UpdateGyroBias(&object->unk84, a3->unk1A, a3->unk1C,
-                           a3->unk1E, newBias, buffer)) {
+        pad_UpdateGyroBias(&object->unk84, inputReport->unk1A, inputReport->unk1C,
+                           inputReport->unk1E, newBias, buffer)) {
         object->unk50 = newBias[0];
         object->unk58 = newBias[2];
         object->unk54 = newBias[1];
     }
-    dataOut->unk50 = a3->unk16;
-    dataOut->unk6C = a3->unk18;
+    dataOut->unk50 = inputReport->unk16;
+    dataOut->unk6C = inputReport->unk18;
     long long result;
     if (unk128 < 0xA) {
         result = 0;
@@ -61,18 +61,18 @@ extern "C" long long sub_140ea4c40(Struct_140ea4c40_a1* object /* src: GUESS (lo
         dataOut->unk78 = 0;
         dataOut->unk7C = 0x3F800000;
     } else {
-        float v8 = (float)((float)(short)a3->unk24 - object->unk70) * object->unk7C;
-        float v9 = (float)((float)(short)a3->unk1A - object->unk50) * object->unk5C;
-        result = (long long)(short)a3->unk20;
-        float v11 = (float)((float)(short)a3->unk1C - object->unk54) * object->unk60;
-        float v12 = (float)((float)(short)a3->unk1E - object->unk58) * object->unk64;
-        float v13 = (float)((float)(int)result - object->unk68) * object->unk74;
-        dataOut->unk64 = (float)((float)(short)a3->unk22 - object->unk6C) * object->unk78;
-        dataOut->unk68 = v8;
-        dataOut->unk60 = v13;
-        dataOut->unk54 = v9;
-        dataOut->unk58 = v11;
-        dataOut->unk5C = v12;
+        float deltaTilt = (float)((float)(short)inputReport->unk24 - object->unk70) * object->unk7C;
+        float deltaRoll = (float)((float)(short)inputReport->unk1A - object->unk50) * object->unk5C;
+        result = (long long)(short)inputReport->unk20;
+        float deltaYaw = (float)((float)(short)inputReport->unk1C - object->unk54) * object->unk60;
+        float deltaPitch = (float)((float)(short)inputReport->unk1E - object->unk58) * object->unk64;
+        float deltaSpin = (float)((float)(int)result - object->unk68) * object->unk74;
+        dataOut->unk64 = (float)((float)(short)inputReport->unk22 - object->unk6C) * object->unk78;
+        dataOut->unk68 = deltaTilt;
+        dataOut->unk60 = deltaSpin;
+        dataOut->unk54 = deltaRoll;
+        dataOut->unk58 = deltaYaw;
+        dataOut->unk5C = deltaPitch;
     }
     if (unk128 < 0xA)
         ++object->unk128;

@@ -20,9 +20,9 @@ struct Struct_1413907e0_a1 {
 };
 static_assert(sizeof(Struct_1413907e0_a1) == 0x10, "Struct_1413907e0_a1 layout");
 }
-// sub_1413907e0: release a refcounted control block at a1+8 (use count +8, weak count +0xC, dtor vslot 0, delete vslot 1).
-extern "C" __int64 sub_1413907e0(Struct_1413907e0_a1* a1) {
-    volatile Struct_1413907e0_rb* rb = (Struct_1413907e0_rb*)a1->unk08;
+// sub_1413907e0: release a refcounted control block at ownedSlot+8 (use count +8, weak count +0xC, dtor vslot 0, delete vslot 1).
+extern "C" __int64 sub_1413907e0(Struct_1413907e0_a1* ownedSlot /* src: GUESS (medium) */) {
+    volatile Struct_1413907e0_rb* rb = (Struct_1413907e0_rb*)ownedSlot->unk08;
     __int64 result = 0;
     if (rb) {
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&rb->unk08, -1);

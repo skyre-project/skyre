@@ -21,7 +21,7 @@ extern "C" long long BGSFootIkRaycastInterfaceDB_ctor_4a6e0();  // 14054a6e0
 extern "C" BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGeneratorHolderSingleton_ctor(void* self);  // 14054c7e0
 extern "C" char* sub_14054f690(void* self);
 extern "C" BSLimbIKModifierUtility* BSLimbIKModifierUtility_ctor(void* self);  // 140552760
-extern "C" void hkbRagdollDriver_setPhysicsToAnimationScale(float a1);  // 140ac8fe0
+extern "C" void hkbRagdollDriver_setPhysicsToAnimationScale(float scale);  // 140ac8fe0
 extern "C" void BSTSingletonSDM_DeferredUpdate_Create();  // 140bc1950
 extern "C" void EmptyFunction_de4c0();  // 140bde4c0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90

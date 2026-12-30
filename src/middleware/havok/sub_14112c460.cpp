@@ -43,13 +43,14 @@ extern "C" void EmptyFunction_2b210();  // 14112b210
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14112c460(hkpMoppDefaultAssembler* assembler /* src: GUESS (medium) */, Struct_14112c460_rec* node /* src: GUESS (low) */) {
     hkpMoppDefaultAssembler* self = assembler;
     Struct_14112c460_rec* rec = node;
     int unk14 = ((Struct_14112c460_unk20*)self->unk20)->unk14;
     hkpMoppDefaultAssembler_addJumpChunk(assembler, rec->unk44);
-    int v5 = ((Struct_14112c460_unk20*)self->unk20)->unk14;
-    rec->unk60 = v5;
+    int posAfter = ((Struct_14112c460_unk20*)self->unk20)->unk14;
+    rec->unk60 = posAfter;
     rec->unk3C = 1;
     Struct_14112c460_v6* unk20 = (Struct_14112c460_v6*)self->unk20;
     if (unk20->unk28 == (unk20->unk2C & 0x3fffffff))
@@ -58,7 +59,7 @@ extern "C" unsigned int sub_14112c460(hkpMoppDefaultAssembler* assembler /* src:
     int* nodeAddress = (int*)(&((unsigned long long*)unk20->unk20)[unk28]);
     unk20->unk28 = (int)unk28 + 1;
     nodeAddress[1] = rec->unk44;
-    nodeAddress[0] = v5;
+    nodeAddress[0] = posAfter;
     EmptyFunction_2b210();
-    return v5 - unk14;
+    return posAfter - unk14;
 }

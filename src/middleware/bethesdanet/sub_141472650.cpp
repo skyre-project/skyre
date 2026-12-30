@@ -6,14 +6,14 @@
 extern "C" __declspec(noreturn) void std_vector_Xlen_723c0();
 extern "C" long long std_vector_Reallocate_72300(long long* self, long long capacity);  // 141472300
 
-extern "C" unsigned long long sub_141472650(long long* object /* src: GUESS (low) */, unsigned long long a2) {
+extern "C" unsigned long long sub_141472650(long long* object /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (medium) */) {
     long long capacityBytes = object[2] - object[0];
     long long q = capacityBytes / 0x948;
     unsigned long long sign = (unsigned long long)q >> 63;
-    if (a2 > (unsigned long long)(q + (long long)sign)) {
-        if (a2 > 0x1B951E2B18FF23ULL)
+    if (capacity > (unsigned long long)(q + (long long)sign)) {
+        if (capacity > 0x1B951E2B18FF23ULL)
             std_vector_Xlen_723c0();
-        return (unsigned long long)std_vector_Reallocate_72300(object, (long long)a2);
+        return (unsigned long long)std_vector_Reallocate_72300(object, (long long)capacity);
     }
     return sign;
 }

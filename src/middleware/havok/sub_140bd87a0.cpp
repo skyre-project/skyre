@@ -27,8 +27,8 @@ struct ResetGuard {
 };
 }
 
-extern "C" __int64 sub_140bd87a0(clib::hkArray* a1) {
-    clib::hkArray* p = a1;
+extern "C" __int64 sub_140bd87a0(clib::hkArray* self /* src: GUESS (high) */) {
+    clib::hkArray* p = self;
     p->size = 0;
     ResetGuard g = {(char*)p};
     int v = p->capacityAndFlags;

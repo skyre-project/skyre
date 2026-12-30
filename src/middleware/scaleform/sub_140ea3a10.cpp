@@ -18,12 +18,13 @@ extern "C" unsigned int libpadGiantLock();  // 140ea4a00
 extern "C" void* getDeviceByDeviceId(unsigned int id);  // 140ea4790
 extern "C" void scePad_QueueOutputReport(unsigned int, void*, unsigned int, void*);  // 140ea67c0
 extern "C" void libpadGiantUnlock();  // 140ea4a30
-extern "C" __int64 sub_140ea3a10(__int64 a1, __int64 a2, unsigned int a3);
+extern "C" __int64 sub_140ea3a10(__int64 a1, __int64 a2, unsigned int deviceId);
 
-extern "C" __int64 sub_140ea3a10(s64 unusedArg /* src: GUESS (low) */, s64 a2, unsigned int a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140ea3a10(s64 unusedArg /* src: GUESS (low) */, s64 a2, unsigned int deviceId /* src: GUESS (medium) */) {
     unsigned int result = libpadGiantLock();
     if (result == 0) {
-        Struct_140ea3a10* activeEntry = (Struct_140ea3a10*)getDeviceByDeviceId(a3);
+        Struct_140ea3a10* activeEntry = (Struct_140ea3a10*)getDeviceByDeviceId(deviceId);
         if (activeEntry) {
             Struct_140ea3a10_v6* unk2390 = (Struct_140ea3a10_v6*)activeEntry->unk2390;
             if (unk2390) {
@@ -39,9 +40,9 @@ extern "C" __int64 sub_140ea3a10(s64 unusedArg /* src: GUESS (low) */, s64 a2, u
             } else {
                 activeEntry->unk2390 = 0;
             }
-            Struct_140ea3a10_v6* v8 = (Struct_140ea3a10_v6*)activeEntry->unk2390;
-            if (v8)
-                scePad_QueueOutputReport(activeEntry->unk08, v8, 0x20, (void*)sub_140ea3a10);
+            Struct_140ea3a10_v6* nextPacket = (Struct_140ea3a10_v6*)activeEntry->unk2390;
+            if (nextPacket)
+                scePad_QueueOutputReport(activeEntry->unk08, nextPacket, 0x20, (void*)sub_140ea3a10);
         }
         libpadGiantUnlock();
         return 0;

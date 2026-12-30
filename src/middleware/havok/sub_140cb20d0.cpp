@@ -4,7 +4,7 @@
 
 extern "C" char* hkaNURBS_ControlPoint_ctor(char* a, float b, float c, float d, float e);  // 140cb1e40
 
-extern "C" __int64 sub_140cb20d0(float* a1, __int64 a2) {
-    hkaNURBS_ControlPoint_ctor((char*)a2, fabsf(a1[0]), fabsf(a1[1]), fabsf(a1[2]), fabsf(a1[3]));
-    return a2;
+extern "C" __int64 sub_140cb20d0(float* vecIn /* src: GUESS (medium) */, __int64 ctrlOut /* src: GUESS (medium) */) {
+    hkaNURBS_ControlPoint_ctor((char*)ctrlOut, fabsf(vecIn[0]), fabsf(vecIn[1]), fabsf(vecIn[2]), fabsf(vecIn[3]));
+    return ctrlOut;
 }

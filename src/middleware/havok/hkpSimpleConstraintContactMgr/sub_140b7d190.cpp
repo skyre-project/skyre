@@ -48,35 +48,35 @@ extern "C" void hkpSimpleContactConstraintData_ctor(void* a, void* b, hkpRigidBo
 extern "C" void hkpConstraintInstance_ctor_63980(void* a, int b);  // 140b63980
 extern "C" void sub_140b641a0(char* a, char* b);
 
-extern "C" hkpSimpleConstraintContactMgr* sub_140b7d190(hkpSimpleConstraintContactMgr* a1, hkpWorld* a2, hkpRigidBody* a3, hkpRigidBody* a4) {
-    *(int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = hkpSimpleConstraintContactMgr_vftable;
-    a1->type = 0;
-    hkpSimpleContactConstraintData_ctor(&a1->contactConstraintData, &a1->constraint, a3, a4);
-    hkpConstraintInstance_ctor_63980(&a1->constraint, 1);
-    a1->constraint.data = &a1->contactConstraintData;
-    *(char**)((char*)a1 + offsetof(hkpSimpleConstraintContactMgr, constraint.entities[0])) = (char*)a3;
-    *(char**)((char*)a1 + offsetof(hkpSimpleConstraintContactMgr, constraint.entities[1])) = (char*)a4;
-    a1->constraint.uid = -1;
-    a1->world = a2;
-    *(int*)&a1->reservedContactPoints = 0;
-    a1->contactConstraintData.memSizeAndFlags = 0;
-    a1->constraint.memSizeAndFlags = 0;
+extern "C" hkpSimpleConstraintContactMgr* sub_140b7d190(hkpSimpleConstraintContactMgr* self /* src: GUESS (medium) */, hkpWorld* a2, hkpRigidBody* bodyA /* src: GUESS (medium) */, hkpRigidBody* bodyB /* src: GUESS (medium) */) {
+    *(int*)&self->memSizeAndFlags = 0x1ffff;
+    *(void**)self = hkpSimpleConstraintContactMgr_vftable;
+    self->type = 0;
+    hkpSimpleContactConstraintData_ctor(&self->contactConstraintData, &self->constraint, bodyA, bodyB);
+    hkpConstraintInstance_ctor_63980(&self->constraint, 1);
+    self->constraint.data = &self->contactConstraintData;
+    *(char**)((char*)self + offsetof(hkpSimpleConstraintContactMgr, constraint.entities[0])) = (char*)bodyA;
+    *(char**)((char*)self + offsetof(hkpSimpleConstraintContactMgr, constraint.entities[1])) = (char*)bodyB;
+    self->constraint.uid = -1;
+    self->world = a2;
+    *(int*)&self->reservedContactPoints = 0;
+    self->contactConstraintData.memSizeAndFlags = 0;
+    self->constraint.memSizeAndFlags = 0;
     char* base = (char*)a2->collisionDispatcher;
-    long long x = (long long)(signed char)a3->collidable.broadPhaseHandle.objectQualityType;
-    long long y = (long long)(signed char)a4->collidable.broadPhaseHandle.objectQualityType;
+    long long x = (long long)(signed char)bodyA->collidable.broadPhaseHandle.objectQualityType;
+    long long y = (long long)(signed char)bodyB->collidable.broadPhaseHandle.objectQualityType;
     char* p = base + y;
     long long v = ((Struct_140b7d190_p_el*)((Struct_140b7d190_p_h*)p)->unk26E0)[(x + x * 4)].unk00;
     unsigned short w = ((Struct_140b7d190_base_el*)&((hkpCollisionDispatcher*)base)->collisionQualityInfo[0].constraintPriority)[v].unk00;
-    sub_140b641a0((char*)&a1->constraint, (char*)(uintptr_t)w);
+    sub_140b641a0((char*)&self->constraint, (char*)(uintptr_t)w);
     union {
         int i;
         float f;
     } u0, u1, u2;
-    u0.i = (int)(*(clib::hkpMaterial*)&a4->material).rollingFrictionMultiplier._value << 16;
-    u1.i = (int)(*(clib::hkpMaterial*)&a3->material).rollingFrictionMultiplier._value << 16;
+    u0.i = (int)(*(clib::hkpMaterial*)&bodyB->material).rollingFrictionMultiplier._value << 16;
+    u1.i = (int)(*(clib::hkpMaterial*)&bodyA->material).rollingFrictionMultiplier._value << 16;
     u2.f = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(u0.f), _mm_set_ss(u1.f)));
-    Struct_140b7d190_t* t = (Struct_140b7d190_t*)*(char**)&a1->contactConstraintData.atom;
+    Struct_140b7d190_t* t = (Struct_140b7d190_t*)*(char**)&self->contactConstraintData.atom;
     t->unk18 = u2.i >> 16;
-    return a1;
+    return self;
 }

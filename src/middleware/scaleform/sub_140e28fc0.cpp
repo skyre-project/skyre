@@ -43,14 +43,14 @@ struct Struct_140e28fc0_rdx {
 static_assert(sizeof(Struct_140e28fc0_rdx) == 0x20, "Struct_140e28fc0_rdx layout");
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_140e28fc0(GFxShapeBase* a1, GCompoundShape* a2) {
-    GFxShapeBase* p = a1;
+extern "C" int sub_140e28fc0(GFxShapeBase* shape /* src: GUESS (medium) */, GCompoundShape* compound /* src: GUESS (medium) */) {
+    GFxShapeBase* p = shape;
     int m1 = -1;
     if (!(p->unk38 & 0x40))
         return m1;
-    if ((int)a2->Paths != 1)
+    if ((int)compound->Paths != 1)
         return m1;
-    char* pathsPages = (char*)a2->Paths_Pages;
+    char* pathsPages = (char*)compound->Paths_Pages;
     Struct_140e28fc0_rdx* rdx = (Struct_140e28fc0_rdx*)*(char**)pathsPages;
     int ebx = rdx->unk10;
     int r8d = rdx->unk14;
@@ -58,11 +58,11 @@ extern "C" int sub_140e28fc0(GFxShapeBase* a1, GCompoundShape* a2) {
         return m1;
     if (rdx->unk18 >= 0)
         return m1;
-    int v8 = 0;
+    int styleCount = 0;
     ebx = (ebx < 0) ? r8d : ebx;
-    char* v6 = (char*)(*(long long (**)(void*, int*))((Struct_140e28fc0_unk00*)p->__vftable)->unk48)(a1, &v8);
-    if (ebx < v8) {
-        unsigned char al = ((Struct_140e28fc0_v6_el*)v6)[ebx].unk00 - 0x41;
+    char* fillStyles = (char*)(*(long long (**)(void*, int*))((Struct_140e28fc0_unk00*)p->__vftable)->unk48)(shape, &styleCount);
+    if (ebx < styleCount) {
+        unsigned char al = ((Struct_140e28fc0_v6_el*)fillStyles)[ebx].unk00 - 0x41;
         if (al & 0xFD)
             ebx = m1;
     }

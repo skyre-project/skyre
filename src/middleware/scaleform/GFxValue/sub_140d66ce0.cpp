@@ -97,7 +97,7 @@ extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_assign(void* dst, void* src);  // 140d0be80
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" unsigned char GFxASCharacter_SetStandardMember(char* self, int id, void* v, unsigned a4);  // 140d388f0
-extern "C" bool GASValue_ToBool(void* p1, char* environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(void* operand, char* environment);  // 140d0dde0
 extern "C" long long GASValue_ToObject(void* node, char* ctx);  // 140d0e3b0
 extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, double* out);  // 140da8cf0
 extern "C" GFxASCharacter* GASValue_ToASCharacter(void* v, char* x);  // 140d0dda0
@@ -109,7 +109,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, unsigned char a4) {
+extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, unsigned char setFlags /* src: GUESS (low) */) {
     alignas(8) unsigned char newVal[32];
     GASValue_ctor_0b700((char*)newVal, (char*)val);
     typedef char* (*GetRoot)(char*);
@@ -136,7 +136,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
         }
     }
     unsigned char res = 1;
-    if (!GFxASCharacter_SetStandardMember((char*)self, id, newVal, a4)) {
+    if (!GFxASCharacter_SetStandardMember((char*)self, id, newVal, setFlags)) {
         switch (id) {
         case 4:
         case 5:
@@ -173,39 +173,39 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
                 res = 0;
                 break;
             }
-            char* v31 = getRoot((char*)self);
-            GASRectangleObject* v33 = (GASRectangleObject*)GASValue_ToObject(newVal, v31);
+            char* rootEnv = getRoot((char*)self);
+            GASRectangleObject* rectObject = (GASRectangleObject*)GASValue_ToObject(newVal, rootEnv);
             typedef int (*ClassIdFn)(void*);
-            if (v33 && ((ClassIdFn)((void**)v33->unk20)[0x10 / 8])(&v33->unk20) == 0x11) {
+            if (rectObject && ((ClassIdFn)((void**)rectObject->unk20)[0x10 / 8])(&rectObject->unk20) == 0x11) {
                 double rect[4];
                 rect[0] = rect[1] = rect[2] = rect[3] = 0;
-                GASRectangleObject_GetProperties_a8cf0((char*)v33, v31, rect);
-                float* v34 = (float*)self->pScale9Grid;
-                float* v35 = v34;
+                GASRectangleObject_GetProperties_a8cf0((char*)rectObject, rootEnv, rect);
+                float* scaleGrid = (float*)self->pScale9Grid;
+                float* gridBuffer = scaleGrid;
                 float ps[4];
                 ps[0] = (float)rect[0] * 20.0f;
                 ps[1] = (float)rect[1] * 20.0f;
                 ps[2] = (float)(rect[2] - rect[0]) * 20.0f;
-                float v40 = rect[3] - rect[1];
-                if (!v34) {
+                float heightDelta = rect[3] - rect[1];
+                if (!scaleGrid) {
                     GMemoryHeap* alloc = (GMemoryHeap*)self->pRoot->pHeap;
-                    v35 = (float*)alloc->vtbl->Alloc_A(alloc, 0x10, 0);
-                    *(void**)&self->pScale9Grid = v35;
+                    gridBuffer = (float*)alloc->vtbl->Alloc_A(alloc, 0x10, 0);
+                    *(void**)&self->pScale9Grid = gridBuffer;
                 }
-                ps[3] = v40 * 20.0f;
-                v35[0] = ps[0];
-                v35[1] = ps[1];
-                v35[2] = ps[2];
-                v35[3] = ps[3];
+                ps[3] = heightDelta * 20.0f;
+                gridBuffer[0] = ps[0];
+                gridBuffer[1] = ps[1];
+                gridBuffer[2] = ps[2];
+                gridBuffer[3] = ps[3];
                 self->Flags |= 1;
-                if (!v34)
+                if (!scaleGrid)
                     ((void (*)(char*))(*(void***)self)[0xa0 / 8])((char*)self);
             } else {
-                void* v41 = self->pScale9Grid;
-                ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, v41);
+                void* oldGrid = self->pScale9Grid;
+                ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, oldGrid);
                 self->pScale9Grid = 0;
                 self->Flags &= 0xfffe;
-                if (v41)
+                if (oldGrid)
                     ((void (*)(char*))(*(void***)self)[0xa0 / 8])((char*)self);
             }
             self->pRoot->Flags |= 0x400;

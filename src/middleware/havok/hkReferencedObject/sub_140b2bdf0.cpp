@@ -36,9 +36,10 @@ struct ArrHdr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b2bdf0(Struct_140b2bdf0_self* self) {
     ArrHdr arr;
-    char v12;
+    char superOut;
     arr.data = 0;
     arr.count = 0;
     arr.cap = 0x80000000u;
@@ -47,11 +48,11 @@ extern "C" long long sub_140b2bdf0(Struct_140b2bdf0_self* self) {
     if (arr.count > 0) {
         long long off = 0;
         do {
-            char* v5 = ((Struct_140b2bdf0_data*)((char*)arr.data + off))->unk50;
-            void* v6 = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
-            void* v7 = (*(void* (**)(void*, void*))(*(char**)v6 + 0x20))(v6, v5);
-            if (*hkClass_isSuperClass(hkbClipGeneratorClass, &v12, v7) != 0)
-                sub_140ae98b0(v5);
+            char* childNode = ((Struct_140b2bdf0_data*)((char*)arr.data + off))->unk50;
+            void* typeInfo = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
+            void* nodeClass = (*(void* (**)(void*, void*))(*(char**)typeInfo + 0x20))(typeInfo, childNode);
+            if (*hkClass_isSuperClass(hkbClipGeneratorClass, &superOut, nodeClass) != 0)
+                sub_140ae98b0(childNode);
             off += 0x90;
             --cnt;
         } while (cnt != 0);

@@ -11,18 +11,19 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkpWheelConstraintData* sub_140b52b20(hkpWheelConstraintData* a1, char a2) {
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 0x170);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpWheelConstraintData* sub_140b52b20(hkpWheelConstraintData* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    *(void**)self = hkBaseObject_vftable;
+    if ((flags & 1) == 0)
+        return self;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, unsigned))crt_global_delete)(self, 0x170);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned v4 = (w == 0xFFFF) ? 0x170u : (unsigned)w;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned allocSize = (w == 0xFFFF) ? 0x170u : (unsigned)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
-    mm->blockFree(a1, v4);
-    return a1;
+    mm->blockFree(self, allocSize);
+    return self;
 }

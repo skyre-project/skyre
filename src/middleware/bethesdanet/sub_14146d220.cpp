@@ -40,7 +40,7 @@ extern "C" unsigned long long bnet_StringLength(const char* str);  // 14128eb90
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" void bnet_SetCloseEvent(long long self, long long event);  // 14145f980
-extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, long long a2);  // 1414627a0
+extern "C" long long FixedString_FixedString_Copy_627a0(long long dest, long long source);  // 1414627a0
 
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -95,46 +95,47 @@ struct CallbackGuard {
 
 }  // namespace
 
-extern "C" void sub_14146d220(char* a1) {
-    Struct_14146d220_state* state = (Struct_14146d220_state*)*reinterpret_cast<char**>(a1 + 0x40);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14146d220(char* self /* src: GUESS (medium) */) {
+    Struct_14146d220_state* state = (Struct_14146d220_state*)*reinterpret_cast<char**>(self + 0x40);
     unsigned long long reqSize = *(unsigned long long*)&state->unk1218;
     const void* src = *(const void**)&state->unk1200;
     if (src == *reinterpret_cast<const void**>((char*)((Struct_14146d220_state_2*)state)->unk1208)) {
         src = &state->unk1220;
     }
 
-    if (reqSize > *reinterpret_cast<unsigned long long*>(a1 + 0x50)) {
-        *reinterpret_cast<unsigned long long*>(*reinterpret_cast<char**>(a1 + 0x60) + 0x108) = 0x1000000000003ULL;
+    if (reqSize > *reinterpret_cast<unsigned long long*>(self + 0x50)) {
+        *reinterpret_cast<unsigned long long*>(*reinterpret_cast<char**>(self + 0x60) + 0x108) = 0x1000000000003ULL;
         {
             FixedStr msg("Insufficient frame buffer");
-            FixedString_FixedString_Copy_627a0(*reinterpret_cast<long long*>(a1 + 0x60) + 0x110, reinterpret_cast<long long>(&msg));
+            FixedString_FixedString_Copy_627a0(*reinterpret_cast<long long*>(self + 0x60) + 0x110, reinterpret_cast<long long>(&msg));
         }
         {
             FramePayload payload(nullptr, reqSize);
-            bnet_SetCloseEvent(*reinterpret_cast<long long*>(a1 + 0x60), reinterpret_cast<long long>(&payload));
+            bnet_SetCloseEvent(*reinterpret_cast<long long*>(self + 0x60), reinterpret_cast<long long>(&payload));
         }
     } else {
         if (reqSize) {
-            memmove(*reinterpret_cast<void**>(a1 + 0x48), src, reqSize);
+            memmove(*reinterpret_cast<void**>(self + 0x48), src, reqSize);
         }
-        *reinterpret_cast<unsigned long long*>(*reinterpret_cast<char**>(a1 + 0x60) + 0x108) = 0;
+        *reinterpret_cast<unsigned long long*>(*reinterpret_cast<char**>(self + 0x60) + 0x108) = 0;
         {
-            FramePayload payload(*reinterpret_cast<void**>(a1 + 0x48), reqSize);
-            bnet_SetCloseEvent(*reinterpret_cast<long long*>(a1 + 0x60), reinterpret_cast<long long>(&payload));
+            FramePayload payload(*reinterpret_cast<void**>(self + 0x48), reqSize);
+            bnet_SetCloseEvent(*reinterpret_cast<long long*>(self + 0x60), reinterpret_cast<long long>(&payload));
         }
-        *reinterpret_cast<char*>(*reinterpret_cast<char**>(a1 + 0x40) + 0x2221) = 0;
-        Struct_14146d220_s2* s2 = (Struct_14146d220_s2*)*reinterpret_cast<char**>(a1 + 0x40);
-        long long p0 = *(long long*)&s2->unk1200;
-        if (p0 != *reinterpret_cast<long long*>((char*)((Struct_14146d220_state_2*)s2)->unk1208)) {
-            *reinterpret_cast<long long*>((char*)((Struct_14146d220_state_2*)s2)->unk1208) = p0;
+        *reinterpret_cast<char*>(*reinterpret_cast<char**>(self + 0x40) + 0x2221) = 0;
+        Struct_14146d220_s2* s2 = (Struct_14146d220_s2*)*reinterpret_cast<char**>(self + 0x40);
+        long long bufferPtr = *(long long*)&s2->unk1200;
+        if (bufferPtr != *reinterpret_cast<long long*>((char*)((Struct_14146d220_state_2*)s2)->unk1208)) {
+            *reinterpret_cast<long long*>((char*)((Struct_14146d220_state_2*)s2)->unk1208) = bufferPtr;
         }
         *(unsigned long long*)&s2->unk1218 = 0;
     }
 
     CallbackGuard cb;
-    cb.obj = *reinterpret_cast<void**>(a1 + 0x60);
-    cb.fn = *reinterpret_cast<void (**)(void*)>(a1 + 0x68);
-    *reinterpret_cast<void**>(a1 + 0x60) = nullptr;
-    *reinterpret_cast<void**>(a1 + 0x68) = nullptr;
-    bnet_JobQueueSet_Push_dd9e0(reinterpret_cast<char**>(a1 + 0x58), reinterpret_cast<long long*>(&cb));
+    cb.obj = *reinterpret_cast<void**>(self + 0x60);
+    cb.fn = *reinterpret_cast<void (**)(void*)>(self + 0x68);
+    *reinterpret_cast<void**>(self + 0x60) = nullptr;
+    *reinterpret_cast<void**>(self + 0x68) = nullptr;
+    bnet_JobQueueSet_Push_dd9e0(reinterpret_cast<char**>(self + 0x58), reinterpret_cast<long long*>(&cb));
 }

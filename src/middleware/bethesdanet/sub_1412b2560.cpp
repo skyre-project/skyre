@@ -82,7 +82,7 @@ struct DownloadReq : MidPart {
 };
 }  // namespace
 
-extern "C" void* sub_1412b2560(void* self, void** a2, char* contentId /* src: GUESS (medium) */) {
+extern "C" void* sub_1412b2560(void* self, void** downloadOwner /* src: GUESS (medium) */, char* contentId /* src: GUESS (medium) */) {
     __assume(self != nullptr);
-    return new (self) DownloadReq(a2, contentId);
+    return new (self) DownloadReq(downloadOwner, contentId);
 }

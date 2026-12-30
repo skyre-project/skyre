@@ -35,7 +35,7 @@ extern "C" void BSResource_DecRefAndRelease(long long p1);  // 140bc8780
 extern "C" bool BSResourceAssetLoader_ReplicateLastLoadedHandle(_A0x3d37f7d5__BSResourceAssetLoader* a1, void** slot);  // 140be6f10
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, char* outPath);  // 140ec0e50
 extern "C" bool BSResource_NormalizePath(const char* src, char* dst, char flag);  // 140ec1280
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1432045f0;

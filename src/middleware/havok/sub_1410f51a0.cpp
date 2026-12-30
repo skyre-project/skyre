@@ -26,17 +26,18 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
 // Grow array if needed, append sub_1410f34f0(self) elements copied from sub_1410f35d0 results.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1410f51a0(hkgpConvexHull* self, ArrData* planes /* src: GUESS (medium) */) {
     unsigned long long numPlanes = hkgpConvexHull_getNumPlanes(self);
     long long size = planes->size;
     int addedPlanes = numPlanes;
     int capacity = planes->cap & 0x3FFFFFFF;
-    int v8 = (int)size + numPlanes;
-    if (capacity < v8) {
+    int needed = (int)size + numPlanes;
+    if (capacity < needed) {
         int doubledCapacity = 2 * capacity;
-        if (v8 < doubledCapacity)
-            v8 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, planes, v8, 0x10);
+        if (needed < doubledCapacity)
+            needed = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, planes, needed, 0x10);
     }
     planes->size += addedPlanes;
     char* unk00 = (char*)(planes->data)[size].unk00;

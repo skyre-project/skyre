@@ -27,17 +27,18 @@ static_assert(sizeof(Struct_140c466a0_a1) == 0x10, "Struct_140c466a0_a1 layout")
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void* sub_140c466a0(Struct_140c466a0_a1* a1, int a2) {
-    a1->unk08 = a2;
-    a1->unk0C = 0;
-    if (a2 > 0) {
-        int v3 = (a2 + 3) >> 2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c466a0(Struct_140c466a0_a1* vec /* src: GUESS (medium) */, int size /* src: GUESS (medium) */) {
+    vec->unk08 = size;
+    vec->unk0C = 0;
+    if (size > 0) {
+        int quadCount = (size + 3) >> 2;
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr = value->heap;
-        Struct_140c466a0_p_el* p = (Struct_140c466a0_p_el*)mgr->blockAlloc(0x10 * v3);
-        a1->unk00 = p;
-        *(__m128*)p[(long long)(v3 - 1)].unk00 = _mm_setzero_ps();
-        a1->unk0C = 0x80000000u;
+        Struct_140c466a0_p_el* p = (Struct_140c466a0_p_el*)mgr->blockAlloc(0x10 * quadCount);
+        vec->unk00 = p;
+        *(__m128*)p[(long long)(quadCount - 1)].unk00 = _mm_setzero_ps();
+        vec->unk0C = 0x80000000u;
     }
-    return a1;
+    return vec;
 }

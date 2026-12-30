@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1412a2870_a1) == 0x4C8, "Struct_1412a2870_a1 layout"
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" char DAT_141ad6270[];
 extern "C" char DAT_141ad6290[];
-extern "C" void* bnet_DeleteObject_a05c0(void* a1);  // 1412a05c0
+extern "C" void* bnet_DeleteObject_a05c0(void* holder);  // 1412a05c0
 namespace {
 struct Cb {
     void* obj;

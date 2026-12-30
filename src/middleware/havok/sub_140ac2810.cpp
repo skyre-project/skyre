@@ -23,24 +23,24 @@ struct Struct_140ac2810_entry {
 static_assert(sizeof(Struct_140ac2810_entry) == 0x10, "Struct_140ac2810_entry layout");
 }
 
-extern "C" void* hkTrackerLayoutCalculator_getHandler(char* a1, int* name);  // 140ac25a0
-extern "C" long long hkTrackerLayoutCalculator_getLayout(long long a1, unsigned long long type);  // 140ac2720
+extern "C" void* hkTrackerLayoutCalculator_getHandler(char* self, int* name);  // 140ac25a0
+extern "C" long long hkTrackerLayoutCalculator_getLayout(long long calc, unsigned long long type);  // 140ac2720
 extern "C" unsigned long long hkTrackerLayoutCalculator_calcTypeInfo(char* self, unsigned int* type, char* typeInfo);  // 140ac3330
 
-extern "C" void sub_140ac2810(char* a1, unsigned int* a2, hkTrackerSnapshot* a3, uint64_t a4, void* a5) {
-    unsigned int type = *a2;
+extern "C" void sub_140ac2810(char* calc /* src: GUESS (medium) */, unsigned int* typeKey /* src: GUESS (medium) */, hkTrackerSnapshot* snapshot /* src: GUESS (medium) */, uint64_t offset /* src: GUESS (medium) */, void* a5) {
+    unsigned int type = *typeKey;
     if (type <= 0x12) {
         int mask = 0x50008;
         if ((mask >> type) & 1) {
-            void* handler = hkTrackerLayoutCalculator_getHandler(a1, (int*)(a2 + 2));
+            void* handler = hkTrackerLayoutCalculator_getHandler(calc, (int*)(typeKey + 2));
             if (handler) {
-                long long desc = hkTrackerLayoutCalculator_getLayout((long long)a1, (unsigned long long)a2);
+                long long desc = hkTrackerLayoutCalculator_getLayout((long long)calc, (unsigned long long)typeKey);
                 (*(void (**)(void*, long long, char*, void*, uint64_t, void*))(*(char**)handler + 0x20))(
-                    handler, desc, a1, a3, a4, a5);
+                    handler, desc, calc, snapshot, offset, a5);
             } else {
                 char info[32];
-                if ((unsigned int)hkTrackerLayoutCalculator_calcTypeInfo(a1, a2, info) == 0 && info[0x0D] != 0) {
-                    Struct_140ac2810_desc* desc = (Struct_140ac2810_desc*)hkTrackerLayoutCalculator_getLayout((long long)a1, (unsigned long long)a2);
+                if ((unsigned int)hkTrackerLayoutCalculator_calcTypeInfo(calc, typeKey, info) == 0 && info[0x0D] != 0) {
+                    Struct_140ac2810_desc* desc = (Struct_140ac2810_desc*)hkTrackerLayoutCalculator_getLayout((long long)calc, (unsigned long long)typeKey);
                     if (desc) {
                         int count = desc->unk20;
                         int i = 0;
@@ -49,10 +49,10 @@ extern "C" void sub_140ac2810(char* a1, unsigned int* a2, hkTrackerSnapshot* a3,
                             do {
                                 Struct_140ac2810_entry* entry = (Struct_140ac2810_entry*)(desc->unk18 + off);
                                 sub_140ac2810(
-                                    a1,
+                                    calc,
                                     (unsigned int*)entry->unk00,
-                                    a3,
-                                    a4 + entry->unk08,
+                                    snapshot,
+                                    offset + entry->unk08,
                                     a5);
                                 ++i;
                                 off += 0x20;

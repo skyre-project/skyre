@@ -62,19 +62,19 @@ struct PageSpan {
 }  // namespace
 
 extern "C" unsigned int sub_140e2dd20(
-    Struct_140e2dd20_a1* a1,
+    Struct_140e2dd20_a1* packerState /* src: GUESS (low) */,
     Item30** records /* src: GUESS (low) */,
-    unsigned int a3,
+    unsigned int startIndex /* src: GUESS (low) */,
     unsigned int end /* src: GUESS (low) */,
     unsigned int previousResult /* src: GUESS (low) */) {
-    unsigned int i = a3;
-    a1->unk68 = 0;
-    a1->unk88 = 0;
-    a1->unkA8 = 0;
-    a1->unkC8 = 0;
-    a1->unkE8 = 0;
+    unsigned int i = startIndex;
+    packerState->unk68 = 0;
+    packerState->unk88 = 0;
+    packerState->unkA8 = 0;
+    packerState->unkC8 = 0;
+    packerState->unkE8 = 0;
 
-    if (a3 < end) {
+    if (startIndex < end) {
         do {
             Item30* base = *records;
             Item30* item = &base[i];
@@ -86,21 +86,21 @@ extern "C" unsigned int sub_140e2dd20(
                 float fy = floorf(item->minY);
                 unsigned int h = (unsigned int)(int)(cy - fy);
 
-                if (w != 0 && h != 0 && w <= a1->unk50 && h <= a1->unk54) {
+                if (w != 0 && h != 0 && w <= packerState->unk50 && h <= packerState->unk54) {
                     uint64_t wh = ((uint64_t)h << 32) | (uint64_t)w;
-                    uint64_t cnt = a1->unk68;
+                    uint64_t cnt = packerState->unk68;
                     uint64_t blk = cnt >> 8;
-                    if (blk >= a1->unk70) {
-                        GArrayPagedBase_GRectPacker_RectType_allocatePage(&a1->unk68, blk);
+                    if (blk >= packerState->unk70) {
+                        GArrayPagedBase_GRectPacker_RectType_allocatePage(&packerState->unk68, blk);
                     }
-                    uint64_t cur = a1->unk68;
-                    PackedEntry** blocks = (PackedEntry**)a1->unk80;
+                    uint64_t cur = packerState->unk68;
+                    PackedEntry** blocks = (PackedEntry**)packerState->unk80;
                     PackedEntry* dst = &blocks[blk][(uint8_t)cur];
                     *(uint64_t*)&dst->x = wh;
                     dst->idx = i;
-                    ++a1->unk68;
+                    ++packerState->unk68;
                 } else {
-                    Struct_140e2ce70* arr = (Struct_140e2ce70*)&a1->unkE8;
+                    Struct_140e2ce70* arr = (Struct_140e2ce70*)&packerState->unkE8;
                     uint64_t cnt = arr->unk00;
                     uint64_t blk = cnt >> 6;
                     if (blk >= arr->unk08) {
@@ -116,20 +116,20 @@ extern "C" unsigned int sub_140e2dd20(
         } while (i < end);
     }
 
-    GRectPacker_Pack(&a1->unk50);
+    GRectPacker_Pack(&packerState->unk50);
 
-    uint64_t numPages = a1->unkA8;
+    uint64_t numPages = packerState->unkA8;
     unsigned int pageIdx = 0;
     if (numPages != 0) {
         uint64_t p = 0;
         do {
-            PageSpan** spanBlocks = (PageSpan**)a1->unkC0;
+            PageSpan** spanBlocks = (PageSpan**)packerState->unkC0;
             PageSpan* span = &spanBlocks[p >> 4][p & 0xF];
             unsigned int j = 0;
             if (span->count != 0) {
                 do {
                     unsigned int entryIdx = span->start + j;
-                    PackedEntry** entryBlocks = (PackedEntry**)a1->unkA0;
+                    PackedEntry** entryBlocks = (PackedEntry**)packerState->unkA0;
                     PackedEntry* e = &entryBlocks[entryIdx >> 8][(uint8_t)entryIdx];
                     Item30* item = &(*records)[e->idx];
 
@@ -154,7 +154,7 @@ extern "C" unsigned int sub_140e2dd20(
                     item->maxY = newMaxY;
                 } while (j < span->count);
             }
-            numPages = a1->unkA8;
+            numPages = packerState->unkA8;
             ++pageIdx;
             p = pageIdx;
         } while (p < numPages);

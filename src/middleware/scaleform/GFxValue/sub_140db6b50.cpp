@@ -9,9 +9,10 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" double crt_ceil(double x);  // 1415a9aec
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140db6b50(GASFnCall* self /* src: GUESS (medium) */) {
-    char* v2 = GASFnCall_Arg(self, 0);
-    double argument = GASValue_ToNumber((Val*)v2, (char*)self->Env);
+    char* argumentSlot = GASFnCall_Arg(self, 0);
+    double argument = GASValue_ToNumber((Val*)argumentSlot, (char*)self->Env);
     double roundedUp = crt_ceil(argument);
     GASValue* resultValue = self->Result;
     if ((unsigned char)(char)resultValue->T >= 5)

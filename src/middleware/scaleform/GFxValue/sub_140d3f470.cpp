@@ -25,13 +25,13 @@ static_assert(sizeof(Struct_140d3f470_result) == 0x10, "Struct_140d3f470_result 
 extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);  // 140dfeaf0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d3f470(long long* a1) {
-    Struct_140d3f470_result* result = (Struct_140d3f470_result*)(*a1);
+extern "C" long long sub_140d3f470(long long* tableRef /* src: GUESS (high) */) {
+    Struct_140d3f470_result* result = (Struct_140d3f470_result*)(*tableRef);
     if (result) {
         long long i = 0;
         long long n = result->unk08 + 1;
         do {
-            char* base = (char*)*a1;
+            char* base = (char*)*tableRef;
             if (((Struct_140d3f470_base*)((char*)base + i))->unk10 != -2) {
                 int* p = ((Struct_140d3f470_base*)((char*)base + i))->unk20;
                 if (p) {
@@ -45,8 +45,8 @@ extern "C" long long sub_140d3f470(long long* a1) {
             i += 0x18;
             --n;
         } while (n);
-        result = (Struct_140d3f470_result*)(((long long (*)(GMemoryHeap*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)*a1));
-        *a1 = 0;
+        result = (Struct_140d3f470_result*)(((long long (*)(GMemoryHeap*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)*tableRef));
+        *tableRef = 0;
     }
     return (long long)result;
 }

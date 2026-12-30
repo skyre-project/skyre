@@ -10,6 +10,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
 // hkBaseObject ctor: set vtable; if (flags&1) free-or-virtual-dispatch via TLS manager
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbLookAtModifierInternalState* sub_140ae4180(hkbLookAtModifierInternalState* self, char flags) {
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -19,13 +20,13 @@ extern "C" hkbLookAtModifierInternalState* sub_140ae4180(hkbLookAtModifierIntern
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v4 = 0x30;
+        allocSize = 0x30;
     else
-        v4 = w;
+        allocSize = w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

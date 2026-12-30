@@ -48,9 +48,10 @@ static_assert(sizeof(Struct_14013ec90_s) == 0x58, "Struct_14013ec90_s layout");
 extern "C" struct Vec8;
 extern "C" Vec8* std_vector_T8_ctor(Vec8* self, Vec8* src);  // 14013edd0
 
-extern "C" long long sub_14013ec90(void* a1, void* a2, void* a3) {
-    Struct_14013ec90_d* d = (Struct_14013ec90_d*)a2;
-    Struct_14013ec90_s* s = (Struct_14013ec90_s*)a3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14013ec90(void* a1, void* dest /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
+    Struct_14013ec90_d* d = (Struct_14013ec90_d*)dest;
+    Struct_14013ec90_s* s = (Struct_14013ec90_s*)source;
     d->unk00 = s->unk00;
     float f2 = s->unk10;
     float f1 = s->unk0C;
@@ -59,14 +60,14 @@ extern "C" long long sub_14013ec90(void* a1, void* a2, void* a3) {
     d->unk0C = f1;
     d->unk10 = f2;
     d->unk04 = s->unk04;
-    unsigned int v8 = s->unk14;
+    unsigned int entryFlags = s->unk14;
     float g2 = s->unk20;
     float g1 = s->unk1C;
     float g0 = s->unk18;
     d->unk18 = g0;
     d->unk1C = g1;
     d->unk20 = g2;
-    d->unk14 = v8;
+    d->unk14 = entryFlags;
     d->unk24 = s->unk24;
     std_vector_T8_ctor((Vec8*)&d->unk28, (Vec8*)&s->unk28);
     d->unk40 = s->unk40;

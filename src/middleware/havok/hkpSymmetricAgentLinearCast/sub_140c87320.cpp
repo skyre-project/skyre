@@ -18,22 +18,23 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete(void*);  // 141177a80
 
-extern "C" void* sub_140c87320(Struct_140c87320_self* self, char a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140c87320(Struct_140c87320_self* self, char deleteFlags /* src: GUESS (high) */) {
     self->unk00 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
+    if ((deleteFlags & 1) == 0)
         return self;
-    if ((a2 & 4) != 0) {
+    if ((deleteFlags & 4) != 0) {
         crt_global_delete(self);
         return self;
     }
     unsigned short w = self->unk08;
-    unsigned int v4;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v4 = 0x20;
+        allocSize = 0x20;
     else
-        v4 = w;
+        allocSize = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

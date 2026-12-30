@@ -65,7 +65,7 @@ struct Tmp {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141389400(void* a1, Struct_141389400_a2* object /* src: GUESS (low) */, char* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_141389400(void* out /* src: GUESS (medium) */, Struct_141389400_a2* object /* src: GUESS (low) */, char* callback /* src: GUESS (medium) */) {
     Guard g;
     Pair pair;
     Tmp t;
@@ -84,7 +84,7 @@ extern "C" void* sub_141389400(void* a1, Struct_141389400_a2* object /* src: GUE
     t.v11 = bnet_SessionResumeTokenRequest_ctor(memory, (void**)&pair, (void**)arguments);
     t.v12 = (void (*)(void*))bnet_DeleteObject_ede90;
     Struct_141389400_v8* globalContext = (Struct_141389400_v8*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(globalContext->unk1A70, a1, &t.v11);
+    bnet_Network_StartRequest(globalContext->unk1A70, out, &t.v11);
     if (t.v12)
         t.v12(t.v11);
     t.v11 = 0;
@@ -99,5 +99,5 @@ extern "C" void* sub_141389400(void* a1, Struct_141389400_a2* object /* src: GUE
                 (*(void (**)(void*))(w->unk00 + 8))(w);
         }
     }
-    return a1;
+    return out;
 }

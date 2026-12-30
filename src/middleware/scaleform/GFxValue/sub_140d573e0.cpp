@@ -22,18 +22,19 @@ extern "C" long long GASFnCall_Arg(char* a, int b);  // 140d0c7f0
 extern "C" void GMatrix2D_Transform(float* a, float* b, float* c);  // 140d03e90
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d573e0(GASFnCall* fnCall) {
-    GASValue* v1 = fnCall->Result;
-    GASValue_DropRefs((unsigned char*)v1);
-    v1->T = 0;
+    GASValue* resultValue = fnCall->Result;
+    GASValue_DropRefs((unsigned char*)resultValue);
+    resultValue->T = 0;
     char* result = (char*)GFx_SpriteGetTarget(fnCall);
     char* character = result;
     if (result) {
         if (fnCall->NArgs >= 1) {
             GASEnvironment* environment = fnCall->Env;
             unsigned long long* unkF0 = (unsigned long long*)(Struct_140d67a50**)&environment->StringContext_pContext;
-            char* v7 = (char*)GASFnCall_Arg((char*)fnCall, 0);
-            result = (char*)(GASValue_ToObjectInterface(v7, (long long)environment));
+            char* pointArgument = (char*)GASFnCall_Arg((char*)fnCall, 0);
+            result = (char*)(GASValue_ToObjectInterface(pointArgument, (long long)environment));
             void** savedResult = (void**)result;
             if (result) {
                 char memberX[32];
@@ -57,30 +58,30 @@ extern "C" long long sub_140d573e0(GASFnCall* fnCall) {
                     static_assert(sizeof(slf_v16_t1) <= 0x4, "splitlocal_fix: v17 overruns its retail slot");
                     twipsY = pointY * 20.0f;
                     twipsX = pointX * 20.0f;
-                    alignas(8) unsigned char v21_ff[0x20];  // frame_fix: retail frame object v21 (v21,v22), class 20
+                    alignas(8) unsigned char v21_ff[0x20];  // frame_fix: retail frame object matrixBuffer (matrixBuffer,v22), class 20
                     typedef unsigned long long v21_ff_t;
-                    v21_ff_t& v21 = *reinterpret_cast<v21_ff_t*>(v21_ff + 0x0);
+                    v21_ff_t& matrixBuffer = *reinterpret_cast<v21_ff_t*>(v21_ff + 0x0);
                     typedef double v22_ff_t;
                     v22_ff_t& coordinate = *reinterpret_cast<v22_ff_t*>(v21_ff + 0x8);
-                    GFxMatrix2D_SetIdentity(&v21);
-                    GFxCharacter_GetWorldMatrix_35960(character, (unsigned*)&v21);
+                    GFxMatrix2D_SetIdentity(&matrixBuffer);
+                    GFxCharacter_GetWorldMatrix_35960(character, (unsigned*)&matrixBuffer);
                     float transformedPoint[2];
-                    GMatrix2D_Transform((float*)&v21, transformedPoint, &twipsX);
+                    GMatrix2D_Transform((float*)&matrixBuffer, transformedPoint, &twipsX);
                     twipsX = transformedPoint[0];
-                    *(unsigned char*)&v21 = 3;
+                    *(unsigned char*)&matrixBuffer = 3;
                     unsigned char propertyFlags[8];
                     propertyFlags[0] = 0;
                     twipsY = transformedPoint[1];
                     coordinate = (double)transformedPoint[0] / 20.0;
                     (*(void (**)(void*, void*, long long, void*, void*))((char*)*savedResult + 0x50))(
-                        savedResult, unkF0, *unkF0 + 0x418, &v21, propertyFlags);
-                    GASValue_dtor((char*)&v21);
-                    *(unsigned char*)&v21 = 3;
+                        savedResult, unkF0, *unkF0 + 0x418, &matrixBuffer, propertyFlags);
+                    GASValue_dtor((char*)&matrixBuffer);
+                    *(unsigned char*)&matrixBuffer = 3;
                     propertyFlags[0] = 0;
                     coordinate = (double)twipsY / 20.0;
                     (*(void (**)(void*, void*, long long, void*, void*))((char*)*savedResult + 0x50))(
-                        savedResult, unkF0, *unkF0 + 0x420, &v21, propertyFlags);
-                    GASValue_dtor((char*)&v21);
+                        savedResult, unkF0, *unkF0 + 0x420, &matrixBuffer, propertyFlags);
+                    GASValue_dtor((char*)&matrixBuffer);
                 }
                 GASValue_dtor(memberY);
                 GASValue_dtor(memberX);

@@ -43,7 +43,7 @@ static __forceinline int ClampToByte(int value) {
 }  // namespace
 
 extern "C" float hkMath_TruncateToFloat(float x);  // 140aabc70
-extern "C" unsigned int hkMath_hkFloatToInt(float a1);  // 140aabd30
+extern "C" unsigned int hkMath_hkFloatToInt(float floatIn);  // 140aabd30
 extern "C" int hkMath_hkToIntFast(float value);  // 140aabde0
 
 extern "C" void sub_14112ce60(Struct_14112ce60_assembler* self /* src: GUESS (high) */, Struct_14112ce60_node* node /* src: GUESS (high) */,

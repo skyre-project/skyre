@@ -24,7 +24,7 @@ extern "C" char DAT_143340030[];
 extern "C" char DAT_143340688[];
 extern "C" char DAT_1433406b0[];
 
-extern "C" bool sub_14117e0a0(Opaque_14117e0a0_a1* sysAlloc /* src: GUESS (medium) */, Opaque_14117e0a0_a2* a2) {
+extern "C" bool sub_14117e0a0(Opaque_14117e0a0_a1* sysAlloc /* src: GUESS (medium) */, Opaque_14117e0a0_a2* heapConfig /* src: GUESS (low) */) {
     if (!Scaleform_HeapPT_GlobalPageTable && !Scaleform_HeapPT_GlobalRoot) {
         GHeapGlobalPageTable_Init();
         GSysAllocWrapper_ctor((unsigned long long*)g_GHeap_SysAllocWrapper, (char*)sysAlloc);
@@ -36,5 +36,5 @@ extern "C" bool sub_14117e0a0(Opaque_14117e0a0_a1* sysAlloc /* src: GUESS (mediu
             // reloaded with &DAT_14333ff68 before this store), not sysAlloc
         Scaleform_HeapPT_GlobalRoot = g_GHeap_SysAllocWrapper;
     }
-    return GMemoryHeap_CreateRootHeapPT_7cc60(a2) != 0;
+    return GMemoryHeap_CreateRootHeapPT_7cc60(heapConfig) != 0;
 }

@@ -16,11 +16,12 @@ struct CbGuard {
 };
 }
 
-extern "C" void** sub_141339bd0(void* unusedArg /* src: GUESS (low) */, void** a2, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    void** dst = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_141339bd0(void* unusedArg /* src: GUESS (low) */, void** dest /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+    void** dst = dest;
     CbGuard g;
-    void** v9 = a2;
-    void** r = bnet_std_Functional_ctor_32ef0((void**)&g, (__int64)&v9, buffer, room);
+    void** destSlot = dest;
+    void** r = bnet_std_Functional_ctor_32ef0((void**)&g, (__int64)&destSlot, buffer, room);
     dst[0] = r[0];
     dst[1] = r[1];
     r[0] = 0;

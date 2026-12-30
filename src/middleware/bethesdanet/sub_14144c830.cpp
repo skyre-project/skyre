@@ -14,10 +14,10 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void FixedString_FixedString_Move_Thunk();  // 1413f2320
-extern "C" long long std_vector_0x60_Emplace_reallocate_4a020(long long* a1, long long a2);  // 14144a020
+extern "C" long long std_vector_0x60_Emplace_reallocate_4a020(long long* a1, long long position);  // 14144a020
 extern "C" __int64 std_vector_Emplace_reallocate_4a620(__int64* self, __int64 place, __int64 value);  // 14144a620
-extern "C" void bnet_FixedVector_Destroy_Inline_4b070(char* a1);  // 14144b070
-extern "C" char* std_vector_Reallocate_4c510(long long* a1, long long a2);  // 14144c510
+extern "C" void bnet_FixedVector_Destroy_Inline_4b070(char* items);  // 14144b070
+extern "C" char* std_vector_Reallocate_4c510(long long* allocator, long long count);  // 14144c510
 
 namespace {
 struct Elem96 {
@@ -40,14 +40,15 @@ __forceinline void init_elem(Elem96* p) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Elem96* sub_14144c830(long long* arr /* src: GUESS (low) */) {
-    long long v1 = arr[1];
-    if (*arr != v1) {
-        if (arr[2] != v1) {
-            init_elem((Elem96*)v1);
+    long long position = arr[1];
+    if (*arr != position) {
+        if (arr[2] != position) {
+            init_elem((Elem96*)position);
             arr[1] += 0x60;
         } else {
-            std_vector_0x60_Emplace_reallocate_4a020(arr, v1);
+            std_vector_0x60_Emplace_reallocate_4a020(arr, position);
         }
         arr[3] = (arr[1] - *arr) / 0x60;
         return (Elem96*)(arr[1] - 0x60);
@@ -91,12 +92,12 @@ extern "C" Elem96* sub_14144c830(long long* arr /* src: GUESS (low) */) {
             } while (i < (unsigned long long)arr[3]);
         }
         bnet_FixedVector_Destroy_Inline_4b070((char*)arr);
-        long long v8 = arr[1];
-        if (arr[2] != v8) {
-            init_elem((Elem96*)v8);
+        long long nextSlot = arr[1];
+        if (arr[2] != nextSlot) {
+            init_elem((Elem96*)nextSlot);
             arr[1] += 0x60;
         } else {
-            std_vector_0x60_Emplace_reallocate_4a020(arr, v8);
+            std_vector_0x60_Emplace_reallocate_4a020(arr, nextSlot);
         }
         arr[3] = (arr[1] - *arr) / 0x60;
         return (Elem96*)(arr[1] - 0x60);

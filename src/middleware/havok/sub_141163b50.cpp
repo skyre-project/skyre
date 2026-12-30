@@ -49,29 +49,30 @@ __forceinline bool GrewMore(__m128 now, __m128 before, int a, int b) {
 extern "C" int hkGsk_checkTriangleBoundaries(State* state, const __m128* point, VertexPairs* triangle, __m128* normalOut);  // 1411645e0
 extern "C" int TriangleEdgeSides(State* state, const __m128* point, const VertexPairs* triangle);  // 1411647c0: the same, no flip, no normal
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_141163b50(State* state /* src: GUESS (low) */, VertexPairs* edge /* src: GUESS (medium) */,
                              VertexPairs* triangle /* src: GUESS (medium) */, int* pointHit /* src: GUESS (low) */,
                              int* triangleSize /* src: GUESS (low) */, bool useTriangleNormal /* src: GUESS (low) */,
                              int side /* src: GUESS (low) */) {
-    const __m128 p1 = edge->vertex[1];
+    const __m128 edgeEnd = edge->vertex[1];
     if (useTriangleNormal) {
         const __m128 corner0 = triangle->vertex[0];
         const __m128 corner1 = triangle->vertex[1];
         const __m128 corner2 = triangle->vertex[2];
-        const __m128 p0 = edge->vertex[0];
+        const __m128 edgeStart = edge->vertex[0];
         __m128 edges[2];  // corner1 - corner2 and corner0 - corner2: the two edges the closest segment test may keep
         edges[1] = _mm_sub_ps(corner0, corner2);
         edges[0] = _mm_sub_ps(corner1, corner2);
         const __m128 normal = Cross(edges[0], edges[1]);
-        const float d1 = Dot3(_mm_sub_ps(p1, corner0), normal);
-        const float d0 = Dot3(_mm_sub_ps(p0, corner0), normal);
+        const float d1 = Dot3(_mm_sub_ps(edgeEnd, corner0), normal);
+        const float d0 = Dot3(_mm_sub_ps(edgeStart, corner0), normal);
         if (SignBit(d1 * d0)) {
-            if (InsideTriangle(triangle, Crossing(p0, p1, d0, d1))) return 1;
+            if (InsideTriangle(triangle, Crossing(edgeStart, edgeEnd, d0, d1))) return 1;
         } else {
             const float d0Squared = d0 * d0;
             if (d0Squared > d1 * d1) {  // the nearer end first
-                edge->vertex[0] = p1;
-                edge->vertex[1] = p0;
+                edge->vertex[0] = edgeEnd;
+                edge->vertex[1] = edgeStart;
                 Swap(edge->support[0], edge->support[1]);
             }
             if (hkGsk_checkTriangleBoundaries(state, &edge->vertex[0], triangle, &state->direction) == kInsideTriangle) {
@@ -92,11 +93,11 @@ extern "C" int sub_141163b50(State* state /* src: GUESS (low) */, VertexPairs* e
     }
 
     const __m128 corner0 = triangle->vertex[0];
-    const __m128 p0 = edge->vertex[0];
+    const __m128 edgeStart = edge->vertex[0];
     const __m128 weightsBefore = *(const __m128*)state->weights;
-    const float d1 = Dot3(_mm_sub_ps(p1, corner0), state->direction);
-    const float d0 = Dot3(_mm_sub_ps(p0, corner0), state->direction);
-    if (SignBit(d1 * d0) && InsideTriangle(triangle, Crossing(p0, p1, d0, d1))) return 1;
+    const float d1 = Dot3(_mm_sub_ps(edgeEnd, corner0), state->direction);
+    const float d0 = Dot3(_mm_sub_ps(edgeStart, corner0), state->direction);
+    if (SignBit(d1 * d0) && InsideTriangle(triangle, Crossing(edgeStart, edgeEnd, d0, d1))) return 1;
 
     const int region = TriangleEdgeSides(state, &edge->vertex[1], triangle);
     if (region == kInsideTriangle) {

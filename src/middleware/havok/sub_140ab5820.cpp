@@ -43,7 +43,8 @@ static_assert(sizeof(Struct_140ab5820_e) == 0x18, "Struct_140ab5820_e layout");
 extern "C" void hkCachedHashMap_resizeTable_b5f10(long long* self, int cap);  // 140ab5f10
 extern "C" int hkString_strCmp(void* a, void* b);  // 140aa58f0
 
-extern "C" unsigned long long sub_140ab5820(Struct_140ab5820_a1* self, Struct_140ab5820_a2* object /* src: GUESS (low) */, void* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_140ab5820(Struct_140ab5820_a1* self, Struct_140ab5820_a2* object /* src: GUESS (low) */, void* payload /* src: GUESS (medium) */) {
     int unk0C = self->unk0C;
     if (2 * self->unk08 > unk0C)
         hkCachedHashMap_resizeTable_b5f10((long long*)self, 2 * unk0C + 2);
@@ -58,18 +59,18 @@ extern "C" unsigned long long sub_140ab5820(Struct_140ab5820_a1* self, Struct_14
             unk00 = *cursor;
         } while (*cursor);
     }
-    long long v10 = hash & 0x7FFFFFFFFFFFFFFFLL;
-    unsigned long long i = (long long)self->unk0C & v10;
+    long long hashBits = hash & 0x7FFFFFFFFFFFFFFFLL;
+    unsigned long long i = (long long)self->unk0C & hashBits;
     for (;; i = (unsigned long long)((long long)self->unk0C) & (i + 1)) {
         unsigned long long off = 0x18 * i;
-        if (*(long long*)(off + self->unk00) == v10 &&
+        if (*(long long*)(off + self->unk00) == hashBits &&
             !hkString_strCmp(object, ((Struct_140ab5820_off*)((char*)off + self->unk00))->unk08))
             break;
         if (*(long long*)(off + self->unk00) == -1) {
             Struct_140ab5820_e* e = (Struct_140ab5820_e*)(self->unk00 + off);
-            e->unk00 = v10;
+            e->unk00 = hashBits;
             e->unk08 = object;
-            e->unk10 = a3;
+            e->unk10 = payload;
             ++self->unk08;
             return i;
         }

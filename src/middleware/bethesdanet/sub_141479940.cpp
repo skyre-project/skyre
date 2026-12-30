@@ -9,9 +9,9 @@ struct ZeroSlot {
 };
 }
 
-extern "C" void* sub_141479940(void** a1) {
-    ZeroSlot g = {a1};
-    void* (*fn)(void*) = (void* (*)(void*))a1[1];
-    void* r = fn ? fn(*a1) : (void*)fn;
+extern "C" void* sub_141479940(void** self /* src: GUESS (high) */) {
+    ZeroSlot g = {self};
+    void* (*fn)(void*) = (void* (*)(void*))self[1];
+    void* r = fn ? fn(*self) : (void*)fn;
     return r;
 }

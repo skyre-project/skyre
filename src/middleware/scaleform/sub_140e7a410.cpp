@@ -36,7 +36,7 @@ extern "C" int GFxStream_ReadMatrix(void* self, void* matrix2D);  // 140d78d90
 extern "C" __int64 GFxStream_ReadRgba(char* self, char* out);  // 140d79300
 extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* self, char* handle, unsigned* id);  // 140d80f70
 extern "C" __int64 GGradientData_ctor(__int64 self, char type, unsigned short numRecords, char isLinearRGB);  // 140e03830
-extern "C" void* GFxResourcePtr_GFxImageResource_assign_03b30(void* a1, void* a2);  // 140e03b30
+extern "C" void* GFxResourcePtr_GFxImageResource_assign_03b30(void* destHandle, void* srcHandle);  // 140e03b30
 extern "C" long long GFxGradientRecord_Read(char* self, char* process, int tagType);  // 140e05f00
 
 extern "C" char str_141a3ff98[];
@@ -92,24 +92,24 @@ __forceinline unsigned int ReadU16(char* s) {
 
 }  // namespace
 
-extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* process /* src: GUESS (medium) */, int tagType /* src: GUESS (medium) */, GFxFillStyle* a4, GFxFillStyle* a5) {
+extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* process /* src: GUESS (medium) */, int tagType /* src: GUESS (medium) */, GFxFillStyle* startStyle /* src: GUESS (medium) */, GFxFillStyle* endStyle /* src: GUESS (medium) */) {
     (void)(void*)a1;
     char* s = (char*)process->pAltStream;
     if (!s)
         s = (char*)((Struct_140e7a410_a2*)process)->unk48;
 
-    GFxFillStyle* dst2 = a5;
+    GFxFillStyle* dst2 = endStyle;
     unsigned char type = ReadU8(s);
-    *(unsigned char*)a4 = type;
+    *(unsigned char*)startStyle = type;
     *(unsigned char*)dst2 = type;
-    GFxLogBase_LogParse_634c0(s, str_morphFillStyleType0x, (unsigned int)*(unsigned char*)a4);
+    GFxLogBase_LogParse_634c0(s, str_morphFillStyleType0x, (unsigned int)*(unsigned char*)startStyle);
 
-    unsigned char t = *(unsigned char*)a4;
+    unsigned char t = *(unsigned char*)startStyle;
     if (t == 0) {
         unsigned int c2;
-        GFxStream_ReadRgba(s, (char*)&a5);
+        GFxStream_ReadRgba(s, (char*)&endStyle);
         GFxStream_ReadRgba(s, (char*)&c2);
-        *(unsigned int*)&a4->RawColor = (unsigned int)(uintptr_t)a5;
+        *(unsigned int*)&startStyle->RawColor = (unsigned int)(uintptr_t)endStyle;
         *(unsigned int*)&*(long long*)&dst2->RawColor = c2;
         GFxLogBase_LogParse_634c0(s, str_morphFillStyleBeginColor);
         GFxLogBase_LogParse_634c0(s, str_morphFillStyleEndColor);
@@ -117,12 +117,12 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* process 
     }
 
     if ((t & 0x10) != 0) {
-        GFxStream_ReadMatrix(s, &a4->ImageMatrix_M_);
+        GFxStream_ReadMatrix(s, &startStyle->ImageMatrix_M_);
         GFxStream_ReadMatrix(s, &(*(unsigned char(*)[8])(&dst2->ImageMatrix_M_)));
 
         bool linearRgb = false;
         unsigned char numGrad = ReadU8(s);
-        if (tagType == 0x54 || *(unsigned char*)a4 == 0x13) {
+        if (tagType == 0x54 || *(unsigned char*)startStyle == 0x13) {
             unsigned char raw = numGrad;
             numGrad &= 0x0F;
             linearRgb = (raw & 0x10) != 0;
@@ -130,44 +130,44 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* process 
 
         GMemoryHeap* heap = GMemory_pGlobalHeap;
         __int64 mem1 = (__int64)heap->vtbl->Alloc_A(heap, 0x28, 0);
-        __int64 g1 = mem1 ? GGradientData_ctor(mem1, *(unsigned char*)a4, numGrad, linearRgb) : 0;
-        *(__int64*)&a4->RawColor = g1;
+        __int64 g1 = mem1 ? GGradientData_ctor(mem1, *(unsigned char*)startStyle, numGrad, linearRgb) : 0;
+        *(__int64*)&startStyle->RawColor = g1;
 
         heap = GMemory_pGlobalHeap;
         __int64 mem2 = (__int64)heap->vtbl->Alloc_A(heap, 0x28, 0);
         __int64 g2 = mem2 ? GGradientData_ctor(mem2, *(unsigned char*)dst2, numGrad, linearRgb) : 0;
         *(long long*)&dst2->RawColor = g2;
 
-        if (a4->RawColor && g2) {
+        if (startStyle->RawColor && g2) {
             unsigned int count = numGrad;
             if (numGrad) {
                 uintptr_t off = 0;
                 uintptr_t n = count;
                 do {
-                    GFxGradientRecord_Read(*(char**)&((GFxGradientData*)a4->RawColor)->pRecords + off, (char*)process, tagType);
+                    GFxGradientRecord_Read(*(char**)&((GFxGradientData*)startStyle->RawColor)->pRecords + off, (char*)process, tagType);
                     GFxGradientRecord_Read(((Struct_140e7a410_unk08*)dst2->RawColor)->unk18 + off, (char*)process, tagType);
                     off += 8;
                     --n;
                 } while (n);
             }
             GFxLogBase_LogParse_634c0(s, str_morphFsrNumGradients, count);
-            if (*(unsigned char*)a4 == 0x13) {
+            if (*(unsigned char*)startStyle == 0x13) {
                 short f1 = ReadS16(s);
-                ((GFxGradientData*)a4->RawColor)->FocalRatio = (float)f1 * 0.00390625f;
+                ((GFxGradientData*)startStyle->RawColor)->FocalRatio = (float)f1 * 0.00390625f;
                 short f2 = ReadS16(s);
                 ((Struct_140e7a410_unk08*)dst2->RawColor)->unk20 = (float)f2 * 0.00390625f;
             }
         } else {
-            *(unsigned char*)a4 = 0;
+            *(unsigned char*)startStyle = 0;
             *(unsigned char*)dst2 = 0;
         }
     } else if ((t & 0x40) != 0) {
         unsigned int bmpId = ReadU16(s);
         GFxLogBase_LogParse_634c0(s, str_morphFsrBitmapChar, bmpId);
-        *(unsigned int*)&a5 = bmpId;
-        GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)(void*)process->pLoadData, (char*)&a4->pImage, (unsigned int*)&a5);
-        GFxResourcePtr_GFxImageResource_assign_03b30(&(*(unsigned char(*)[16])(&dst2->pImage)), &a4->pImage);
-        GFxStream_ReadMatrix(s, &a4->ImageMatrix_M_);
+        *(unsigned int*)&endStyle = bmpId;
+        GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)(void*)process->pLoadData, (char*)&startStyle->pImage, (unsigned int*)&endStyle);
+        GFxResourcePtr_GFxImageResource_assign_03b30(&(*(unsigned char(*)[16])(&dst2->pImage)), &startStyle->pImage);
+        GFxStream_ReadMatrix(s, &startStyle->ImageMatrix_M_);
         GFxStream_ReadMatrix(s, &(*(unsigned char(*)[8])(&dst2->ImageMatrix_M_)));
     }
 }

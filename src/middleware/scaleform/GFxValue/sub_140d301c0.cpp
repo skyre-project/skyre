@@ -14,12 +14,12 @@ static_assert(sizeof(Struct_140d301c0_unk00_el) == 0x9C, "Struct_140d301c0_unk00
 extern "C" void GArrayDataBase_Reserve_36d40(Struct_140d7c720* a, void* b, unsigned long long c);  // 140d36d40
 extern "C" void GArray_CopyFilterDescs(void* a, unsigned long long b, void* c);  // 140d31650
 
-extern "C" unsigned long long* sub_140d301c0(Struct_140d7c720* pheapAddr /* src: GUESS (medium) */, Struct_140d30970* a2) {
+extern "C" unsigned long long* sub_140d301c0(Struct_140d7c720* pheapAddr /* src: GUESS (medium) */, Struct_140d30970* source /* src: GUESS (high) */) {
     pheapAddr->unk00 = 0;
     pheapAddr->unk08 = 0;
     pheapAddr->unk10 = 0;
-    unsigned long long n = a2->unk08;
-    void* src = (void*)a2->unk00;
+    unsigned long long n = source->unk08;
+    void* src = (void*)source->unk00;
     if (n) {
         volatile unsigned idx = 0;
         unsigned long long total = (unsigned long long)idx + n;

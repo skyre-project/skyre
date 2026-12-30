@@ -39,34 +39,35 @@ struct Struct_140c41140_v7 {
 };
 static_assert(sizeof(Struct_140c41140_v7) == 0x168, "Struct_140c41140_v7 layout");
 }
-extern "C" void sub_140c41140(Struct_140c41140_a1* a1, long long* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c41140(Struct_140c41140_a1* pairs /* src: GUESS (medium) */, long long* indexBuf /* src: GUESS (medium) */) {
     int ebx = 0;
     int esi = 0;
-    if (a1->unk08 > 0) {
+    if (pairs->unk08 > 0) {
         long long r14 = 0;
         do {
-            Struct_140c41140_p* p = (Struct_140c41140_p*)*(char**)((char*)*(char**)a1 + r14);
-            Struct_140c41140_v7* v7 = (Struct_140c41140_v7*)p->unk18;
-            int r = ((hkpConstraintData*)v7)->getType();
+            Struct_140c41140_p* p = (Struct_140c41140_p*)*(char**)((char*)*(char**)pairs + r14);
+            Struct_140c41140_v7* constraintData = (Struct_140c41140_v7*)p->unk18;
+            int r = ((hkpConstraintData*)constraintData)->getType();
             if (r == 2) {
-                v7->unkEC = ((int*)(*a2))[ebx];
+                constraintData->unkEC = ((int*)(*indexBuf))[ebx];
                 ebx++;
-                v7->unkE8 = ((int*)(*a2))[ebx];
+                constraintData->unkE8 = ((int*)(*indexBuf))[ebx];
                 ebx++;
             } else if (r == 7) {
-                v7->unk14C = ((int*)(*a2))[ebx];
+                constraintData->unk14C = ((int*)(*indexBuf))[ebx];
                 ebx++;
-                v7->unk160 = ((int*)(*a2))[ebx];
+                constraintData->unk160 = ((int*)(*indexBuf))[ebx];
                 ebx++;
-                v7->unk15C = ((int*)(*a2))[ebx];
+                constraintData->unk15C = ((int*)(*indexBuf))[ebx];
                 ebx++;
-                v7->unk138 = ((int*)(*a2))[ebx];
+                constraintData->unk138 = ((int*)(*indexBuf))[ebx];
                 ebx++;
-                v7->unk134 = ((int*)(*a2))[ebx];
+                constraintData->unk134 = ((int*)(*indexBuf))[ebx];
                 ebx++;
             }
             esi++;
             r14 += 8;
-        } while (esi < a1->unk08);
+        } while (esi < pairs->unk08);
     }
 }

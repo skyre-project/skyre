@@ -15,8 +15,8 @@ extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void BSFixedString_Release(void);  // 140eb1100
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
-extern "C" void sub_141282090(Struct_141282090_a1* a1) {
-    FreeBlockAndNull_Member08((char*)&a1->unk38);
-    ((void (*)(char*))BSFixedString_Release)((char*)&a1->unk30);
-    BSPlatform_ContentId_dtor((char*)&a1->unk08);
+extern "C" void sub_141282090(Struct_141282090_a1* self /* src: GUESS (high) */) {
+    FreeBlockAndNull_Member08((char*)&self->unk38);
+    ((void (*)(char*))BSFixedString_Release)((char*)&self->unk30);
+    BSPlatform_ContentId_dtor((char*)&self->unk08);
 }

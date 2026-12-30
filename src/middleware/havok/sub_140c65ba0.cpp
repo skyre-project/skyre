@@ -42,7 +42,7 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* s
     unsigned char type = (unsigned char)(char)member->type;
     if (type == 0x18 || type == 0x1f)
         type = (unsigned char)(char)member->subtype;
-    unsigned int v7 = type;
+    unsigned int typeCode = type;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     Struct_140c65ba0_v9* result = (Struct_140c65ba0_v9*)mm->blockAlloc(0x40);
@@ -58,10 +58,10 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* s
     result->unk24 = unk24;
     result->unk08 = 0xFFFF;
     result->unk18 = unk18;
-    result->unk28 = v7;
+    result->unk28 = typeCode;
     result->unk30 = itemClass;
     result->unk3C = tupleSize;
-    int dataObjectType = GetDataObjectType(0x16, v7, itemClass, tupleSize);
+    int dataObjectType = GetDataObjectType(0x16, typeCode, itemClass, tupleSize);
     if (dataObjectType <= 0x10)
         result->unk38 = 0x10;
     else

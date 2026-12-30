@@ -5,14 +5,14 @@ extern "C" void* bnet_Task_dtor_b3a60(void* self);  // 1413b3a60
 extern "C" void* DAT_143356368;
 extern "C" void* (*DAT_143356370)(void*);
 
-extern "C" void* sub_14131d230(void* a1) {
+extern "C" void* sub_14131d230(void* self /* src: GUESS (high) */) {
     void* r = 0;
-    if (a1) {
-        r = bnet_Task_dtor_b3a60(a1);
+    if (self) {
+        r = bnet_Task_dtor_b3a60(self);
         if (g_bnet_ModDetails_dtor_pItem) {
             void* (*fp)(void*) = g_bnet_ModDetails_dtor_ptr;
             if (fp)
-                return fp(a1);
+                return fp(self);
         }
     }
     return r;

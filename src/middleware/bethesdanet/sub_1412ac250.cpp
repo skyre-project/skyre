@@ -10,17 +10,17 @@ struct Struct_1412ac250_a1 {
 };
 static_assert(sizeof(Struct_1412ac250_a1) == 0x18, "Struct_1412ac250_a1 layout");
 }
-extern "C" void* sub_1412ac250(Struct_141299bd0* a1) {
+extern "C" void* sub_1412ac250(Struct_141299bd0* block /* src: GUESS (medium) */) {
     try {
-        void (*v)(void*) = *(void (**)(void*))(&a1->unk88);
+        void (*v)(void*) = *(void (**)(void*))(&block->unk88);
         if (v)
-            v(a1->unk80);
-        a1->unk80 = 0;
-        void* (*r)(void*) = *(void* (**)(void*))((Struct_1412ac250_a1*)a1)->unk10;
+            v(block->unk80);
+        block->unk80 = 0;
+        void* (*r)(void*) = *(void* (**)(void*))((Struct_1412ac250_a1*)block)->unk10;
         void* result = 0;
         if (r)
-            result = r(a1->unk08);
-        a1->unk08 = 0;
+            result = r(block->unk08);
+        block->unk08 = 0;
         return result;
     } catch (...) {
         throw;

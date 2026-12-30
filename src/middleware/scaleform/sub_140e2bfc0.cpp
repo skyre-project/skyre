@@ -31,26 +31,26 @@ struct Table {
 };
 }
 
-extern "C" void sub_140e2bfc0(Table** holder /* src: GUESS (medium) */, void* a2, PairRef* a3, uint64_t a4) {
+extern "C" void sub_140e2bfc0(Table** holder /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, PairRef* pair /* src: GUESS (medium) */, uint64_t hashValue /* src: GUESS (medium) */) {
     Table* t = *holder;
     if (t) {
         uint64_t mask = t->sizeMask;
         if (t->count * 5 > 4 * mask + 4) {
-            BSScatterTable_Resize_2e1c0(holder, a2, 2 * mask + 2);
+            BSScatterTable_Resize_2e1c0(holder, heapOwner, 2 * mask + 2);
         }
     } else {
-        BSScatterTable_Resize_2e1c0(holder, a2, 8);
+        BSScatterTable_Resize_2e1c0(holder, heapOwner, 8);
     }
 
-    uint64_t idx = (*holder)->sizeMask & a4;
+    uint64_t idx = (*holder)->sizeMask & hashValue;
     ++(*holder)->count;
     Table* tab = *holder;
     Node* slot = &tab->nodes[idx];
     uint64_t next = slot->next;
     if (next == (uint64_t)-2) {
         slot->next = -1;
-        slot->key = *a3->key;
-        slot->val = *a3->val;
+        slot->key = *pair->key;
+        slot->val = *pair->val;
     } else {
         uint64_t mask = tab->sizeMask;
         uint64_t empty = idx;
@@ -65,8 +65,8 @@ extern "C" void sub_140e2bfc0(Table** holder /* src: GUESS (medium) */, void* a2
             freeSlot->hash = slot->hash;
             freeSlot->key = slot->key;
             freeSlot->val = slot->val;
-            slot->key = *a3->key;
-            slot->val = *a3->val;
+            slot->key = *pair->key;
+            slot->val = *pair->val;
             slot->next = empty;
         } else {
             unsigned long long* prevNext = &tab->nodes[otherHash].next;
@@ -78,8 +78,8 @@ extern "C" void sub_140e2bfc0(Table** holder /* src: GUESS (medium) */, void* a2
             freeSlot->key = slot->key;
             freeSlot->val = slot->val;
             *prevNext = empty;
-            slot->key = *a3->key;
-            slot->val = *a3->val;
+            slot->key = *pair->key;
+            slot->val = *pair->val;
             slot->next = -1;
         }
     }

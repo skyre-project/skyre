@@ -58,8 +58,9 @@ extern "C" char DAT_141b10fa0[];
 extern "C" char DAT_14335a5c0[];
 extern "C" char DAT_14335b5c0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1414133c0(__m128* Buf2) {
-    unsigned int v2 = 0;
+    unsigned int freeIndex = 0;
     int i;
     if (!Buf2)
         crypt_argchk(str_hashNULL, str_eProjectsSkyrimhdSkyrim10Sdk10, 0x19);
@@ -69,13 +70,13 @@ extern "C" int sub_1414133c0(__m128* Buf2) {
     }
     char* p = hash_descriptor;
     while (*(long long*)p) {
-        ++v2;
+        ++freeIndex;
         p += 0x80;
         if (p >= DAT_14335b5c0)
             return -1;
     }
-    long long v6 = (long long)(int)v2 << 7;
-    Struct_1414133c0_dst* dst = (Struct_1414133c0_dst*)(hash_descriptor + v6);
+    long long slotOffset = (long long)(int)freeIndex << 7;
+    Struct_1414133c0_dst* dst = (Struct_1414133c0_dst*)(hash_descriptor + slotOffset);
     _mm_storeu_ps(&((Struct_1414133c0_dst_2*)dst)->unk00, _mm_loadu_ps((float*)((Struct_1414133c0_Buf2*)Buf2)->unk00));
     _mm_storeu_ps(&dst->unk10, _mm_loadu_ps((float*)((Struct_1414133c0_Buf2*)Buf2)->unk10));
     _mm_storeu_ps(&dst->unk20, _mm_loadu_ps((float*)((Struct_1414133c0_Buf2*)Buf2)->unk20));
@@ -84,5 +85,5 @@ extern "C" int sub_1414133c0(__m128* Buf2) {
     _mm_storeu_ps(&dst->unk50, _mm_loadu_ps((float*)((Struct_1414133c0_Buf2*)Buf2)->unk50));
     _mm_storeu_ps(&dst->unk60, _mm_loadu_ps((float*)((Struct_1414133c0_Buf2*)Buf2)->unk60));
     _mm_storeu_ps(&dst->unk70, _mm_loadu_ps((float*)((Struct_1414133c0_Buf2*)Buf2)->unk70));
-    return v2;
+    return freeIndex;
 }

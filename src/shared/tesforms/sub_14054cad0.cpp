@@ -82,7 +82,7 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  /
 extern "C" char* hkbClipTrigger_assign(char* self, char* a2);  // 140baf2a0
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void* hkbClipTrigger_hkbClipTrigger_WithPayload(char* a1, float a2, int a3, void* a4);  // 140baf1f0
+extern "C" void* hkbClipTrigger_hkbClipTrigger_WithPayload(char* self, float timeScale, int eventId, void* a4);  // 140baf1f0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" char* crt_strchr_a97e0(const char* s, int c);  // 1415a97e0
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char*, unsigned long long, const char*, unsigned long long);

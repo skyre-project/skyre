@@ -30,11 +30,12 @@ struct SharedLockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14147a670(Struct_14147a670_self* self) {
-    bool v3;
+    bool finished;
     {
         SharedLockGuard g((char*)&self->unkE0);
-        v3 = bnet_Task_IsFinished(self);
+        finished = bnet_Task_IsFinished(self);
     }
-    return v3 && self->unk1A8 == 0 && self->unk1B8 == 0;
+    return finished && self->unk1A8 == 0 && self->unk1B8 == 0;
 }

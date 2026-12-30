@@ -13,23 +13,24 @@ extern "C" char* hkDataArray_Value_asObject(char* a, char* b);  // 140c5b010
 extern "C" int hkDataObject_isNull(char* a);  // 140c5ae30
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140c6fc70(unsigned int* value /* src: GUESS (low) */) {
     char* self = (char*)value;
     if ((((unsigned int (*)(char*))hkDataArray_CallVirtualSlot1)(self) & 0x10) != 0) {
-        char* v3 = hkDataArray_Value_asArray(self, (char*)&self);
-        unsigned int isNonEmptyArray = ((unsigned int (*)(char*))hkDataArray_getSize)(v3);
+        char* arrayHandle = hkDataArray_Value_asArray(self, (char*)&self);
+        unsigned int isNonEmptyArray = ((unsigned int (*)(char*))hkDataArray_getSize)(arrayHandle);
         hkDataArray_dtor((char*)&self);
         return isNonEmptyArray;
     } else if ((((unsigned int (*)(char*))hkDataArray_CallVirtualSlot1)(self) & 0x20) != 0) {
-        long long v13;
-        hkDataArray_Value_asArray(self, (char*)&v13);
+        long long innerArray;
+        hkDataArray_Value_asArray(self, (char*)&innerArray);
         unsigned int isComplex = 0;
-        int arraySize = (int)((unsigned int (*)(char*))hkDataArray_getSize)((char*)&v13);
+        int arraySize = (int)((unsigned int (*)(char*))hkDataArray_getSize)((char*)&innerArray);
         int innerIndex = 0;
         if (arraySize > 0) {
             for (;;) {
                 char buffer[24];
-                char* arrayItem = hkDataArray_at((char*)&v13, buffer, (char*)(size_t)(unsigned)innerIndex);
+                char* arrayItem = hkDataArray_at((char*)&innerArray, buffer, (char*)(size_t)(unsigned)innerIndex);
                 if (sub_140c6fc70((unsigned int*)arrayItem))
                     break;
                 if (++innerIndex >= arraySize)
@@ -38,7 +39,7 @@ extern "C" unsigned int sub_140c6fc70(unsigned int* value /* src: GUESS (low) */
             isComplex = 1;
         }
     done:
-        hkDataArray_dtor((char*)&v13);
+        hkDataArray_dtor((char*)&innerArray);
         return isComplex;
     } else {
         unsigned int result;

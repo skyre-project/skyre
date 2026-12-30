@@ -25,10 +25,10 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14091eb00(Struct_14091eb00_a1* a1) {
+extern "C" unsigned sub_14091eb00(Struct_14091eb00_a1* holder /* src: GUESS (high) */) {
     try {
-        AllocFunctor f((void*)a1);
-        return BSTArrayBase_AddUninitialized(&a1->unk10, (IAllocatorFunctor*)(&f), a1->unk08, 0x30);
+        AllocFunctor f((void*)holder);
+        return BSTArrayBase_AddUninitialized(&holder->unk10, (IAllocatorFunctor*)(&f), holder->unk08, 0x30);
     } catch (...) {
         throw;
     }

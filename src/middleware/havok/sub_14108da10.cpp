@@ -49,8 +49,8 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" void** DAT_1420bce08;
 extern "C" bool (*DAT_143337a00)(void*, void*, int);
 
-extern "C" void sub_14108da10(Struct_14108da10_a1* a1, Struct_14108da10_a2* a2) {
-    ArrData* arr1 = (ArrData*)&a1->unk110;
+extern "C" void sub_14108da10(Struct_14108da10_a1* eventOwner /* src: GUESS (low) */, Struct_14108da10_a2* a2) {
+    ArrData* arr1 = (ArrData*)&eventOwner->unk110;
     int idx = 0;
     int64_t count = arr1->size;
     if (count <= 0) {
@@ -69,17 +69,17 @@ extern "C" void sub_14108da10(Struct_14108da10_a1* a1, Struct_14108da10_a2* a2) 
         }
     }
     bool found = ((uint32_t)idx >> 31) ^ 1;
-    if (a1->unk1E0 != 0 && ((a2->unk2C & 0x7F) == 0x1E))
+    if (eventOwner->unk1E0 != 0 && ((a2->unk2C & 0x7F) == 0x1E))
         return;
 
-    int64_t lIdx = a1->unkD8 - 1;
+    int64_t lIdx = eventOwner->unkD8 - 1;
     EventInfo ev;
     ev.entity = a2;
-    ev.owner = a1;
+    ev.owner = eventOwner;
     ev.cancel = 0;
     if (lIdx >= 0) {
         do {
-            void*** listeners = (void***)a1->unkD0;
+            void*** listeners = (void***)eventOwner->unkD0;
             void** l = listeners[lIdx];
             if (l) {
                 (*(void (**)(void*, EventInfo*))(*l))(l, &ev);
@@ -90,11 +90,11 @@ extern "C" void sub_14108da10(Struct_14108da10_a1* a1, Struct_14108da10_a2* a2) 
             return;
     }
     if (!found) {
-        if (!DAT_143337a00 || DAT_143337a00(a1, a2, 0)) {
+        if (!DAT_143337a00 || DAT_143337a00(eventOwner, a2, 0)) {
             if (arr1->size == (arr1->capAndFlags & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr1, 8);
             }
-            ArrData* arr2 = (ArrData*)&a1->unk130;
+            ArrData* arr2 = (ArrData*)&eventOwner->unk130;
             ((char**)arr1->data)[arr1->size] = (char*)a2;
             arr1->size++;
             if (arr2->size == (arr2->capAndFlags & 0x3FFFFFFF)) {

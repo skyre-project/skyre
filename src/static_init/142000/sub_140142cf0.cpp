@@ -7,24 +7,25 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b5b570[];
 
-extern "C" void* sub_140142cf0(UI_ScrollingList* self, char a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140142cf0(UI_ScrollingList* self, char freeFlag /* src: GUESS (medium) */) {
   *(void**)self = (void*)UI_ScrollingList_vftable;
-  char* v4 = (char*)self->unkA0;
-  if (v4) {
-    unsigned long long d = ((unsigned long long)self->unkB0 - (unsigned long long)v4) & ~7ULL;
+  char* entriesBuf = (char*)self->unkA0;
+  if (entriesBuf) {
+    unsigned long long d = ((unsigned long long)self->unkB0 - (unsigned long long)entriesBuf) & ~7ULL;
     if (d >= 0x1000) {
-      unsigned long long h = *(unsigned long long*)(v4 - 8);
-      if ((unsigned long long)(v4 - h - 8) > 0x1F)
+      unsigned long long h = *(unsigned long long*)(entriesBuf - 8);
+      if ((unsigned long long)(entriesBuf - h - 8) > 0x1F)
         _invalid_parameter_noinfo_noreturn();
-      v4 = (char*)h;
+      entriesBuf = (char*)h;
     }
-    ((void (*)(void*))operator_delete_sized)(v4);
+    ((void (*)(void*))operator_delete_sized)(entriesBuf);
     self->unkA0 = 0;
     self->unkA8 = 0;
     self->unkB0 = 0;
   }
   self->UI_element::Destruct();
-  if (a2 & 1)
+  if (freeFlag & 1)
     operator_delete_sized((void*)self, 0x100);
   return (void*)self;
 }

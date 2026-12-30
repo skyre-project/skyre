@@ -116,40 +116,40 @@ struct HkObj180 {
 };
 }
 
-extern "C" void sub_1410b8d40(hkRagdollConstraintCinfo* a1, Struct_1410b8d40_a2* a2, Struct_1410b8d40_a3* a3) {
+extern "C" void sub_1410b8d40(hkRagdollConstraintCinfo* cinfoIn /* src: GUESS (medium) */, Struct_1410b8d40_a2* dataOut /* src: GUESS (medium) */, Struct_1410b8d40_a3* cloneOpts /* src: GUESS (medium) */) {
     TagScope tag(0x32);
-    Struct_1410b8d40_src* src = (Struct_1410b8d40_src*)a1->unk08;
-    if (!a2) {
-        a2 = (Struct_1410b8d40_a2*)(new HkObj180());
+    Struct_1410b8d40_src* src = (Struct_1410b8d40_src*)cinfoIn->unk08;
+    if (!dataOut) {
+        dataOut = (Struct_1410b8d40_a2*)(new HkObj180());
     }
-    _mm_storeu_ps((float*)&a2->unk30, _mm_loadu_ps((const float*)&src->unk30));
-    _mm_storeu_ps((float*)&a2->unk40, _mm_loadu_ps((const float*)&src->unk40));
-    _mm_storeu_ps((float*)&a2->unk50, _mm_loadu_ps((const float*)&src->unk50));
-    _mm_storeu_ps((float*)&a2->unk60, _mm_loadu_ps((const float*)&src->unk60));
-    _mm_storeu_ps((float*)&a2->unk70, _mm_loadu_ps((const float*)&src->unk70));
-    _mm_storeu_ps((float*)&a2->unk80, _mm_loadu_ps((const float*)&src->unk80));
-    _mm_storeu_ps((float*)&a2->unk90, _mm_loadu_ps((const float*)&src->unk90));
-    _mm_storeu_ps((float*)&a2->unkA0, _mm_loadu_ps((const float*)&src->unkA0));
-    a2->unk14C = src->unk14C;
-    a2->unk15C = src->unk15C;
-    a2->unk160 = src->unk160;
-    a2->unk134 = src->unk134;
-    a2->unk138 = src->unk138;
-    sub_140b656a0((char*)a2, src->unk128);
-    float scale = a3->unk68;
+    _mm_storeu_ps((float*)&dataOut->unk30, _mm_loadu_ps((const float*)&src->unk30));
+    _mm_storeu_ps((float*)&dataOut->unk40, _mm_loadu_ps((const float*)&src->unk40));
+    _mm_storeu_ps((float*)&dataOut->unk50, _mm_loadu_ps((const float*)&src->unk50));
+    _mm_storeu_ps((float*)&dataOut->unk60, _mm_loadu_ps((const float*)&src->unk60));
+    _mm_storeu_ps((float*)&dataOut->unk70, _mm_loadu_ps((const float*)&src->unk70));
+    _mm_storeu_ps((float*)&dataOut->unk80, _mm_loadu_ps((const float*)&src->unk80));
+    _mm_storeu_ps((float*)&dataOut->unk90, _mm_loadu_ps((const float*)&src->unk90));
+    _mm_storeu_ps((float*)&dataOut->unkA0, _mm_loadu_ps((const float*)&src->unkA0));
+    dataOut->unk14C = src->unk14C;
+    dataOut->unk15C = src->unk15C;
+    dataOut->unk160 = src->unk160;
+    dataOut->unk134 = src->unk134;
+    dataOut->unk138 = src->unk138;
+    sub_140b656a0((char*)dataOut, src->unk128);
+    float scale = cloneOpts->unk68;
     if (scale != kFloat_1_copy10) {
         __m128 vScale = _mm_set1_ps(scale);
-        _mm_storeu_ps((float*)&a2->unk60, _mm_mul_ps(vScale, _mm_loadu_ps((const float*)&a2->unk60)));
-        _mm_storeu_ps((float*)&a2->unkA0, _mm_mul_ps(_mm_loadu_ps((const float*)&a2->unkA0), vScale));
+        _mm_storeu_ps((float*)&dataOut->unk60, _mm_mul_ps(vScale, _mm_loadu_ps((const float*)&dataOut->unk60)));
+        _mm_storeu_ps((float*)&dataOut->unkA0, _mm_mul_ps(_mm_loadu_ps((const float*)&dataOut->unkA0), vScale));
     }
     hkpConstraintMotor* m = (hkpConstraintMotor*)hkpRagdollConstraintData_getTwistMotor((char*)src);
     if (m) {
         hkpConstraintMotor* cloned = m->clone();
-        sub_140b657f0((char*)a2, (char*)cloned);
-        sub_140b65840((char*)a2, (char*)cloned);
-        sub_140b65810((char*)a2, (char*)cloned);
+        sub_140b657f0((char*)dataOut, (char*)cloned);
+        sub_140b65840((char*)dataOut, (char*)cloned);
+        sub_140b65810((char*)dataOut, (char*)cloned);
         hkReferencedObject_RemoveReference((RefObj*)cloned);
-        a2->unkC2 = src->unkC2;
+        dataOut->unkC2 = src->unkC2;
     }
-    ((void(__fastcall*)(char*, char*, char*))hkConstraintCinfo_CloneData)((char*)a1, (char*)a2, (char*)a3);
+    ((void(__fastcall*)(char*, char*, char*))hkConstraintCinfo_CloneData)((char*)cinfoIn, (char*)dataOut, (char*)cloneOpts);
 }

@@ -11,10 +11,11 @@
 extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkbProxyModifier_ctor_14a30(void* a, void* b);  // 140b14a30
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b14f60(hkbProxyModifier* proxyModifier /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    hkbProxyModifier* v3 = (hkbProxyModifier*)obj->blockAlloc(0x120);
-    v3->memSizeAndFlags = 0x120;
-    return hkbProxyModifier_ctor_14a30(v3, proxyModifier);
+    hkbProxyModifier* clone = (hkbProxyModifier*)obj->blockAlloc(0x120);
+    clone->memSizeAndFlags = 0x120;
+    return hkbProxyModifier_ctor_14a30(clone, proxyModifier);
 }

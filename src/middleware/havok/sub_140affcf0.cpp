@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_140affcf0_p) == 0x8, "Struct_140affcf0_p layout");
 
 extern "C" char vtbl_1419e4148[];
 
-extern "C" void* sub_140affcf0(void* a1) {
-    hkbCharacterSetup* p = (hkbCharacterSetup*)a1;
+extern "C" void* sub_140affcf0(void* self /* src: GUESS (high) */) {
+    hkbCharacterSetup* p = (hkbCharacterSetup*)self;
     *(uint32_t*)&p->memSizeAndFlags = 0x1FFFF;
     *reinterpret_cast<void**>((char*)((Struct_140affcf0_p*)p)->unk00) = vtbl_1419e4148;
     p->retargetingSkeletonMappers.data = 0;
@@ -27,5 +27,5 @@ extern "C" void* sub_140affcf0(void* a1) {
     p->data = 0;
     p->mirroredSkeleton = 0;
     p->characterPropertyIdMap = 0;
-    return a1;
+    return self;
 }

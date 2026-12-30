@@ -11,8 +11,8 @@ struct Obj_sub_140bfab20 {
     void* __vftable;
 };
 }
-extern "C" void* sub_140bfab20(Obj_sub_140bfab20* a1) {
-    void* v = a1->__vftable;
+extern "C" void* sub_140bfab20(Obj_sub_140bfab20* instance /* src: GUESS (high) */) {
+    void* v = instance->__vftable;
     if (v) {
         void* obj = hkSingleton_hkVtableClassRegistry_s_instance;
         return ((hkVtableClassRegistry*)obj)->getClassFromVirtualInstance(v);

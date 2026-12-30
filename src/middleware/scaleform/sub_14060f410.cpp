@@ -22,6 +22,7 @@ extern "C" long long DAT_1420b5240;
 
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14060f410() {
     Struct_14060f410_p* p = (Struct_14060f410_p*)g_BNetLogin_Waiters;
     DAT_143220b18 = 0;
@@ -32,9 +33,9 @@ extern "C" void sub_14060f410() {
         unsigned long long cnt = g_BNetLogin_WaitersSize;
         if (cnt) {
             do {
-                void* v4 = p->unk38;
-                if (v4) {
-                    (*(void (**)(void*, bool))(*(char**)v4 + 0x20))(v4, v4 != (void*)p);
+                void* waiterCallable = p->unk38;
+                if (waiterCallable) {
+                    (*(void (**)(void*, bool))(*(char**)waiterCallable + 0x20))(waiterCallable, waiterCallable != (void*)p);
                     p->unk38 = 0;
                 }
                 ++p;

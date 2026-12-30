@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140deb260_a1) == 0x18, "Struct_140deb260_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140deb260(Struct_140deb260_a1* object /* src: GUESS (low) */, void* a2, unsigned long long newCapacity /* src: GUESS (medium) */) {
+extern "C" void sub_140deb260(Struct_140deb260_a1* object /* src: GUESS (low) */, void* heapOwner /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
     void* unk00 = object->unk00;
     unsigned long long unk10;
     if (newCapacity == 0) {
@@ -40,6 +40,6 @@ extern "C" void sub_140deb260(Struct_140deb260_a1* object /* src: GUESS (low) */
     }
     int allocInfo = 2;
     void* mm = GMemory_pGlobalHeap;
-    object->unk00 = ((GMemoryHeap*)mm)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mm, a2, byteCount, &allocInfo);
+    object->unk00 = ((GMemoryHeap*)mm)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mm, heapOwner, byteCount, &allocInfo);
     object->unk10 = (void*)unk10;
 }

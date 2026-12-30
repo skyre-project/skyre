@@ -40,8 +40,8 @@ extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
 extern "C" void GWaitable_AddWaitHandler(void* a, void* fn, void* self);  // 140d758e0
 extern "C" void sub_140d75f10(char* a);
 
-extern "C" void* sub_140d74830(Struct_140d74830_self* a1, void* object /* src: GUESS (low) */, int a3) {
-    Struct_140d74830_self* self = a1;
+extern "C" void* sub_140d74830(Struct_140d74830_self* waitable /* src: GUESS (medium) */, void* object /* src: GUESS (low) */, int waitValue /* src: GUESS (medium) */) {
+    Struct_140d74830_self* self = waitable;
     self->unk00 = GRefCountImplCore_vftable;
     self->unk08 = 1;
     self->unk00 = GWaitable_vftable;
@@ -60,7 +60,7 @@ extern "C" void* sub_140d74830(Struct_140d74830_self* a1, void* object /* src: G
     self->unk00 = GSemaphoreWaitableIncrement_vftable;
     self->unk20 = object;
     self->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
-    self->unk28 = a3;
-    GWaitable_AddWaitHandler(object, (void*)&sub_140d75f10, a1);
-    return a1;
+    self->unk28 = waitValue;
+    GWaitable_AddWaitHandler(object, (void*)&sub_140d75f10, waitable);
+    return waitable;
 }

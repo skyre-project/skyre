@@ -16,16 +16,16 @@ struct Rec {
 };
 }
 
-extern "C" long long* sub_14131f160(long long* object /* src: GUESS (low) */, long long a2, long long* a3) {
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, (void*)a2);
-    *(long long*)(*(char**)a3 + 0x90) = a2;
-    *(long long*)(*(char**)a3 + 0x78) = object[1];
+extern "C" long long* sub_14131f160(long long* object /* src: GUESS (low) */, long long mask /* src: GUESS (medium) */, long long* callbackRef /* src: GUESS (medium) */) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, (void*)mask);
+    *(long long*)(*(char**)callbackRef + 0x90) = mask;
+    *(long long*)(*(char**)callbackRef + 0x78) = object[1];
     {
         Rec r;
-        r.v = a3[0];
-        r.fn = (void (*)(long long))a3[1];
-        a3[0] = 0;
-        a3[1] = 0;
+        r.v = callbackRef[0];
+        r.fn = (void (*)(long long))callbackRef[1];
+        callbackRef[0] = 0;
+        callbackRef[1] = 0;
         long long tmp;
         long long* callbackQueue = bnet_GetCallbackQueue(&tmp);
         bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, &r.v);

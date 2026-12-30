@@ -24,7 +24,7 @@ extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 
 namespace {
 struct EhGuard {
@@ -33,25 +33,26 @@ struct EhGuard {
 };
 }
 
-extern "C" void* sub_1413bb4f0(Struct_14134dc00* self, void* a2, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413bb4f0(Struct_14134dc00* self, void* emailText /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
     EhGuard g{(char*)self};
     bnet_Request_ctor_d39a0(self, 1, str_accountsRecoverUsername, 1, 0, 1);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a3[0];
-    self->unk23030 = a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    self->unk23028 = ownedSlot[0];
+    self->unk23030 = ownedSlot[1];
+    ownedSlot[0] = 0;
+    ownedSlot[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
-    const wchar_t* v8 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&v8);
+    const wchar_t* contentType = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&contentType);
     self->unk00 = DAT_141b06a60;
     bnet_Request_AddMaskedField_d4330((long long)self, str_emailAddress);
     bnet_Request_AddStandardHeaders(self);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_emailAddress, a2);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_emailAddress, emailText);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     return self;
 }

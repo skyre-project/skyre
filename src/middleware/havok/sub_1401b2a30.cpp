@@ -5,20 +5,21 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420bce08[];
-extern "C" long long sub_1401b2a30(clib::hkArray* a1);
+extern "C" long long sub_1401b2a30(clib::hkArray* array);
 
-extern "C" long long sub_1401b2a30(clib::hkArray* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_1401b2a30(clib::hkArray* array /* src: GUESS (high) */) {
     long long result;
     try {
-        a1->size = 0;
-        int v2 = a1->capacityAndFlags;
-        if (v2 < 0) {
-            a1->data = 0;
-            a1->capacityAndFlags = 0x80000000;
+        array->size = 0;
+        int capacity = array->capacityAndFlags;
+        if (capacity < 0) {
+            array->data = 0;
+            array->capacityAndFlags = 0x80000000;
         } else {
-            result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->data, 8 * v2);
-            a1->data = 0;
-            a1->capacityAndFlags = 0x80000000;
+            result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, array->data, 8 * capacity);
+            array->data = 0;
+            array->capacityAndFlags = 0x80000000;
         }
     } catch (...) {
         throw;

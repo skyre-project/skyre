@@ -25,8 +25,9 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" unsigned char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" char* GASRectangleObject_ctor(char* mem, char* owner);  // 140da7eb0
-extern "C" void GASRectangleObject_SetProperties_a9970(char* obj, char* arg2, unsigned char* arg3);  // 140da9970
+extern "C" void GASRectangleObject_SetProperties_a9970(char* obj, char* arg2, unsigned char* outputRect);  // 140da9970
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #pragma strict_gs_check(on)
 extern "C" void sub_140da9060(GASFnCall* fnCall) {
     Struct_140da9060_v4* rectangleObject;
@@ -41,9 +42,9 @@ extern "C" void sub_140da9060(GASFnCall* fnCall) {
             rectangleObject->unk10 = (rectangleObject->unk10 + 1) & 0x8FFFFFFF;
     } else {
         char* heap = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
-        char* v6 = (*(char* (**)(char*, int))(*(char**)heap + 0x50))(heap, 0x68);
-        if (v6)
-            rectangleObject = (Struct_140da9060_v4*)GASRectangleObject_ctor(v6, (char*)fnCall->Env);
+        char* heapMemory = (*(char* (**)(char*, int))(*(char**)heap + 0x50))(heap, 0x68);
+        if (heapMemory)
+            rectangleObject = (Struct_140da9060_v4*)GASRectangleObject_ctor(heapMemory, (char*)fnCall->Env);
         else
             rectangleObject = 0;
     }

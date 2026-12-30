@@ -23,11 +23,11 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 
 }  // namespace
-extern "C" __int64 sub_1411372a0(Struct_1411372a0_a1* self /* src: GUESS (medium) */, int a2) {
+extern "C" __int64 sub_1411372a0(Struct_1411372a0_a1* self /* src: GUESS (medium) */, int nodeIdx /* src: GUESS (medium) */) {
     ArrData* d = (ArrData*)&self->unk10;
     if (d->count == (int)(d->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 4);
     int* result = d->data;
-    result[d->count++] = a2;
+    result[d->count++] = nodeIdx;
     return (__int64)result;
 }

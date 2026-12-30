@@ -26,14 +26,15 @@ extern "C" char* DAT_143275ae0;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void sub_140cf8160(char* a, char* b, char* c, char* d);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d117b0(GASObjectInterface* self) {
     Struct_140d117b0_p* p = (Struct_140d117b0_p*)(*(void**)&self->pUserDataHolder);
     char r = 0;
     *(char**)self = DAT_141a27e60;
     if (p) {
-        char* v4 = (char*)p->unk08;
-        if (v4) {
-            sub_140cf8160(v4, 0, 0, 0);
+        char* userHandle = (char*)p->unk08;
+        if (userHandle) {
+            sub_140cf8160(userHandle, 0, 0, 0);
             (*(void (**)(char*, char*, void*))(*(char**)p->unk08 + 8))((char*)p->unk08, (char*)p->unk00, self);
             p = (Struct_140d117b0_p*)(*(void**)&self->pUserDataHolder);
         }

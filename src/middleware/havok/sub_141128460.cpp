@@ -9,24 +9,24 @@ extern "C" char DAT_141a98a00[];
 extern "C" char DAT_141a98a10[];
 extern "C" char DAT_141a98a20[];
 
-extern "C" void sub_141128460(hkpSimpleMeshShape* a1, hkStatisticsCollector* a2) {
-    int n0 = a1->vertices.capacityAndFlags;
-    if (n0 >= 0 || a2->includeUnmanagedArrayMemory) {
+extern "C" void sub_141128460(hkpSimpleMeshShape* shape /* src: GUESS (medium) */, hkStatisticsCollector* collector /* src: GUESS (medium) */) {
+    int n0 = shape->vertices.capacityAndFlags;
+    if (n0 >= 0 || collector->includeUnmanagedArrayMemory) {
         unsigned c = n0 < 0 ? ((unsigned)n0 & 0x3fffffff) : (unsigned)n0;
-        unsigned r = hkStatisticsCollector_getAllocatedSize(a1->vertices.data, c << 4);
-        a2->addChunk(3, str_Vertices, a1->vertices.data, (unsigned int)a1->vertices.size << 4, r);
+        unsigned r = hkStatisticsCollector_getAllocatedSize(shape->vertices.data, c << 4);
+        collector->addChunk(3, str_Vertices, shape->vertices.data, (unsigned int)shape->vertices.size << 4, r);
     }
-    int n1 = a1->triangles.capacityAndFlags;
-    if (n1 >= 0 || a2->includeUnmanagedArrayMemory) {
+    int n1 = shape->triangles.capacityAndFlags;
+    if (n1 >= 0 || collector->includeUnmanagedArrayMemory) {
         unsigned c = n1 < 0 ? ((unsigned)n1 & 0x3fffffff) : (unsigned)n1;
-        unsigned r = hkStatisticsCollector_getAllocatedSize(a1->triangles.data, c << 4);
-        a2->addChunk(3, str_Triangles, a1->triangles.data, (unsigned int)a1->triangles.size << 4, r);
+        unsigned r = hkStatisticsCollector_getAllocatedSize(shape->triangles.data, c << 4);
+        collector->addChunk(3, str_Triangles, shape->triangles.data, (unsigned int)shape->triangles.size << 4, r);
     }
-    int n2 = a1->materialIndices.capacityAndFlags;
-    if (n2 >= 0 || a2->includeUnmanagedArrayMemory) {
+    int n2 = shape->materialIndices.capacityAndFlags;
+    if (n2 >= 0 || collector->includeUnmanagedArrayMemory) {
         unsigned c = n2 < 0 ? ((unsigned)n2 & 0x3fffffff) : (unsigned)n2;
-        unsigned r = hkStatisticsCollector_getAllocatedSize(a1->materialIndices.data, c);
-        a2->addChunk(3, str_MaterialIds, a1->materialIndices.data, (unsigned int)a1->materialIndices.size, r);
+        unsigned r = hkStatisticsCollector_getAllocatedSize(shape->materialIndices.data, c);
+        collector->addChunk(3, str_MaterialIds, shape->materialIndices.data, (unsigned int)shape->materialIndices.size, r);
     }
-    hkpShapeCollection_calcContentStatistics((char*)a1, (char*)a2);
+    hkpShapeCollection_calcContentStatistics((char*)shape, (char*)collector);
 }

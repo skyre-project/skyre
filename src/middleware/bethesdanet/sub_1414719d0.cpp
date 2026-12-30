@@ -52,12 +52,12 @@ struct TempStr {
 };
 }
 
-extern "C" void sub_1414719d0(void* a1, int* a2, uint64_t* a3, Struct_1414719d0_a4* a4) {
+extern "C" void sub_1414719d0(void* node /* src: GUESS (medium) */, int* language /* src: GUESS (medium) */, uint64_t* status /* src: GUESS (medium) */, Struct_1414719d0_a4* error /* src: GUESS (medium) */) {
     StrView sv;
     sv.ptr = nullptr;
     sv.len = 0;
 
-    if (bnet_JsonNode_ReadStringView(a1, &str_Empty_19, (unsigned long long*)&sv) == 0) {
+    if (bnet_JsonNode_ReadStringView(node, &str_Empty_19, (unsigned long long*)&sv) == 0) {
         TempStr s;
         s.data = nullptr;
         s.cap = nullptr;
@@ -71,13 +71,13 @@ extern "C" void sub_1414719d0(void* a1, int* a2, uint64_t* a3, Struct_1414719d0_
         if (s.cap != s.data)
             cstr = s.data;
 
-        *a2 = bnet_ParseLanguage(cstr);
+        *language = bnet_ParseLanguage(cstr);
     } else {
-        *a3 = 0x1000000010000ULL;
-        a4->unk08 = 0;
-        a4->unk10 = 0;
+        *status = 0x1000000010000ULL;
+        error->unk08 = 0;
+        error->unk10 = 0;
         unsigned long long len = bnet_StringLength("\"language\" could not be parsed successfully");
-        FixedString_Append_8baf0((char*)a4, "\"language\" could not be parsed successfully", len);
+        FixedString_Append_8baf0((char*)error, "\"language\" could not be parsed successfully", len);
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                 bnet_Log_BDK_Internal((void*)1, "JSON response error in ConvertLanguage: \"language\" could not be parsed successfully");

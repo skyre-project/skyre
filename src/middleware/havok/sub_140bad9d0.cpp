@@ -13,8 +13,8 @@ extern "C" void hkpLimitedHingeConstraintData_Atoms_assign(char* a, void* b);  /
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
 struct Opaque_140bad9d0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140bad9d0(Opaque_140bad9d0_a1* a1, Struct_140bad9d0_a2* object /* src: GUESS (low) */) {
-    hkpLimitedHingeConstraintData_Atoms_assign((char*)object, a1);
+extern "C" void sub_140bad9d0(Opaque_140bad9d0_a1* src /* src: GUESS (medium) */, Struct_140bad9d0_a2* object /* src: GUESS (low) */) {
+    hkpLimitedHingeConstraintData_Atoms_assign((char*)object, src);
     char* v = object->unkB0;
     if (v)
         hkReferencedObject_AddReference(v);

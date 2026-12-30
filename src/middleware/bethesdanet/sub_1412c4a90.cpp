@@ -53,10 +53,11 @@ extern "C" char DAT_141ad4928[];
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412c4a90(Struct_1412c4a90_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c4a90_a3* src /* src: GUESS (medium) */) {
     long long result = -1;
     void* preferenceInfo[5];
-    long long v15[2];
+    long long request[2];
     void* callbackHolder[3];
     void** callbackVtable;
     void** callbackPtr;
@@ -82,18 +83,18 @@ extern "C" long long sub_1412c4a90(Struct_1412c4a90_a1* self /* src: GUESS (medi
         callbackVtable = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
 
         void** globalContext = (void**)((void* (*)())sub_1412b71c0)();
-        bnet_Mods_StartUpdateContentPreference(v15, *globalContext, preferenceInfo, &callbackVtable);
+        bnet_Mods_StartUpdateContentPreference(request, *globalContext, preferenceInfo, &callbackVtable);
         if (function)
             function(callbackPtr);
         callbackPtr = 0;
-        result = v15[1];
-        if (v15[1] != -1) {
+        result = request[1];
+        if (request[1] != -1) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
             void** asyncRequest;
             if (memory)
-                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, v15, (void**)src);
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, request, (void**)src);
             else
                 asyncRequest = 0;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);

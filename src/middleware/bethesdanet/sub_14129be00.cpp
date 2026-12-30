@@ -91,18 +91,18 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" uint64_t sub_14129be00(void* a1, uint64_t a2, StdFunc* a3) {
+extern "C" uint64_t sub_14129be00(void* a1, uint64_t request /* src: GUESS (low) */, StdFunc* callback /* src: GUESS (low) */) {
     (void)a1;
-    FuncGuard fg(a3);
+    FuncGuard fg(callback);
     uint64_t id = 0xFFFFFFFFFFFFFFFFULL;
 
-    if (a2) {
+    if (request) {
         Request req;
         req.f08 = nullptr;
         req.f10 = 0;
         req.f18 = 0;
         req.f20 = 0;
-        req.vtable_or_arg = a2;
+        req.vtable_or_arg = request;
         RequestGuard rg(&req);
 
         CallbackFrame cb;
@@ -148,18 +148,18 @@ extern "C" uint64_t sub_14129be00(void* a1, uint64_t a2, StdFunc* a3) {
                 *mem = vtbl_141ad16e8;
                 StdFunc* dst = (StdFunc*)(mem + 9);
                 dst->impl = nullptr;
-                void** c = a3->impl;
+                void** c = callback->impl;
                 if (c) {
-                    if ((void*)c != (void*)a3) {
+                    if ((void*)c != (void*)callback) {
                         dst->impl = c;
-                        a3->impl = nullptr;
+                        callback->impl = nullptr;
                     } else {
                         dst->impl = (void**)((*(void*** (**)(void**, StdFunc*))((char*)*c + 0x8))(c, dst));
-                        void** c2 = a3->impl;
+                        void** c2 = callback->impl;
                         if (c2) {
-                            bool not_local = ((void*)c2 != (void*)a3);
+                            bool not_local = ((void*)c2 != (void*)callback);
                             (*(void (**)(void**, bool))((char*)*c2 + 0x20))(c2, not_local);
-                            a3->impl = nullptr;
+                            callback->impl = nullptr;
                         }
                     }
                 }

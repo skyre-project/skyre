@@ -35,19 +35,20 @@ extern "C" void BNETRequester_OnRequestDone(int a1, void* key);  // 1405f9ea0
 extern "C" char DAT_1418efac8[];
 extern "C" long long DAT_1431e0138;
 
-extern "C" long long sub_1405f3fb0(Struct_1405f3fb0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, void* a3, void* a4, Struct_1405f3fb0_a5* a5, void* srcName /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_1405f3fb0(Struct_1405f3fb0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, void* requestKey /* src: GUESS (low) */, void* requestData /* src: GUESS (low) */, Struct_1405f3fb0_a5* platformFn /* src: GUESS (low) */, void* srcName /* src: GUESS (medium) */) {
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F != 0) {
         void* callbackStorage[9];
         callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         callbackStorage[1] = (void*)BNETRequester_OnRequestDone;
         callbackStorage[7] = callbackStorage;
-        long long v11 = (*(long long (**)(long long, void*, void*, void*))a5)(
-            g_pBSPlatform_BSBethesdaPlatform + a5->unk08, a3, a4, callbackStorage);
-        long long result = v11;
-        if (v11 == -1) {
+        long long platformHandle = (*(long long (**)(long long, void*, void*, void*))platformFn)(
+            g_pBSPlatform_BSBethesdaPlatform + platformFn->unk08, requestKey, requestData, callbackStorage);
+        long long result = platformHandle;
+        if (platformHandle == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)v11);
+            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)platformHandle);
         }
         return result;
     } else {

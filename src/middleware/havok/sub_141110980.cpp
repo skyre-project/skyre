@@ -77,24 +77,25 @@ struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
-extern "C" char* sub_141110980(Struct_141110980_a1* a1, Struct_141110980_a2* a2) {
-    a1->unk00 = a2->unk00;
-    int v4 = a2->unk10;
-    int v5 = v4;
-    if (v4 > a1->unk10)
-        v5 = a1->unk10;
-    int v6 = a1->unk14 & 0x3FFFFFFF;
-    if (v6 < v4) {
-        int v7 = 2 * v6;
-        int v8 = v4;
-        if (v4 < v7)
-            v8 = v7;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->unk08, v8, 0x18);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_141110980(Struct_141110980_a1* dest /* src: GUESS (medium) */, Struct_141110980_a2* source /* src: GUESS (medium) */) {
+    dest->unk00 = source->unk00;
+    int srcCount = source->unk10;
+    int copyCount = srcCount;
+    if (srcCount > dest->unk10)
+        copyCount = dest->unk10;
+    int dstCap = dest->unk14 & 0x3FFFFFFF;
+    if (dstCap < srcCount) {
+        int doubleCap = 2 * dstCap;
+        int reqCap = srcCount;
+        if (srcCount < doubleCap)
+            reqCap = doubleCap;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&dest->unk08, reqCap, 0x18);
     }
-    char* p = (char*)a1->unk08;
-    if (v5 > 0) {
-        intptr_t off = a2->unk08 - p;
-        long long n = v5;
+    char* p = (char*)dest->unk08;
+    if (copyCount > 0) {
+        intptr_t off = source->unk08 - p;
+        long long n = copyCount;
         do {
             __m128i x = _mm_loadu_si128((__m128i*)(p + off));
             p += 0x18;
@@ -103,46 +104,46 @@ extern "C" char* sub_141110980(Struct_141110980_a1* a1, Struct_141110980_a2* a2)
             --n;
         } while (n);
     }
-    char* v13 = (char*)(a1->unk08)[v5].unk00;
-    int v14 = v4 - v5;
-    if (v14 > 0) {
-        intptr_t off2 = a2->unk08 + 0x18LL * v5 - v13;
+    char* tailPtr = (char*)(dest->unk08)[copyCount].unk00;
+    int tailLeft = srcCount - copyCount;
+    if (tailLeft > 0) {
+        intptr_t off2 = source->unk08 + 0x18LL * copyCount - tailPtr;
         do {
-            if (v13) {
-                _mm_storeu_si128((__m128i*)v13, _mm_loadu_si128((__m128i*)(v13 + off2)));
-                _mm_store_sd((double*)&((Struct_141110980_v13*)v13)->unk10[0], _mm_load_sd((double*)&((Struct_141110980_v13_b*)((char*)v13 + off2))->unk10[0]));
+            if (tailPtr) {
+                _mm_storeu_si128((__m128i*)tailPtr, _mm_loadu_si128((__m128i*)(tailPtr + off2)));
+                _mm_store_sd((double*)&((Struct_141110980_v13*)tailPtr)->unk10[0], _mm_load_sd((double*)&((Struct_141110980_v13_b*)((char*)tailPtr + off2))->unk10[0]));
             }
-            v13 += 0x18;
-            --v14;
-        } while (v14);
+            tailPtr += 0x18;
+            --tailLeft;
+        } while (tailLeft);
     }
-    a1->unk10 = v4;
-    int c24 = a1->unk24;
-    if ((c24 & 0x3FFFFFFF) < a2->unk20) {
+    dest->unk10 = srcCount;
+    int c24 = dest->unk24;
+    if ((c24 & 0x3FFFFFFF) < source->unk20) {
         if (c24 >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk18, (unsigned int)(4 * (c24 & 0x3FFFFFFF)));
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(dest->unk18, (unsigned int)(4 * (c24 & 0x3FFFFFFF)));
         }
-        int v21 = 4 * a2->unk20;
-        a1->unk18 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v21);
-        a1->unk24 = v21 / 4;
+        int byteBudget = 4 * source->unk20;
+        dest->unk18 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteBudget);
+        dest->unk24 = byteBudget / 4;
     }
-    int v18 = a2->unk20;
-    a1->unk20 = v18;
-    int* w = (int*)a1->unk18;
-    if (v18 > 0) {
-        intptr_t o = a2->unk18 - (char*)w;
+    int srcLen = source->unk20;
+    dest->unk20 = srcLen;
+    int* w = (int*)dest->unk18;
+    if (srcLen > 0) {
+        intptr_t o = source->unk18 - (char*)w;
         long long k = 0;
-        long long lim = v18;
+        long long lim = srcLen;
         do {
             ++k;
             *w = *(int*)((char*)w + o);
             ++w;
         } while (k < lim);
     }
-    a1->unk28 = a2->unk28;
-    a1->unk2C = a2->unk2C;
-    a1->unk30 = a2->unk30;
-    a1->unk31 = a2->unk31;
-    a1->unk32 = a2->unk32;
-    return (char*)a1;
+    dest->unk28 = source->unk28;
+    dest->unk2C = source->unk2C;
+    dest->unk30 = source->unk30;
+    dest->unk31 = source->unk31;
+    dest->unk32 = source->unk32;
+    return (char*)dest;
 }

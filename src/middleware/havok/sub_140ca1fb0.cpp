@@ -17,25 +17,25 @@ extern "C" char DAT_141a15328[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" void** sub_140ca1fb0(hkxAttributeHolder* a1, long long a2, long long a3, long long a4) {
-    *(void**)a1 = hkxAttributeHolder_vftable;
-    int n = a1->attributeGroups.size - 1;
+extern "C" void** sub_140ca1fb0(hkxAttributeHolder* attrHolder /* src: GUESS (medium) */, long long a2, long long a3, long long a4) {
+    *(void**)attrHolder = hkxAttributeHolder_vftable;
+    int n = attrHolder->attributeGroups.size - 1;
     if (n >= 0) {
-        char* p = (char*)((Struct_140ca1fb0_data_el*)a1->attributeGroups.data)[n].unk00;
+        char* p = (char*)((Struct_140ca1fb0_data_el*)attrHolder->attributeGroups.data)[n].unk00;
         do {
             hkxAttributeGroup_dtor(p);
             p -= 0x18;
             --n;
         } while (n >= 0);
     }
-    int cap = a1->attributeGroups.capacityAndFlags;
-    a1->attributeGroups.size = 0;
+    int cap = attrHolder->attributeGroups.capacityAndFlags;
+    attrHolder->attributeGroups.size = 0;
     if (cap >= 0) {
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->attributeGroups.data,
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, attrHolder->attributeGroups.data,
                                                                                                                                           0x18u * ((unsigned int)cap & 0x3FFFFFFFu));
     }
-    a1->attributeGroups.data = 0;
-    a1->attributeGroups.capacityAndFlags = 0x80000000u;
-    *(void**)a1 = hkBaseObject_vftable;
+    attrHolder->attributeGroups.data = 0;
+    attrHolder->attributeGroups.capacityAndFlags = 0x80000000u;
+    *(void**)attrHolder = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

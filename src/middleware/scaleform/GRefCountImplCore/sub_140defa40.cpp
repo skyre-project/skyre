@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_140defa40_entry) == 0x24, "Struct_140defa40_entry la
 }
 
 extern "C" unsigned int GFxDisplayContextFilters_CopyFilterStateFrom(void* self, void* state);  // 140defef0
-extern "C" double GMatrix2D_GetXScale(void* a1);  // 140d03910
-extern "C" double GMatrix2D_GetYScale(void* a1);  // 140d03940
+extern "C" double GMatrix2D_GetXScale(void* matrix);  // 140d03910
+extern "C" double GMatrix2D_GetYScale(void* matrix);  // 140d03940
 
 extern "C" char vtbl_1420cd868[];
 extern "C" char vtbl_1420cce10[];
@@ -53,7 +53,7 @@ struct RefObj {
 };
 }
 
-extern "C" bool sub_140defa40(GFxDisplayContext* a1, GFxDisplayContextFilters* state /* src: GUESS (medium) */, GFxCharacter* a3, ArrayArg* rec /* src: GUESS (low) */) {
+extern "C" bool sub_140defa40(GFxDisplayContext* displayContext /* src: GUESS (low) */, GFxDisplayContextFilters* state /* src: GUESS (medium) */, GFxCharacter* character /* src: GUESS (low) */, ArrayArg* rec /* src: GUESS (low) */) {
     uint64_t count = rec->size;
     if (!count)
         return false;
@@ -103,73 +103,73 @@ extern "C" bool sub_140defa40(GFxDisplayContext* a1, GFxDisplayContextFilters* s
     if (!hasEffect)
         return false;
 
-    GFxDisplayContextFilters_CopyFilterStateFrom(state, &a1->IsInPrePass);
-    a1->scrXScale = GMatrix2D_GetXScale(&a1->ViewportMatrix_M_);
-    a1->scrYScale = GMatrix2D_GetYScale(&a1->ViewportMatrix_M_);
+    GFxDisplayContextFilters_CopyFilterStateFrom(state, &displayContext->IsInPrePass);
+    displayContext->scrXScale = GMatrix2D_GetXScale(&displayContext->ViewportMatrix_M_);
+    displayContext->scrYScale = GMatrix2D_GetYScale(&displayContext->ViewportMatrix_M_);
 
     float tmpRect[4];
-    float* rect = ((float* (*)(GFxCharacter*, float*, uint64_t))a3->vtbl->Unk_0D)(a3, tmpRect, (uint64_t)(void*)a1->pParentMatrix);
+    float* rect = ((float* (*)(GFxCharacter*, float*, uint64_t))character->vtbl->Unk_0D)(character, tmpRect, (uint64_t)(void*)displayContext->pParentMatrix);
 
     float r1 = rect[1];
     float r2 = rect[2];
     float r3 = rect[3];
     float x0 = rect[0] - padX;
-    a1->mcRect_Top = r1;
-    a1->mcRect_Right = r2;
-    a1->mcRect_Bottom = r3;
+    displayContext->mcRect_Top = r1;
+    displayContext->mcRect_Right = r2;
+    displayContext->mcRect_Bottom = r3;
 
-    float x1 = padX + a1->mcRect_Right;
-    float y0 = a1->mcRect_Top - padY;
-    *(float*)&a1->mcRect_Left = x0;
-    float y1 = padY + a1->mcRect_Bottom;
-    a1->mcRect_Right = x1;
-    a1->mcRect_Top = y0;
-    a1->mcRect_Bottom = y1;
+    float x1 = padX + displayContext->mcRect_Right;
+    float y0 = displayContext->mcRect_Top - padY;
+    *(float*)&displayContext->mcRect_Left = x0;
+    float y1 = padY + displayContext->mcRect_Bottom;
+    displayContext->mcRect_Right = x1;
+    displayContext->mcRect_Top = y0;
+    displayContext->mcRect_Bottom = y1;
 
-    a1->mcWidth = (int32_t)(int64_t)ceilf((x1 - x0) * a1->scrXScale);
-    a1->mcHeight = (int32_t)(int64_t)ceilf((a1->mcRect_Bottom - a1->mcRect_Top) * a1->scrYScale);
+    displayContext->mcWidth = (int32_t)(int64_t)ceilf((x1 - x0) * displayContext->scrXScale);
+    displayContext->mcHeight = (int32_t)(int64_t)ceilf((displayContext->mcRect_Bottom - displayContext->mcRect_Top) * displayContext->scrYScale);
 
-    GFxRenderConfig* ctxHolder = (GFxRenderConfig*)(void*)a1->pRenderConfig;
+    GFxRenderConfig* ctxHolder = (GFxRenderConfig*)(void*)displayContext->pRenderConfig;
     GRenderer* ren = (GRenderer*)(void*)ctxHolder->pRenderer;
     (*(void (**)(void*))(*(uintptr_t*)ren + 0x170))(ren);
 
-    ctxHolder = (GFxRenderConfig*)(void*)a1->pRenderConfig;
+    ctxHolder = (GFxRenderConfig*)(void*)displayContext->pRenderConfig;
     ren = (GRenderer*)(void*)ctxHolder->pRenderer;
     RefObj* newSurf = (*(RefObj * (**)(void*, void*, uint32_t, uint32_t, bool))(*(uintptr_t*)ren + 0x50))(
-        ren, &a1->mcRect_Left, a1->mcWidth, a1->mcHeight, true);
+        ren, &displayContext->mcRect_Left, displayContext->mcWidth, displayContext->mcHeight, true);
 
     if (newSurf)
         _InterlockedExchangeAdd(&newSurf->refCount, 1);
 
-    RefObj* oldSurf = (RefObj*)a1->pFilterRTT;
+    RefObj* oldSurf = (RefObj*)displayContext->pFilterRTT;
     if (oldSurf) {
         if (_InterlockedExchangeAdd(&oldSurf->refCount, -1) == 1) {
             if (oldSurf)
                 oldSurf->vtbl[0](oldSurf, 1);
         }
     }
-    a1->pFilterRTT = newSurf;
+    displayContext->pFilterRTT = newSurf;
 
     if (!newSurf) {
-        GFxDisplayContextFilters_CopyFilterStateFrom(&a1->IsInPrePass, state);
+        GFxDisplayContextFilters_CopyFilterStateFrom(&displayContext->IsInPrePass, state);
         return false;
     }
 
-    bool flagZero = (a1->Is3D == 0);
-    *(void**)&a1->pRealParentCxform = (void*)a1->pParentCxform;
-    *(void**)&a1->pParentCxform = vtbl_1420cd868;
+    bool flagZero = (displayContext->Is3D == 0);
+    *(void**)&displayContext->pRealParentCxform = (void*)displayContext->pParentCxform;
+    *(void**)&displayContext->pParentCxform = vtbl_1420cd868;
     if (!flagZero) {
-        *(void**)&a1->pRealParentMatrix3D = (void*)a1->pParentMatrix3D;
-        *(void**)&a1->pParentMatrix3D = vtbl_1420cce10;
-        ctxHolder = (GFxRenderConfig*)(void*)a1->pRenderConfig;
+        *(void**)&displayContext->pRealParentMatrix3D = (void*)displayContext->pParentMatrix3D;
+        *(void**)&displayContext->pParentMatrix3D = vtbl_1420cce10;
+        ctxHolder = (GFxRenderConfig*)(void*)displayContext->pRenderConfig;
         ren = (GRenderer*)(void*)ctxHolder->pRenderer;
         ren->vtbl->SetWorld3D(ren, 0);
-        a1->Is3D = 0;
+        displayContext->Is3D = 0;
     }
 
-    ctxHolder = (GFxRenderConfig*)(void*)a1->pRenderConfig;
+    ctxHolder = (GFxRenderConfig*)(void*)displayContext->pRenderConfig;
     ren = (GRenderer*)(void*)ctxHolder->pRenderer;
     ((void (*)(GRenderer*, uint32_t))ren->vtbl->PushBlendMode)(ren, 0x0D);
-    ++*(uint32_t*)&a1->FilterStack;
+    ++*(uint32_t*)&displayContext->FilterStack;
     return true;
 }

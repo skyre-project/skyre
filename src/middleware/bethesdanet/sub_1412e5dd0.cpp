@@ -27,11 +27,11 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_1412e5dd0(void* object /* src: GUESS (low) */, void* filter /* src: GUESS (medium) */, void* a3) {
+extern "C" void* sub_1412e5dd0(void* object /* src: GUESS (low) */, void* filter /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     try {
         if (!bnet_Library_IsRunning(object)) {
             Fn fn;
-            void* copy = (*(void* (**)(void*, Fn*))(*(char**)a3 + 0x18))(a3, &fn);
+            void* copy = (*(void* (**)(void*, Fn*))(*(char**)factory + 0x18))(factory, &fn);
             bnet_MakeOperation_AndQueueCallback_dace0(object, 0x1000000000006ULL, copy);
             if (fn.f)
                 fn.f(fn.a);
@@ -39,7 +39,7 @@ extern "C" void* sub_1412e5dd0(void* object /* src: GUESS (low) */, void* filter
         } else {
             Fn fn1;
             Fn fn2;
-            void* requestCallback = (*(void* (**)(void*, Fn*))(*(char**)a3 + 0x18))(a3, &fn2);
+            void* requestCallback = (*(void* (**)(void*, Fn*))(*(char**)factory + 0x18))(factory, &fn2);
             void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
             fn1.a = (long long)bnet_ContentSearchRequest_ctor(obj, 0x11, filter, requestCallback);
             fn1.f = (void (*)(long long))bnet_DeleteObject_d7800;

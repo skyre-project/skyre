@@ -37,24 +37,25 @@ extern "C" void* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GASRectangleObject_GetProperties_a8f10(char* a, char* b, char* c);  // 140da8f10
 extern "C" void GASRectangleObject_SetProperties_a9970(char* a, char* b, char* c);  // 140da9970
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da7020(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 0x11)) {
         ((void (*)(char*, char*, int, int))GASFnCall_ThisPtrError)((char*)fnCall, "Rectangle", 0, 0);
         return;
     }
-    alignas(8) unsigned char v15_ff[0x20];  // frame_fix: retail frame object v15 (v15), class 20
+    alignas(8) unsigned char v15_ff[0x20];  // frame_fix: retail frame object deltaValue (deltaValue), class 20
     typedef char v15_ff_t[16];
-    v15_ff_t& v15 = *reinterpret_cast<v15_ff_t*>(v15_ff + 0x0);
+    v15_ff_t& deltaValue = *reinterpret_cast<v15_ff_t*>(v15_ff + 0x0);
     char buffer[32];
-    char v18[32];
+    char offsetXValue[32];
     char blk[128];
     char* rectangleValues = blk;
     char* rectangleY = blk + 0x20;
-    v18[0] = 0;
+    offsetXValue[0] = 0;
     buffer[0] = 0;
     if (fnCall->NArgs > 0) {
         void* offsetXArgument = GASFnCall_Arg((char*)fnCall, 0);
-        GASValue_assign((unsigned char*)v18, (unsigned char*)offsetXArgument);
+        GASValue_assign((unsigned char*)offsetXValue, (unsigned char*)offsetXArgument);
         if (fnCall->NArgs > 1) {
             void* offsetYArgument = GASFnCall_Arg((char*)fnCall, 1);
             GASValue_assign((unsigned char*)buffer, (unsigned char*)offsetYArgument);
@@ -65,21 +66,21 @@ extern "C" void sub_140da7020(GASFnCall* fnCall) {
     blk[0x20] = 0;
     blk[0x40] = 0;
     blk[0x60] = 0;
-    char* v8 = thisPtr ? (char*)(thisPtr - 0x20) : 0;
-    GASRectangleObject_GetProperties_a8f10(v8, (char*)&fnCall->Env->StringContext_pContext, rectangleValues);
+    char* rectBase = thisPtr ? (char*)(thisPtr - 0x20) : 0;
+    GASRectangleObject_GetProperties_a8f10(rectBase, (char*)&fnCall->Env->StringContext_pContext, rectangleValues);
     double oldX = GASValue_ToNumber((Val*)rectangleValues, (char*)fnCall->Env);
-    double deltaX = GASValue_ToNumber((Val*)v18, (char*)fnCall->Env);
-    v15[0] = 3;
-    ((Struct_140da7020_v15*)v15)->unk08 = oldX + deltaX;
-    GASValue_assign((unsigned char*)rectangleValues, (unsigned char*)v15);
-    GASValue_dtor(v15);
+    double deltaX = GASValue_ToNumber((Val*)offsetXValue, (char*)fnCall->Env);
+    deltaValue[0] = 3;
+    ((Struct_140da7020_v15*)deltaValue)->unk08 = oldX + deltaX;
+    GASValue_assign((unsigned char*)rectangleValues, (unsigned char*)deltaValue);
+    GASValue_dtor(deltaValue);
     double oldY = GASValue_ToNumber((Val*)rectangleY, (char*)fnCall->Env);
     double deltaY = GASValue_ToNumber((Val*)buffer, (char*)fnCall->Env);
-    v15[0] = 3;
-    ((Struct_140da7020_v15*)v15)->unk08 = oldY + deltaY;
-    GASValue_assign((unsigned char*)rectangleY, (unsigned char*)v15);
-    GASValue_dtor(v15);
-    GASRectangleObject_SetProperties_a9970(v8, (char*)&fnCall->Env->StringContext_pContext, rectangleValues);
+    deltaValue[0] = 3;
+    ((Struct_140da7020_v15*)deltaValue)->unk08 = oldY + deltaY;
+    GASValue_assign((unsigned char*)rectangleY, (unsigned char*)deltaValue);
+    GASValue_dtor(deltaValue);
+    GASRectangleObject_SetProperties_a9970(rectBase, (char*)&fnCall->Env->StringContext_pContext, rectangleValues);
     char* p = blk + 128;
     int n = 4;
     do {
@@ -88,5 +89,5 @@ extern "C" void sub_140da7020(GASFnCall* fnCall) {
         --n;
     } while (n);
     GASValue_dtor(buffer);
-    GASValue_dtor(v18);
+    GASValue_dtor(offsetXValue);
 }

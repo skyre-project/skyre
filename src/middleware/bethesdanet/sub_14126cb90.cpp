@@ -4,21 +4,21 @@
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void std_vector_Xlen_74300(void*);  // 141274300
 
-extern "C" long long* sub_14126cb90(long long* a1, long long* other /* src: GUESS (medium) */) {
+extern "C" long long* sub_14126cb90(long long* dest /* src: GUESS (medium) */, long long* other /* src: GUESS (medium) */) {
     unsigned long long i = 0;
-    a1[0] = 0;
-    a1[1] = 0;
-    a1[2] = 0;
+    dest[0] = 0;
+    dest[1] = 0;
+    dest[2] = 0;
     long long n = (other[1] - other[0]) >> 3;
     if (n) {
         if ((unsigned long long)n > 0x1FFFFFFFFFFFFFFFULL)
-            std_vector_Xlen_74300(a1);
+            std_vector_Xlen_74300(dest);
         unsigned long long bytes = (unsigned long long)n * 8;
         unsigned long long* p = (unsigned long long*)g_bnet_ModDetails_dtor_pItem(bytes);
-        a1[0] = (long long)p;
-        a1[1] = (long long)p;
-        unsigned long long* q = (unsigned long long*)a1[0];
-        a1[2] = (long long)q + (long long)bytes;
+        dest[0] = (long long)p;
+        dest[1] = (long long)p;
+        unsigned long long* q = (unsigned long long*)dest[0];
+        dest[2] = (long long)q + (long long)bytes;
         unsigned long long cnt = (unsigned long long)(other[1] - other[0] + 7) >> 3;
         if (other[0] > other[1])
             cnt = 0;
@@ -30,7 +30,7 @@ extern "C" long long* sub_14126cb90(long long* a1, long long* other /* src: GUES
                 ++i;
             } while (i != cnt);
         }
-        a1[1] = (long long)q;
+        dest[1] = (long long)q;
     }
-    return a1;
+    return dest;
 }

@@ -32,8 +32,8 @@ extern "C" char vtbl_141a2cf60[];
 extern "C" char vtbl_141a2d0e0[];
 extern "C" char vtbl_141a2d160[];
 
-extern "C" void* sub_140d6fef0(Struct_140d6fef0_a1* self, void* a2, unsigned int idx /* src: GUESS (low) */) {
-    self->pParentFmt = a2;
+extern "C" void* sub_140d6fef0(Struct_140d6fef0_a1* self, void* parentFmt /* src: GUESS (medium) */, unsigned int idx /* src: GUESS (low) */) {
+    self->pParentFmt = parentFmt;
     self->unk00 = vtbl_141a2cf60;
     self->IsConverted = 0;
     _ReadWriteBarrier();

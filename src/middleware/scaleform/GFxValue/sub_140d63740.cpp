@@ -135,7 +135,7 @@ static_assert(sizeof(Struct_140d63740_entry) == 0x10, "Struct_140d63740_entry la
 extern "C" char GFxSprite_GotoLabeledFrame(GFxSprite* self, const char* label, int offset);  // 140d62c30
 extern "C" bool GFxASCharacter_HasEventHandler(char* self, unsigned int* event);  // 140d359f0
 extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int kind);  // 140d4aca0
-extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** a3);  // 140d27890
+extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** baseRef);  // 140d27890
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -148,6 +148,7 @@ struct Event16 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_140d63740_a2* event /* src: GUESS (medium) */) {
     Struct_140d63740_st* st = (Struct_140d63740_st*)((self->unk348 & 0x40) ? (char*)self->pDef : (char*)0);
     if (st) {
@@ -175,17 +176,17 @@ extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_
     }
 
     if (!GFxASCharacter_HasEventHandler((char*)self, (unsigned int*)event)) {
-        Struct_140d63740_v30* v30;
+        Struct_140d63740_v30* eventName;
         Struct_140d63740_root0* root0 = (Struct_140d63740_root0*)((char* (*)(char*))self->vtbl->vf1C)((char*)self);
-        GASValueProperty_delete_27890(event, (unsigned long long*)&v30, (char**)&root0->unkF0);
-        if (v30->unk18 != 0) {
-            unsigned char v29[0x20];
+        GASValueProperty_delete_27890(event, (unsigned long long*)&eventName, (char**)&root0->unkF0);
+        if (eventName->unk18 != 0) {
+            unsigned char callBuffer[0x20];
             unsigned char handled = 0;
             Struct_140d63740_owner* owner = (Struct_140d63740_owner*)self->ASMovieClipObj;
-            v29[0] = 0;
+            callBuffer[0] = 0;
             if (owner || (owner = (Struct_140d63740_owner*)self->pProto) != 0) {
                 char r = (*(char (**)(char*, char*, unsigned long long*, unsigned char*))(owner->unk20 + 0x58))(
-                    (char*)&owner->unk20, (char*)&self->ASEnvironment_StringContext_pContext, (unsigned long long*)&v30, v29);
+                    (char*)&owner->unk20, (char*)&self->ASEnvironment_StringContext_pContext, (unsigned long long*)&eventName, callBuffer);
                 if (r) handled = 1;
             }
             if (((*(unsigned int*)event - 0x40) & 0xffffffbf) == 0) {
@@ -219,15 +220,15 @@ extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_
                     handled &= (unsigned char)ok;
                 }
             }
-            GASValue_dtor((char*)v29);
+            GASValue_dtor((char*)callBuffer);
             if (handled) {
-                Struct_140d63740_name* name = (Struct_140d63740_name*)v30;
+                Struct_140d63740_name* name = (Struct_140d63740_name*)eventName;
                 if (--name->unk10 == 0) GASStringNode_ReleaseNode(name);
                 goto queue;
             }
         }
         {
-            Struct_140d63740_name* name = (Struct_140d63740_name*)v30;
+            Struct_140d63740_name* name = (Struct_140d63740_name*)eventName;
             if (--name->unk10 == 0) GASStringNode_ReleaseNode(name);
         }
         return 0;

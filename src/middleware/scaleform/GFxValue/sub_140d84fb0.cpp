@@ -54,12 +54,12 @@ __forceinline unsigned long long* E(unsigned long long* base, unsigned long long
 }
 }
 
-extern "C" unsigned long long* sub_140d84fb0(unsigned long long* self, unsigned long long a2, Struct_140d84fb0_a3* pmemAddr /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_140d84fb0(unsigned long long* self, unsigned long long heapOwner /* src: GUESS (medium) */, Struct_140d84fb0_a3* pmemAddr /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     unsigned long long* result;
     Struct_140d84fb0_base* t = (Struct_140d84fb0_base*)self[0];
     if (!t || 5ULL * t->unk00 > 4ULL * t->unk08 + 4ULL) {
         unsigned long long cap = t ? 2ULL * t->unk08 + 2ULL : 8ULL;
-        GHashSetBase_setRawCapacity_86680(self, a2, cap, a2);
+        GHashSetBase_setRawCapacity_86680(self, heapOwner, cap, heapOwner);
     }
     unsigned long long* base = (unsigned long long*)self[0];
     unsigned long long b = base[1] & key;

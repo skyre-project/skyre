@@ -21,20 +21,21 @@ extern "C" void hkMapBase_insert_786c0(void*, void*, long long, void*);  // 140c
 extern "C" void hkMapBase_int_int_insert_WithAllocator(void*, void*, unsigned, int);  // 140c784b0
 extern "C" long long hkThread_getMyThreadId(void);  // 140ab37b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c77740(hkTempDetectAllocator* self, void* pold, unsigned oldNum, void* reqNumInOut) {
     EnterCriticalSection(&self->lock);
     long long result;
     if (pold) {
         long long iterator = hkMapBase_findKey_77ff0(&self->allocs, pold);
-        __m128i v9 = _mm_loadu_si128((__m128i*)&ARRAY_ELEMENT(Struct_140c77740_allocs_elem_el, self->allocs.elem, (int)iterator)->unk08[0]);
+        __m128i allocEntry = _mm_loadu_si128((__m128i*)&ARRAY_ELEMENT(Struct_140c77740_allocs_elem_el, self->allocs.elem, (int)iterator)->unk08[0]);
         result = (long long)self->child->bufRealloc(pold, oldNum, reqNumInOut);
         if ((long long)pold != result) {
             hkMapBase_remove_78af0(&self->allocs, iterator);
-            __m128i valueCopy = v9;
+            __m128i valueCopy = allocEntry;
             hkMapBase_insert_786c0(&self->allocs, self->child, result, &valueCopy);
         }
-        if (*((long long*)&v9) != hkThread_getMyThreadId())
-            hkMapBase_int_int_insert_WithAllocator(&self->freeFromAlloc, self->child, *((unsigned*)&v9 + 2), 0);
+        if (*((long long*)&allocEntry) != hkThread_getMyThreadId())
+            hkMapBase_int_int_insert_WithAllocator(&self->freeFromAlloc, self->child, *((unsigned*)&allocEntry + 2), 0);
     } else {
         result = (long long)self->bufAlloc(reqNumInOut);
     }

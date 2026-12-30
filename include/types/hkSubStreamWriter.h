@@ -47,7 +47,7 @@ struct hkSubStreamWriter : public hkStreamWriter {
     unsigned char _pad_1C[0x4];
 
     // ---- class methods ----
-    SKD_METHOD uint64_t seek_140c76a00(uint32_t a2, uint32_t a3, void* a4__p); // sub_140c76a00
+    SKD_METHOD uint64_t seek_140c76a00(uint32_t offset /* src: GUESS (low) */, uint32_t origin /* src: GUESS (low) */, void* a4__p); // sub_140c76a00
 };
 
 static_assert(sizeof(hkSubStreamWriter) == 0x20, "hkSubStreamWriter layout");

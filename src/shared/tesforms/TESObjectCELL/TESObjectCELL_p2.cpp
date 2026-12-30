@@ -2397,20 +2397,21 @@ bool TESObjectCELL::Load(TESFile* file) {
 }
 
 // sub_1402b8e70  name: TESObjectCELL::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void TESObjectCELL::InitItemImpl() {
     SKD_FN(1402b8e70);
-    // ONE 0x50 BGSLoadFormBuffer (retail rsp0-0x58): v3 = its +0x0 part (ctor sub_140637820), v4 = its +0x28 part
+    // ONE 0x50 BGSLoadFormBuffer (retail rsp0-0x58): bufHead = its +0x0 part (ctor sub_140637820), v4 = its +0x28 part
     // (sub_140637370, retail rsp0-0x30); sub_1402b8ed0 uses it to +0x50
     struct {
         void* head[5];
         char tail[0x28];
     } buf;
     static_assert(sizeof(buf) == 0x50, "retail size");
-    void*(&v3)[5] = buf.head;
+    void*(&bufHead)[5] = buf.head;
     BufGuard g = {(void**)&buf};
     BGSLoadGameBuffer_ctor((char*)&buf);
     BGSLoadFormData_ctor(buf.tail);
-    v3[0] = BGSLoadFormBuffer_vftable;
+    bufHead[0] = BGSLoadFormBuffer_vftable;
     this->InitItem((BGSLoadGameBuffer*)&buf);
 }
 

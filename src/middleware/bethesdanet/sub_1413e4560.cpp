@@ -57,7 +57,7 @@ extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
 extern "C" void FixedString_Append_18560(unsigned long long* self, const char* text, unsigned long long length);  // 141318560
 extern "C" void FixedString_Append_47460(char* self, const char* text, unsigned long long length);  // 141347460
 extern "C" long long HttpConnection_Open(char* self, char* server);  // 1413d2de0
-extern "C" void FixedString_Assign_Wide_e4c10(long long* a1, const wchar_t* text, unsigned long long length);  // 1413e4c10
+extern "C" void FixedString_Assign_Wide_e4c10(long long* dest, const wchar_t* text, unsigned long long length);  // 1413e4c10
 
 extern "C" unsigned int DAT_1420d5024;
 extern "C" void* DAT_143356368;
@@ -96,25 +96,26 @@ struct BNetDynString {
 
 }  // namespace
 
-extern "C" void sub_1413e4560(Struct_1413e4560_a1* a1) {
-    Struct_1413e4560_cur* cur = (Struct_1413e4560_cur*)a1->unk180;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413e4560(Struct_1413e4560_a1* self /* src: GUESS (medium) */) {
+    Struct_1413e4560_cur* cur = (Struct_1413e4560_cur*)self->unk180;
     char* end;
-    if ((char*)cur == a1->unk188) {
-        cur = (Struct_1413e4560_cur*)&a1->unk1A0;
-        end = (char*)&a1->unk1A0 + a1->unk198 * 0x680;
+    if ((char*)cur == self->unk188) {
+        cur = (Struct_1413e4560_cur*)&self->unk1A0;
+        end = (char*)&self->unk1A0 + self->unk198 * 0x680;
     } else {
-        end = (char*)cur + a1->unk198 * 0x680;
+        end = (char*)cur + self->unk198 * 0x680;
     }
 
     for (; (char*)cur != end; ++cur) {
         if (cur->unk444 != 0)
             continue;
 
-        long long v7 = HttpConnection_Open((char*)((Struct_1413e4560_cur_2*)cur)->unk448, (char*)cur);
-        if (!v7)
+        long long errorCode = HttpConnection_Open((char*)((Struct_1413e4560_cur_2*)cur)->unk448, (char*)cur);
+        if (!errorCode)
             continue;
 
-        (*(void (**)(char*, long long))(*(unsigned long long*)a1 + 0x28))((char*)a1, v7);
+        (*(void (**)(char*, long long))(*(unsigned long long*)self + 0x28))((char*)self, errorCode);
 
         BNetDynString msg;
         unsigned long long prefixLen = bnet_StringLength("Could not connect to ");
@@ -131,15 +132,15 @@ extern "C" void sub_1413e4560(Struct_1413e4560_a1* a1) {
             FixedString_Append_18560(&msg.data, conv.c_str(), conv.len);
         }
 
-        a1->unk8478 = 5;
-        a1->unk8480 = v7;
+        self->unk8478 = 5;
+        self->unk8480 = errorCode;
         const char* finalStr = msg.c_str();
-        a1->unk8490 = 0;
-        a1->unk8498 = 0;
+        self->unk8490 = 0;
+        self->unk8498 = 0;
 
         if (finalStr) {
             unsigned long long slen = bnet_StringLength(finalStr);
-            FixedString_Append_47460((char*)&a1->unk8488, finalStr, slen);
+            FixedString_Append_47460((char*)&self->unk8488, finalStr, slen);
         } else {
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {

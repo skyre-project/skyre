@@ -85,7 +85,8 @@ extern "C" int hkKdTreeAabbQueryUtils_queryAabbIterative(void* obj, char* rec, v
 extern "C" int hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, int d);  // 140bf9980
 
 struct Opaque_141126170_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_141126170(Opaque_141126170_a1* lpCriticalSection /* src: GUESS (medium) */, Struct_141126170_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_141126170(Opaque_141126170_a1* lpCriticalSection /* src: GUESS (medium) */, Struct_141126170_a2* aabbJob /* src: GUESS (medium) */) {
     Struct_141126170_tls* tls = (Struct_141126170_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141126170_cur* cur = (Struct_141126170_cur*)tls->unk08;
     if ((unsigned long long)cur < tls->unk18) {
@@ -93,30 +94,30 @@ extern "C" int sub_141126170(Opaque_141126170_a1* lpCriticalSection /* src: GUES
         cur->unk08 = __rdtsc();
         tls->unk08 = (unsigned long long)&cur->unk10;
     }
-    int count = a2->unk50;
-    Struct_141126170_rec* rec = (Struct_141126170_rec*)a2->unk48;
+    int count = aabbJob->unk50;
+    Struct_141126170_rec* rec = (Struct_141126170_rec*)aabbJob->unk48;
     if (count > 0) {
         unsigned n = count;
         do {
-            unsigned long long v10 = rec->unk28;
-            unsigned v11 = rec->unk20;
+            unsigned long long keyBase = rec->unk28;
+            unsigned remainCap = rec->unk20;
             rec->unk30 = 0;
-            void* c0 = a2->unk30;
-            unsigned long long v21 = v10;
+            void* c0 = aabbJob->unk30;
+            unsigned long long cursorKey = keyBase;
             if (c0) {
-                int r = hkAabbTree_queryAabb_CopyToBuffer(c0, (char*)rec, &v21, v11);
+                int r = hkAabbTree_queryAabb_CopyToBuffer(c0, (char*)rec, &cursorKey, remainCap);
                 rec->unk30 += r;
-                v11 -= (unsigned)r;
+                remainCap -= (unsigned)r;
             }
-            void* c1 = a2->unk38;
+            void* c1 = aabbJob->unk38;
             if (c1) {
-                int r = hkAabbTree_queryAabb_3b8a0(c1, (char*)rec, &v21, v11);
+                int r = hkAabbTree_queryAabb_3b8a0(c1, (char*)rec, &cursorKey, remainCap);
                 rec->unk30 += r;
-                v11 -= (unsigned)r;
+                remainCap -= (unsigned)r;
             }
-            void* c2 = a2->unk40;
+            void* c2 = aabbJob->unk40;
             if (c2)
-                rec->unk30 += hkKdTreeAabbQueryUtils_queryAabbIterative(c2, (char*)rec, &v21, v11);
+                rec->unk30 += hkKdTreeAabbQueryUtils_queryAabbIterative(c2, (char*)rec, &cursorKey, remainCap);
             ++rec;
             --n;
         } while (n);
@@ -128,5 +129,5 @@ extern "C" int sub_141126170(Opaque_141126170_a1* lpCriticalSection /* src: GUES
         cur2->unk08 = __rdtsc();
         tls2->unk08 = (unsigned long long)&cur2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a2, a2, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, aabbJob, aabbJob, 0);
 }

@@ -65,14 +65,15 @@ extern "C" void hkbBehaviorGraph_processGlobalTransitions(hkbBehaviorGraph* self
 extern "C" void hkbModifierUtils_handleEvent(void* a, void** obj, Rec* r, void* d);  // 140aef0f0
 extern "C" void hkbBehaviorGraph_updateActiveNodes(Graph* self, Ctx* ctx, void* out);  // 140b29f40
 
-extern "C" void sub_140acfc70(hkbBehaviorGraph* a1, Struct_140acfc70* a2, Rec* a3) {
-    Struct_140acfc70* p2 = a2;
-    unsigned char savedFlag = p2->unk30;
-    Struct_140acfc70_owner* owner = (Struct_140acfc70_owner*)a2->unk18;
-    p2->unk30 = 0;
-    long long count = *(int*)&a1->activeNodes->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140acfc70(hkbBehaviorGraph* graph /* src: GUESS (medium) */, Struct_140acfc70* ctx /* src: GUESS (medium) */, Rec* event /* src: GUESS (medium) */) {
+    Struct_140acfc70* ctxPtr = ctx;
+    unsigned char savedFlag = ctxPtr->unk30;
+    Struct_140acfc70_owner* owner = (Struct_140acfc70_owner*)ctx->unk18;
+    ctxPtr->unk30 = 0;
+    long long count = *(int*)&graph->activeNodes->unk08;
     if (!owner)
-        owner = (Struct_140acfc70_owner*)((Struct_140acfc70_unk00*)a2->unk00)->unk80;
+        owner = (Struct_140acfc70_owner*)((Struct_140acfc70_unk00*)ctx->unk00)->unk80;
 
     bool savedB = owner->unk20 != 0;
     long long savedPtr = owner->unk18;
@@ -81,27 +82,27 @@ extern "C" void sub_140acfc70(hkbBehaviorGraph* a1, Struct_140acfc70* a2, Rec* a
     if (count > 0) {
         long long offset = 0;
         do {
-            Struct_140acfc70_entry* entry = (Struct_140acfc70_entry*)(*(char**)a1->activeNodes + offset);
+            Struct_140acfc70_entry* entry = (Struct_140acfc70_entry*)(*(char**)graph->activeNodes + offset);
             if (entry->unk84 == 0) {
                 Struct_140acfc70_sub60* sub60 = (Struct_140acfc70_sub60*)entry->unk60;
                 void** sub58 = (void**)entry->unk58;
                 owner->unk18 = sub60->unkB8;
                 owner->unk20 = 1;
                 long long b8 = sub60->unkB8;
-                int id = a3->id;
+                int id = event->id;
                 if (b8 && id >= 0)
                     id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(b8 + 0x20, id + 1, 0xffffffffffffffffULL);
                 if (id != -1) {
-                    long long f8 = a3->f8;
-                    a2->unk08 = (long long)sub60;
+                    long long f8 = event->f8;
+                    ctx->unk08 = (long long)sub60;
                     bool isDirect = entry->unk85 == 0;
                     rec.id = id;
                     rec.f8 = f8;
                     rec.f10 = 0;
                     if (!isDirect)
-                        (*(void (**)(void**, long long*, Rec*))(*(char**)sub58 + 0x30))(sub58, (long long*)a2, &rec);
+                        (*(void (**)(void**, long long*, Rec*))(*(char**)sub58 + 0x30))(sub58, (long long*)ctx, &rec);
                     else
-                        hkbModifierUtils_handleEvent(a2, sub58, &rec, entry);
+                        hkbModifierUtils_handleEvent(ctx, sub58, &rec, entry);
                 }
             }
             offset += 0x90;
@@ -112,18 +113,18 @@ extern "C" void sub_140acfc70(hkbBehaviorGraph* a1, Struct_140acfc70* a2, Rec* a
     owner->unk18 = savedPtr;
     owner->unk20 = savedB;
 
-    if ((p2->unk30 & DAT_1419c07c8) == 0) {
-        rec.id = a3->id;
-        rec.f8 = a3->f8;
-        rec.f10 = a3->f10;
-        hkbBehaviorGraph_processGlobalTransitions(a1, a2, &rec.id);
+    if ((ctxPtr->unk30 & DAT_1419c07c8) == 0) {
+        rec.id = event->id;
+        rec.f8 = event->f8;
+        rec.f10 = event->f10;
+        hkbBehaviorGraph_processGlobalTransitions(graph, ctx, &rec.id);
     }
-    if (*(unsigned char*)&a1->updateActiveNodes != 0)
-        hkbBehaviorGraph_updateActiveNodes((Graph*)a1, (Ctx*)a2, 0);
+    if (*(unsigned char*)&graph->updateActiveNodes != 0)
+        hkbBehaviorGraph_updateActiveNodes((Graph*)graph, (Ctx*)ctx, 0);
 
-    a2->unk08 = 0;
-    if (savedFlag || p2->unk30)
-        p2->unk30 = 1;
+    ctx->unk08 = 0;
+    if (savedFlag || ctxPtr->unk30)
+        ctxPtr->unk30 = 1;
     else
-        p2->unk30 = 0;
+        ctxPtr->unk30 = 0;
 }

@@ -5,7 +5,7 @@
 
 extern "C" void sub_140aaaeb0(__m128* self, const __m128* matrixA /* src: GUESS (medium) */, const __m128* matrixB /* src: GUESS (medium) */) {
     __m128 v[3];
-    __m128 v4 = _mm_load_ps((const float*)matrixA);
+    __m128 firstColumn = _mm_load_ps((const float*)matrixA);
     __m128 secondColumn = _mm_load_ps((const float*)matrixA + 4);
     __m128 thirdColumn = _mm_load_ps((const float*)matrixA + 8);
     __m128 u = _mm_unpacklo_ps(_mm_load_ps((const float*)matrixB), _mm_load_ps((const float*)matrixB + 4));
@@ -16,7 +16,7 @@ extern "C" void sub_140aaaeb0(__m128* self, const __m128* matrixA /* src: GUESS 
         __m128 r = v[i];
         self[i] = _mm_add_ps(
             _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r, r, 0x55), secondColumn),
-                       _mm_mul_ps(_mm_shuffle_ps(r, r, 0x00), v4)),
+                       _mm_mul_ps(_mm_shuffle_ps(r, r, 0x00), firstColumn)),
             _mm_mul_ps(_mm_shuffle_ps(r, r, 0xAA), thirdColumn));
     }
 }

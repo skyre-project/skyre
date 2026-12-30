@@ -25,9 +25,9 @@ extern "C" void GArrayPagedBase_GStrokeVertexType_allocatePage(PagedPath* self, 
 
 #define AT(i) (&self->pages[(i) >> 6][(i) & 0x3F])
 
-extern "C" void sub_140e823a0(PagedPath* self, char a2) {
+extern "C" void sub_140e823a0(PagedPath* self, char closing /* src: GUESS (medium) */) {
     self->closed = 0;
-    if (a2) {
+    if (closing) {
         unsigned long long n = self->size;
         if (n) {
             Vtx* first = self->pages[0];

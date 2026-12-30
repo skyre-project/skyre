@@ -24,12 +24,12 @@ extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 
-extern "C" void sub_14125bf80(Struct_14125bf80_a1* a1) {
-    BSString_Set_0d710((BSStr*)a1, str_Empty_19, 0);
-    BSString_Set_0d710((BSStr*)&a1->unk10, str_Empty_19, 0);
-    a1->unk20 = 0;
-    if (a1->unk28) {
-        BSTArrayHeapAllocator_Deallocate(&a1->unk28);
-        a1->unk38 = 0;
+extern "C" void sub_14125bf80(Struct_14125bf80_a1* self /* src: GUESS (high) */) {
+    BSString_Set_0d710((BSStr*)self, str_Empty_19, 0);
+    BSString_Set_0d710((BSStr*)&self->unk10, str_Empty_19, 0);
+    self->unk20 = 0;
+    if (self->unk28) {
+        BSTArrayHeapAllocator_Deallocate(&self->unk28);
+        self->unk38 = 0;
     }
 }

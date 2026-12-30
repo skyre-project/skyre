@@ -27,16 +27,17 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 // Conditionally releases a held object via global hook, then dispatches vfunc +0x28.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141486990(Struct_141486990_self* self /* src: GUESS (medium) */, long long error /* src: GUESS (medium) */, long long text /* src: GUESS (medium) */) {
-    void* v6[68];
+    void* textBuf[68];
     if (self->unk08 == 0) {
         if (self->unk1098 != 0) {
-            FixedString_ctor_90280(v6, text);
-            FixedString_assign_79d10((self->unk1098)->unk90, v6);
-            if (v6[0]) {
+            FixedString_ctor_90280(textBuf, text);
+            FixedString_assign_79d10((self->unk1098)->unk90, textBuf);
+            if (textBuf[0]) {
                 if (g_bnet_ModDetails_dtor_pItem) {
                     void (*f)(void*) = g_bnet_ModDetails_dtor_ptr;
-                    if (f) f(v6[0]);
+                    if (f) f(textBuf[0]);
                 }
             }
         }

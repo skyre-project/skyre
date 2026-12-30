@@ -43,7 +43,7 @@ extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
-extern "C" void* Delete_VectorHolder_6ad20(void** a1);  // 14136ad20
+extern "C" void* Delete_VectorHolder_6ad20(void** self);  // 14136ad20
 extern "C" void sub_14136b810(void* client, void* reply);
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
@@ -75,8 +75,8 @@ struct ErrorBuf {
 
 }  // namespace
 
-extern "C" void** sub_14136b210(void** client /* src: GUESS (medium) */, void** a2, Struct_14134a900* reply /* src: GUESS (medium) */) {
-    void* jsonNode = a2;
+extern "C" void** sub_14136b210(void** client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
+    void* jsonNode = out;
     sub_14136b810(client, reply);
 
     long long status = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
@@ -107,14 +107,14 @@ extern "C" void** sub_14136b210(void** client /* src: GUESS (medium) */, void** 
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in StartUploadRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, 0x1000000010001LL);
+            (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, out, 0x1000000010001LL);
             Delete_VectorHolder_6ad20((void**)obj);
             guard.deleter = nullptr;
         } else {
             ConvertStartUploadResponse((const char*)jsonNode, (__int64)obj, (const char*)&errCode, (const char*)&errBuf);
             if (errCode) {
                 (*(void (**)(void**, char*))(*(char**)client + 0x30))(client, errBuf.str);
-                (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, errCode);
+                (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, out, errCode);
                 Delete_VectorHolder_6ad20((void**)obj);
                 guard.deleter = nullptr;
             } else {
@@ -135,14 +135,14 @@ extern "C" void** sub_14136b210(void** client /* src: GUESS (medium) */, void** 
                 *(long long*)((char*)client[0x4605] + 0x90) = status;
                 void* resPtr = client[0x4605];
                 client[0x4605] = nullptr;
-                a2[0] = resPtr;
-                a2[1] = (void*)&bnet_DeleteObject_09e30;
+                out[0] = resPtr;
+                out[1] = (void*)&bnet_DeleteObject_09e30;
                 guard.ptr = nullptr;
             }
         }
     } else {
-        (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, status);
+        (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, out, status);
     }
 
-    return a2;
+    return out;
 }

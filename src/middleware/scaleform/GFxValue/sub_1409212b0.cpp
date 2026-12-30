@@ -70,14 +70,14 @@ extern "C" void* InventoryEntryData_GetEnchantment(void* self);  // 14022a290
 extern "C" void** TESObjectREFR_GetInventoryItemAt(void* self, unsigned int index, char a3);  // 1402e84b0
 extern "C" unsigned int TESObjectREFR_GetInventoryItemCount(void* self, char a2, unsigned char a3);  // 1402e8520
 extern "C" void BSTArray_QuickSort_Qword(void* arr, void* cmp, unsigned int lo, unsigned int hi);  // 140917240
-extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(CraftingSubMenus__EnchantConstructMenu* a1, void* a2, char a3);  // 140918960
+extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(CraftingSubMenus__EnchantConstructMenu* menu, void* entries, char refreshFlag);  // 140918960
 extern "C" unsigned int CraftingSubMenus_AddEnchantmentIfValid(void* self, void* obj);  // 14091cc00
-extern "C" int EnchantConstructItem_Compare(void** a1, void** a2);  // 14091f0a0
+extern "C" int EnchantConstructItem_Compare(void** left, void** right);  // 14091f0a0
 extern "C" void CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(char* p);  // 14091f720
 extern "C" __int64 EnchantConstructSelections_Clear(__int64* a1);  // 14091f7a0
-extern "C" long long EnchantConstructItem_WriteToMovie(void* a1, void* a2);  // 140923670
+extern "C" long long EnchantConstructItem_WriteToMovie(void* entry, void* context);  // 140923670
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_SetItemPreview(CraftingSubMenus__EnchantConstructMenu* a1, void* a2);  // 1409262d0
-extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(CraftingSubMenus__EnchantConstructMenu* self, int filterFlags, char a3);  // 140927750
+extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(CraftingSubMenus__EnchantConstructMenu* self, int filterFlags, char refreshFlag);  // 140927750
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(CraftingSubMenus__EnchantConstructMenu* self);  // 1409280e0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -165,7 +165,7 @@ struct GFxVal {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */, bool a2) {
+extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */, bool refreshFlag /* src: GUESS (medium) */) {
     CraftingSubMenus__EnchantConstructMenu* enchantConstructMenu = self;
     Struct_1409212b0_v4* listEntries = (Struct_1409212b0_v4*)&self->listEntries;
     ItemChangeEntry** unk00 = (ItemChangeEntry**)listEntries->unk00;
@@ -195,7 +195,7 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
 
     int count = TESObjectREFR_GetInventoryItemCount(g_pPlayer, 0, 1);
     Struct_1409212b0_v11* defaultObjects = (Struct_1409212b0_v11*)BGSDefaultObjectManager_func();
-    void* v12 = defaultObjects->unkC8F ? defaultObjects->unk698 : nullptr;
+    void* keyword = defaultObjects->unkC8F ? defaultObjects->unk698 : nullptr;
 
     int i = 0;
     if (count > 0) {
@@ -215,32 +215,32 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
 
             {
                 unsigned char formType = object->unk1A;
-                int v22;
+                int entryKind;
                 if (formType == 0x1A) {
-                    if (v12 && ((BGSKeywordForm*)&object->unk1D8)->HasKeyword((BGSKeyword*)v12))
+                    if (keyword && ((BGSKeywordForm*)&object->unk1D8)->HasKeyword((BGSKeyword*)keyword))
                         goto free_entry;
-                    v22 = 4;
+                    entryKind = 4;
                 } else if (formType == 0x29) {
                     if (object->unk19D == 8 ||
-                        (v12 && ((BGSKeywordForm*)&object->unk140)->HasKeyword((BGSKeyword*)v12)) ||
+                        (keyword && ((BGSKeywordForm*)&object->unk140)->HasKeyword((BGSKeyword*)keyword)) ||
                         (void*)object == pUnarmed ||
                         ((unsigned char)(~(object->unk19E >> 7)) & 1) == 0) {
                         goto free_entry;
                     }
-                    v22 = 1;
+                    entryKind = 1;
                 } else {
                     if (formType != 0x34 || InventoryEntryData_GetSoulLevel(inventoryItemAt) <= 0)
                         goto free_entry;
-                    v22 = 0x40;
+                    entryKind = 0x40;
                     goto check_alloc;
                 }
 
                 Struct_1409212b0_v23* enchantment = (Struct_1409212b0_v23*)InventoryEntryData_GetEnchantment(inventoryItemAt);
                 if (enchantment) {
-                    if (v22 == 1)
-                        v22 = 2;
-                    else if (v22 == 4)
-                        v22 = 8;
+                    if (entryKind == 1)
+                        entryKind = 2;
+                    else if (entryKind == 4)
+                        entryKind = 8;
 
                     if (TESForm_IsCreated(enchantment)) {
                         isUnlearnable = false;
@@ -253,10 +253,10 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
                 }
 
             check_alloc:
-                if (v22 == 7)
+                if (entryKind == 7)
                     goto free_entry;
 
-                ItemChangeEntry* newEntry = new ItemChangeEntry(v22, inventoryItemAt);
+                ItemChangeEntry* newEntry = new ItemChangeEntry(entryKind, inventoryItemAt);
                 unsigned int idx;
                 {
                     AllocFunctor func(((char*)listEntries));
@@ -333,7 +333,7 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
             }
         }
 
-        CraftingSubMenus_EnchantConstructMenu_SetFilter(enchantConstructMenu, 0x7F, a2);
+        CraftingSubMenus_EnchantConstructMenu_SetFilter(enchantConstructMenu, 0x7F, refreshFlag);
         CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(enchantConstructMenu);
     }
 }

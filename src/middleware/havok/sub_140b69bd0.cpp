@@ -61,34 +61,34 @@ static_assert(sizeof(Struct_140b69bd0_a1) == 0xD8, "Struct_140b69bd0_a1 layout")
 
 extern "C" char DAT_1419ba510[];  // 16-byte constant (identity quaternion)
 
-extern "C" char* sub_140b69bd0(Struct_140b69bd0_a1* a1) {
+extern "C" char* sub_140b69bd0(Struct_140b69bd0_a1* self /* src: GUESS (high) */) {
     __m128 z = _mm_setzero_ps();
-    _mm_store_ps(&a1->unk20, z);
-    _mm_store_ps(&a1->unk30, _mm_loadu_ps((const float*)kVec4_0_0_0_1_copy2));
-    _mm_store_ps(&a1->unk40, z);
-    _mm_store_ps(&a1->unk50, z);
-    _mm_store_ps((float*)&a1->unk60, z);
-    _mm_store_ps(&a1->unk70, z);
-    _mm_store_ps(&a1->unk80, z);
-    a1->unk60 = 0x3f800000u;
-    a1->unk74 = 0x3f800000u;
-    a1->unk88 = 0x3f800000u;
-    a1->unk1A = 0xffff;
-    _mm_store_ps(&a1->unk90, z);
-    a1->unkA0 = 0x3f800000u;
-    a1->unkA8 = 0x3d4ccccdu;
-    a1->unkAC = 0x3f800000u;
-    a1->unkB0 = 0x3f800000u;
-    *(uint64_t*)((Struct_140b69bd0_a1_2*)a1)->unkB4 = 0x3f000000u;
-    a1->unkBC = 0x3ecccccdu;
-    a1->unkC0 = 0x43480000u;
-    a1->unkC4 = 0x43480000u;
-    a1->unkC8 = 0xbf800000u;
-    a1->unkCC = 0xff020101u;
-    a1->unk18 = 1;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    a1->unkD0 = 0;
-    return (char*)a1;
+    _mm_store_ps(&self->unk20, z);
+    _mm_store_ps(&self->unk30, _mm_loadu_ps((const float*)kVec4_0_0_0_1_copy2));
+    _mm_store_ps(&self->unk40, z);
+    _mm_store_ps(&self->unk50, z);
+    _mm_store_ps((float*)&self->unk60, z);
+    _mm_store_ps(&self->unk70, z);
+    _mm_store_ps(&self->unk80, z);
+    self->unk60 = 0x3f800000u;
+    self->unk74 = 0x3f800000u;
+    self->unk88 = 0x3f800000u;
+    self->unk1A = 0xffff;
+    _mm_store_ps(&self->unk90, z);
+    self->unkA0 = 0x3f800000u;
+    self->unkA8 = 0x3d4ccccdu;
+    self->unkAC = 0x3f800000u;
+    self->unkB0 = 0x3f800000u;
+    *(uint64_t*)((Struct_140b69bd0_a1_2*)self)->unkB4 = 0x3f000000u;
+    self->unkBC = 0x3ecccccdu;
+    self->unkC0 = 0x43480000u;
+    self->unkC4 = 0x43480000u;
+    self->unkC8 = 0xbf800000u;
+    self->unkCC = 0xff020101u;
+    self->unk18 = 1;
+    self->unk00 = 0;
+    self->unk08 = 0;
+    self->unk10 = 0;
+    self->unkD0 = 0;
+    return (char*)self;
 }

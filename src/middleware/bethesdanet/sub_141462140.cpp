@@ -14,20 +14,21 @@ extern "C" void bnet_SharedState_Lock_67070(void* self, void** out);  // 1414670
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" long long sub_14146c010(void* self);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141462140(void* self) {
-    Struct_141462140_a1* a1 = (Struct_141462140_a1*)self;
+    Struct_141462140_a1* state = (Struct_141462140_a1*)self;
     void* out[2];
     bnet_SharedState_Lock_67070(self, out);
-    void* v2 = out[0];
-    if (v2) {
-        (*(void (**)(void*))(*(char**)v2 + 0x18))(v2);
-        (*(void (**)(void*))(*(char**)v2 + 0x20))(v2);
+    void* observer = out[0];
+    if (observer) {
+        (*(void (**)(void*))(*(char**)observer + 0x18))(observer);
+        (*(void (**)(void*))(*(char**)observer + 0x20))(observer);
     }
     if (out[1])
         ((void (*)(void*))bnet_CriticalSection_Unlock)((char*)out[1] + 0x10);
-    void (*fn)(void*) = *(void (**)(void*))(&a1->unk28);
+    void (*fn)(void*) = *(void (**)(void*))(&state->unk28);
     if (fn)
-        fn(a1->unk20);
-    a1->unk20 = nullptr;
+        fn(state->unk20);
+    state->unk20 = nullptr;
     return sub_14146c010(self);
 }

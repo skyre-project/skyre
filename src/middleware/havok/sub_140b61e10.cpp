@@ -9,14 +9,14 @@ struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140b61e10(Struct_1410d4ee0* a1, Struct_140b61e10* a2) {
-    *(unsigned char*)&a2->unk32 &= 0xF3u;
-    EnterCriticalSection((LPCRITICAL_SECTION)a1->unk138);
-    if (a2->unk2E == 0xFFFF) {
-        a2->unk2E = *(unsigned short*)&a1->unk68;
-        if (a1->unk68 == (a1->unk6C & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->unk60, 8);
-        ((void**)a1->unk60)[(a1->unk68)++] = a2;
+extern "C" void sub_140b61e10(Struct_1410d4ee0* dirtyTable /* src: GUESS (medium) */, Struct_140b61e10* entry /* src: GUESS (medium) */) {
+    *(unsigned char*)&entry->unk32 &= 0xF3u;
+    EnterCriticalSection((LPCRITICAL_SECTION)dirtyTable->unk138);
+    if (entry->unk2E == 0xFFFF) {
+        entry->unk2E = *(unsigned short*)&dirtyTable->unk68;
+        if (dirtyTable->unk68 == (dirtyTable->unk6C & 0x3FFFFFFF))
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&dirtyTable->unk60, 8);
+        ((void**)dirtyTable->unk60)[(dirtyTable->unk68)++] = entry;
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)a1->unk138);
+    LeaveCriticalSection((LPCRITICAL_SECTION)dirtyTable->unk138);
 }

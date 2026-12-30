@@ -5,12 +5,12 @@ extern "C" char DAT_141a8ad68[];
 extern "C" void hkThreadMemory_releaseCachedMemory(void** a);  // 1410e11c0
 extern "C" void hkMemoryAllocator_dtor_aa700(void** a);  // 140aaa700
 
-extern "C" void sub_1410a1920(void** a1) {
+extern "C" void sub_1410a1920(void** self /* src: GUESS (high) */) {
     try {
-        *a1 = hkThreadMemory_vftable;
-        hkThreadMemory_releaseCachedMemory(a1);
+        *self = hkThreadMemory_vftable;
+        hkThreadMemory_releaseCachedMemory(self);
     } catch (...) {
         throw;
     }
-    hkMemoryAllocator_dtor_aa700(a1);
+    hkMemoryAllocator_dtor_aa700(self);
 }

@@ -92,8 +92,9 @@ struct StackWrap7620 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_141487620(Struct_141487620_a1* self /* src: GUESS (medium) */) {
-    __int64 v9 = 0;
+    __int64 resultSlot = 0;
     __int64 unk168 = self->unk168;
     __int64 unk160 = self->unk160;
     __int64 unk150 = self->unk150;
@@ -102,7 +103,7 @@ extern "C" __int64 sub_141487620(Struct_141487620_a1* self /* src: GUESS (medium
     __int64 res;
     {
         StackWrap7620 wrap(((__int64)self));
-        res = sub_141480ca0(mem, unk148, unk150, unk160, unk168, &v9, &wrap);
+        res = sub_141480ca0(mem, unk148, unk150, unk160, unk168, &resultSlot, &wrap);
     }
     void* pair[2];
     pair[0] = (void*)res;

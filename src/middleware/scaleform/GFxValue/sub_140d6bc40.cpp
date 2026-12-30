@@ -86,47 +86,48 @@ extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* obj, char* environ
 extern "C" void GASArrayObject_InitArray(char* a, GASArrayCtorFunction* b);  // 140d6c760
 extern "C" void GASEnvironment_GetConstructor(char* a, void* b, int c);  // 140d27800
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d6bc40(GASArrayCtorFunction* object /* src: GUESS (low) */) {
     char* contextHeap = ((Struct_140d6bc40_unkF0_b*)(((Struct_140d6bc40_unk30*)object->pProto)->unkF0))->unk520;
-    char* v3 = (*(char* (**)(char*, unsigned, long long))(*(char**)contextHeap + 0x50))(contextHeap, 0x98, 0);
+    char* arrayMemory = (*(char* (**)(char*, unsigned, long long))(*(char**)contextHeap + 0x50))(contextHeap, 0x98, 0);
     GVClass_141a2c670* arrayObject;
-    if (v3)
-        arrayObject = GASArrayObject_ctor_6aaf0(v3, (char*)object->pProto);
+    if (arrayMemory)
+        arrayObject = GASArrayObject_ctor_6aaf0(arrayMemory, (char*)object->pProto);
     else
         arrayObject = 0;
     Struct_140d6bc40_v5* unk30 = (Struct_140d6bc40_v5*)object->pProto;
     char* unk20 = (char*)arrayObject->unk20;
     char propertyFlags = 1;
-    alignas(8) unsigned char v18_ff[0x20];  // frame_fix: retail frame object v18 (v18,v19), class 20
+    alignas(8) unsigned char v18_ff[0x20];  // frame_fix: retail frame object zeroNumber (zeroNumber,v19), class 20
     typedef char v18_ff_t[8];
-    v18_ff_t& v18 = *reinterpret_cast<v18_ff_t*>(v18_ff + 0x0);
+    v18_ff_t& zeroNumber = *reinterpret_cast<v18_ff_t*>(v18_ff + 0x0);
     typedef int v19_ff_t;
     v19_ff_t& stackOffset = *reinterpret_cast<v19_ff_t*>(v18_ff + 0x8);
-    v18[0] = 4;
+    zeroNumber[0] = 4;
     stackOffset = 0;
     (*(void (**)(char*, char*, char*, char*, char*))(unk20 + 0x18))(
-        (char*)&arrayObject->unk20, (char*)unk30, (char*)&unk30->unkF0->unk4F0, v18, &propertyFlags);
-    GASValue_dtor(v18);
-    alignas(8) unsigned char v15_ff[0x18];  // frame_fix: retail frame object v15 (v15,v16,v17), class 14
+        (char*)&arrayObject->unk20, (char*)unk30, (char*)&unk30->unkF0->unk4F0, zeroNumber, &propertyFlags);
+    GASValue_dtor(zeroNumber);
+    alignas(8) unsigned char v15_ff[0x18];  // frame_fix: retail frame object ctorFunction (ctorFunction,v16,v17), class 14
     typedef long long v15_ff_t;
-    v15_ff_t& v15 = *reinterpret_cast<v15_ff_t*>(v15_ff + 0x0);
+    v15_ff_t& ctorFunction = *reinterpret_cast<v15_ff_t*>(v15_ff + 0x0);
     typedef long long v16_ff_t;
     v16_ff_t& constructorFrame = *reinterpret_cast<v16_ff_t*>(v15_ff + 0x8);
     typedef char v17_ff_t;
     v17_ff_t& valueFlags = *reinterpret_cast<v17_ff_t*>(v15_ff + 0x10);
-    GASEnvironment_GetConstructor((char*)object->pProto, &v15, 2);
+    GASEnvironment_GetConstructor((char*)object->pProto, &ctorFunction, 2);
     Struct_140d6c540* environment = (Struct_140d6c540*)object->pProto;
     propertyFlags = 3;
-    GASValue_ctor_0baa0((unsigned char*)v18, &v15);
+    GASValue_ctor_0baa0((unsigned char*)zeroNumber, &ctorFunction);
     (*(void (**)(char*, char*, char*, char*, char*))((Struct_140d6bc40_unk20*)arrayObject->unk20)->unk50)(
-        (char*)&arrayObject->unk20, (char*)&environment->unkF0, (char*)((Struct_140d6bc40_unkF0*)environment->unkF0)->unk288, v18, &propertyFlags);
-    GASValue_dtor(v18);
+        (char*)&arrayObject->unk20, (char*)&environment->unkF0, (char*)((Struct_140d6bc40_unkF0*)environment->unkF0)->unk288, zeroNumber, &propertyFlags);
+    GASValue_dtor(zeroNumber);
     if (object->Members)
         GASArrayObject_InitArray((char*)arrayObject, object);
     GASValue_SetAsObject((char*)object->pRCC, (char*)arrayObject);
     char savedFlags = valueFlags;
     if ((savedFlags & 2) == 0) {
-        Struct_140d6bc40_v9* releasedFunction = (Struct_140d6bc40_v9*)v15;
+        Struct_140d6bc40_v9* releasedFunction = (Struct_140d6bc40_v9*)ctorFunction;
         if (releasedFunction) {
             int unk10 = releasedFunction->unk10;
             if ((unk10 & 0x3FFFFFF) != 0) {
@@ -136,7 +137,7 @@ extern "C" char sub_140d6bc40(GASArrayCtorFunction* object /* src: GUESS (low) *
             }
         }
     }
-    v15 = 0;
+    ctorFunction = 0;
     if ((savedFlags & 1) == 0) {
         Struct_140d6bc40_v11* releasedFrame = (Struct_140d6bc40_v11*)constructorFrame;
         if (releasedFrame) {

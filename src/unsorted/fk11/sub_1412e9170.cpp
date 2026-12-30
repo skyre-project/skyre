@@ -81,9 +81,9 @@ extern "C" char* bnet_MakeErrorResult_AndQueueCallback_da290(void* self, void* a
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" void* bnet_UserRegistry_Find(void* out, unsigned long long key);  // 1413050d0
-extern "C" const char* bnet_User_GetText_Locked_05590(void* a1);  // 141305590
+extern "C" const char* bnet_User_GetText_Locked_05590(void* self);  // 141305590
 extern "C" void* bnet_Network_StartRequest(void* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_Mods_UpdateFirstPartyEntitlementsRequest_ctor_73ff0(void* self, const void* token, void* a3, void* a4);  // 141373ff0
+extern "C" void* bnet_Mods_UpdateFirstPartyEntitlementsRequest_ctor_73ff0(void* self, const void* token, void* a3, void* callbackRef);  // 141373ff0
 
 extern "C" char* (*DAT_143356368)(unsigned int);
 extern "C" void* DAT_143356390;

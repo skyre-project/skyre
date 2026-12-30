@@ -129,7 +129,7 @@ static_assert(sizeof(Struct_140d1b110_v21) == 0x18, "Struct_140d1b110_v21 layout
 extern "C" void GHash_GASString_GASFunctionRef_SetRawCapacity(void* tbl, long long hash, long long newCap);  // 140d2f520
 extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(void* dst, void* src);  // 140d1c150
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
 
 extern "C" void sub_140d1b110(long long* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140d1b110_a3* key /* src: GUESS (medium) */, long long hashValue /* src: GUESS (medium) */) {

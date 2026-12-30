@@ -8,10 +8,10 @@
 extern "C" char DAT_141b5bb88[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140145370(ViewAllEntry* a1, char a2) {
-  *(void**)a1 = UI_listEntry_vftable;
-  a1->Destruct();
-  if ((a2 & 1) != 0)
-    operator_delete_sized((void*)a1, 0x150);
-  return ((void*)a1);
+extern "C" void* sub_140145370(ViewAllEntry* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+  *(void**)self = UI_listEntry_vftable;
+  self->Destruct();
+  if ((freeFlag & 1) != 0)
+    operator_delete_sized((void*)self, 0x150);
+  return ((void*)self);
 }

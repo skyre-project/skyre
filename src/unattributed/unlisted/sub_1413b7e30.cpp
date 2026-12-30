@@ -40,7 +40,7 @@ extern "C" void sub_1413b81f0(void* self, Struct_1413b81f0* resp);
 extern "C" unsigned long long bnet_ResultFromCoreError(int status, long long code, long long errorBody);  // 1413401a0
 extern "C" unsigned char bnet_HttpResponse_HasError(void* a);  // 1413e0e90
 extern "C" char* bnet_HttpResponse_GetJson(void* self);  // 1413e05f0
-extern "C" int bnet_JsonNode_ReadBool(void* json, void* str, unsigned char* a3);  // 1413e6660
+extern "C" int bnet_JsonNode_ReadBool(void* json, void* str, unsigned char* isTrue);  // 1413e6660
 extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c340

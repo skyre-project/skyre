@@ -58,6 +58,7 @@ namespace {
 }
 extern "C" __int64 GHeapFreeBin_visitUnusedInTree(void* self, __int64 x, void* visitor, int shift, unsigned int cat);  // 141192780
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_141192510(Struct_141192510_a1* self, void* visitor, int shift, unsigned int cat) {
     __int64* unk210 = &self->unk210;
     unsigned __int64 cnt = 0x40;
@@ -71,13 +72,13 @@ extern "C" __int64 sub_141192510(Struct_141192510_a1* self, void* visitor, int s
                 unk18 = tinyHead->unk20;
             if ((unk18 << shift) >= 0x1000) {
                 do {
-                    unsigned __int64 v13 = unk08->unk18;
-                    if (v13 >= 0x41)
-                        v13 = unk08->unk20;
+                    unsigned __int64 listSpanBlocks = unk08->unk18;
+                    if (listSpanBlocks >= 0x41)
+                        listSpanBlocks = unk08->unk20;
                     if ((((unsigned __int64)unk08 + 0xFFF) & 0xFFFFFFFFFFFFF000ull) + 0x1000 <=
-                        (((unsigned __int64)unk08 + (v13 << shift)) & 0xFFFFFFFFFFFFF000ull)) {
+                        (((unsigned __int64)unk08 + (listSpanBlocks << shift)) & 0xFFFFFFFFFFFFF000ull)) {
                         unsigned __int64 start = ((unsigned __int64)unk08 + 0xFFF) & 0xFFFFFFFFFFFFF000ull;
-                        unsigned __int64 end = ((unsigned __int64)unk08 + (v13 << shift)) & 0xFFFFFFFFFFFFF000ull;
+                        unsigned __int64 end = ((unsigned __int64)unk08 + (listSpanBlocks << shift)) & 0xFFFFFFFFFFFFF000ull;
                         void* p = unk08->unk10->unk28;
                         // retail +0xa7..+0xc0: r9 = page-aligned span start, [rsp+0x20] = span size (5 args, ours had 4)
                         (*(void (**)(void*, unsigned int, void*, unsigned __int64, unsigned __int64))(*(char**)visitor + 8))(
@@ -95,13 +96,13 @@ extern "C" __int64 sub_141192510(Struct_141192510_a1* self, void* visitor, int s
                 unk18 = treeRoot->unk20;
             if ((unk18 << shift) >= 0x1000) {
                 do {
-                    unsigned __int64 v17 = treeNode->unk18;
-                    if (v17 >= 0x41)
-                        v17 = treeNode->unk20;
+                    unsigned __int64 treeSpanBlocks = treeNode->unk18;
+                    if (treeSpanBlocks >= 0x41)
+                        treeSpanBlocks = treeNode->unk20;
                     if ((((unsigned __int64)treeNode + 0xFFF) & 0xFFFFFFFFFFFFF000ull) + 0x1000 <=
-                        (((unsigned __int64)treeNode + (v17 << shift)) & 0xFFFFFFFFFFFFF000ull)) {
+                        (((unsigned __int64)treeNode + (treeSpanBlocks << shift)) & 0xFFFFFFFFFFFFF000ull)) {
                         unsigned __int64 start = ((unsigned __int64)treeNode + 0xFFF) & 0xFFFFFFFFFFFFF000ull;
-                        unsigned __int64 end = ((unsigned __int64)treeNode + (v17 << shift)) & 0xFFFFFFFFFFFFF000ull;
+                        unsigned __int64 end = ((unsigned __int64)treeNode + (treeSpanBlocks << shift)) & 0xFFFFFFFFFFFFF000ull;
                         void* p = treeNode->unk10->unk28;
                         // retail +0xa7..+0xc0: r9 = page-aligned span start, [rsp+0x20] = span size (5 args, ours had 4)
                         (*(void (**)(void*, unsigned int, void*, unsigned __int64, unsigned __int64))(*(char**)visitor + 8))(

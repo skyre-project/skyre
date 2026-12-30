@@ -98,6 +98,7 @@ static_assert(sizeof(Struct_140b994e0_result) == 0x20, "Struct_140b994e0_result 
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b994e0(ahkpCharacterRigidBody* self, Struct_140b994e0_a2* contactPoints /* src: GUESS (medium) */, char usesFixedBodies /* src: GUESS (medium) */, __m128* surfaceInfo /* src: GUESS (medium) */) {
     Struct_140b994e0_Value* Value = (Struct_140b994e0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b994e0_v8* unk08 = (Struct_140b994e0_v8*)Value->unk08;
@@ -130,12 +131,12 @@ extern "C" void* sub_140b994e0(ahkpCharacterRigidBody* self, Struct_140b994e0_a2
                 supportMotion = (Struct_140b994e0_v14*)((Struct_140b994e0_unk00*)((char*)unk00 + offset))->unk20;
             }
             {
-                __m128 v16 = _mm_sub_ps(*(__m128*)(unk00 + offset), *(__m128*)supportMotion->unk1C0);
+                __m128 leverArm = _mm_sub_ps(*(__m128*)(unk00 + offset), *(__m128*)supportMotion->unk1C0);
                 surfaceInfo[2] = _mm_add_ps(
                     _mm_add_ps(
                         _mm_sub_ps(
-                            _mm_mul_ps(_mm_shuffle_ps(v16, v16, 0xD2), _mm_shuffle_ps(*(__m128*)supportMotion->unk240, *(__m128*)supportMotion->unk240, 0xC9)),
-                            _mm_mul_ps(_mm_shuffle_ps(v16, v16, 0xC9), _mm_shuffle_ps(*(__m128*)supportMotion->unk240, *(__m128*)supportMotion->unk240, 0xD2))),
+                            _mm_mul_ps(_mm_shuffle_ps(leverArm, leverArm, 0xD2), _mm_shuffle_ps(*(__m128*)supportMotion->unk240, *(__m128*)supportMotion->unk240, 0xC9)),
+                            _mm_mul_ps(_mm_shuffle_ps(leverArm, leverArm, 0xC9), _mm_shuffle_ps(*(__m128*)supportMotion->unk240, *(__m128*)supportMotion->unk240, 0xD2))),
                         *(__m128*)supportMotion->unk230),
                     surfaceInfo[2]);
             }

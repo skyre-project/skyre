@@ -20,6 +20,7 @@ extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" unsigned char IsLeapYear_bd660(unsigned int v);  // 140dbd660
 extern "C" int DAT_141a34d80[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dbc400(GASFnCall* fnCall) {
     if (fnCall->NArgs < 2) {
         Struct_140dbc400_p* p = (Struct_140dbc400_p*)fnCall->Result;
@@ -28,18 +29,18 @@ extern "C" void sub_140dbc400(GASFnCall* fnCall) {
         p->unk08 = 0;
         *(unsigned char*)p = 3;
     } else {
-        char* v2 = GASFnCall_Arg((char*)fnCall, 0);
-        int yearNumber = GASValue_ToNumber((Val*)v2, (char*)fnCall->Env);
+        char* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
+        int yearNumber = GASValue_ToNumber((Val*)argumentSlot, (char*)fnCall->Env);
         double millisecondsInDay = 0.0;
-        unsigned int v5 = (unsigned int)yearNumber + 0x76Cu;
+        unsigned int yearAdjusted = (unsigned int)yearNumber + 0x76Cu;
         if ((unsigned int)yearNumber > 0x63u)
-            v5 = yearNumber;
-        int t = v5;
+            yearAdjusted = yearNumber;
+        int t = yearAdjusted;
         double dayNumber = (double)(int)((t - 0x7B1) / 4 + (t - 0x641) / 0x190 + 0x16D * (t - 0x7B2) - (t - 0x76D) / 0x64);
         char* monthArgument = GASFnCall_Arg((char*)fnCall, 1);
         int month = GASValue_ToNumber((Val*)monthArgument, (char*)fnCall->Env);
         if (month) {
-            unsigned char isLeapYear = IsLeapYear_bd660(v5);
+            unsigned char isLeapYear = IsLeapYear_bd660(yearAdjusted);
             dayNumber = dayNumber + (double)Table_GASDate_DateSetMonth[month + 12 * (int)isLeapYear - 1];
         }
         int nArgs = fnCall->NArgs;

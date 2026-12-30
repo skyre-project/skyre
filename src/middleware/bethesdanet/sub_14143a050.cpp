@@ -5,12 +5,12 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14143a050(void** a1) {
+extern "C" void* sub_14143a050(void** items /* src: GUESS (high) */) {
     try {
-        void* p = a1[0];
-        if (p != a1[1])
-            a1[1] = p;
-        a1[3] = 0;
+        void* p = items[0];
+        if (p != items[1])
+            items[1] = p;
+        items[3] = 0;
         void* r = p;
         if (p) {
             if (g_bnet_ModDetails_dtor_pItem) {
@@ -18,9 +18,9 @@ extern "C" void* sub_14143a050(void** a1) {
                 if (r)
                     r = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
             }
-            a1[0] = 0;
-            a1[1] = 0;
-            a1[2] = 0;
+            items[0] = 0;
+            items[1] = 0;
+            items[2] = 0;
         }
         return r;
     } catch (...) {

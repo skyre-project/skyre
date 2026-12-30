@@ -7,7 +7,7 @@
 
 extern "C" char vtbl_141b12e48;
 extern "C" char vtbl_141b12e60;
-extern "C" void* bnet_DeleteObject_1c400(void* a1);  // 14141c400
+extern "C" void* bnet_DeleteObject_1c400(void* self);  // 14141c400
 extern "C" void* (*DAT_143356368)(unsigned long long size);  // allocator
 
 namespace {
@@ -66,7 +66,7 @@ typedef Struct_14141e590_owned* (*FillOwnedFn)(void* self, Struct_14141e590_owne
 
 }  // namespace
 
-extern "C" void** sub_14141e590(Struct_14141e590_source* a1 /* src: GUESS (high) */, void** a2 /* src: GUESS (high) */) {
+extern "C" void** sub_14141e590(Struct_14141e590_source* a1 /* src: GUESS (high) */, void** dest /* src: GUESS (high) */) {
     Struct_14141e590_task* task = (Struct_14141e590_task*)g_bnet_ModDetails_dtor_pItem(sizeof(Struct_14141e590_task));
     task->vtable = &vtbl_141b12e48;
 
@@ -109,7 +109,7 @@ extern "C" void** sub_14141e590(Struct_14141e590_source* a1 /* src: GUESS (high)
     task->unk330 = a1->unk330;
     task->vtable = &vtbl_141b12e60;
 
-    a2[0] = task;
-    a2[1] = reinterpret_cast<void*>(&bnet_DeleteObject_1c400);
-    return a2;
+    dest[0] = task;
+    dest[1] = reinterpret_cast<void*>(&bnet_DeleteObject_1c400);
+    return dest;
 }

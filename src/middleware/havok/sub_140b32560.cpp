@@ -3,9 +3,9 @@
 #include "types/hkStaticClassNameRegistry.h"
 extern "C" void hkVersionUtil_recomputeClassMemberOffsets(void* a, unsigned int b);  // 140b343a0
 
-extern "C" void sub_140b32560(hkStaticClassNameRegistry* a1) {
-    if (a1->ready == 0) {
-        hkVersionUtil_recomputeClassMemberOffsets(a1->classes, a1->classVersion);
-        a1->ready = 1;
+extern "C" void sub_140b32560(hkStaticClassNameRegistry* self /* src: GUESS (high) */) {
+    if (self->ready == 0) {
+        hkVersionUtil_recomputeClassMemberOffsets(self->classes, self->classVersion);
+        self->ready = 1;
     }
 }

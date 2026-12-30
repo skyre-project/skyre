@@ -207,30 +207,30 @@ bool NiBezPosKey::Insert(float keyT /* src: GUESS (medium) */, void* arrPtr__p, 
     unsigned int insertAt = insertIdx;  // src: GUESS (medium) (insert position)
     if (insertAt != 0 && insertAt != *countPtr) {
         Key64* prev = &newArr[insertAt - 1];  // src: GUESS (medium) (previous key)
-        float p0x = prev->val.x;
-        float p0y = prev->val.y;
-        float p0z = prev->val.z;
+        float prevX = prev->val.x;
+        float prevY = prev->val.y;
+        float prevZ = prev->val.z;
         float prevTime = prev->t;
         Vec3 prevOut = prev->outTan;
 
-        float p1x = cur->val.x;
-        float p1y = cur->val.y;
-        float p1z = cur->val.z;
+        float curX = cur->val.x;
+        float curY = cur->val.y;
+        float curZ = cur->val.z;
         float curTime = keyT;
         Vec3 curIn = {0.0f, 0.0f, 0.0f};
         Vec3 curOut = {0.0f, 0.0f, 0.0f};
 
         Key64* next = &newArr[insertAt + 1];  // src: GUESS (medium) (next key)
         float startSlope = next->val.x;
-        float p2y = next->val.y;
-        float p2z = next->val.z;
+        float nextY = next->val.y;
+        float nextZ = next->val.z;
         float nextTime = next->t;
         Vec3 nextIn = next->inTan;
 
         // tangent solve per axis
-        NiInterpScalar_AdjustBezier(p0x, prevTime, &prevOut.x, startSlope, nextTime, &nextIn.x, curTime, p1x, &curIn.x, &curOut.x);
-        NiInterpScalar_AdjustBezier(p0y, prevTime, &prevOut.y, p2y, nextTime, &nextIn.y, curTime, p1y, &curIn.y, &curOut.y);
-        NiInterpScalar_AdjustBezier(p0z, prevTime, &prevOut.z, p2z, nextTime, &nextIn.z, curTime, p1z, &curIn.z, &curOut.z);
+        NiInterpScalar_AdjustBezier(prevX, prevTime, &prevOut.x, startSlope, nextTime, &nextIn.x, curTime, curX, &curIn.x, &curOut.x);
+        NiInterpScalar_AdjustBezier(prevY, prevTime, &prevOut.y, nextY, nextTime, &nextIn.y, curTime, curY, &curIn.y, &curOut.y);
+        NiInterpScalar_AdjustBezier(prevZ, prevTime, &prevOut.z, nextZ, nextTime, &nextIn.z, curTime, curZ, &curIn.z, &curOut.z);
 
         prev->outTan = prevOut;
         cur->inTan = curIn;

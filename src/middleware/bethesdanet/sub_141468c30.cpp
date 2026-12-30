@@ -29,7 +29,7 @@ extern "C" void FixedString_Append_63cd0(char* self, const char* text, unsigned 
 extern "C" void* FixedString_32_Assign_Wide(void* dst, const void* src, uint64_t maxLen);  // 14146c150
 extern "C" void* FixedString_128_FixedString_Wide(void* dst, const void* src, uint64_t maxLen);  // 14146c960
 extern "C" long long bnet_FixedText1024_Format(char* self, const char* fmt, ...);  // 14146e150
-extern "C" long long bnet_FixedText200_Format(long long self, char* a2, ...);  // 14146e1d0
+extern "C" long long bnet_FixedText200_Format(long long self, char* format, ...);  // 14146e1d0
 extern "C" int crt_memcpy_s_6e6c0(void* to, size_t room, const void* from, size_t size);  // 14146e6c0
 
 extern "C" unsigned int DAT_1420d5020;
@@ -57,12 +57,12 @@ struct HeaderList {
 
 }  // namespace
 
-extern "C" void sub_141468c30(void* a1, const wchar_t* a2, const wchar_t* a3, const HeaderList* a4) {
-    (void)a1;
+extern "C" void sub_141468c30(void* logSink /* src: GUESS (medium) */, const wchar_t* host /* src: GUESS (medium) */, const wchar_t* path /* src: GUESS (medium) */, const HeaderList* a4) {
+    (void)logSink;
     FixedStr<1024> logBuf;
     logBuf.len = 0;
     logBuf.buf[0] = 0;
-    bnet_FixedText1024_Format((char*)&logBuf, "Websocket - Sending Connect request: %ls%ls", a2, a3);
+    bnet_FixedText1024_Format((char*)&logBuf, "Websocket - Sending Connect request: %ls%ls", host, path);
 
     HeaderEntry* cur = a4->data;
     HeaderEntry* end = cur + a4->count;

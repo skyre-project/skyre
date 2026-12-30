@@ -163,7 +163,7 @@ extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRe
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
@@ -186,87 +186,87 @@ extern "C" char vtbl_141a3a0b8[];
 extern "C" char vtbl_141a3a140[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" GASFunctionRef* sub_140ddf870(GASFunctionRef* src /* src: GUESS (medium) */, Struct_140dddd70* a2) {
-    CtxPair v24;
-    ValHolder v26;
-    Struct_140ddf870_v29* v29;
-    long long v30;
+extern "C" GASFunctionRef* sub_140ddf870(GASFunctionRef* src /* src: GUESS (medium) */, Struct_140dddd70* context /* src: GUESS (low) */) {
+    CtxPair ctxPair;
+    ValHolder valueHolder;
+    Struct_140ddf870_v29* flagWord;
+    long long protoRef;
 
-    v29 = (Struct_140ddf870_v29*)a2->unk138;
-    v29->unk10 += 1;
-    if (!GASGlobalContext_GetBuiltinClassRegistrar((char*)a2, (long long*)&v29)) {
-        GASBitmapFilterCtorFunction_Register((char*)&v26, a2);
-        unsigned char f = v26.flags;
+    flagWord = (Struct_140ddf870_v29*)context->unk138;
+    flagWord->unk10 += 1;
+    if (!GASGlobalContext_GetBuiltinClassRegistrar((char*)context, (long long*)&flagWord)) {
+        GASBitmapFilterCtorFunction_Register((char*)&valueHolder, context);
+        unsigned char f = valueHolder.flags;
         if ((f & 2) == 0) {
-            Struct_140ddf870_p0* p0 = (Struct_140ddf870_p0*)v26.p0;
-            if (p0) {
-                int rc = p0->unk10;
+            Struct_140ddf870_p0* firstRef = (Struct_140ddf870_p0*)valueHolder.p0;
+            if (firstRef) {
+                int rc = firstRef->unk10;
                 if ((rc & 0x3FFFFFF) != 0) {
-                    p0->unk10 = rc - 1;
-                    GRefCountBaseGC_323_ReleaseInternal((char*)p0);
-                    f = v26.flags;
+                    firstRef->unk10 = rc - 1;
+                    GRefCountBaseGC_323_ReleaseInternal((char*)firstRef);
+                    f = valueHolder.flags;
                 }
             }
         }
-        v26.p0 = nullptr;
+        valueHolder.p0 = nullptr;
         if ((f & 1) == 0) {
-            Struct_140ddf870_p1* p1 = (Struct_140ddf870_p1*)v26.p1;
-            if (p1) {
-                int rc = p1->unk10;
+            Struct_140ddf870_p1* secondRef = (Struct_140ddf870_p1*)valueHolder.p1;
+            if (secondRef) {
+                int rc = secondRef->unk10;
                 if ((rc & 0x3FFFFFF) != 0) {
-                    p1->unk10 = rc - 1;
-                    GRefCountBaseGC_323_ReleaseInternal((char*)p1);
+                    secondRef->unk10 = rc - 1;
+                    GRefCountBaseGC_323_ReleaseInternal((char*)secondRef);
                 }
             }
         }
     }
 
-    void* heap = a2->unk520;
-    v24.vm = a2;
-    v24.tag = 8;
-    void** v11 = (void**)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x70, 0);
-    if (v11) {
-        GASCFunctionObject_ctor_16080(v11, (void**)&v24, (void*)&GASDropShadowFilterCtorFunction_GlobalCtor);
-        v11[0] = vtbl_141a3a0b8;
-        v11[4] = vtbl_141a3a140;
+    void* heap = context->unk520;
+    ctxPair.vm = context;
+    ctxPair.tag = 8;
+    void** ctorObject = (void**)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x70, 0);
+    if (ctorObject) {
+        GASCFunctionObject_ctor_16080(ctorObject, (void**)&ctxPair, (void*)&GASDropShadowFilterCtorFunction_GlobalCtor);
+        ctorObject[0] = vtbl_141a3a0b8;
+        ctorObject[4] = vtbl_141a3a140;
     } else {
-        v11 = nullptr;
+        ctorObject = nullptr;
     }
 
     src->Flags = 0;
-    *(void**)&src->Function = v11;
+    *(void**)&src->Function = ctorObject;
     src->LocalFrame = nullptr;
 
-    void* heap2 = a2->unk520;
-    Struct_140ddf870_v12* v12 = (Struct_140ddf870_v12*)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap2 + 0x50))(heap2, 0x148, 0);
-    if (v12) {
-        Struct_140ddf870_old30* prototype = (Struct_140ddf870_old30*)GASGlobalContext_GetPrototype((char*)a2, 0x25);
-        GASObject_ctor_10ff0((Obj*)v12, (void**)&v24);
-        v12->unk00 = vtbl_141a399a8;
-        v12->unk20 = vtbl_141a399f0;
-        v12->unk70 = 0;
-        v12->unk74 = 0x40A00000;
-        v12->unk78 = 0x40A00000;
-        *(long long*)((Struct_140ddf870_v12_2*)v12)->unk7C = 1;
-        v12->unk84 = 0;
-        v12->unk90 = 0x3F800000;
-        GRenderer_Cxform_ctor((char*)&v12->unk94);
-        if (v12->unk30 == nullptr) {
-            Struct_140ddf870_vt* vt = (Struct_140ddf870_vt*)v12->unk20;
-            *(unsigned char*)&v29 = 3;
-            *(unsigned char*)&v26 = 0xA;
+    void* heap2 = context->unk520;
+    Struct_140ddf870_v12* filterProto = (Struct_140ddf870_v12*)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap2 + 0x50))(heap2, 0x148, 0);
+    if (filterProto) {
+        Struct_140ddf870_old30* prototype = (Struct_140ddf870_old30*)GASGlobalContext_GetPrototype((char*)context, 0x25);
+        GASObject_ctor_10ff0((Obj*)filterProto, (void**)&ctxPair);
+        filterProto->unk00 = vtbl_141a399a8;
+        filterProto->unk20 = vtbl_141a399f0;
+        filterProto->unk70 = 0;
+        filterProto->unk74 = 0x40A00000;
+        filterProto->unk78 = 0x40A00000;
+        *(long long*)((Struct_140ddf870_v12_2*)filterProto)->unk7C = 1;
+        filterProto->unk84 = 0;
+        filterProto->unk90 = 0x3F800000;
+        GRenderer_Cxform_ctor((char*)&filterProto->unk94);
+        if (filterProto->unk30 == nullptr) {
+            Struct_140ddf870_vt* vt = (Struct_140ddf870_vt*)filterProto->unk20;
+            *(unsigned char*)&flagWord = 3;
+            *(unsigned char*)&valueHolder = 0xA;
             (*(void(__fastcall**)(char*, CtxPair*, char*, ValHolder*, long long*))vt->unk50)(
-                (char*)&v12->unk20,
-                &v24,
-                (char*)((Struct_140ddf870_vm*)v24.vm)->unk280,
-                &v26,
-                (long long*)&v29);
-            GASValue_dtor((char*)&v26);
+                (char*)&filterProto->unk20,
+                &ctxPair,
+                (char*)((Struct_140ddf870_vm*)ctxPair.vm)->unk280,
+                &valueHolder,
+                (long long*)&flagWord);
+            GASValue_dtor((char*)&valueHolder);
         }
         if (prototype) {
             prototype->unk10 = ((unsigned int)prototype->unk10 + 1) & 0x8FFFFFFFu;
         }
-        Struct_140ddf870_old30_2* old30 = (Struct_140ddf870_old30_2*)v12->unk30;
+        Struct_140ddf870_old30_2* old30 = (Struct_140ddf870_old30_2*)filterProto->unk30;
         if (old30) {
             int rc = old30->unk10;
             if ((rc & 0x3FFFFFF) != 0) {
@@ -274,9 +274,9 @@ extern "C" GASFunctionRef* sub_140ddf870(GASFunctionRef* src /* src: GUESS (medi
                 GRefCountBaseGC_323_ReleaseInternal((char*)old30);
             }
         }
-        v12->unk30 = prototype;
-        Struct_140ddf870_sub* sub = (Struct_140ddf870_sub*)&v12->unk108;
-        v12->unk70 = 2;
+        filterProto->unk30 = prototype;
+        Struct_140ddf870_sub* sub = (Struct_140ddf870_sub*)&filterProto->unk108;
+        filterProto->unk70 = 2;
         sub->unk18 = 0;
         sub->unk08 = 0;
         sub->unk10 = 0;
@@ -284,58 +284,58 @@ extern "C" GASFunctionRef* sub_140ddf870(GASFunctionRef* src /* src: GUESS (medi
         sub->unk20 = 0;
         sub->unk28 = 0;
         sub->unk38 = 0;
-        v12->unk00 = vtbl_141a39ec8;
-        v12->unk20 = vtbl_141a39f10;
+        filterProto->unk00 = vtbl_141a39ec8;
+        filterProto->unk20 = vtbl_141a39f10;
         sub->unk00 = vtbl_141a39fb8;
-        GASObject_SetConstMemberRaw((char*)sub, (char*)v12, (long long**)&v24, src);
-        *(unsigned char*)&v30 = 0;
-        v12->unk00 = vtbl_141a39fc0;
-        v12->unk20 = vtbl_141a3a008;
+        GASObject_SetConstMemberRaw((char*)sub, (char*)filterProto, (long long**)&ctxPair, src);
+        *(unsigned char*)&protoRef = 0;
+        filterProto->unk00 = vtbl_141a39fc0;
+        filterProto->unk20 = vtbl_141a3a008;
         sub->unk00 = vtbl_141a3a0b0;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)sub, (long long)v12, (long long*)&v24, (long long*)DAT_141a39db8, (unsigned long long)&v30);
-        v12->unk10 = ((unsigned int)v12->unk10 + 1) & 0x8FFFFFFFu;
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)sub, (long long)filterProto, (long long*)&ctxPair, (long long*)DAT_141a39db8, (unsigned long long)&protoRef);
+        filterProto->unk10 = ((unsigned int)filterProto->unk10 + 1) & 0x8FFFFFFFu;
     } else {
-        v12 = nullptr;
+        filterProto = nullptr;
     }
 
-    v30 = (long long)v12;
-    *(int*)&v29 = 0x26;
-    v26.p0 = &v29;
-    v26.p1 = &v30;
-    unsigned char* kb = (unsigned char*)&v29;
+    protoRef = (long long)filterProto;
+    *(int*)&flagWord = 0x26;
+    valueHolder.p0 = &flagWord;
+    valueHolder.p1 = &protoRef;
+    unsigned char* kb = (unsigned char*)&flagWord;
     unsigned long long h = 0x1505ull;
     h = h * 0x1003Full + kb[3];
     h = h * 0x1003Full + kb[2];
     h = h * 0x1003Full + kb[1];
     h = h * 0x1003Full + kb[0];
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((Struct_140ddf870_a2*)a2)->unk500, ((Struct_140ddf870_a2*)a2)->unk500, (void**)&v26, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((Struct_140ddf870_a2*)context)->unk500, ((Struct_140ddf870_a2*)context)->unk500, (void**)&valueHolder, h);
 
-    Struct_140ddf870_v12* p30 = (Struct_140ddf870_v12*)v30;
-    if (p30) {
-        int rc = p30->unk10;
+    Struct_140ddf870_v12* oldProto = (Struct_140ddf870_v12*)protoRef;
+    if (oldProto) {
+        int rc = oldProto->unk10;
         if ((rc & 0x3FFFFFF) != 0) {
-            p30->unk10 = rc - 1;
-            GRefCountBaseGC_323_ReleaseInternal((char*)p30);
+            oldProto->unk10 = rc - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)oldProto);
         }
     }
 
-    Struct_140ddf870* obj548 = (Struct_140ddf870*)a2->unk548;
-    *(unsigned char*)&v29 = 0;
+    Struct_140ddf870* obj548 = (Struct_140ddf870*)context->unk548;
+    *(unsigned char*)&flagWord = 0;
     Struct_140ddf870_vt* vt548 = (Struct_140ddf870_vt*)obj548->unk20;
-    unsigned char* r = GASValue_ctor_0baa0((unsigned char*)&v26, src);
+    unsigned char* r = GASValue_ctor_0baa0((unsigned char*)&valueHolder, src);
     (*(void(__fastcall**)(char*, CtxPair*, char*, unsigned char*, long long*))vt548->unk50)(
-        (char*)((Struct_140ddf870_unk548*)a2->unk548)->unk20,
-        &v24,
-        (char*)((Struct_140ddf870_a2*)a2)->unk140,
+        (char*)((Struct_140ddf870_unk548*)context->unk548)->unk20,
+        &ctxPair,
+        (char*)((Struct_140ddf870_a2*)context)->unk140,
         r,
-        (long long*)&v29);
-    GASValue_dtor((char*)&v26);
+        (long long*)&flagWord);
+    GASValue_dtor((char*)&valueHolder);
 
-    if (v12) {
-        int rc = v12->unk10;
+    if (filterProto) {
+        int rc = filterProto->unk10;
         if ((rc & 0x3FFFFFF) != 0) {
-            v12->unk10 = rc - 1;
-            GRefCountBaseGC_323_ReleaseInternal((char*)v12);
+            filterProto->unk10 = rc - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)filterProto);
         }
     }
 

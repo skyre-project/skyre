@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_14138d9f0_a1) == 0x40, "Struct_14138d9f0_a1 layout")
 
 extern "C" void FixedStringW_FixedStringW_Move_90360(void* dst, void* src);  // 141390360
 
-extern "C" uint16_t* sub_14138d9f0(Struct_14138d9f0_a1* self, Struct_14138d9f0_a1* a2) {
-    ((uint16_t*)self)[0] = ((uint16_t*)a2)[0];
-    ((uint16_t*)self)[1] = ((uint16_t*)a2)[1];
-    FixedStringW_FixedStringW_Move_90360((uint16_t*)self + 4, (uint16_t*)a2 + 4);
-    FixedStringW_FixedStringW_Move_90360(self->unk38, a2->unk38);
+extern "C" uint16_t* sub_14138d9f0(Struct_14138d9f0_a1* self, Struct_14138d9f0_a1* source /* src: GUESS (high) */) {
+    ((uint16_t*)self)[0] = ((uint16_t*)source)[0];
+    ((uint16_t*)self)[1] = ((uint16_t*)source)[1];
+    FixedStringW_FixedStringW_Move_90360((uint16_t*)self + 4, (uint16_t*)source + 4);
+    FixedStringW_FixedStringW_Move_90360(self->unk38, source->unk38);
     return (uint16_t*)self;
 }

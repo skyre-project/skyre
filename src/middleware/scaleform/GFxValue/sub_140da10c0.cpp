@@ -15,39 +15,40 @@ extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, int c, int d);  /
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void GASMatrixObject_SetMatrix(char* self, char* environment, float* matrix);  // 140da38b0
 
-extern "C" void sub_140da10c0(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0xF)) {
-        GASFnCall_ThisPtrError((char*)a1, "Matrix", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140da10c0(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0xF)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Matrix", 0, 0);
         return;
     }
 
-    char* obj = (char*)a1->ThisPtr;
+    char* obj = (char*)fnCall->ThisPtr;
     char* matObj = obj ? (obj - 0x20) : nullptr;
-    if (matObj && a1->NArgs > 1) {
+    if (matObj && fnCall->NArgs > 1) {
         float m1[6];
         float m2[6];
 
         GFxMatrix2D_SetIdentity((unsigned long long*)m1);
 
-        Val* v0 = GASFnCall_Arg(a1, 0);
-        float scaleX = GASValue_ToNumber(v0, (char*)a1->Env);
+        Val* scaleXValue = GASFnCall_Arg(fnCall, 0);
+        float scaleX = GASValue_ToNumber(scaleXValue, (char*)fnCall->Env);
 
-        Val* v1 = GASFnCall_Arg(a1, 1);
-        float scaleY = GASValue_ToNumber(v1, (char*)a1->Env);
+        Val* scaleYValue = GASFnCall_Arg(fnCall, 1);
+        float scaleY = GASValue_ToNumber(scaleYValue, (char*)fnCall->Env);
 
         float rot = 0.0f;
         float tx = 0.0f;
         float ty = 0.0f;
 
-        if (a1->NArgs > 2) {
-            Val* v2 = GASFnCall_Arg(a1, 2);
-            rot = GASValue_ToNumber(v2, (char*)a1->Env);
-            if (a1->NArgs > 3) {
-                Val* v3 = GASFnCall_Arg(a1, 3);
-                tx = GASValue_ToNumber(v3, (char*)a1->Env);
-                if (a1->NArgs > 4) {
-                    Val* v4 = GASFnCall_Arg(a1, 4);
-                    ty = GASValue_ToNumber(v4, (char*)a1->Env);
+        if (fnCall->NArgs > 2) {
+            Val* rotationValue = GASFnCall_Arg(fnCall, 2);
+            rot = GASValue_ToNumber(rotationValue, (char*)fnCall->Env);
+            if (fnCall->NArgs > 3) {
+                Val* txValue = GASFnCall_Arg(fnCall, 3);
+                tx = GASValue_ToNumber(txValue, (char*)fnCall->Env);
+                if (fnCall->NArgs > 4) {
+                    Val* tyValue = GASFnCall_Arg(fnCall, 4);
+                    ty = GASValue_ToNumber(tyValue, (char*)fnCall->Env);
                 }
             }
         }
@@ -64,7 +65,7 @@ extern "C" void sub_140da10c0(GASFnCall* a1) {
 
         GMatrix2D_Append(m1, m2);
 
-        char* env = (char*)a1->Env;
+        char* env = (char*)fnCall->Env;
         m1[0] *= scaleX;
         m1[1] *= scaleX;
         m1[3] *= scaleY;

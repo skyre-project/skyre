@@ -56,37 +56,38 @@ extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5c
 extern "C" void sub_140ab5fe0(char* a, char* b, char* c);
 extern "C" void* hkString_strDup_a5d70(unsigned char* a, char* b);  // 140aa5d70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __m128i* sub_140b321c0(hkRelocationInfo* self, int fromOffset, unsigned char* name) {
-    bool v14;
+    bool exists;
     if (!self->pool) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         Struct_140b321c0_v7* stringPool = (Struct_140b321c0_v7*)Value->heap->blockAlloc(0x18);
         if (stringPool) {
-            bool v8 = v14;
+            bool poolFlag = exists;
             stringPool->unk00 = 0;
             stringPool->unk08 = 0;
             stringPool->unk10 = 0;
-            hkCachedHashMap_ctor_b5560((void**)stringPool, v8);
+            hkCachedHashMap_ctor_b5560((void**)stringPool, poolFlag);
         } else {
             stringPool = 0;
         }
         self->pool = stringPool;
     }
     char* pool = (char*)self->pool;
-    unsigned long long v10 = hkCachedHashMap_findKey_b5750((char**)pool, (const char*)name);
-    hkCachedHashMap_isValid(pool, (char*)&v14, (char*)v10);
-    char* v11;
-    if (v14) {
-        v11 = hkCachedHashMap_getKey(pool, (char*)v10);
-        sub_140ab5fe0(pool, (char*)v10, 0);
+    unsigned long long found = hkCachedHashMap_findKey_b5750((char**)pool, (const char*)name);
+    hkCachedHashMap_isValid(pool, (char*)&exists, (char*)found);
+    char* key;
+    if (exists) {
+        key = hkCachedHashMap_getKey(pool, (char*)found);
+        sub_140ab5fe0(pool, (char*)found, 0);
     } else {
-        v11 = (char*)hkString_strDup_a5d70(name, hkContainerHeapAllocator_s_alloc);
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)pool, v11, 0);
+        key = (char*)hkString_strDup_a5d70(name, hkContainerHeapAllocator_s_alloc);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)pool, key, 0);
     }
     unsigned int cap = (unsigned int)self->imports.capacityAndFlags & 0x3fffffff;
     unsigned long long newImport[2];
     *(int*)&newImport[0] = fromOffset;
-    newImport[1] = (unsigned long long)v11;
+    newImport[1] = (unsigned long long)key;
     if ((unsigned int)self->imports.size == cap)
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->imports.data, 0x10);
     long long idx = self->imports.size;

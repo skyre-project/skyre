@@ -42,20 +42,20 @@ extern "C" __int64 sub_140aece40(__int64* output /* src: GUESS (medium) */, __in
     int numWords = (s.v14 + 0x1f) >> 5;
     s.v12 = numWords;
     s.v13 = (unsigned int)numWords | 0x80000000u;
-    __int64 v7 = transforms + 0x30LL * unk32;
-    s.v11 = v7;
+    __int64 tailBase = transforms + 0x30LL * unk32;
+    s.v11 = tailBase;
     __int64 result = fillMissingTransforms(unk32, transforms, &s.v11, referencePose);
     if (numWords > 0) {
         __int64 remaining = numWords;
         result = 0xFFFFFFFFLL;
-        unsigned int* cursor = (unsigned int*)v7;
+        unsigned int* cursor = (unsigned int*)tailBase;
         while (remaining) {
             *cursor++ = 0xFFFFFFFFu;
             --remaining;
         }
     }
     if ((int)s.v13 >= 0) {
-        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, (void*)v7, (s.v13 & 0x3fffffffu) << 2);
+        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, (void*)tailBase, (s.v13 & 0x3fffffffu) << 2);
     }
     return result;
 }

@@ -17,35 +17,35 @@ static_assert(sizeof(Struct_140dae6b0_holder) == 0x10, "Struct_140dae6b0_holder 
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GRefCountCollector_323_RemoveFromRoots(GRefCountCollector_323* pool, char* e);  // 140cf6f90
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, GRefCountCollector_323* prcc);  // 140d0fee0
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long owner, GRefCountCollector_323* prcc);  // 140d0fee0
 extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool);  // 140d159d0
 
-extern "C" char sub_140dae6b0(Struct_140d0fdd0* a1, GRefCountCollector_323* a2) {
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)a1, a2);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&a1->unk70, (char*)a2);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&a1->unk88, (char*)a2);
-    Struct_140dae6b0_holder* holder = (Struct_140dae6b0_holder*)a1->unkA0;
+extern "C" char sub_140dae6b0(Struct_140d0fdd0* objectBase /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)objectBase, collector);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk70, (char*)collector);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk88, (char*)collector);
+    Struct_140dae6b0_holder* holder = (Struct_140dae6b0_holder*)objectBase->unkA0;
     if (holder) {
         unsigned long long n = holder->unk08;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                Struct_140dae5f0* b = (Struct_140dae5f0*)((char**)(*(char**)(a1->unkA0)))[i];
+                Struct_140dae5f0* b = (Struct_140dae5f0*)((char**)(*(char**)(objectBase->unkA0)))[i];
                 if (b) {
                     --b->unk10;
                     if (b->unk10 & 0x3ffffff) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)b);
                     } else {
-                        GRefCountCollector_323_RemoveFromRoots(a2, (char*)b);
+                        GRefCountCollector_323_RemoveFromRoots(collector, (char*)b);
                         unsigned v = b->unk10 | 0x4000000u;
                         b->unk10 = v;
                         if (((v >> 0x1b) & 1) == 0) {
-                            GRefCountBaseGC_323* head = a2->pLastPtr;
+                            GRefCountBaseGC_323* head = collector->pLastPtr;
                             GRefCountBaseGC_323* sent = (GRefCountBaseGC_323*)(void*)head->pNext;
                             b->unk18 = (void*)sent->pPrev;
                             b->unk08 = sent;
                             *(void**)&sent->pPrev = b;
                             *(void**)&head->pNext = b;
-                            a2->pLastPtr = (GRefCountBaseGC_323*)b;
+                            collector->pLastPtr = (GRefCountBaseGC_323*)b;
                             b->unk10 |= 0x8000000u;
                         }
                     }

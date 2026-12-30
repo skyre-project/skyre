@@ -35,7 +35,7 @@ extern "C" void hkAabbTreeNodeManager_allocNode_36230(void* a, void* b, void* c,
 extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_linkLeaf(Struct_141131b40* a, unsigned int b, unsigned int c, unsigned int d);  // 141132810
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int sub_141131b40(Struct_141131b40* a1, const void* a2, unsigned long long a3) {
+extern "C" unsigned int sub_141131b40(Struct_141131b40* tree /* src: GUESS (medium) */, const void* boxIn /* src: GUESS (medium) */, unsigned long long userVal /* src: GUESS (medium) */) {
     struct alignas(16) Key {
         __m128i lo;
         __m128i hi;
@@ -43,24 +43,24 @@ extern "C" unsigned int sub_141131b40(Struct_141131b40* a1, const void* a2, unsi
         unsigned int d;
     };
     Key k;
-    __m128i x0 = _mm_loadu_si128((const __m128i*)&((Struct_141131b40_a2*)a2)->unk10[0]);
-    __m128i x1 = _mm_loadu_si128((const __m128i*)a2);
+    __m128i x0 = _mm_loadu_si128((const __m128i*)&((Struct_141131b40_a2*)boxIn)->unk10[0]);
+    __m128i x1 = _mm_loadu_si128((const __m128i*)boxIn);
     k.hi = x0;
     k.lo = x1;
-    k.c = a3;
+    k.c = userVal;
     k.d = 0x80000000;
     unsigned int internalIdx;
-    unsigned int leafIdx = hkAabbTreeNodeManager_pushBack_363f0(((Struct_141131b40_a1*)a1)->unk20, &a1->unk10, &a1->unk18, &k);
-    if (a1->unk18 == 0x7fffffff) {
-        Struct_141131b40_v9* v9 = (Struct_141131b40_v9*)sub_141135e80((char*)((Struct_141131b40_a1*)a1)->unk20, (char*)(unsigned long long)leafIdx);
-        v9->unk28 |= 0x7fffffff;
-        v9->unk2C = 0x7fffffff;
-        a1->unk10 = v9;
-        a1->unk18 = leafIdx;
+    unsigned int leafIdx = hkAabbTreeNodeManager_pushBack_363f0(((Struct_141131b40_a1*)tree)->unk20, &tree->unk10, &tree->unk18, &k);
+    if (tree->unk18 == 0x7fffffff) {
+        Struct_141131b40_v9* leafRec = (Struct_141131b40_v9*)sub_141135e80((char*)((Struct_141131b40_a1*)tree)->unk20, (char*)(unsigned long long)leafIdx);
+        leafRec->unk28 |= 0x7fffffff;
+        leafRec->unk2C = 0x7fffffff;
+        tree->unk10 = leafRec;
+        tree->unk18 = leafIdx;
     } else {
-        hkAabbTreeNodeManager_allocNode_36230(((Struct_141131b40_a1*)a1)->unk20, &a1->unk10, &a1->unk18, &internalIdx);
-        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_linkLeaf(a1, a1->unk18, leafIdx, internalIdx);
+        hkAabbTreeNodeManager_allocNode_36230(((Struct_141131b40_a1*)tree)->unk20, &tree->unk10, &tree->unk18, &internalIdx);
+        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_linkLeaf(tree, tree->unk18, leafIdx, internalIdx);
     }
-    ++a1->unk1C;
+    ++tree->unk1C;
     return leafIdx;
 }

@@ -21,17 +21,17 @@ extern "C" char DAT_1419fa700[];
 extern "C" char DAT_1419fa728[];
 extern "C" char DAT_1419fa740[];
 
-extern "C" hkpGroupCollisionFilter* sub_140ba5fb0(hkpGroupCollisionFilter* a1) {
-    hkpCollisionFilter_ctor((char*)a1);
-    *(void**)a1 = hkpGroupCollisionFilter_vftable;
-    unsigned* p = &a1->collisionGroups[0];
-    ((Struct_140ba5fb0_a1*)a1)->unk10 = hkpGroupCollisionFilter_vftable_10;
-    ((Struct_140ba5fb0_a1*)a1)->unk18 = hkpGroupCollisionFilter_vftable_18;
-    ((Struct_140ba5fb0_a1*)a1)->unk20 = hkpGroupCollisionFilter_vftable_20;
-    ((Struct_140ba5fb0_a1*)a1)->unk28 = hkpGroupCollisionFilter_vftable_28;
-    a1->noGroupCollisionEnabled = 1;
+extern "C" hkpGroupCollisionFilter* sub_140ba5fb0(hkpGroupCollisionFilter* self /* src: GUESS (high) */) {
+    hkpCollisionFilter_ctor((char*)self);
+    *(void**)self = hkpGroupCollisionFilter_vftable;
+    unsigned* p = &self->collisionGroups[0];
+    ((Struct_140ba5fb0_a1*)self)->unk10 = hkpGroupCollisionFilter_vftable_10;
+    ((Struct_140ba5fb0_a1*)self)->unk18 = hkpGroupCollisionFilter_vftable_18;
+    ((Struct_140ba5fb0_a1*)self)->unk20 = hkpGroupCollisionFilter_vftable_20;
+    ((Struct_140ba5fb0_a1*)self)->unk28 = hkpGroupCollisionFilter_vftable_28;
+    self->noGroupCollisionEnabled = 1;
     for (int i = 0x20; i != 0; --i) {
         *p++ = 0;
     }
-    return a1;
+    return self;
 }

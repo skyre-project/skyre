@@ -10,6 +10,7 @@ extern "C" void hkbCharacter_dtor_d7500(hkbCharacter* self);  // 140ad7500
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbCharacter* sub_140ad8200(hkbCharacter* self, char flags) {
     hkbCharacter_dtor_d7500(self);
     if (!(flags & 1))
@@ -19,9 +20,9 @@ extern "C" hkbCharacter* sub_140ad8200(hkbCharacter* self, char flags) {
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v5 = (memSizeAndFlags == 0xFFFF) ? 0xA0u : (unsigned int)memSizeAndFlags;
+    unsigned int allocSize = (memSizeAndFlags == 0xFFFF) ? 0xA0u : (unsigned int)memSizeAndFlags;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

@@ -2,6 +2,6 @@
 #include "types/hkpMotion.h"
 #include <intrin.h>
 // sub_140b4f5f0: copy a 16-byte vector into this+0xf0.
-extern "C" void sub_140b4f5f0(hkpMotion* a1, const __m128* a2) {
-    (*(__m128*)&a1->angularVelocity.x) = *a2;
+extern "C" void sub_140b4f5f0(hkpMotion* motion /* src: GUESS (high) */, const __m128* vec /* src: GUESS (high) */) {
+    (*(__m128*)&motion->angularVelocity.x) = *vec;
 }

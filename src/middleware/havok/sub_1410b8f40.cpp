@@ -75,54 +75,55 @@ __forceinline void NormalizeVec(char* ptr, __m128 half, __m128 three, __m128 zer
 }
 }
 
-extern "C" void sub_1410b8f40(hkRagdollConstraintCinfo* a1, BSStream* stream /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410b8f40(hkRagdollConstraintCinfo* cinfo /* src: GUESS (medium) */, BSStream* stream /* src: GUESS (medium) */) {
     int elemSize;
 
-    hkConstraintCinfo_LoadBinary((char*)a1, (NiStream*)stream);
-    Struct_1410b8f40_v4* v4 = (Struct_1410b8f40_v4*)a1->unk08;
+    hkConstraintCinfo_LoadBinary((char*)cinfo, (NiStream*)stream);
+    Struct_1410b8f40_v4* dataRec = (Struct_1410b8f40_v4*)cinfo->unk08;
 
-    ReadStream((char*)stream, (char*)&v4->unk30, 0x40, &elemSize);
-    ReadStream((char*)stream, (char*)&v4->unk70, 0x40, &elemSize);
-    ReadStream((char*)stream, (char*)&v4->unk14C, 0x4, &elemSize);
-    ReadStream((char*)stream, (char*)&v4->unk15C, 0x4, &elemSize);
-    ReadStream((char*)stream, (char*)&v4->unk160, 0x4, &elemSize);
-    ReadStream((char*)stream, (char*)&v4->unk134, 0x4, &elemSize);
-    ReadStream((char*)stream, (char*)&v4->unk138, 0x4, &elemSize);
-    ReadStream((char*)stream, (char*)&v4->unk128, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&dataRec->unk30, 0x40, &elemSize);
+    ReadStream((char*)stream, (char*)&dataRec->unk70, 0x40, &elemSize);
+    ReadStream((char*)stream, (char*)&dataRec->unk14C, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&dataRec->unk15C, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&dataRec->unk160, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&dataRec->unk134, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&dataRec->unk138, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&dataRec->unk128, 0x4, &elemSize);
 
-    if (v4->unk128 == 0.0f)
-        *(uint32_t*)&v4->unk128 = 0x41200000;
+    if (dataRec->unk128 == 0.0f)
+        *(uint32_t*)&dataRec->unk128 = 0x41200000;
 
     __m128 half = _mm_load_ss(&kFloat_0p5_copy3);
     __m128 zero = _mm_setzero_ps();
     __m128 three = _mm_load_ss(&kFloat_3_copy2);
 
-    NormalizeVec((char*)&v4->unk40, half, three, zero);
-    NormalizeVec((char*)&v4->unk30, half, three, zero);
-    NormalizeVec((char*)&v4->unk80, half, three, zero);
-    NormalizeVec((char*)&v4->unk70, half, three, zero);
+    NormalizeVec((char*)&dataRec->unk40, half, three, zero);
+    NormalizeVec((char*)&dataRec->unk30, half, three, zero);
+    NormalizeVec((char*)&dataRec->unk80, half, three, zero);
+    NormalizeVec((char*)&dataRec->unk70, half, three, zero);
 
     if (stream->header.version > 0x1Du) {
-        char* v56 = (char*)hkConstraintCinfo_LoadMotor(a1, (NiStream*)stream);
-        sub_140b657f0((char*)v4, v56);
-        sub_140b65840((char*)v4, v56);
-        sub_140b65810((char*)v4, v56);
-        if (v56) {
-            ReadStream((char*)stream, (char*)&v4->unkC2, 0x1, &elemSize);
-            hkReferencedObject_RemoveReference((RefObj*)v56);
+        char* motorObj = (char*)hkConstraintCinfo_LoadMotor(cinfo, (NiStream*)stream);
+        sub_140b657f0((char*)dataRec, motorObj);
+        sub_140b65840((char*)dataRec, motorObj);
+        sub_140b65810((char*)dataRec, motorObj);
+        if (motorObj) {
+            ReadStream((char*)stream, (char*)&dataRec->unkC2, 0x1, &elemSize);
+            hkReferencedObject_RemoveReference((RefObj*)motorObj);
         }
     }
 
     uint32_t ver = stream->header.version;
     if (ver < 0x2Fu) {
-        _mm_storeu_ps((float*)&v4->unk60, _mm_mul_ps(_mm_loadu_ps((const float*)&v4->unk60), kVec4_0p1));
-        _mm_storeu_ps((float*)&v4->unkA0, _mm_mul_ps(_mm_loadu_ps((const float*)&v4->unkA0), kVec4_0p1));
+        _mm_storeu_ps((float*)&dataRec->unk60, _mm_mul_ps(_mm_loadu_ps((const float*)&dataRec->unk60), kVec4_0p1));
+        _mm_storeu_ps((float*)&dataRec->unkA0, _mm_mul_ps(_mm_loadu_ps((const float*)&dataRec->unkA0), kVec4_0p1));
         ver = stream->header.version;
     }
 
-    if (ver < 0x36u && v4->unk128 == kFloat_100)
-        *(uint32_t*)&v4->unk128 = 0x41200000;
+    if (ver < 0x36u && dataRec->unk128 == kFloat_100)
+        *(uint32_t*)&dataRec->unk128 = 0x41200000;
 
-    hkRotation_renormalize((char*)&v4->unk30);
-    hkRotation_renormalize((char*)&v4->unk70);
+    hkRotation_renormalize((char*)&dataRec->unk30);
+    hkRotation_renormalize((char*)&dataRec->unk70);
 }

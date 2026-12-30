@@ -19,13 +19,13 @@ static_assert(sizeof(Struct_141186b40_a1) == 0x68, "Struct_141186b40_a1 layout")
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void GFxMatrix2D_SetIdentity(void* a);  // 140d03aa0
 
-extern "C" char* sub_141186b40(Struct_141186b40_a1* a1) {
-    GRenderer_Cxform_ctor((char*)&a1->unk0C);
-    GFxMatrix2D_SetIdentity(&a1->unk38);
-    GFxMatrix2D_SetIdentity(&a1->unk60);
-    a1->unk00 = 0;
-    a1->unk30 = 0;
-    a1->unk58 = 0;
-    a1->unk2C = 0;
-    return (char*)a1;
+extern "C" char* sub_141186b40(Struct_141186b40_a1* matrixState /* src: GUESS (low) */) {
+    GRenderer_Cxform_ctor((char*)&matrixState->unk0C);
+    GFxMatrix2D_SetIdentity(&matrixState->unk38);
+    GFxMatrix2D_SetIdentity(&matrixState->unk60);
+    matrixState->unk00 = 0;
+    matrixState->unk30 = 0;
+    matrixState->unk58 = 0;
+    matrixState->unk2C = 0;
+    return (char*)matrixState;
 }

@@ -37,15 +37,15 @@ extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 14
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
 extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
 
-extern "C" OutWrap* sub_1412db3c0(OutWrap* self, void* a2, Holder* a3) {
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(&self->p, a2);
-    a3->ptr->unk9C0 = a2;
-    a3->ptr->unk78 = self->p.p1;
+extern "C" OutWrap* sub_1412db3c0(OutWrap* self, void* error /* src: GUESS (medium) */, Holder* callback /* src: GUESS (medium) */) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(&self->p, error);
+    callback->ptr->unk9C0 = error;
+    callback->ptr->unk78 = self->p.p1;
     Holder h;
-    h.ptr = a3->ptr;
-    h.del = a3->del;
-    a3->ptr = nullptr;
-    a3->del = nullptr;
+    h.ptr = callback->ptr;
+    h.del = callback->del;
+    callback->ptr = nullptr;
+    callback->del = nullptr;
     long long tmp;
     long long* r = bnet_GetCallbackQueue(&tmp);
     bnet_JobQueueSet_Push_dd9e0((char**)r, (long long*)&h);

@@ -11,8 +11,9 @@ extern "C" unsigned int GASArraySortFunctor_Compare(char* a, char* b, char* c); 
 typedef unsigned char (*FnA)(void*, long long, long long, char*, unsigned char);
 typedef unsigned char (*FnB)(void*, long long, long long, char*);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140d6b8e0(Struct_140d6adf0* self, GASValue* value, GASValue* right /* src: GUESS (medium) */) {
-    unsigned int v16[8];
+    unsigned int memberBuffer[8];
     char leftMember[32];
     char undefinedValue[32];
     unsigned int order;
@@ -36,14 +37,14 @@ extern "C" unsigned int sub_140d6b8e0(Struct_140d6adf0* self, GASValue* value, G
         if (leftObject && rightObject) {
             long long fieldName = *(long long*)self->unk08 + 8 * (unsigned long long)fieldIndex;
             leftMember[0] = 0;
-            *(unsigned char*)v16 = 0;
-            if (!(*(FnA*)(*(char**)leftObject + 0x58))(leftObject, unk10 + 0xf0, fieldName, leftMember, *(unsigned char*)v16)  // the function in slot 0x58
-                || !(*(FnB*)(*(char**)rightObject + 0x58))(rightObject, unk10 + 0xf0, fieldName, (char*)v16) || (order = GASArraySortFunctor_Compare((char*)&((GASArraySortFunctor*)self->unk20)[fieldIndex], leftMember, (char*)v16)) == 0) {
-                GASValue_dtor((char*)v16);
+            *(unsigned char*)memberBuffer = 0;
+            if (!(*(FnA*)(*(char**)leftObject + 0x58))(leftObject, unk10 + 0xf0, fieldName, leftMember, *(unsigned char*)memberBuffer)  // the function in slot 0x58
+                || !(*(FnB*)(*(char**)rightObject + 0x58))(rightObject, unk10 + 0xf0, fieldName, (char*)memberBuffer) || (order = GASArraySortFunctor_Compare((char*)&((GASArraySortFunctor*)self->unk20)[fieldIndex], leftMember, (char*)memberBuffer)) == 0) {
+                GASValue_dtor((char*)memberBuffer);
                 GASValue_dtor(leftMember);
                 goto L12;
             }
-            GASValue_dtor((char*)v16);
+            GASValue_dtor((char*)memberBuffer);
             GASValue_dtor(leftMember);
             goto L16;
         }

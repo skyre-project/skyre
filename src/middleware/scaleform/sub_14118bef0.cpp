@@ -66,77 +66,77 @@ struct SubresourceData {
 };
 }
 
-extern "C" bool sub_14118bef0(Struct_14118bef0_a1* a1, unsigned int a2, unsigned int a3, int a4, int a5) {
-    Struct_14118bef0_ctx* ctx = (Struct_14118bef0_ctx*)a1->unk68;
+extern "C" bool sub_14118bef0(Struct_14118bef0_a1* textureSet /* src: GUESS (medium) */, unsigned int texWidth /* src: GUESS (medium) */, unsigned int texHeight /* src: GUESS (medium) */, int extraMode /* src: GUESS (medium) */, int mipCount /* src: GUESS (medium) */) {
+    Struct_14118bef0_ctx* ctx = (Struct_14118bef0_ctx*)textureSet->unk68;
     if (!ctx || !ctx->unk490) {
         return false;
     }
 
-    (*(void (**)(char*))((void**)a1->unk00 + 14))((char*)a1);
+    (*(void (**)(char*))((void**)textureSet->unk00 + 14))((char*)textureSet);
 
-    TexDesc* d0 = (TexDesc*)&a1->unk38;
-    TexDesc* d1 = (TexDesc*)&a1->unk80;
+    TexDesc* d0 = (TexDesc*)&textureSet->unk38;
+    TexDesc* d1 = (TexDesc*)&textureSet->unk80;
 
-    d0->width = a2;
-    d0->mipLevels = a5 + 1;
+    d0->width = texWidth;
+    d0->mipLevels = mipCount + 1;
     d0->format = 0x41;
     d0->arraySize = 1;
-    d0->height = a3;
+    d0->height = texHeight;
     d0->bindFlags = 8;
     d0->usage = 2;
     d0->cpuAccessFlags = 0x10000;
     d0->sampleDesc = 1;
 
     *d1 = *d0;
-    d1->width = a2 >> 1;
-    d1->height = a3 >> 1;
+    d1->width = texWidth >> 1;
+    d1->height = texHeight >> 1;
 
     GMemoryHeap* alloc = GMemory_pGlobalHeap;
-    void* buf = alloc->vtbl->Alloc_A(alloc, (long long)(int)(a2 * a3), nullptr);
+    void* buf = alloc->vtbl->Alloc_A(alloc, (long long)(int)(texWidth * texHeight), nullptr);
 
     SubresourceData subres;
     subres.sysMemPitch = d0->width;
     subres.sysMem = buf;
 
-    void* dev = a1->unk68->unk490;
+    void* dev = textureSet->unk68->unk490;
     int hr = (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
-        dev, d0, &subres, &a1->unk70);
+        dev, d0, &subres, &textureSet->unk70);
 
-    dev = a1->unk68->unk490;
+    dev = textureSet->unk68->unk490;
     hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
-        dev, a1->unk70, nullptr, &a1->unk78);
+        dev, textureSet->unk70, nullptr, &textureSet->unk78);
 
-    dev = a1->unk68->unk490;
+    dev = textureSet->unk68->unk490;
     hr |= (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
-        dev, d1, &subres, &a1->unkB0);
+        dev, d1, &subres, &textureSet->unkB0);
 
-    dev = a1->unk68->unk490;
+    dev = textureSet->unk68->unk490;
     hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
-        dev, a1->unkB0, nullptr, &a1->unkC8);
+        dev, textureSet->unkB0, nullptr, &textureSet->unkC8);
 
-    dev = a1->unk68->unk490;
+    dev = textureSet->unk68->unk490;
     hr |= (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
-        dev, d1, &subres, &a1->unkB8);
+        dev, d1, &subres, &textureSet->unkB8);
 
-    dev = a1->unk68->unk490;
+    dev = textureSet->unk68->unk490;
     hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
-        dev, a1->unkB8, nullptr, &a1->unkD0);
+        dev, textureSet->unkB8, nullptr, &textureSet->unkD0);
 
-    if (a4 == 1) {
-        dev = a1->unk68->unk490;
+    if (extraMode == 1) {
+        dev = textureSet->unk68->unk490;
         hr |= (*(int (**)(void*, TexDesc*, SubresourceData*, void*))(*(void***)dev + 5))(
-            dev, d0, &subres, &a1->unkC0);
+            dev, d0, &subres, &textureSet->unkC0);
 
-        dev = a1->unk68->unk490;
+        dev = textureSet->unk68->unk490;
         hr |= (*(int (**)(void*, void*, void*, void*))(*(void***)dev + 7))(
-            dev, a1->unkC0, nullptr, &a1->unkD8);
+            dev, textureSet->unkC0, nullptr, &textureSet->unkD8);
     }
 
     alloc = GMemory_pGlobalHeap;
     alloc->vtbl->Free(alloc, buf);
 
     if (hr) {
-        (*(void (**)(char*))((void**)a1->unk00 + 14))((char*)a1);
+        (*(void (**)(char*))((void**)textureSet->unk00 + 14))((char*)textureSet);
         return false;
     }
     return true;

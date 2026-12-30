@@ -3,16 +3,17 @@
 #include "types/Struct_1412817b0.h"
 extern "C" void operator_delete_sized();  // 1415a743c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14129e5b0(void* self, char flags) {
     Struct_1412817b0* p = (Struct_1412817b0*)self;
     try {
-        void (*v4)(void*) = *(void (**)(void*))(&p->unk88);
-        if (v4)
-            v4(p->unk80);
+        void (*extraRelease)(void*) = *(void (**)(void*))(&p->unk88);
+        if (extraRelease)
+            extraRelease(p->unk80);
         p->unk80 = 0;
-        void (*v5)(void*) = *(void (**)(void*))(&p->unk10);
-        if (v5)
-            v5(p->unk08);
+        void (*baseRelease)(void*) = *(void (**)(void*))(&p->unk10);
+        if (baseRelease)
+            baseRelease(p->unk08);
         p->unk08 = 0;
         if (flags & 1)
             ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x4d0);

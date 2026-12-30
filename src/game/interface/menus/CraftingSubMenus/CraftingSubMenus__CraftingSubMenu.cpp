@@ -171,8 +171,8 @@ struct GFxObj;
 extern "C" InventoryEntryData* InventoryEntryData_ctor(char* self, void* a, unsigned b);  // 140227ef0
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" char* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" int BGSConstructibleObject_GetRequiredItems(BGSConstructibleObject* a1, char* a2);  // 140917a90
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(CraftingSubMenus__CraftingSubMenu* self, long long a2, long long* a3, char showAll);  // 140927d50
+extern "C" int BGSConstructibleObject_GetRequiredItems(BGSConstructibleObject* recipe, char* results);  // 140917a90
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(CraftingSubMenus__CraftingSubMenu* self, long long a2, long long* ingredientList, char showAll);  // 140927d50
 extern "C" void InventoryMenu_PopulatePlayerStats(GFxObj* gfxObj);  // 140966d10
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0

@@ -91,18 +91,19 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* a, char* b, long long* c, int d, int e);  // 140db8f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd2390(GASEnvironment* environment, GASEnvironment* currentInputLang) {
     void** r14 = (void**)&environment->StringContext_pContext;
-    alignas(8) unsigned char v16_ff[0x20];  // frame_fix: retail frame object v16 (v16,v17), class 20
+    alignas(8) unsigned char v16_ff[0x20];  // frame_fix: retail frame object frameBuffer (frameBuffer,v17), class 20
     typedef char v16_ff_t[8];
-    v16_ff_t& v16 = *reinterpret_cast<v16_ff_t*>(v16_ff + 0x0);
+    v16_ff_t& frameBuffer = *reinterpret_cast<v16_ff_t*>(v16_ff + 0x0);
     typedef long long v17_ff_t;
     v17_ff_t& copy = *reinterpret_cast<v17_ff_t*>(v16_ff + 0x8);
     char buffer[32];
-    char v19[32];
+    char memberValue[32];
     Struct_140dd2390_v20* constStringNode;
     Struct_140dd2390_v21* systemNode;
-    v19[0] = 0;
+    memberValue[0] = 0;
     buffer[0] = 0;
     systemNode = (Struct_140dd2390_v21*)GASStringManager_CreateConstStringNode(((Struct_140dd2390_r14*)(*r14))->unk4F8, "System", 6, 0);
     ++systemNode->unk10;
@@ -112,14 +113,14 @@ extern "C" void sub_140dd2390(GASEnvironment* environment, GASEnvironment* curre
         if ((*(unsigned char (**)(char*, char*, long long*, char*))(*(char**)obj + 0x58))(obj, (char*)r14, (long long*)&systemNode, buffer)) {
             Struct_140dd2390_v5* systemObject = (Struct_140dd2390_v5*)GASValue_ToObject(buffer, (long long*)environment);
             char* o2 = (char*)&systemObject->unk20;
-            if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)o2 + 0x58))(o2, (char*)r14, (char*)*r14 + 0xC0, v19)) {
-                Struct_140dd2390_v6* imeObject = (Struct_140dd2390_v6*)GASValue_ToObject(v19, (long long*)environment);
+            if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)o2 + 0x58))(o2, (char*)r14, (char*)*r14 + 0xC0, memberValue)) {
+                Struct_140dd2390_v6* imeObject = (Struct_140dd2390_v6*)GASValue_ToObject(memberValue, (long long*)environment);
                 if (imeObject) {
                     char* pthis = (char*)&imeObject->unk20;
                     if ((long long)imeObject != -32) {
                         Struct_140dd2390_v8* vftable = (Struct_140dd2390_v8*)currentInputLang->__vftable;
                         if (vftable->unk18) {
-                            v16[0] = 5;
+                            frameBuffer[0] = 5;
                             copy = (long long)vftable;
                             ++vftable->unk10;
                             *(long long*)&environment->Stack += 0x20;
@@ -128,8 +129,8 @@ extern "C" void sub_140dd2390(GASEnvironment* environment, GASEnvironment* curre
                                 GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
                                 stack = (long long)environment->Stack;
                             }
-                            GASValue_ctor_0b700((char*)stack, v16);
-                            GASValue_dtor(v16);
+                            GASValue_ctor_0b700((char*)stack, frameBuffer);
+                            GASValue_dtor(frameBuffer);
                         } else {
                             *(long long*)&environment->Stack += 0x20;
                             GFxTaggedValueSlot* stack = environment->Stack;
@@ -159,5 +160,5 @@ extern "C" void sub_140dd2390(GASEnvironment* environment, GASEnvironment* curre
     if ((systemNode->unk10)-- == 1)
         GASStringNode_ReleaseNode((Obj*)releasedSystem);
     GASValue_dtor(buffer);
-    GASValue_dtor(v19);
+    GASValue_dtor(memberValue);
 }

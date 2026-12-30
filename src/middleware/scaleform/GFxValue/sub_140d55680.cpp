@@ -59,15 +59,15 @@ extern "C" void GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add(
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d55680(Struct_140d45060* a1, void* pmemAddr /* src: GUESS (medium) */, unsigned long long a3) {
-    if (!a3)
-        return GHashSetBase_Clear_45370((void**)a1);
+extern "C" void* sub_140d55680(Struct_140d45060* hashOwner /* src: GUESS (medium) */, void* pmemAddr /* src: GUESS (medium) */, unsigned long long bucketCount /* src: GUESS (medium) */) {
+    if (!bucketCount)
+        return GHashSetBase_Clear_45370((void**)hashOwner);
 
     long long n;
-    if (a3 < 8) {
+    if (bucketCount < 8) {
         n = 8;
     } else {
-        float f = a3 - 1;
+        float f = bucketCount - 1;
         n = 1LL << (int)(crt_logf(f) / 0.69314718f + 1.0f);
     }
 
@@ -86,10 +86,10 @@ extern "C" void* sub_140d55680(Struct_140d45060* a1, void* pmemAddr /* src: GUES
     }
 
     long long i = 0;
-    if (a1->unk00) {
-        long long cnt = ((Struct_140d55680_unk00*)a1->unk00)->unk08 + 1;
+    if (hashOwner->unk00) {
+        long long cnt = ((Struct_140d55680_unk00*)hashOwner->unk00)->unk08 + 1;
         do {
-            char* old = (char*)a1->unk00;
+            char* old = (char*)hashOwner->unk00;
             if (((Struct_140d55680_old*)((char*)old + i))->unk10 != -2) {
                 Struct_140d55680_e* e = (Struct_140d55680_e*)(old + i);
                 GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add((void**)&nt, pmemAddr, &e->unk18, e->unk18->unk14);
@@ -101,8 +101,8 @@ extern "C" void* sub_140d55680(Struct_140d45060* a1, void* pmemAddr /* src: GUES
             i += 0x18;
         } while (--cnt);
         GMemoryHeap* m = GMemory_pGlobalHeap;
-        m->vtbl->Free(m, a1->unk00);
+        m->vtbl->Free(m, hashOwner->unk00);
     }
-    a1->unk00 = nt;
+    hashOwner->unk00 = nt;
     return nt;
 }

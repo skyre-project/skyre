@@ -44,19 +44,20 @@ static_assert(sizeof(Struct_140c62110_a1) == 0x28, "Struct_140c62110_a1 layout")
 extern "C" int hkMapBase_findKey(long long* self, unsigned long long k);  // 140aa6700
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_remove(long long* self, unsigned long long idxq);  // 140aa6bf0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c62110(Struct_140c62110_a1* self, unsigned long long key /* src: GUESS (medium) */) {
     int index = hkMapBase_findKey(&self->unk10, key);
-    long long v4 = ((Struct_140c62110_unk10_el*)self->unk10)[index].unk08;
+    long long nextFree = ((Struct_140c62110_unk10_el*)self->unk10)[index].unk08;
     hkMapBase_unsigned_long_long_unsigned_long_long_remove(&self->unk10, index);
-    if ((int)v4 != -1) {
+    if ((int)nextFree != -1) {
         long long unk00 = self->unk00;
-        long long nodeOffset = 0x10LL * v4;
-        int i = v4;
+        long long nodeOffset = 0x10LL * nextFree;
+        int i = nextFree;
         while (((Struct_140c62110_unk00*)((char*)unk00 + nodeOffset))->unk08 != -1) {
             i = ((Struct_140c62110_unk00*)((char*)unk00 + nodeOffset))->unk08;
             nodeOffset = 0x10LL * i;
         }
         ((Struct_140c62110_unk00_el*)unk00)[i].unk08 = self->unk20;
-        self->unk20 = v4;
+        self->unk20 = nextFree;
     }
 }

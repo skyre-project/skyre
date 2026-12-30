@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_140d16ab0_obj) == 0x528, "Struct_140d16ab0_obj layou
 }
 extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 
-extern "C" GASObject* sub_140d16ab0(GASAsFunctionObject* a1, GASEnvironment* a2) {
-    Struct_140d16ab0_obj* obj = (Struct_140d16ab0_obj*)(*(int64_t*)&a2->StringContext_pContext);
+extern "C" GASObject* sub_140d16ab0(GASAsFunctionObject* a1, GASEnvironment* environment /* src: GUESS (high) */) {
+    Struct_140d16ab0_obj* obj = (Struct_140d16ab0_obj*)(*(int64_t*)&environment->StringContext_pContext);
     char* mgr = (char*)obj->unk520;
     void** r = (*(void** (**)(void*, int))(*(char**)mgr + 0x50))(mgr, 0x68);
     if (r)
-        return (GASObject*)GASObject_ctor_10f50(r, (char*)a2);
+        return (GASObject*)GASObject_ctor_10f50(r, (char*)environment);
     return (GASObject*)r;
 }

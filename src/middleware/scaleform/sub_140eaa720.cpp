@@ -24,17 +24,18 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 extern "C" void GFILEFile_init(void* self);  // 140eaacf0
 
-extern "C" GFile* sub_140eaa720(void* path /* src: GUESS (medium) */, int a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFile* sub_140eaa720(void* path /* src: GUESS (medium) */, int openMode /* src: GUESS (medium) */) {
     Struct_140eaa720_result* result = (Struct_140eaa720_result*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x38, 0);
-    Struct_140eaa720_result* v4 = result;
+    Struct_140eaa720_result* fileRef = result;
     if (result) {
         result->unk00 = GRefCountImplCore_vftable;
         result->unk08 = 1;
         result->unk00 = GFILEFile_vftable;
         GString_ctor_fc640(&result->unk10, (unsigned long long*)path);
-        v4->unk28 = a2;
-        GFILEFile_init(v4);
-        return (GFile*)v4;
+        fileRef->unk28 = openMode;
+        GFILEFile_init(fileRef);
+        return (GFile*)fileRef;
     }
     return (GFile*)result;
 }

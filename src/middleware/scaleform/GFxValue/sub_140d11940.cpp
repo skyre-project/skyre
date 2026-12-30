@@ -33,31 +33,32 @@ static_assert(sizeof(Struct_140d11940_q) == 0x18, "Struct_140d11940_q layout");
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d11940(GASObject__Watchpoint* self) {
     GASValue_dtor((char*)((Struct_140d11940_self*)self)->unk18);
-    int v2 = self->Callback_Flags;
-    if ((v2 & 2) == 0) {
+    int callbackFlags = self->Callback_Flags;
+    if ((callbackFlags & 2) == 0) {
         Struct_140d11940_p* p = (Struct_140d11940_p*)self->Callback_Function;
         if (p) {
             int r = p->unk10;
             if (r & 0x3ffffff) {
                 p->unk10 = r - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
-                v2 = self->Callback_Flags;
+                callbackFlags = self->Callback_Flags;
             }
         }
     }
     self->Callback_Function = 0;
-    if ((v2 & 1) == 0) {
+    if ((callbackFlags & 1) == 0) {
         Struct_140d11940_q* q = (Struct_140d11940_q*)self->Callback_LocalFrame;
         if (q) {
-            v2 = q->unk10;
-            if (v2 & 0x3ffffff) {
-                q->unk10 = v2 - 1;
+            callbackFlags = q->unk10;
+            if (callbackFlags & 0x3ffffff) {
+                q->unk10 = callbackFlags - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)q);
             }
         }
     }
     self->Callback_LocalFrame = 0;
-    return v2;
+    return callbackFlags;
 }

@@ -78,7 +78,7 @@ struct Struct_140e2a5f0_a0 {
     unsigned char unk84;  // 84
 };
 }
-extern "C" unsigned int GFxStreamContext_ReadUInt(long long* a1, unsigned int a2);  // 140d79ac0
+extern "C" unsigned int GFxStreamContext_ReadUInt(long long* bitReader, unsigned int bitCount);  // 140d79ac0
 
 namespace {
 
@@ -243,6 +243,7 @@ __forceinline void bumpRun(char* a1) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140e2a5f0(char* self) {
     if (rd1(self) == 0) {
         unsigned styleFlags = rd5(self);
@@ -316,10 +317,10 @@ extern "C" void sub_140e2a5f0(char* self) {
             U32(self, 0x28) = 0;
             if (U32(self, 0x20))
                 ++U64(self, 0x18);
-            unsigned long long v28 = U64(self, 0x18);
+            unsigned long long readPos = U64(self, 0x18);
             U32(self, 0x20) = 0;
-            unsigned firstByte = *(unsigned char*)(v28 + U64(self, 8));
-            unsigned long long positionAfterByte = v28 + 1;
+            unsigned firstByte = *(unsigned char*)(readPos + U64(self, 8));
+            unsigned long long positionAfterByte = readPos + 1;
             U64(self, 0x18) = positionAfterByte;
             unsigned edgeCount = firstByte;
             unsigned long long position = positionAfterByte;

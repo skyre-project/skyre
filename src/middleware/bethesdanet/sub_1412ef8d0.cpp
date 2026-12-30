@@ -28,12 +28,13 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_1412ef8d0(void* a1, void* download /* src: GUESS (medium) */, void* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412ef8d0(void* self /* src: GUESS (medium) */, void* download /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     Guard g;
-    void* v6 = g_bnet_ModDetails_dtor_pItem(0x23040);
-    g.obj = bnet_DownloadToFileRequest_ctor_78020(v6, download, a3);
+    void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
+    g.obj = bnet_DownloadToFileRequest_ctor_78020(requestMem, download, factory);
     g.fn = bnet_DeleteObject_ede90;
     Struct_1412ef8d0_p* p = (Struct_1412ef8d0_p*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(p->unk1A70, a1, &g.obj);
-    return a1;
+    bnet_Network_StartRequest(p->unk1A70, self, &g.obj);
+    return self;
 }

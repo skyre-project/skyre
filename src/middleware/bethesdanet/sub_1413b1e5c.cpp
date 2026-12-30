@@ -3,6 +3,6 @@
 
 extern "C" long long bnet_Task_delete_b1ee0(long long a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 1413b1ee0
 
-extern "C" long long sub_1413b1e5c(long long a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
-    return bnet_Task_delete_b1ee0(a1 - 0x120, flags);
+extern "C" long long sub_1413b1e5c(long long self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return bnet_Task_delete_b1ee0(self - 0x120, flags);
 }

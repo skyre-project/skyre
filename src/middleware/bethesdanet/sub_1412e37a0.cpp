@@ -43,11 +43,12 @@ extern "C" void* bnet_DeleteObject_d7400(void* p);  // 1412d7400
 extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
-extern "C" char* bnet_Mods_ListCategoriesRequest_ctor(char* self, char* a2, char* a3);  // 14135fbb0
+extern "C" char* bnet_Mods_ListCategoriesRequest_ctor(char* self, char* a2, char* callbackRef);  // 14135fbb0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" char DAT_143356368[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1412e37a0(Struct_1412e37a0_a1* self /* src: GUESS (medium) */, long long a2, long long* callback /* src: GUESS (medium) */) {
     Slot s14;
     Slot s16;
@@ -59,9 +60,9 @@ extern "C" long long sub_1412e37a0(Struct_1412e37a0_a1* self /* src: GUESS (medi
     s18.obj = 0;
     s18.fn = 0;
     Rel g18 = {&s18};
-    long long v20[2];
-    v20[0] = 0;
-    v20[1] = 0;
+    long long queueBuffer[2];
+    queueBuffer[0] = 0;
+    queueBuffer[1] = 0;
     if (bnet_Library_IsRunning((long long)self) == 0) {
         long long* copy = (*(long long* (**)(long long*, long long*))(*(char**)callback + 0x18))(callback, (long long*)&s18);
         bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)self, (void*)0x1000000000006LL);
@@ -71,14 +72,14 @@ extern "C" long long sub_1412e37a0(Struct_1412e37a0_a1* self /* src: GUESS (medi
         s14.fn = (Fn16)copy[1];
         *copy = 0;
         copy[1] = 0;
-        long long* callbackQueue = bnet_GetCallbackQueue(v20);
+        long long* callbackQueue = bnet_GetCallbackQueue(queueBuffer);
         bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, &s14.obj);
         if (s14.fn)
             s14.fn(s14.obj);
     } else {
         (*(void (**)(long long*, long long*))(*(char**)callback + 0x18))(callback, (long long*)&s16);
-        long long v10 = (*(unsigned long long (**)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
-        s14.obj = (long long)bnet_Mods_ListCategoriesRequest_ctor((char*)v10, (char*)a2, (char*)&s16);
+        long long requestMem = (*(unsigned long long (**)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
+        s14.obj = (long long)bnet_Mods_ListCategoriesRequest_ctor((char*)requestMem, (char*)a2, (char*)&s16);
         s14.fn = (Fn16)bnet_DeleteObject_d7400;
         s18.obj = 0;
         s18.fn = 0;

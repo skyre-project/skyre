@@ -13,9 +13,9 @@ struct KeyRec {
     unsigned long long len;
 };  // len at +0x10 (retail: mov r8,[rdx+0x10])
 
-extern "C" bool sub_140d08f00(NameRec* object /* src: GUESS (low) */, KeyRec* a2) {
-    size_t n = a2->len;  // src: SCALEFORM_SDK (UPInt length)
+extern "C" bool sub_140d08f00(NameRec* object /* src: GUESS (low) */, KeyRec* key /* src: GUESS (high) */) {
+    size_t n = key->len;  // src: SCALEFORM_SDK (UPInt length)
     if (object->len == n)
-        return crt_strncmp(object->str, a2->str, n) == 0;
+        return crt_strncmp(object->str, key->str, n) == 0;
     return false;
 }

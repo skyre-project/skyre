@@ -19,7 +19,7 @@ extern "C" char DAT_1419fae70[];
 extern "C" char DAT_1419faea8[];
 extern "C" void hkpCharacterProxy_updateFromCinfo(void* self, void*);  // 140b9cef0
 
-extern "C" void* sub_140b9cae0(hkpCharacterProxy* val /* src: GUESS (medium) */, bhkCharacterProxyCinfo* a2) {
+extern "C" void* sub_140b9cae0(hkpCharacterProxy* val /* src: GUESS (medium) */, bhkCharacterProxyCinfo* cinfo /* src: GUESS (high) */) {
     hkpCharacterProxy* const self_ = val;
     hkpCharacterProxy* p = val;
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
@@ -42,6 +42,6 @@ extern "C" void* sub_140b9cae0(hkpCharacterProxy* val /* src: GUESS (medium) */,
     self_->listeners.data = 0;
     self_->listeners.size = 0;
     self_->listeners.capacityAndFlags = 0x80000000u;
-    hkpCharacterProxy_updateFromCinfo(val, a2);
+    hkpCharacterProxy_updateFromCinfo(val, cinfo);
     return val;
 }

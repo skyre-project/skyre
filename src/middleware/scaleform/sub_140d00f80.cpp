@@ -11,10 +11,10 @@ extern "C" float DAT_141a273b0;
 extern "C" float DAT_141b5be28;
 extern "C" __m128 DAT_141b5c730;
 
-extern "C" void sub_140d00f80(const __m128* a1, float* a2, float* a3, float* a4) {
-    __m128 row1 = _mm_loadu_ps((const float*)(a1 + 1));
-    __m128 row2 = _mm_loadu_ps((const float*)(a1 + 2));
-    __m128 row0 = _mm_loadu_ps((const float*)a1);
+extern "C" void sub_140d00f80(const __m128* matrixRows /* src: GUESS (low) */, float* xAngleOut /* src: GUESS (low) */, float* yAngleOut /* src: GUESS (low) */, float* zAngleOut /* src: GUESS (low) */) {
+    __m128 row1 = _mm_loadu_ps((const float*)(matrixRows + 1));
+    __m128 row2 = _mm_loadu_ps((const float*)(matrixRows + 2));
+    __m128 row0 = _mm_loadu_ps((const float*)matrixRows);
 
     float r0x = _mm_cvtss_f32(row0);
     float r0y = _mm_cvtss_f32(_mm_shuffle_ps(row0, row0, 0x55));
@@ -46,34 +46,34 @@ extern "C" void sub_140d00f80(const __m128* a1, float* a2, float* a3, float* a4)
     r2z *= inv2;
 
     if (r0y > DAT_141a273ac) {
-        if (a3)
-            *a3 = atan2f(r2x, r2z);
-        if (a4) {
+        if (yAngleOut)
+            *yAngleOut = atan2f(r2x, r2z);
+        if (zAngleOut) {
             uint32_t posHalfPi = 0x3fc90fdbu;
-            *a4 = *(float*)&posHalfPi;
+            *zAngleOut = *(float*)&posHalfPi;
         }
-        if (a2)
-            *a2 = 0.0f;
+        if (xAngleOut)
+            *xAngleOut = 0.0f;
     } else if (DAT_141a273b0 > r0y) {
-        if (a3)
-            *a3 = atan2f(r2x, r2z);
-        if (a4) {
+        if (yAngleOut)
+            *yAngleOut = atan2f(r2x, r2z);
+        if (zAngleOut) {
             uint32_t negHalfPi = 0xbfc90fdbu;
-            *a4 = *(float*)&negHalfPi;
+            *zAngleOut = *(float*)&negHalfPi;
         }
-        if (a2)
-            *a2 = 0.0f;
+        if (xAngleOut)
+            *xAngleOut = 0.0f;
     } else {
         __m128 negMask = kMask_AllS_copy3;
-        if (a3) {
+        if (yAngleOut) {
             float nr0z = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(r0z), negMask));
-            *a3 = atan2f(nr0z, r0x);
+            *yAngleOut = atan2f(nr0z, r0x);
         }
-        if (a2) {
+        if (xAngleOut) {
             float nr2y = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(r2y), negMask));
-            *a2 = atan2f(nr2y, r1y);
+            *xAngleOut = atan2f(nr2y, r1y);
         }
-        if (a4)
-            *a4 = asinf(r0y);
+        if (zAngleOut)
+            *zAngleOut = asinf(r0y);
     }
 }

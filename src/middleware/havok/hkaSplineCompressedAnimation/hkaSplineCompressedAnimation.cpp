@@ -64,23 +64,23 @@ extern "C" unsigned long long hkaSplineCompressedAnimation_sampleRotation(void* 
 extern "C" unsigned long long hkaSplineCompressedAnimation_sampleTranslation(void* self, float time, int quantizedTime, char mask, int quantization, unsigned long long* data, void* out);  // 140c4d780
 extern "C" unsigned long long hkaSplineCompressedAnimation_sampleScale(char* self, float time, int quantizedTime, char mask, int quantization, unsigned long long* data, __m128* out);  // 140c4d800
 extern "C" unsigned __int64 hkaSplineCompressedAnimation_sampleFloat(char* self, float time, unsigned char quantizedTime, unsigned char mask, int quantization, unsigned __int64* data, float* out);  // 140c4d880
-extern "C" unsigned long long hkaSplineCompressedAnimation_getBlockData(unsigned long long animation, char* a2, unsigned int a3, unsigned int a4);  // 140c52bd0
+extern "C" unsigned long long hkaSplineCompressedAnimation_getBlockData(unsigned long long animation, char* offsets, unsigned int index, unsigned int offsetBits);  // 140c52bd0
 extern "C" float DAT_141b5be28;
 
 // sub_140c4ca00  name: hkaSplineCompressedAnimation::sampleTracks  // src: HAVOK_SDK (vtable slot 0x3 of hkaSplineCompressedAnimation, declared by hkaAnimation: void sampleTracks(float time, void* transformTracksOut, void* floatTracksOut, hkaChunkCache* cache))
-// sub_140c4ca00: vtable slot 4 forwarder; passes this, *this, this[0x18], a3, this[0x1c], a4, a5.
-long long hkaSplineCompressedAnimation::sampleTracks_140c4ca00(long long a2, long long a3, long long a4, long long a5) {
+// sub_140c4ca00: vtable slot 4 forwarder; passes this, *this, this[0x18], transformOut, this[0x1c], floatOut, cache.
+long long hkaSplineCompressedAnimation::sampleTracks_140c4ca00(long long a2, long long transformOut /* src: GUESS (medium) */, long long floatOut /* src: GUESS (medium) */, long long cache /* src: GUESS (medium) */) {
     SKD_FN(140c4ca00);
     hkaSplineCompressedAnimation* self = this;
     typedef long long (*Fn)(void*, void*, unsigned int, long long, unsigned int, long long, long long);
     hkaSplineCompressedAnimation* p = self;
-    return (*(Fn*)(*(char**)p + 0x20))(self, *(void**)p, p->numberOfTransformTracks, a3,
-                                       p->numberOfFloatTracks, a4, a5);
+    return (*(Fn*)(*(char**)p + 0x20))(self, *(void**)p, p->numberOfTransformTracks, transformOut,
+                                       p->numberOfFloatTracks, floatOut, cache);
 }
 
 // sub_140c4ca40  name: hkaSplineCompressedAnimation::samplePartialTracks  // src: HAVOK_SDK (vtable slot 0x4 of hkaSplineCompressedAnimation, declared by hkaAnimation: void samplePartialTracks(float time, std::uint32_t maxNumTransformTracks, void* transformTracksOut, std::uint32_t maxNumFloatTracks, void* floatTracksOut, hkaChunkCache* cache))
-// sub_140c4ca40: samples spline-compressed transform and float tracks at time a2
-void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float a2, unsigned int a3, char* a4, unsigned int a5, float* a6) {
+// sub_140c4ca40: samples spline-compressed transform and float tracks at time time
+void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float time /* src: GUESS (medium) */, unsigned int maxTransforms /* src: GUESS (medium) */, char* transformOut /* src: GUESS (medium) */, unsigned int maxFloats /* src: GUESS (medium) */, float* floatOut /* src: GUESS (medium) */) {
     SKD_FN(140c4ca40);
     Struct_140c4ca40_tls* tls = (Struct_140c4ca40_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c4ca40_cur* cur = (Struct_140c4ca40_cur*)tls->unk08;
@@ -93,7 +93,7 @@ void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float a2, unsig
     int numFrames = this->getNumOriginalFrames();
     int lastFrame = numFrames - 1;
     uint32_t maxFrame = numFrames - 2;
-    float scaledTime = (a2 / this->duration) * (float)(unsigned int)lastFrame;
+    float scaledTime = (time / this->duration) * (float)(unsigned int)lastFrame;
     uint32_t frameIdx = scaledTime;
     float frac;
     if (frameIdx > maxFrame) {
@@ -126,9 +126,9 @@ void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float a2, unsig
     uint8_t* maskPtr = (uint8_t*)hkaSplineCompressedAnimation_getBlockData((unsigned long long)this->data.data, (char*)this->blockOffsets.data, maxBlock, 0x80000000u);
 
     if (dataPtr && maskPtr) {
-        if (a3) {
-            char* outTransform = a4 + 0x20;
-            uint64_t count = a3;
+        if (maxTransforms) {
+            char* outTransform = transformOut + 0x20;
+            uint64_t count = maxTransforms;
             typedef unsigned long long (*SampleScaleFn)(char*, float, int, char, int, unsigned long long*, __m128*);
             do {
                 uint32_t mask0 = maskPtr[0];
@@ -147,9 +147,9 @@ void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float a2, unsig
         uint8_t* floatMask = (uint8_t*)(baseData + blockOff + (int64_t)(this->numberOfTransformTracks << 2));
         streamPtr = baseData + blockOff + floatOff;
 
-        if (a5) {
-            float* outFloat = a6;
-            uint64_t fcount = a5;
+        if (maxFloats) {
+            float* outFloat = floatOut;
+            uint64_t fcount = maxFloats;
             do {
                 uint8_t m = *floatMask++;
                 hkaSplineCompressedAnimation_sampleFloat((char*)this, localTime, knotHint, m & 0xF9, (m >> 1) & 3, &streamPtr, outFloat);
@@ -169,12 +169,12 @@ void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float a2, unsig
 }
 
 // sub_140c4cd50  name: hkaSplineCompressedAnimation::sampleIndividualTransformTracks  // src: HAVOK_SDK (vtable slot 0x6 of hkaSplineCompressedAnimation, declared by hkaAnimation: void sampleIndividualTransformTracks(float time, void* tracks, std::uint32_t numTracks, void* transformOut))
-void hkaSplineCompressedAnimation::sampleIndividualTransformTracks_140c4cd50(float a2, const int16_t* a3, unsigned int a4, char* a5) {
+void hkaSplineCompressedAnimation::sampleIndividualTransformTracks_140c4cd50(float time /* src: GUESS (medium) */, const int16_t* trackList /* src: GUESS (medium) */, unsigned int trackCount /* src: GUESS (medium) */, char* transformOut /* src: GUESS (medium) */) {
     SKD_FN(140c4cd50);
     unsigned int numFrames = this->getNumOriginalFrames();
     unsigned int lastSegment = numFrames - 1;
     unsigned int maxFrame = numFrames - 2;
-    float scaledTime = (a2 / this->duration) * (float)lastSegment;
+    float scaledTime = (time / this->duration) * (float)lastSegment;
     unsigned int frameIndex = scaledTime;
     float frac;
 
@@ -200,12 +200,12 @@ void hkaSplineCompressedAnimation::sampleIndividualTransformTracks_140c4cd50(flo
     float localTime = ((float)frameIndex + frac) * this->frameDuration;
     int64_t quantTime = localTime * this->blockInverseDuration * (float)(blockSize - 1);
 
-    if (a4 != 0) {
-        for (unsigned int i = 0; i < a4; ++i, ++a3) {
-            int16_t trackIdx = *a3;
+    if (trackCount != 0) {
+        for (unsigned int i = 0; i < trackCount; ++i, ++trackList) {
+            int16_t trackIdx = *trackList;
             int numTracks = this->numberOfTransformTracks;
             if (trackIdx < 0 || (int)trackIdx >= numTracks) {
-                __m128* dst = (__m128*)&((Struct_DAT_14325a8d0_el*)a5)[i];
+                __m128* dst = (__m128*)&((Struct_DAT_14325a8d0_el*)transformOut)[i];
                 __m128 zero = _mm_setzero_ps();
                 dst[0] = zero;
                 dst[1] = zero;
@@ -224,7 +224,7 @@ void hkaSplineCompressedAnimation::sampleIndividualTransformTracks_140c4cd50(flo
                     blockIdx,
                     (int)trackIdx * 4);
 
-                char* dst = (char*)&((Struct_DAT_14325a8d0_el*)a5)[i];
+                char* dst = (char*)&((Struct_DAT_14325a8d0_el*)transformOut)[i];
                 unsigned int flags = header->unk00;
                 hkaSplineCompressedAnimation_sampleTranslation(this, localTime, (unsigned char)quantTime, header->unk01, flags & 3, &streamData, dst);
                 hkaSplineCompressedAnimation_sampleRotation(this, localTime, (unsigned char)quantTime, header->unk02, (flags >> 2) & 0xF, &streamData, (unsigned long long)(dst + 0x10));
@@ -235,13 +235,13 @@ void hkaSplineCompressedAnimation::sampleIndividualTransformTracks_140c4cd50(flo
 }
 
 // sub_140c4cfe0  name: hkaSplineCompressedAnimation::sampleIndividualFloatTracks  // src: HAVOK_SDK (vtable slot 0x7 of hkaSplineCompressedAnimation, declared by hkaAnimation: void sampleIndividualFloatTracks(float time, void* tracks, std::uint32_t numTracks, void* out))
-// sub_140c4cfe0: sample compressed float tracks at time a2
-void hkaSplineCompressedAnimation::sampleIndividualFloatTracks_140c4cfe0(float a2, const int16_t* a3, unsigned int a4, float* a5) {
+// sub_140c4cfe0: sample compressed float tracks at time time
+void hkaSplineCompressedAnimation::sampleIndividualFloatTracks_140c4cfe0(float time /* src: GUESS (medium) */, const int16_t* trackList /* src: GUESS (medium) */, unsigned int trackCount /* src: GUESS (medium) */, float* floatOut /* src: GUESS (medium) */) {
     SKD_FN(140c4cfe0);
     int count = this->getNumOriginalFrames();
     int last = count - 1;
     unsigned int maxIdx = count - 2;
-    float scaled = (a2 / this->duration) * (float)(unsigned int)last;
+    float scaled = (time / this->duration) * (float)(unsigned int)last;
     unsigned int frame = (unsigned int)(int64_t)scaled;
     float frac;
     if (frame > maxIdx) {
@@ -267,10 +267,10 @@ void hkaSplineCompressedAnimation::sampleIndividualFloatTracks_140c4cfe0(float a
     float localTime = ((float)(int64_t)localFrame + frac) * this->frameDuration;
     int64_t quantFrame = localTime * this->blockInverseDuration * (float)(int)span;
 
-    if (a4 != 0) {
-        float* outPtr = a5;
-        for (unsigned int i = 0; i < a4; ++i, ++a3, ++outPtr) {
-            int16_t idx = *a3;
+    if (trackCount != 0) {
+        float* outPtr = floatOut;
+        for (unsigned int i = 0; i < trackCount; ++i, ++trackList, ++outPtr) {
+            int16_t idx = *trackList;
             if (idx < 0 || (int)idx >= this->numberOfFloatTracks) {
                 *(unsigned int*)outPtr = 0;
             } else {
@@ -294,7 +294,7 @@ void hkaSplineCompressedAnimation::sampleIndividualFloatTracks_140c4cfe0(float a
                     hdr & 0xF9,
                     (hdr >> 1) & 3,
                     &streamPtr,
-                    a5 + i);
+                    floatOut + i);
             }
         }
     }

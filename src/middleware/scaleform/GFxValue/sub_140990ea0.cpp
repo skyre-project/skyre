@@ -21,13 +21,14 @@ extern "C" char* DAT_1421a05c0;
 extern "C" char DAT_143258b70[];
 extern "C" char DAT_143258b28[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140990ea0(FxDelegateArgs* self) {
     char result = UISaveLoadManager_PrepSaveGameScreenshot(UISaveLoadManager_pInstance, self);
     if (result) {
-        Struct_140990ea0_v2* v2 = (Struct_140990ea0_v2*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create((unsigned long long*)g_strBSUIMessageData);
-        v2->unk20 = 1;
-        BSFixedString_assign_b11e0((char**)&v2->unk18, (char**)DAT_143258b28);
-        return ((char (*)(char*, void*, int, void*))UIMessageQueue_AddMessage)(g_pUIMessageQueue, UISaveLoadManager_pInstance + 0x48, 0, v2);
+        Struct_140990ea0_v2* message = (Struct_140990ea0_v2*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create((unsigned long long*)g_strBSUIMessageData);
+        message->unk20 = 1;
+        BSFixedString_assign_b11e0((char**)&message->unk18, (char**)DAT_143258b28);
+        return ((char (*)(char*, void*, int, void*))UIMessageQueue_AddMessage)(g_pUIMessageQueue, UISaveLoadManager_pInstance + 0x48, 0, message);
     }
     return result;
 }

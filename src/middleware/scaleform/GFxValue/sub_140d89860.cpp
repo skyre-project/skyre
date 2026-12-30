@@ -111,26 +111,26 @@ extern "C" void GFxTextDocView_SetParagraphFormat(char* self, void* a2, unsigned
 extern "C" void GFxTextDocView_SetTextFormat(char* self, void* a2, unsigned long long a3, unsigned long long a4);  // 140e50030
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 
-extern "C" void sub_140d89860(GASFnCall* a1) {
-    void* obj = (void*)a1->ThisPtr;
+extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    void* obj = (void*)fnCall->ThisPtr;
     if (!obj)
         return;
     if ((*(unsigned int (**)(void*))(*(char**)obj + 0x10))(obj) != 4)
         return;
 
-    char* p = (char*)(void*)a1->ThisPtr;
+    char* p = (char*)(void*)fnCall->ThisPtr;
     Struct_140d89860_tf* tf = (Struct_140d89860_tf*)(p ? (p - 0x98) : nullptr);
 
     void** unk170 = (void**)tf->unk170;
-    if ((unk170 && *unk170) || (*(int*)(uint32_t*)&a1->NArgs) < 1)
+    if ((unk170 && *unk170) || (*(int*)(uint32_t*)&fnCall->NArgs) < 1)
         return;
 
     Struct_140d89860_doc* doc = (Struct_140d89860_doc*)tf->unk118;
     if (!doc->unk180)
         return;
 
-    long long ctx = (long long)(Struct_140d192f0*)a1->Env;
-    char* arg = GASFnCall_Arg(a1, 0);
+    long long ctx = (long long)(Struct_140d192f0*)fnCall->Env;
+    char* arg = GASFnCall_Arg(fnCall, 0);
 
     long long str;
     GASValue_ToStringImpl(arg, &str, ctx, -1, 0);

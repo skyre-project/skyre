@@ -47,33 +47,33 @@ static_assert(sizeof(Struct_140d62e30_v2) == 0x30, "Struct_140d62e30_v2 layout")
 extern "C" void GFxDisplayList_MarkAllEntriesForRemoval(void* p, unsigned int x);  // 140d3aec0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140d62e30(Struct_140d62e30_a1* a1) {
-    ++a1->CurrentFrame;
-    Struct_140d62e30_v2* rootNode = (Struct_140d62e30_v2*)a1->pRootNode;
-    unsigned int v3;
+extern "C" long long sub_140d62e30(Struct_140d62e30_a1* sprite /* src: GUESS (medium) */) {
+    ++sprite->CurrentFrame;
+    Struct_140d62e30_v2* rootNode = (Struct_140d62e30_v2*)sprite->pRootNode;
+    unsigned int frameCount;
     if (!rootNode || rootNode->unk28) {
-        char* o = (char*)a1->pDef;
-        v3 = (*(unsigned int (**)(void*))(*(char**)o + 0x50))(o);
+        char* o = (char*)sprite->pDef;
+        frameCount = (*(unsigned int (**)(void*))(*(char**)o + 0x50))(o);
     } else {
-        v3 = rootNode->unk20;
+        frameCount = rootNode->unk20;
     }
-    char* o2 = (char*)a1->pDef;
+    char* o2 = (char*)sprite->pDef;
     unsigned int result = (*(unsigned int (**)(void*))(*(char**)o2 + 0x50))(o2);
-    if (v3 >= result || a1->CurrentFrame < v3) {
-        if (a1->CurrentFrame >= result) {
-            a1->unk348 |= 2;
-            a1->CurrentFrame = 0;
+    if (frameCount >= result || sprite->CurrentFrame < frameCount) {
+        if (sprite->CurrentFrame >= result) {
+            sprite->unk348 |= 2;
+            sprite->CurrentFrame = 0;
             if (result <= 1) {
-                return (*(long long (**)(void*, unsigned int))(a1->__vftable)->unk290)(a1, 1);
+                return (*(long long (**)(void*, unsigned int))(sprite->__vftable)->unk290)(sprite, 1);
             }
-            GFxDisplayList_MarkAllEntriesForRemoval(&a1->unk128, 0);
-            GFxMovieRoot* p = a1->pRoot;
+            GFxDisplayList_MarkAllEntriesForRemoval(&sprite->unk128, 0);
+            GFxMovieRoot* p = sprite->pRoot;
             p->Flags |= 0x400;
             return (long long)p;
         }
         return result;
     }
-    unsigned int r = v3 ? v3 - 1 : 0;
-    a1->CurrentFrame = r;
+    unsigned int r = frameCount ? frameCount - 1 : 0;
+    sprite->CurrentFrame = r;
     return r;
 }

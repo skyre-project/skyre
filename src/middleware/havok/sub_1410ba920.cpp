@@ -58,6 +58,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" char* hkpStiffSpringConstraintData_ctor(void* mem);  // 140b750b0
 extern "C" void hkConstraintCinfo_CloneData(void* self, char* data, char* info);  // 1410910a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410ba920(hkStiffSpringConstraintCinfo* self, Struct_1410ba920_data* data, Struct_1410ba920_info* info) {
     unsigned saved = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x32;
@@ -69,14 +70,14 @@ extern "C" void sub_1410ba920(hkStiffSpringConstraintCinfo* self, Struct_1410ba9
         mem->unk08 = 0x60;
         data = (Struct_1410ba920_data*)hkpStiffSpringConstraintData_ctor(mem);
     }
-    __m128 p0 = _mm_loadu_ps((const float*)&src->unk30);
-    _mm_storeu_ps((float*)&data->unk30, p0);
+    __m128 pivotVec = _mm_loadu_ps((const float*)&src->unk30);
+    _mm_storeu_ps((float*)&data->unk30, pivotVec);
     _mm_storeu_ps((float*)&data->unk40, _mm_loadu_ps((const float*)&src->unk40));
     data->unk54 = src->unk54;
     float s = info->unk68;
     if (!(s == kFloat_1_copy10 || s != s)) {
         __m128 k = _mm_set1_ps(s);
-        _mm_storeu_ps((float*)&data->unk30, _mm_mul_ps(k, p0));
+        _mm_storeu_ps((float*)&data->unk30, _mm_mul_ps(k, pivotVec));
         _mm_storeu_ps((float*)&data->unk40, _mm_mul_ps(_mm_loadu_ps((const float*)&data->unk40), k));
     }
     hkConstraintCinfo_CloneData(self, (char*)data, (char*)info);

@@ -18,14 +18,14 @@ struct Rec {
 };
 }
 
-extern "C" void sub_14057ce90(s64 a1) {
+extern "C" void sub_14057ce90(s64 text /* src: GUESS (high) */) {
     unsigned r = g_LoginMenu_ResetGlobals_int & 0x8f;
     if (r >= 2) {
         Rec s;
         try {
             s.a = 0;
             s.b = 4;
-            s.c = a1;
+            s.c = text;
             GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_ShowSpinner, &s, 1, r == 8);
             if ((s.b >> 6) & 1)
                 GFxValue_ObjectInterface_ObjectRelease(s.a, &s, s.c);

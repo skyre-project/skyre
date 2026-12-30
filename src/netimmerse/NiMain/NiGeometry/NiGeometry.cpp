@@ -634,10 +634,10 @@ void NiGeometry::ApplyTransform(float* mat /* src: GUESS (medium) */, float* trn
         if (verts && n != 0) {
             float* v = verts;  // src: GUESS (low) vertex cursor
             for (unsigned long long left = n; left; --left, v += 3) {  // src: GUESS (low) loop counter
-                float vertexX = v[0], v1 = v[1], v2 = v[2];  // src: GUESS (low) vertex components
-                float x = (vertexX * M[0] + v1 * M[1]) + v2 * M[2];  // src: GUESS (low)
-                float y = (vertexX * M[3] + v1 * M[4]) + v2 * M[5];  // src: GUESS (low)
-                float z = (vertexX * M[6] + v1 * M[7]) + v2 * M[8];  // src: GUESS (low)
+                float vertexX = v[0], vertexY = v[1], vertexZ = v[2];  // src: GUESS (low) vertex components
+                float x = (vertexX * M[0] + vertexY * M[1]) + vertexZ * M[2];  // src: GUESS (low)
+                float y = (vertexX * M[3] + vertexY * M[4]) + vertexZ * M[5];  // src: GUESS (low)
+                float z = (vertexX * M[6] + vertexY * M[7]) + vertexZ * M[8];  // src: GUESS (low)
                 v[0] = x + ex;
                 v[1] = ey + y;
                 v[2] = ez + z;
@@ -662,10 +662,10 @@ void NiGeometry::ApplyTransform(float* mat /* src: GUESS (medium) */, float* trn
         if (verts && n != 0) {
             float* v = verts;  // src: GUESS (low) vertex cursor
             for (unsigned long long left = n; left; --left, v += 3) {  // src: GUESS (low) loop counter
-                float vertexX = v[0], v1 = v[1], v2 = v[2];  // src: GUESS (low) vertex components
-                float x = (vertexX * mat[0] + v1 * mat[1]) + v2 * mat[2];  // src: GUESS (low)
-                float y = (vertexX * mat[3] + v1 * mat[4]) + v2 * mat[5];  // src: GUESS (low)
-                float z = (vertexX * mat[6] + v1 * mat[7]) + v2 * mat[8];  // src: GUESS (low)
+                float vertexX = v[0], vertexY = v[1], vertexZ = v[2];  // src: GUESS (low) vertex components
+                float x = (vertexX * mat[0] + vertexY * mat[1]) + vertexZ * mat[2];  // src: GUESS (low)
+                float y = (vertexX * mat[3] + vertexY * mat[4]) + vertexZ * mat[5];  // src: GUESS (low)
+                float z = (vertexX * mat[6] + vertexY * mat[7]) + vertexZ * mat[8];  // src: GUESS (low)
                 v[0] = x + trn[0];
                 v[1] = trn[1] + y;
                 v[2] = z + trn[2];

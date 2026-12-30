@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1412a2df0_src) == 0x80, "Struct_1412a2df0_src layout
 extern "C" void* (*imp_alloc_143356368)(size_t);
 extern "C" void bnet_std_Functional_assign_a2200(void* dst, void* src);  // 1412a2200
 extern "C" void bnet_CallbackParams_ctor_a1070(void* dst, void* src);  // 1412a1070
-extern "C" void* bnet_DeleteObject_a05c0(void* a1);  // 1412a05c0
+extern "C" void* bnet_DeleteObject_a05c0(void* holder);  // 1412a05c0
 extern "C" char DAT_141ad6270[];
 extern "C" char DAT_141ad6290[];
 

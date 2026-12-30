@@ -37,7 +37,7 @@ extern "C" void (*DAT_143356370)(void*);
 extern "C" long long* bnet_Url_ctor(void* req, const char* path);  // 1413e5980
 extern "C" long long* FixedString_FixedString_Format_9deb0(void* out, const char* fmt, unsigned long long v);  // 14139deb0
 extern "C" void bnet_Url_AppendParameter(void* req, const char* key, const char* val);  // 1413e5fe0
-extern "C" void bnet_Wallet_BalanceRequest_Base_ctor(void* self, int code, const char* url, int z, const wchar_t* a5, int z2, int z3);  // 14139d050
+extern "C" void bnet_Wallet_BalanceRequest_Base_ctor(void* self, int code, const char* url, int z, const wchar_t* source, int z2, int z3);  // 14139d050
 extern "C" void bnet_Request_AddStandardHeaders(void* p);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(void* p, void* sp, int z);  // 1413d48b0
 extern "C" void sub_1413d4070(void* p);
@@ -53,7 +53,7 @@ static inline const char* cstr(long long* s) {
     return (const char*)p;
 }
 
-extern "C" void* sub_14139d300(void** a1, void** pair /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */, unsigned char* flags /* src: GUESS (low) */, const wchar_t* a5) {
+extern "C" void* sub_14139d300(void** self /* src: GUESS (medium) */, void** pair /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */, unsigned char* flags /* src: GUESS (low) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     char optVal;
     char optSet;
     int state = 0;
@@ -81,14 +81,14 @@ extern "C" void* sub_14139d300(void** a1, void** pair /* src: GUESS (low) */, un
         EH(bnet_Url_AppendParameter(req, str_globalWallet, s));
     }
     optSet = 0;
-    EH(bnet_Wallet_BalanceRequest_Base_ctor(a1, 0x13, cstr(path), 0, a5, 0, 0));
+    EH(bnet_Wallet_BalanceRequest_Base_ctor(self, 0x13, cstr(path), 0, contentType, 0, 0));
     if (*(void**)req) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(*(void**)req);
         memset(req, 0, 0x18);
     }
-    *a1 = DAT_141b01048;
-    EH(bnet_Request_AddStandardHeaders(a1));
+    *self = DAT_141b01048;
+    EH(bnet_Request_AddStandardHeaders(self));
     void* sp[2] = {0, 0};
     Struct_14139d300_ctrl* ctrl = (Struct_14139d300_ctrl*)pair[1];
     if (ctrl) {
@@ -97,8 +97,8 @@ extern "C" void* sub_14139d300(void** a1, void** pair /* src: GUESS (low) */, un
     }
     sp[0] = *pair;
     sp[1] = ctrl;
-    EH(bnet_Request_AddSessionToken(a1, sp, 0));
-    EH(sub_1413d4070(a1));
+    EH(bnet_Request_AddSessionToken(self, sp, 0));
+    EH(sub_1413d4070(self));
     Struct_14139d300_c2* c2 = (Struct_14139d300_c2*)pair[1];
     if (c2) {
         if (_InterlockedExchangeAdd((volatile long*)&c2->unk08, -1) == 1) {
@@ -107,7 +107,7 @@ extern "C" void* sub_14139d300(void** a1, void** pair /* src: GUESS (low) */, un
                 EH((*(void (**)(void*))(*(char**)c2 + 8))(c2));
         }
     }
-    void* result = a1;
+    void* result = self;
     if (flags[1])
         flags[1] = 0;
     return result;

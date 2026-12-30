@@ -135,31 +135,32 @@ struct ArrayA2 {
 
 }  // namespace
 
-extern "C" void sub_141055410(RefCountObj* a1, ArrayA2* a2, char* a3) {
-    Struct_141055410_v6* v6 = (Struct_141055410_v6*)*((char**)a1 + 2);
-    if (!v6) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141055410(RefCountObj* owner /* src: GUESS (low) */, ArrayA2* pairs /* src: GUESS (low) */, char* a3) {
+    Struct_141055410_v6* shape = (Struct_141055410_v6*)*((char**)owner + 2);
+    if (!shape) {
         return;
     }
-    int v7 = v6->unk18;
-    if (v7 == 0xA || v7 == 0x18) {
+    int typeId = shape->unk18;
+    if (typeId == 0xA || typeId == 0x18) {
         return;
     }
 
-    char* v8 = (*(char*(__fastcall**)(char*))(v6->unk00)->unk20)((char*)v6);
-    if (v8) {
+    char* childList = (*(char*(__fastcall**)(char*))(shape->unk00)->unk20)((char*)shape);
+    if (childList) {
         char buf[568];
-        for (unsigned int i = (*(unsigned int(__fastcall**)(char*))(*(char**)v8 + 0x10))(v8);
+        for (unsigned int i = (*(unsigned int(__fastcall**)(char*))(*(char**)childList + 0x10))(childList);
              i != 0xFFFFFFFF;
-             i = (*(unsigned int(__fastcall**)(char*, unsigned int))(*(char**)v8 + 0x18))(v8, i)) {
-            Struct_141055410_v11* v11 = (Struct_141055410_v11*)(*(char*(__fastcall**)(char*, unsigned int, char*))(*(char**)v8 + 0x28))(v8, i, buf);
-            RefCountObj* child = v11 ? (RefCountObj*)v11->unk10 : nullptr;
-            sub_141055410(child, a2, a3);
+             i = (*(unsigned int(__fastcall**)(char*, unsigned int))(*(char**)childList + 0x18))(childList, i)) {
+            Struct_141055410_v11* childEntry = (Struct_141055410_v11*)(*(char*(__fastcall**)(char*, unsigned int, char*))(*(char**)childList + 0x28))(childList, i, buf);
+            RefCountObj* child = childEntry ? (RefCountObj*)childEntry->unk10 : nullptr;
+            sub_141055410(child, pairs, a3);
         }
     }
 
     bool found = false;
-    Pair16* it = a2->data;
-    Pair16* end = a2->data + a2->size;
+    Pair16* it = pairs->data;
+    Pair16* end = pairs->data + pairs->size;
     void* lastFirst = nullptr;
     if (it != end) {
         do {
@@ -167,30 +168,30 @@ extern "C" void sub_141055410(RefCountObj* a1, ArrayA2* a2, char* a3) {
                 return;
             }
             lastFirst = it->first;
-            found = (v6 == lastFirst);
-            if (v6 == lastFirst) {
+            found = (shape == lastFirst);
+            if (shape == lastFirst) {
                 Pair16 pr = *it;
-                Entry e(a1, (RefObj*)it->second, pr);
+                Entry e(owner, (RefObj*)it->second, pr);
                 NodeShapePairPool_Add(a3, (long long*)&e);
-                v6->unk10 = nullptr;
+                shape->unk10 = nullptr;
                 ((Struct_141055410_second*)it->second)->unk10 = nullptr;
                 ((Struct_141055410_second*)it->first)->unk10 = nullptr;
             }
             ++it;
-        } while (it != a2->data + a2->size);
+        } while (it != pairs->data + pairs->size);
 
-        if (v6 == lastFirst) {
+        if (shape == lastFirst) {
             return;
         }
     }
 
     Pair16 pr;
-    pr.first = v6;
-    pr.second = v6;
-    if (v6) {
-        __assume(v6 != nullptr);
+    pr.first = shape;
+    pr.second = shape;
+    if (shape) {
+        __assume(shape != nullptr);
     }
-    EntryDirect e2(a1, (RefObj*)v6, pr);
+    EntryDirect e2(owner, (RefObj*)shape, pr);
     NodeShapePairPool_Add(a3, (long long*)&e2);
-    v6->unk10 = nullptr;
+    shape->unk10 = nullptr;
 }

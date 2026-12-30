@@ -16,12 +16,12 @@ struct Tmp {
 };
 }
 
-extern "C" long long sub_140ac1170(long long a1, long long a2) {
+extern "C" long long sub_140ac1170(long long snapshot /* src: GUESS (medium) */, long long root /* src: GUESS (medium) */) {
     Tmp t;
     t.p = 0;
     t.a = 0;
     t.b = 0x80000000u;
-    hkScanReportUtil_CollectDistinctBlocks(a1, a2, &t);
+    hkScanReportUtil_CollectDistinctBlocks(snapshot, root, &t);
     long long r = hkScanReportUtil_SumBlockSizes(&t);
     t.a = 0;
     if (t.b >= 0) {

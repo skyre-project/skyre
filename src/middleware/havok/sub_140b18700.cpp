@@ -55,25 +55,25 @@ extern "C" void hkbClosestLocalFrameCollector_setRigidBody(char* out, char* obj)
 extern "C" void sub_140b18940(char* self, const __m128* target, float f, char* node, char* out);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* a1, const __m128* target /* src: GUESS (medium) */, float f3, float f4) {
+extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* modifier /* src: GUESS (medium) */, const __m128* target /* src: GUESS (medium) */, float f3, float f4) {
     unsigned long long result;
-    hkbHandle* p = a1->handleIn;
+    hkbHandle* p = modifier->handleIn;
     if (!p) return 0;
     hkLocalFrame* q = p->frame;
     if (!q) return 0;
     result = (unsigned long long)q->getGroup();
     if (!result) return result;
 
-    __m128 v22[1];
+    __m128 localPos[1];
     alignas(16) char collector[0x90];  // retail: rsp+0x40 .. rsp+0xd0 (xmm7 save); ctor sub_140b279a0 writes up to +0x90
-    hkbClosestLocalFrameCollector_ctor(collector, (unsigned long long)a1->localFrameName._data & 0xFFFFFFFFFFFFFFFEull);
+    hkbClosestLocalFrameCollector_ctor(collector, (unsigned long long)modifier->localFrameName._data & 0xFFFFFFFFFFFFFFFEull);
     hkbClosestLocalFrameCollector_setMinimumDistance(collector, f3);
     {
-        char* obj = (char*)a1->handleIn->frame;
+        char* obj = (char*)modifier->handleIn->frame;
         unsigned long long r = (unsigned long long)((hkLocalFrame*)obj)->getGroup();
         hkbClosestLocalFrameCollector_setGroup(collector, r);
     }
-    hkbHandle* r9 = a1->handleIn;
+    hkbHandle* r9 = modifier->handleIn;
     hkpRigidBody* rbx = r9->rigidBody;
     if (rbx) {
         hkbCharacter* node = r9->character;
@@ -91,37 +91,37 @@ extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* a1, const __
                 long long off = 0;
                 do {
                     Struct_140b18700_v* v = (Struct_140b18700_v*)*(char**)(off + (char*)arr->unk10);
-                    hkVector4_setTransformedInversePos(v22, (const __m128*)&v->unk170, target);
+                    hkVector4_setTransformedInversePos(localPos, (const __m128*)&v->unk170, target);
                     if (v->unk2B0) {
                         hkbClosestLocalFrameCollector_setRigidBody(collector, (char*)v);
                         (*(void (**)(void*, void*, float, void*))(*(char**)v->unk2B0 + 0x30))(
-                            v->unk2B0, v22, f4, collector);
+                            v->unk2B0, localPos, f4, collector);
                     }
                     ++i;
                     off += 8;
                 } while (i < arr->unk18);
             }
         } else {
-            hkVector4_setTransformedInversePos(v22, (const __m128*)&rbx->motion.motionState.transform.rotation.col0.x, target);
+            hkVector4_setTransformedInversePos(localPos, (const __m128*)&rbx->motion.motionState.transform.rotation.col0.x, target);
             if (rbx->localFrame) {
                 hkbClosestLocalFrameCollector_setRigidBody(collector, (char*)rbx);
                 ((void (*)(void*, void*, float, void*))(*(hkLocalFrame_vtbl**)rbx->localFrame)->getNearbyFrames)(
-                    rbx->localFrame, v22, f4, collector);
+                    rbx->localFrame, localPos, f4, collector);
             }
         }
     } else {
-        sub_140b18940((char*)a1, target, f4, (char*)r9->character, collector);
+        sub_140b18940((char*)modifier, target, f4, (char*)r9->character, collector);
     }
 
     result = ((Struct_140b18700_v23*)collector)->unk20;
     if (result) {
         float fv = ((Struct_140b18700_v23*)collector)->unk40;
-        *(unsigned long long*)&a1->handle.frame = ((Struct_140b18700_v23*)collector)->unk20;
-        *(unsigned long long*)&a1->handle.rigidBody = ((Struct_140b18700_v23*)collector)->unk28;
-        *(unsigned long long*)&a1->handle.character = ((Struct_140b18700_v23*)collector)->unk30;
+        *(unsigned long long*)&modifier->handle.frame = ((Struct_140b18700_v23*)collector)->unk20;
+        *(unsigned long long*)&modifier->handle.rigidBody = ((Struct_140b18700_v23*)collector)->unk28;
+        *(unsigned long long*)&modifier->handle.character = ((Struct_140b18700_v23*)collector)->unk30;
         result = ((Struct_140b18700_v23*)collector)->unk38;
-        a1->handle.animationBoneIndex = (unsigned short)result;
-        a1->distanceOut = fv;
+        modifier->handle.animationBoneIndex = (unsigned short)result;
+        modifier->distanceOut = fv;
     }
     return result;
 }

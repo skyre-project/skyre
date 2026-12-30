@@ -30,19 +30,19 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
 extern "C" int DAT_141a34d80[];
 
-extern "C" void sub_140dbaee0(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x23)) {
-        GASFnCall_ThisPtrError((char*)a1, "Date", 0, 0);
+extern "C" void sub_140dbaee0(GASFnCall* fnCall /* src: GUESS (high) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x23)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Date", 0, 0);
         return;
     }
 
-    Struct_140dbaee0_p* p = (Struct_140dbaee0_p*)a1->ThisPtr;
+    Struct_140dbaee0_p* p = (Struct_140dbaee0_p*)fnCall->ThisPtr;
     int year = *(p ? (int*)&p->unk54 : (int*)0x74);
     int mod4 = year % 4;
     int dayOfYear = *(p ? (int*)&p->unk58 : (int*)0x78);
 
     if (dayOfYear < 31) {
-        Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)a1->Result;
+        Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)fnCall->Result;
         double val = dayOfYear + 1;
         if (*(unsigned char*)res >= 5)
             GASValue_DropRefs((unsigned char*)res);
@@ -56,7 +56,7 @@ extern "C" void sub_140dbaee0(GASFnCall* a1) {
         intptr_t base = (mod4 != 0 || (year % 100 == 0 && year % 400 != 0)) ? 0 : 12;
         if (dayOfYear < Table_GASDate_DateSetMonth[base + i]) {
             intptr_t prevBase = (mod4 != 0 || (year % 100 == 0 && year % 400 != 0)) ? -1 : 11;
-            Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)a1->Result;
+            Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)fnCall->Result;
             int dom = dayOfYear - Table_GASDate_DateSetMonth[prevBase + month] + 1;
             double val = dom;
             if (*(unsigned char*)res >= 5)
@@ -67,7 +67,7 @@ extern "C" void sub_140dbaee0(GASFnCall* a1) {
         }
     }
 
-    Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)a1->Result;
+    Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)fnCall->Result;
     if (*(unsigned char*)res >= 5)
         GASValue_DropRefs((unsigned char*)res);
     *(uint64_t*)&res->unk08 = 0xBFF0000000000000ULL;

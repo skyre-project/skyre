@@ -9,12 +9,12 @@ struct Struct_1412ac740_self {
 };
 static_assert(sizeof(Struct_1412ac740_self) == 0x40, "Struct_1412ac740_self layout");
 }
-extern "C" long long sub_1412ac740(Struct_1412ac740_self* self, long long a2) {
+extern "C" long long sub_1412ac740(Struct_1412ac740_self* self, long long dismissFlag /* src: GUESS (low) */) {
     char* c = self->unk38;
     long long r;
     if (c) {
-        *(char*)&a2 = (c != (char*)self);
-        r = (*(long long (**)(void*, long long))(*(char**)c + 0x20))(c, a2);
+        *(char*)&dismissFlag = (c != (char*)self);
+        r = (*(long long (**)(void*, long long))(*(char**)c + 0x20))(c, dismissFlag);
         self->unk38 = 0;
     }
     return r;

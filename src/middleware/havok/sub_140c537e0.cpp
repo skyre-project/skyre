@@ -13,7 +13,7 @@ extern "C" float DAT_143272f84[];
 extern "C" float DAT_141b5be28;
 extern "C" __declspec(thread) int boot_tls2a08;
 
-extern "C" __int64 sub_140c537e0(unsigned char* a1, float* quaternionOut /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140c537e0(unsigned char* packed /* src: GUESS (medium) */, float* quaternionOut /* src: GUESS (medium) */) {
     int* guard = DAT_143272f88;
     if (*guard > boot_tls2a08) {
         crt_Init_thread_header(guard);
@@ -24,11 +24,11 @@ extern "C" __int64 sub_140c537e0(unsigned char* a1, float* quaternionOut /* src:
         }
     }
     float quantizeScale = *DAT_143272f84;
-    short firstComponent = a1[0] | ((a1[1] & 0xF) << 8);
-    short secondComponent = (a1[1] >> 4) | (a1[2] << 4);
-    int resultShift = a1[4] >> 4;
-    short highNibble = a1[4] & 0xF;
-    short lowByte = a1[3];
+    short firstComponent = packed[0] | ((packed[1] & 0xF) << 8);
+    short secondComponent = (packed[1] >> 4) | (packed[2] << 4);
+    int resultShift = packed[4] >> 4;
+    short highNibble = packed[4] & 0xF;
+    short lowByte = packed[3];
     _mm_store_ps(quaternionOut, _mm_setzero_ps());
     short thirdComponent = lowByte | (highNibble << 8);
     int missingIndex = resultShift & 3;
@@ -44,7 +44,7 @@ extern "C" __int64 sub_140c537e0(unsigned char* a1, float* quaternionOut /* src:
     s -= quaternionOut[3] * quaternionOut[3];
     float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
     quaternionOut[missingIndex] = r;
-    if (a1[4] & 0x40)
+    if (packed[4] & 0x40)
         quaternionOut[missingIndex] = -r;
     return result;
 }

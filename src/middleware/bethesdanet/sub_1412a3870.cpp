@@ -17,18 +17,19 @@ struct Frame {
 };
 }
 
-extern "C" long long sub_1412a3870(void** a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412a3870(void** self /* src: GUESS (medium) */) {
     Frame f;
     try {
         f.p = nullptr;
         f.n = 0;
-        BSBizIntEventHelper_GetPersistentUuid((char*)*a1 + 0x58, f.buf);
-        char* v2 = str_Empty_19;
+        BSBizIntEventHelper_GetPersistentUuid((char*)*self + 0x58, f.buf);
+        char* localeText = str_Empty_19;
         if (f.p)
-            v2 = f.p;
+            localeText = f.p;
         unsigned int userCountry = BSPlatform_GetUserCountry();
         unsigned int userLanguage = BSPlatform_GetUserLanguage();
-        return sub_141290ce0(v2, userLanguage, userCountry, g_BSPlatform_BNetUser);
+        return sub_141290ce0(localeText, userLanguage, userCountry, g_BSPlatform_BNetUser);
     } catch (...) {
         throw;
     }

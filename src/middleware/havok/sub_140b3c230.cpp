@@ -80,15 +80,16 @@ static_assert(sizeof(Struct_140b3c230_a4) == 0x30, "Struct_140b3c230_a4 layout")
 }
 extern "C" void hkpGroupFilter_isCollisionEnabled_3c490(void*, char*, unsigned int, unsigned int);  // 140b3c490
 
-extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, char** input, Struct_140b3c230_a4* object /* src: GUESS (low) */, Struct_140b3c230_a5* a5, void* container, unsigned int key) {
-    unsigned int unk2C, v17;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, char** input, Struct_140b3c230_a4* object /* src: GUESS (low) */, Struct_140b3c230_a5* chain /* src: GUESS (low) */, void* container, unsigned int key) {
+    unsigned int unk2C, infoVal;
     Struct_140b3c230_a4* unk18;
     char** containerPtr;
 
     unk2C = (*(unsigned int (**)(void*, unsigned int))(*(char**)container + 0x20))(container, key);
     if (unk2C == 0xFFFFFFFFu) {
-        Struct_140b3c230_v12* copy = (Struct_140b3c230_v12*)a5;
-        for (Struct_140b3c230_i* i = (Struct_140b3c230_i*)a5->unk18; i; i = (Struct_140b3c230_i*)i->unk18)
+        Struct_140b3c230_v12* copy = (Struct_140b3c230_v12*)chain;
+        for (Struct_140b3c230_i* i = (Struct_140b3c230_i*)chain->unk18; i; i = (Struct_140b3c230_i*)i->unk18)
             copy = (Struct_140b3c230_v12*)i;
         unk2C = copy->unk2C;
     }
@@ -103,13 +104,13 @@ extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, 
         unsigned int bodyFlags = ((unsigned int*)((Struct_140b3c230_input_h*)(*input))->unk220)[(long long)idx];
         if (bodyFlags & 0x80u) {
             char* sub = (char*)&unk18->unk00->unk20;
-            v17 = (*(unsigned int (**)(void*, unsigned int))(*(char**)sub + 0x20))(sub, object->unk08);
+            infoVal = (*(unsigned int (**)(void*, unsigned int))(*(char**)sub + 0x20))(sub, object->unk08);
             goto L18;
         }
         if (bodyFlags & 0x100u) {
             char* obj = (char*)unk18->unk00;
-            char* v20 = (*(char* (**)(void*))(*(char**)obj + 0x20))(obj);
-            v17 = (*(unsigned int (**)(void*, unsigned int))(*(char**)v20 + 0x20))(v20, object->unk08);
+            char* wrapper = (*(char* (**)(void*))(*(char**)obj + 0x20))(obj);
+            infoVal = (*(unsigned int (**)(void*, unsigned int))(*(char**)wrapper + 0x20))(wrapper, object->unk08);
             goto L18;
         }
         if (bodyFlags & 0x400000u) {
@@ -119,7 +120,7 @@ extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, 
                 last = (Struct_140b3c230_last*)q;
                 q = (Struct_140b3c230_q*)q->unk18;
             } while (q);
-            v17 = last->unk2C;
+            infoVal = last->unk2C;
             goto L18;
         }
         if (bodyFlags & 0x800000u) {
@@ -133,9 +134,9 @@ extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, 
     }
 
 L11:
-    v17 = object->unk2C;
+    infoVal = object->unk2C;
 
 L18:
-    hkpGroupFilter_isCollisionEnabled_3c490(self - 0x18, out, v17, unk2C);
+    hkpGroupFilter_isCollisionEnabled_3c490(self - 0x18, out, infoVal, unk2C);
     return out;
 }

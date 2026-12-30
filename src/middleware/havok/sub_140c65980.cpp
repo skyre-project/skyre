@@ -45,6 +45,7 @@ extern "C" char DAT_141a18d08[];
 extern "C" char DAT_141a18a50[];
 extern "C" char DAT_141a18c18[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkDataObjectImpl* sub_140c65980(hkVariant* object /* src: GUESS (low) */, void** a2) {
     if ((void*)object->class_) {
         char* registryVtable = (char*)*a2;
@@ -56,11 +57,11 @@ extern "C" hkDataObjectImpl* sub_140c65980(hkVariant* object /* src: GUESS (low)
             void* errorStream[4];
             char buffer[512];
             hkErrStream_ctor(errorStream, buffer, 0x200);
-            char* v8 = (char*)hkClass_getName((char*)(void*)object->class_);
+            char* classNameStr = (char*)hkClass_getName((char*)(void*)object->class_);
             void* afterPrefix = hkOstream_write_char_const((char*)errorStream, str_IgnoreObjectAt0x);
             Struct_140aaf000* afterObject = hkOstream_write_void_const(afterPrefix, object->object);
             void* afterMiddle = hkOstream_write_char_const((char*)afterObject, str_Class);
-            void* afterClass = hkOstream_write_char_const((char*)afterMiddle, v8);
+            void* afterClass = hkOstream_write_char_const((char*)afterMiddle, classNameStr);
             hkOstream_write_char_const((char*)afterClass, str_isNotRegisteredInTheProvided);
             ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0x1800473a, buffer, str_DataNativeHkDataObjectNativeCpp, 0x2f3);
             hkOstream_dtor_aeed0(errorStream);

@@ -28,6 +28,7 @@ struct Arr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ac1fa0(Arr* self, int newCapacity /* src: GUESS (medium) */) {
     long long result = (unsigned)self->n;
     int chosenCapacity = newCapacity;
@@ -44,20 +45,20 @@ extern "C" long long sub_140ac1fa0(Arr* self, int newCapacity /* src: GUESS (med
             if (oldCapacity) {
                 long long head = self->head;
                 int tailIndex = self->c10;
-                char* v11 = self->data + 8 * head;
-                char* v14;
-                unsigned v13;
+                char* srcStart = self->data + 8 * head;
+                char* dstStart;
+                unsigned copyBytes;
                 if (tailIndex > (int)head) {
-                    v13 = 8 * oldCapacity;
-                    v14 = (char*)data;
+                    copyBytes = 8 * oldCapacity;
+                    dstStart = (char*)data;
                 } else {
                     int headCount = self->n - (int)head;
-                    hkString_memCpy((char*)data, v11, (char*)(unsigned long long)(unsigned)(8 * headCount));
-                    v11 = self->data;
-                    v13 = 8 * tailIndex;
-                    v14 = (char*)&((unsigned long long*)data)[headCount];
+                    hkString_memCpy((char*)data, srcStart, (char*)(unsigned long long)(unsigned)(8 * headCount));
+                    srcStart = self->data;
+                    copyBytes = 8 * tailIndex;
+                    dstStart = (char*)&((unsigned long long*)data)[headCount];
                 }
-                hkString_memCpy(v14, v11, (char*)(unsigned long long)v13);
+                hkString_memCpy(dstStart, srcStart, (char*)(unsigned long long)copyBytes);
             }
             result = (unsigned)self->c14;
             self->c10 = result;
@@ -65,10 +66,10 @@ extern "C" long long sub_140ac1fa0(Arr* self, int newCapacity /* src: GUESS (med
         }
         int releasedCapacity = self->n;
         if (releasedCapacity) {
-            char* v16 = self->data;
+            char* oldData = self->data;
             hkMemoryRouter* tv2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mm2 = tv2->heap;
-            result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)mm2)->blockFree)(mm2, v16, 8 * releasedCapacity);
+            result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)mm2)->blockFree)(mm2, oldData, 8 * releasedCapacity);
         }
         self->data = (char*)data;
         self->n = chosenCapacity;

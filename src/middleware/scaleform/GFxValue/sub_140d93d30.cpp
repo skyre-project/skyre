@@ -78,7 +78,7 @@ static_assert(sizeof(StyleBuf) == 0x38, "StyleBuf layout");
 static_assert(offsetof(StyleBuf, unk28) == 0x28, "StyleBuf layout");
 }  // namespace
 
-extern "C" int64_t sub_140d93d30(GFxEditTextCharacter* a1, GFxValue__DisplayInfo* a2) {
+extern "C" int64_t sub_140d93d30(GFxEditTextCharacter* textField /* src: GUESS (medium) */, GFxValue__DisplayInfo* displayInfo /* src: GUESS (medium) */) {
     StyleBuf style;
     union {
         MetricsBuf metrics;
@@ -95,29 +95,29 @@ extern "C" int64_t sub_140d93d30(GFxEditTextCharacter* a1, GFxValue__DisplayInfo
     metrics.unk08 = defVal;
     style.unk28 = _mm_setzero_ps();
 
-    Scaleform_GFx_TextField_UpdateAndGetGeomData(a1, &metrics.x, false);
+    Scaleform_GFx_TextField_UpdateAndGetGeomData(textField, &metrics.x, false);
 
-    float rawScale = a1->unk50 * kFloat_100;
+    float rawScale = textField->unk50 * kFloat_100;
     double d7 = metrics.unk18;
     __m128 d8 = metrics.unk08;
     double dx = (double)metrics.x / kDouble_20;
     double dy = (double)metrics.y / kDouble_20;
     double d6 = rawScale;
 
-    char flag = ((char (*)(char*))((const GFxEditTextCharacter_vtbl*)a1->__vftable)->GetVisible)((char*)a1);
+    char flag = ((char (*)(char*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetVisible)((char*)textField);
 
     __m128 s28 = style.unk28;
-    a2->Visible = flag;
+    displayInfo->Visible = flag;
     double s18 = style.unk18;
-    a2->VarsSet |= 0x7FFu;
-    _mm_storeu_ps((float*)&a2->XRotation, s28);
-    a2->ZScale = style.unk20;
-    a2->X = dx;
-    a2->Y = dy;
-    a2->Rotation = d7;
-    a2->Alpha = d6;
-    a2->Z = s18;
-    _mm_storeu_ps((float*)((Struct_140d93d30_a2*)a2)->unk18, d8);
+    displayInfo->VarsSet |= 0x7FFu;
+    _mm_storeu_ps((float*)&displayInfo->XRotation, s28);
+    displayInfo->ZScale = style.unk20;
+    displayInfo->X = dx;
+    displayInfo->Y = dy;
+    displayInfo->Rotation = d7;
+    displayInfo->Alpha = d6;
+    displayInfo->Z = s18;
+    _mm_storeu_ps((float*)((Struct_140d93d30_a2*)displayInfo)->unk18, d8);
 
     return 0x7FF;
 }

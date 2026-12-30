@@ -30,7 +30,7 @@ struct Struct_140b3ff20_a2 {
 };
 static_assert(sizeof(Struct_140b3ff20_a2) == 0x8, "Struct_140b3ff20_a2 layout");
 }
-extern "C" char* sub_140b3ff20(Struct_140b3ff20_a1* self, Struct_140b3ff20_a2* out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" char* sub_140b3ff20(Struct_140b3ff20_a1* self, Struct_140b3ff20_a2* out /* src: GUESS (medium) */, void* bodyA /* src: GUESS (medium) */, void* bodyB /* src: GUESS (medium) */) {
     int lastIndex = self->unk28 - 1;
     long long remaining = lastIndex;
     if (lastIndex < 0) {
@@ -40,7 +40,7 @@ extern "C" char* sub_140b3ff20(Struct_140b3ff20_a1* self, Struct_140b3ff20_a2* o
             Struct_140b3ff20_v10* childFilter = (Struct_140b3ff20_v10*)((char**)self->unk20)[remaining];
             char enabledStorage;
             char* obj = (char*)&childFilter->unk28;
-            char* r = (*(char* (**)(void*, void*, void*, void*))(*(char**)obj + 8))(obj, &enabledStorage, a3, a4);
+            char* r = (*(char* (**)(void*, void*, void*, void*))(*(char**)obj + 8))(obj, &enabledStorage, bodyA, bodyB);
             if (!*r)
                 break;
             if (--remaining < 0) {

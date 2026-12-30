@@ -39,35 +39,36 @@ extern "C" char DAT_1419c09f0[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 
-extern "C" char* sub_140ad17c0(Struct_140ad17c0_a1* a1, int flag /* name src: FO4_PDB */) {
-    a1->unk24 = 0x80000000;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    a1->unk00 = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0((char*)&a1->unk38);
-    a1->unk40 = 0xFFFF;
-    a1->unk00 = hkbBehaviorGraph_vftable;
-    a1->unk50 = 0;
-    a1->unk58 = 0;
-    a1->unk5C = 0x80000000;
-    a1->unk108 = 0;
-    a1->unk110 = 0;
-    a1->unk114 = 0x80000000;
-    a1->unk118 = 0;
-    a1->unk120 = 0;
-    a1->unk124 = 0x80000000;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char* sub_140ad17c0(Struct_140ad17c0_a1* self /* src: GUESS (high) */, int flag /* name src: FO4_PDB */) {
+    self->unk24 = 0x80000000;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    self->unk28 = 0;
+    self->unk00 = hkbNode_vftable;
+    hkStringPtr_ctor_a77c0((char*)&self->unk38);
+    self->unk40 = 0xFFFF;
+    self->unk00 = hkbBehaviorGraph_vftable;
+    self->unk50 = 0;
+    self->unk58 = 0;
+    self->unk5C = 0x80000000;
+    self->unk108 = 0;
+    self->unk110 = 0;
+    self->unk114 = 0x80000000;
+    self->unk118 = 0;
+    self->unk120 = 0;
+    self->unk124 = 0x80000000;
     if (flag) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        unsigned int* v4 = (unsigned int*)obj->blockAlloc(8);
-        if (v4) {
-            v4[0] = 0x529;
-            v4[1] = 0x529;
-            a1->pseudoRandomGenerator = v4;
-            return (char*)a1;
+        unsigned int* pseudoBuf = (unsigned int*)obj->blockAlloc(8);
+        if (pseudoBuf) {
+            pseudoBuf[0] = 0x529;
+            pseudoBuf[1] = 0x529;
+            self->pseudoRandomGenerator = pseudoBuf;
+            return (char*)self;
         }
-        a1->pseudoRandomGenerator = 0;
+        self->pseudoRandomGenerator = 0;
     }
-    return (char*)a1;
+    return (char*)self;
 }

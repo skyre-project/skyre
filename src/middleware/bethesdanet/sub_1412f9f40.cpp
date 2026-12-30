@@ -18,23 +18,23 @@ static_assert(sizeof(Struct_1412f9f40_a1) == 0x238, "Struct_1412f9f40_a1 layout"
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1412f9f40(Struct_1412f9f40_a1* a1) {
+extern "C" void sub_1412f9f40(Struct_1412f9f40_a1* self /* src: GUESS (medium) */) {
     try {
-        void* p = a1->unk220;
+        void* p = self->unk220;
         if (p) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
-            a1->unk220 = 0;
-            a1->unk228 = 0;
-            a1->unk230 = 0;
+            self->unk220 = 0;
+            self->unk228 = 0;
+            self->unk230 = 0;
         }
-        p = a1->unk00;
+        p = self->unk00;
         if (p) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
-            a1->unk00 = 0;
-            a1->unk08 = 0;
-            a1->unk10 = 0;
+            self->unk00 = 0;
+            self->unk08 = 0;
+            self->unk10 = 0;
         }
     } catch (...) {
         throw;

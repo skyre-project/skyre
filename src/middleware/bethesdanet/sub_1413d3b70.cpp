@@ -4,18 +4,18 @@
 extern "C" long long DAT_143356368;
 extern "C" long long DAT_143356370;
 
-extern "C" long long sub_1413d3b70(long long* a1) {
+extern "C" long long sub_1413d3b70(long long* self /* src: GUESS (high) */) {
     try {
-        long long v2 = *a1;
+        long long v2 = *self;
         if (!v2)
             return 0;
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(long long))g_bnet_ModDetails_dtor_ptr)(v2);
         }
-        a1[0] = 0;
-        a1[1] = 0;
-        a1[2] = 0;
+        self[0] = 0;
+        self[1] = 0;
+        self[2] = 0;
         return 0;
     } catch (...) {
         throw;

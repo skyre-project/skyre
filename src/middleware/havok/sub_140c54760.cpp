@@ -61,6 +61,7 @@ static __forceinline __m128 BodyVector(const unsigned char* bodies, const unsign
 extern "C" void hkPoweredChain_ComputeLuDecompositionForOneRow(bool notLast, Struct_140c54760_link* link, const unsigned char* record, __m128i* scratch,
                               __m128i** scratchTop);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c54760(int count /* src: GUESS (high) */, const float* params /* src: GUESS (medium) */,
                               const unsigned char* records /* src: GUESS (medium) */,
                               const Struct_140c54760_rowsA* rowsA /* src: GUESS (low) */,
@@ -73,24 +74,24 @@ extern "C" void sub_140c54760(int count /* src: GUESS (high) */, const float* pa
 
     for (int i = 0; i < count; ++i) {
         Struct_140c54760_link* link = &links[i];
-        const Struct_140c54760_rowsA& a0 = rowsA[i];
+        const Struct_140c54760_rowsA& rowA = rowsA[i];
         const Struct_140c54760_rowsB& b0 = rowsB[i];
 
         // symmetric diagonal blocks
         for (int j = 0; j < 3; ++j) {
             for (int k = j; k < 3; ++k) {
-                const __m128 v0 = BodyVector(bodies, bodyOffsets, i);
-                const __m128 v1 = BodyVector(bodies, bodyOffsets, i + 1);
-                const __m128 t0 = _mm_mul_ps(a0.row[j][0], a0.row[k][0]);
+                const __m128 bodyVecA = BodyVector(bodies, bodyOffsets, i);
+                const __m128 bodyVecB = BodyVector(bodies, bodyOffsets, i + 1);
+                const __m128 t0 = _mm_mul_ps(rowA.row[j][0], rowA.row[k][0]);
                 const __m128 s = _mm_add_ps(
-                    _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v1, v1, 0xFF), t0), _mm_mul_ps(_mm_shuffle_ps(v0, v0, 0xFF), t0)),
-                    _mm_add_ps(_mm_mul_ps(_mm_mul_ps(a0.row[k][2], a0.row[j][2]), v1),
-                               _mm_mul_ps(_mm_mul_ps(a0.row[k][1], a0.row[j][1]), v0)));
+                    _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(bodyVecB, bodyVecB, 0xFF), t0), _mm_mul_ps(_mm_shuffle_ps(bodyVecA, bodyVecA, 0xFF), t0)),
+                    _mm_add_ps(_mm_mul_ps(_mm_mul_ps(rowA.row[k][2], rowA.row[j][2]), bodyVecB),
+                               _mm_mul_ps(_mm_mul_ps(rowA.row[k][1], rowA.row[j][1]), bodyVecA)));
                 const float angular = Sum3(s);
                 link->unk240[k][j] = angular;
                 link->unk240[j][k] = angular;
-                const __m128 u = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(b0.row[k][1], b0.row[j][1]), v1),
-                                            _mm_mul_ps(_mm_mul_ps(b0.row[j][0], b0.row[k][0]), v0));
+                const __m128 u = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(b0.row[k][1], b0.row[j][1]), bodyVecB),
+                                            _mm_mul_ps(_mm_mul_ps(b0.row[j][0], b0.row[k][0]), bodyVecA));
                 const float linear = Sum3(u);
                 link->unk2D0[k][j] = linear;
                 link->unk2D0[j][k] = linear;
@@ -104,10 +105,10 @@ extern "C" void sub_140c54760(int count /* src: GUESS (high) */, const float* pa
         // mixed block
         for (int m = 0; m < 3; ++m) {
             for (int n = 0; n < 3; ++n) {
-                const __m128 v1 = BodyVector(bodies, bodyOffsets, i + 1);
-                const __m128 v0 = BodyVector(bodies, bodyOffsets, i);
-                const __m128 s = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(a0.row[n][2], b0.row[m][1]), v1),
-                                            _mm_mul_ps(_mm_mul_ps(b0.row[m][0], a0.row[n][1]), v0));
+                const __m128 bodyVecB = BodyVector(bodies, bodyOffsets, i + 1);
+                const __m128 bodyVecA = BodyVector(bodies, bodyOffsets, i);
+                const __m128 s = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(rowA.row[n][2], b0.row[m][1]), bodyVecB),
+                                            _mm_mul_ps(_mm_mul_ps(b0.row[m][0], rowA.row[n][1]), bodyVecA));
                 link->unk2A0[n][m] = Sum3(s);
             }
         }
@@ -137,17 +138,17 @@ extern "C" void sub_140c54760(int count /* src: GUESS (high) */, const float* pa
         }
 
         // coupling to the next link
-        const Struct_140c54760_rowsA& a1 = rowsA[i + 1];
+        const Struct_140c54760_rowsA& nextRowA = rowsA[i + 1];
         const Struct_140c54760_rowsB& b1 = rowsB[i + 1];
         for (int m = 0; m < 3; ++m) {
             for (int n = 0; n < 3; ++n) {
-                const __m128 v1 = BodyVector(bodies, bodyOffsets, i + 1);
-                const __m128 w1 = _mm_shuffle_ps(v1, v1, 0xFF);
-                link->unk300[n][m] = Sum3(_mm_sub_ps(_mm_mul_ps(_mm_mul_ps(a0.row[m][2], a1.row[n][1]), v1),
-                                                     _mm_mul_ps(_mm_mul_ps(a1.row[n][0], a0.row[m][0]), w1)));
-                link->unk390[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(b0.row[m][1], b1.row[n][0]), v1));
-                link->unk330[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(a0.row[m][2], b1.row[n][0]), v1));
-                link->unk360[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(b0.row[m][1], a1.row[n][1]), v1));
+                const __m128 bodyVecB = BodyVector(bodies, bodyOffsets, i + 1);
+                const __m128 w1 = _mm_shuffle_ps(bodyVecB, bodyVecB, 0xFF);
+                link->unk300[n][m] = Sum3(_mm_sub_ps(_mm_mul_ps(_mm_mul_ps(rowA.row[m][2], nextRowA.row[n][1]), bodyVecB),
+                                                     _mm_mul_ps(_mm_mul_ps(nextRowA.row[n][0], rowA.row[m][0]), w1)));
+                link->unk390[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(b0.row[m][1], b1.row[n][0]), bodyVecB));
+                link->unk330[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(rowA.row[m][2], b1.row[n][0]), bodyVecB));
+                link->unk360[n][m] = Sum3(_mm_mul_ps(_mm_mul_ps(b0.row[m][1], nextRowA.row[n][1]), bodyVecB));
             }
         }
     }

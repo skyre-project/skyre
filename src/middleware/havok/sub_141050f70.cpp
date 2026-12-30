@@ -35,6 +35,6 @@ struct Obj : Base {
 
 }  // namespace
 
-extern "C" void sub_141050f70(Obj* a1) {
-    a1->Obj::~Obj();
+extern "C" void sub_141050f70(Obj* self /* src: GUESS (high) */) {
+    self->Obj::~Obj();
 }

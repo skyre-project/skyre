@@ -114,42 +114,43 @@ inline void pushU16(void** v, unsigned short value) {
 }
 }  // namespace
 
-extern "C" char sub_140e96cd0(Struct_140e96cd0_a1* a1, Struct_140e96cd0_a2* a2, Struct_140e96cd0_a3* a3, float a4) {
-    GFxVertexArray_Resize((unsigned int*)a2, a1->unk00);
-    int type = *(int*)a2->unk10;
-    int styleCount = a1->unkF8 ? a1->unk100 : 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140e96cd0(Struct_140e96cd0_a1* shapeData /* src: GUESS (medium) */, Struct_140e96cd0_a2* vertexArray /* src: GUESS (medium) */, Struct_140e96cd0_a3* indexArray /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
+    GFxVertexArray_Resize((unsigned int*)vertexArray, shapeData->unk00);
+    int type = *(int*)vertexArray->unk10;
+    int styleCount = shapeData->unkF8 ? shapeData->unk100 : 0;
     unsigned int i = 0;
-    if (a1->unk00) {
+    if (shapeData->unk00) {
         do {
-            char* page = ((char**)a1->unk18)[i >> 8];
+            char* page = ((char**)shapeData->unk18)[i >> 8];
             Struct_140e96cd0_rec* rec = &((Struct_140e96cd0_rec*)page)[(unsigned char)i];
-            Struct_140e96cd0_info* info = (Struct_140e96cd0_info*)*(char**)&a2->unk10;
-            char* ptr = (char*)(a2->unk08) + (unsigned int)(info->unk04 * i);
+            Struct_140e96cd0_info* info = (Struct_140e96cd0_info*)*(char**)&vertexArray->unk10;
+            char* ptr = (char*)(vertexArray->unk08) + (unsigned int)(info->unk04 * i);
             void* obj = info->unk08;
             Struct_140e96cd0_vt* vt = (Struct_140e96cd0_vt*)*(void***)obj;
-            ((EmitFn)vt->unk08)(obj, ptr, a4 * *(float*)rec, a4 * rec->unk04, 0);
+            ((EmitFn)vt->unk08)(obj, ptr, scale * *(float*)rec, scale * rec->unk04, 0);
 
             unsigned int flags = rec->unk08;
             unsigned int idx = flags & 0xffffff;
             char hasStyle;
-            if ((int)idx >= styleCount || *(char*)&((Struct_140e96cd0_unkF8_el*)a1->unkF8)[idx].unk00 == 0)
+            if ((int)idx >= styleCount || *(char*)&((Struct_140e96cd0_unkF8_el*)shapeData->unkF8)[idx].unk00 == 0)
                 hasStyle = 1;
             else
                 hasStyle = 0;
             if ((int)flags >= 0) {
                 if ((int)idx < styleCount) {
                     if (hasStyle) {
-                        unsigned int w = ((Struct_140e96cd0_unkF8_el*)a1->unkF8)[idx].unk08;
+                        unsigned int w = ((Struct_140e96cd0_unkF8_el*)shapeData->unkF8)[idx].unk08;
                         ((ColorFn)vt->unk20)(obj, ptr, swapRB(w));
                     }
                 } else {
                     ((ColorFn)vt->unk20)(obj, ptr, 0xffffffffu);
                 }
-                ((ColorFn)vt->unk28)(obj, ptr, a1->unk10C | 0xff000000u);
+                ((ColorFn)vt->unk28)(obj, ptr, shapeData->unk10C | 0xff000000u);
             } else if (type == 3) {
                 if ((int)idx < styleCount) {
                     if (hasStyle) {
-                        unsigned int w = ((Struct_140e96cd0_unkF8_el*)a1->unkF8)[idx].unk08;
+                        unsigned int w = ((Struct_140e96cd0_unkF8_el*)shapeData->unkF8)[idx].unk08;
                         ((ColorFn)vt->unk20)(obj, ptr, swapRB(w) & 0xffffff);
                     }
                 } else {
@@ -158,34 +159,34 @@ extern "C" char sub_140e96cd0(Struct_140e96cd0_a1* a1, Struct_140e96cd0_a2* a2, 
             } else {
                 if ((int)idx >= styleCount) {
                     ((ColorFn)vt->unk20)(obj, ptr, 0xffffffffu);
-                    ((ColorFn)vt->unk28)(obj, ptr, a1->unk10C);
+                    ((ColorFn)vt->unk28)(obj, ptr, shapeData->unk10C);
                 } else if (hasStyle) {
-                    unsigned int w = ((Struct_140e96cd0_unkF8_el*)a1->unkF8)[idx].unk08;
+                    unsigned int w = ((Struct_140e96cd0_unkF8_el*)shapeData->unkF8)[idx].unk08;
                     ((ColorFn)vt->unk20)(obj, ptr, swapRB(w));
-                    ((ColorFn)vt->unk28)(obj, ptr, a1->unk10C);
+                    ((ColorFn)vt->unk28)(obj, ptr, shapeData->unk10C);
                 } else {
                     ((ColorFn)vt->unk28)(obj, ptr, 0xffffff);
                 }
             }
             ++i;
-        } while (i < a1->unk00);
+        } while (i < shapeData->unk00);
     }
 
-    unsigned int n = a1->unkB8;
+    unsigned int n = shapeData->unkB8;
     if (n) {
-        void** out = (void**)&a3->unk18;
+        void** out = (void**)&indexArray->unk18;
         unsigned int j = 0;
         do {
-            char* page = ((char**)a1->unkD0)[j >> 8];
+            char* page = ((char**)shapeData->unkD0)[j >> 8];
             Struct_140e96cd0_rec* rec = &((Struct_140e96cd0_rec*)page)[(unsigned char)j];
-            unsigned short v2 = *(unsigned short*)&rec->unk08;
-            unsigned short v1 = *(unsigned short*)&rec->unk04;
-            unsigned short v0 = *(unsigned short*)rec;
-            pushU16(out, v0);
-            pushU16(out, v1);
-            pushU16(out, v2);
+            unsigned short thirdIdx = *(unsigned short*)&rec->unk08;
+            unsigned short secondIdx = *(unsigned short*)&rec->unk04;
+            unsigned short firstIdx = *(unsigned short*)rec;
+            pushU16(out, firstIdx);
+            pushU16(out, secondIdx);
+            pushU16(out, thirdIdx);
             ++j;
-        } while (j < a1->unkB8);
+        } while (j < shapeData->unkB8);
     }
     return 1;
 }

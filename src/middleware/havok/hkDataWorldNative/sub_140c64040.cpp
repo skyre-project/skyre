@@ -15,17 +15,18 @@ extern "C" char* hkCachedHashMap_getValue(char* a, char* b);  // 140ab5aa0
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140c64040(hkDataWorldNative* self) {
-    bool v7;
+    bool valid;
     (*(void**)self) = hkDataWorldNative_vftable;
-    char* v2 = hkCachedHashMap_getIterator_b59a0((char*)&self->unk20);
-    hkCachedHashMap_isValid((char*)&self->unk20, (char*)&v7, v2);
-    while (v7) {
-        char* object = hkCachedHashMap_getValue((char*)&self->unk20, v2);
+    char* iter = hkCachedHashMap_getIterator_b59a0((char*)&self->unk20);
+    hkCachedHashMap_isValid((char*)&self->unk20, (char*)&valid, iter);
+    while (valid) {
+        char* object = hkCachedHashMap_getValue((char*)&self->unk20, iter);
         if (object)
             (*(void (**)(void*, int))(*(char**)object))(object, 1);
-        v2 = hkCachedHashMap_hkStringMapOperations_getNext((char*)&self->unk20, v2);
-        hkCachedHashMap_isValid((char*)&self->unk20, (char*)&v7, v2);
+        iter = hkCachedHashMap_hkStringMapOperations_getNext((char*)&self->unk20, iter);
+        hkCachedHashMap_isValid((char*)&self->unk20, (char*)&valid, iter);
     }
     hkCachedHashMap_dtor_b55b0((char*)&self->unk20);
     char* unk18 = (char*)self->unk18;

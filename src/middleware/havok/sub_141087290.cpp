@@ -26,6 +26,7 @@ extern "C" char DAT_1419e6b78[];
 extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_141087290(Struct_141087290_a1* self, char flags) {
     self->unk00 = hkPackedNiTriStripsShape_vftable;
     self->unk20 = hkPackedNiTriStripsShape_vftable_20;
@@ -47,12 +48,12 @@ extern "C" char* sub_141087290(Struct_141087290_a1* self, char flags) {
         return (char*)self;
     }
     unsigned short unk08 = self->unk08;
-    unsigned int v7;
+    unsigned int allocSize;
     if (unk08 == 0xFFFF)
-        v7 = 0xC0;
+        allocSize = 0xC0;
     else
-        v7 = unk08;
+        allocSize = unk08;
     hkMemoryAllocator* memoryAllocator = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
-    memoryAllocator->blockFree(self, v7);
+    memoryAllocator->blockFree(self, allocSize);
     return (char*)self;
 }

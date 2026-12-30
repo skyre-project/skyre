@@ -73,17 +73,18 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpSphereShape_ctor(hkpSphereShape* self, float radius);  // 140b3a8f0
 extern "C" long long* hkpWorld_addEntity(long long self, long long* entity, unsigned int param_3);  // 140b54b70
 extern "C" unsigned char* hkpWorld_RemoveEntity(char* s, unsigned char* out, char* o);  // 140b54d10
-extern "C" void hkQueue_hkpRigidBody_setCapacity(long long* a1, int a2);  // 140ba7640
+extern "C" void hkQueue_hkpRigidBody_setCapacity(long long* self, int newCap);  // 140ba7640
 extern "C" long long hkpInertiaTensorComputer_setShapeVolumeMassProperties(long long shape, float mass, void* bodyInfo);  // 140badb60
 extern "C" unsigned int hkpFirstPersonGun_sweepSphere(void* world, __m128* start, float f, __m128* end, __m128* out);  // 140ba6bf0
 extern "C" void hkpFirstPersonGun_CalcAimVelocity(__m128* pos, __m128* b, __m128* c, float f, __m128* outVel);  // 140ba6de0
 
-extern "C" void sub_140ba83a0(hkpMountedBallGun* a1, __m128* a2, __m128* a3) {
-    __m128 v5 = a3[0];
-    __m128 v6 = _mm_add_ps(a3[3], v5);
-    __m128 v7 = _mm_add_ps(_mm_mul_ps(kVec4_200, v5), v6);
-    __m128 v32 = v6;
-    __m128 v31 = v7;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ba83a0(hkpMountedBallGun* gun /* src: GUESS (medium) */, __m128* worldPtr /* src: GUESS (medium) */, __m128* muzzle /* src: GUESS (medium) */) {
+    __m128 fireDir = muzzle[0];
+    __m128 startPos = _mm_add_ps(muzzle[3], fireDir);
+    __m128 endPos = _mm_add_ps(_mm_mul_ps(kVec4_200, fireDir), startPos);
+    __m128 nearCopy = startPos;
+    __m128 farCopy = endPos;
 
     CInfo info;
     hkpRigidBodyCinfo_ctor(&info);
@@ -92,40 +93,40 @@ extern "C" void sub_140ba83a0(hkpMountedBallGun* a1, __m128* a2, __m128* a3) {
     hkMemoryAllocator* mem = tls->heap;
     hkpSphereShape* rawShape = (hkpSphereShape*)(char*)mem->blockAlloc(0x38);
     rawShape->memSizeAndFlags = 0x38;
-    char* shape = hkpSphereShape_ctor(rawShape, a1->bulletRadius);
+    char* shape = hkpSphereShape_ctor(rawShape, gun->bulletRadius);
 
-    float m = a1->bulletMass;
+    float m = gun->bulletMass;
     info.mass = m;
     info.shape = shape;
     info.fC8 = kFloat_0p01_copy3;
     info.fBC = kFloat_0p2_copy3;
-    info.pos = *(__m128*)&a1->position.x;
+    info.pos = *(__m128*)&gun->position.x;
     info.fB4 = kFloat_1_copy10;
     info.cCF = 6;
     info.cCC = 2;
 
     ((long long(__fastcall*)(void*, float, void*))hkpInertiaTensorComputer_setShapeVolumeMassProperties)(shape, m * kFloat_2_copy2, &info);
 
-    info.mass = a1->bulletMass;
+    info.mass = gun->bulletMass;
     info.fA8 = kFloat_0p4;
     info.fA4 = 0.0f;
 
-    __m128 v46[4];
-    if (hkpFirstPersonGun_sweepSphere(a2, &v32, kFloat_0p05, &v31, v46)) {
-        __m128 s = _mm_load_ss(&a1->bulletVelocity);
+    __m128 sweepHit[4];
+    if (hkpFirstPersonGun_sweepSphere(worldPtr, &nearCopy, kFloat_0p05, &farCopy, sweepHit)) {
+        __m128 s = _mm_load_ss(&gun->bulletVelocity);
         s = _mm_shuffle_ps(s, s, 0);
-        info.linVel = _mm_mul_ps(s, v5);
+        info.linVel = _mm_mul_ps(s, fireDir);
     } else {
-        hkpFirstPersonGun_CalcAimVelocity(&info.pos, v46, a2 + 2, a1->bulletVelocity, &info.linVel);
+        hkpFirstPersonGun_CalcAimVelocity(&info.pos, sweepHit, worldPtr + 2, gun->bulletVelocity, &info.linVel);
     }
 
-    __m128 v33 = v46[0];
-    int count = a1->listeners.size;
+    __m128 aimPos = sweepHit[0];
+    int count = gun->listeners.size;
     if (count > 0) {
-        uintptr_t* arr = (uintptr_t*)a1->listeners.data;
+        uintptr_t* arr = (uintptr_t*)gun->listeners.data;
         for (int i = 0; i < count; ++i) {
             uintptr_t obj = arr[i];
-            (*(void(__fastcall**)(uintptr_t, char*, __m128*))(*(uintptr_t*)obj + 0x28))(obj, (char*)&a1->position, &v33);
+            (*(void(__fastcall**)(uintptr_t, char*, __m128*))(*(uintptr_t*)obj + 0x28))(obj, (char*)&gun->position, &aimPos);
         }
     }
 
@@ -137,21 +138,21 @@ extern "C" void sub_140ba83a0(hkpMountedBallGun* a1, __m128* a2, __m128* a3) {
 
     hkReferencedObject_RemoveReference((RefObj*)info.shape);
 
-    body->unkE8 = *(uint32_t*)&a1->damageMultiplier;
-    if (a1->listeners.size > 0) {
+    body->unkE8 = *(uint32_t*)&gun->damageMultiplier;
+    if (gun->listeners.size > 0) {
         int i = 0;
         uintptr_t offset = 0;
         do {
-            uintptr_t obj = *(uintptr_t*)(offset + (uintptr_t)a1->listeners.data);
+            uintptr_t obj = *(uintptr_t*)(offset + (uintptr_t)gun->listeners.data);
             (*(void(__fastcall**)(uintptr_t, char*))(*(uintptr_t*)obj + 0x18))(obj, (char*)body);
             ++i;
             offset += 8;
-        } while (i < a1->listeners.size);
+        } while (i < gun->listeners.size);
     }
 
-    hkpWorld_addEntity((long long)a2, (long long*)body, 1);
+    hkpWorld_addEntity((long long)worldPtr, (long long*)body, 1);
 
-    Struct_140ba70a0* q = (Struct_140ba70a0*)a1->addedBodies;
+    Struct_140ba70a0* q = (Struct_140ba70a0*)gun->addedBodies;
     int cap = q->unk08;
     if (q->unk14 >= cap) {
         int newCap = cap ? (cap * 2) : 8;
@@ -163,8 +164,8 @@ extern "C" void sub_140ba83a0(hkpMountedBallGun* a1, __m128* a2, __m128* a3) {
     ((char**)q->unk00)[(q->unk10)++] = (char*)body;
     ++q->unk14;
 
-    Struct_140ba70a0* q2 = (Struct_140ba70a0*)a1->addedBodies;
-    if (q2->unk14 > a1->maxBulletsInWorld) {
+    Struct_140ba70a0* q2 = (Struct_140ba70a0*)gun->addedBodies;
+    if (q2->unk14 > gun->maxBulletsInWorld) {
         int head = q2->unk0C;
         Struct_140ba83a0_oldBody* oldBody = (Struct_140ba83a0_oldBody*)((char**)q2->unk00)[head];
         int nextHead = head + 1;
@@ -174,8 +175,8 @@ extern "C" void sub_140ba83a0(hkpMountedBallGun* a1, __m128* a2, __m128* a3) {
         --q2->unk14;
         q2->unk0C = nextHead;
 
-        for (int64_t i = a1->listeners.size - 1; i >= 0; --i) {
-            uintptr_t obj = ((uintptr_t*)a1->listeners.data)[i];
+        for (int64_t i = gun->listeners.size - 1; i >= 0; --i) {
+            uintptr_t obj = ((uintptr_t*)gun->listeners.data)[i];
             (*(void(__fastcall**)(uintptr_t, char*))(*(uintptr_t*)obj + 0x20))(obj, (char*)oldBody);
         }
 

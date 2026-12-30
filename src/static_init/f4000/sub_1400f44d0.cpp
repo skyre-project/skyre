@@ -35,6 +35,7 @@ extern "C" int DAT_14324f738;
 extern "C" unsigned long long DAT_14324f730;
 extern "C" unsigned int DAT_14369a278;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f44d0(void) {
   try {
     void* name = MovementAgentPathFollowerFlight_GetName();
@@ -52,8 +53,8 @@ extern "C" int sub_1400f44d0(void) {
         crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
       }
     }
-    long long* v4 = (long long*)&DAT_143351058;
-    BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)name, (long long*)&v4);
+    long long* factorySlot = (long long*)&DAT_143351058;
+    BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)name, (long long*)&factorySlot);
     DAT_143351058 = vtbl_141ac76f0;
     MovementAgent_RegisterSaveType((char)0xC, name);
     return crt_atexit(sub_1417b74d0);

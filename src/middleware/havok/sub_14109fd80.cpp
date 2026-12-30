@@ -17,7 +17,7 @@ struct Struct_HkObjE0_p {
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* hkpHingeConstraintData_ctor(char* a1);  // 140b62cf0
+extern "C" void* hkpHingeConstraintData_ctor(char* self);  // 140b62cf0
 
 namespace {
 struct TagScope {

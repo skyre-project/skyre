@@ -85,8 +85,8 @@ extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" int GFxStream_GetTagEndPosition(char* stream);  // 140d78120
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
 extern "C" long long GFxStream_SetPosition(char* self, int position);  // 140d79cc0
-extern "C" void GArray_GFxFilterDesc_Append(long long* self, char* src, unsigned long long a3);  // 140dd6ee0
-extern "C" void GConstructorMov_GFxButtonAction_DestructArray(void* a1, unsigned long long a2);  // 140dd70b0
+extern "C" void GArray_GFxFilterDesc_Append(long long* self, char* src, unsigned long long count);  // 140dd6ee0
+extern "C" void GConstructorMov_GFxButtonAction_DestructArray(void* recordBase, unsigned long long recordCount);  // 140dd70b0
 extern "C" char* sub_140dd8870(char* a);
 extern "C" void GFxButtonAction_Read(char* self, char* a2, int tagType, unsigned long long actionLength);  // 140dd9ac0: a4 zero-extended 32-bit length
 // sub_140dda3c0: r9 only reaches its variadic parse-log calls (formats take no args); retail leaves it unset, we pass 0
@@ -95,7 +95,7 @@ extern "C" __int64 GFxLoadProcess_ReadU8(char* self);  // 140dda710
 extern "C" void GArrayDataBase_GFxButtonAction_Reserve(long long* self, long long pheapAddr, unsigned long long newCapacity);  // 140ddb050
 extern "C" void GArrayDataBase_GFxButtonRecord_Reserve(long long* self, void* pheapAddr, unsigned long long newCapacity);  // 140ddb0f0
 extern "C" void sub_140ddb190(SkyArr32* a, unsigned long long n);
-extern "C" void SkipButtonSoundDef(char* a1);  // 140ddb830
+extern "C" void SkipButtonSoundDef(char* loadProcess);  // 140ddb830
 extern "C" int Scaleform_GFx_LoadProcess_Tell(char* process);  // 140ddba90
 
 namespace {
@@ -137,15 +137,15 @@ __forceinline void CopyRecordFields(ButtonRecord* dst, const ButtonRecord* src) 
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* a1, GFxLoadProcess* process /* src: GUESS (medium) */, int tagType /* name src: FO4_PDB */) {
+extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low) */, GFxLoadProcess* process /* src: GUESS (medium) */, int tagType /* name src: FO4_PDB */) {
     ButtonRecord rec;
 
     if (tagType == 7) {
         InitRecord(&rec);
         if (GFxButtonRecord_Read(&rec, (char*)process, 7, 0)) {
-            SkyArr32* arr = (SkyArr32*)&a1->unk28;
+            SkyArr32* arr = (SkyArr32*)&buttonDef->unk28;
             do {
-                unsigned long long count = a1->unk30;
+                unsigned long long count = buttonDef->unk30;
                 unsigned int idx = 0;
                 if (count) {
                     ButtonRecord* base = (ButtonRecord*)arr->data;
@@ -193,7 +193,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* a1, GFxLoadProcess* process /
             } while (GFxButtonRecord_Read(&rec, (char*)process, 7, 0));
         }
         FreeBuf(rec.data);
-        SkyArr32* actArr = (SkyArr32*)&a1->ButtonActions_Data;
+        SkyArr32* actArr = (SkyArr32*)&buttonDef->ButtonActions_Data;
         sub_140ddb190(actArr, actArr->size + 1);
         char* s1 = (char*)process->pAltStream;
         if (!s1)
@@ -207,17 +207,17 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* a1, GFxLoadProcess* process /
     } else if (tagType == 0x11) {
         SkipButtonSoundDef((char*)process);
     } else if (tagType == 0x22) {
-        a1->unk20 = (unsigned char)GFxLoadProcess_ReadU8((char*)process) != 0;
-        unsigned int v19 = GFxLoadProcess_ReadU16((char*)process);
+        buttonDef->unk20 = (unsigned char)GFxLoadProcess_ReadU8((char*)process) != 0;
+        unsigned int skipOffset = GFxLoadProcess_ReadU16((char*)process);
         Struct_140d271d0* stream = (Struct_140d271d0*)(char*)process->pAltStream;
         if (!stream)
             stream = (Struct_140d271d0*)&process->ProcessInfo_Stream___vftable;
-        int offsetPos = (int)(v19 - 2) + (stream->unk54 - stream->unk50 + (int)stream->unk4C);
+        int offsetPos = (int)(skipOffset - 2) + (stream->unk54 - stream->unk50 + (int)stream->unk4C);
         InitRecord(&rec);
         if (GFxButtonRecord_Read(&rec, (char*)process, 0x22, 0)) {
-            SkyArr32* arr = (SkyArr32*)&a1->unk28;
+            SkyArr32* arr = (SkyArr32*)&buttonDef->unk28;
             do {
-                unsigned long long count = a1->unk30;
+                unsigned long long count = buttonDef->unk30;
                 unsigned int idx = 0;
                 if (count) {
                     ButtonRecord* base = (ButtonRecord*)arr->data;
@@ -265,12 +265,12 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* a1, GFxLoadProcess* process /
             } while (GFxButtonRecord_Read(&rec, (char*)process, 0x22, 0));
         }
         FreeBuf(rec.data);
-        if (v19 > 0) {
+        if (skipOffset > 0) {
             char* s0 = (char*)process->pAltStream;
             if (!s0)
                 s0 = (char*)&process->ProcessInfo_Stream___vftable;
             GFxStream_SetPosition(s0, offsetPos);
-            SkyArr32* actArr = (SkyArr32*)&a1->ButtonActions_Data;
+            SkyArr32* actArr = (SkyArr32*)&buttonDef->ButtonActions_Data;
             for (;;) {
                 Struct_140d271d0* s = (Struct_140d271d0*)(char*)process->pAltStream;
                 if (!s)
@@ -286,7 +286,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* a1, GFxLoadProcess* process /
                 unsigned int nextOff = ((unsigned int)buf[pos + 1] << 8) | (unsigned int)buf[pos];
                 s->unk4C = pos + 2;
                 int curPos = Scaleform_GFx_LoadProcess_Tell((char*)process);
-                unsigned long long newActSize = a1->ButtonActions_Size + 1;
+                unsigned long long newActSize = buttonDef->ButtonActions_Size + 1;
                 unsigned long long oldActSize = actArr->size;
                 int targetPos = curPos + (int)nextOff;
                 if (newActSize < oldActSize) {

@@ -48,38 +48,39 @@ extern "C" __m128 DAT_141b5c730;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be60;
 
-extern "C" char sub_140ba1790(float a1, __m128* a2, int a3, Struct_140ba1790_a4* arr /* src: GUESS (low) */) {
-    long long v6 = (long long)a3 << 6;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_140ba1790(float maxT /* src: GUESS (low) */, __m128* dirIn /* src: GUESS (low) */, int rowIdx /* src: GUESS (low) */, Struct_140ba1790_a4* arr /* src: GUESS (low) */) {
+    long long rowOff = (long long)rowIdx << 6;
     char* base = (char*)arr->unk00;
-    __m128 v7 = _mm_mul_ps(*(__m128*)(base + v6), *a2);
-    __m128 s1 = _mm_shuffle_ps(v7, v7, 0x55);
-    __m128 s2 = _mm_add_ss(s1, v7);
-    __m128 s3 = _mm_shuffle_ps(v7, v7, 0xAA);
+    __m128 dotVec = _mm_mul_ps(*(__m128*)(base + rowOff), *dirIn);
+    __m128 s1 = _mm_shuffle_ps(dotVec, dotVec, 0x55);
+    __m128 s2 = _mm_add_ss(s1, dotVec);
+    __m128 s3 = _mm_shuffle_ps(dotVec, dotVec, 0xAA);
     volatile float vt = _mm_cvtss_f32(_mm_add_ss(s3, s2));
-    float v8 = vt;
-    if (v8 <= kFloat_0p01_copy3 || v8 >= a1)
+    float dotVal = vt;
+    if (dotVal <= kFloat_0p01_copy3 || dotVal >= maxT)
         return 0;
     if (arr->unk08 == (arr->unk0C & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 0x40);
-    long long v9 = arr->unk00;
-    __m128 v10 = _mm_xor_ps(_mm_set_ss(v8), kMask_AllS_copy3);
-    v10 = _mm_shuffle_ps(v10, v10, 0);
+    long long arrBase = arr->unk00;
+    __m128 invDir = _mm_xor_ps(_mm_set_ss(dotVal), kMask_AllS_copy3);
+    invDir = _mm_shuffle_ps(invDir, invDir, 0);
     int idx = arr->unk08;
     arr->unk08 = idx + 1;
-    Struct_140ba1790_v11* v11 = (Struct_140ba1790_v11*)(arr->unk00 + ((long long)idx << 6));
-    __m128 v12 = *(__m128*)(v9 + v6);
-    *(__m128*)v11 = v12;
-    (*(__m128*)&v11->unk10) = *(__m128*)&((Struct_140ba1790_v9*)((char*)v9 + v6))->unk10[0];
-    v11->unk20 = ((Struct_140ba1790_v9*)((char*)v9 + v6))->unk20;
-    v11->unk24 = ((Struct_140ba1790_v9*)((char*)v9 + v6))->unk24;
-    v11->unk28 = ((Struct_140ba1790_v9*)((char*)v9 + v6))->unk28;
-    v11->unk2C = ((Struct_140ba1790_v9*)((char*)v9 + v6))->unk2C;
-    v11->unk30 = ((Struct_140ba1790_v9*)((char*)v9 + v6))->unk30;
-    __m128 v14 = _mm_add_ps(_mm_mul_ps(v10, *a2), v12);
-    __m128 v15 = _mm_mul_ps(v14, v14);
-    __m128 sh1 = _mm_shuffle_ps(v15, v15, 0x55);
-    __m128 s4 = _mm_add_ss(sh1, v15);
-    __m128 sh2 = _mm_shuffle_ps(v15, v15, 0xAA);
+    Struct_140ba1790_v11* outRow = (Struct_140ba1790_v11*)(arr->unk00 + ((long long)idx << 6));
+    __m128 rowVal = *(__m128*)(arrBase + rowOff);
+    *(__m128*)outRow = rowVal;
+    (*(__m128*)&outRow->unk10) = *(__m128*)&((Struct_140ba1790_v9*)((char*)arrBase + rowOff))->unk10[0];
+    outRow->unk20 = ((Struct_140ba1790_v9*)((char*)arrBase + rowOff))->unk20;
+    outRow->unk24 = ((Struct_140ba1790_v9*)((char*)arrBase + rowOff))->unk24;
+    outRow->unk28 = ((Struct_140ba1790_v9*)((char*)arrBase + rowOff))->unk28;
+    outRow->unk2C = ((Struct_140ba1790_v9*)((char*)arrBase + rowOff))->unk2C;
+    outRow->unk30 = ((Struct_140ba1790_v9*)((char*)arrBase + rowOff))->unk30;
+    __m128 projVec = _mm_add_ps(_mm_mul_ps(invDir, *dirIn), rowVal);
+    __m128 projSq = _mm_mul_ps(projVec, projVec);
+    __m128 sh1 = _mm_shuffle_ps(projSq, projSq, 0x55);
+    __m128 s4 = _mm_add_ss(sh1, projSq);
+    __m128 sh2 = _mm_shuffle_ps(projSq, projSq, 0xAA);
     __m128 s5 = _mm_add_ss(sh2, s4);
     __m128 x = _mm_shuffle_ps(s5, s5, 0);
     __m128 zero = _mm_setzero_ps();
@@ -94,6 +95,6 @@ extern "C" char sub_140ba1790(float a1, __m128* a2, int a3, Struct_140ba1790_a4*
     h2 = _mm_mul_ss(h2, two);
     __m128 res = _mm_andnot_ps(m, h2);
     res = _mm_shuffle_ps(res, res, 0);
-    *(__m128*)v11 = _mm_mul_ps(res, v14);
+    *(__m128*)outRow = _mm_mul_ps(res, projVec);
     return 1;
 }

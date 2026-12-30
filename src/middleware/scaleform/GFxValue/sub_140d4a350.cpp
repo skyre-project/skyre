@@ -20,23 +20,23 @@ extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  /
 extern "C" bool GFxASCharacter_IsUsedAsMask(void* a1, bool flag);  // 140d35f00
 extern "C" long long GFxMovieRoot_GetTopMostEntity(char* self, float* mouse, int controller, bool testsAll, long long ignored);  // 140d48ea0
 
-extern "C" bool sub_140d4a350(GFxMovieRoot* a1, float* a2, float a3, float a4, int controller /* src: GUESS (medium) */) {
-    float outX = a3;
-    float outY = a4;
+extern "C" bool sub_140d4a350(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */, float mouseX /* src: GUESS (medium) */, float mouseY /* src: GUESS (medium) */, int controller /* src: GUESS (medium) */) {
+    float outX = mouseX;
+    float outY = mouseY;
 
-    float scaledY = (a4 * a1->ViewScaleY + a1->ViewOffsetY) * 20.0f;
-    float scaledX = (a3 * a1->ViewScaleX + a1->ViewOffsetX) * 20.0f;
+    float scaledY = (mouseY * movieRoot->ViewScaleY + movieRoot->ViewOffsetY) * 20.0f;
+    float scaledX = (mouseX * movieRoot->ViewScaleX + movieRoot->ViewOffsetX) * 20.0f;
 
-    float height = a1->VisibleFrameRect_Bottom - a1->VisibleFrameRect_Top;
-    float width = a1->VisibleFrameRect_Right - a1->VisibleFrameRect;
+    float height = movieRoot->VisibleFrameRect_Bottom - movieRoot->VisibleFrameRect_Top;
+    float width = movieRoot->VisibleFrameRect_Right - movieRoot->VisibleFrameRect;
 
     float normY = (scaledY / height) - 0.5f;
     float normX = (scaledX / width) - 0.5f;
 
-    a1->ScreenToWorld_Sy = -(normY + normY);
-    a1->ScreenToWorld_Sx = normX + normX;
+    movieRoot->ScreenToWorld_Sy = -(normY + normY);
+    movieRoot->ScreenToWorld_Sx = normX + normX;
 
-    int64_t count = *(int32_t*)&a1->MovieLevels_Size;
+    int64_t count = *(int32_t*)&movieRoot->MovieLevels_Size;
     if (count <= 0)
         return false;
 
@@ -48,7 +48,7 @@ extern "C" bool sub_140d4a350(GFxMovieRoot* a1, float* a2, float a3, float a4, i
 
     void* hitObj = nullptr;
     for (int64_t offset = (count << 4) - 0x10;; offset -= 0x10) {
-        char* entry = ((Struct_140d4a350_MovieLevels*)((char*)a1->MovieLevels + offset))->unk08;
+        char* entry = ((Struct_140d4a350_MovieLevels*)((char*)movieRoot->MovieLevels + offset))->unk08;
 
         GFxMatrix2D_SetIdentity((unsigned long long*)mat2D);
         (*(void(__fastcall**)(char*, float*, float*))(*(char**)entry + 0x68))(entry, bounds, mat2D);
@@ -74,8 +74,8 @@ extern "C" bool sub_140d4a350(GFxMovieRoot* a1, float* a2, float a3, float a4, i
 
     float outZ;
     if (GFxASCharacter_IsUsedAsMask(hitObj, true)) {
-        float localX = a1->ScreenToWorld_LastX;
-        float localY = a1->ScreenToWorld_LastY;
+        float localX = movieRoot->ScreenToWorld_LastX;
+        float localY = movieRoot->ScreenToWorld_LastY;
 
         NiMatrix4_SetIdentity((char*)mat3D);
         GFxCharacter_GetWorldMatrix3D(hitObj, mat3D);
@@ -87,8 +87,8 @@ extern "C" bool sub_140d4a350(GFxMovieRoot* a1, float* a2, float a3, float a4, i
         outZ = 0.0f;
     }
 
-    a2[2] = outZ;
-    a2[0] = outX;
-    a2[1] = outY;
+    outPoint[2] = outZ;
+    outPoint[0] = outX;
+    outPoint[1] = outY;
     return true;
 }

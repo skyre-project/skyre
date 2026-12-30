@@ -20,18 +20,19 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_1419b60e0[];
 extern "C" char DAT_1419b5980[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a7c770(Struct_140a7c770_p* p) {
     p->unk00 = Json_Exception_vftable;
     unsigned long long cap = p->unk30;
     if (cap >= 0x10) {
-        char* v3 = p->unk18;
+        char* bufPtr = p->unk18;
         if (cap + 1 >= 0x1000) {
-            unsigned long long hdr = *(unsigned long long*)(v3 - 8);
-            if ((unsigned long long)(v3 - hdr - 8) > 0x1F)
+            unsigned long long hdr = *(unsigned long long*)(bufPtr - 8);
+            if ((unsigned long long)(bufPtr - hdr - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
-            v3 = *(char**)(v3 - 8);
+            bufPtr = *(char**)(bufPtr - 8);
         }
-        ((void (*)(void*))operator_delete_sized)(v3);
+        ((void (*)(void*))operator_delete_sized)(bufPtr);
     }
     p->unk28 = 0;
     p->unk30 = 0xF;

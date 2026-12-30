@@ -30,7 +30,7 @@ struct Out {
 }
 
 extern "C" unsigned char bnet_Library_IsRunning();  // 1412fce70
-extern "C" void* bnet_MakeFailedOperation(void* a1, unsigned long long a2, void* a3);  // 1412f11d0
+extern "C" void* bnet_MakeFailedOperation(void* self, unsigned long long a2, void* pending);  // 1412f11d0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" void* bnet_DeleteObject_ede90(void* p);  // 1412ede90
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
@@ -76,18 +76,18 @@ struct SharedOut {
 };
 }
 
-extern "C" void* sub_1412f1380(void* outReq /* src: GUESS (low) */, unsigned long long a2, long long filter /* src: GUESS (medium) */, void* a4) {
+extern "C" void* sub_1412f1380(void* outReq /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, long long filter /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     unsigned char ok = bnet_Library_IsRunning();
-    uintptr_t vtbl = *(uintptr_t*)a4;
+    uintptr_t vtbl = *(uintptr_t*)factory;
     if (!ok) {
         UniquePtr u;
-        void* r = (*(void* (**)(void*, UniquePtr*))(vtbl + 0x18))(a4, &u);
+        void* r = (*(void* (**)(void*, UniquePtr*))(vtbl + 0x18))(factory, &u);
         bnet_MakeFailedOperation(outReq, 0x1000000000006ULL, r);
     } else {
         UniquePtr u;
-        (*(void* (**)(void*, UniquePtr*))(vtbl + 0x18))(a4, &u);
-        ((Struct_1412f1380_p*)u.p)->unk4C0 = a2;
-        SharedOut sh(a2);
+        (*(void* (**)(void*, UniquePtr*))(vtbl + 0x18))(factory, &u);
+        ((Struct_1412f1380_p*)u.p)->unk4C0 = key;
+        SharedOut sh(key);
         if (DAT_1433565b0 == sh.o.ptr) {
             bnet_MakeFailedOperation(outReq, 0x3000000000000ULL, &u);
         } else {

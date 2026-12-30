@@ -33,23 +33,23 @@ struct Pr {
 };
 }
 
-extern "C" __int64 sub_1413c6060(__int64* a1, __int64* a2, __int64* a3, __int64 callback /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1413c6060(__int64* account /* src: GUESS (medium) */, __int64* session /* src: GUESS (medium) */, __int64* a3, __int64 callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23048);
     Pr gameSession = {0, 0};
-    Struct_1413c6060_r8* r8 = (Struct_1413c6060_r8*)a2[1];
+    Struct_1413c6060_r8* r8 = (Struct_1413c6060_r8*)session[1];
     if (r8) {
         _InterlockedIncrement((volatile long*)&r8->unk08);
-        r8 = (Struct_1413c6060_r8*)a2[1];
+        r8 = (Struct_1413c6060_r8*)session[1];
     }
-    Struct_1413c6060_rc* rc = (Struct_1413c6060_rc*)a1[1];
-    gameSession.lo = *a2;
+    Struct_1413c6060_rc* rc = (Struct_1413c6060_rc*)account[1];
+    gameSession.lo = *session;
     gameSession.hi = (__int64)r8;
     Pr copy = {0, 0};
     if (rc) {
         _InterlockedIncrement((volatile long*)&rc->unk08);
-        rc = (Struct_1413c6060_rc*)a1[1];
+        rc = (Struct_1413c6060_rc*)account[1];
     }
-    __int64 p1 = *a1;
+    __int64 p1 = *account;
     __int64 v13 = *a3;
     copy.hi = (__int64)rc;
     copy.lo = p1;

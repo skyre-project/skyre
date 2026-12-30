@@ -18,6 +18,7 @@ struct HfIn {
 }
 
 struct Opaque_140b48660_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b48660(hkpCompressedSampledHeightFieldShape* heightFieldShape, Opaque_140b48660_a2* info, HfIn* in, float quantizationOffset, float quantizationScale) {
     hkpCompressedSampledHeightFieldShape* self = heightFieldShape;
     hkpSampledHeightFieldShape_ctor(heightFieldShape, info, 1);
@@ -31,9 +32,9 @@ extern "C" void* sub_140b48660(hkpCompressedSampledHeightFieldShape* heightField
         if (self->storage.capacityAndFlags >= 0) {
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->storage.data, (unsigned)(2 * capacity));
         }
-        int v13 = 2 * in->count;
-        self->storage.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v13);
-        self->storage.capacityAndFlags = v13 / 2;
+        int byteCount = 2 * in->count;
+        self->storage.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteCount);
+        self->storage.capacityAndFlags = byteCount / 2;
     }
     unsigned short* data = (unsigned short*)self->storage.data;
     long long count = in->count;

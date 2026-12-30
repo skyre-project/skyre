@@ -99,16 +99,17 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GLock_dtor(LPCRITICAL_SECTION cs);  // 140d6eb90: DeleteCriticalSection thunk (jmp [iat])
 
-extern "C" void sub_140d06cf0(GFxResourceWeakLib* a1) {
-    Struct_140d06cf0_self* self = (Struct_140d06cf0_self*)a1;
-    *(void**)a1 = GFxResourceWeakLib_vftable;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d06cf0(GFxResourceWeakLib* weakLib /* src: GUESS (medium) */) {
+    Struct_140d06cf0_self* self = (Struct_140d06cf0_self*)weakLib;
+    *(void**)weakLib = GFxResourceWeakLib_vftable;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->unk18);
 
-    __m128i v16;
-    __m128i v4;
+    __m128i currentPos;
+    __m128i initialPos;
     void** slot = (void**)&self->unk40;
     if (!(*slot)) {
-        v4 = _mm_setzero_si128();
+        initialPos = _mm_setzero_si128();
     } else {
         Struct_140d06cf0_tbl* tbl = (Struct_140d06cf0_tbl*)*slot;
         unsigned long long n = tbl->unk08;
@@ -120,26 +121,26 @@ extern "C" void sub_140d06cf0(GFxResourceWeakLib* a1) {
             ++k;
             p += 4;
         } while (k <= n);
-        v16.m128i_i64[0] = (long long)slot;
-        v16.m128i_i64[1] = k;
-        v4 = _mm_load_si128(&v16);
+        currentPos.m128i_i64[0] = (long long)slot;
+        currentPos.m128i_i64[1] = k;
+        initialPos = _mm_load_si128(&currentPos);
     }
-    v16 = v4;
-    unsigned long long idx = v4.m128i_i64[1];
-    while (v4.m128i_i64[0]) {
-        Struct_140d06cf0_t* t = (Struct_140d06cf0_t*)*(char**)v4.m128i_i64[0];
+    currentPos = initialPos;
+    unsigned long long idx = initialPos.m128i_i64[1];
+    while (initialPos.m128i_i64[0]) {
+        Struct_140d06cf0_t* t = (Struct_140d06cf0_t*)*(char**)initialPos.m128i_i64[0];
         if (!t || (long long)idx > (long long)t->unk08)
             break;
         ((Struct_140d06cf0_x28*)(((Struct_140d06cf0_t_el*)((Struct_140d06cf0_t_h*)t)->unk28)[idx].unk00))->unk10 = 0;
-        unsigned long long v10 = ((Struct_140d06cf0_m128i_i64*)(*(char**)v4.m128i_i64[0]))->unk08;
-        if ((long long)idx <= (long long)v10 && ++idx <= v10) {
-            unsigned long long* v11 = (unsigned long long*)&((Struct_140d06cf0_m128i_i64_el*)(*(char**)v4.m128i_i64[0]))[idx].unk10[0];
+        unsigned long long tableCount = ((Struct_140d06cf0_m128i_i64*)(*(char**)initialPos.m128i_i64[0]))->unk08;
+        if ((long long)idx <= (long long)tableCount && ++idx <= tableCount) {
+            unsigned long long* entryCursor = (unsigned long long*)&((Struct_140d06cf0_m128i_i64_el*)(*(char**)initialPos.m128i_i64[0]))[idx].unk10[0];
             do {
-                if (*v11 != 0xFFFFFFFFFFFFFFFEull)
+                if (*entryCursor != 0xFFFFFFFFFFFFFFFEull)
                     break;
                 ++idx;
-                v11 += 4;
-            } while (idx <= v10);
+                entryCursor += 4;
+            } while (idx <= tableCount);
         }
     }
 
@@ -163,6 +164,6 @@ extern "C" void sub_140d06cf0(GFxResourceWeakLib* a1) {
         *slot = 0;
     }
 
-    GLock_dtor((LPCRITICAL_SECTION)&a1->unk18);  // retail: lea rcx,[rsi+0x18]
-    GRefCountImplCore_dtor_f3100((void**)a1);
+    GLock_dtor((LPCRITICAL_SECTION)&weakLib->unk18);  // retail: lea rcx,[rsi+0x18]
+    GRefCountImplCore_dtor_f3100((void**)weakLib);
 }

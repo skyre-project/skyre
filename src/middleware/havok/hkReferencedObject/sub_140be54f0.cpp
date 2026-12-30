@@ -94,7 +94,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 extern "C" void* hkbAnimationBindingWithTriggers_ctor(void* mem);  // 140af9940
@@ -292,19 +292,19 @@ __forceinline unsigned int LookupEvent(HashTable* table, char* key) {
 }  // namespace
 
 extern "C" void sub_140be54f0(
-    hkbCharacterStringData* a1,
-    hkbAnimationBindingSet* a2,
-    hkReferencedObject* a3,
-    void* a4,
-    HashTable* a5,
-    unsigned long long a6) {
-    hkbCharacterStringData* const self_ = (hkbCharacterStringData*)a1;
-    if (!a1) {
+    hkbCharacterStringData* stringData /* src: GUESS (medium) */,
+    hkbAnimationBindingSet* bindingSet /* src: GUESS (medium) */,
+    hkReferencedObject* loader /* src: GUESS (medium) */,
+    void* loadContext /* src: GUESS (medium) */,
+    HashTable* eventTable /* src: GUESS (medium) */,
+    unsigned long long skeleton /* src: GUESS (medium) */) {
+    hkbCharacterStringData* const self_ = (hkbCharacterStringData*)stringData;
+    if (!stringData) {
         return;
     }
 
     int64_t count = (*(clib::hkArray*)&self_->animationNames).size;
-    ArrData* outArr = (ArrData*)&a2->bindings;
+    ArrData* outArr = (ArrData*)&bindingSet->bindings;
     if ((outArr->capacityAndFlags & 0x3FFFFFFF) < (int)count) {
         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, outArr, (int)count, 8);
     }
@@ -334,12 +334,12 @@ extern "C" void sub_140be54f0(
         Struct_140be54f0_clipObj* clipObj = (Struct_140be54f0_clipObj*)hkbAnimationBindingWithTriggers_ctor(rawMem);
 
         typedef char*(__fastcall * LoadFn)(void*, void*, uint64_t, void*);
-        Struct_140be54f0_loaded* loaded = (Struct_140be54f0_loaded*)(*(LoadFn*)(*(char**)a3 + 0x18))(a3, a4, strPtr, g_hkClass);
+        Struct_140be54f0_loaded* loaded = (Struct_140be54f0_loaded*)(*(LoadFn*)(*(char**)loader + 0x18))(loader, loadContext, strPtr, g_hkClass);
         clipObj->unk10 = (char*)loaded;
         if (loaded) {
             Struct_140be54f0_inner* inner = loaded->unk18;
             if (inner && inner->unk10 == 6) {
-                hkaQuantizedAnimation_SetSkeleton((char*)inner, a6);
+                hkaQuantizedAnimation_SetSkeleton((char*)inner, skeleton);
             }
         }
 
@@ -371,7 +371,7 @@ extern "C" void sub_140be54f0(
                     const char* text = (const char*)(*(uint64_t*)&((Struct_140be54f0_annotsBase*)((char*)annotsBase + annotOffset))->unk08 & ~1ULL);
                     BSFixedString eventName(text);
 
-                    unsigned int eventId = LookupEvent(a5, eventName.data);
+                    unsigned int eventId = LookupEvent(eventTable, eventName.data);
                     if (eventId != 0xFFFFFFFF) {
                         EventProp prop((int)eventId);
                         float t = *(float*)(annotsBase + annotOffset);
@@ -390,7 +390,7 @@ extern "C" void sub_140be54f0(
                         const char* rawText = (const char*)(*(uint64_t*)&((Struct_140be54f0_annotsBase*)((char*)annotsBase + annotOffset))->unk08 & ~1ULL);
                         if (hkbBehaviorLinkingUtils_SplitAnnotationToEventAndPayload((void*)rawText, (long long*)&buf1, &buf2)) {
                             BSFixedString parsedName(buf1.data);
-                            unsigned int parsedId = LookupEvent(a5, parsedName.data);
+                            unsigned int parsedId = LookupEvent(eventTable, parsedName.data);
                             if (parsedId != 0xFFFFFFFF) {
                                 hkbStringEventPayload* payload = new hkbStringEventPayload(buf2.data);
                                 EventProp prop(-1);

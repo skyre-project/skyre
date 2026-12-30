@@ -53,8 +53,8 @@ struct Free {
 };
 }
 
-extern "C" void sub_14143bd60(void* object /* src: GUESS (low) */, Struct_14143bd60_a2* a2) {
-    if (*(char*)&a2->unk08) {
+extern "C" void sub_14143bd60(void* object /* src: GUESS (low) */, Struct_14143bd60_a2* ids /* src: GUESS (medium) */) {
+    if (*(char*)&ids->unk08) {
         Tmp t;
         t.v8 = 0;
         t.v10 = 0;
@@ -62,13 +62,13 @@ extern "C" void sub_14143bd60(void* object /* src: GUESS (low) */, Struct_14143b
         t.v12 = 0;
         t.v9 = 0;
         Free g = {&t};
-        Struct_14143bd60_r* r = (Struct_14143bd60_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", a2->unk00);
+        Struct_14143bd60_r* r = (Struct_14143bd60_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", ids->unk00);
         char* unk20 = *(char**)r;
         if (r->unk10 == *(long long*)r)
             unk20 = (char*)((Struct_14143bd60_r_2*)r)->unk20;
         bnet_Url_AppendParameter(object, "productID", unk20);
     }
-    if (*(char*)&a2->unk18) {
+    if (*(char*)&ids->unk18) {
         Tmp t;
         t.v8 = 0;
         t.v10 = 0;
@@ -76,11 +76,11 @@ extern "C" void sub_14143bd60(void* object /* src: GUESS (low) */, Struct_14143b
         t.v12 = 0;
         t.v9 = 0;
         Free g = {&t};
-        Struct_14143bd60_r* r = (Struct_14143bd60_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", a2->unk10);
+        Struct_14143bd60_r* r = (Struct_14143bd60_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", ids->unk10);
         char* unk20 = *(char**)r;
         if (r->unk10 == *(long long*)r)
             unk20 = (char*)((Struct_14143bd60_r_2*)r)->unk20;
         bnet_Url_AppendParameter(object, "franchiseID", unk20);
     }
-    bnet_Entitlements_Url_AppendNames(object, a2);
+    bnet_Entitlements_Url_AppendNames(object, ids);
 }

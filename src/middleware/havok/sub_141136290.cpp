@@ -33,7 +33,7 @@ struct Struct_141136290_a4 {
 static_assert(sizeof(Struct_141136290_a4) == 0x14, "Struct_141136290_a4 layout");
 }
 
-extern "C" void hkAabbTreeNodeManager_reserve_37d80(void* a1, unsigned short a2, __int64 a3, __int64 a4);  // 141137d80
+extern "C" void hkAabbTreeNodeManager_reserve_37d80(void* a1, unsigned short reqSize, __int64 slotOut, __int64 idxIn);  // 141137d80
 
 extern "C" unsigned __int64 sub_141136290(Struct_141136290_a1* self /* src: GUESS (medium) */, __int64 rootNode /* src: GUESS (low) */, __int64 rootIndex /* src: GUESS (low) */, Struct_141136290_a4* node /* src: GUESS (low) */) {
     if (!self->unk18)

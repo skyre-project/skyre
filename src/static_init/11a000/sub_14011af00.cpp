@@ -28,12 +28,12 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14011af00(Struct_14011af00_a1* a1) {
+extern "C" unsigned sub_14011af00(Struct_14011af00_a1* entryList /* src: GUESS (medium) */) {
     try {
-        AllocFunctor f(((void*)a1));
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10,
+        AllocFunctor f(((void*)entryList));
+        return BSTArrayBase_AddUninitialized((unsigned*)&entryList->unk10,
                              reinterpret_cast<IAllocatorFunctor*>(&f),
-                             a1->unk08, 8);
+                             entryList->unk08, 8);
     } catch (...) {
         throw;
     }

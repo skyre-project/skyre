@@ -43,10 +43,10 @@ extern "C" char sub_14118de10(Struct_14118b320* self /* src: GUESS (medium) */, 
             self->unk88 = 3;
             return 1;
         }
-        void* v8 = D3D1xRenderer_LockVertices(self, unk34, unk2C);
-        if (!v8)
+        void* vertexBuf = D3D1xRenderer_LockVertices(self, unk34, unk2C);
+        if (!vertexBuf)
             goto LABEL_18;
-        crt_memcpy(v8, self->unk18,
+        crt_memcpy(vertexBuf, self->unk18,
                    self->unk2C * self->unk34);
         GPrimitiveBufferD3D1x_UnlockAndBindVertices(self);
         self->unk60 = 1;
@@ -65,9 +65,9 @@ extern "C" char sub_14118de10(Struct_14118b320* self /* src: GUESS (medium) */, 
             self->unk8C = unk54 / (3u * stride);
             return 1;
         }
-        void* v12 = GPrimitiveBufferD3D1x_LockVertices(self, unk38, stride);
-        if (v12) {
-            crt_memcpy(v12, self->unk20, stride * self->unk38);
+        void* indexBuf = GPrimitiveBufferD3D1x_LockVertices(self, unk38, stride);
+        if (indexBuf) {
+            crt_memcpy(indexBuf, self->unk20, stride * self->unk38);
             GPrimitiveBufferD3D1x_UnlockAndBindIndices(self);
             self->unk61 = 1;
             goto LABEL_17;

@@ -8,8 +8,8 @@ extern "C" void hkpWorld_RemovePhantom(char* self, char* ent);  // 140b56640
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
 struct Opaque_140b14ed0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b14ed0(hkbProxyModifier* self, Opaque_140b14ed0_a2* a2) {
-    char* v = (char*)hkbContext_getWorld(a2);
+extern "C" void sub_140b14ed0(hkbProxyModifier* self, Opaque_140b14ed0_a2* context /* src: GUESS (medium) */) {
+    char* v = (char*)hkbContext_getWorld(context);
     if (v) {
         hkpWorld_lock(v);
         hkpWorld_RemovePhantom(v, (char*)self->phantom);

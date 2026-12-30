@@ -23,6 +23,7 @@ extern "C" void GFxVertexArray_Resize(void* self, int flag);  // 140e87340
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t n);  // 1415a97ec
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e86ec0(GFxVertexArray* vertexArray) {
     GFxVertexArray* self = vertexArray;
     char* result;
@@ -41,14 +42,14 @@ extern "C" long long sub_140e86ec0(GFxVertexArray* vertexArray) {
                     result = (char*)(((long long (*)(GMemoryHeap*, unsigned int, int))obj->vtbl->Alloc_A)(obj, unk04 * vertexDesc[1], 0));
                     data = result;
                 }
-                const void* v6 = self->pData;
-                if (v6) {
+                const void* oldData = self->pData;
+                if (oldData) {
                     if (data) {
-                        crt_memcpy(data, v6, (*(unsigned int*)self) * vertexDesc[1]);
-                        v6 = self->pData;
+                        crt_memcpy(data, oldData, (*(unsigned int*)self) * vertexDesc[1]);
+                        oldData = self->pData;
                     }
                     GMemoryHeap* o = GMemory_pGlobalHeap;
-                    result = (char*)(((long long (*)(void*, const void*))o->vtbl->Free)(o, v6));
+                    result = (char*)(((long long (*)(void*, const void*))o->vtbl->Free)(o, oldData));
                 }
                 (self->AllocSize) = unk04;
                 self->pData = data;

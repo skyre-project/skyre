@@ -11,16 +11,16 @@ struct Struct_14013dd30_a1 {
 static_assert(sizeof(Struct_14013dd30_a1) == 0x10, "Struct_14013dd30_a1 layout");
 }
 extern "C" void UI_MarkdownText_DestroyRecordRange(char* first, char* last);  // 14013c6e0
-// Relocates 0x58-byte records [a1,a2) to a3 (zeroing sources), then finalizes via sub_14013c6e0; returns end of output.
-extern "C" char* sub_14013dd30(Struct_14013dd30_a1* begin /* src: GUESS (medium) */, char* a2, char* a3) {
-  if ((char*)begin != a2) {
+// Relocates 0x58-byte records [a1,srcEnd) to dstBegin (zeroing sources), then finalizes via sub_14013c6e0; returns end of output.
+extern "C" char* sub_14013dd30(Struct_14013dd30_a1* begin /* src: GUESS (medium) */, char* srcEnd /* src: GUESS (medium) */, char* dstBegin /* src: GUESS (medium) */) {
+  if ((char*)begin != srcEnd) {
     char* unk0C = (char*)&begin->unk0C;
-    ptrdiff_t distance = a3 - (char*)begin;
+    ptrdiff_t distance = dstBegin - (char*)begin;
     do {
       int header = *(int*)(unk0C - 0xC);
       unk0C += 0x58;
-      *(int*)a3 = header;
-      a3 += 0x58;
+      *(int*)dstBegin = header;
+      dstBegin += 0x58;
       float secondY = *(float*)(unk0C - 0x58);
       float firstX = *(float*)(unk0C - 0x5C);
       float thirdZ = *(float*)(unk0C - 0x54);
@@ -48,8 +48,8 @@ extern "C" char* sub_14013dd30(Struct_14013dd30_a1* begin /* src: GUESS (medium)
       *(char*)(unk0C + distance - 0x24) = *(char*)(unk0C - 0x24);
       *(long long*)(unk0C + distance - 0x1C) = *(long long*)(unk0C - 0x1C);
       *(int*)(unk0C + distance - 0x14) = *(int*)(unk0C - 0x14);
-    } while (unk0C - 0xC != a2);
+    } while (unk0C - 0xC != srcEnd);
   }
-  UI_MarkdownText_DestroyRecordRange(a3, a3);
-  return a3;
+  UI_MarkdownText_DestroyRecordRange(dstBegin, dstBegin);
+  return dstBegin;
 }

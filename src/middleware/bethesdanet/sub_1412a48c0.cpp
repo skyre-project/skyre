@@ -38,8 +38,8 @@ extern "C" void bnet_DocumentStatus_ctor_abc90(void* a);  // 1412abc90
 extern "C" void DestroyObject_b11c0(void*** a);  // 1412b11c0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
-extern "C" void* FixedString_ctor_18400(void* a1, void* a2);  // 141318400
-extern "C" long long sub_141318540(char* self, int a2);
+extern "C" void* FixedString_ctor_18400(void* target, void* text);  // 141318400
+extern "C" long long sub_141318540(char* self, int number);
 extern "C" void sub_1413188e0(void* a1, const char* a2);
 extern "C" void* sub_1413238b0(void* ret, void* user, void* parameter, void* source);
 
@@ -107,17 +107,18 @@ struct CallbackObj {
 }  // namespace
 
 // sub_14125bfe0  name: BSPlatform::BSBNetAccountInfo::ValidForQuickCreate  // src: COMMUNITY (CrashLogger; the code agrees: check gating the bnet Account QuickCreate request)
-extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, Struct_1412a48c0_a3* src /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned long long sub_1412a48c0(unsigned long long contextPtr /* src: GUESS (low) */, char** argTable /* src: GUESS (low) */, Struct_1412a48c0_a3* src /* src: GUESS (medium) */) {
     Guard ehGuard;
     unsigned long long result = 0xFFFFFFFFFFFFFFFFULL;
 
-    Struct_1412a48c0_p0* p0 = (Struct_1412a48c0_p0*)*(unsigned long long*)a1;
-    if (p0 && p0->unk0A != 0 && BSPlatform_BSBNetAccountInfo_ValidForQuickCreate((char*)a2)) {
+    Struct_1412a48c0_p0* accountInfo = (Struct_1412a48c0_p0*)*(unsigned long long*)contextPtr;
+    if (accountInfo && accountInfo->unk0A != 0 && BSPlatform_BSBNetAccountInfo_ValidForQuickCreate((char*)argTable)) {
         RequestObj req;
-        char* argStr = *a2 ? *a2 : str_Empty_19;
+        char* argStr = *argTable ? *argTable : str_Empty_19;
         FixedString_ctor_18400(&req, argStr);
 
-        const char* s2 = a2[2];
+        const char* s2 = argTable[2];
         if (s2 && *s2 != 0) {
             sub_1413188e0(&req, s2);
         }
@@ -125,14 +126,14 @@ extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, St
         IntArray arr;
         BSTArrayHeapAllocator_ctor((char*)&arr);
         BSTArrayBase_ctor((char*)&arr.size);
-        BSTArray_assign_AtOffset_0x28((char*)a2, &arr);
+        BSTArray_assign_AtOffset_0x28((char*)argTable, &arr);
 
         for (unsigned int i = 0; i < arr.size; ++i) {
             sub_141318540((char*)&req, arr.data[i]);
         }
 
         CallbackObj cb;
-        cb.ctx = a1;
+        cb.ctx = contextPtr;
         cb.callableVtbl = vtbl_141ad8950;
         cb.callablePtr = &cb.callableVtbl;
         cb.callableDtor = &DestroyObject_b11c0;
@@ -181,18 +182,18 @@ extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, St
         BSTArrayBase_dtor_e0ca0();
         BSTArrayHeapAllocator_dtor();
 
-        unsigned long long v15 = req.val190;
-        void* v29 = req.ptr188;
-        if ((unsigned long long)v29 != v15) {
-            v15 = (unsigned long long)v29;
+        unsigned long long overflowLen = req.val190;
+        void* headBuffer = req.ptr188;
+        if ((unsigned long long)headBuffer != overflowLen) {
+            overflowLen = (unsigned long long)headBuffer;
         }
-        req.val190 = v15;
+        req.val190 = overflowLen;
         req.val1A0 = 0;
 
         void (*freeFn)(void*) = g_bnet_ModDetails_dtor_ptr;
-        if (v29) {
+        if (headBuffer) {
             if (g_bnet_ModDetails_dtor_pItem && freeFn) {
-                freeFn(v29);
+                freeFn(headBuffer);
                 freeFn = g_bnet_ModDetails_dtor_ptr;
             }
             req.ptr188 = nullptr;
@@ -200,10 +201,10 @@ extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, St
             req.val198 = 0;
         }
 
-        void* v27 = req.ptr128;
-        if (v27) {
+        void* tailBuffer = req.ptr128;
+        if (tailBuffer) {
             if (g_bnet_ModDetails_dtor_pItem && freeFn) {
-                freeFn(v27);
+                freeFn(tailBuffer);
                 freeFn = g_bnet_ModDetails_dtor_ptr;
             }
             req.ptr128 = nullptr;
@@ -216,9 +217,9 @@ extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, St
         }
     }
 
-    unsigned long long v17 = src->unk38;
-    if (v17) {
-        (*(void (**)(unsigned long long, bool))(*(unsigned long long*)v17 + 0x20))(v17, v17 != (unsigned long long)src);
+    unsigned long long pendingFn = src->unk38;
+    if (pendingFn) {
+        (*(void (**)(unsigned long long, bool))(*(unsigned long long*)pendingFn + 0x20))(pendingFn, pendingFn != (unsigned long long)src);
         src->unk38 = 0;
     }
 

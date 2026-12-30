@@ -37,19 +37,20 @@ inline float* ptAt(char* a1, unsigned int idx) {
 }
 }  // namespace
 
-extern "C" void sub_140e632a0(GCompoundShape* a1, float tol) {
-    for (unsigned int i = 0; i < a1->Paths; ++i) {
-        Struct_140e632a0_rec* rec = (Struct_140e632a0_rec*)&((Struct_140e632a0_i_el*)(((char**)a1->Paths_Pages)[(unsigned long long)(i >> 6)]))[(i & 0x3f)];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e632a0(GCompoundShape* shape /* src: GUESS (medium) */, float tol) {
+    for (unsigned int i = 0; i < shape->Paths; ++i) {
+        Struct_140e632a0_rec* rec = (Struct_140e632a0_rec*)&((Struct_140e632a0_i_el*)(((char**)shape->Paths_Pages)[(unsigned long long)(i >> 6)]))[(i & 0x3f)];
         unsigned int n = rec->unk08;
         if (n > 2) {
             unsigned int start = rec->unk0C;
             unsigned int last = n - 1;
-            float* p0 = ptAt((char*)a1, start);
-            float cx = p0[0];
-            float cy = p0[1];
+            float* firstPoint = ptAt((char*)shape, start);
+            float cx = firstPoint[0];
+            float cy = firstPoint[1];
             if (last > 1) {
                 for (unsigned int k = 1; k < last; ++k) {
-                    float* p = ptAt((char*)a1, start + k);
+                    float* p = ptAt((char*)shape, start + k);
                     float px = p[0];
                     float py = p[1];
                     float sum = (float)fabs(px - cx) + (float)fabs((double)(py - cy));
@@ -62,10 +63,10 @@ extern "C" void sub_140e632a0(GCompoundShape* a1, float tol) {
                     }
                 }
             }
-            float* pl = ptAt((char*)a1, start + last);
+            float* pl = ptAt((char*)shape, start + last);
             float lx = pl[0];
             float ly = pl[1];
-            float* pp = ptAt((char*)a1, start + last - 1);
+            float* pp = ptAt((char*)shape, start + last - 1);
             float sum = (float)fabs(pp[0] - lx) + (float)fabs(pp[1] - ly);
             if (tol > sum) {
                 pp[0] = lx;

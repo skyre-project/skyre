@@ -7,11 +7,11 @@
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_141282770(__int64 a1, void* a2) {
+extern "C" void sub_141282770(__int64 a1, void* buffer /* src: GUESS (medium) */) {
     try {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(a2, false);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(buffer, false);
     } catch (...) {
         throw;
     }

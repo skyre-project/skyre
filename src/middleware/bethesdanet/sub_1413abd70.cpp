@@ -66,14 +66,15 @@ struct Release {
 };
 }
 
-extern "C" long long sub_1413abd70(Struct_1413abd70_a1* user /* src: GUESS (medium) */, Struct_1413abd70_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1413abd70(Struct_1413abd70_a1* user /* src: GUESS (medium) */, Struct_1413abd70_a2* upgradeAnswer /* src: GUESS (medium) */) {
     long long result = bnet_TokenUpgradeTask_HasUser((char*)user);
-    if (a2->unk7F8 == 0) {
+    if (upgradeAnswer->unk7F8 == 0) {
         SP sp;
         bnet_unknown_GetShared((char*)&user->unk158, &sp);
-        void* v = a2->unk08;
-        if (a2->unk18 == v)
-            v = &a2->unk28;
+        void* v = upgradeAnswer->unk08;
+        if (upgradeAnswer->unk18 == v)
+            v = &upgradeAnswer->unk28;
         {
             Release g = {sp.c};
             bnet_Session_SetTokenAndNumber_Locked(sp.p, v, 1);
@@ -81,12 +82,12 @@ extern "C" long long sub_1413abd70(Struct_1413abd70_a1* user /* src: GUESS (medi
         sub_1413a96a0((char*)user);
         result = 0;
     }
-    char* v7 = user->unk198;
-    if (v7) {
-        result = ((long long (*)(char*))((*(void***)v7)[2]))(v7);
+    char* pendingCallback = user->unk198;
+    if (pendingCallback) {
+        result = ((long long (*)(char*))((*(void***)pendingCallback)[2]))(pendingCallback);
         if (!result) {
-            ((Struct_1413abd70_unk198*)user->unk198)->unk90 = a2->unk7F8;
-            bnet_SetStepResult(user->unk198 + 0x98, 0, a2->unk7F8, (char*)&a2->unk800);
+            ((Struct_1413abd70_unk198*)user->unk198)->unk90 = upgradeAnswer->unk7F8;
+            bnet_SetStepResult(user->unk198 + 0x98, 0, upgradeAnswer->unk7F8, (char*)&upgradeAnswer->unk800);
             return result;
         }
     }

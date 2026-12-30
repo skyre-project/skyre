@@ -10,15 +10,16 @@ extern "C" char DAT_141a23568[];
 extern "C" char DAT_1418ef390[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GRefCountWeakSupportImpl* sub_140cf3170(GRefCountWeakSupportImpl* self, char flags) {
     *(void**)self = DAT_141a23568;
     Struct_140cf3110* weakProxy = (Struct_140cf3110*)(*(void**)&self->pWeakProxy);
     if (weakProxy) {
         weakProxy->unk08 = 0;
-        int* v5 = (int*)(*(void**)&self->pWeakProxy);
-        if ((*v5)-- == 1) {
+        int* proxyCount = (int*)(*(void**)&self->pWeakProxy);
+        if ((*proxyCount)-- == 1) {
             GMemoryHeap* m = GMemory_pGlobalHeap;
-            m->vtbl->Free(m, v5);
+            m->vtbl->Free(m, proxyCount);
         }
     }
     *(void**)self = GRefCountImplCore_vftable;

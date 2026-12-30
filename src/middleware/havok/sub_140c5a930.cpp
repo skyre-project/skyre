@@ -23,8 +23,8 @@ struct Struct_140c5a930_v5 {
 static_assert(sizeof(Struct_140c5a930_v5) == 0x10, "Struct_140c5a930_v5 layout");
 }
 
-extern "C" void* sub_140c5a930(void** self, void** a2) {
-    Struct_140c5a930_v2* newObject = (Struct_140c5a930_v2*)*a2;
+extern "C" void* sub_140c5a930(void** self, void** newRef /* src: GUESS (medium) */) {
+    Struct_140c5a930_v2* newObject = (Struct_140c5a930_v2*)*newRef;
     if (newObject) {
         ++newObject->unk0A;
         ++newObject->unk0C;
@@ -34,12 +34,12 @@ extern "C" void* sub_140c5a930(void** self, void** a2) {
         --oldObject->unk0A;
         if (--oldObject->unk0C == 0) {
             (*(void (**)(void*, int))(oldObject->unk00))(oldObject, 1);
-            void* r = *a2;
+            void* r = *newRef;
             *self = r;
             return r;
         }
     }
-    void* r = *a2;
+    void* r = *newRef;
     *self = r;
     return r;
 }

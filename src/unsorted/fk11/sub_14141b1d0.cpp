@@ -188,8 +188,8 @@ extern "C" void sub_14141b1d0(Struct_14141b1d0_a1* a1, Struct_14141b1d0_a2* requ
     PairGuard pair;
     uint64_t savedObj = a1->unk10;
     pair.obj = savedObj;
-    void (*v9)(uint64_t) = (void (*)(uint64_t))a1->unk18;
-    pair.del = v9;
+    void (*savedDeleter)(uint64_t) = (void (*)(uint64_t))a1->unk18;
+    pair.del = savedDeleter;
     a1->unk10 = 0;
     a1->unk18 = 0;
 
@@ -206,15 +206,15 @@ extern "C" void sub_14141b1d0(Struct_14141b1d0_a1* a1, Struct_14141b1d0_a2* requ
         char* cur = (char*)vec->unk08;
         if ((char*)vec->unk10 != cur) {
             *(uint64_t*)cur = savedObj;
-            *(void (**)(uint64_t))(cur + 0x8) = v9;
+            *(void (**)(uint64_t))(cur + 0x8) = savedDeleter;
             savedObj = 0;
             pair.obj = 0;
-            v9 = nullptr;
+            savedDeleter = nullptr;
             pair.del = nullptr;
             *(uint64_t*)&vec->unk08 += 0x10;
         } else {
             std_vector_Emplace_reallocate_dbc10((__int64*)vec, cur, (unsigned long long*)&pair);
-            v9 = pair.del;
+            savedDeleter = pair.del;
             savedObj = pair.obj;
         }
 

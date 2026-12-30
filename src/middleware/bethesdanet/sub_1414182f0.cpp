@@ -35,11 +35,11 @@ __forceinline void drop_ref(char* o) {
 }
 }
 
-extern "C" void* sub_1414182f0(Struct_1414182f0_a1* self /* src: GUESS (medium) */, void** a2, long long counter /* src: GUESS (medium) */, unsigned short a4, ...) {
+extern "C" void* sub_1414182f0(Struct_1414182f0_a1* self /* src: GUESS (medium) */, void** session /* src: GUESS (medium) */, long long counter /* src: GUESS (medium) */, unsigned short system /* src: GUESS (medium) */, ...) {
     int refCounts[2];
     void* sharedStorage[2];
-    char* va = (char*)&a4 + 8;
-    char* va1 = (char*)&a4 + 16;
+    char* va = (char*)&system + 8;
+    char* va1 = (char*)&system + 16;
 
     *(volatile int*)&refCounts[1] = 0;
     self->unk00 = 0;
@@ -47,7 +47,7 @@ extern "C" void* sub_1414182f0(Struct_1414182f0_a1* self /* src: GUESS (medium) 
     self->unk10 = 0;
     refCounts[1] = 1;
 
-    void** newShared = (void**)std_make_shared_bnet_Subscription_179b0(sharedStorage, refCounts, a2, counter, &a4, va, va1);
+    void** newShared = (void**)std_make_shared_bnet_Subscription_179b0(sharedStorage, refCounts, session, counter, &system, va, va1);
     void** subscriptionHolder = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     subscriptionHolder[0] = 0;
     subscriptionHolder[1] = 0;
@@ -67,7 +67,7 @@ extern "C" void* sub_1414182f0(Struct_1414182f0_a1* self /* src: GUESS (medium) 
     if (b)
         drop_ref(b);
 
-    char* b2 = (char*)a2[1];
+    char* b2 = (char*)session[1];
     if (b2)
         drop_ref(b2);
 

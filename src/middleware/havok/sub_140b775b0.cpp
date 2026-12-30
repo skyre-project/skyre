@@ -10,8 +10,8 @@
 extern "C" char DAT_1419f3a38[];
 extern "C" void hkpRagdollLimitsData_setConeLimitStabilization(void* self, bool flag);  // 140b77b20
 
-extern "C" void* sub_140b775b0(hkpRagdollLimitsData* a1, bool a2) {
-    hkpRagdollLimitsData* p = a1;
+extern "C" void* sub_140b775b0(hkpRagdollLimitsData* self /* src: GUESS (high) */, bool a2) {
+    hkpRagdollLimitsData* p = self;
     *(uint32_t*)&p->memSizeAndFlags = 0x1FFFF;
     *(void**)p = hkpRagdollLimitsData_vftable;
     p->userData = 0;
@@ -42,11 +42,11 @@ extern "C" void* sub_140b775b0(hkpRagdollLimitsData* a1, bool a2) {
     *(uint32_t*)&p->atoms.coneLimit.minAngle = 0xC2C80000;
     *(uint32_t*)&p->atoms.coneLimit.maxAngle = 0x3F800000;
     *(uint32_t*)&p->atoms.coneLimit.angularLimitsTauFactor = 0x3F4CCCCD;
-    hkpRagdollLimitsData_setConeLimitStabilization(a1, true);
+    hkpRagdollLimitsData_setConeLimitStabilization(self, true);
     *(uint16_t*)&p->atoms.planesLimit.twistAxisInA = 0x100;
     p->atoms.planesLimit.angleMeasurementMode = 1;
     *(uint32_t*)&p->atoms.planesLimit.minAngle = 0xBCCCCCCD;
     *(uint32_t*)&p->atoms.planesLimit.maxAngle = 0x3CCCCCCD;
     *(uint32_t*)&p->atoms.planesLimit.angularLimitsTauFactor = 0x3F4CCCCD;
-    return a1;
+    return self;
 }

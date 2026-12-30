@@ -66,7 +66,7 @@ struct Opaque_140cbc460_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140cbc460_arr;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cbc460_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struct_140cbaa00* member, Opaque_140cbc460_arr* arr, Opaque_140cbc460_a5* pending /* src: GUESS (medium) */, char** cursor) {
+extern "C" int sub_140cbc460(Opaque_140cbc460_a1* nativeCtx /* src: GUESS (low) */, unsigned short* rel, Struct_140cbaa00* member, Opaque_140cbc460_arr* arr, Opaque_140cbc460_a5* pending /* src: GUESS (medium) */, char** cursor) {
     int status = 0;  // retail [rbp-0x3d]
     int err = 0;  // retail edi (loop break test of the nested-array loops)
     unsigned short count;
@@ -243,7 +243,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struc
         ObjBuf ob0;
         char* element = hkDataArray_at_const(arr, vb0.b, 0);
         char* o0 = hkDataArray_Value_asObject(element, ob0.b);
-        hkClass* klass = hkDataObjectToNative_getMemberClassAndCheck(a1, (char*)member, o0);
+        hkClass* klass = hkDataObjectToNative_getMemberClassAndCheck(nativeCtx, (char*)member, o0);
         hkRefPtr_Release(ob0.b);
         if (!klass)
             return 0;
@@ -259,7 +259,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struc
                 char* dst = *cursor + (int)(hkClass_getObjectSize(klass) * i);
                 char* v = hkDataArray_at_const(arr, vb.b, i);
                 char* o = hkDataArray_Value_asObject(v, ob.b);
-                status = hkDataObjectToNative_fillNativeMembers(a1, dst, o, pending);
+                status = hkDataObjectToNative_fillNativeMembers(nativeCtx, dst, o, pending);
                 err = status;
                 hkRefPtr_Release(ob.b);
                 ++i;
@@ -283,7 +283,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struc
                     const int t = member->unk19;
                     char* dst = *cursor + off;
                     char* v = hkDataArray_at_const(arr, vb.b, i);
-                    status = CopyValueToNative(a1, dst, t, v, 0, flag, pending);
+                    status = CopyValueToNative(nativeCtx, dst, t, v, 0, flag, pending);
                     off += 8;
                     ++i;
                 } while (i < hkDataArray_getSize(arr));
@@ -301,7 +301,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struc
                 const int t = member->unk19;
                 char* dst = *cursor + off;
                 char* v = hkDataArray_at_const(arr, vb.b, i);
-                status = CopyValueToNative(a1, dst, t, v, 0, flag, pending);
+                status = CopyValueToNative(nativeCtx, dst, t, v, 0, flag, pending);
                 ++i;
                 err = status;
                 off += 8;

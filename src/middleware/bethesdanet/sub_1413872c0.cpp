@@ -26,15 +26,15 @@ struct SrwRelease {
 };
 }
 
-extern "C" bool sub_1413872c0(Struct_1413872c0_p* p, char a2) {
+extern "C" bool sub_1413872c0(Struct_1413872c0_p* p, char claimFlag /* src: GUESS (medium) */) {
     SrwRelease g{(char*)&p->unk58};
     if ((&p->unk58))
         ((void (*)(void*))bnet_SharedMutex_lock)(&p->unk58);
     bool r;
-    if (a2 && ((char*)p)[0]) {
+    if (claimFlag && ((char*)p)[0]) {
         r = false;
     } else {
-        _InterlockedExchange8((char volatile*)&p->unk01, a2);
+        _InterlockedExchange8((char volatile*)&p->unk01, claimFlag);
         r = *(char*)&p->unk01 != 0;
     }
     return r;

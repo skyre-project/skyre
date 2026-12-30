@@ -5,7 +5,7 @@
 
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
-extern "C" void BSPlatform_CategoryEntry_ParseJson(char* a1, const char* a2);  // 14129c4c0
+extern "C" void BSPlatform_CategoryEntry_ParseJson(char* self, const char* jsonText);  // 14129c4c0
 
 namespace {
 struct Str {
@@ -49,7 +49,7 @@ struct Obj14129c3a0 {
 };
 }  // namespace
 
-extern "C" void* sub_14129c3a0(Obj14129c3a0* a1, const char* a2) {
-    __assume(a1 != nullptr);
-    return new (a1) Obj14129c3a0(a2);
+extern "C" void* sub_14129c3a0(Obj14129c3a0* self /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
+    __assume(self != nullptr);
+    return new (self) Obj14129c3a0(text);
 }

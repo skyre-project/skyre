@@ -51,7 +51,7 @@ struct Struct_1413aa770_v4 {
 static_assert(sizeof(Struct_1413aa770_v4) == 0x1A0, "Struct_1413aa770_v4 layout");
 }
 
-extern "C" void* bnet_CallbackParams_CallbackParams_CopyUpgrade(void* buf, void* a2);  // 1413a7e90
+extern "C" void* bnet_CallbackParams_CallbackParams_CopyUpgrade(void* buf, void* source);  // 1413a7e90
 extern "C" __int64 bnet_TokenUpgradeTask_HasUser(void* p);  // 1413aa5e0
 extern "C" void bnet_unknown_GetShared(void* lock, void* out);  // 141305a60
 extern "C" void bnet_Session_SetTokenAndNumber_Locked(void* p, __int64 v, int n);  // 141309300
@@ -67,18 +67,19 @@ struct SharedPair {
 };
 }
 
-extern "C" __int64 sub_1413aa770(Struct_1413aa770_a1* self /* src: GUESS (medium) */, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1413aa770(Struct_1413aa770_a1* self /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
     unsigned char local[0xC50];
-    Struct_1413aa770_v3* upgradeAnswer = (Struct_1413aa770_v3*)bnet_CallbackParams_CallbackParams_CopyUpgrade(local, a2);
+    Struct_1413aa770_v3* upgradeAnswer = (Struct_1413aa770_v3*)bnet_CallbackParams_CallbackParams_CopyUpgrade(local, source);
     Struct_1413aa770_v4* unk08 = self->unk08;
     __int64 result = bnet_TokenUpgradeTask_HasUser(unk08);
     if (upgradeAnswer->unk7F8 == 0) {
         SharedPair pr;
         bnet_unknown_GetShared(&unk08->unk158, &pr);
-        __int64 v6 = upgradeAnswer->unk08;
-        if (upgradeAnswer->unk18 == v6)
-            v6 = (__int64)&upgradeAnswer->unk28;
-        bnet_Session_SetTokenAndNumber_Locked(pr.ptr, v6, 1);
+        __int64 tokenText = upgradeAnswer->unk08;
+        if (upgradeAnswer->unk18 == tokenText)
+            tokenText = (__int64)&upgradeAnswer->unk28;
+        bnet_Session_SetTokenAndNumber_Locked(pr.ptr, tokenText, 1);
         volatile long* controlBlock = pr.cb;
         if (controlBlock) {
             if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
@@ -97,11 +98,11 @@ extern "C" __int64 sub_1413aa770(Struct_1413aa770_a1* self /* src: GUESS (medium
             result = bnet_SetStepResult(unk08->unk198 + 0x98, 0, upgradeAnswer->unk7F8, &upgradeAnswer->unk800);
         }
     }
-    void* v9 = (void*)upgradeAnswer->unk08;
-    if (v9) {
+    void* tokenBuffer = (void*)upgradeAnswer->unk08;
+    if (tokenBuffer) {
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v9);
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(tokenBuffer);
         }
         upgradeAnswer->unk08 = 0;
         upgradeAnswer->unk10 = 0;

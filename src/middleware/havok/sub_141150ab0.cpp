@@ -31,15 +31,15 @@ struct Struct_141150ab0_v2 {
 static_assert(sizeof(Struct_141150ab0_v2) == 0xC18, "Struct_141150ab0_v2 layout");
 }
 extern "C" char DAT_1420bce08[];
-extern "C" void sub_141150ab0(long long* a1) {
-    while (*a1) {
-        Struct_141150ab0_v2* object = (Struct_141150ab0_v2*)*a1;
+extern "C" void sub_141150ab0(long long* listHead /* src: GUESS (medium) */) {
+    while (*listHead) {
+        Struct_141150ab0_v2* object = (Struct_141150ab0_v2*)*listHead;
         Struct_141150ab0_v3* unkC08 = (Struct_141150ab0_v3*)object->unkC08;
         char* unkC10 = (char*)object->unkC10;
         if (unkC08)
             unkC08->unkC10 = unkC10;
         else
-            *a1 = (long long)unkC10;
+            *listHead = (long long)unkC10;
         Struct_141150ab0_v5* nextBlock = (Struct_141150ab0_v5*)object->unkC10;
         if (nextBlock)
             nextBlock->unkC08 = (char*)object->unkC08;

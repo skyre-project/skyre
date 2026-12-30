@@ -15,19 +15,20 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_1412d9350(long long* a1, long long* collectionIdPtr /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_1412d9350(long long* sharedRef /* src: GUESS (high) */, long long* collectionIdPtr /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* alloc = g_bnet_ModDetails_dtor_pItem(0x23040);
     Pair v;
     v.lo = 0;
     v.hi = 0;
-    long long v7 = a1[1];
-    if (v7) {
-        _InterlockedIncrement((volatile long*)(v7 + 8));
-        v7 = a1[1];
+    long long controlBlock = sharedRef[1];
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)(controlBlock + 8));
+        controlBlock = sharedRef[1];
     }
-    long long v9 = a1[0];
+    long long sharedTarget = sharedRef[0];
     long long collectionId = collectionIdPtr[0];
-    v.hi = v7;
-    v.lo = v9;
+    v.hi = controlBlock;
+    v.lo = sharedTarget;
     return bnet_Mods_PublishCollectionRequest_ctor(alloc, &v, collectionId, callback);
 }

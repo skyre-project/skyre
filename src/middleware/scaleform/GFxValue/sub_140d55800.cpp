@@ -73,14 +73,15 @@ extern "C" void GFxMovieRoot_InvokeAliasInfo_dtor(void* p);  // 140d40430
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d55800(void** a1, void* pmemAddr /* src: GUESS (medium) */, unsigned long long a3) {
-    if (!a3) {
-        Struct_140d55800_result* result = (Struct_140d55800_result*)*a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140d55800(void** tableSlot /* src: GUESS (medium) */, void* pmemAddr /* src: GUESS (medium) */, unsigned long long bucketCount /* src: GUESS (medium) */) {
+    if (!bucketCount) {
+        Struct_140d55800_result* result = (Struct_140d55800_result*)*tableSlot;
         if (result) {
             long long cnt = result->unk08 + 1;
             unsigned long long off = 0;
             do {
-                char* base = (char*)*a1;
+                char* base = (char*)*tableSlot;
                 if (((Struct_140d55800_base*)((char*)base + off))->unk10 != 0xFFFFFFFFFFFFFFFEull) {
                     GFxMovieRoot_InvokeAliasInfo_dtor(base + off + 0x20);
                     Obj* o = *(Obj**)&((Struct_140d55800_base*)((char*)base + off))->unk18;
@@ -91,17 +92,17 @@ extern "C" void* sub_140d55800(void** a1, void* pmemAddr /* src: GUESS (medium) 
                 off += 0x38;
                 --cnt;
             } while (cnt);
-            result = (Struct_140d55800_result*)((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1);
-            *a1 = 0;
+            result = (Struct_140d55800_result*)((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableSlot);
+            *tableSlot = 0;
         }
         return result;
     } else {
         long long n;
-        if (a3 >= 8) {
-            float v12 = (float)(long long)(a3 - 1);
-            if ((long long)(a3 - 1) < 0)
-                v12 = v12 + 1.8446744e19f;
-            n = 1LL << (int)((float)(crt_logf(v12) / 0.69314718f) + 1.0f);
+        if (bucketCount >= 8) {
+            float rangeFloat = (float)(long long)(bucketCount - 1);
+            if ((long long)(bucketCount - 1) < 0)
+                rangeFloat = rangeFloat + 1.8446744e19f;
+            n = 1LL << (int)((float)(crt_logf(rangeFloat) / 0.69314718f) + 1.0f);
         } else {
             n = 8;
         }
@@ -118,11 +119,11 @@ extern "C" void* sub_140d55800(void** a1, void* pmemAddr /* src: GUESS (medium) 
                 --c;
             } while (c);
         }
-        if (*a1) {
-            long long cnt = ((Struct_140d55800_a1*)(*a1))->unk08 + 1;
+        if (*tableSlot) {
+            long long cnt = ((Struct_140d55800_a1*)(*tableSlot))->unk08 + 1;
             unsigned long long off = 0;
             do {
-                char* base = (char*)*a1;
+                char* base = (char*)*tableSlot;
                 if (((Struct_140d55800_base*)((char*)base + off))->unk10 != 0xFFFFFFFFFFFFFFFEull) {
                     GHashSetBase_add_3d120((void**)&newt, pmemAddr, (void**)(base + off + 0x18),
                                            ((Struct_140d55800_x18*)(((Struct_140d55800_base_b*)((char*)base + off))->unk18))->unk14);
@@ -135,9 +136,9 @@ extern "C" void* sub_140d55800(void** a1, void* pmemAddr /* src: GUESS (medium) 
                 off += 0x38;
                 --cnt;
             } while (cnt);
-            ((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1);
+            ((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableSlot);
         }
-        *a1 = newt;
+        *tableSlot = newt;
         return newt;
     }
 }

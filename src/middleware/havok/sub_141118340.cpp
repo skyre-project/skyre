@@ -22,14 +22,14 @@ struct ArrData {
 extern "C" void** DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" void sub_141118340(hkGeomHull* a1, Edge* a2) {
-    Edge* base = (Edge*)*(void**)&a1->unk08;
+extern "C" void sub_141118340(hkGeomHull* hull /* src: GUESS (medium) */, Edge* seedEdge /* src: GUESS (medium) */) {
+    Edge* base = (Edge*)*(void**)&hull->unk08;
     ArrData stack;
     Edge* buf[1024];
     stack.data = buf;
     stack.size = 1;
     stack.capAndFlags = 0x80000400u;
-    buf[0] = a2;
+    buf[0] = seedEdge;
 
     Edge** data = buf;
     int sz = 1;

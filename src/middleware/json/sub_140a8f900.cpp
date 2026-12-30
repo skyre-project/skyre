@@ -18,15 +18,15 @@ static_assert(sizeof(Struct_140a8f900_target) == 0x10, "Struct_140a8f900_target 
 
 extern "C" void DestroyStringRange(long long* first, long long* last);  // 14010ea70
 extern "C" int std_string_compare_10870(void* Buf1, void* Buf2);  // 140110870
-extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* other);  // 140a7bad0
+extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* valueOut, unsigned long long* other);  // 140a7bad0
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" void* Json_Value_assign(char* dst, char* other);  // 140a7cd50
 extern "C" void* std_Tree_std_string_Json_Value_Buyheadnode(void* a1);  // 140a7e510
 extern "C" void* std_Tree_std_string_Json_Value_erase_Range(void* self, void* out, void* a3, void* last);  // 140a84350
 extern "C" long long* Json_Value_find(long long** self, const char* key, const char* end);  // 140a844e0
-extern "C" unsigned long long* Json_Value_getMemberNames(char* a1, unsigned long long* a2);  // 140a85cf0
-extern "C" void Json_getValidReaderKeys(void* a1);  // 140a86380
-extern "C" void* Json_Value_resolveReference_8e340(void** dst, const char* a2, const char* end);  // 140a8e340
+extern "C" unsigned long long* Json_Value_getMemberNames(char* self, unsigned long long* a2);  // 140a85cf0
+extern "C" void Json_getValidReaderKeys(void* self);  // 140a86380
+extern "C" void* Json_Value_resolveReference_8e340(void** dst, const char* keyBegin, const char* end);  // 140a8e340
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 
 extern "C" __declspec(dllimport) void _wassert(const wchar_t* msg, const wchar_t* file, unsigned line);
@@ -119,13 +119,13 @@ struct StringVec {
 
 }  // namespace
 
-extern "C" bool sub_140a8f900(Json__CharReaderBuilder* a1, void** a2) {
+extern "C" bool sub_140a8f900(Json__CharReaderBuilder* builder /* src: GUESS (medium) */, void** invalid /* src: GUESS (medium) */) {
     JsonValue localVal;
-    Struct_140a8f900_target* target = (Struct_140a8f900_target*)(a2 ? a2 : reinterpret_cast<void**>(&localVal));
+    Struct_140a8f900_target* target = (Struct_140a8f900_target*)(invalid ? invalid : reinterpret_cast<void**>(&localVal));
 
     StringSet setObj;
 
-    long long** memberPtr = reinterpret_cast<long long**>((char*)&a1->unk08);
+    long long** memberPtr = reinterpret_cast<long long**>((char*)&builder->unk08);
     StringVec vecObj;
     Json_Value_getMemberNames(reinterpret_cast<char*>(memberPtr), reinterpret_cast<unsigned long long*>(&vecObj));
 

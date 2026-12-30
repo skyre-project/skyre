@@ -45,7 +45,7 @@ struct Struct_QuestNode0_this {
 };
 }
 extern "C" void BGSEquipType_SetEquipSlot(char* a, unsigned long long b);  // 140146a50
-extern "C" char* MagicItem_ctor(char* a1);  // 14014fff0
+extern "C" char* MagicItem_ctor(char* self);  // 14014fff0
 extern "C" void MagicItem_InitializeData();  // 1401500b0
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" char* BGSEquipType_ctor(char* a);  // 1401d7200

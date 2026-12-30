@@ -59,19 +59,19 @@ struct Visitor {
 };
 }
 
-extern "C" void sub_140dcb540(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x2C)) {
-        GASFnCall_ThisPtrError((char*)a1, "SharedObject", 0, 0);
+extern "C" void sub_140dcb540(GASFnCall* fnCall /* src: GUESS (high) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x2C)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "SharedObject", 0, 0);
         return;
     }
 
-    char* p = (char*)a1->ThisPtr;
+    char* p = (char*)fnCall->ThisPtr;
     Struct_140dcb540_obj* obj = (Struct_140dcb540_obj*)(p ? (p - 0x20) : nullptr);
     if (!obj) {
         return;
     }
 
-    GASEnvironment* vm = a1->Env;
+    GASEnvironment* vm = fnCall->Env;
     char val[48];
     val[0] = 0;
 
@@ -105,7 +105,7 @@ extern "C" void sub_140dcb540(GASFnCall* a1) {
     vis.vtbl = off_141A23598;
     GASValue_dtor(val);
 
-    GASValue* out = a1->Result;
+    GASValue* out = fnCall->Result;
     if (out->T >= 5) {
         GASValue_DropRefs((unsigned char*)out);
     }

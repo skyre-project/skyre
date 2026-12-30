@@ -46,26 +46,26 @@ struct LockGuard {
 };
 }
 
-extern "C" __int64 sub_1413e4150(Struct_1413e4150_a1* a1) {
+extern "C" __int64 sub_1413e4150(Struct_1413e4150_a1* self /* src: GUESS (high) */) {
     {
-        LockGuard g((char*)&a1->unkE0);
-        bnet_TaskList_TakeNewTasks_Thunk((__int64)a1);
+        LockGuard g((char*)&self->unkE0);
+        bnet_TaskList_TakeNewTasks_Thunk((__int64)self);
     }
 
-    char** first = (char**)a1->unk20;
-    char** last = (char**)a1->unk28;
+    char** first = (char**)self->unk20;
+    char** last = (char**)self->unk28;
     char** beg = first;
     char** end;
     if (first == last) {
-        beg = (char**)&a1->unk40;
-        end = (char**)((char*)a1 + ((a1->unk38 + 4) << 4));
+        beg = (char**)&self->unk40;
+        end = (char**)((char*)self + ((self->unk38 + 4) << 4));
     } else {
-        end = (char**)((char*)first + (a1->unk38 << 4));
+        end = (char**)((char*)first + (self->unk38 << 4));
     }
 
     if (beg != end) {
         if (first == last)
-            first = (char**)&a1->unk40;
+            first = (char**)&self->unk40;
         Struct_1413e4150_task* task = (Struct_1413e4150_task*)*first;
         if (!(*(bool (**)(void*))(*(char**)task + 0x30))(task)) {
             if (!task->unk10) {
@@ -76,9 +76,9 @@ extern "C" __int64 sub_1413e4150(Struct_1413e4150_a1* a1) {
         }
         (*(void (**)(void*))(*(char**)task + 0x30))(task);
         if (task->unk08) {
-            (*(void (**)(void*, void*))(*(char**)a1 + 0x28))(a1, task->unk08);
+            (*(void (**)(void*, void*))(*(char**)self + 0x28))(self, task->unk08);
         }
     }
 
-    return (*(__int64 (**)(void*))(*(char**)a1 + 0x38))(a1);
+    return (*(__int64 (**)(void*))(*(char**)self + 0x38))(self);
 }

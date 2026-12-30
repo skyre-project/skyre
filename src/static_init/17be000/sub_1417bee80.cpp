@@ -5,13 +5,14 @@
 
 extern "C" char* DAT_14335a2b8;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1417bee80() {
-  NiRefObject* v0 = (NiRefObject*)DAT_14335a2b8;
-  if (v0) {
-    if (_InterlockedExchangeAdd((volatile long*)&v0->_refCount, -1) == 1) {
-      ((void (*)(char*))(*(NiRefObject_vtbl**)v0)->__vecDelDtor)((char*)v0);
-      if (_InterlockedExchangeAdd((volatile long*)&v0->unk0C, -1) == 1)
-        v0->DeleteThis();
+  NiRefObject* refBase = (NiRefObject*)DAT_14335a2b8;
+  if (refBase) {
+    if (_InterlockedExchangeAdd((volatile long*)&refBase->_refCount, -1) == 1) {
+      ((void (*)(char*))(*(NiRefObject_vtbl**)refBase)->__vecDelDtor)((char*)refBase);
+      if (_InterlockedExchangeAdd((volatile long*)&refBase->unk0C, -1) == 1)
+        refBase->DeleteThis();
     }
   }
 }

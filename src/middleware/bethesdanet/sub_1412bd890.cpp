@@ -34,17 +34,17 @@ struct Functor {
 };
 }
 
-extern "C" void* sub_1412bd890(void** a1) {
+extern "C" void* sub_1412bd890(void** owner /* src: GUESS (medium) */) {
     void* memory;
     char* newProvider;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x10, 0, 0);
     if (memory)
-        newProvider = BSPlatform_BSUserContentSearcherAgent_ctor((char*)memory, (char*)*a1);
+        newProvider = BSPlatform_BSUserContentSearcherAgent_ctor((char*)memory, (char*)*owner);
     else
         newProvider = 0;
-    Struct_1412bd890_v4* providers = (Struct_1412bd890_v4*)(a1 + 1);
+    Struct_1412bd890_v4* providers = (Struct_1412bd890_v4*)(owner + 1);
     {
         Functor f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

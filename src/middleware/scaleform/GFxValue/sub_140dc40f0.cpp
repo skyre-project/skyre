@@ -66,7 +66,7 @@ extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(void* self, const char* asCha
 extern "C" void* GASValue_ctor_0b700(char* dst, void* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" unsigned* GASStringManager_CreateConstStringNode(void* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
-extern "C" char GASAsBroadcaster_BroadcastMessage(char* environment, void* pthis, void* eventName, int a4, int firstArgBottomIndex);  // 140db8f50
+extern "C" char GASAsBroadcaster_BroadcastMessage(char* environment, void* pthis, void* eventName, int argCount, int firstArgBottomIndex);  // 140db8f50
 extern "C" void GASStringNode_ReleaseNode(unsigned* o);  // 140d0a7e0
 extern "C" void GASPagedStack_GASValue_32_PopPage(char** p);  // 140cf69d0
 
@@ -83,9 +83,10 @@ inline char* pushSlot(char* a1) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dc40f0(GASEnvironment* environment, const GFxASCharacter* oldFocus, const GFxASCharacter* newFocus, int controllerIdx) {
     char buffer[32];
-    char v25[32];
+    char focusSlot[32];
     buffer[0] = 0;
     Struct_140dc40f0_owner* owner = (Struct_140dc40f0_owner*)(*(int64_t*)&environment->StringContext_pContext);
     char* obj = owner->unk550 + 0x20;
@@ -102,19 +103,19 @@ extern "C" void sub_140dc40f0(GASEnvironment* environment, const GFxASCharacter*
                     *(char*)top = 3;
                 }
                 if (newFocus) {
-                    void* t = GASValue_ctor_0bc90(v25, (const char*)newFocus);
+                    void* t = GASValue_ctor_0bc90(focusSlot, (const char*)newFocus);
                     char* top = pushSlot((char*)environment);
                     GASValue_ctor_0b700(top, t);
-                    GASValue_dtor(v25);
+                    GASValue_dtor(focusSlot);
                 } else {
                     char* top = pushSlot((char*)environment);
                     *top = 1;
                 }
                 if (oldFocus) {
-                    void* t = GASValue_ctor_0bc90(v25, (const char*)oldFocus);
+                    void* t = GASValue_ctor_0bc90(focusSlot, (const char*)oldFocus);
                     char* top = pushSlot((char*)environment);
                     GASValue_ctor_0b700(top, t);
-                    GASValue_dtor(v25);
+                    GASValue_dtor(focusSlot);
                 } else {
                     char* top = pushSlot((char*)environment);
                     *top = 1;

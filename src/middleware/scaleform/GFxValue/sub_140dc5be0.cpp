@@ -50,6 +50,7 @@ struct Elem {
 typedef void* (*Fn27d70)(char*);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140dc5be0(char* environment /* src: GUESS (medium) */, long long newFocus /* src: GUESS (medium) */, int controllerIdx /* src: GUESS (medium) */, int fmt /* src: GUESS (medium) */) {
     Vec v;
     v.data = 0;
@@ -82,13 +83,13 @@ extern "C" long long sub_140dc5be0(char* environment /* src: GUESS (medium) */, 
     GASValue_ctor_0b700(v.data + 0x20 * n - 0x20, (char*)&element);
     GASValue_dtor((char*)&element);
 
-    Elem v23;
-    v23.tag = 3;
-    v23.d = controllerIdx;
+    Elem controllerElement;
+    controllerElement.tag = 3;
+    controllerElement.d = controllerIdx;
     GArrayDataBase_GASValue_ResizeNoConstruct(&v, &v, n + 1);
     n = v.size;
-    GASValue_ctor_0b700(v.data + 0x20 * n - 0x20, (char*)&v23);
-    GASValue_dtor((char*)&v23);
+    GASValue_ctor_0b700(v.data + 0x20 * n - 0x20, (char*)&controllerElement);
+    GASValue_dtor((char*)&controllerElement);
 
     Struct_140dc5be0_r11* r11 = (Struct_140dc5be0_r11*)((Fn27d70)GASEnvironment_GetMovieRoot)(environment);
     Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&r11->unk2510, 4);

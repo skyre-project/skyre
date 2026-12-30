@@ -33,16 +33,17 @@ extern "C" void bnet_DeleteObject_ede90(void* p);  // 1412ede90
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_141389520(void* a1, void** user /* src: GUESS (low) */, void** onResult /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141389520(void* out /* src: GUESS (medium) */, void** user /* src: GUESS (low) */, void** onResult /* src: GUESS (low) */) {
     void* token = sub_141308af0(*user);
     Ref a;
     Ref b;
     void* copy = (*(void* (**)(void*, void*))((char*)*onResult + 0x18))(onResult, &b.p);
-    void* v7 = g_bnet_ModDetails_dtor_pItem(0x23048);
-    a.p = bnet_SessionResumeRequest_ctor(v7, token, copy);
+    void* requestMemory = g_bnet_ModDetails_dtor_pItem(0x23048);
+    a.p = bnet_SessionResumeRequest_ctor(requestMemory, token, copy);
     a.rel = bnet_DeleteObject_ede90;
     Struct_141389520_v8* globalContext = (Struct_141389520_v8*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(globalContext->unk1A70, a1, &a);
+    bnet_Network_StartRequest(globalContext->unk1A70, out, &a);
     if (a.rel)
         a.rel(a.p);
     a.p = 0;
@@ -57,5 +58,5 @@ extern "C" void* sub_141389520(void* a1, void** user /* src: GUESS (low) */, voi
                 ((void (*)(RC*))o->vt[1])(o);
         }
     }
-    return a1;
+    return out;
 }

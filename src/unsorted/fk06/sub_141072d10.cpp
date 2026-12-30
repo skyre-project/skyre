@@ -65,12 +65,12 @@ using Arena = Lifo;
 }
 
 extern "C" void* hkaPose_getSyncedPoseLocalSpace(void* pose);  // 140a9f0e0
-extern "C" void* hkaPose_getSyncedPoseModelSpace(void* a1);  // 140a9f100
+extern "C" void* hkaPose_getSyncedPoseModelSpace(void* pose);  // 140a9f100
 extern "C" long long hkaPose_accessSyncedPoseModelSpace(void* self);  // 140aa00a0
 extern "C" void hkaPose_accessUnsyncedPoseModelSpace(void* self);  // 140aa0110
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);  // 140aa3430
-extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* a1, int64_t poseA, int64_t poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
+extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* mapper, int64_t poseA, int64_t poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
 extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int numTransforms, long long parentIndices, __int64 poseLocal, __int64 poseWorldOut);  // 140bf1250
 extern "C" long long hkaSkeletonUtils_transformModelPoseToLocalPose(int numTransforms, long long parentIndices, long long poseWorld, long long poseLocalOut);  // 140bf1410
 extern "C" void hkaSkeletonUtils_transformWorldPoseToLocalPose(int numTransforms, int64_t parentIndices, void* worldFromModel, void* poseWorld, void* poseLocalOut);  // 140bf1930

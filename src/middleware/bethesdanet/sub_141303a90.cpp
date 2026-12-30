@@ -41,6 +41,7 @@ struct InitGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141303a90(void* self) {
     InitGuard g(self);
     Struct_141303a90_p* p = (Struct_141303a90_p*)g.p;
@@ -52,10 +53,10 @@ extern "C" void* sub_141303a90(void* self) {
     p->unk18 = 0;
     p->unk20 = 0;
     p->unk28 = 0;
-    long long v2 = g_bnet_TelemetryPlayerTimeoutMs;
+    long long timeoutMs = g_bnet_TelemetryPlayerTimeoutMs;
     long long freq = crt_Query_perf_frequency();
     long long counter = crt_Query_perf_counter();
-    p->unk30 = 1000000 * v2 + 1000000000LL * (counter % freq) / freq + 1000000000LL * (counter / freq);
+    p->unk30 = 1000000 * timeoutMs + 1000000000LL * (counter % freq) / freq + 1000000000LL * (counter / freq);
     p->unk40 = 0;
     p->unk48 = 0;
     p->unk148 = 0;

@@ -5,6 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140b7f410(hkpWorldOperationQueue* self) {
     typedef void (*FreeFn)(void*, void*, unsigned int);
     int capacityAndFlags = self->pendingBodyOperations.capacityAndFlags;
@@ -19,10 +20,10 @@ extern "C" void sub_140b7f410(hkpWorldOperationQueue* self) {
         ((FreeFn*)*(char**)hkContainerHeapAllocator_s_alloc)[4](hkContainerHeapAllocator_s_alloc, self->islandMerges.data, 0x28u * (unsigned)(reloadedCapacityAndFlags & 0x3fffffff));
     self->islandMerges.data = 0;
     self->islandMerges.capacityAndFlags = 0x80000000;
-    int v5 = self->pending.capacityAndFlags;
+    int pendCap = self->pending.capacityAndFlags;
     self->pending.size = 0;
-    if (v5 >= 0)
-        ((FreeFn*)*(char**)hkContainerHeapAllocator_s_alloc)[4](hkContainerHeapAllocator_s_alloc, self->pending.data, 0x28u * (unsigned)(v5 & 0x3fffffff));
+    if (pendCap >= 0)
+        ((FreeFn*)*(char**)hkContainerHeapAllocator_s_alloc)[4](hkContainerHeapAllocator_s_alloc, self->pending.data, 0x28u * (unsigned)(pendCap & 0x3fffffff));
     self->pending.capacityAndFlags = 0x80000000;
     self->pending.data = 0;
 }

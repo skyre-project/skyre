@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_141437000_v12) == 0x10, "Struct_141437000_v12 layout
 }
 extern "C" void SessionTokenRequest_ctor(void*, const char*, int, void*, int);  // 14145a330
 extern "C" char DAT_141b168c0[];
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" long long bnet_UserRegistry_FindKey(long long);  // 141305380
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
@@ -34,6 +34,7 @@ extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
 struct Q;
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141437000(Struct_141437000_a1* self, long long* session /* src: GUESS (medium) */, void* userName /* src: GUESS (low) */, void* password /* src: GUESS (low) */, void* callback /* src: GUESS (medium) */) {
     SessionTokenRequest_ctor(self, "/login", 0, callback, 0x10);
     self->unk00 = DAT_141b168c0;
@@ -45,8 +46,8 @@ extern "C" void* sub_141437000(Struct_141437000_a1* self, long long* session /* 
     JsonWriter_WriteTextMember(&self->unk21FB8, "username", userName);
     JsonWriter_WriteTextMember(&self->unk21FB8, "password", password);
     unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(*session);
-    void* v11 = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
-    JsonWriter_WriteTextMember(&self->unk21FB8, "language", v11);
+    void* languageTag = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
+    JsonWriter_WriteTextMember(&self->unk21FB8, "language", languageTag);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     Struct_141437000_v12* controlBlock = (Struct_141437000_v12*)session[1];
     if (controlBlock) {

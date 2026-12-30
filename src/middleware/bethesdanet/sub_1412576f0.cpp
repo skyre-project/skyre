@@ -22,6 +22,7 @@ static_assert(sizeof(Struct_1412576f0_a2) == 0x40, "Struct_1412576f0_a2 layout")
 }
 extern "C" long long BSPlatform_Mods_UpdateFirstPartyEntitlements(void* a, void* b);  // 1412a60a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412576f0(Struct_1412576f0_a1* self /* src: GUESS (medium) */, Struct_1412576f0_a2* object /* src: GUESS (low) */) {
     alignas(8) unsigned char v9_ff[0x40];  // frame_fix: retail frame object v9 (v9,v10), class 25
     typedef char v9_ff_t[0x38];
@@ -42,9 +43,9 @@ extern "C" long long sub_1412576f0(Struct_1412576f0_a1* self /* src: GUESS (medi
             result = BSPlatform_Mods_UpdateFirstPartyEntitlements(unk38, buffer);
         }
     }
-    char* v7 = (char*)object->unk38;
-    if (v7) {
-        (*(void (**)(void*, bool))(*(char**)v7 + 0x20))(v7, v7 != (char*)object);
+    char* pendingCallback = (char*)object->unk38;
+    if (pendingCallback) {
+        (*(void (**)(void*, bool))(*(char**)pendingCallback + 0x20))(pendingCallback, pendingCallback != (char*)object);
         object->unk38 = 0;
     }
     return result;

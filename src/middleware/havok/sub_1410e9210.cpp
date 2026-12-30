@@ -59,43 +59,44 @@ extern "C" void hkpCompressedMeshShape_Chunk_getVertices(void* p, float f, void*
 extern "C" long long hkGeometryUtility_CreateGeometryFromHull(void* a, void* b);  // 1411132b0
 
 struct Opaque_1410e9210_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_1410e9210(Struct_1410e9210_a1* self /* src: GUESS (medium) */, int a2, Opaque_1410e9210_a3* geometryOut /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1410e9210(Struct_1410e9210_a1* self /* src: GUESS (medium) */, int pieceIdx /* src: GUESS (medium) */, Opaque_1410e9210_a3* geometryOut /* src: GUESS (medium) */) {
     char* unkB8 = (char*)self->unkB8;
-    // splitlocal_fix: retail stack record rsp+0x40..0x70 {v17 +0x0, v18 +0x10, v19 +0x20} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x40..0x70 {pieceXform +0x0, v18 +0x10, v19 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x30];
     using slf_v17_t0 = __m128;
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x10, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& pieceXform = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x10, "splitlocal_fix: pieceXform overruns its retail slot");
     using slf_v17_t1 = __m128;
     slf_v17_t1& rotation = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x10);
     static_assert(sizeof(slf_v17_t1) <= 0x10, "splitlocal_fix: v18 overruns its retail slot");
     using slf_v17_t2 = __m128;
     slf_v17_t2& translation = *reinterpret_cast<slf_v17_t2*>(slf_v17 + 0x0 + 0x20);
     static_assert(sizeof(slf_v17_t2) <= 0x10, "splitlocal_fix: v19 overruns its retail slot");
-    v17 = _mm_setzero_ps();
+    pieceXform = _mm_setzero_ps();
     rotation = *(__m128*)kVec4_0_0_0_1_copy2;
     translation = *(__m128*)kVec4_1;
-    unsigned short transformIndex = *(unsigned short*)&((hkpCompressedMeshShape__ConvexPiece*)unkB8)[a2].transformIndex;
+    unsigned short transformIndex = *(unsigned short*)&((hkpCompressedMeshShape__ConvexPiece*)unkB8)[pieceIdx].transformIndex;
     if (transformIndex != 0xFFFF) {
         Struct_1410e9210_v7* unk00 = (Struct_1410e9210_v7*)(self->unk78)[transformIndex].unk00;
-        v17 = *(__m128*)unk00;
+        pieceXform = *(__m128*)unk00;
         rotation = *(__m128*)unk00->unk10;
         translation = *(__m128*)unk00->unk20;
     }
-    unsigned short referenceIndex = *(unsigned short*)&((hkpCompressedMeshShape__ConvexPiece*)unkB8)[a2].reference;
+    unsigned short referenceIndex = *(unsigned short*)&((hkpCompressedMeshShape__ConvexPiece*)unkB8)[pieceIdx].reference;
     if (referenceIndex != 0xFFFF)
-        a2 = referenceIndex;
+        pieceIdx = referenceIndex;
     float f = self->unkC8;
     Slot11 slot;
     slot.q = 0;
     slot.a = 0;
     slot.b = 0x80000000u;
-    hkpCompressedMeshShape_Chunk_getVertices((char*)&((hkpCompressedMeshShape__ConvexPiece*)unkB8)[a2], f, &v17, &slot);
-    Slot14 v14;
-    v14.q = slot.q;
-    v14.a = slot.a;
-    v14.b = 0x10;
-    long long result = hkGeometryUtility_CreateGeometryFromHull(&v14, geometryOut);
+    hkpCompressedMeshShape_Chunk_getVertices((char*)&((hkpCompressedMeshShape__ConvexPiece*)unkB8)[pieceIdx], f, &pieceXform, &slot);
+    Slot14 geomSlot;
+    geomSlot.q = slot.q;
+    geomSlot.a = slot.a;
+    geomSlot.b = 0x10;
+    long long result = hkGeometryUtility_CreateGeometryFromHull(&geomSlot, geometryOut);
     slot.a = 0;
     if (slot.b >= 0)
         return ((long long (*)(hkMemoryAllocator*, long long, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, slot.q, ((unsigned int)slot.b & 0x3fffffffu) << 4);

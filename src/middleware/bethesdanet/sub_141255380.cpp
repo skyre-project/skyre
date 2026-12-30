@@ -25,7 +25,8 @@ extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" long long BSPlatform_Mods_UpdateContentPreference_c4a90(char* self, char* a2, char* src);  // 1412c4a90
 
-extern "C" __int64 sub_141255380(Struct_141255380_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_141255380_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_141255380(Struct_141255380_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_141255380_a3* callbackHolder /* src: GUESS (medium) */) {
     __int64 result = -1;
     alignas(8) unsigned char v13_ff[0x40];  // frame_fix: retail frame object v13 (v13,v14), class 25
     typedef char v13_ff_t[56];
@@ -33,19 +34,19 @@ extern "C" __int64 sub_141255380(Struct_141255380_a1* self /* src: GUESS (medium
     typedef __int64 v14_ff_t;
     v14_ff_t& copy = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
     if (*(char*)&self->unk09 && self->unkE0) {
-        char v12[40];
+        char contentBuffer[40];
         copy = 0;
-        char** unk38 = (char**)a3->unk38;
+        char** unk38 = (char**)callbackHolder->unk38;
         if (unk38)
             copy = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
-        Rec* contentCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)v12, (const Rec*)object);
+        Rec* contentCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)contentBuffer, (const Rec*)object);
         result = BSPlatform_Mods_UpdateContentPreference_c4a90((char*)self->unkE0, (char*)contentCopy, buffer);
     }
     BSPlatform_ContentId_dtor(object);
-    char* function = a3->unk38;
+    char* function = callbackHolder->unk38;
     if (function) {
-        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)a3);
-        a3->unk38 = 0;
+        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callbackHolder);
+        callbackHolder->unk38 = 0;
     }
     return result;
 }

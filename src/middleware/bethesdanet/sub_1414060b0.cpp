@@ -4,7 +4,7 @@
 extern "C" char* DAT_1420d5048;
 extern "C" void bnet_impl_detail_FixedString_Append(void*, void*, unsigned long long);  // 14137d7c0
 
-extern "C" void sub_1414060b0(unsigned char a1, void* a2) {
-    bnet_impl_detail_FixedString_Append(a2, g_pszHexDigitsUpper + (a1 >> 4), 1);
-    bnet_impl_detail_FixedString_Append(a2, g_pszHexDigitsUpper + (a1 & 0xF), 1);
+extern "C" void sub_1414060b0(unsigned char byteValue /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */) {
+    bnet_impl_detail_FixedString_Append(out, g_pszHexDigitsUpper + (byteValue >> 4), 1);
+    bnet_impl_detail_FixedString_Append(out, g_pszHexDigitsUpper + (byteValue & 0xF), 1);
 }

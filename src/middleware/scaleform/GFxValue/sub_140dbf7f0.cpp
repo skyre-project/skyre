@@ -38,7 +38,7 @@ struct Struct_140dbf7f0_rbx {
 static_assert(sizeof(Struct_140dbf7f0_rbx) == 0x60, "Struct_140dbf7f0_rbx layout");
 }
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15850(void* pair, void* ctx);  // 140d15850
-extern "C" void GASObject_ForEachChild_GC(long long p1, long long collector);  // 140d0fbb0
+extern "C" void GASObject_ForEachChild_GC(long long owner, long long collector);  // 140d0fbb0
 
 extern "C" void sub_140dbf7f0(void* object /* src: GUESS (low) */, Struct_140dbf7f0_rbx* prcc /* src: GUESS (medium) */) {
     Struct_140dbf7f0_self* self = (Struct_140dbf7f0_self*)object;

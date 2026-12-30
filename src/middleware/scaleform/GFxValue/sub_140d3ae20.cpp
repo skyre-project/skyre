@@ -12,10 +12,10 @@ struct Struct_140d3ae20_count {
 }
 
 
-extern "C" uint32_t sub_140d3ae20(GFxDisplayList* a1) {
-    uint64_t count = a1->DisplayObjectArray_Size;
+extern "C" uint32_t sub_140d3ae20(GFxDisplayList* displayList /* src: GUESS (high) */) {
+    uint64_t count = displayList->DisplayObjectArray_Size;
     if (count) {
-        char** data = (char**)a1->DisplayObjectArray;
+        char** data = (char**)displayList->DisplayObjectArray;
         return *(uint32_t*)&((Struct_140d3ae20_count*)(data[count - 1]))->unk24;
     }
     return 0xFFFFFFFF;

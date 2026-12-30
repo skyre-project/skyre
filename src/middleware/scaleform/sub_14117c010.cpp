@@ -6,10 +6,10 @@
 extern "C" void GLock_dtor();  // 140d6eb90
 extern "C" char DAT_141a9a8b0[];
 
-extern "C" void** sub_14117c010(GHeapRoot* a1) {
-    ((void (*)(void*))GLock_dtor)(&a1->RootLock_mLock);
+extern "C" void** sub_14117c010(GHeapRoot* heapRoot /* src: GUESS (medium) */) {
+    ((void (*)(void*))GLock_dtor)(&heapRoot->RootLock_mLock);
     void* vt = GSysAllocBase_vftable;
-    a1->SysAllocWrapper_Granulator___vftable = vt;
-    a1->SysAllocWrapper = vt;
+    heapRoot->SysAllocWrapper_Granulator___vftable = vt;
+    heapRoot->SysAllocWrapper = vt;
     return (void**)vt;
 }

@@ -86,23 +86,23 @@ struct DeleterGuard {
 
 }  // namespace
 
-extern "C" void** sub_141373660(void** a1, void** a2, Struct_141373660_a3* response /* src: GUESS (medium) */) {
+extern "C" void** sub_141373660(void** self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_141373660_a3* response /* src: GUESS (medium) */) {
     long long errCode;
-    void* respNode = a2;
+    void* respNode = out;
 
-    bnet_Request_KeepResponse_73b30(a1, response);
+    bnet_Request_KeepResponse_73b30(self, response);
     long long status = bnet_CommerceResultFromHttpStatus(
         response->status,
         response->code,
         response->context);
 
     if (bnet_HttpResponse_HasError((char*)response)) {
-        (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, status);
+        (*(void (**)(void**, void**, long long))(*(char**)self + 0x20))(self, out, status);
     } else {
         char* json = bnet_HttpResponse_GetJson((char*)response);
         if (FindJsonMemberDefault(json, "platform.response", &respNode)) {
-            (*(void (**)(void**, const char*))(*(char**)a1 + 0x30))(
-                a1, "\"platform.response\" not found in Json");
+            (*(void (**)(void**, const char*))(*(char**)self + 0x30))(
+                self, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal(
@@ -115,8 +115,8 @@ extern "C" void** sub_141373660(void** a1, void** a2, Struct_141373660_a3* respo
                         "JSON response error in PurchaseRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(
-                a1, a2, 0x1000000010001LL);
+            (*(void (**)(void**, void**, long long))(*(char**)self + 0x20))(
+                self, out, 0x1000000010001LL);
         } else {
             Struct_141373660_obj* obj = (Struct_141373660_obj*)g_bnet_ModDetails_dtor_pItem(0x58);
             ((void**)obj)[6] = nullptr;
@@ -141,13 +141,13 @@ extern "C" void** sub_141373660(void** a1, void** a2, Struct_141373660_a3* respo
 
             ConvertPurchaseResult(respNode, obj, &errCode, &errBuf);
             if (errCode) {
-                (*(void (**)(void**, char*))(*(char**)a1 + 0x30))(a1, errBuf.text);
-                (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, errCode);
+                (*(void (**)(void**, char*))(*(char**)self + 0x30))(self, errBuf.text);
+                (*(void (**)(void**, void**, long long))(*(char**)self + 0x20))(self, out, errCode);
             } else {
-                Struct_141373660_state* state = (Struct_141373660_state*)a1[0x4605];
+                Struct_141373660_state* state = (Struct_141373660_state*)self[0x4605];
                 state->unk90 = status;
 
-                Struct_141373660_state2* state2 = (Struct_141373660_state2*)a1[0x4605];
+                Struct_141373660_state2* state2 = (Struct_141373660_state2*)self[0x4605];
                 void (*oldDeleter)(void**) = *(void (**)(void**))(&state2->unk88);
                 *(void (**)(void**))(&state2->unk88) = &DeletePurchaseResult;
                 guard.deleter = oldDeleter;
@@ -162,12 +162,12 @@ extern "C" void** sub_141373660(void** a1, void** a2, Struct_141373660_a3* respo
                 guard.ptr = nullptr;
 
                 state2->unk4C8 = 1;
-                void* res = a1[0x4605];
-                a1[0x4605] = nullptr;
-                a2[0] = res;
-                a2[1] = (void*)&bnet_DeleteObject_09e30;
+                void* res = self[0x4605];
+                self[0x4605] = nullptr;
+                out[0] = res;
+                out[1] = (void*)&bnet_DeleteObject_09e30;
             }
         }
     }
-    return a2;
+    return out;
 }

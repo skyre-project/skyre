@@ -65,34 +65,35 @@ extern "C" __int64 GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Ad
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
-extern "C" __int64 sub_140e1f0f0(__int64* object /* src: GUESS (low) */, unsigned char* a2, Struct_140e18470* handle /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140e1f0f0(__int64* object /* src: GUESS (low) */, unsigned char* keyBytes /* src: GUESS (medium) */, Struct_140e18470* handle /* src: GUESS (low) */) {
     __int64 keyValuePair[3];
-    __int64 highHash = a2[2] + 0x1003FLL * a2[3];
+    __int64 highHash = keyBytes[2] + 0x1003FLL * keyBytes[3];
     keyValuePair[1] = (__int64)handle;
-    __int64 secondByte = a2[1];
-    __int64 firstByte = *a2;
-    keyValuePair[0] = (__int64)a2;
+    __int64 secondByte = keyBytes[1];
+    __int64 firstByte = *keyBytes;
+    keyValuePair[0] = (__int64)keyBytes;
     Struct_140e1f0f0_v8* tableData = (Struct_140e1f0f0_v8*)*object;
-    __int64 v9 = firstByte + 0x1003FLL * (secondByte + 0x1003FLL * highHash) - 0x476F700348970FFBLL;
+    __int64 hashValue = firstByte + 0x1003FLL * (secondByte + 0x1003FLL * highHash) - 0x476F700348970FFBLL;
     if (!tableData)
-        return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, v9);
-    __int64 naturalIndex = v9 & tableData->unk08;
+        return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, hashValue);
+    __int64 naturalIndex = hashValue & tableData->unk08;
     __int64 unk00 = naturalIndex;
     __int64 wordIndex = naturalIndex + 4 * naturalIndex + 2;
     bool isEmptySlot = *(__int64*)&((Struct_140e1f0f0_tableData_el_2*)tableData)[wordIndex].unk00 == (__int64)0xFFFFFFFFFFFFFFFELL;
     Struct_140e1f0f0_v14* entry = (Struct_140e1f0f0_v14*)&((Struct_140e1f0f0_tableData_el_2*)tableData)[wordIndex];
     if (isEmptySlot || entry->unk08 != naturalIndex)
-        return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, v9);
-    while (entry->unk08 != naturalIndex || entry->unk10 != *(int*)a2) {
+        return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, hashValue);
+    while (entry->unk08 != naturalIndex || entry->unk10 != *(int*)keyBytes) {
         unk00 = entry->unk00;
         if (entry->unk00 == -1)
-            return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, v9);
+            return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, hashValue);
         entry = (Struct_140e1f0f0_v14*)&((Struct_140e1f0f0_tableData_el_2*)tableData)[(unk00 + 4 * unk00 + 2)];
     }
     if (unk00 < 0)
-        return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, v9);
+        return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, hashValue);
     Struct_140e1f0f0_v15* foundEntry = (Struct_140e1f0f0_v15*)&((Struct_140e1f0f0_tableData_el*)tableData)[unk00];
-    foundEntry->unk20 = *(int*)a2;
+    foundEntry->unk20 = *(int*)keyBytes;
     if (!handle->unk00) {
         __int64 unk08 = (long long)handle->unk08;
         if (unk08)

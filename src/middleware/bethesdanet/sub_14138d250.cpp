@@ -9,10 +9,10 @@ extern "C" char DAT_141b00bb8[];
 
 typedef void* (*alloc_fn_t)(unsigned int);
 
-extern "C" void* sub_14138d250(void** a1) {
+extern "C" void* sub_14138d250(void** source /* src: GUESS (medium) */) {
     void** result = (void**)((alloc_fn_t) * (void**)g_bnet_ModDetails_dtor_pItem)(0x10);
     *result = DAT_141b00b98;
-    result[1] = *a1;
+    result[1] = *source;
     *result = bnet_std_Functional_UnsubscribeSent_vftable;
     return result;
 }

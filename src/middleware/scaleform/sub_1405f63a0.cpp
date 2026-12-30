@@ -64,14 +64,14 @@ __forceinline void release_ctrl(void** a6) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1405f63a0(Struct_1405f63a0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned a4, unsigned a5, Struct_1405f63a0_a6* object /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1405f63a0(Struct_1405f63a0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned startOffset /* src: GUESS (low) */, unsigned byteCount /* src: GUESS (low) */, Struct_1405f63a0_a6* object /* src: GUESS (low) */) {
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         void* callbackStorage[9];
         void* receiver[2];
         callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_std_shared_ptr_void_unsigned_int64_void;
         callbackStorage[1] = (void*)&BNETRequester_OnFileData;
         callbackStorage[7] = callbackStorage;
-        long long result = sub_141257bb0(g_pBSPlatform_BSBethesdaPlatform, a4, a5, object->unk00, callbackStorage);
+        long long result = sub_141257bb0(g_pBSPlatform_BSBethesdaPlatform, startOffset, byteCount, object->unk00, callbackStorage);
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {

@@ -13,7 +13,7 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" void** BSAsyncRequestBase_ctor(void** self);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void sub_1412b71c0();
-extern "C" void* std_function_function_Move(void* a1, void* a2);  // 1412bbe10
+extern "C" void* std_function_function_Move(void* dest, void* source);  // 1412bbe10
 extern "C" void DestroyObject_bd5a0(void*** a);  // 1412bd5a0
 extern "C" void* bnet_Mods_CheckVerifiedCreator(void* req, uint64_t ctx, void* selfPtr, void* cb);  // 1412e9f50
 
@@ -85,16 +85,16 @@ struct RequestFrame {
 
 }  // namespace
 
-extern "C" uint64_t sub_1412b95c0(void* a1, StdFunc* a2) {
-    FuncArgGuard argGuard(a2);
+extern "C" uint64_t sub_1412b95c0(void* owner /* src: GUESS (medium) */, StdFunc* source /* src: GUESS (medium) */) {
+    FuncArgGuard argGuard(source);
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
-        void* selfSlot = a1;
+        void* selfSlot = owner;
         StdFunc tempFunc;
         RequestFrame req;
 
-        std_function_function_Move(&req.f_68, a2);
+        std_function_function_Move(&req.f_68, source);
         req.cb.vftable = &vtbl_141add9a8;
         std_function_function_Move(&tempFunc, &req.f_68);
 

@@ -38,8 +38,8 @@ struct SharedLockGuard {
 };
 }
 
-extern "C" const char* sub_141305670(Struct_141305670_a1* a1) {
-    Struct_141305670_p* p = (Struct_141305670_p*)a1->unk08;
+extern "C" const char* sub_141305670(Struct_141305670_a1* self /* src: GUESS (medium) */) {
+    Struct_141305670_p* p = (Struct_141305670_p*)self->unk08;
     if (p) {
         SharedLockGuard g((char*)&p->unk08);
         return (char*)&p->unk48;

@@ -69,23 +69,23 @@ struct SharedPtr {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1412f5e40(void* a1, long long event /* src: GUESS (medium) */, void* session /* src: GUESS (medium) */, Struct_1412f5e40_a4* a4, void* ticks /* src: GUESS (medium) */, void* a6) {
+extern "C" void* sub_1412f5e40(void* self /* src: GUESS (medium) */, long long event /* src: GUESS (medium) */, void* session /* src: GUESS (medium) */, Struct_1412f5e40_a4* payload /* src: GUESS (medium) */, void* ticks /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     EhGuard g;
     SharedPtr sp;
     char functorCopy[0x6e0];
     char functorTmp[0x6e0];
 
     bnet_User_GetSharedSession_Locked(session, &sp);
-    void* v50 = 0;
+    void* sessionText = 0;
     char* body;
     if (event == 3) {
-        body = a4->unk10;
-        if (a4->unk20 == body) body = (char*)&a4->unk30;
+        body = payload->unk10;
+        if (payload->unk20 == body) body = (char*)&payload->unk30;
     } else {
-        if (sp.obj && bnet_Session_HasText18_Locked(sp.obj)) v50 = bnet_Session_GetText_Locked_08c10(sp.obj);
+        if (sp.obj && bnet_Session_HasText18_Locked(sp.obj)) sessionText = bnet_Session_GetText_Locked_08c10(sp.obj);
         body = (char*)bnet_User_GetText_Locked_051c0(session);
     }
-    bnet_detail_CallbackImpl_1_EventResponse_HttpResponseInfo_ctor(functorTmp, a6);
+    bnet_detail_CallbackImpl_1_EventResponse_HttpResponseInfo_ctor(functorTmp, callback);
 
     void** cb = (void**)g_bnet_ModDetails_dtor_pItem(0x6d8);
     cb[0] = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
@@ -125,10 +125,10 @@ extern "C" void* sub_1412f5e40(void* a1, long long event /* src: GUESS (medium) 
     void* persistentUuid = bnet_User_GetPersistentUuid(session);
     void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
     void* req[2];
-    req[0] = bnet_TelemetryEventsRequest_ctor(mem, event, ticks, persistentUuid, body, v50, a4, cbObj);
+    req[0] = bnet_TelemetryEventsRequest_ctor(mem, event, ticks, persistentUuid, body, sessionText, payload, cbObj);
     req[1] = (void*)bnet_DeleteObject_ede90;
     void* mgr = *(void**)((char*)bnet_GetGlobalContext() + 0x1a70);
-    bnet_Network_StartRequest(mgr, a1, req);
+    bnet_Network_StartRequest(mgr, self, req);
     if (req[1]) ((void (*)(void*))req[1])(req[0]);
     req[0] = 0;
     if (cbObj[1]) ((void (*)(void*))cbObj[1])(cbObj[0]);
@@ -140,5 +140,5 @@ extern "C" void* sub_1412f5e40(void* a1, long long event /* src: GUESS (medium) 
                 (*(void (**)(void*))(*(char**)sp.rep + 8))(sp.rep);
         }
     }
-    return a1;
+    return self;
 }

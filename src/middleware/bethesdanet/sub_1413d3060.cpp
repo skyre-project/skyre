@@ -40,9 +40,9 @@ struct KeyGuard {
 };
 }
 
-extern "C" FnP sub_1413d3060(Struct_1413d3060_a1* request /* src: GUESS (low) */, unsigned long long* a2, unsigned long long* pArg /* src: GUESS (low) */) {
+extern "C" FnP sub_1413d3060(Struct_1413d3060_a1* request /* src: GUESS (low) */, unsigned long long* headerKey /* src: GUESS (medium) */, unsigned long long* pArg /* src: GUESS (low) */) {
     Frame f;
-    FixedString_33_ctor(f.v9, *a2);
+    FixedString_33_ctor(f.v9, *headerKey);
     KeyGuard g = {&f};
     unsigned long long rbx = *pArg;
     f.v10 = 0;

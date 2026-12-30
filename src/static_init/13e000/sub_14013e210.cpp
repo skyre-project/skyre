@@ -53,9 +53,9 @@ static_assert(sizeof(Struct_14013e210_s) == 0x58, "Struct_14013e210_s layout");
 
 extern "C" void std_vector_Tidy_3b090(long long* self);  // 14013b090
 
-extern "C" void* sub_14013e210(void* a1, void* a2) {
-    Struct_14013e210_d* d = (Struct_14013e210_d*)a1;
-    Struct_14013e210_s* s = (Struct_14013e210_s*)a2;
+extern "C" void* sub_14013e210(void* dest /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
+    Struct_14013e210_d* d = (Struct_14013e210_d*)dest;
+    Struct_14013e210_s* s = (Struct_14013e210_s*)source;
     char* s28 = (char*)&s->unk28;
     d->unk00 = s->unk00;
     char* d28 = (char*)&d->unk28;
@@ -87,5 +87,5 @@ extern "C" void* sub_14013e210(void* a1, void* a2) {
     d->unk40 = s->unk40;
     d->unk48 = s->unk48;
     d->unk50 = s->unk50;
-    return a1;
+    return dest;
 }

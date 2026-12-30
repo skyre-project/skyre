@@ -67,7 +67,8 @@ extern "C" unsigned long long bnet_StringLength(void* s);  // 14128eb90
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 
-extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUESS (low) */, long long* a3, SP* callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUESS (low) */, long long* groupName /* src: GUESS (medium) */, SP* callback /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(result, 10, str_ugcmodsV1PartnerVerifiedCreator, 1, 0, 0);
     result->unk00 = bnet_Mods_VerifiedCreatorCheckRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&result->unk21FB8);
@@ -77,8 +78,8 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
     callback->c = 0;
     result->unk23038 = 0;
     bnet_Request_AddAgentHeader_71570((char*)result);
-    void* v15 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)result, wstr_Accept, &v15);
+    void* acceptType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)result, wstr_Accept, &acceptType);
     result->unk00 = DAT_141afa158;
     bnet_Request_AddStandardHeaders(result);
     SP tmp = {0, 0};
@@ -90,7 +91,7 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
     tmp.c = c;
     bnet_Request_AddSessionToken((Client*)result, tmp, 0);
     bnet_Request_AddHeader_d4050(result, str_ApplicationJson);
-    if (bnet_IsNullOrEmpty((char*)*a3)) {
+    if (bnet_IsNullOrEmpty((char*)*groupName)) {
         *(long long*)&result->unk23038 = 0x1000000000001LL;
         Struct_141371210_rbx* rbx = (Struct_141371210_rbx*)result->unk23028;
         if (rbx->unk2B0 == 0) {
@@ -102,7 +103,7 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
     } else {
         JsonWriter_BeginObject((char*)&result->unk21FB8);
         JsonWriter_BeginObject_Named((char*)&result->unk21FB8, str_application);
-        JsonWriter_WriteTextMember(&result->unk21FB8, str_productGroup, (void*)*a3);
+        JsonWriter_WriteTextMember(&result->unk21FB8, str_productGroup, (void*)*groupName);
         JsonWriter_EndObject((Q*)&result->unk21FB8);
         JsonWriter_EndObject((Q*)&result->unk21FB8);
     }

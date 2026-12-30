@@ -59,23 +59,23 @@ extern "C" void sub_140d35810(GFxCharacter* node /* src: GUESS (low) */, GMatrix
     if (parent) {
         sub_140d35810((GFxCharacter*)parent, out);
         char buf[64];
-        void* v5 = GFxCharacter_GetLocalMatrix3D(node, buf);
+        void* localMat = GFxCharacter_GetLocalMatrix3D(node, buf);
         __m128 t0 = _mm_loadu_ps(&out->M_[0][0]);
         __m128 t1 = _mm_loadu_ps(&out->M_[1][0]);
         __m128 t2 = _mm_loadu_ps(&out->M_[2][0]);
         __m128 t3 = _mm_loadu_ps(&out->M_[3][0]);
-        __m128 v10[4];
-        v10[0] = t0;
-        v10[1] = t1;
-        v10[2] = t2;
-        v10[3] = t3;
-        MultiplyMatrix4x4(product, v5, v10);
+        __m128 rowBlock[4];
+        rowBlock[0] = t0;
+        rowBlock[1] = t1;
+        rowBlock[2] = t2;
+        rowBlock[3] = t3;
+        MultiplyMatrix4x4(product, localMat, rowBlock);
     } else {
         char buf[64];
-        Struct_140d35810_v9* v9 = (Struct_140d35810_v9*)GFxCharacter_GetLocalMatrix3D(node, buf);
-        _mm_storeu_ps(&out->M_[0][0], _mm_loadu_ps(&((Struct_140d35810_out_2*)v9)->unk00));
-        _mm_storeu_ps(&out->M_[1][0], _mm_loadu_ps(&v9->unk10));
-        _mm_storeu_ps(&out->M_[2][0], _mm_loadu_ps(&v9->unk20));
-        _mm_storeu_ps(&out->M_[3][0], _mm_loadu_ps(&v9->unk30));
+        Struct_140d35810_v9* localView = (Struct_140d35810_v9*)GFxCharacter_GetLocalMatrix3D(node, buf);
+        _mm_storeu_ps(&out->M_[0][0], _mm_loadu_ps(&((Struct_140d35810_out_2*)localView)->unk00));
+        _mm_storeu_ps(&out->M_[1][0], _mm_loadu_ps(&localView->unk10));
+        _mm_storeu_ps(&out->M_[2][0], _mm_loadu_ps(&localView->unk20));
+        _mm_storeu_ps(&out->M_[3][0], _mm_loadu_ps(&localView->unk30));
     }
 }

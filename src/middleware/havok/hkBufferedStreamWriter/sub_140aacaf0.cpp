@@ -1,19 +1,20 @@
 // name: hkBufferedStreamWriter::isOk  // src: HAVOK_SDK (vtable slot 0x3 of hkBufferedStreamWriter, declared by hkStreamWriter)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140aacaf0: if this->+0x10 is set, call its vfunc[3] into a temp and copy the byte to *out; else *out = (+0x20 != +0x24). Returns out.
 #include "types/hkBufferedStreamWriter.h"
-extern "C" bool* sub_140aacaf0(hkBufferedStreamWriter* a1, bool* a2) {
-    hkStreamWriter* v2 = a1->stream;
-    if (v2) {
+extern "C" bool* sub_140aacaf0(hkBufferedStreamWriter* self /* src: GUESS (high) */, bool* okFlag /* src: GUESS (high) */) {
+    hkStreamWriter* child = self->stream;
+    if (child) {
         bool tmp;
         bool* p = &tmp;
-        char* r = ((char* (*)(void*, bool*))(*(hkStreamWriter_vtbl**)v2)->isOk)(v2, p);
-        *a2 = *r;
-        return a2;
+        char* r = ((char* (*)(void*, bool*))(*(hkStreamWriter_vtbl**)child)->isOk)(child, p);
+        *okFlag = *r;
+        return okFlag;
     } else {
         bool tmp;
         bool* p = &tmp;
-        *p = a1->bufSize != a1->bufCapacity;
-        *a2 = *p;
-        return a2;
+        *p = self->bufSize != self->bufCapacity;
+        *okFlag = *p;
+        return okFlag;
     }
 }

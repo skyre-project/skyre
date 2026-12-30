@@ -973,6 +973,7 @@ char* CombatBehaviorContextMelee::Construct_1408b7a60(CombatInventoryItem* attac
 }
 
 // sub_1408b8390  name: CombatBehaviorContextMelee::CheckAttack  // src: LE_MAP (?CheckAttack@CombatBehaviorContextMelee@@QAE_NABVCombatAttackData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1408b8390: combat target reach, visibility, and pathing check
 bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
     SKD_FN(1408b8390);
@@ -1068,12 +1069,12 @@ bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
     }
 
     Vec3 pos1;
-    float p1x = srcActor->data.location.x;  // src: GUESS (low)
-    pos1.x = p1x;
-    float p1y = srcActor->data.location.y;  // src: GUESS (low)
-    pos1.y = p1y;
-    float p1z = srcActor->data.location.z;  // src: GUESS (low)
-    pos1.z = p1z;
+    float attackerX = srcActor->data.location.x;  // src: GUESS (low)
+    pos1.x = attackerX;
+    float attackerY = srcActor->data.location.y;  // src: GUESS (low)
+    pos1.y = attackerY;
+    float attackerZ = srcActor->data.location.z;  // src: GUESS (low)
+    pos1.z = attackerZ;
 
     if (0.0f > query->unk20) {
         CombatUtilities::CalculateAnticipatedLocation(srcActor, timeScale, &pos1.x);
@@ -1085,9 +1086,9 @@ bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
             float nz = mat[6] * ox + mat[7] * oy + mat[8] * oz;  // src: GUESS (low)
             float ny = mat[3] * ox + mat[4] * oy + mat[5] * oz;  // src: GUESS (low)
             float nx = mat[0] * ox + mat[1] * oy + mat[2] * oz;  // src: GUESS (low)
-            pos1.x = nx + p1x;
-            pos1.y = ny + p1y;
-            pos1.z = nz + p1z;
+            pos1.x = nx + attackerX;
+            pos1.y = ny + attackerY;
+            pos1.z = nz + attackerZ;
 
             float thresh = fCombatAttackMovingAttackDistance;  // src: GUESS (low)
             if (distOrTime > thresh) {

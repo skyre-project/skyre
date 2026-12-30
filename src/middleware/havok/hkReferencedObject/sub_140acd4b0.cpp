@@ -77,7 +77,7 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" char str_1419c0af0[];  // zone-begin name
 extern "C" char DAT_1419c09c0[];  // zone-end name
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(long long base, long long idx, unsigned long long mask);  // 140aa6960
-extern "C" void hkbBehaviorGraph_handleEventInternal(long long param_1, long long* param_2, int* param_3);  // 140acfc70
+extern "C" void hkbBehaviorGraph_handleEventInternal(long long graph, long long* ctx, int* event);  // 140acfc70
 
 extern "C" void sub_140acd4b0(long long behaviorGraph /* src: GUESS (medium) */, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, Struct_140acd4b0_eventQueue* eventQueue /* name src: FO4_PDB */) {
     Struct_140acd4b0_tls* tls = (Struct_140acd4b0_tls*)TlsGetValue(hkMonitorStream_m_instance);

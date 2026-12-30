@@ -10,6 +10,6 @@ struct FlagGuard {
 };
 }
 
-extern "C" void sub_1412592e0(char* a1) {
-    FlagGuard g{a1};
+extern "C" void sub_1412592e0(char* flagOwner /* src: GUESS (medium) */) {
+    FlagGuard g{flagOwner};
 }

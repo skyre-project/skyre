@@ -278,19 +278,19 @@ extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 extern "C" int* hkpWorld_checkConstraintsViolated(char* self);  // 140b5c350
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
-extern "C" void hkpWorldOperationUtil_internalMergeTwoIslands(char* self, char* a2, char* a3);  // 140b5eef0
+extern "C" void hkpWorldOperationUtil_internalMergeTwoIslands(char* self, char* islandA, char* islandB);  // 140b5eef0
 extern "C" void hkAlgorithm_quickSortRecursive_61fa0(void** arr, int lo, int hi, Cmp less);  // 140b61fa0
 extern "C" unsigned long long hkpWorldCallbackUtil_firePostCollideCallback(char* world, char* stepInfo);  // 140b6b7c0
-extern "C" unsigned long long hkpWorldMemoryUtil_tryToRecoverFromMemoryErrors(char* a1);  // 140b7c4a0
+extern "C" unsigned long long hkpWorldMemoryUtil_tryToRecoverFromMemoryErrors(char* world);  // 140b7c4a0
 extern "C" hkpAgentNnEntry* hkpWorldAgentUtil_addAgent(char* collA, char* collB, hkpProcessCollisionInput* input);  // 140b7ed40
 extern "C" void hkpWorldAgentUtil_removeAgentAndItsToiEvents(char* self);  // 140b7eff0
-extern "C" void hkJobQueue_addJob_f9010(char* self, int a2, long long a3, long long a4);  // 140bf9010
+extern "C" void hkJobQueue_addJob_f9010(char* self, int policy, long long a3, long long a4);  // 140bf9010
 extern "C" unsigned int sub_140bf9080(char* a);
-extern "C" void hkJobQueue_setMasterThreadFinishingFlags(void* self, int a2, long long a3, long long a4);  // 140bf9090
+extern "C" void hkJobQueue_setMasterThreadFinishingFlags(void* self, int finishFlags, long long a3, long long a4);  // 140bf9090
 extern "C" void hkpTypedBroadPhaseDispatcher_removeDuplicates(PairArr* added, PairArr* removed);  // 140c03d90
 extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* entry, __int64 input, __int64 output);  // 140c05d80
 extern "C" char* hkAgentNnMachine_FindAgent(char* ownerA, char* ownerB);  // 140c07010
-extern "C" void hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(char* a1, void* a2, void* a3, char* a4);  // 1410dbcb0
+extern "C" void hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(char* sim, void* collisionOut, void* narrowJob, char* critSection);  // 1410dbcb0
 extern "C" void NormalizeAndSortPairArray(void* arr);  // 1410dcfb0
 extern "C" char* sub_1410dd030(char* a, char* b, char* c);
 
@@ -307,29 +307,30 @@ __forceinline void LogTimer(const void* tag) {
 }
 }
 
-extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* a1, char* a2, char* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* self /* src: GUESS (medium) */, char* jobQueue /* src: GUESS (medium) */, char* taskGroup /* src: GUESS (medium) */) {
     LogTimer("TtPhysics");
 
-    hkpWorld_lock((long long)a1->unk18);
+    hkpWorld_lock((long long)self->unk18);
     int status = 0;
     unsigned int savedVal = 0;
 
-    if (a2 && a3) {
-        savedVal = sub_140bf9080(a2);
-        hkJobQueue_addJob_f9010(a2, 1, 0, 0);
-        hkJobQueue_setMasterThreadFinishingFlags(a2, 0xC0002, 0, 0);
-        (*(void(__fastcall**)(char*, char*, int))(*(uint64_t*)a3 + 0x18))(a3, a2, 0x15);
+    if (jobQueue && taskGroup) {
+        savedVal = sub_140bf9080(jobQueue);
+        hkJobQueue_addJob_f9010(jobQueue, 1, 0, 0);
+        hkJobQueue_setMasterThreadFinishingFlags(jobQueue, 0xC0002, 0, 0);
+        (*(void(__fastcall**)(char*, char*, int))(*(uint64_t*)taskGroup + 0x18))(taskGroup, jobQueue, 0x15);
     }
 
-    Struct_1410da8a0* world = (Struct_1410da8a0*)a1->unk18;
-    intptr_t startIdx = a1->unk11C;
+    Struct_1410da8a0* world = (Struct_1410da8a0*)self->unk18;
+    intptr_t startIdx = self->unk11C;
     int count = world->unk48 - (int)startIdx;
     if (count > 1) {
         hkAlgorithm_quickSortRecursive_61fa0((void**)(&((unsigned long long*)world->unk40)[startIdx]), 0, count - 1, sub_1410dd030);
     }
 
-    for (int i = a1->unk11C; i < a1->unk18->unk48; ++i) {
-        Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)a1->unk18;
+    for (int i = self->unk11C; i < self->unk18->unk48; ++i) {
+        Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)self->unk18;
         Struct_1410da8a0_elem* elem = (Struct_1410da8a0_elem*)((char**)w->unk40)[i];
         elem->unk2C = i;
     }
@@ -337,7 +338,7 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* a1, char* a2, char* a3) {
     EmptyFunction_58ae0();
 
     float invDt = 0.0f;
-    if (a1->unkE8 + a1->unkB0 != 0) {
+    if (self->unkE8 + self->unkB0 != 0) {
         {
             Struct_1410da8a0_tls* tls = (Struct_1410da8a0_tls*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_1410da8a0_cur* cur = (Struct_1410da8a0_cur*)tls->unk08;
@@ -350,8 +351,8 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* a1, char* a2, char* a3) {
             }
         }
 
-        PairArr* removed = (PairArr*)&a1->unkE0;
-        PairArr* added = (PairArr*)&a1->unkA8;
+        PairArr* removed = (PairArr*)&self->unkE0;
+        PairArr* added = (PairArr*)&self->unkA8;
         hkpTypedBroadPhaseDispatcher_removeDuplicates(added, removed);
 
         LogTimer("StsortPairs");
@@ -368,23 +369,23 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* a1, char* a2, char* a3) {
         cbuf.f3090 = 0;
         cbuf.island = 0;
 
-        if (a1->unkB0 > 0) {
+        if (self->unkB0 > 0) {
             int64_t offset = 0;
             do {
                 char* arrBase = *(char**)added;
-                Struct_1410da8a0_p0* p0 = (Struct_1410da8a0_p0*)*(char**)(arrBase + offset);
-                Struct_1410da8a0_e0* e0 = (Struct_1410da8a0_e0*)((char*)p0 + p0->unk05);
-                Struct_1410da8a0_p0* p1 = (Struct_1410da8a0_p0*)((Struct_1410da8a0_arrBase*)((char*)arrBase + offset))->unk08;
-                Struct_1410da8a0_e1* e1 = (Struct_1410da8a0_e1*)((char*)p1 + p1->unk05);
+                Struct_1410da8a0_p0* pairA = (Struct_1410da8a0_p0*)*(char**)(arrBase + offset);
+                Struct_1410da8a0_e0* e0 = (Struct_1410da8a0_e0*)((char*)pairA + pairA->unk05);
+                Struct_1410da8a0_p0* pairB = (Struct_1410da8a0_p0*)((Struct_1410da8a0_arrBase*)((char*)arrBase + offset))->unk08;
+                Struct_1410da8a0_e1* e1 = (Struct_1410da8a0_e1*)((char*)pairB + pairB->unk05);
                 intptr_t off0 = e0->unk20;
                 intptr_t off1 = e1->unk20;
                 char* isl0 = ((Struct_1410da8a0_e0_b*)((char*)e0 + off0))->unk130;
                 char* isl1 = ((Struct_1410da8a0_e1_b*)((char*)e1 + off1))->unk130;
                 if (isl0 != isl1) {
-                    hkpWorldOperationUtil_internalMergeTwoIslands((char*)a1->unk18, isl0, isl1);
+                    hkpWorldOperationUtil_internalMergeTwoIslands((char*)self->unk18, isl0, isl1);
                     isl0 = ((Struct_1410da8a0_e0_b*)((char*)e0 + off0))->unk130;
                 }
-                Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)a1->unk18;
+                Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)self->unk18;
                 cbuf.island = (int64_t)isl0;
                 hkpProcessCollisionInput* disp = (hkpProcessCollisionInput*)w->unkC8;
                 char* dispTable = (char*)(void*)disp->dispatcher;
@@ -396,9 +397,9 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* a1, char* a2, char* a3) {
                     __m128* agent = (__m128*)hkpWorldAgentUtil_addAgent((char*)e0, (char*)e1, disp);
                     if (agent) {
                         int64_t agType = ((Struct_1410da8a0_agent*)agent)->unk10;
-                        uint64_t arg2 = ((Struct_1410da8a0_agent*)agent)->unk18;
-                        uint64_t arg3 = ((Struct_1410da8a0_agent*)agent)->unk20;
-                        Struct_1410da8a0_disp2* disp2 = a1->unk18->unkC8;
+                        uint64_t streamLead = ((Struct_1410da8a0_agent*)agent)->unk18;
+                        uint64_t streamTail = ((Struct_1410da8a0_agent*)agent)->unk20;
+                        Struct_1410da8a0_disp2* disp2 = self->unk18->unkC8;
                         Struct_1410da8a0_entry* entry = (Struct_1410da8a0_entry*)&((Struct_1410da8a0_unk2750_el*)((disp2->unk00)->unk2750))[agType];
                         disp2->unk70 = entry;
                         disp2->unk28 = entry->unk10;
@@ -409,49 +410,49 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* a1, char* a2, char* a3) {
                         if (cbuf.ptr != cbuf.buf) {
                             uint64_t streamObj = ((Struct_1410da8a0_agent*)agent)->unk08;
                             (*(void(__fastcall**)(uint64_t, uint64_t, uint64_t, char*, CollideBuf*))(*(uint64_t*)streamObj + 0x30))(
-                                streamObj, arg2, arg3, (char*)disp2, &cbuf);
+                                streamObj, streamLead, streamTail, (char*)disp2, &cbuf);
                         }
                         if (*(float*)&cbuf.minToi != maxFloat) {
-                            hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)a1, &cbuf, agent, (char*)&a1->unk140);
+                            hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock((char*)self, &cbuf, agent, (char*)&self->unk140);
                         }
-                        added = (PairArr*)&a1->unkA8;
+                        added = (PairArr*)&self->unkA8;
                     }
                 }
                 if (hkOutOfMemoryState == 1)
                     break;
                 ++idx;
                 offset += 0x10;
-            } while (idx < a1->unkB0);
-            removed = (PairArr*)&a1->unkE0;
+            } while (idx < self->unkB0);
+            removed = (PairArr*)&self->unkE0;
         }
 
         ((Struct_1410da8a0_added*)added)->unk08 = 0;
         LogTimer("StremoveAgt");
 
         int remIdx = 0;
-        if (a1->unkE8 > 0) {
+        if (self->unkE8 > 0) {
             int64_t offset = 0;
             do {
                 char* arrBase = *(char**)removed;
-                Struct_1410da8a0_p0* p0 = (Struct_1410da8a0_p0*)*(char**)(arrBase + offset);
-                Struct_1410da8a0_p0* p1 = (Struct_1410da8a0_p0*)((Struct_1410da8a0_arrBase*)((char*)arrBase + offset))->unk08;
-                char* ag = hkAgentNnMachine_FindAgent((char*)p0 + p0->unk05, (char*)p1 + p1->unk05);
+                Struct_1410da8a0_p0* pairA = (Struct_1410da8a0_p0*)*(char**)(arrBase + offset);
+                Struct_1410da8a0_p0* pairB = (Struct_1410da8a0_p0*)((Struct_1410da8a0_arrBase*)((char*)arrBase + offset))->unk08;
+                char* ag = hkAgentNnMachine_FindAgent((char*)pairA + pairA->unk05, (char*)pairB + pairB->unk05);
                 if (ag) {
                     hkpWorldAgentUtil_removeAgentAndItsToiEvents(ag);
                 }
                 ++remIdx;
                 offset += 0x10;
-            } while (remIdx < a1->unkE8);
+            } while (remIdx < self->unkE8);
         }
 
         ((Struct_1410da8a0_added*)removed)->unk08 = 0;
         LogTimer("lt");
     }
 
-    a1->unkA0 = 0;
-    hkpWorld_checkConstraintsViolated((char*)a1->unk18);
-    Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)a1->unk18;
-    a1->unk28 = a1->unk28 + a1->unk2C;
+    self->unkA0 = 0;
+    hkpWorld_checkConstraintsViolated((char*)self->unk18);
+    Struct_1410da8a0_w* w = (Struct_1410da8a0_w*)self->unk18;
+    self->unk28 = self->unk28 + self->unk2C;
     if (--(w->unkF8) == 0 && !w->unk100) {
         if (w->unkF0)
             hkpWorld_executePendingOperations((char*)w);
@@ -461,49 +462,49 @@ extern "C" __int64 sub_1410da8a0(Struct_1410da8a0_a1* a1, char* a2, char* a3) {
 
     if (hkOutOfMemoryState == 1) {
         status = 2;
-        a1->unk28 = a1->unk28 - a1->unk2C;
-        hkpWorld_unlock((char*)a1->unk18);
+        self->unk28 = self->unk28 - self->unk2C;
+        hkpWorld_unlock((char*)self->unk18);
         LogTimer(str_Et);
     } else {
-        if (a1->unk18->unk230) {
+        if (self->unk18->unk230) {
             LogTimer("TtPostCollideCB");
             StepInfo step;
-            float cur = a1->unk28;
+            float cur = self->unk28;
             step.endTime = cur;
-            float start = cur - a1->unk2C;
+            float start = cur - self->unk2C;
             float dt = cur - start;
             step.startTime = start;
             step.deltaTime = dt;
             if (dt != 0.0f)
                 invDt = 1.0f / dt;
             step.invDeltaTime = invDt;
-            hkpWorldCallbackUtil_firePostCollideCallback((char*)a1->unk18, (char*)&step);
+            hkpWorldCallbackUtil_firePostCollideCallback((char*)self->unk18, (char*)&step);
             LogTimer(str_Et);
         }
         EmptyFunction_58ae0();
         LogTimer(str_Et);
-        Struct_1410da8a0_w2* w2 = (Struct_1410da8a0_w2*)a1->unk18;
+        Struct_1410da8a0_w2* w2 = (Struct_1410da8a0_w2*)self->unk18;
         if (w2->unk168)
-            a1->unk128 = a2;
+            self->unk128 = jobQueue;
         hkpWorld_unlock((char*)w2);
-        (*(void(__fastcall**)(char*))(a1->unk00 + 0x30))((char*)a1);
-        a1->unk128 = 0;
+        (*(void(__fastcall**)(char*))(self->unk00 + 0x30))((char*)self);
+        self->unk128 = 0;
         if (hkOutOfMemoryState == 1)
             status = 3;
     }
 
-    if (a3) {
+    if (taskGroup) {
         LogTimer("TtWaitForWorkerThreads");
-        hkJobQueue_addJob_f9010(a2, 0, 0, 0);
-        hkJobQueue_setMasterThreadFinishingFlags(a2, savedVal, 0, 0);
-        (*(void(__fastcall**)(char*))(*(uint64_t*)a3 + 0x20))(a3);
+        hkJobQueue_addJob_f9010(jobQueue, 0, 0, 0);
+        hkJobQueue_setMasterThreadFinishingFlags(jobQueue, savedVal, 0, 0);
+        (*(void(__fastcall**)(char*))(*(uint64_t*)taskGroup + 0x20))(taskGroup);
         LogTimer(str_Et);
     }
 
-    a1->unk38 = status;
-    if (status && hkpWorld_GetMemoryWatchDog((char*)a1->unk18)) {
-        hkpWorldMemoryUtil_tryToRecoverFromMemoryErrors((char*)a1->unk18);
+    self->unk38 = status;
+    if (status && hkpWorld_GetMemoryWatchDog((char*)self->unk18)) {
+        hkpWorldMemoryUtil_tryToRecoverFromMemoryErrors((char*)self->unk18);
     }
 
-    return (unsigned int)a1->unk38;
+    return (unsigned int)self->unk38;
 }

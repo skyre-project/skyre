@@ -25,16 +25,17 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* crt_memset(void* d, int c, size_t n);  // 1415a97f8
 extern "C" void bnet_Catalog_Bundle_ctor(void* self);  // 1412a1310
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413a1550() {
-    Struct_1413a1550_v0* v0 = (Struct_1413a1550_v0*)g_bnet_ModDetails_dtor_pItem(0x5660);
-    crt_memset(v0, 0, 0x5660);
-    bnet_Catalog_Bundle_ctor(v0);
-    v0->unk5618 = 0;
-    v0->unk5620 = 0;
-    v0->unk5628 = 0;
-    v0->unk5630 = 0;
-    v0->unk5638 = 0;
+    Struct_1413a1550_v0* catalogBundle = (Struct_1413a1550_v0*)g_bnet_ModDetails_dtor_pItem(0x5660);
+    crt_memset(catalogBundle, 0, 0x5660);
+    bnet_Catalog_Bundle_ctor(catalogBundle);
+    catalogBundle->unk5618 = 0;
+    catalogBundle->unk5620 = 0;
+    catalogBundle->unk5628 = 0;
+    catalogBundle->unk5630 = 0;
+    catalogBundle->unk5638 = 0;
     _ReadWriteBarrier();
-    v0->unk5620 = v0->unk5618;
-    return v0;
+    catalogBundle->unk5620 = catalogBundle->unk5618;
+    return catalogBundle;
 }

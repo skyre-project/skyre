@@ -92,7 +92,7 @@ struct Context40 {
 };
 }  // namespace
 
-extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* startClass);  // 140ab1720
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
 extern "C" void hkbUtils_collectNodesLeafFirst(long long node, long long graph, int flags, long long nodeInfos, long long context);  // 140aef720
 extern "C" void hkbBehaviorLinkingUtils_compileExpressionConditions(void* context, long long* transitions);  // 140b2d810
@@ -102,17 +102,18 @@ extern "C" char DAT_14325dfb0[];
 extern "C" char DAT_143260380[];
 extern "C" void* DAT_143260f70;
 
-extern "C" void sub_140b2cca0(Struct_140b2cca0_a1* graph /* src: GUESS (medium) */, char a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140b2cca0(Struct_140b2cca0_a1* graph /* src: GUESS (medium) */, char restrictFlag /* src: GUESS (low) */) {
     hkArray90 arr;
     Context40 ctx;
-    char v21;
-    char v22;
+    char stateOut;
+    char superOut;
 
     arr.data = 0;
     arr.size = 0;
     arr.capacityAndFlags = 0x80000000;
 
-    int flags = a2 ? 0 : 4;
+    int flags = restrictFlag ? 0 : 4;
     void* ptr80 = graph->unk80;
     ((void (*)(void*, void*, int, void*, long long))hkbUtils_collectNodesLeafFirst)(ptr80, graph, flags, &arr, 0);
     hkbContext_ctor(ctx.base, 0, 0, 0, 0);
@@ -125,15 +126,15 @@ extern "C" void sub_140b2cca0(Struct_140b2cca0_a1* graph /* src: GUESS (medium) 
             Struct_140b2cca0_obj* obj = (Struct_140b2cca0_obj*)((Struct_140b2cca0_data*)((char*)arr.data + offset))->unk50;
             void* mgr = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
             char* key = (*(char* (**)(void*, char*))(*(char**)mgr + 0x20))(mgr, (char*)obj);
-            if (*hkClass_isSuperClass(DAT_14325dfb0, &v22, key)) {
+            if (*hkClass_isSuperClass(DAT_14325dfb0, &superOut, key)) {
                 (*(void (**)(char*, char*))(obj->unk00)->unk58)((char*)obj, ctx.base);
-            } else if (*hkClass_isSuperClass(hkbStateMachineClass, &v21, key)) {
+            } else if (*hkClass_isSuperClass(hkbStateMachineClass, &stateOut, key)) {
                 int64_t subCount = obj->unk98;
                 for (int64_t i = 0; i < subCount; ++i) {
                     Struct_140b2cca0_elem* elem = (Struct_140b2cca0_elem*)((char**)obj->unk90)[i];
-                    Struct_140b2cca0_p50* p50 = elem->unk50;
-                    if (p50) {
-                        hkbBehaviorLinkingUtils_compileExpressionConditions(ctx.base, &p50->unk10);
+                    Struct_140b2cca0_p50* condData = elem->unk50;
+                    if (condData) {
+                        hkbBehaviorLinkingUtils_compileExpressionConditions(ctx.base, &condData->unk10);
                     }
                 }
                 Struct_140b2cca0_pA0* pA0 = obj->unkA0;

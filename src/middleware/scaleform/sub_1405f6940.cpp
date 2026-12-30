@@ -48,14 +48,14 @@ struct CsLock {
 };
 }  // namespace
 
-extern "C" bool sub_1405f6940(Struct_1405f6940_a1* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, const char* a3) {
+extern "C" bool sub_1405f6940(Struct_1405f6940_a1* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, const char* requestNameText /* src: GUESS (medium) */) {
     Struct_1405f6940_sub* sub = (Struct_1405f6940_sub*)&self->unk08;
     TempHolder tmp;
     bool res;
     {
         CsLock lock((LPCRITICAL_SECTION)&self->unk18);
         --sub->unk38;
-        res = BNETRequestList_CancelRequest(key, a3, (long long*)sub, &tmp.tag, &sub->unk08) != 0;
+        res = BNETRequestList_CancelRequest(key, requestNameText, (long long*)sub, &tmp.tag, &sub->unk08) != 0;
     }
     return res;
 }

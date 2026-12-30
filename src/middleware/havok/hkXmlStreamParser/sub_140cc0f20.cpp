@@ -16,6 +16,7 @@ inline void* emit(char* s, const void* str) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_140cc0f20(hkXmlStreamParser* self, hkOstream* out /* name src: FO4_PDB */) {
     for (;;) {
         int result = hkXmlStreamParser_advance_c0c70((char*)self);
@@ -35,10 +36,10 @@ extern "C" int sub_140cc0f20(hkXmlStreamParser* self, hkOstream* out /* name src
             break;
         case 3: {
             union {
-                long long v8;
+                long long blockBuf;
                 char v8_room[0x10];
             };  // stackobj: retail no stack arg in that slot; sub_140cc0d30 touches 0x10 through it
-            char* r = hkXmlStreamParser_getBlockName((char*)self, (char*)&v8);
+            char* r = hkXmlStreamParser_getBlockName((char*)self, (char*)&blockBuf);
             char* closingStream = (char*)emit((char*)out, "</");
             char* namedStream = write_hkOstream_hkSubString_const(closingStream, r);
             emit(namedStream, ">\n");
@@ -46,8 +47,8 @@ extern "C" int sub_140cc0f20(hkXmlStreamParser* self, hkOstream* out /* name src
         }
         case 4:
         case 5: {
-            long long v9[3];
-            char* r = hkXmlStreamParser_getLexeme((char*)self, (char*)v9);
+            long long lexemeBuf[3];
+            char* r = hkXmlStreamParser_getLexeme((char*)self, (char*)lexemeBuf);
             write_hkOstream_hkSubString_const((char*)out, r);
             break;
         }

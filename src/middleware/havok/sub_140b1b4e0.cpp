@@ -68,10 +68,11 @@ struct hkbIntVariableSequencedData {
 }
 
 struct Opaque_140b1b4e0_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b1b4e0(
     hkbIntVariableSequencedData* self,
     void* a2,
-    void*** a3,
+    void*** targetRef /* src: GUESS (medium) */,
     float time,
     int a5,
     Opaque_140b1b4e0_a6* from /* src: GUESS (medium) */,
@@ -108,12 +109,12 @@ extern "C" void sub_140b1b4e0(
         }
     }
 
-    Struct_140b1b4e0_p0* p0 = (Struct_140b1b4e0_p0*)(*a3);
-    Struct_140b1b4e0_p58* p58 = (Struct_140b1b4e0_p58*)*(char**)&p0->unk58;
-    void* map = *(void**)&p58->unkC8;
+    Struct_140b1b4e0_p0* targetRoot = (Struct_140b1b4e0_p0*)(*targetRef);
+    Struct_140b1b4e0_p58* targetCtx = (Struct_140b1b4e0_p58*)*(char**)&targetRoot->unk58;
+    void* map = *(void**)&targetCtx->unkC8;
     int32_t wordIdx = hkbSymbolIdMap_translateId(from, map, self->variableIndex);
     if (wordIdx != -1) {
-        Struct_140b1b4e0_p0_2* p0_2 = (Struct_140b1b4e0_p0_2*)(*a3);
+        Struct_140b1b4e0_p0_2* p0_2 = (Struct_140b1b4e0_p0_2*)(*targetRef);
         Struct_140b1b4e0_p58_2* p58_2 = (Struct_140b1b4e0_p58_2*)*(char**)&p0_2->unk58;
         Struct_140b1b4e0_pd8* pd8 = (Struct_140b1b4e0_pd8*)*(char**)&p58_2->unkD8;
         int32_t* values = *(int32_t**)&pd8->unk10;

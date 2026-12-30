@@ -12,16 +12,16 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" void* sub_140b5cd50(hkpWorldLinearCaster* a1, char a2) {
-    *(void**)a1 = hkpBroadPhaseCastCollector_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+extern "C" void* sub_140b5cd50(hkpWorldLinearCaster* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    *(void**)self = hkpBroadPhaseCastCollector_vftable;
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = tv->heap;
-            obj->blockFree(a1, 0xC0);
-            return a1;
+            obj->blockFree(self, 0xC0);
+            return self;
         }
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0xC0);
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0xC0);
     }
-    return a1;
+    return self;
 }

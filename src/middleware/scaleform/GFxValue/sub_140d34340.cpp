@@ -89,24 +89,24 @@ __forceinline const void* GetProjMatrix(void* obj) {
 
 }  // namespace
 
-extern "C" void sub_140d34340(void* a1, float* a2, const __m128* a3) {
+extern "C" void sub_140d34340(void* character /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */, const __m128* inMatrix /* src: GUESS (medium) */) {
     Mat4 mat;
-    if (a3) {
-        mat.r[0] = _mm_loadu_ps((const float*)&a3[0]);
-        mat.r[1] = _mm_loadu_ps((const float*)&a3[1]);
-        mat.r[2] = _mm_loadu_ps((const float*)&a3[2]);
-        mat.r[3] = _mm_loadu_ps((const float*)&a3[3]);
+    if (inMatrix) {
+        mat.r[0] = _mm_loadu_ps((const float*)&inMatrix[0]);
+        mat.r[1] = _mm_loadu_ps((const float*)&inMatrix[1]);
+        mat.r[2] = _mm_loadu_ps((const float*)&inMatrix[2]);
+        mat.r[3] = _mm_loadu_ps((const float*)&inMatrix[3]);
     } else {
-        GFxCharacter_GetWorldMatrix3D(a1, &mat);
+        GFxCharacter_GetWorldMatrix3D(character, &mat);
     }
 
-    const void* vmat = GetViewMatrix(a1);
+    const void* vmat = GetViewMatrix(character);
     {
         Mat4 tmp(mat);
         MultiplyMatrix4x4(&mat, &tmp, vmat);
     }
 
-    const void* pmat = GetProjMatrix(a1);
+    const void* pmat = GetProjMatrix(character);
     {
         Mat4 tmp(mat);
         MultiplyMatrix4x4(&mat, &tmp, pmat);
@@ -123,26 +123,26 @@ extern "C" void sub_140d34340(void* a1, float* a2, const __m128* a3) {
     vp.f30 = 0;
     vp.f28 = 1.0f;
 
-    void* state1 = (*(void* (**)(void*))(*(char**)a1 + 0xa8))(a1);
+    void* state1 = (*(void* (**)(void*))(*(char**)character + 0xa8))(character);
     (*(void (**)(void*, ViewportDesc*))(*(char**)state1 + 0xd0))(state1, &vp);
 
     RectF rect;
-    void* state2 = (*(void* (**)(void*))(*(char**)a1 + 0xa8))(a1);
+    void* state2 = (*(void* (**)(void*))(*(char**)character + 0xa8))(character);
     (*(void (**)(void*, RectF*))(*(char**)state2 + 0xf8))(state2, &rect);
 
-    (*(void (**)(void*, float*, Mat4*, bool))(*(char**)a1 + 0x70))(a1, a2, &mat, true);
+    (*(void (**)(void*, float*, Mat4*, bool))(*(char**)character + 0x70))(character, outPoint, &mat, true);
 
     float rx0 = rect.x0;
     float ry0 = rect.y0;
     float dx = rect.x1 - rx0;
     float dy = rect.y1 - ry0;
 
-    a2[0] = (a2[0] + 1.0f) * dx * 0.5f + rx0;
-    a2[2] = (a2[2] + 1.0f) * dx * 0.5f + rx0;
-    a2[1] = (1.0f - a2[1]) * dy * 0.5f + ry0;
-    a2[4] = (a2[4] + 1.0f) * dx * 0.5f + rx0;
-    a2[3] = (1.0f - a2[3]) * dy * 0.5f + ry0;
-    a2[5] = (1.0f - a2[5]) * dy * 0.5f + ry0;
-    a2[6] = (a2[6] + 1.0f) * dx * 0.5f + rx0;
-    a2[7] = (1.0f - a2[7]) * dy * 0.5f + ry0;
+    outPoint[0] = (outPoint[0] + 1.0f) * dx * 0.5f + rx0;
+    outPoint[2] = (outPoint[2] + 1.0f) * dx * 0.5f + rx0;
+    outPoint[1] = (1.0f - outPoint[1]) * dy * 0.5f + ry0;
+    outPoint[4] = (outPoint[4] + 1.0f) * dx * 0.5f + rx0;
+    outPoint[3] = (1.0f - outPoint[3]) * dy * 0.5f + ry0;
+    outPoint[5] = (1.0f - outPoint[5]) * dy * 0.5f + ry0;
+    outPoint[6] = (outPoint[6] + 1.0f) * dx * 0.5f + rx0;
+    outPoint[7] = (1.0f - outPoint[7]) * dy * 0.5f + ry0;
 }

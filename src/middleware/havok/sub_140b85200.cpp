@@ -81,8 +81,9 @@ extern "C" void hkpVelocityAccumulator_SetRotationAt40(char* a, void* b);  // 14
 extern "C" char DAT_14183dd50[];  // vec 1.0
 extern "C" char DAT_141b5be28[];  // 1.0f
 
-extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char** arr /* src: GUESS (low) */, int numMotions /* src: GUESS (medium) */, int motionOffset /* src: GUESS (medium) */, char* a5) {
-    for (int i = numMotions - 1; i >= 0; --i, ++arr, a5 += 0x80) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char** arr /* src: GUESS (low) */, int numMotions /* src: GUESS (medium) */, int motionOffset /* src: GUESS (medium) */, char* outPtr /* src: GUESS (low) */) {
+    for (int i = numMotions - 1; i >= 0; --i, ++arr, outPtr += 0x80) {
         Struct_140b85200_v13* motion = (Struct_140b85200_v13*)(arr[0] + motionOffset);
         switch (sub_140b86b20((char*)((Struct_140b85200_v13_2*)motion)->unk10)) {
         case 0u:
@@ -90,14 +91,14 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
         case 6u: {
             float dt = stepInfo[2];
             float f1 = hkMath_Max2(0.0f, (*(const float*)kFloat_1_copy10) - dt * hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->unkC4));
-            __m128 v54 = _mm_shuffle_ps(_mm_set_ss(f1), _mm_set_ss(f1), 0);
-            _mm_storeu_ps((float*)&motion->unkE0, _mm_mul_ps(v54, *(__m128*)motion->unkE0));
+            __m128 fadeVec = _mm_shuffle_ps(_mm_set_ss(f1), _mm_set_ss(f1), 0);
+            _mm_storeu_ps((float*)&motion->unkE0, _mm_mul_ps(fadeVec, *(__m128*)motion->unkE0));
 
             float f2 = hkMath_Max2(0.0f, (*(const float*)kFloat_1_copy10) - dt * hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->unkC6));
             __m128 shuffled = _mm_shuffle_ps(_mm_set_ss(f2), _mm_set_ss(f2), 0);
             _mm_storeu_ps((float*)&motion->unkF0, _mm_mul_ps(shuffled, *(__m128*)motion->unkF0));
 
-            char* out = a5;
+            char* out = outPtr;
             sub_140b86b10(out, 0);
             sub_140b86b00(out + 1, 0);
 
@@ -167,22 +168,22 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
             break;
         }
         case 7u:
-            sub_140b86b10(a5, 2);
+            sub_140b86b10(outPtr, 2);
             goto label_common_2_7;
         case 2u:
-            sub_140b86b10(a5, 0);
+            sub_140b86b10(outPtr, 0);
         label_common_2_7: {
-            sub_140b86b00(a5 + 1, 0);
+            sub_140b86b00(outPtr + 1, 0);
             float dt = stepInfo[2];
             float f1 = hkMath_Max2(0.0f, (*(const float*)kFloat_1_copy10) - dt * hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->unkC4));
-            __m128 v89 = _mm_shuffle_ps(_mm_set_ss(f1), _mm_set_ss(f1), 0);
-            _mm_storeu_ps((float*)&motion->unkE0, _mm_mul_ps(v89, *(__m128*)motion->unkE0));
+            __m128 fadeVecB = _mm_shuffle_ps(_mm_set_ss(f1), _mm_set_ss(f1), 0);
+            _mm_storeu_ps((float*)&motion->unkE0, _mm_mul_ps(fadeVecB, *(__m128*)motion->unkE0));
 
             float f2 = hkMath_Max2(0.0f, (*(const float*)kFloat_1_copy10) - dt * hkHalf_ToFloat((char*)((Struct_140b85200_v13_2*)motion)->unkC6));
             __m128 shuffled = _mm_shuffle_ps(_mm_set_ss(f2), _mm_set_ss(f2), 0);
             _mm_storeu_ps((float*)&motion->unkF0, _mm_mul_ps(shuffled, *(__m128*)motion->unkF0));
 
-            Struct_140b85200_out* out = (Struct_140b85200_out*)a5;
+            Struct_140b85200_out* out = (Struct_140b85200_out*)outPtr;
             _mm_storeu_ps(&((Struct_140b85200_out_2*)out)->unk30, _mm_loadu_ps(&((Struct_140b85200_v13_2*)motion)->unkD0));
 
             char* b0 = (char*)((Struct_140b85200_v13_2*)motion)->unk20;
@@ -210,7 +211,7 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
             break;
         }
         case 5u: {
-            char* out = a5;
+            char* out = outPtr;
             sub_140b86b00(out + 1, 0);
             sub_140b86b10(out, 1);
             ((Struct_140b85200_out*)out)->unk08 = 0.0f;
@@ -224,7 +225,7 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
             break;
         }
         case 4u: {
-            char* out = a5;
+            char* out = outPtr;
             sub_140b86b10(out, 1);
             sub_140b86b00(out + 1, 0);
             _mm_storeu_ps((float*)&((hkpVelocityAccumulator*)out)->invMasses, _mm_setzero_ps());
@@ -241,5 +242,5 @@ extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char**
             break;
         }
     }
-    return a5;
+    return outPtr;
 }

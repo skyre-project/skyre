@@ -36,10 +36,11 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_1412f33a0(void* a1, void* a2, Struct_1412f33a0_a3* destEnd /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412f33a0(void* sourceBegin /* src: GUESS (medium) */, void* sourceEnd /* src: GUESS (medium) */, Struct_1412f33a0_a3* destEnd /* src: GUESS (medium) */) {
     char* cur = (char*)destEnd;
-    if (a2 != a1) {
-        Struct_1412f33a0_src* src = (Struct_1412f33a0_src*)((char*)a2 - 0x28);
+    if (sourceEnd != sourceBegin) {
+        Struct_1412f33a0_src* src = (Struct_1412f33a0_src*)((char*)sourceEnd - 0x28);
         char* dst = (char*)&destEnd->unk30;
         do {
             dst -= 0x58;
@@ -51,16 +52,16 @@ extern "C" void* sub_1412f33a0(void* a1, void* a2, Struct_1412f33a0_a3* destEnd 
             *(unsigned long long*)(dst - 0x10) = *(unsigned long long*)((char*)src - 0x10);
             *(unsigned long long*)(dst - 0x8) = *(unsigned long long*)((char*)src - 0x8);
             *(unsigned int*)dst = *(unsigned int*)src;
-            const char* v7 = str_Empty_19;
+            const char* text = str_Empty_19;
             if (src->unk08)
-                v7 = (const char*)src->unk08;
-            BSString_Set_0d710((BSStr*)(dst + 0x8), v7, 0);
+                text = (const char*)src->unk08;
+            BSString_Set_0d710((BSStr*)(dst + 0x8), text, 0);
             const char* chars = str_Empty_19;
             if (src->unk18)
                 chars = (const char*)src->unk18;
             BSString_Set_0d710((BSStr*)(dst + 0x18), chars, 0);
             --src;
-        } while ((char*)((Struct_1412f33a0_src_2*)src)->unk28 != (char*)a1);
+        } while ((char*)((Struct_1412f33a0_src_2*)src)->unk28 != (char*)sourceBegin);
     }
     return cur;
 }

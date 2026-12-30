@@ -66,7 +66,7 @@ struct CallCtx {
 };
 }
 
-extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* a2, hkpCdBody* a3, SpecificItemCollector* a4) {
+extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* rayIn /* src: GUESS (medium) */, hkpCdBody* cdBody /* src: GUESS (medium) */, SpecificItemCollector* collector /* src: GUESS (medium) */) {
     Struct_140b40690_tls* tls = (Struct_140b40690_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b40690_cur* cur = (Struct_140b40690_cur*)tls->unk08;
     if ((char*)cur < (char*)tls->unk18) {
@@ -80,7 +80,7 @@ extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* a2, hkpC
     CallCtx ctx;
     char outBool;
 
-    if ((void*)a2->rayShapeCollectionFilter == nullptr) {
+    if ((void*)rayIn->rayShapeCollectionFilter == nullptr) {
         if (self->childInfo.size > 0) {
             unsigned int mask = 1;
             __int64 offset = 0;
@@ -93,12 +93,12 @@ extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* a2, hkpC
                 }
                 if (testVal != 0) {
                     void* elem = *(void**)(offset + (char*)self->childInfo.data);
-                    void* f10 = a3->motion;
-                    ctx.a3 = a3;
+                    void* f10 = cdBody->motion;
+                    ctx.a3 = cdBody;
                     ctx.field10 = f10;
                     ctx.obj = elem;
                     ctx.idx = i;
-                    (*(void(__fastcall**)(void*, char*, CallCtx*, void*))(*(char**)elem + 0x48))(elem, (char*)a2, &ctx, (void*)a4);
+                    (*(void(__fastcall**)(void*, char*, CallCtx*, void*))(*(char**)elem + 0x48))(elem, (char*)rayIn, &ctx, (void*)collector);
                 }
                 ++i;
                 mask = _rotl(mask, 1);
@@ -111,17 +111,17 @@ extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* a2, hkpC
             __int64 offset = 0;
             do {
                 if (i >= 0x100 || (((unsigned int*)&self->enabledChildren[0])[((unsigned __int64)i >> 5)] & mask) != 0) {
-                    hkpRayShapeCollectionFilter* filter = a2->rayShapeCollectionFilter;
+                    hkpRayShapeCollectionFilter* filter = rayIn->rayShapeCollectionFilter;
                     char* res = ((char* (*)(void*, char*, char*, char*, char*, unsigned int))(*(hkpRayShapeCollectionFilter_vtbl**)filter)->isCollisionEnabled)(
-                        filter, &outBool, (char*)a2, (char*)self, (char*)((Struct_140b40690_self*)self)->unk20, i);
+                        filter, &outBool, (char*)rayIn, (char*)self, (char*)((Struct_140b40690_self*)self)->unk20, i);
                     if (*res != 0) {
                         void* elem = *(void**)(offset + (char*)self->childInfo.data);
-                        void* f10 = a3->motion;
-                        ctx.a3 = a3;
+                        void* f10 = cdBody->motion;
+                        ctx.a3 = cdBody;
                         ctx.field10 = f10;
                         ctx.obj = elem;
                         ctx.idx = i;
-                        (*(void(__fastcall**)(void*, char*, CallCtx*, void*))(*(char**)elem + 0x48))(elem, (char*)a2, &ctx, (void*)a4);
+                        (*(void(__fastcall**)(void*, char*, CallCtx*, void*))(*(char**)elem + 0x48))(elem, (char*)rayIn, &ctx, (void*)collector);
                     }
                 }
                 ++i;

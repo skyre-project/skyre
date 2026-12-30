@@ -4,19 +4,19 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420bce08[];
-extern "C" long long sub_140bdcaa0(clib::hkArray* a1) {
+extern "C" long long sub_140bdcaa0(clib::hkArray* array /* src: GUESS (high) */) {
     long long result;
-    a1->size = 0;
-    int v = a1->capacityAndFlags;
+    array->size = 0;
+    int v = array->capacityAndFlags;
     try {
         if (v < 0) {
-            a1->data = 0;
-            a1->capacityAndFlags = 0x80000000;
+            array->data = 0;
+            array->capacityAndFlags = 0x80000000;
         } else {
             unsigned n = (unsigned)v & 0x3fffffffu;
-            result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->data, n << 4);
-            a1->data = 0;
-            a1->capacityAndFlags = 0x80000000;
+            result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, array->data, n << 4);
+            array->data = 0;
+            array->capacityAndFlags = 0x80000000;
         }
     } catch (...) {
         throw;

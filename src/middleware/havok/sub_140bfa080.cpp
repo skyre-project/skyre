@@ -24,8 +24,9 @@ static_assert(sizeof(Struct_140bfa080_self) == 0x20, "Struct_140bfa080_self layo
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140bfa080(Struct_140bfa080_self* a1) {
-    Struct_140bfa080_self* self = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140bfa080(Struct_140bfa080_self* cacheSet /* src: GUESS (medium) */) {
+    Struct_140bfa080_self* self = cacheSet;
     char* data = (char*)self->threadIdsSharingCaches;
     int i = self->unk18 - 1;
     long long idx = i;
@@ -46,13 +47,13 @@ extern "C" void sub_140bfa080(Struct_140bfa080_self* a1) {
             --idx;
         } while (idx >= 0);
     }
-    int v7 = self->unk1C;
+    int capacityAndFlags = self->unk1C;
     self->unk18 = 0;
-    if (v7 >= 0) {
+    if (capacityAndFlags >= 0) {
         void** vt = *(void***)hkContainerHeapAllocator_s_alloc;
         ((void (*)(void*, void*, unsigned))vt[4])(
             hkContainerHeapAllocator_s_alloc, self->threadIdsSharingCaches,
-            (v7 & 0x3fffffff) << 4);
+            (capacityAndFlags & 0x3fffffff) << 4);
     }
     self->threadIdsSharingCaches = 0;
     self->unk1C = 0x80000000;

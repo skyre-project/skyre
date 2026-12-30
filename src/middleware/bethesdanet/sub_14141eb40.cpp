@@ -7,7 +7,7 @@
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" void FixedString_2047_Append(long long* p1, long long from, unsigned long long size);  // 1412716a0
+extern "C" void FixedString_2047_Append(long long* target, long long from, unsigned long long size);  // 1412716a0
 extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int cat);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int cat, int level);  // 14128c360
@@ -74,9 +74,9 @@ __forceinline int get_log_level(unsigned int cat) {
 
 extern "C" void sub_14141eb40(
     void* a1,
-    uint16_t a2,
-    uint16_t a3,
-    uint64_t a4,
+    uint16_t system /* src: GUESS (medium) */,
+    uint16_t message /* src: GUESS (medium) */,
+    uint64_t contextId /* src: GUESS (medium) */,
     const PayloadView* body /* src: GUESS (low) */) {
     (void)a1;
     const char* payloadPtr = body->data;
@@ -124,14 +124,14 @@ extern "C" void sub_14141eb40(
     }
 
     bool suppressed = bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1);
-    if (a4 == 0xFFFFFFFFFFFFFFFFULL) {
+    if (contextId == 0xFFFFFFFFFFFFFFFFULL) {
         if (!suppressed) {
             if (bnet_Logger_IsStarted() && get_log_level(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
                 bnet_Log_BDK_Network_f8170(
                     (void*)1,
                     "Notification WebSocket - Sending notification to system %u message %u with payload %.*s",
-                    (unsigned int)a2,
-                    (unsigned int)a3,
+                    (unsigned int)system,
+                    (unsigned int)message,
                     (unsigned int)body->len,
                     payloadPtr);
             }
@@ -139,21 +139,21 @@ extern "C" void sub_14141eb40(
                 bnet_ReportLog_bdk_network_f81e0(
                     (void*)1,
                     "Notification WebSocket - Sending notification to system %u message %u with payload %.*s",
-                    (unsigned int)a2,
-                    (unsigned int)a3,
+                    (unsigned int)system,
+                    (unsigned int)message,
                     (unsigned int)body->len,
                     payloadPtr);
             }
         }
-    } else if (a4 <= 0x200000ULL) {
+    } else if (contextId <= 0x200000ULL) {
         if (!suppressed) {
             if (bnet_Logger_IsStarted() && get_log_level(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
                 bnet_Log_BDK_Network_f8170(
                     (void*)1,
                     "Notification WebSocket - Sending notification to system %u message %u context id %u with payload %.*s",
-                    (unsigned int)a2,
-                    (unsigned int)a3,
-                    (unsigned int)a4,
+                    (unsigned int)system,
+                    (unsigned int)message,
+                    (unsigned int)contextId,
                     (unsigned int)body->len,
                     payloadPtr);
             }
@@ -161,9 +161,9 @@ extern "C" void sub_14141eb40(
                 bnet_ReportLog_bdk_network_f81e0(
                     (void*)1,
                     "Notification WebSocket - Sending notification to system %u message %u context id %u with payload %.*s",
-                    (unsigned int)a2,
-                    (unsigned int)a3,
-                    (unsigned int)a4,
+                    (unsigned int)system,
+                    (unsigned int)message,
+                    (unsigned int)contextId,
                     (unsigned int)body->len,
                     payloadPtr);
             }
@@ -174,9 +174,9 @@ extern "C" void sub_14141eb40(
                 bnet_Log_BDK_Network_f8170(
                     (void*)1,
                     "Notification WebSocket - Sending notification to system %u message %u context id 0x%X with payload %.*s",
-                    (unsigned int)a2,
-                    (unsigned int)a3,
-                    (unsigned int)a4,
+                    (unsigned int)system,
+                    (unsigned int)message,
+                    (unsigned int)contextId,
                     (unsigned int)body->len,
                     payloadPtr);
             }
@@ -184,9 +184,9 @@ extern "C" void sub_14141eb40(
                 bnet_ReportLog_bdk_network_f81e0(
                     (void*)1,
                     "Notification WebSocket - Sending notification to system %u message %u context id 0x%X with payload %.*s",
-                    (unsigned int)a2,
-                    (unsigned int)a3,
-                    (unsigned int)a4,
+                    (unsigned int)system,
+                    (unsigned int)message,
+                    (unsigned int)contextId,
                     (unsigned int)body->len,
                     payloadPtr);
             }

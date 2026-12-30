@@ -148,10 +148,10 @@ struct ArrData {
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" float hkMath_Atan2Approximation(float y, float x);  // 140aabb90
 extern "C" unsigned long long hkbCharacterSetup_GetCharacterPropertyIdMap(char* a);  // 140b00070
-extern "C" float hkbCompiledExpressionSet_getVariableAsFloat(char** a1, char* variableValueSet, long long from, long long toIdMap, int a5);  // 140b21b70
+extern "C" float hkbCompiledExpressionSet_getVariableAsFloat(char** varTable, char* variableValueSet, long long from, long long toIdMap, int varIdx);  // 140b21b70
 extern "C" float SafeACos(float a0);  // 140b21cb0
 extern "C" float SafeArcSin(float a0);  // 140b21ce0
 extern "C" float crt_powf(float base, float exponent);  // 1415a98ca
@@ -163,15 +163,15 @@ extern "C" void** DAT_1420bce08;
 extern "C" char DAT_1419e5308[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (low) */, Struct_140b206b0_a2* a2, int a3, float* outVal /* src: GUESS (low) */) {
+extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (low) */, Struct_140b206b0_a2* context /* src: GUESS (medium) */, int exprIdx /* src: GUESS (medium) */, float* outVal /* src: GUESS (low) */) {
     int endIdx = exprData->rpn.size;
     if (!endIdx)
         return false;
 
     int* offsets = (int*)exprData->expressionToRpnIndex.data;
-    int64_t curIdx = offsets[a3];
-    if (a3 + 1 < (signed char)exprData->numExpressions)
-        endIdx = offsets[a3 + 1];
+    int64_t curIdx = offsets[exprIdx];
+    if (exprIdx + 1 < (signed char)exprData->numExpressions)
+        endIdx = offsets[exprIdx + 1];
 
     ArrData stack;
     stack.data = nullptr;
@@ -206,129 +206,129 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
                 float res = 0.0f;
                 char arity = DAT_1419e5308[op];
                 if (arity == 5) {
-                    float v5 = buf[sz - 1];
+                    float rangeHi = buf[sz - 1];
                     stack.size = sz - 1;
-                    float v4 = buf[sz - 2];
+                    float rangeLo = buf[sz - 2];
                     stack.size = sz - 2;
-                    float v3 = buf[sz - 3];
+                    float weight = buf[sz - 3];
                     stack.size = sz - 3;
                     int idx2 = sz - 4;
                     sz -= 5;
-                    float v2 = buf[idx2];
+                    float rhs = buf[idx2];
                     stack.size = idx2;
-                    float v1 = buf[sz];
+                    float lhs = buf[sz];
                     stack.size = sz;
                     if (op == 0x2A) {
-                        float base = v1;
-                        float diff = fabsf(v1 - v2);
-                        if (diff > (v5 - v4) - diff) {
-                            if (v2 < v1) {
-                                base = v2;
-                                v2 = v1;
-                                v3 = 1.0f - v3;
+                        float base = lhs;
+                        float diff = fabsf(lhs - rhs);
+                        if (diff > (rangeHi - rangeLo) - diff) {
+                            if (rhs < lhs) {
+                                base = rhs;
+                                rhs = lhs;
+                                weight = 1.0f - weight;
                             }
-                            res = base - (((v5 - v2) + (base - v4)) * v3);
-                            if (res < v4)
-                                res = v5 - (v4 - res);
+                            res = base - (((rangeHi - rhs) + (base - rangeLo)) * weight);
+                            if (res < rangeLo)
+                                res = rangeHi - (rangeLo - res);
                         } else {
-                            res = ((v2 - v1) * v3) + v1;
+                            res = ((rhs - lhs) * weight) + lhs;
                         }
                     }
                 } else if (arity == 3) {
-                    float v3 = buf[sz - 1];
+                    float weight = buf[sz - 1];
                     stack.size = sz - 1;
                     int idx2 = sz - 2;
                     sz -= 3;
-                    float v2 = buf[idx2];
+                    float rhs = buf[idx2];
                     stack.size = idx2;
-                    float v1 = buf[sz];
+                    float lhs = buf[sz];
                     stack.size = sz;
                     switch (op) {
                     case 0x1F:
-                        if (v1 < v2)
-                            res = v2;
+                        if (lhs < rhs)
+                            res = rhs;
                         else
-                            res = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(v1), _mm_set_ss(v3)));
+                            res = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(lhs), _mm_set_ss(weight)));
                         break;
                     case 0x29:
-                        res = ((v2 - v1) * v3) + v1;
+                        res = ((rhs - lhs) * weight) + lhs;
                         break;
                     case 0x2B:
-                        res = (v1 != 0.0f) ? v2 : v3;
+                        res = (lhs != 0.0f) ? rhs : weight;
                         break;
                     }
                 } else if (arity == 2) {
                     int idx2 = sz - 1;
                     sz -= 2;
-                    float v2 = buf[idx2];
+                    float rhs = buf[idx2];
                     stack.size = idx2;
-                    float v1 = buf[sz];
+                    float lhs = buf[sz];
                     stack.size = sz;
                     switch ((uint8_t)op) {
                     case 0x0E:
-                        res = v1 * v2;
+                        res = lhs * rhs;
                         break;
                     case 0x0F:
-                        res = v1 / v2;
+                        res = lhs / rhs;
                         break;
                     case 0x10:
-                        res = v1 + v2;
+                        res = lhs + rhs;
                         break;
                     case 0x11:
-                        res = v1 - v2;
+                        res = lhs - rhs;
                         break;
                     case 0x12:
-                        res = v1 != 0.0f || v2 != 0.0f;
+                        res = lhs != 0.0f || rhs != 0.0f;
                         break;
                     case 0x13:
-                        res = v1 != 0.0f && v2 != 0.0f;
+                        res = lhs != 0.0f && rhs != 0.0f;
                         break;
                     case 0x14:
-                        res = v1 == v2;
+                        res = lhs == rhs;
                         break;
                     case 0x15:
-                        res = v1 != v2;
+                        res = lhs != rhs;
                         break;
                     case 0x16:
-                        res = v2 > v1;
+                        res = rhs > lhs;
                         break;
                     case 0x17:
-                        res = v1 > v2;
+                        res = lhs > rhs;
                         break;
                     case 0x18:
-                        res = v2 >= v1;
+                        res = rhs >= lhs;
                         break;
                     case 0x19:
-                        res = v1 >= v2;
+                        res = lhs >= rhs;
                         break;
                     case 0x1A:
-                        res = crt_powf(v1, v2);
+                        res = crt_powf(lhs, rhs);
                         break;
                     case 0x1B:
-                        res = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(v1), _mm_set_ss(v2)));
+                        res = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(lhs), _mm_set_ss(rhs)));
                         break;
                     case 0x1C:
-                        res = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(v1), _mm_set_ss(v2)));
+                        res = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(lhs), _mm_set_ss(rhs)));
                         break;
                     case 0x1D: {
-                        Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((Struct_140b206b0_unk00*)a2->unk00)->unk58))->unk78;
+                        Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((Struct_140b206b0_unk00*)context->unk00)->unk58))->unk78;
                         int seed = 0x19660D * rng->unk04 + 0x3C6EF35F;
                         rng->unk04 = seed;
-                        res = ((float)seed * 2.3283064e-10f) * (v2 - v1) + v1;
+                        res = ((float)seed * 2.3283064e-10f) * (rhs - lhs) + lhs;
                         buf = stack.data;
                         sz = stack.size;
                         break;
                     }
                     case 0x1E:
-                        res = hkMath_Atan2Approximation(v1, v2);
+                        res = hkMath_Atan2Approximation(lhs, rhs);
                         buf = stack.data;
                         sz = stack.size;
                         break;
                     case 0x20:
-                        res = (int)v1 % (int)v2;
+                        res = (int)lhs % (int)rhs;
                         break;
                     case 0x27:
-                        res = hkMath_Atan2Approximation(v1, v2) * 57.29578f;
+                        res = hkMath_Atan2Approximation(lhs, rhs) * 57.29578f;
                         buf = stack.data;
                         sz = stack.size;
                         break;
@@ -337,79 +337,79 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
                     }
                 } else if (DAT_1419e5308[op] == 1) {
                     --sz;
-                    float v1 = buf[sz];
+                    float lhs = buf[sz];
                     stack.size = sz;
                     switch ((uint8_t)op) {
                     case 0x02:
-                        res = v1 == 0.0f;
+                        res = lhs == 0.0f;
                         break;
                     case 0x03:
-                        res = -v1;
+                        res = -lhs;
                         break;
                     case 0x04:
-                        res = v1;
+                        res = lhs;
                         break;
                     case 0x05:
-                        res = crt_sinf(v1);
+                        res = crt_sinf(lhs);
                         break;
                     case 0x06:
-                        res = crt_cosf(v1);
+                        res = crt_cosf(lhs);
                         break;
                     case 0x07:
-                        res = SafeArcSin(v1);
+                        res = SafeArcSin(lhs);
                         break;
                     case 0x08:
-                        res = SafeACos(v1);
+                        res = SafeACos(lhs);
                         break;
                     case 0x09:
-                        res = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v1)));
+                        res = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lhs)));
                         break;
                     case 0x0A:
-                        res = fabsf(v1);
+                        res = fabsf(lhs);
                         break;
                     case 0x0B: {
-                        res = v1;
-                        int iv = v1;
-                        if (iv != (int)0x80000000 && (float)iv != v1) {
-                            __m128 x = _mm_set_ss(v1);
+                        res = lhs;
+                        int iv = lhs;
+                        if (iv != (int)0x80000000 && (float)iv != lhs) {
+                            __m128 x = _mm_set_ss(lhs);
                             res = iv + ((_mm_movemask_ps(_mm_unpacklo_ps(x, x)) & 1) ^ 1);
                         }
                         break;
                     }
                     case 0x0C: {
-                        res = v1;
-                        int iv = v1;
-                        if (iv != (int)0x80000000 && (float)iv != v1) {
-                            __m128 x = _mm_set_ss(v1);
+                        res = lhs;
+                        int iv = lhs;
+                        if (iv != (int)0x80000000 && (float)iv != lhs) {
+                            __m128 x = _mm_set_ss(lhs);
                             res = iv - (_mm_movemask_ps(_mm_unpacklo_ps(x, x)) & 1);
                         }
                         break;
                     }
                     case 0x0D:
-                        res = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v1)));
+                        res = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lhs)));
                         break;
                     case 0x21:
-                        res = v1 * 0.017453292f;
+                        res = lhs * 0.017453292f;
                         break;
                     case 0x22:
-                        res = v1 * 57.29578f;
+                        res = lhs * 57.29578f;
                         break;
                     case 0x23:
-                        res = crt_cosf(v1 * 0.017453292f);
+                        res = crt_cosf(lhs * 0.017453292f);
                         break;
                     case 0x24:
-                        res = crt_sinf(v1 * 0.017453292f);
+                        res = crt_sinf(lhs * 0.017453292f);
                         break;
                     case 0x25:
-                        res = SafeACos(v1) * 57.29578f;
+                        res = SafeACos(lhs) * 57.29578f;
                         break;
                     case 0x26:
-                        res = SafeArcSin(v1) * 57.29578f;
+                        res = SafeArcSin(lhs) * 57.29578f;
                         break;
                     case 0x28:
-                        if (v1 == 0.0f)
+                        if (lhs == 0.0f)
                             res = 0.0f;
-                        else if (v1 < 0.0f)
+                        else if (lhs < 0.0f)
                             res = -1.0f;
                         else
                             res = 1.0f;
@@ -418,7 +418,7 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
                         break;
                     }
                 } else if (op == 1) {
-                    Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((Struct_140b206b0_unk00*)a2->unk00)->unk58))->unk78;
+                    Struct_140b206b0_rng* rng = (Struct_140b206b0_rng*)((Struct_140b206b0_unk58*)(((Struct_140b206b0_unk00*)context->unk00)->unk58))->unk78;
                     int seed = 0x19660D * rng->unk04 + 0x3C6EF35F;
                     rng->unk04 = seed;
                     res = (float)seed * 2.3283064e-10f;
@@ -445,14 +445,14 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
             } else if (type == 3) {
                 float res = -1.0f;
                 if (tokenVal != -1.0f) {
-                    Struct_140b206b0_p0* p0 = (Struct_140b206b0_p0*)a2->unk00;
-                    Struct_140b206b0_p1* p1 = a2->unk08;
-                    Struct_140b206b0_p58* p58 = (Struct_140b206b0_p58*)p0->unk58;
+                    Struct_140b206b0_p0* charData = (Struct_140b206b0_p0*)context->unk00;
+                    Struct_140b206b0_p1* instance = context->unk08;
+                    Struct_140b206b0_p58* varCtx = (Struct_140b206b0_p58*)charData->unk58;
                     res = hkbCompiledExpressionSet_getVariableAsFloat(
-                        (char**)(p1->unk88 + 0x20),
-                        (char*)p58->unkD8,
-                        p1->unkC8,
-                        p58->unkC8,
+                        (char**)(instance->unk88 + 0x20),
+                        (char*)varCtx->unkD8,
+                        instance->unkC8,
+                        varCtx->unkC8,
                         tokenVal);
                     buf = stack.data;
                     sz = stack.size;
@@ -468,15 +468,15 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (
             } else if (type == 7) {
                 float res = -1.0f;
                 if (tokenVal != -1.0f) {
-                    Struct_140b206b0_p0* p0 = (Struct_140b206b0_p0*)a2->unk00;
-                    Struct_140b206b0_p1* p1 = a2->unk08;
+                    Struct_140b206b0_p0* charData = (Struct_140b206b0_p0*)context->unk00;
+                    Struct_140b206b0_p1* instance = context->unk08;
                     int idx = tokenVal;
-                    Struct_140b206b0_p50* p50 = p0->unk50;
-                    long long v46 = p1->unkD0;
-                    Struct_140b206b0_v47* v47 = (Struct_140b206b0_v47*)p1->unk88;
-                    char* variableValueSet = p50->unk40->unk80;
-                    unsigned long long toIdMap = hkbCharacterSetup_GetCharacterPropertyIdMap((char*)p50);
-                    res = hkbCompiledExpressionSet_getVariableAsFloat((char**)&v47->unk30, variableValueSet, v46, toIdMap, idx);
+                    Struct_140b206b0_p50* propSet = charData->unk50;
+                    long long varBase = instance->unkD0;
+                    Struct_140b206b0_v47* varSet = (Struct_140b206b0_v47*)instance->unk88;
+                    char* variableValueSet = propSet->unk40->unk80;
+                    unsigned long long toIdMap = hkbCharacterSetup_GetCharacterPropertyIdMap((char*)propSet);
+                    res = hkbCompiledExpressionSet_getVariableAsFloat((char**)&varSet->unk30, variableValueSet, varBase, toIdMap, idx);
                     buf = stack.data;
                     sz = stack.size;
                 }

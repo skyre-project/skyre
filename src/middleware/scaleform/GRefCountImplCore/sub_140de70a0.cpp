@@ -80,12 +80,12 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(LPCRITICAL_SECTION);
 
 // Constructor-style init of a 0x100-byte table object: sets vtables, zeroes fields, fills 63 slots.
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140de70a0(Struct_140de70a0_self* a1) {
-    Struct_140de70a0_self* self = a1;
+extern "C" void* sub_140de70a0(Struct_140de70a0_self* viewStatsTable /* src: GUESS (low) */) {
+    Struct_140de70a0_self* self = viewStatsTable;
     unsigned long long foundSlot[9];
-    int v11;
-    unsigned long long v12;
-    void* v13;
+    int slotNumber;
+    unsigned long long nextKeyValue;
+    void* copyHandle;
     unsigned int functionId;
     unsigned long long nextKey;
 
@@ -118,25 +118,25 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* a1) {
     nextKey = 0x100000000ULL;
     do {
         void* nativeFunctionName = GFxAmpViewStats_GetNativeFunctionName(functionId);
-        v12 = nextKey;
+        nextKeyValue = nextKey;
         char* str = (char*)nativeFunctionName;
-        sub_140de9ca0(&self->unk18, foundSlot, &v12);
+        sub_140de9ca0(&self->unk18, foundSlot, &nextKeyValue);
         if (!foundSlot[0] || !*(unsigned long long*)foundSlot[0] ||
             (long long)foundSlot[1] > ((Struct_140de70a0_foundSlot*)(*(unsigned long long*)foundSlot[0]))->unk08) {
-            v11 = 2;
-            unsigned long long* v6 =
-                (unsigned long long*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x30, &v11);
-            Struct_140de70a0_v7* copy = (Struct_140de70a0_v7*)v6;
-            if (v6) {
-                v6[1] = 0;
-                v6[2] = 0;
-                v6[3] = 0;
-                v6[4] = 0;
-                v6[5] = 0;
-                *v6 = (unsigned long long)GRefCountImplCore_vftable;
-                *((int*)v6 + 2) = 1;
-                *v6 = (unsigned long long)DAT_141a3b328;
-                GStringLH_ctor_fd1b0(v6 + 2);
+            slotNumber = 2;
+            unsigned long long* allocCopy =
+                (unsigned long long*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x30, &slotNumber);
+            Struct_140de70a0_v7* copy = (Struct_140de70a0_v7*)allocCopy;
+            if (allocCopy) {
+                allocCopy[1] = 0;
+                allocCopy[2] = 0;
+                allocCopy[3] = 0;
+                allocCopy[4] = 0;
+                allocCopy[5] = 0;
+                *allocCopy = (unsigned long long)GRefCountImplCore_vftable;
+                *((int*)allocCopy + 2) = 1;
+                *allocCopy = (unsigned long long)DAT_141a3b328;
+                GStringLH_ctor_fd1b0(allocCopy + 2);
             } else {
                 copy = 0;
             }
@@ -145,10 +145,10 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* a1) {
             copy->unk20 = 0;
             copy->unk28 = 0;
             copy->unk2C = 2;
-            v13 = copy;
-            sub_140deb6d0(&self->unk18, &v12, &v13);
-            if (v13)
-                RefCountImpl_Release(v13);
+            copyHandle = copy;
+            sub_140deb6d0(&self->unk18, &nextKeyValue, &copyHandle);
+            if (copyHandle)
+                RefCountImpl_Release(copyHandle);
         }
         ++functionId;
         ++nextKey;
@@ -158,5 +158,5 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* a1) {
     self->unk98 = unk98;
     g_uiNextAmpViewStatsId = unk98 + 1;
     LeaveCriticalSection((LPCRITICAL_SECTION)&self->unk70);
-    return a1;
+    return viewStatsTable;
 }

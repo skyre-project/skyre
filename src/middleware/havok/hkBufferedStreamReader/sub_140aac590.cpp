@@ -3,8 +3,8 @@
 #include "types/hkStreamReader.h"
 #include "types/hkBufferedStreamReader.h"
 #include "skd_ints.h"
-extern "C" long long sub_140aac590(hkBufferedStreamReader* self, s64 a2) {
+extern "C" long long sub_140aac590(hkBufferedStreamReader* self, s64 result /* src: GUESS (medium) */) {
     hkStreamReader* obj = self->stream;
     obj->seekTellSupported();
-    return a2;
+    return result;
 }

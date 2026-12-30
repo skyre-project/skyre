@@ -7,11 +7,11 @@ extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void*, void*, long long
 extern "C" void hkJobQueue_releaseWaitingThreads(hkJobQueue*, void*);  // 140bf9e60
 extern "C" void hkJobQueue_unlockQueue();  // 140bf9f80
 
-extern "C" void sub_140bf9010(hkJobQueue* self, int a2, long long a3, long long a4) {
+extern "C" void sub_140bf9010(hkJobQueue* self, int policy /* src: GUESS (medium) */, long long a3, long long a4) {
     char buf[0x2b0];
     hkJobQueue__DynamicData* r = hkJobQueue_lockQueue(self, buf, a3, a4);
-    ((hkJobQueue__DynamicData*)((void*)self->data))->waitPolicy = a2;
-    if (!a2)
+    ((hkJobQueue__DynamicData*)((void*)self->data))->waitPolicy = policy;
+    if (!policy)
         hkJobQueue_releaseWaitingThreads(self, r);
     // retail: mov rdx,rsi; mov rcx,rdi; jmp sub_140bf9f80 (LeaveCriticalSection thunk on the queue) -- ours called it
     // with whatever rcx the sub_140bf9e60 call left

@@ -46,11 +46,12 @@ struct VecGuard {
 };
 }
 
-extern "C" unsigned char sub_140a6efd0(void* a1, char* a2) {
-    unsigned char v3 = 0;
-    if (Json_Value_isNull(a2)) return v3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char sub_140a6efd0(void* catalog /* src: GUESS (medium) */, char* jsonObj /* src: GUESS (medium) */) {
+    unsigned char anyAdded = 0;
+    if (Json_Value_isNull(jsonObj)) return anyAdded;
     VecGuard g;
-    Json_Value_getMemberNames(a2, &g);
+    Json_Value_getMemberNames(jsonObj, &g);
     unsigned int i = 0;
     if ((u64)(g.e - g.b) >> 5) {
         do {
@@ -76,11 +77,11 @@ extern "C" unsigned char sub_140a6efd0(void* a1, char* a2) {
             tmp.size = n;
             const char* cstr = cap >= 0x10 ? tmp.p : (const char*)&tmp;
             if (n != 0xE || memcmp(cstr, "ContentCatalog", 0xE)) {
-                void* v14 = Json_Value_at_String(a2, g.b + off);
-                if (ContentCatalog_AddEntryFromJson(a1, (void*)cstr, v14)) v3 = 1;
+                void* entryVal = Json_Value_at_String(jsonObj, g.b + off);
+                if (ContentCatalog_AddEntryFromJson(catalog, (void*)cstr, entryVal)) anyAdded = 1;
             }
             ++i;
         } while (i < (u64)(g.e - g.b) >> 5);
     }
-    return v3;
+    return anyAdded;
 }

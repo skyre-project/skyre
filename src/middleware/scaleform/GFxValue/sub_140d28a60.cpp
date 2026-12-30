@@ -99,15 +99,15 @@ __forceinline bool IsObjectOrFunc(const char* v) {
 
 }  // namespace
 
-extern "C" void sub_140d28a60(void** a1) {
+extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
     SlotRef elemRef;
     SlotRef targetRef;
     char tmpVal[32];
     char topVal[32];
 
-    GASValue_ctor_0b700(topVal, ((Struct_140d28a60_a1*)(*a1))->unk10);
+    GASValue_ctor_0b700(topVal, ((Struct_140d28a60_a1*)(*ctxRef))->unk10);
 
-    Struct_140d28a60_vm* ctx = (Struct_140d28a60_vm*)(*a1);
+    Struct_140d28a60_vm* ctx = (Struct_140d28a60_vm*)(*ctxRef);
     uintptr_t sp = (uintptr_t)ctx->unk10;
     Val* countVal = (Val*)(sp - 0x20);
     if (sp <= (uintptr_t)ctx->unk18) {
@@ -115,7 +115,7 @@ extern "C" void sub_140d28a60(void** a1) {
     }
     unsigned int count = GASValue_ToInt32(countVal, (char*)ctx);
 
-    Struct_140d28a60_vm* vm = (Struct_140d28a60_vm*)(*a1);
+    Struct_140d28a60_vm* vm = (Struct_140d28a60_vm*)(*ctxRef);
     uintptr_t curSp = (uintptr_t)vm->unk10;
     if (curSp - 0x40 >= (uintptr_t)vm->unk18) {
         GASValue_dtor((char*)curSp);
@@ -136,22 +136,22 @@ extern "C" void sub_140d28a60(void** a1) {
 
     unsigned char topType = topVal[0];
     if (topType == 8 || topType == 0xB) {
-        GASValue_ToFunction(topVal, (long long*)&targetRef, (char*)*a1);
+        GASValue_ToFunction(topVal, (long long*)&targetRef, (char*)*ctxRef);
         if (targetRef.p0 != nullptr) {
-            Struct_140d28a60_c* c = (Struct_140d28a60_c*)*a1;
+            Struct_140d28a60_c* c = (Struct_140d28a60_c*)*ctxRef;
             tmpVal[0] = 0;
             char* obj = targetRef.p0 + 0x20;
             char* env = (char*)&c->unkF0;
             char* strArg = *(char**)env + 0x278;
             typedef unsigned char(__fastcall * VCall58)(char*, char*, char*, char*);
             if ((*(VCall58*)(*(char**)obj + 0x58))(obj, env, strArg, tmpVal)) {
-                long long created = GASValue_ToObject(tmpVal, (long long*)*a1);
+                long long created = GASValue_ToObject(tmpVal, (long long*)*ctxRef);
                 if (created != 0) {
                     char* arrObj = (char*)(created + 0x20);
                     typedef void(__fastcall * VCall88)(char*, char*, unsigned int, char*);
-                    (*(VCall88*)(*(char**)arrObj + 0x88))(arrObj, (char*)*a1 + 0xF0, count, nullptr);
+                    (*(VCall88*)(*(char**)arrObj + 0x88))(arrObj, (char*)*ctxRef + 0xF0, count, nullptr);
                     for (unsigned int i = 0; (int)i < (int)count; ++i) {
-                        Struct_140d28a60_vm* curVm = (Struct_140d28a60_vm*)(*a1);
+                        Struct_140d28a60_vm* curVm = (Struct_140d28a60_vm*)(*ctxRef);
                         char* itemVal = nullptr;
                         unsigned int depth =
                             (((intptr_t)curVm->unk10 - (intptr_t)curVm->unk18) >> 5) +
@@ -164,7 +164,7 @@ extern "C" void sub_140d28a60(void** a1) {
                         if (IsObjectOrFunc(itemVal)) {
                             GASValue_ToFunction(itemVal, (long long*)&elemRef, (char*)curVm);
                             if (elemRef.p0 != nullptr) {
-                                (*(VCall88*)(*(char**)arrObj + 0x88))(arrObj, (char*)*a1 + 0xF0, i, elemRef.p0);
+                                (*(VCall88*)(*(char**)arrObj + 0x88))(arrObj, (char*)*ctxRef + 0xF0, i, elemRef.p0);
                             }
                             ReleaseSlotRef(elemRef);
                         }
@@ -176,7 +176,7 @@ extern "C" void sub_140d28a60(void** a1) {
         ReleaseSlotRef(targetRef);
     }
 
-    Struct_140d28a60_vm* vmEnd = (Struct_140d28a60_vm*)(*a1);
+    Struct_140d28a60_vm* vmEnd = (Struct_140d28a60_vm*)(*ctxRef);
     for (; count != 0; --count) {
         GASValue_dtor((char*)vmEnd->unk10);
         *(uintptr_t*)&vmEnd->unk10 -= 0x20;

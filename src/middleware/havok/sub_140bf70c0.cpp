@@ -23,13 +23,13 @@ static_assert(sizeof(Struct_140bf70c0_self) == 0x18, "Struct_140bf70c0_self layo
 }
 extern "C" void hkVectorN_setSizeAndZeroLast(void* p, int n);  // 140c46d10
 
-extern "C" long long sub_140bf70c0(Struct_140bf70c0_self* a1, int a2, Struct_140bf70c0_a3* a3) {
-    Struct_140bf70c0_self* self = a1;
-    if (self->unk14 != a3->unk08)
-        hkVectorN_setSizeAndZeroLast(a3, self->unk14);
+extern "C" long long sub_140bf70c0(Struct_140bf70c0_self* matrix /* src: GUESS (medium) */, int column /* src: GUESS (medium) */, Struct_140bf70c0_a3* dest /* src: GUESS (medium) */) {
+    Struct_140bf70c0_self* self = matrix;
+    if (self->unk14 != dest->unk08)
+        hkVectorN_setSizeAndZeroLast(dest, self->unk14);
     int i = 0;
-    int* dst = (int*)a3->unk00;
-    unsigned int* src = (unsigned int*)(self->unk00) + (long long)a2;
+    int* dst = (int*)dest->unk00;
+    unsigned int* src = (unsigned int*)(self->unk00) + (long long)column;
     unsigned int result = (self->unk10 + 3) & 0xFFFFFFFC;
     if (self->unk14 > 0) {
         long long stride = 4LL * (int)result;

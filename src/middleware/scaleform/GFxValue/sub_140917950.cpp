@@ -20,11 +20,11 @@ struct Struct_140917950_a1 {
 };
 static_assert(sizeof(Struct_140917950_a1) == 0x18, "Struct_140917950_a1 layout");
 }
-extern "C" int sub_140917950(Struct_140917950_a1* a1, void* a2, int (*a3)(void*, void*), bool* a4) {
+extern "C" int sub_140917950(Struct_140917950_a1* sorted /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, int (*a3)(void*, void*), bool* exactMatch /* src: GUESS (medium) */) {
     int lo = 0;
     int found = -1;
-    *a4 = false;
-    int count = a1->unk10;
+    *exactMatch = false;
+    int count = sorted->unk10;
     if (!count)
         return 0;
     int hi = count - 1;
@@ -32,11 +32,11 @@ extern "C" int sub_140917950(Struct_140917950_a1* a1, void* a2, int (*a3)(void*,
         return lo;
     while (found == -1) {
         int mid = lo + ((hi - lo) >> 1);
-        int r = a3(a2, (a1->unk00)[(long long)mid].unk00);
+        int r = a3(key, (sorted->unk00)[(long long)mid].unk00);
         if (r <= 0) {
             if (r >= 0) {
                 found = mid;
-                *a4 = true;
+                *exactMatch = true;
             } else {
                 hi = mid - 1;
             }

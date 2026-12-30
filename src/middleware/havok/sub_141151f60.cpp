@@ -49,8 +49,8 @@ struct Struct_141151f60_r8 {
 static_assert(sizeof(Struct_141151f60_r8) == 0x28, "Struct_141151f60_r8 layout");
 }
 extern "C" int hkGeometryProcessing_checkTrianglesIntersection(void* a, void* b);  // 141120070
-extern "C" float sub_141151f60(hkgpMeshInternals__TriangleOverlap* self, Struct_141151f60_a2* a2) {
-    Struct_141151f60_r8* r8 = (Struct_141151f60_r8*)a2->unk20;
+extern "C" float sub_141151f60(hkgpMeshInternals__TriangleOverlap* self, Struct_141151f60_a2* overlapCtx /* src: GUESS (medium) */) {
+    Struct_141151f60_r8* r8 = (Struct_141151f60_r8*)overlapCtx->unk20;
     __m128 v[3];
     v[0] = _mm_load_ps(&r8->unk10->unk20);
     v[1] = _mm_load_ps(&r8->unk18->unk20);

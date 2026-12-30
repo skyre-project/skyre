@@ -55,8 +55,8 @@ static_assert(sizeof(Struct_140b68db0_tls2) == 0x20, "Struct_140b68db0_tls2 layo
 extern "C" uint32_t DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void sub_140b68db0(hkpEntity* self, hkpContactProcessEvent* arg2) {
-    arg2->callbackFiredFrom = self;
+extern "C" void sub_140b68db0(hkpEntity* self, hkpContactProcessEvent* evt /* src: GUESS (high) */) {
+    evt->callbackFiredFrom = self;
     for (int64_t i = (int)self->contactListeners.size - 1; i >= 0; --i) {
         void** list = (void**)self->contactListeners.data;
         if (list[i]) {
@@ -68,7 +68,7 @@ extern "C" void sub_140b68db0(hkpEntity* self, hkpContactProcessEvent* arg2) {
                 tls->unk08 = (uint64_t)&cur->unk10;
             }
             void* listener = ((void**)self->contactListeners.data)[i];
-            ((hkpContactListener*)listener)->contactProcessCallback(arg2);
+            ((hkpContactListener*)listener)->contactProcessCallback(evt);
             Struct_140b68db0_tls2* tls2 = (Struct_140b68db0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b68db0_cur2* cur2 = (Struct_140b68db0_cur2*)tls2->unk08;
             if ((uint64_t)cur2 < tls2->unk18) {

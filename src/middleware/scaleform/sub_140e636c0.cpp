@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_140e636c0_a1) == 0x20, "Struct_140e636c0_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140e636c0(Struct_140e636c0_a1* container /* src: GUESS (low) */, unsigned long long a2) {
-    if (a2 >= container->unk10) {
+extern "C" long long sub_140e636c0(Struct_140e636c0_a1* container /* src: GUESS (low) */, unsigned long long index /* src: GUESS (medium) */) {
+    if (index >= container->unk10) {
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         void* arr = container->unk18;
         void* na;
@@ -33,7 +33,7 @@ extern "C" long long sub_140e636c0(Struct_140e636c0_a1* container /* src: GUESS 
     int tmp2 = 0x8a;
     GMemoryHeap* mm2 = GMemory_pGlobalHeap;
     long long result = (long long)mm2->vtbl->AllocAutoHeap_E(mm2, container, 0x800, &tmp2);
-    ((long long*)container->unk18)[a2] = result;
+    ((long long*)container->unk18)[index] = result;
     ++container->unk08;
     return result;
 }

@@ -21,12 +21,12 @@ struct Pair {
 };
 }  // namespace
 
-extern "C" void FixedString_2047_Append(long long* p1, long long from, unsigned long long size);  // 1412716a0
+extern "C" void FixedString_2047_Append(long long* target, long long from, unsigned long long size);  // 1412716a0
 extern "C" unsigned long long bnet_StringLength(long long str);  // 14128eb90
 extern "C" void bnet_FindChar(char* a, char* b, char* c);  // 14128ee70
 extern "C" void* bnet_DeleteObject_74580(void* p);  // 141374580
-extern "C" unsigned short bnet_GetPortOfUrl(long long str, unsigned short a2);  // 141384aa0
-extern "C" void* bnet_HttpTransportBase_ctor_dba50(void* self, int a2, void* a3, short a4, void* path, void* a6, char a7);  // 1413dba50
+extern "C" unsigned short bnet_GetPortOfUrl(long long str, unsigned short defaultPort);  // 141384aa0
+extern "C" void* bnet_HttpTransportBase_ctor_dba50(void* self, int method, void* a3, short a4, void* path, void* a6, char a7);  // 1413dba50
 extern "C" char** GetPath_dbed0(char** result, char** address);  // 1413dbed0
 extern "C" Pair* bnet_Uri_GetPath(Pair* self, Pair* a2);  // 1413dc330
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
@@ -72,7 +72,7 @@ struct StackStr {
 
 }  // namespace
 
-extern "C" void** sub_1413748a0(void** a1, long long str /* src: GUESS (medium) */, void* a3, void* callback /* src: GUESS (low) */) {
+extern "C" void** sub_1413748a0(void** out /* src: GUESS (medium) */, long long str /* src: GUESS (medium) */, void* a3, void* callback /* src: GUESS (low) */) {
     unsigned short port = bnet_GetPortOfUrl(str, 0x1BB);
     unsigned long long len = bnet_StringLength(str);
 
@@ -158,7 +158,7 @@ extern "C" void** sub_1413748a0(void** a1, long long str /* src: GUESS (medium) 
     obj->unk00 = vtbl_141afaba8;
     (*(void (**)(void*, char*))(*(void***)callback + 3))(callback, (char*)&obj->unk21FC0);
 
-    a1[0] = obj;
-    a1[1] = (void*)bnet_DeleteObject_74580;
-    return a1;
+    out[0] = obj;
+    out[1] = (void*)bnet_DeleteObject_74580;
+    return out;
 }

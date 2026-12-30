@@ -20,12 +20,12 @@ static_assert(sizeof(Struct_14117c4b0_s) == 0x890, "Struct_14117c4b0_s layout");
 
 extern "C" char* DAT_14333fdf0;
 
-extern "C" __int64 sub_14117c4b0(__int64 a1, unsigned __int64 a2) {
+extern "C" __int64 sub_14117c4b0(__int64 a1, unsigned __int64 requested /* src: GUESS (medium) */) {
     Struct_14117c4b0_s* s = (Struct_14117c4b0_s*)Scaleform_HeapPT_GlobalRoot;
     EnterCriticalSection((LPCRITICAL_SECTION)&s->unk888);
     unsigned __int64 n = s->unk150;
     unsigned __int64 align = s->unk158;
-    unsigned __int64 v = n + a2 - 1;
+    unsigned __int64 v = n + requested - 1;
     unsigned __int64 r = v % n;
     void* h = s->unk140;
     s->unk160 += v - r;

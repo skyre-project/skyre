@@ -27,17 +27,17 @@ extern "C" void bnet_Client_QueueTask_ee740(void* obj, void* out, Holder* h);  /
 extern "C" char* bnet_MakeErrorResult_AndQueueCallback_da290(char* self, void* arg, Holder* h);  // 1412da290
 }  // namespace
 
-extern "C" void* sub_1412f0880(void* a1, void* a2, void* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_1412f0880(void* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     Holder h1;
     Holder h2;
-    if (bnet_Library_IsRunning(a1)) {
-        bnet_FileUpload_Start(a1, &h1, callback);
+    if (bnet_Library_IsRunning(self)) {
+        bnet_FileUpload_Start(self, &h1, callback);
         Struct_1412f0880_p* p = (Struct_1412f0880_p*)bnet_GetGlobalContext();
-        bnet_Client_QueueTask_ee740(p->unk1A70, a2, &h1);
-        return a2;
+        bnet_Client_QueueTask_ee740(p->unk1A70, out, &h1);
+        return out;
     } else {
         char* r = (*(char* (**)(void*, Holder*))(*(char**)callback + 0x18))(callback, &h2);
-        bnet_MakeErrorResult_AndQueueCallback_da290((char*)a2, (void*)0x1000000000006LL, (Holder*)r);
-        return a2;
+        bnet_MakeErrorResult_AndQueueCallback_da290((char*)out, (void*)0x1000000000006LL, (Holder*)r);
+        return out;
     }
 }

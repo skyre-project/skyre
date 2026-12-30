@@ -31,6 +31,7 @@ extern "C" void GFxFillStyle_SetFillType(void* p, int z);  // 140e061b0
 extern "C" int GFxDrawingContext_AddFillStyle(void* p, void* q);  // 140e06be0
 extern "C" __int64 GFxFillStyle_SetImageFill(void* p, int a, void* b, void* c);  // 140e062a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e072d0(Struct_140e072d0_a1* self, int fillType /* src: GUESS (medium) */, void* pimageRes /* src: GUESS (medium) */, void* mtx /* src: GUESS (medium) */) {
     GFxFillStyle_SetFillType(&self->unk60, 0);
     char* unk10 = (char*)self->Shapes;
@@ -40,8 +41,8 @@ extern "C" __int64 sub_140e072d0(Struct_140e072d0_a1* self, int fillType /* src:
     self->PathPacker_Fill1 = 0;
     unsigned long long arrayBytes = 0x38ULL * fillStyles->unk90;
     __int64 result = fillStyles->unk88;
-    char* v12 = (char*)(result + arrayBytes - 0x38);
-    if (v12)
-        return GFxFillStyle_SetImageFill(v12, fillType, pimageRes, mtx);
+    char* lastFillStyle = (char*)(result + arrayBytes - 0x38);
+    if (lastFillStyle)
+        return GFxFillStyle_SetImageFill(lastFillStyle, fillType, pimageRes, mtx);
     return result;
 }

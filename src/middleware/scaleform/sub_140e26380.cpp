@@ -41,12 +41,12 @@ static_assert(sizeof(Struct_140e26380_v6) == 0x70, "Struct_140e26380_v6 layout")
 extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
 extern "C" unsigned char sub_140e05000(char* a, void* out, void* a4, float f, void* z);
 extern "C" void GMatrix2D_Transform(void* a, void* b, void* c);  // 140d03e90
-extern "C" void GCompoundShape_PerceiveBounds(char* a1, float* minX, float* minY, float* maxX, float* maxY);  // 140e62fa0
+extern "C" void GCompoundShape_PerceiveBounds(char* points, float* minX, float* minY, float* maxX, float* maxY);  // 140e62fa0
 extern "C" void Scale9Grid_BuildCells(void* out, Struct_140dee560* src, float* rect, float f, int idx);
-extern "C" long long sub_140e64fe0(GFxMeshSet* a2, void* rec);
+extern "C" long long sub_140e64fe0(GFxMeshSet* meshSet, void* rec);
 extern "C" void GFxScale9GridInfo_ComputeImgAdjustRects(Struct_140dee560* self, GCompoundShape* shape, char* pfillStyles, unsigned long long fillStylesNum);  // 140deeb40
 extern "C" void GFxScale9GridInfo_Scale9Grid_TransformPoint(char* self, float* x, float* y);  // 140deefe0
-extern "C" void GCompoundShape_PerceiveCoherence(GCompoundShape* a3, float f);  // 140e632a0
+extern "C" void GCompoundShape_PerceiveCoherence(GCompoundShape* shape, float f);  // 140e632a0
 extern "C" long long GFxMeshSet_AddTessellatedShape(char* a1, char* shape, char* styles, unsigned long long numStyles, char* a5, char* a6);  // 140e646c0
 
 namespace {

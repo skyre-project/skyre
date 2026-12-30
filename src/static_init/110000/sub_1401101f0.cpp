@@ -22,25 +22,26 @@ extern "C" int DAT_14369ac98;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1401101f0(char** stringA /* src: GUESS (medium) */, const char** stringB /* src: GUESS (medium) */) {
     BSStrLocal s;
     s.p = nullptr;
     s.len = 0;
     const char* charsA = *stringA ? *stringA : str_Empty_19;
     BSString_Set_0d710((BSStr*)&s, charsA, 0);
-    char* v6 = s.p;
-    char* v5 = v6 ? v6 : str_Empty_19;
-    const char* v3 = *stringB ? *stringB : str_Empty_19;
+    char* ownedA = s.p;
+    char* textA = ownedA ? ownedA : str_Empty_19;
+    const char* textB = *stringB ? *stringB : str_Empty_19;
     int order;
-    if (v5)
-        order = _stricmp(v3, v5);
+    if (textA)
+        order = _stricmp(textB, textA);
     else
         order = (*stringB != nullptr);
     bool isEqual = (order == 0);
-    if (v6) {
+    if (ownedA) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(v6, false);
+        MemoryManager_Instance_cbuffer.Deallocate(ownedA, false);
     }
     const char* ownedChars = *stringB;
     if (ownedChars) {

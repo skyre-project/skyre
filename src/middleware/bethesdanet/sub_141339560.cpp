@@ -25,10 +25,10 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void** bnet_std_Functional_ctor_32330(void** self, char** functionPtr, char* a3, size_t a4);  // 141332330
+extern "C" void** bnet_std_Functional_ctor_32330(void** self, char** functionPtr, char* a3, size_t payloadSize);  // 141332330
 
 }  // namespace
-extern "C" void** sub_141339560(Struct_141339560_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, char* a3, size_t a4) {
+extern "C" void** sub_141339560(Struct_141339560_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, char* argText /* src: GUESS (medium) */, size_t argSize /* src: GUESS (medium) */) {
     BSStr s;
     s.data = nullptr;
     s.len = 0;
@@ -38,7 +38,7 @@ extern "C" void** sub_141339560(Struct_141339560_a1* self /* src: GUESS (medium)
         void* first;
         void (*second)(void*);
     } r;
-    void** functional = bnet_std_Functional_ctor_32330((void**)&r, (char**)&s, a3, a4);
+    void** functional = bnet_std_Functional_ctor_32330((void**)&r, (char**)&s, argText, argSize);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

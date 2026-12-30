@@ -4,8 +4,8 @@
 #include "types/hkbWorld.h"
 
 extern "C" void hkbCharacter_deactivate(void*);  // 140ad7b10
-extern "C" void sub_140ad9780(hkbWorld* a1) {
-    long long n = a1->unk28;
+extern "C" void sub_140ad9780(hkbWorld* world /* src: GUESS (high) */) {
+    long long n = world->unk28;
     for (long long i = 0; i < n; ++i)
-        hkbCharacter_deactivate(((void**)a1->unk20)[i]);
+        hkbCharacter_deactivate(((void**)world->unk20)[i]);
 }

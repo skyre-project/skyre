@@ -12,8 +12,8 @@ static_assert(sizeof(Struct_14133c040_a1) == 0x18, "Struct_14133c040_a1 layout")
 }
 extern "C" void BSTArray_assign(void* a, void* b, unsigned long long, void*);  // 141330e30
 
-extern "C" void sub_14133c040(Struct_14133c040_a1* self /* src: GUESS (medium) */, unsigned* a2, void* unusedArg /* src: GUESS (low) */, void* object /* src: GUESS (low) */) {
-    unsigned v = *a2;
+extern "C" void sub_14133c040(Struct_14133c040_a1* self /* src: GUESS (medium) */, unsigned* flagCode /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, void* object /* src: GUESS (low) */) {
+    unsigned v = *flagCode;
     if (!v) {
         BSTArray_assign(object, self->unk08, 0, object);
     }

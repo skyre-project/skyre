@@ -29,26 +29,27 @@ struct EventData {
 };
 }
 
-extern "C" char sub_140d4a660(GFxMovieRoot* a1, float a2, float a3, int a4, int a5) {
-    float v7 = (a2 * a1->ViewScaleX + a1->ViewOffsetX) * kFloat_20;
-    float v8 = (a3 * a1->ViewScaleY + a1->ViewOffsetY) * kFloat_20;
-    float dy = a1->VisibleFrameRect_Bottom - a1->VisibleFrameRect_Top;
-    float dx = a1->VisibleFrameRect_Right - a1->VisibleFrameRect;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140d4a660(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, float mouseX /* src: GUESS (medium) */, float mouseY /* src: GUESS (medium) */, int hitMode /* src: GUESS (medium) */, int controllerIdx /* src: GUESS (medium) */) {
+    float scaledX = (mouseX * movieRoot->ViewScaleX + movieRoot->ViewOffsetX) * kFloat_20;
+    float scaledY = (mouseY * movieRoot->ViewScaleY + movieRoot->ViewOffsetY) * kFloat_20;
+    float dy = movieRoot->VisibleFrameRect_Bottom - movieRoot->VisibleFrameRect_Top;
+    float dx = movieRoot->VisibleFrameRect_Right - movieRoot->VisibleFrameRect;
 
-    float v10 = (v8 / dy) - kFloat_0p5_copy3;
-    float v1 = (v7 / dx) - kFloat_0p5_copy3;
+    float normY = (scaledY / dy) - kFloat_0p5_copy3;
+    float normX = (scaledX / dx) - kFloat_0p5_copy3;
 
-    a1->ScreenToWorld_Sy = -(v10 + v10);
-    a1->ScreenToWorld_Sx = v1 + v1;
+    movieRoot->ScreenToWorld_Sy = -(normY + normY);
+    movieRoot->ScreenToWorld_Sx = normX + normX;
 
-    int64_t count = *(int32_t*)&a1->MovieLevels_Size;
+    int64_t count = *(int32_t*)&movieRoot->MovieLevels_Size;
     if (count <= 0) {
         return 0;
     }
 
     int64_t offset = (count << 4) - 0x10;
     while (true) {
-        char* child = ((Struct_140d4a660_MovieLevels*)((char*)a1->MovieLevels + offset))->unk08;
+        char* child = ((Struct_140d4a660_MovieLevels*)((char*)movieRoot->MovieLevels + offset))->unk08;
         union {
             unsigned long long mat[3];
             EventData ev;
@@ -60,8 +61,8 @@ extern "C" char sub_140d4a660(GFxMovieRoot* a1, float a2, float a3, int a4, int 
         GFxMatrix2D_SetIdentity(u.mat);
         (*(void (**)(char*, float*, unsigned long long*))(*(uint64_t*)child + 0x68))(child, bounds, u.mat);
 
-        pt_in[0] = v7;
-        pt_in[1] = v8;
+        pt_in[0] = scaledX;
+        pt_in[1] = scaledY;
 
         GFxMatrix2D_SetIdentity(u.mat);
         GFxCharacter_GetWorldMatrix_35960(child, (unsigned*)u.mat);
@@ -75,19 +76,19 @@ extern "C" char sub_140d4a660(GFxMovieRoot* a1, float a2, float a3, int a4, int 
 
         uint8_t r8_val;
         bool ok;
-        if (a4 == 0) {
+        if (hitMode == 0) {
             r8_val = 0;
             ok = (*(uint8_t (**)(char*, float*, uint8_t))(*(uint64_t*)child + 0x88))(child, pt_out, r8_val) != 0;
-        } else if (a4 == 1) {
+        } else if (hitMode == 1) {
             r8_val = 1;
             ok = (*(uint8_t (**)(char*, float*, uint8_t))(*(uint64_t*)child + 0x88))(child, pt_out, r8_val) != 0;
-        } else if (a4 == 2) {
-            u.ev.f0 = (uint64_t)a1;
+        } else if (hitMode == 2) {
+            u.ev.f0 = (uint64_t)movieRoot;
             u.ev.f8 = 0;
-            u.ev.f10 = a5;
+            u.ev.f10 = controllerIdx;
             u.ev.f14 = 0;
             ok = (*(uint64_t (**)(char*, float*, EventData*))(*(uint64_t*)child + 0x90))(child, pt_out, &u.ev) != 0;
-        } else if (a4 == 3) {
+        } else if (hitMode == 3) {
             r8_val = 3;
             ok = (*(uint8_t (**)(char*, float*, uint8_t))(*(uint64_t*)child + 0x88))(child, pt_out, r8_val) != 0;
         } else {

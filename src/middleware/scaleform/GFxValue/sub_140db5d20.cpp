@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140db5d20_a3) == 0x18, "Struct_140db5d20_a3 layout")
 struct Obj;
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -56,10 +56,11 @@ extern "C" char DAT_141a33e70[];
 extern "C" char DAT_141a33f18[];
 extern "C" char DAT_141a33c10[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140db5d20(Struct_140db5d20_a1* self, long long** stringContext /* src: GUESS (medium) */, Struct_140db5d20_a3* pprototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
     unsigned char buffer[56];
     unsigned char flags;
-    long long* v8;
+    long long* memberKey;
     Struct_140db5d20_a3* unk30;
     int unk10;
 
@@ -68,10 +69,10 @@ extern "C" char* sub_140db5d20(Struct_140db5d20_a1* self, long long** stringCont
     self->__vftable = GASBooleanObject_vftable;
     self->objectInterfaceVtable = GASBooleanObject_vftable_GASObjectInterface;
     if (self->pProto == nullptr) {
-        v8 = (long long*)((char*)*stringContext + 0x280);  // byte offset (retail: add r8,0x280); *a2 + 0x280 on a long long* was +0x1400
+        memberKey = (long long*)((char*)*stringContext + 0x280);  // byte offset (retail: add r8,0x280); *a2 + 0x280 on a long long* was +0x1400
         flags = 3;
         buffer[0] = 0xA;
-        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, (long long*)stringContext, v8, (char*)buffer, &flags);
+        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, (long long*)stringContext, memberKey, (char*)buffer, &flags);
         GASValue_dtor((char*)buffer);
     }
     if (pprototype)

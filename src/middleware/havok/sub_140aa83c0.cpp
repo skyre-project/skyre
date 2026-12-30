@@ -14,14 +14,15 @@ struct Tmp {
 static_assert(sizeof(Tmp) == 0xf0, "Tmp");
 }
 
-extern "C" bool* sub_140aa83c0(__m128i* a1, bool* out /* src: GUESS (medium) */, __int64 matrix /* src: GUESS (medium) */) {
-    Tmp v8;
-    hkMatrixDecomposition_decomposeMatrix((void*)matrix, &v8);
-    bool zf = v8.flag == 0;
-    __m128i w1 = v8.w[1];
-    *a1 = v8.w[0];
-    a1[2] = v8.w[2];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool* sub_140aa83c0(__m128i* decomposed /* src: GUESS (medium) */, bool* out /* src: GUESS (medium) */, __int64 matrix /* src: GUESS (medium) */) {
+    Tmp decomposition;
+    hkMatrixDecomposition_decomposeMatrix((void*)matrix, &decomposition);
+    bool zf = decomposition.flag == 0;
+    __m128i w1 = decomposition.w[1];
+    *decomposed = decomposition.w[0];
+    decomposed[2] = decomposition.w[2];
     *out = zf;
-    a1[1] = w1;
+    decomposed[1] = w1;
     return out;
 }

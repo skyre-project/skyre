@@ -24,6 +24,7 @@ static_assert(sizeof(Struct_141152400_v6) == 0x1010, "Struct_141152400_v6 layout
 }
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_1411520d0* sub_141152400(__int64* blocks /* src: GUESS (low) */) {
     __int64 head = 0;
     Struct_1411520d0* p = (Struct_1411520d0*)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockAlloc(0x1020);
@@ -40,8 +41,8 @@ extern "C" Struct_1411520d0* sub_141152400(__int64* blocks /* src: GUESS (low) *
     p->unk1008 = 0;
     p->unk1010 = *blocks;
     *blocks = (__int64)p;
-    Struct_141152400_v6* v6 = (Struct_141152400_v6*)p->unk1010;
-    if (v6)
-        v6->unk1008 = (__int64)p;
+    Struct_141152400_v6* prevPool = (Struct_141152400_v6*)p->unk1010;
+    if (prevPool)
+        prevPool->unk1008 = (__int64)p;
     return p;
 }

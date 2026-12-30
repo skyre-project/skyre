@@ -19,10 +19,10 @@ struct Struct_1401321f0_a1 {
 };
 static_assert(sizeof(Struct_1401321f0_a1) == 0x40, "Struct_1401321f0_a1 layout");
 }
-extern "C" void* sub_1401321f0(Struct_1401321f0_a1* a1, void* a2, void* dest /* src: GUESS (medium) */) {
+extern "C" void* sub_1401321f0(Struct_1401321f0_a1* srcBegin /* src: GUESS (medium) */, void* srcEnd /* src: GUESS (medium) */, void* dest /* src: GUESS (medium) */) {
     Struct_1401321f0_out* out = (Struct_1401321f0_out*)dest;
-    if (a1 != a2) {
-        for (char* i = (char*)&a1->unk38; i - 0x38 != (char*)a2; i += 0x40) {
+    if (srcBegin != srcEnd) {
+        for (char* i = (char*)&srcBegin->unk38; i - 0x38 != (char*)srcEnd; i += 0x40) {
             out->unk38 = 0;
             void* unk38 = *(void**)i;
             if (unk38) {

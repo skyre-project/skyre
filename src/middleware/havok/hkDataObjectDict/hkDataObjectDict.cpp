@@ -116,13 +116,14 @@ unsigned int hkDataObjectDict::_hasMember(s64 key /* src: GUESS (medium) */) {
 }
 
 // sub_140c61a30  name: hkDataObjectDict::isValid  // src: HAVOK_SDK (slot 0x6 of hkDataObjectImpl: std::int32_t isValid(std::int32_t it); class hkDataObjectDict by the exe's RTTI, vtbl_141a17680+0x30)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Compares a signed 32-bit index against the count at offset +0x20.
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-unsigned int hkDataObjectDict::isValid_140c61a30(int a2) {
+unsigned int hkDataObjectDict::isValid_140c61a30(int index /* src: GUESS (high) */) {
     SKD_FN(140c61a30);
-    const hkDataObjectDict* a1 = (const hkDataObjectDict*)this;
-    return (unsigned int)(bool)(a2 < (const int)a1->unk20);
+    const hkDataObjectDict* self = (const hkDataObjectDict*)this;
+    return (unsigned int)(bool)(index < (const int)self->unk20);
 }
 
 // sub_140c62ae0  name: hkDataObjectDict::selfDestruct  // src: FO4_PDB (hkDataObjectDict::selfDestruct, Diaphora partial match (Local affinity, ratio 0.843), agrees with candidate rank 1)

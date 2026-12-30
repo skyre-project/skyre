@@ -23,11 +23,11 @@ struct Holder {
     }
 };
 
-extern "C" Proxy* sub_1412db050(Proxy* self /* src: GUESS (medium) */, void* a2, void** callback /* src: GUESS (low) */) {
+extern "C" Proxy* sub_1412db050(Proxy* self /* src: GUESS (medium) */, void* error /* src: GUESS (medium) */, void** callback /* src: GUESS (low) */) {
     long long queueStorage;
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, a2);
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, error);
     Holder h;
-    *(void**)((char*)*callback + 0x90) = a2;
+    *(void**)((char*)*callback + 0x90) = error;
     *(void**)((char*)*callback + 0x78) = ((Struct_1412db050_a1*)self)->unk08;
     h.ptr = *callback;
     h.fn = (void (*)(void*))callback[1];

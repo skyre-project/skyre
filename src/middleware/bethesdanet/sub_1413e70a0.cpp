@@ -33,7 +33,7 @@ struct Str {
 };
 }
 
-extern "C" unsigned int sub_1413e70a0(void* object /* src: GUESS (low) */, char* str /* src: GUESS (medium) */, unsigned long long* a3) {
+extern "C" unsigned int sub_1413e70a0(void* object /* src: GUESS (low) */, char* str /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */) {
     unsigned long long span[2] = {0, 0};
     unsigned int jsonNode = bnet_JsonNode_Find(object, str, &span[0], 4);
     if (jsonNode)
@@ -52,7 +52,7 @@ extern "C" unsigned int sub_1413e70a0(void* object /* src: GUESS (low) */, char*
         char* sso = buf.sso;
         if (buf.end != buf.ptr)
             sso = buf.ptr;
-        sscanf_d6b20(sso, "%zu", a3);
+        sscanf_d6b20(sso, "%zu", out);
     }
     return jsonNode;
 }

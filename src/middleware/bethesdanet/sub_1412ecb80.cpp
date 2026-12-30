@@ -50,11 +50,11 @@ static_assert(sizeof(Struct_1412ecb80_obj) == 0x20, "Struct_1412ecb80_obj layout
 }
 
 extern "C" long long Json_Value_at_CStringConst(long long self, const char* key);  // 140a7dbb0
-extern "C" long long Json_Value_ctor_7bad0(long long a1, long long other);  // 140a7bad0
+extern "C" long long Json_Value_ctor_7bad0(long long valueOut, long long other);  // 140a7bad0
 extern "C" bool Json_Value_isNull(char* a);  // 140a876a0
 extern "C" bool Json_Value_isObject(char* a);  // 140a87700
 extern "C" bool Json_Value_isString(char* a);  // 140a87720
-extern "C" unsigned long long* Json_Value_getMemberNames(char* a1, unsigned long long* a2);  // 140a85cf0
+extern "C" unsigned long long* Json_Value_getMemberNames(char* self, unsigned long long* a2);  // 140a85cf0
 extern "C" long long* Json_Value_asString(char* self, long long* result);  // 140a80c60
 extern "C" void Json_Value_dtor(char* v);  // 140a7cbd0
 extern "C" void std_string_Tidy_deallocate_0d0f0(char* s);  // 14010d0f0
@@ -115,7 +115,7 @@ __forceinline void FreeStr(Str32& s) {
 }
 }
 
-extern "C" bool sub_1412ecb80(long long translator /* src: GUESS (low) */, const char* key /* src: GUESS (medium) */, Struct_1412ecb80_a3* a3) {
+extern "C" bool sub_1412ecb80(long long translator /* src: GUESS (low) */, const char* key /* src: GUESS (medium) */, Struct_1412ecb80_a3* entries /* src: GUESS (medium) */) {
     Node n88;
     Json_Value_ctor_7bad0((long long)&n88, Json_Value_at_CStringConst(translator, key));
     if (!Json_Value_isNull(n88.b) && Json_Value_isObject(n88.b) == 1) {
@@ -173,11 +173,11 @@ extern "C" bool sub_1412ecb80(long long translator /* src: GUESS (low) */, const
                         {
                             Functor f;
                             f.vt = vtbl_1417e16e8;
-                            f.arr = a3;
-                            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&a3->unk10, &f, (unsigned)((long long*)a3)[1], 0x10);
+                            f.arr = entries;
+                            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&entries->unk10, &f, (unsigned)((long long*)entries)[1], 0x10);
                             f.vt = vtbl_1417e1408;
                             if (idx != 0xFFFFFFFFu) {
-                                Struct_1412ecb80_ent* ent = (Struct_1412ecb80_ent*)((unsigned long long)idx * 0x10 + *(long long*)a3);
+                                Struct_1412ecb80_ent* ent = (Struct_1412ecb80_ent*)((unsigned long long)idx * 0x10 + *(long long*)entries);
                                 ent->unk00 = 0;
                                 ent->unk08 = 0;
                                 BSString_Set_0d710(ent, p, 0);
@@ -219,7 +219,7 @@ extern "C" bool sub_1412ecb80(long long translator /* src: GUESS (low) */, const
         }
         vector_Tidy_Thunk(vec);
     }
-    unsigned cnt = a3->unk10;
+    unsigned cnt = entries->unk10;
     Json_Value_dtor(n88.b);
     return cnt > 0;
 }

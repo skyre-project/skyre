@@ -64,7 +64,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_141867480[];
 extern "C" char DAT_141867490[];
 
-extern "C" void* sub_140b49270(Struct_140b49270_a1* self /* src: GUESS (medium) */, void* a2, float value /* src: GUESS (low) */, __m128* aabbOut /* src: GUESS (medium) */) {
+extern "C" void* sub_140b49270(Struct_140b49270_a1* self /* src: GUESS (medium) */, void* xformIn /* src: GUESS (medium) */, float value /* src: GUESS (low) */, __m128* aabbOut /* src: GUESS (medium) */) {
     __m128 childAabb[2];
     char shapeBuffer[528];
     unsigned long long timeStampHigh = 0;
@@ -83,7 +83,7 @@ extern "C" void* sub_140b49270(Struct_140b49270_a1* self /* src: GUESS (medium) 
     unsigned int i = (*(unsigned int (**)(char*, unsigned long long, unsigned long long*))(*(char**)unk20 + 0x10))(unk20, timeStampHigh, (unsigned long long*)Value);
     while (i != 0xFFFFFFFF) {
         char* childShape = (char*)(*(void* (**)(char*, unsigned int, char*))(*(char**)unk20 + 0x28))(unk20, i, shapeBuffer);
-        (*(void (**)(void*, void*, float, __m128*))(*(char**)childShape + 0x38))(childShape, a2, value, childAabb);
+        (*(void (**)(void*, void*, float, __m128*))(*(char**)childShape + 0x38))(childShape, xformIn, value, childAabb);
         __m128 newMaximum = _mm_max_ps(aabbOut[1], childAabb[1]);
         aabbOut[0] = _mm_min_ps(aabbOut[0], childAabb[0]);
         aabbOut[1] = newMaximum;

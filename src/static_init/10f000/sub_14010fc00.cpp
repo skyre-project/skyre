@@ -5,16 +5,17 @@
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" long long* sub_14010fc00(long long* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_14010fc00(long long* pointerSlot /* src: GUESS (medium) */) {
     try {
-        void* v2 = (void*)*a1;
-        if (v2) {
+        void* bufferBase = (void*)*pointerSlot;
+        if (bufferBase) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(v2, false);
-            *a1 = 0;
+            MemoryManager_Instance_cbuffer.Deallocate(bufferBase, false);
+            *pointerSlot = 0;
         }
-        return a1;
+        return pointerSlot;
     } catch (...) {
         throw;
     }

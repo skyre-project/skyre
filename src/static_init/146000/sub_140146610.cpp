@@ -5,9 +5,9 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417df548[];
 
-extern "C" void* sub_140146610(BaseFormComponent* self, char a2) {
+extern "C" void* sub_140146610(BaseFormComponent* self, char freeFlag /* src: GUESS (medium) */) {
   *((void**)self) = BaseFormComponent_vftable;
-  if ((a2 & 1) != 0)
+  if ((freeFlag & 1) != 0)
     operator_delete_sized((void**)self, 8);
   return ((void**)self);
 }

@@ -3,7 +3,7 @@
 // sub_1413b45e0: move 16-byte value out of sub_1413b32a0 result into *a2, then run its cleanup callback
 extern "C" void* bnet_std_Functional_ctor_b32a0(void* loc, void* src, void* buffer, unsigned long long room);  // 1413b32a0
 
-extern "C" unsigned long long* sub_1413b45e0(char* a1, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_1413b45e0(char* callbackOwner /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     struct Guard {
         long long v;
         void (*f)(long long);
@@ -11,7 +11,7 @@ extern "C" unsigned long long* sub_1413b45e0(char* a1, unsigned long long* out /
             if (f) f(v);
         }
     } g;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_b32a0(&g, a1 + 8, buffer, room);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_b32a0(&g, callbackOwner + 8, buffer, room);
     *out = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

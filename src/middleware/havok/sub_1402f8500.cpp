@@ -14,7 +14,7 @@ struct Struct_1402f8500_a1 {
 static_assert(sizeof(Struct_1402f8500_a1) == 0x28, "Struct_1402f8500_a1 layout");
 }
 extern "C" char DAT_1420bce08[];
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 
 extern "C" void sub_1402f8500(Struct_1402f8500_a1* self) {
     self->unk20 = 0;

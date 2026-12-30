@@ -64,7 +64,7 @@ extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, f
         int remaining = (int)vertexCount - 1;
         float curFindTimeOfDistance = time;
         float movedDistance = remainingFraction * object->unk58;
-        const __m128 v19 = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unkC0;
+        const __m128 normalDir = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unkC0;
         const __m128 centerA = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unkD0;
         const __m128 velocityDifference = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unkE0;
         const __m128 angularVelocityA = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unkF0;
@@ -74,17 +74,17 @@ extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, f
         for (; remaining >= 0; ++unk10, --remaining) {
             __m128 vertex = *unk10;
             float smallestSeparation = *goal;
-            __m128 normalProducts = _mm_mul_ps(_mm_sub_ps(vertex, centerA), v19);
-            float nearDistance = (_mm_shuffle_ps(normalProducts, normalProducts, 0xAA).m128_f32[0] + _mm_shuffle_ps(v19, v19, 0xFF).m128_f32[0]) +
+            __m128 normalProducts = _mm_mul_ps(_mm_sub_ps(vertex, centerA), normalDir);
+            float nearDistance = (_mm_shuffle_ps(normalProducts, normalProducts, 0xAA).m128_f32[0] + _mm_shuffle_ps(normalDir, normalDir, 0xFF).m128_f32[0]) +
                         (_mm_shuffle_ps(normalProducts, normalProducts, 0x55).m128_f32[0] + normalProducts.m128_f32[0]);
             if (nearDistance > (smallestSeparation + movedDistance))
                 continue;
             __m128 armA = _mm_sub_ps(vertex, positionA);
             __m128 armB = _mm_sub_ps(vertex, positionB);
             __m128 velocityProducts = _mm_mul_ps(
-                _mm_sub_ps(_mm_sub_ps(crossish(angularVelocityA, armA), velocityDifference), crossish(angularVelocityB, armB)), v19);
-            float v27 = dot3w(velocityProducts);
-            if (((nearDistance - smallestSeparation) + (v27 * remainingFraction)) > (((remainingFraction * 0.5f) * remainingFraction) * object->unk24))
+                _mm_sub_ps(_mm_sub_ps(crossish(angularVelocityA, armA), velocityDifference), crossish(angularVelocityB, armB)), normalDir);
+            float velocityProj = dot3w(velocityProducts);
+            if (((nearDistance - smallestSeparation) + (velocityProj * remainingFraction)) > (((remainingFraction * 0.5f) * remainingFraction) * object->unk24))
                 continue;
             if (nearDistance >= smallestSeparation) {
                 ++unk18;
@@ -95,12 +95,12 @@ extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, f
                 ++cursor;
                 float separationTarget = goal[1];
                 float unk28 = object->unk28;
-                float v32 = ((nearDistance - separationTarget) * 2.0f) * unk28;
-                if (v32 <= (remainingFraction * remainingFraction)) {
+                float timeSq = ((nearDistance - separationTarget) * 2.0f) * unk28;
+                if (timeSq <= (remainingFraction * remainingFraction)) {
                     float addedTime = ((goal[0] - separationTarget) * 2.0f) * unk28;
-                    float length = sqrtf(v32);
-                    float velocityTime = unk28 * v27;
-                    if (v27 < 0.0f) {
+                    float length = sqrtf(timeSq);
+                    float velocityTime = unk28 * velocityProj;
+                    if (velocityProj < 0.0f) {
                         float negatedVelocityTime = -velocityTime;
                         if (negatedVelocityTime > length)
                             length = negatedVelocityTime;
@@ -118,7 +118,7 @@ extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, f
                 }
             } else if (unk90 != object->unk90) {
                 int bits;
-                memcpy(&bits, &v27, 4);
+                memcpy(&bits, &velocityProj, 4);
                 time = findTimeOfDistance((long long)object, goal, unk10, v6prev, unk90, unk10->m128_f32[3], nearDistance, bits, (__m128*)hit);
             } else {
                 *(float*)hit = unk90;

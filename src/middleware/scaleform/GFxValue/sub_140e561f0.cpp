@@ -182,7 +182,7 @@ extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRe
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
@@ -202,6 +202,7 @@ extern "C" char vtbl_141a3f828[];
 extern "C" char vtbl_141a3f830[];
 extern "C" char vtbl_141a3f8b8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140e561f0_a2* object /* src: GUESS (low) */) {
     CtxObj ctx;
     ctx.ctx = object;
@@ -209,10 +210,10 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
 
     void* heap = object->pHeap;
     typedef void* (*AllocFn)(void*, size_t, int);
-    void** v5 = (void**)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
-    void** copy = v5;
-    if (v5) {
-        GASCFunctionObject_ctor_16080(v5, &ctx.ctx, (void*)GASStyleSheetCtorFunction_GlobalCtor);
+    void** copyFunction = (void**)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
+    void** copy = copyFunction;
+    if (copyFunction) {
+        GASCFunctionObject_ctor_16080(copyFunction, &ctx.ctx, (void*)GASStyleSheetCtorFunction_GlobalCtor);
         copy[0] = vtbl_141a3f830;
         copy[4] = vtbl_141a3f8b8;
     } else {
@@ -295,12 +296,12 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
     uint64_t h1 = h2 * 0x1003F + 0xB8908FFCB768F005ULL + (unsigned char)nameKey;
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&object->unk500, &object->unk500, (void**)buffer, h1);
 
-    Struct_140e561f0_v12* v12 = (Struct_140e561f0_v12*)storedPrototype;
-    if (v12) {
-        uint32_t unk10 = v12->unk10;
+    Struct_140e561f0_v12* oldProto = (Struct_140e561f0_v12*)storedPrototype;
+    if (oldProto) {
+        uint32_t unk10 = oldProto->unk10;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            v12->unk10 = unk10 - 1;
-            GRefCountBaseGC_323_ReleaseInternal((char*)v12);
+            oldProto->unk10 = unk10 - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)oldProto);
         }
     }
 

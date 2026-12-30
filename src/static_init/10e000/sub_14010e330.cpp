@@ -29,14 +29,14 @@ struct IAllocatorFunctor;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
-extern "C" unsigned sub_14010e330(Struct_14010e330_a1* a1, const char* src /* src: GUESS (medium) */) {
+extern "C" unsigned sub_14010e330(Struct_14010e330_a1* stringArray /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */) {
     struct Fn { void* vt; char* self; } f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.self = (char*)a1;
-    unsigned v = BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f, a1->unk08, 0x10);
+    f.self = (char*)stringArray;
+    unsigned v = BSTArrayBase_AddUninitialized((unsigned*)&stringArray->unk10, (IAllocatorFunctor*)&f, stringArray->unk08, 0x10);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (v != 0xFFFFFFFFu) {
-        Struct_14010e330_slot* slot = (Struct_14010e330_slot*)(*(char**)a1 + ((size_t)v << 4));
+        Struct_14010e330_slot* slot = (Struct_14010e330_slot*)(*(char**)stringArray + ((size_t)v << 4));
         slot->unk00 = 0;
         slot->unk08 = 0;
         BSString_Set_0d710((BSStr*)slot, src, 0);

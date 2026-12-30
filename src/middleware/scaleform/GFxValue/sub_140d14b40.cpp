@@ -86,11 +86,12 @@ extern "C" void GASString_ResolveLowercase_Impl(u64* self);  // 140d0aa20
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" void GHashSetBase_add_10790(void* self, void* heapOwner, void* key, unsigned int hash);  // 140d10790
-extern "C" unsigned long long GHashSetBase_findIndex_NoCase(unsigned long long* a1, unsigned long long* a2);  // 140d10b50
+extern "C" unsigned long long GHashSetBase_findIndex_NoCase(unsigned long long* members, unsigned long long* searchKey);  // 140d10b50
 extern "C" long long GASStringHash_GASMember_FindIndex(unsigned long long* members, unsigned long long* name);  // 140d10d30
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 
-extern "C" char sub_140d14b40(GASObject* a1, GASStringContext* a2, GASString* a3, GASFunctionRef* a4, GASValue* src /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140d14b40(GASObject* owner /* src: GUESS (medium) */, GASStringContext* stringContext /* src: GUESS (medium) */, GASString* a3, GASFunctionRef* fnRef /* src: GUESS (medium) */, GASValue* src /* src: GUESS (medium) */) {
     PropDesc prop;
     prop.v0 = 0;
     prop.v1 = 0;
@@ -99,12 +100,12 @@ extern "C" char sub_140d14b40(GASObject* a1, GASStringContext* a2, GASString* a3
     unsigned char val[40];
     val[0] = 0;
 
-    GASFunctionRefBase_Assign(&prop.v0, (long long*)a4);
+    GASFunctionRefBase_Assign(&prop.v0, (long long*)fnRef);
     GASValue_assign(val, (unsigned char*)src);
 
-    unsigned long long* tbl = (unsigned long long*)a1->Members;
+    unsigned long long* tbl = (unsigned long long*)owner->Members;
     if (!tbl) {
-        void* heap = a2->pContext->pHeap;
+        void* heap = stringContext->pContext->pHeap;
         void*(__fastcall * allocFn)(void*, uint64_t, uint64_t) =
             *(void*(__fastcall**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50);
         unsigned long long* p = (unsigned long long*)allocFn(heap, 8, 0);
@@ -114,11 +115,11 @@ extern "C" char sub_140d14b40(GASObject* a1, GASStringContext* a2, GASString* a3
         } else {
             tbl = nullptr;
         }
-        a1->Members = tbl;
+        owner->Members = tbl;
     }
 
     long long idx;
-    if (a2->SWFVersion <= 6u) {
+    if (stringContext->SWFVersion <= 6u) {
         GASStringNode* s = a3->pNode;
         unsigned long long* key = (unsigned long long*)a3;
         if (s->pLower == nullptr) {
@@ -155,24 +156,24 @@ extern "C" char sub_140d14b40(GASObject* a1, GASStringContext* a2, GASString* a3
 
     unsigned char f = prop.flags;
     if ((f & 2) == 0) {
-        Struct_140d14b40_p0* p0 = (Struct_140d14b40_p0*)prop.v0;
-        if (p0) {
-            uint32_t rc = p0->unk10;
+        Struct_140d14b40_p0* ownedFn = (Struct_140d14b40_p0*)prop.v0;
+        if (ownedFn) {
+            uint32_t rc = ownedFn->unk10;
             if ((rc & 0x3FFFFFF) != 0) {
-                p0->unk10 = rc - 1;
-                GRefCountBaseGC_323_ReleaseInternal((char*)p0);
+                ownedFn->unk10 = rc - 1;
+                GRefCountBaseGC_323_ReleaseInternal((char*)ownedFn);
                 f = prop.flags;
             }
         }
     }
     prop.v0 = 0;
     if ((f & 1) == 0) {
-        Struct_140d14b40_p1* p1 = (Struct_140d14b40_p1*)prop.v1;
-        if (p1) {
-            uint32_t rc = p1->unk10;
+        Struct_140d14b40_p1* ownedFrame = (Struct_140d14b40_p1*)prop.v1;
+        if (ownedFrame) {
+            uint32_t rc = ownedFrame->unk10;
             if ((rc & 0x3FFFFFF) != 0) {
-                p1->unk10 = rc - 1;
-                GRefCountBaseGC_323_ReleaseInternal((char*)p1);
+                ownedFrame->unk10 = rc - 1;
+                GRefCountBaseGC_323_ReleaseInternal((char*)ownedFrame);
             }
         }
     }

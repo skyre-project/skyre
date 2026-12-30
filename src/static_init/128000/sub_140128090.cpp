@@ -15,13 +15,13 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
 // Resets the object's state fields when the flag at +0xC is clear, then calls sub_1415a743c(this, 0x28); returns this.
-extern "C" void* sub_140128090(void* a1) {
-  Struct_140128090_p* p = (Struct_140128090_p*)a1;
+extern "C" void* sub_140128090(void* self /* src: GUESS (medium) */) {
+  Struct_140128090_p* p = (Struct_140128090_p*)self;
   if (!((char*)p)[0xC]) {
     p->unk18 = 0;
     ReleaseMenuTexture((void**)&p->unk10);
     p->unk20 = 0;
   }
-  operator_delete_sized(a1, 0x28);
-  return a1;
+  operator_delete_sized(self, 0x28);
+  return self;
 }

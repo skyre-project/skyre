@@ -11,8 +11,8 @@ static_assert(sizeof(Struct_140bfc7d0_a1) == 0x40, "Struct_140bfc7d0_a1 layout")
 }
 extern "C" int hkCachedHashMap_get_b5920(void* map, void* unused, void** out);  // 140ab5920
 
-extern "C" long long sub_140bfc7d0(Struct_140bfc7d0_a1* self, long long a2) {
+extern "C" long long sub_140bfc7d0(Struct_140bfc7d0_a1* self, long long lookupKey /* src: GUESS (high) */) {
     void* pairedName;
-    int r = hkCachedHashMap_get_b5920(&self->annotationNameMap, (void*)a2, &pairedName);
-    return r == 0 ? (long long)pairedName : a2;
+    int r = hkCachedHashMap_get_b5920(&self->annotationNameMap, (void*)lookupKey, &pairedName);
+    return r == 0 ? (long long)pairedName : lookupKey;
 }

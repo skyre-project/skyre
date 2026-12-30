@@ -7,12 +7,13 @@
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d62970(GASFnCall* fnCall) {
     GASObjectInterface* thisInterface = (GASObjectInterface*)fnCall->ThisPtr;
     if (thisInterface && ((int (*)(GASObjectInterface*))thisInterface->vtbl->GASObjectInterface_02)(thisInterface) == 0xB) {
         char* thisObject = (char*)fnCall->ThisPtr;
-        char* v4 = thisObject ? thisObject - 0x20 : 0;
-        GASValue_SetAsObject((char*)fnCall->Result, v4);
+        char* objectBase = thisObject ? thisObject - 0x20 : 0;
+        GASValue_SetAsObject((char*)fnCall->Result, objectBase);
     } else {
         GASValue* resultValue = fnCall->Result;
         GASValue_DropRefs((unsigned char*)resultValue);

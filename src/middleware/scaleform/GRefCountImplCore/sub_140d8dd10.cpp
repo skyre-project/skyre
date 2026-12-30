@@ -19,13 +19,13 @@ static_assert(sizeof(Struct_140d8dd10_a1) == 0x30, "Struct_140d8dd10_a1 layout")
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a2f208[];
 
-extern "C" void* sub_140d8dd10(Struct_140d8dd10_a1* a1) {
-    a1->SType = 0x19;
-    a1->__vftable = vtbl_1418ef390;
-    a1->__vftable = vtbl_141a2f208;
-    a1->RefCount = 1;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    return a1;
+extern "C" void* sub_140d8dd10(Struct_140d8dd10_a1* styledClipboard /* src: GUESS (medium) */) {
+    styledClipboard->SType = 0x19;
+    styledClipboard->__vftable = vtbl_1418ef390;
+    styledClipboard->__vftable = vtbl_141a2f208;
+    styledClipboard->RefCount = 1;
+    styledClipboard->unk18 = 0;
+    styledClipboard->unk20 = 0;
+    styledClipboard->unk28 = 0;
+    return styledClipboard;
 }

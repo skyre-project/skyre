@@ -69,18 +69,18 @@ struct OutVec {
 
 }  // namespace
 
-extern "C" bool sub_14140c6f0(char** a1, char* path /* src: GUESS (medium) */, OutVec* a3, bool a4, bool a5) {
+extern "C" bool sub_14140c6f0(char** context /* src: GUESS (high) */, char* path /* src: GUESS (medium) */, OutVec* items /* src: GUESS (high) */, bool optional /* src: GUESS (high) */, bool nullable /* src: GUESS (high) */) {
     TempSliceVec tmp;
-    unsigned int err = ReadJsonStrings_0ebc0(a1[1], path, reinterpret_cast<long long*>(&tmp));
+    unsigned int err = ReadJsonStrings_0ebc0(context[1], path, reinterpret_cast<long long*>(&tmp));
     if (err == 0) {
         unsigned long long curCap;
-        if (a3->begin == a3->end) {
+        if (items->begin == items->end) {
             curCap = 1;
         } else {
-            curCap = a3->cap - a3->begin;
+            curCap = items->cap - items->begin;
         }
         if (tmp.size > curCap) {
-            std_vector_reserve_05e20(a3, tmp.size);
+            std_vector_reserve_05e20(items, tmp.size);
         }
         StrSlice* it = tmp.fixed;
         StrSlice* stop;
@@ -94,23 +94,23 @@ extern "C" bool sub_14140c6f0(char** a1, char* path /* src: GUESS (medium) */, O
             unsigned long long len = it->len;
             const void* ptr = it->ptr;
             OutElem* slot;
-            OutElem* curEnd = a3->end;
-            if (a3->begin != curEnd) {
-                if (a3->cap != curEnd) {
+            OutElem* curEnd = items->end;
+            if (items->begin != curEnd) {
+                if (items->cap != curEnd) {
                     curEnd->f0 = 0;
                     curEnd->f8 = 0;
                     curEnd->f10 = 0;
                     curEnd->f18 = 0;
                     curEnd->f20 = 0;
                     curEnd->f8 = curEnd->f0;
-                    a3->end = curEnd + 1;
+                    items->end = curEnd + 1;
                 } else {
-                    std_vector_0x60_Emplace_reallocate_f4820(reinterpret_cast<char**>(a3), reinterpret_cast<char*>(curEnd));
+                    std_vector_0x60_Emplace_reallocate_f4820(reinterpret_cast<char**>(items), reinterpret_cast<char*>(curEnd));
                 }
-                a3->size = a3->end - a3->begin;
-                slot = a3->end - 1;
+                items->size = items->end - items->begin;
+                slot = items->end - 1;
             } else {
-                unsigned long long newSize = a3->size + 1;
+                unsigned long long newSize = items->size + 1;
                 if (newSize > 1) {
                     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                         if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkMemory)))) <= 3) {
@@ -126,30 +126,30 @@ extern "C" bool sub_14140c6f0(char** a1, char* path /* src: GUESS (medium) */, O
                                 "FixedVector size exceeded original capacity, memory will be allocated");
                         }
                     }
-                    std_vector_0x60_reserve_11a00(reinterpret_cast<char*>(a3), newSize);
-                    curEnd = a3->end;
-                    if (a3->cap != curEnd) {
+                    std_vector_0x60_reserve_11a00(reinterpret_cast<char*>(items), newSize);
+                    curEnd = items->end;
+                    if (items->cap != curEnd) {
                         curEnd->f0 = 0;
                         curEnd->f8 = 0;
                         curEnd->f10 = 0;
                         curEnd->f18 = 0;
                         curEnd->f20 = 0;
                         curEnd->f8 = curEnd->f0;
-                        a3->end = curEnd + 1;
+                        items->end = curEnd + 1;
                     } else {
-                        std_vector_0x60_Emplace_reallocate_f4820(reinterpret_cast<char**>(a3), reinterpret_cast<char*>(curEnd));
+                        std_vector_0x60_Emplace_reallocate_f4820(reinterpret_cast<char**>(items), reinterpret_cast<char*>(curEnd));
                     }
-                    a3->size = a3->end - a3->begin;
-                    slot = a3->end - 1;
+                    items->size = items->end - items->begin;
+                    slot = items->end - 1;
                 } else {
-                    slot = reinterpret_cast<OutElem*>(reinterpret_cast<char*>(a3) - 0x40) + newSize;
+                    slot = reinterpret_cast<OutElem*>(reinterpret_cast<char*>(items) - 0x40) + newSize;
                     slot->f0 = 0;
                     slot->f8 = 0;
                     slot->f10 = 0;
                     slot->f18 = 0;
                     slot->f20 = 0;
                     slot->f8 = slot->f0;
-                    a3->size++;
+                    items->size++;
                 }
             }
             slot->f18 = 0;
@@ -161,27 +161,27 @@ extern "C" bool sub_14140c6f0(char** a1, char* path /* src: GUESS (medium) */, O
     }
 
     if (err == 0x22) {
-        if (!a5) {
-            FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], path);
-            *reinterpret_cast<unsigned long long*>(a1[2]) = 0x1000000010002ULL;
+        if (!nullable) {
+            FixedText512_Format(context[3], "%s: \"%s\" was null in JSON", context[0], path);
+            *reinterpret_cast<unsigned long long*>(context[2]) = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
-                    bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s", a1[3] + 0x10);
+                    bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s", context[3] + 0x10);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s", a1[3] + 0x10);
+                    bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s", context[3] + 0x10);
                 }
             }
         }
-    } else if (!a4) {
-        FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], path);
-        *reinterpret_cast<unsigned long long*>(a1[2]) = 0x1000000010001ULL;
+    } else if (!optional) {
+        FixedText512_Format(context[3], "%s: \"%s\" not found in JSON", context[0], path);
+        *reinterpret_cast<unsigned long long*>(context[2]) = 0x1000000010001ULL;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
-                bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", a1[0], path);
+                bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", context[0], path);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", a1[0], path);
+                bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", context[0], path);
             }
         }
     }

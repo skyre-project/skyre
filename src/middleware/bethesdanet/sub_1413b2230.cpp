@@ -5,9 +5,10 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Session_GameCodeAuthRequest_ctor(void*, void*, void*);  // 1414354e0
 extern "C" void bnet_DeleteSessionTokenRequest_b2370(char* self);  // 1413b2370
 
-extern "C" void** sub_1413b2230(void** a1, void** a2, void* callback /* src: GUESS (medium) */) {
-    void* v6 = g_bnet_ModDetails_dtor_pItem(0x23048);
-    *a1 = bnet_Session_GameCodeAuthRequest_ctor(v6, *a2, callback);
-    a1[1] = (void*)bnet_DeleteSessionTokenRequest_b2370;
-    return a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1413b2230(void** out /* src: GUESS (medium) */, void** sessionRef /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+    void* requestMemory = g_bnet_ModDetails_dtor_pItem(0x23048);
+    *out = bnet_Session_GameCodeAuthRequest_ctor(requestMemory, *sessionRef, callback);
+    out[1] = (void*)bnet_DeleteSessionTokenRequest_b2370;
+    return out;
 }

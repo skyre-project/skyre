@@ -37,23 +37,24 @@ struct Struct_1409400d0_p3 {
 
 extern "C" void* ItemList_Item_GetName(char* self);  // 140915110
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1409400d0(const uint8_t* order /* src: GUESS (low) */, char** left /* src: GUESS (low) */, char** right /* src: GUESS (low) */) {
     const char* s3 = (const char*)ItemList_Item_GetName(*right);
     const char* s2 = (const char*)ItemList_Item_GetName(*left);
     int cmp = strcmp(s2, s3);
     if (cmp == 0) {
-        char* p2 = (char*)(*(uintptr_t*)&((Struct_1409400d0_a2*)(*left))->unk08);
-        char* p3 = (char*)(*(uintptr_t*)&((Struct_1409400d0_a3*)(*right))->unk08);
-        uint32_t v2 = *(uint32_t*)&((Struct_1409400d0_p2*)(*(uintptr_t*)p2))->unk14;
-        uint32_t v3 = *(uint32_t*)&((Struct_1409400d0_p3*)(*(uintptr_t*)p3))->unk14;
-        if (v2 < v3) {
+        char* leftFormPtr = (char*)(*(uintptr_t*)&((Struct_1409400d0_a2*)(*left))->unk08);
+        char* rightFormPtr = (char*)(*(uintptr_t*)&((Struct_1409400d0_a3*)(*right))->unk08);
+        uint32_t leftRank = *(uint32_t*)&((Struct_1409400d0_p2*)(*(uintptr_t*)leftFormPtr))->unk14;
+        uint32_t rightRank = *(uint32_t*)&((Struct_1409400d0_p3*)(*(uintptr_t*)rightFormPtr))->unk14;
+        if (leftRank < rightRank) {
             cmp = -1;
-        } else if (v2 > v3) {
+        } else if (leftRank > rightRank) {
             cmp = 1;
-        } else if (p2 < p3) {
+        } else if (leftFormPtr < rightFormPtr) {
             cmp = -1;
         } else {
-            cmp = (p2 > p3) ? 1 : 0;
+            cmp = (leftFormPtr > rightFormPtr) ? 1 : 0;
         }
     }
     return *order ? cmp : -cmp;

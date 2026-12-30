@@ -40,7 +40,7 @@ struct CbPair {
 };
 }
 
-extern "C" long long* sub_1412a7b70(long long* a1, long long* a2) {
+extern "C" long long* sub_1412a7b70(long long* out /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
     Struct_1412a7b70_v4* newCallback = (Struct_1412a7b70_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_std_vector_bnet_Entitlements_Item_bnet_impl_StdAllocator_bnet_Entitl;
     CbPair cbPair = {0, 0};
@@ -48,7 +48,7 @@ extern "C" long long* sub_1412a7b70(long long* a1, long long* a2) {
     unsigned char cleanupFlags = 0;
     long long unk08 = 0;
     CbPair* movedPair = 0;
-    long long callable = a2[1];
+    long long callable = source[1];
     if (callable) {
         movedPair = (CbPair*)(*(void* (**)(void*, void*, void*, int, int, unsigned long long))(*(char**)callable + 0x10))(
             (void*)callable, &copiedPair, &newCallback->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
@@ -82,10 +82,10 @@ extern "C" long long* sub_1412a7b70(long long* a1, long long* a2) {
     newCallback->unk2C0 = 0;
     newCallback->unk4C0 = 0;
     newCallback->unk4C8 = 0;
-    newCallback->unk78 = a2[0xF];
-    newCallback->unk4C0 = a2[0x98];
+    newCallback->unk78 = source[0xF];
+    newCallback->unk4C0 = source[0x98];
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_std_vector_bnet_Entitlements_Item_bnet_impl_StdAllocator_bnet_Entitlements_Item_b;
-    *a1 = (long long)newCallback;
-    a1[1] = (long long)bnet_DeleteObject_a8f20;
-    return a1;
+    *out = (long long)newCallback;
+    out[1] = (long long)bnet_DeleteObject_a8f20;
+    return out;
 }

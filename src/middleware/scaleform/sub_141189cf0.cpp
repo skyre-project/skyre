@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_141189cf0_v6) == 0x88, "Struct_141189cf0_v6 layout")
 }
 
 extern "C" void GRendererD3D1xImpl_ApplyBlendMode(GVClass_141ab7768* self, unsigned int blendMode, bool sourceAlpha);  // 1411882a0
-extern "C" long long GRendererD3D1xImpl_ApplyMatrix(char* a1, const float* a2);  // 1411884f0
-extern "C" __int64 GRendererD3D1xImpl_ApplyPShaderCxform(GVClass_141ab7768* a1, char* a2);  // 1411887a0
+extern "C" long long GRendererD3D1xImpl_ApplyMatrix(char* renderState, const float* a2);  // 1411884f0
+extern "C" __int64 GRendererD3D1xImpl_ApplyPShaderCxform(GVClass_141ab7768* renderer, char* cxformValues);  // 1411887a0
 extern "C" long long D3D1xRenderer_LockVertices(char* self, int count, int vertexSize);  // 14118d6b0
 extern "C" long long GRendererD3D1xImpl_SetPixelShader(GVClass_141ab7768* self, int idx);  // 14118ff70
-extern "C" long long sub_14118ffc0(GVClass_141ab7768* a1);
+extern "C" long long sub_14118ffc0(GVClass_141ab7768* renderer);
 extern "C" void GRendererD3D1xImpl_SetVertexShader(GVClass_141ab7768* self, unsigned int index);  // 141190100
 extern "C" bool GTextureImplNode_CallRecreate_a4740(void* self);  // 1411a4740
 
@@ -45,35 +45,36 @@ struct VertexDst {
 };
 }
 
-extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */, const char* a2, __int64 a3, int a4, int a5, GVClass_141ab7618* a6, const float* a7) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */, const char* glyphText /* src: GUESS (medium) */, __int64 a3, int baseIndex /* src: GUESS (medium) */, int quadCount /* src: GUESS (medium) */, GVClass_141ab7618* texNode /* src: GUESS (medium) */, const float* transform /* src: GUESS (medium) */) {
     (void)a3;
-    __int64 baseIdx = a4;
-    __int64 count = a5;
-    if (!self->unkC0 || !a2 || !a6)
+    __int64 baseIdx = baseIndex;
+    __int64 count = quadCount;
+    if (!self->unkC0 || !glyphText || !texNode)
         return;
 
-    if (a6->unk70 == nullptr && !GTextureImplNode_CallRecreate_a4740(a6))
+    if (texNode->unk70 == nullptr && !GTextureImplNode_CallRecreate_a4740(texNode))
         return;
 
     GRendererD3D1xImpl_ApplyPShaderCxform(self, (char*)&self->unk534);
     GRendererD3D1xImpl_ApplyBlendMode(self, self->unk720, false);
 
     int shaderIdx;
-    auto vtbl6 = *reinterpret_cast<char**>(a6);
+    auto vtbl6 = *reinterpret_cast<char**>(texNode);
     auto getType = *reinterpret_cast<int (**)(void*)>(vtbl6 + 0x78);
-    if (getType(a6) == 2) {
+    if (getType(texNode) == 2) {
         int mode = self->unk720;
         if (mode == 3 || mode == 6)
             shaderIdx = 10;
         else
             shaderIdx = 9;
-    } else if ((*reinterpret_cast<int (**)(void*)>(*reinterpret_cast<char**>(a6) + 0x78))(a6) == 1) {
+    } else if ((*reinterpret_cast<int (**)(void*)>(*reinterpret_cast<char**>(texNode) + 0x78))(texNode) == 1) {
         int mode = self->unk720;
         if (mode == 3 || mode == 6)
             shaderIdx = 8;
         else
             shaderIdx = 7;
-    } else if (a6->unk48 == 0x41) {
+    } else if (texNode->unk48 == 0x41) {
         shaderIdx = 4;
     } else {
         int mode = self->unk720;
@@ -88,10 +89,10 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */,
 
     GRendererD3D1xImpl_SetPixelShader(self, shaderIdx);
 
-    Struct_141189cf0_v6* v6 = (Struct_141189cf0_v6*)*reinterpret_cast<char**>(a6);
-    int t = (((int (*)(void*))v6->unk78))(a6);
-    (((void (*)(void*, unsigned int, unsigned int, unsigned int, bool))v6->unk80))(
-        a6, 0, 1, 1, t == 0);
+    Struct_141189cf0_v6* vtable = (Struct_141189cf0_v6*)*reinterpret_cast<char**>(texNode);
+    int t = (((int (*)(void*))vtable->unk78))(texNode);
+    (((void (*)(void*, unsigned int, unsigned int, unsigned int, bool))vtable->unk80))(
+        texNode, 0, 1, 1, t == 0);
 
     if ((int)self->unkC8 != 2) {
         void* ctx = self->unk498;
@@ -101,7 +102,7 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */,
     }
 
     GRendererD3D1xImpl_SetVertexShader(self, 2);
-    GRendererD3D1xImpl_ApplyMatrix((char*)self, a7);
+    GRendererD3D1xImpl_ApplyMatrix((char*)self, transform);
     sub_14118ffc0(self);
 
     int done = 0;
@@ -119,7 +120,7 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */,
             unsigned int vertsWritten = 0;
             __int64 vCount = 0;
             if (batchVerts > 0) {
-                const QuadSrc* src = reinterpret_cast<const QuadSrc*>(a2) + (baseIdx + cur);
+                const QuadSrc* src = reinterpret_cast<const QuadSrc*>(glyphText) + (baseIdx + cur);
                 VertexDst* dst = reinterpret_cast<VertexDst*>(locked);
                 do {
                     if (cur >= count)

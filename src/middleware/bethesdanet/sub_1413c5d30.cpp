@@ -33,30 +33,30 @@ struct SP {
 };
 }
 
-extern "C" void* sub_1413c5d30(void** a1, void** a2, void** a3, long long* a4, long long callback /* src: GUESS (medium) */) {
+extern "C" void* sub_1413c5d30(void** out /* src: GUESS (medium) */, void** account /* src: GUESS (medium) */, void** session /* src: GUESS (medium) */, long long* a4, long long callback /* src: GUESS (medium) */) {
     void* r = (*(void* (**)(unsigned)) & g_bnet_ModDetails_dtor_pItem)(0x23048);
     SP gameSession;
     gameSession.p = 0;
     gameSession.ctrl = 0;
-    Struct_1413c5d30_c3* c3 = (Struct_1413c5d30_c3*)a3[1];
+    Struct_1413c5d30_c3* c3 = (Struct_1413c5d30_c3*)session[1];
     if (c3) {
         _InterlockedIncrement((volatile long*)&c3->unk08);
-        c3 = (Struct_1413c5d30_c3*)a3[1];
+        c3 = (Struct_1413c5d30_c3*)session[1];
     }
-    Struct_1413c5d30_c2* c2 = (Struct_1413c5d30_c2*)a2[1];
-    gameSession.p = a3[0];
+    Struct_1413c5d30_c2* c2 = (Struct_1413c5d30_c2*)account[1];
+    gameSession.p = session[0];
     gameSession.ctrl = c3;
     SP copy;
     copy.p = 0;
     copy.ctrl = 0;
     if (c2) {
         _InterlockedIncrement((volatile long*)&c2->unk08);
-        c2 = (Struct_1413c5d30_c2*)a2[1];
+        c2 = (Struct_1413c5d30_c2*)account[1];
     }
     long long v12 = *a4;
-    copy.p = a2[0];
+    copy.p = account[0];
     copy.ctrl = c2;
-    a1[0] = bnet_Session_GameAccountLinkRequest_ctor(r, &copy, &gameSession, v12, callback);
-    a1[1] = reinterpret_cast<void*>(&DeleteRequest_c5ee0);
-    return a1;
+    out[0] = bnet_Session_GameAccountLinkRequest_ctor(r, &copy, &gameSession, v12, callback);
+    out[1] = reinterpret_cast<void*>(&DeleteRequest_c5ee0);
+    return out;
 }

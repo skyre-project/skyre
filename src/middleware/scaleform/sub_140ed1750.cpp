@@ -8,12 +8,12 @@ struct Opaque_140ed1750_a2;
 
 typedef unsigned (*Slot8)(void*, void*);
 
-extern "C" unsigned sub_140ed1750(BSResource___A0xac99f91c__GlobalLocations* self, Opaque_140ed1750_a2* a2) {
+extern "C" unsigned sub_140ed1750(BSResource___A0xac99f91c__GlobalLocations* self, Opaque_140ed1750_a2* request /* src: GUESS (low) */) {
     LockGuard g(&*(char*)&self->lock[0]);
     unsigned r = 1;
     for (LNode* n = *(LNode**)&self->head; n; n = n->next) {
         if (!r) break;
-        r = ((Slot8)(*(void***)n->obj)[8])(n->obj, a2);
+        r = ((Slot8)(*(void***)n->obj)[8])(n->obj, request);
     }
     return r;
 }

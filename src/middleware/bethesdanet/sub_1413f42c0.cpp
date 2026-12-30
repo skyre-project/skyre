@@ -11,8 +11,8 @@ extern "C" void bnet_Mods_BundleInfo_dtor(void* self);  // 141354440
 
 #define CALL1(x) try { x; } catch (...) { throw; }
 
-extern "C" void sub_1413f42c0(__int64 a1, __int64 a2) {
-  if (a1 != a2) {
+extern "C" void sub_1413f42c0(__int64 a1, __int64 last /* src: GUESS (high) */) {
+  if (a1 != last) {
     __int64 position = a1 + 0x5F50;
     do {
       __int64 base = position - 0x5F50;
@@ -25,6 +25,6 @@ extern "C" void sub_1413f42c0(__int64 a1, __int64 a2) {
         bnet_Mods_BundleInfo_dtor((void*)base);
       }
       position += 0xAC78;
-    } while (position - 0x5F50 != a2);
+    } while (position - 0x5F50 != last);
   }
 }

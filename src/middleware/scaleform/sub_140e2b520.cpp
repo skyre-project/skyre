@@ -13,9 +13,10 @@ static_assert(sizeof(Struct_140e2b520_self) == 0x18, "Struct_140e2b520_self layo
 extern "C" void GArrayDataBase_GFxFillStyle_Reserve_070e0(void* self, long long pheapAddr, unsigned long long n);  // 140e070e0
 extern "C" void GFxFillStyle_dtor(void* elem);  // 140e03a50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e2b520(Struct_140e2b520_self* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long n) {
-    unsigned long long v3 = self->unk08;
-    if (n >= v3) {
+    unsigned long long oldCount = self->unk08;
+    if (n >= oldCount) {
         if (n < self->unk10) {
             self->unk08 = n;
         } else {
@@ -23,9 +24,9 @@ extern "C" void sub_140e2b520(Struct_140e2b520_self* self, long long pheapAddr /
             self->unk08 = n;
         }
     } else {
-        char* p = (char*)self->unk00 + 0x38 * v3 - 0x38;
-        unsigned long long cnt = v3 - n;
-        if (v3 != n) {
+        char* p = (char*)self->unk00 + 0x38 * oldCount - 0x38;
+        unsigned long long cnt = oldCount - n;
+        if (oldCount != n) {
             do {
                 GFxFillStyle_dtor(p);
                 p -= 0x38;

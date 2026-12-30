@@ -2,10 +2,10 @@
 // Move-constructs a 16-byte object: takes *src into [self], nulls *src, stores vtable 0x141309e30 at [self+8].
 extern "C" void bnet_DeleteObject_09e30();  // a code address (was DAT_141309e30, a zero data stub)
 
-extern "C" long long* sub_14136adf0(long long* self, long long* a2) {
+extern "C" long long* sub_14136adf0(long long* self, long long* source /* src: GUESS (high) */) {
     try {
-        long long v = *a2;
-        *a2 = 0;
+        long long v = *source;
+        *source = 0;
         *self = v;
         self[1] = (long long)(&bnet_DeleteObject_09e30);
         return self;

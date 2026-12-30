@@ -35,43 +35,44 @@ struct hkClassNameRegistry;
 extern "C" void hkObjectResource_setClassNameRegistry(hkObjectResource* self, hkClassNameRegistry* classReg);  // 140cc0370
 extern "C" void hkObjectResource_setTypeInfoRegistry(hkObjectResource* self, hkTypeInfoRegistry* a2);  // 140cc03b0
 
-extern "C" hkObjectResource* sub_140c681d0(Struct_140c67780* self /* src: GUESS (medium) */, hkDataObject* a2, hkTypeInfoRegistry* typeReg /* name src: FO4_PDB */) {
-    void* v18[3];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkObjectResource* sub_140c681d0(Struct_140c67780* self /* src: GUESS (medium) */, hkDataObject* srcObj /* src: GUESS (medium) */, hkTypeInfoRegistry* typeReg /* name src: FO4_PDB */) {
+    void* outHandle[3];
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tls->heap;
     hkObjectResource* obj = (hkObjectResource*)mgr->blockAlloc(0x98);
     obj->memSizeAndFlags = 0x98;
-    void* v8 = hkPackfileData_ctor(obj);
-    void* v9 = self->trackedData;
-    if (v9 && v9 != v8)
-        hkReferencedObject_RemoveReference((RefObj*)v9);
-    self->trackedData = v8;
-    Copier_deepCopyToNative(self, v18, a2);
-    if (v18[0]) {
+    void* newData = hkPackfileData_ctor(obj);
+    void* oldData = self->trackedData;
+    if (oldData && oldData != newData)
+        hkReferencedObject_RemoveReference((RefObj*)oldData);
+    self->trackedData = newData;
+    Copier_deepCopyToNative(self, outHandle, srcObj);
+    if (outHandle[0]) {
         sub_140c66c20(self, typeReg);
         Copier_postFinishObjects(self);
         tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         mgr = tls->heap;
         obj = (hkObjectResource*)mgr->blockAlloc(0x30);
         obj->memSizeAndFlags = 0x30;
-        hkObjectResource* v15 = hkObjectResource_ctor(obj, v18);
-        hkObjectResource_setClassNameRegistry(v15, (hkClassNameRegistry*)self->unk68);
-        hkObjectResource_setTypeInfoRegistry(v15, typeReg);
+        hkObjectResource* resultObj = hkObjectResource_ctor(obj, outHandle);
+        hkObjectResource_setClassNameRegistry(resultObj, (hkClassNameRegistry*)self->unk68);
+        hkObjectResource_setTypeInfoRegistry(resultObj, typeReg);
         Struct_140c681d0_p* p = (Struct_140c681d0_p*)self->trackedData;
         p->unk50 = 0;
         p->unk60 = 0;
         p->unk70 = 0;
-        void* v17 = self->trackedData;
-        if (v17)
-            hkReferencedObject_RemoveReference((RefObj*)v17);
+        void* trackedOld = self->trackedData;
+        if (trackedOld)
+            hkReferencedObject_RemoveReference((RefObj*)trackedOld);
         self->trackedData = 0;
-        return v15;
+        return resultObj;
     } else {
         Struct_140c681d0_p* p = (Struct_140c681d0_p*)self->trackedData;
         p->unk50 = 0;
-        void* v11 = self->trackedData;
-        if (v11)
-            hkReferencedObject_RemoveReference((RefObj*)v11);
+        void* prevData = self->trackedData;
+        if (prevData)
+            hkReferencedObject_RemoveReference((RefObj*)prevData);
         self->trackedData = 0;
         return nullptr;
     }

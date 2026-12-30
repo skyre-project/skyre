@@ -65,9 +65,9 @@ struct hkPackedNiTriStripsDataObj : NiRefObjectBase {
 };
 }  // namespace
 
-extern "C" void* sub_141087100(hkPackedNiTriStripsDataObj* a1, unsigned int a2) {
-    a1->hkPackedNiTriStripsDataObj::~hkPackedNiTriStripsDataObj();
-    if (a2 & 1)
-        operator_delete_sized(a1, 0x40);
-    return a1;
+extern "C" void* sub_141087100(hkPackedNiTriStripsDataObj* dataObj /* src: GUESS (medium) */, unsigned int freeFlags /* src: GUESS (medium) */) {
+    dataObj->hkPackedNiTriStripsDataObj::~hkPackedNiTriStripsDataObj();
+    if (freeFlags & 1)
+        operator_delete_sized(dataObj, 0x40);
+    return dataObj;
 }

@@ -11,8 +11,8 @@ struct Struct_140d37130_r {
 };
 static_assert(sizeof(Struct_140d37130_r) == 0x25E8, "Struct_140d37130_r layout");
 }
-extern "C" void* sub_140d37130(GFxASCharacter* self, char a2) {
-    self->BlendMode = a2;
+extern "C" void* sub_140d37130(GFxASCharacter* self, char blend /* src: GUESS (high) */) {
+    self->BlendMode = blend;
     Struct_140d37130_r* r = (Struct_140d37130_r*)((void* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf15)(self);
     r->unk25E0 |= 0x400u;
     return r;

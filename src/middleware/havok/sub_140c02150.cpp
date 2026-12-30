@@ -5,10 +5,10 @@
 // step, sentinel -1) and for each entry fetches a 512-byte record through vtbl[5],
 // recurses, and returns 1 + max(child results).
 
-extern "C" int sub_140c02150(long long* param_1);
+extern "C" int sub_140c02150(long long* shape);
 
-extern "C" int sub_140c02150(long long* param_1) {
-    void** container = (void**)((void* (*)(void*))((void**)*(void**)param_1)[4])(param_1);
+extern "C" int sub_140c02150(long long* shape /* src: GUESS (medium) */) {
+    void** container = (void**)((void* (*)(void*))((void**)*(void**)shape)[4])(shape);
     if (container == 0)
         return 0;
 

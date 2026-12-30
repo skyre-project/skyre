@@ -180,46 +180,47 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey(char
 extern "C" void hkgpMesh_invalidateConvexHull(void* self);  // 141143b40
 extern "C" void* hkGeometryProcessing_PoolAllocator_allocateNewPool_52520(void** self);  // 141152520
 
-extern "C" void sub_1411437e0(Struct_141140bb0* a1, Struct_141140bb0* a2) {
-    Struct_1411437e0_v2* v2 = (Struct_1411437e0_v2*)a2->unk18;
-    Map v25;
-    v25.m_elem = 0;
-    v25.m_numElems = 0;
-    v25.m_hashMod = 0xFFFFFFFF;
-    Map v22;
-    v22.m_elem = 0;
-    v22.m_numElems = 0;
-    v22.m_hashMod = 0xFFFFFFFF;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, Struct_141140bb0* source /* src: GUESS (medium) */) {
+    Struct_1411437e0_v2* vertNode = (Struct_1411437e0_v2*)source->unk18;
+    Map vertMap;
+    vertMap.m_elem = 0;
+    vertMap.m_numElems = 0;
+    vertMap.m_hashMod = 0xFFFFFFFF;
+    Map edgeMap;
+    edgeMap.m_elem = 0;
+    edgeMap.m_numElems = 0;
+    edgeMap.m_hashMod = 0xFFFFFFFF;
 
-    for (; v2 != 0; v2 = (Struct_1411437e0_v2*)v2->unk00) {
-        Struct_1411437e0_page* page = (Struct_1411437e0_page*)a1->unk10;
+    for (; vertNode != 0; vertNode = (Struct_1411437e0_v2*)vertNode->unk00) {
+        Struct_1411437e0_page* page = (Struct_1411437e0_page*)dest->unk10;
         if (!page || !page->unkE00) {
-            page = (Struct_1411437e0_page*)hkGeometryProcessing_PoolAllocator_allocateNewPool_52520(&a1->unk10);
+            page = (Struct_1411437e0_page*)hkGeometryProcessing_PoolAllocator_allocateNewPool_52520(&dest->unk10);
         }
         Struct_1411437e0_node_2* node = (Struct_1411437e0_node_2*)*(char**)&page->unkE00;
         page->unkE00 = *(uint64_t*)node;
         node->unk60 = (char*)page;
         ++page->unkE18;
 
-        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk10, _mm_load_ps((const float*)&v2->unk10));
-        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk20, _mm_load_ps((const float*)&v2->unk20));
-        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk30, _mm_load_ps((const float*)&v2->unk30));
-        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk40, _mm_load_ps((const float*)&v2->unk40));
-        node->unk50 = v2->unk50;
-        node->unk54 = v2->unk54;
+        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk10, _mm_load_ps((const float*)&vertNode->unk10));
+        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk20, _mm_load_ps((const float*)&vertNode->unk20));
+        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk30, _mm_load_ps((const float*)&vertNode->unk30));
+        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk40, _mm_load_ps((const float*)&vertNode->unk40));
+        node->unk50 = vertNode->unk50;
+        node->unk54 = vertNode->unk54;
         node->unk08 = 0;
-        *(uint64_t*)node = (uint64_t)a1->unk18;
-        Struct_1411437e0_node* prev = (Struct_1411437e0_node*)a1->unk18;
+        *(uint64_t*)node = (uint64_t)dest->unk18;
+        Struct_1411437e0_node* prev = (Struct_1411437e0_node*)dest->unk18;
         if (prev) {
             prev->unk08 = node;
         }
-        ++a1->unk20;
-        a1->unk18 = node;
-        hkMapBase_insert_a6a60(&v25, &hkContainerHeapAllocator_s_alloc, (uint64_t)v2, (uint64_t)node);
+        ++dest->unk20;
+        dest->unk18 = node;
+        hkMapBase_insert_a6a60(&vertMap, &hkContainerHeapAllocator_s_alloc, (uint64_t)vertNode, (uint64_t)node);
     }
 
-    for (Struct_1411437e0* j = (Struct_1411437e0*)a2->unk30; j != nullptr; j = (Struct_1411437e0*)j->unk00) {
-        Struct_1411437e0_page* page = (Struct_1411437e0_page*)a1->unk28;
+    for (Struct_1411437e0* j = (Struct_1411437e0*)source->unk30; j != nullptr; j = (Struct_1411437e0*)j->unk00) {
+        Struct_1411437e0_page* page = (Struct_1411437e0_page*)dest->unk28;
         if (!page || !page->unk1000) {
             void* freeList = nullptr;
             page = (Struct_1411437e0_page*)((char*(__fastcall*)(Alloc140aa66b0*, int))hkContainerHeapAllocator_s_alloc.vtbl[1])(&hkContainerHeapAllocator_s_alloc, 0x1020);
@@ -234,8 +235,8 @@ extern "C" void sub_1411437e0(Struct_141140bb0* a1, Struct_141140bb0* a2) {
             page->unk1018 = 0;
             *(void**)&page->unk1000 = freeList;
             page->unk1008 = 0;
-            page->unk1010 = (char*)a1->unk28;
-            a1->unk28 = page;
+            page->unk1010 = (char*)dest->unk28;
+            dest->unk28 = page;
             Struct_1411437e0_nextPage* nextPage = (Struct_1411437e0_nextPage*)page->unk1010;
             if (nextPage) {
                 nextPage->unk1008 = (char*)page;
@@ -258,16 +259,16 @@ extern "C" void sub_1411437e0(Struct_141140bb0* a1, Struct_141140bb0* a2) {
         tri->unk60 = j->unk60;
         tri->unk68 = j->unk68;
         tri->unk08 = 0;
-        tri->unk00 = (uint64_t)a1->unk30;
-        Struct_1411437e0_tri* prevTri = (Struct_1411437e0_tri*)a1->unk30;
+        tri->unk00 = (uint64_t)dest->unk30;
+        Struct_1411437e0_tri* prevTri = (Struct_1411437e0_tri*)dest->unk30;
         if (prevTri) {
             prevTri->unk08 = tri;
         }
-        ++a1->unk38;
+        ++dest->unk38;
         int64_t rem = 3;
-        a1->unk30 = tri;
+        dest->unk30 = tri;
         do {
-            *vtxPtr = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&v25, *vtxPtr, 0);
+            *vtxPtr = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&vertMap, *vtxPtr, 0);
             ++vtxPtr;
             --rem;
         } while (rem != 0);
@@ -276,23 +277,23 @@ extern "C" void sub_1411437e0(Struct_141140bb0* a1, Struct_141140bb0* a2) {
             uint64_t adj = ((uint64_t*)((Struct_1411437e0_tri_h*)tri)->unk28)[(int64_t)k];
             if ((adj & ~3ULL) != 0) {
                 uint64_t key = (adj & ~3ULL) + (adj & 3ULL);
-                uint64_t mapped = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&v22, key, 0);
+                uint64_t mapped = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&edgeMap, key, 0);
                 uint32_t edgeIdx = (uint32_t)mapped & 3;
                 uint64_t otherTri = mapped & ~3ULL;
                 if (otherTri != 0) {
-                    hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey((char*)&v22, (char*)j + (uint32_t)k);
+                    hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey((char*)&edgeMap, (char*)j + (uint32_t)k);
                     ((uint64_t*)((Struct_1411437e0_tri_h*)tri)->unk28)[(int64_t)k] = otherTri + edgeIdx;
                     ((uint64_t*)((Struct_1411437e0_otherTri_h*)otherTri)->unk28)[(int64_t)(int)edgeIdx] = (uint64_t)tri + (uint32_t)k;
                 } else {
-                    hkMapBase_insert_a6a60(&v22, &hkContainerHeapAllocator_s_alloc, (uint64_t)j + (uint32_t)k, (uint64_t)tri + (uint32_t)k);
+                    hkMapBase_insert_a6a60(&edgeMap, &hkContainerHeapAllocator_s_alloc, (uint64_t)j + (uint32_t)k, (uint64_t)tri + (uint32_t)k);
                 }
             }
         }
     }
 
-    hkgpMesh_invalidateConvexHull(a1);
-    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&v22, &hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor(&v22);
-    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&v25, &hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor(&v25);
+    hkgpMesh_invalidateConvexHull(dest);
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&edgeMap, &hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(&edgeMap);
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&vertMap, &hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(&vertMap);
 }

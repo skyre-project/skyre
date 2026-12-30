@@ -123,8 +123,8 @@ extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void GLock_ctor(void* cs, int a);  // 140d6eb10
 extern "C" float crt_tanf(float x);  // 1415a9942: CRT tanf
 
-extern "C" char* sub_140e6d9b0(GFxFontCacheManagerImpl* self, long long a2) {
-    *(long long*)&self->pHeap = a2;
+extern "C" char* sub_140e6d9b0(GFxFontCacheManagerImpl* self, long long heap /* src: GUESS (medium) */) {
+    *(long long*)&self->pHeap = heap;
     self->pRenderer = 0;
     self->FontDisposer = vtbl_141a3fd70;
     self->FrameHandler = vtbl_141a3fd80;

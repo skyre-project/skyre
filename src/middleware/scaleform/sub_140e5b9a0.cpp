@@ -122,13 +122,13 @@ extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" long long GHashSet_Add_e6a70(long long* table, long long a2, unsigned long long** entry, unsigned long long hash);  // 140de6a70
 extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* self, void* pheapAddr, unsigned long long newSize);  // 140deb630
 
-extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* a1, Struct_140e5b9a0_a2* a2) {
-    uint64_t count = a2->unk20;
-    uint64_t* src = (uint64_t*)a2->unk18;
+extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* dest /* src: GUESS (medium) */, Struct_140e5b9a0_a2* source /* src: GUESS (medium) */) {
+    uint64_t count = source->unk20;
+    uint64_t* src = (uint64_t*)source->unk18;
     if (count) {
-        uint64_t oldSize = a1->unk20;
-        GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&a1->unk18, &a1->unk18, oldSize + count);
-        uint64_t* dst = &((uint64_t*)a1->unk18)[oldSize];
+        uint64_t oldSize = dest->unk20;
+        GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&dest->unk18, &dest->unk18, oldSize + count);
+        uint64_t* dst = &((uint64_t*)dest->unk18)[oldSize];
         if (count) {
             do {
                 uint64_t p = *src;
@@ -144,8 +144,8 @@ extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* a1, Struct_140e5b9a0_a2* a2) 
         }
     }
 
-    Struct_140e5b9a0_tbl* tbl = (Struct_140e5b9a0_tbl*)a2->unk30;
-    uint64_t* tblPtr = &a2->unk30;
+    Struct_140e5b9a0_tbl* tbl = (Struct_140e5b9a0_tbl*)source->unk30;
+    uint64_t* tblPtr = &source->unk30;
     __m128i it;
     if (tbl) {
         uint64_t mask = tbl->unk08;
@@ -187,7 +187,7 @@ extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* a1, Struct_140e5b9a0_a2* a2) 
         h2 += (uint64_t)keyPtr[7] * 0xD7C3E496A311B1BFULL;
         h2 += (uint64_t)keyPtr[6] * 0x5D02F409D62AEE81ULL;
 
-        Struct_140e5b9a0_dstTbl* dstTbl = (Struct_140e5b9a0_dstTbl*)a1->unk30;
+        Struct_140e5b9a0_dstTbl* dstTbl = (Struct_140e5b9a0_dstTbl*)dest->unk30;
         uint64_t hash = 0xAEB265043C16CB05ULL + h2 + c0;
 
         if (!dstTbl)
@@ -217,7 +217,7 @@ extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* a1, Struct_140e5b9a0_a2* a2) 
                 entry->unk08 = *valPtr;
             } else {
             insert_new:
-                GHashSet_Add_e6a70((long long*)&a1->unk30, (long long)&a1->unk30, (unsigned long long**)&pair, hash);
+                GHashSet_Add_e6a70((long long*)&dest->unk30, (long long)&dest->unk30, (unsigned long long**)&pair, hash);
             }
         }
 

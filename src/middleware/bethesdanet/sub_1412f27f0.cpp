@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1412f27f0_a2_el) == 0x38, "Struct_1412f27f0_a2_el la
 
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a7b0();
-extern "C" unsigned long long* std_Copy_0x38(unsigned long long* a1, unsigned long long* a2, unsigned long long* a3);  // 1412f29c0
+extern "C" unsigned long long* std_Copy_0x38(unsigned long long* source, unsigned long long* sourceEnd, unsigned long long* dest);  // 1412f29c0
 extern "C" char* std_uninitialized_copy_f3e80(char* first, char* last, char* dst, void* al);  // 1412f3e80
 extern "C" void BSPlatform_StringRecord38_dtor(void* a1);  // 1412f4280
 extern "C" char std_vector_Buy_f4390(unsigned long long* self, unsigned long long capacity);  // 1412f4390
@@ -31,12 +31,13 @@ struct Vec56 {
 };
 }
 
-extern "C" void sub_1412f27f0(Vec56* self, Elem56* a2, Elem56* a3) {
-    Elem56* v3 = self->last;
-    Elem56* v5 = self->first;
-    unsigned long long new_size = a3 - a2;
-    unsigned long long old_size = v3 - v5;
-    unsigned long long old_cap = self->end - v5;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1412f27f0(Vec56* self, Elem56* source /* src: GUESS (medium) */, Elem56* a3) {
+    Elem56* oldEnd = self->last;
+    Elem56* oldBegin = self->first;
+    unsigned long long new_size = a3 - source;
+    unsigned long long old_size = oldEnd - oldBegin;
+    unsigned long long old_cap = self->end - oldBegin;
 
     if (new_size > old_cap) {
         if (new_size > 0x492492492492492ULL)
@@ -50,15 +51,15 @@ extern "C" void sub_1412f27f0(Vec56* self, Elem56* a2, Elem56* a3) {
             if (new_cap < new_size)
                 new_cap = new_size;
         }
-        if (v5) {
-            if (v5 != v3) {
+        if (oldBegin) {
+            if (oldBegin != oldEnd) {
                 do {
-                    BSPlatform_StringRecord38_dtor(v5);
-                    ++v5;
-                } while (v5 != v3);
-                v5 = self->first;
+                    BSPlatform_StringRecord38_dtor(oldBegin);
+                    ++oldBegin;
+                } while (oldBegin != oldEnd);
+                oldBegin = self->first;
             }
-            char* raw = (char*)v5;
+            char* raw = (char*)oldBegin;
             unsigned long long bytes = old_cap * 0x38;
             if (bytes >= 0x1000) {
                 char* orig = *(char**)(raw - 8);
@@ -70,14 +71,14 @@ extern "C" void sub_1412f27f0(Vec56* self, Elem56* a2, Elem56* a3) {
             operator_delete_sized((__int64)raw);
         }
         std_vector_Buy_f4390((unsigned long long*)self, new_cap);
-        self->last = (Elem56*)std_uninitialized_copy_f3e80((char*)a2, (char*)a3, (char*)self->first, self);
+        self->last = (Elem56*)std_uninitialized_copy_f3e80((char*)source, (char*)a3, (char*)self->first, self);
     } else if (new_size > old_size) {
-        Elem56* mid = (Elem56*)((Struct_1412f27f0_a2_el*)a2)[old_size].unk00;
-        std_Copy_0x38((unsigned long long*)a2, (unsigned long long*)mid, (unsigned long long*)v5);
+        Elem56* mid = (Elem56*)((Struct_1412f27f0_a2_el*)source)[old_size].unk00;
+        std_Copy_0x38((unsigned long long*)source, (unsigned long long*)mid, (unsigned long long*)oldBegin);
         self->last = (Elem56*)std_uninitialized_copy_f3e80((char*)mid, (char*)a3, (char*)self->last, self);
     } else {
-        Elem56* new_last = (Elem56*)((Struct_1412f27f0_a2_el*)v5)[new_size].unk00;
-        std_Copy_0x38((unsigned long long*)a2, (unsigned long long*)a3, (unsigned long long*)v5);
+        Elem56* new_last = (Elem56*)((Struct_1412f27f0_a2_el*)oldBegin)[new_size].unk00;
+        std_Copy_0x38((unsigned long long*)source, (unsigned long long*)a3, (unsigned long long*)oldBegin);
         Elem56* cur_last = self->last;
         for (Elem56* p = new_last; p != cur_last; ++p)
             BSPlatform_StringRecord38_dtor(p);

@@ -13,13 +13,14 @@ extern "C" char DAT_141867190[];
 extern "C" char DAT_141867170[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_1403ffbe0(bhkCharacterPointCollector* self) {
     try {
         *(void**)self = hkpAllCdPointCollector_vftable;
         self->hits.size = 0;
-        int v2 = self->hits.capacityAndFlags;
-        if (v2 >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(*(void**)&self->hits, (unsigned)(v2 << 6));
+        int capFlags = self->hits.capacityAndFlags;
+        if (capFlags >= 0) {
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(*(void**)&self->hits, (unsigned)(capFlags << 6));
         }
         *(void**)&self->hits = 0;
         self->hits.capacityAndFlags = 0x80000000u;

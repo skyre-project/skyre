@@ -17,8 +17,9 @@ static_assert(sizeof(Struct_140cc80e0_p) == 0x30, "Struct_140cc80e0_p layout");
 // Skips whitespace bytes (0x09,0x0A,0x0D,0x20) in a reader cursor, refilling via sub_140cc0a80; returns 3.
 extern "C" void hkParserBuffer_read(void* self, unsigned int n);  // 140cc0a80
 
-extern "C" __int64 sub_140cc80e0(hkXmlLexAnalyzer* a1) {
-    hkParserBuffer* p = &a1->buffer;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140cc80e0(hkXmlLexAnalyzer* lexer /* src: GUESS (medium) */) {
+    hkParserBuffer* p = &lexer->buffer;
     unsigned long long mask = 0x100002600ULL;
     for (;;) {
         unsigned char c = *(unsigned char*)p->pos;
@@ -28,14 +29,14 @@ extern "C" __int64 sub_140cc80e0(hkXmlLexAnalyzer* a1) {
         }
         if (c > 0x20u || !_bittest64((__int64*)&mask, c))
             break;
-        __int64 v4 = (long long)p->pos;
-        if (v4 >= (long long)p->buffer.data + (__int64)p->buffer.size) {
+        __int64 bufPos = (long long)p->pos;
+        if (bufPos >= (long long)p->buffer.data + (__int64)p->buffer.size) {
             hkParserBuffer_read(p, 0x100);
-            v4 = (long long)p->pos;
-            if (v4 >= (long long)p->buffer.data + (__int64)p->buffer.size)
+            bufPos = (long long)p->pos;
+            if (bufPos >= (long long)p->buffer.data + (__int64)p->buffer.size)
                 continue;
         }
-        *(long long*)&*(void**)&p->pos = v4 + 1;
+        *(long long*)&*(void**)&p->pos = bufPos + 1;
     }
     return 3;
 }

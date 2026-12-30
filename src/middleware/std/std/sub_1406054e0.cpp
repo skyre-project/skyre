@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_1406054e0_a1) == 0x78, "Struct_1406054e0_a1 layout")
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void sub_1406054e0(Struct_1406054e0_a1* self /* src: GUESS (medium) */, char a2) {
+extern "C" void sub_1406054e0(Struct_1406054e0_a1* self /* src: GUESS (medium) */, char freeSelf /* src: GUESS (medium) */) {
     Struct_1406054e0_v2* unk38 = (Struct_1406054e0_v2*)&self->unk38;
-    char copy = a2;
+    char copy = freeSelf;
     char* unk70 = self->unk70;
     if (unk70) {
         bool ne = (unk70 != (char*)unk38);

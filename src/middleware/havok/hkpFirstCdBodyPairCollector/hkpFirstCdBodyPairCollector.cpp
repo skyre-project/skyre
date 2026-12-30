@@ -23,24 +23,25 @@ struct Target {
 }
 
 // sub_140b3b180  name: hkpFirstCdBodyPairCollector::addCdBodyPair  // src: LE_MAP (?addCdBodyPair@hkpFirstCdBodyPairCollector@@MAEXABVhkpCdBody@@0@Z, matched by vtable slot 0x1 of hkpFirstCdBodyPairCollector)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b3b180: stores root nodes (followed via +0x18) and IDs (+0x8) of two inputs into self
 void hkpFirstCdBodyPairCollector::addCdBodyPair_140b3b180(void* a2__p, void* a3__p) {
     SKD_FN(140b3b180);
     Target* self = (Target*)this;
-    Node* a2 = (Node*)a2__p;
-    Node* a3 = (Node*)a3__p;
-    Node* curA = a2;
-    for (Node* next = a2->parent; next; next = next->parent) {
+    Node* nodeA = (Node*)a2__p;
+    Node* nodeB = (Node*)a3__p;
+    Node* curA = nodeA;
+    for (Node* next = nodeA->parent; next; next = next->parent) {
         curA = next;
     }
     self->rootA = curA;
-    self->idA = a2->id;
+    self->idA = nodeA->id;
 
-    Node* curB = a3;
-    for (Node* next = a3->parent; next; next = next->parent) {
+    Node* curB = nodeB;
+    for (Node* next = nodeB->parent; next; next = next->parent) {
         curB = next;
     }
     self->rootB = curB;
-    self->idB = a3->id;
+    self->idB = nodeB->id;
     self->valid = true;
 }

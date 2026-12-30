@@ -43,27 +43,28 @@ extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, vo
 extern "C" char* GASFilterParams_Copy(char* a, char* b);  // 140dde680
 extern "C" char DAT_141a2d600[];
 
-extern "C" void sub_140ddfff0(GASFnCall* a1) {
-    if (GASFnCall_CheckThisPtr(a1, 0x27)) {
-        uintptr_t v2 = (uintptr_t)a1->ThisPtr;
-        char* v3 = (char*)(v2 - 0x20);
-        if (!v2)
-            v3 = nullptr;
-        if (v3) {
-            GASEnvironment* ctx = a1->Env;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ddfff0(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (GASFnCall_CheckThisPtr(fnCall, 0x27)) {
+        uintptr_t thisRaw = (uintptr_t)fnCall->ThisPtr;
+        char* filterBase = (char*)(thisRaw - 0x20);
+        if (!thisRaw)
+            filterBase = nullptr;
+        if (filterBase) {
+            GASEnvironment* ctx = fnCall->Env;
             Struct_140ddfff0_d* d = (Struct_140ddfff0_d*)(*(int64_t*)&ctx->StringContext_pContext);
-            GASObject* v4 = GASEnvironment_OperatorNew_2c5e0(ctx, d->unk548, &d->unk148, 0, 0xFFFFFFFFu);
-            GASFilterParams_Copy((char*)&(((Struct_140ddfff0_v4*)v4)->unk68), (char*)((Struct_140ddfff0_v3*)v3)->unk68);
-            GASValue_SetAsObject((char*)a1->Result, (char*)v4);
-            if (v4) {
-                int eax = v4->RefCount;
+            GASObject* copyObject = GASEnvironment_OperatorNew_2c5e0(ctx, d->unk548, &d->unk148, 0, 0xFFFFFFFFu);
+            GASFilterParams_Copy((char*)&(((Struct_140ddfff0_v4*)copyObject)->unk68), (char*)((Struct_140ddfff0_v3*)filterBase)->unk68);
+            GASValue_SetAsObject((char*)fnCall->Result, (char*)copyObject);
+            if (copyObject) {
+                int eax = copyObject->RefCount;
                 if (eax & 0x3ffffff) {
-                    v4->RefCount = eax - 1;
-                    GRefCountBaseGC_323_ReleaseInternal((char*)v4);
+                    copyObject->RefCount = eax - 1;
+                    GRefCountBaseGC_323_ReleaseInternal((char*)copyObject);
                 }
             }
         }
     } else {
-        GASFnCall_ThisPtrError((char*)a1, str_GlowFilter, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_GlowFilter, 0, 0);
     }
 }

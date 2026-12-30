@@ -1,8 +1,8 @@
 // name: bnet::GetEnvironmentName  // src: GUESS (confidence: high) (Maps an environment type ID (1..8) to its string name, or "(null)")
 // Maps an environment type ID (1..8) to its string name, or "(null)".
 
-extern "C" const char* sub_14128f600(int a1) {
-    switch (a1) {
+extern "C" const char* sub_14128f600(int envId /* src: GUESS (medium) */) {
+    switch (envId) {
     case 1:
         return "Development";
     case 2:

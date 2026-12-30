@@ -31,15 +31,16 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 // Look up an entry via ctx and conditionally mark/release it; returns al (approximated).
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dab7a0(GASFnCall* self /* src: GUESS (medium) */) {
     GASValue* resultValue = self->Result;
     GASValue_DropRefs(resultValue);
     resultValue->T = 1;
     if (self->NArgs >= 1) {
         long long environment = (long long)self->Env;
-        char* v5 = GASFnCall_Arg((char*)self, 0);
+        char* argValue = GASFnCall_Arg((char*)self, 0);
         Struct_140dab7a0_v10* linkageId;
-        GASValue_ToStringImpl(v5, (long long*)&linkageId, environment, -1, 0);
+        GASValue_ToStringImpl(argValue, (long long*)&linkageId, environment, -1, 0);
         Struct_140dab7a0_v6* bitmap = (Struct_140dab7a0_v6*)GASBitmapData_LoadBitmap((char*)self->Env, (long long*)&linkageId);
         if (bitmap) {
             GASValue_SetAsObject((char*)self->Result, (char*)bitmap);

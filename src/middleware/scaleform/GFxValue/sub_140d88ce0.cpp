@@ -65,6 +65,7 @@ extern "C" int GFx_StringToIMEStyleCategory(long long* self);  // 140d91c20
 extern "C" long long GASFnCall_Arg(long long* self, int idx);  // 140d0c7f0
 extern "C" void GASTextFieldProto_MakeStyle(GASFnCall* self, long long slot);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140d88ce0(GASFnCall* object /* src: GUESS (low) */) {
     unsigned char* unk08 = (unsigned char*)(void*)object->Result;
     char r = 0;
@@ -104,15 +105,15 @@ extern "C" int sub_140d88ce0(GASFnCall* object /* src: GUESS (low) */) {
                     }
                     if (imeCompositionStringStyles) {
                         long long unk30 = (long long)(void*)object->Env;
-                        long long v13 = GASFnCall_Arg((long long*)object, 0);
-                        long long v18 = 0;
-                        GASValue_ToStringImpl((char*)v13, &v18, unk30, -1, 0);
-                        int styleCategory = GFx_StringToIMEStyleCategory(&v18);
+                        long long styleArgument = GASFnCall_Arg((long long*)object, 0);
+                        long long styleText = 0;
+                        GASValue_ToStringImpl((char*)styleArgument, &styleText, unk30, -1, 0);
+                        int styleCategory = GFx_StringToIMEStyleCategory(&styleText);
                         if (styleCategory < 5)
                             GASTextFieldProto_MakeStyle(object, (long long)((char*)&((GFxTextHighlightInfo*)imeCompositionStringStyles)[(long long)styleCategory]));
-                        Struct_140d88ce0_v15* v15 = (Struct_140d88ce0_v15*)v18;
-                        if ((v15->unk10)-- == 1)
-                            GASStringNode_ReleaseNode((Obj*)v15);
+                        Struct_140d88ce0_v15* styleNode = (Struct_140d88ce0_v15*)styleText;
+                        if ((styleNode->unk10)-- == 1)
+                            GASStringNode_ReleaseNode((Obj*)styleNode);
                     }
                     unsigned int refCount = textFieldObject->unk10;
                     if (refCount & 0x3FFFFFF) {

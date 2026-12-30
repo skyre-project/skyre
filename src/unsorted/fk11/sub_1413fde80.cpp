@@ -61,25 +61,25 @@ extern "C" void (*DAT_143356370)(void*);
 
 extern "C" long long std_vector_dtor_6dbf0(long long* self);  // 14126dbf0
 extern "C" int bnet_ParseLanguage(const char* s);  // 141301ba0
-extern "C" __int64 std_vector_dtor_7cf60(__int64* a1);  // 14137cf60
+extern "C" __int64 std_vector_dtor_7cf60(__int64* ownedSlot);  // 14137cf60
 extern "C" void UnescapeJsonText_bf730(char* a1, Buf* a2, __int64 aw3, __int64 aw4);  // 1413bf730
-extern "C" int bnet_JsonNode_ReadFixedString(void* a1, void* str, unsigned long long* a3);  // 1413e7030
+extern "C" int bnet_JsonNode_ReadFixedString(void* a1, void* str, unsigned long long* dest);  // 1413e7030
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
 extern "C" long long* std_optional_assign_e7bc0(char* self, char* other);  // 1413e7bc0
-extern "C" bool bnet_Json_ReadArray_e82a0(ParseContext* a1, const char* path, void (*a3)(void*, unsigned long long, uint64_t*, char*), TargetVec* a4, bool a5, bool a6);  // 1413e82a0
+extern "C" bool bnet_Json_ReadArray_e82a0(ParseContext* context, const char* path, void (*a3)(void*, unsigned long long, uint64_t*, char*), TargetVec* items, bool optional, bool allowNull);  // 1413e82a0
 extern "C" unsigned char ReadJsonList_e9450(char** context, const char* name, void (*convert)(unsigned long long, long long, void*, void*), long long* out, char optional, char nullable);  // 1413e9450
-extern "C" bool bnet_Json_ReadArray_eb270(char** a1, char* a2, void (*a3)(void*, char*, char*, char*), char** allocator, bool a5, bool a6);  // 1413eb270
+extern "C" bool bnet_Json_ReadArray_eb270(char** context, char* path, void (*a3)(void*, char*, char*, char*), char** allocator, bool optional, bool allowNull);  // 1413eb270
 extern "C" bool ReadJsonObject_ec770(const char** context, const char* name, void (*convert)(int*, long long, const char*, const char*), long long out, char optional, char nullable);  // 1413ec770
-extern "C" bool bnet_Json_ConvertEnum(char* self, const char* a2, char* (*function)(const char**, char*), long long* out, unsigned char optional);  // 1413ed0b0
+extern "C" bool bnet_Json_ConvertEnum(char* self, const char* path, char* (*function)(const char**, char*), long long* out, unsigned char optional);  // 1413ed0b0
 extern "C" char ReadJsonString_edc60(void** context, char* name, void* out, char optional, char nullable);  // 1413edc60
-extern "C" char bnet_Json_ReadString(char** a1, char* a2, char* a3, char a4, char a5);  // 1413ede40
-extern "C" bool bnet_Json_ReadString_Required(char** p1, void* p2, void* p3, bool optional, bool nullable);  // 1413ee540
+extern "C" char bnet_Json_ReadString(char** context, char* path, char* dest, char a4, char a5);  // 1413ede40
+extern "C" bool bnet_Json_ReadString_Required(char** context, void* memberName, void* out, bool optional, bool nullable);  // 1413ee540
 extern "C" char ReadJsonString_ee900(const char** context, char* name, void* out, bool optional, bool nullable);  // 1413ee900
 extern "C" char ReadJsonString_eeae0(void** context, char* name, void* out, char optional, char nullable);  // 1413eeae0
 extern "C" long long UnescapeJsonText_efa30(char** a1, long long a2, __int64 aw3, __int64 aw4);  // 1413efa30
 extern "C" char* FixedString_assign_fbe90(char* self, char* text);  // 1413fbe90
 extern "C" char ConvertCategory_fdc60(const char* json, long long category, char* error, const char* request);  // 1413fdc60
-extern "C" void bnet_Mods_ConvertContentVersion(void* a1, void* a2, void* a3, void* a4);  // 1413ff420
+extern "C" void bnet_Mods_ConvertContentVersion(void* a1, void* version, void* error, void* request);  // 1413ff420
 extern "C" bool ConvertHardwarePlatforms(void* json, void* platforms, void* error, void* request);  // 141400330
 extern "C" char bnet_Mods_ConvertMediaItem(char* self, char* a2, unsigned long long* out, unsigned long long* request);  // 141400a60
 extern "C" char* ModerationStateFromText(char* result, const char* name);  // 141400fb0

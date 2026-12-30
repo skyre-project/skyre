@@ -79,6 +79,7 @@ struct GV {
     long long x;
 };
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* mappingRequest /* src: GUESS (medium) */) {
     int idx = mappingRequest->unk08;
     Struct_14117ba40_v3* inputMappings = &((Struct_14117ba40_v3*)controlMap->controlMap[0])[(long long)idx];
@@ -93,16 +94,16 @@ extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* 
             break;
         if (unk00->unk0D) {
             unsigned buttonKey = unk00->unk08;
-            void* v18 = 0;
-            GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, buttonKey, &v18);
-            if (BSFixedString_length(&v18)) {
-                GV v12, nameValue, buttonValue;
-                v12.p = 0;
-                v12.t = 0;
+            void* buttonName = 0;
+            GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, buttonKey, &buttonName);
+            if (BSFixedString_length(&buttonName)) {
+                GV eventObject, nameValue, buttonValue;
+                eventObject.p = 0;
+                eventObject.t = 0;
                 nameValue.p = 0;
                 nameValue.t = 0;
                 typedef void (*MkFn)(void*, GV*, int, int, int);
-                (*(MkFn*)(*(char**)mappingRequest->unk00 + 0x68))((void*)mappingRequest->unk00, &v12, 0, 0, 0);
+                (*(MkFn*)(*(char**)mappingRequest->unk00 + 0x68))((void*)mappingRequest->unk00, &eventObject, 0, 0, 0);
                 long long eventName = *(long long*)unk00;
                 if (nameValue.t & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(nameValue.p, &nameValue, nameValue.x);
@@ -110,14 +111,14 @@ extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* 
                 }
                 nameValue.t = 4;
                 nameValue.x = eventName;
-                GFxValue_ObjectInterface_SetMember(v12.p, v12.x, str_mapName, &nameValue, (v12.t & 0x8f) == 8);
-                GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, buttonKey, &v18);
+                GFxValue_ObjectInterface_SetMember(eventObject.p, eventObject.x, str_mapName, &nameValue, (eventObject.t & 0x8f) == 8);
+                GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, buttonKey, &buttonName);
                 buttonValue.p = 0;
                 buttonValue.t = 4;
-                buttonValue.x = (long long)v18;
-                GFxValue_ObjectInterface_SetMember(v12.p, v12.x, str_buttonName, &buttonValue, (v12.t & 0x8f) == 8);
+                buttonValue.x = (long long)buttonName;
+                GFxValue_ObjectInterface_SetMember(eventObject.p, eventObject.x, str_buttonName, &buttonValue, (eventObject.t & 0x8f) == 8);
                 Struct_14117ba40_q* q = mappingRequest->unk10;
-                GFxValue_ObjectInterface_PushBack(q->unk00, q->unk10, &v12);
+                GFxValue_ObjectInterface_PushBack(q->unk00, q->unk10, &eventObject);
                 if (buttonValue.t & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(buttonValue.p, &buttonValue, buttonValue.x);
                     buttonValue.p = 0;
@@ -126,10 +127,10 @@ extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* 
                     GFxValue_ObjectInterface_ObjectRelease(nameValue.p, &nameValue, nameValue.x);
                     nameValue.p = 0;
                 }
-                if (v12.t & 0x40)
-                    GFxValue_ObjectInterface_ObjectRelease(v12.p, &v12, v12.x);
+                if (eventObject.t & 0x40)
+                    GFxValue_ObjectInterface_ObjectRelease(eventObject.p, &eventObject, eventObject.x);
             }
-            BSFixedString_Release(&v18);
+            BSFixedString_Release(&buttonName);
         }
         ++unk00;
     }

@@ -44,6 +44,7 @@ struct Blob {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140d63a60(GFxSprite* self) {
     Blob blob;
     blob.q = 1;
@@ -52,7 +53,7 @@ extern "C" __int64 sub_140d63a60(GFxSprite* self) {
     bool hasEventHandler = GFxASCharacter_HasEventHandler((char*)self, (unsigned int*)&blob);
     char* actionQueue = (char*)&self->pRoot->ActionQueue;
     Struct_140d4aca0* queuedAction;
-    __m128i v7;
+    __m128i eventRecord;
     if (hasEventHandler) {
         Blob loadEvent;
         loadEvent.q = 1;
@@ -68,7 +69,7 @@ extern "C" __int64 sub_140d63a60(GFxSprite* self) {
         char* old2 = (char*)queuedAction->unk18;
         if (old2)
             GRefCountNTSImpl_Release(old2);
-        v7 = _mm_loadu_si128((__m128i*)&loadEvent);
+        eventRecord = _mm_loadu_si128((__m128i*)&loadEvent);
     } else {
         Blob initializeEvent;
         initializeEvent.q = 1;
@@ -84,10 +85,10 @@ extern "C" __int64 sub_140d63a60(GFxSprite* self) {
         char* old2 = (char*)queuedAction->unk18;
         if (old2)
             GRefCountNTSImpl_Release(old2);
-        v7 = _mm_loadu_si128((__m128i*)&initializeEvent);
+        eventRecord = _mm_loadu_si128((__m128i*)&initializeEvent);
     }
     queuedAction->unk18 = 0;
-    _mm_storeu_si128((__m128i*)&queuedAction->unk20, v7);
+    _mm_storeu_si128((__m128i*)&queuedAction->unk20, eventRecord);
     self->Flags |= 0x20;
     GFxSprite_ExecuteFrameTags((char*)self, 0);
 

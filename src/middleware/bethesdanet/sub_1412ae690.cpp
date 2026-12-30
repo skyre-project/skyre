@@ -44,7 +44,7 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char vtbl_141ad8218[];
 extern "C" char vtbl_141ad8238[];
 extern "C" void* bnet_CallbackParams_ctor(void* self, void* documentId, void* versionText, void* languageText);  // 1412ab870
-extern "C" void* bnet_DeleteObject_a8ee0(void* a1);  // 1412a8ee0
+extern "C" void* bnet_DeleteObject_a8ee0(void* holder);  // 1412a8ee0
 
 namespace {
 struct UniqueFunc {
@@ -58,29 +58,30 @@ struct UniqueFunc {
 };
 }
 
-extern "C" void** sub_1412ae690(Struct_1412ae690_a1* a1, void** a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1412ae690(Struct_1412ae690_a1* source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_1412ae690_rdi* rdi = (Struct_1412ae690_rdi*)g_bnet_ModDetails_dtor_pItem(0x1E20);
     rdi->unk00 = vtbl_141ad8218;
     Struct_1412ae690_r14* r14 = (Struct_1412ae690_r14*)&rdi->unk08;
-    void* rcx = a1->unk08;
+    void* rcx = source->unk08;
     UniqueFunc tmp1;
     UniqueFunc tmp2;
     unsigned int flags = 0;
     UniqueFunc* chosen;
-    void* p0;
+    void* ownedPtr;
     if (rcx) {
         typedef UniqueFunc* (*CloneFn)(void*, UniqueFunc*, char*, int);
         CloneFn fn = *(CloneFn*)(*(char**)rcx + 0x10);
         chosen = fn(rcx, &tmp2, (char*)&r14->unk10, 0x60);
         flags = 4;
-        p0 = chosen->ptr;
+        ownedPtr = chosen->ptr;
     } else {
         tmp1.del = nullptr;
         chosen = &tmp1;
         flags = 8;
-        p0 = nullptr;
+        ownedPtr = nullptr;
     }
-    ((long long*)r14)[0] = (long long)p0;
+    ((long long*)r14)[0] = (long long)ownedPtr;
     ((long long*)r14)[1] = (long long)chosen->del;
     chosen->ptr = nullptr;
     chosen->del = nullptr;
@@ -97,10 +98,10 @@ extern "C" void** sub_1412ae690(Struct_1412ae690_a1* a1, void** a2) {
     tmp2.del = nullptr;
     bnet_CallbackParams_ctor(&rdi->unk78, nullptr, nullptr, nullptr);
     rdi->unk1E18 = 0;
-    rdi->unk78 = a1->unk78;
-    rdi->unk1E10 = a1->unk1E10;
+    rdi->unk78 = source->unk78;
+    rdi->unk1E10 = source->unk1E10;
     rdi->unk00 = vtbl_141ad8238;
-    a2[0] = rdi;
-    a2[1] = (void*)bnet_DeleteObject_a8ee0;
-    return a2;
+    out[0] = rdi;
+    out[1] = (void*)bnet_DeleteObject_a8ee0;
+    return out;
 }

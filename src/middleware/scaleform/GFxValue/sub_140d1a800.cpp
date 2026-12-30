@@ -69,6 +69,7 @@ extern "C" void GASString_assign(void* slot, unsigned long long v);  // 140d08eb
 extern "C" void RefCountImpl_Release(void* o);  // 140cf3250
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d1a800(GASFnCall* self) {
     GASEnvironment* environment = (GASEnvironment*)(*(void**)&self->Env);
     if (environment) {
@@ -91,9 +92,9 @@ extern "C" void sub_140d1a800(GASFnCall* self) {
         resultValue->T = 5;
         resultValue->unk08 = constStringNode;
         ++constStringNode->unk10;
-        Obj* v7 = (Obj*)constStringNode;
-        if (--((Struct_140d1a800_v7*)v7)->unk10 == 0)
-            GASStringNode_ReleaseNode(v7);
+        Obj* nodeRef = (Obj*)constStringNode;
+        if (--((Struct_140d1a800_v7*)nodeRef)->unk10 == 0)
+            GASStringNode_ReleaseNode(nodeRef);
         if (imeManager)
             RefCountImpl_Release(imeManager);
     }

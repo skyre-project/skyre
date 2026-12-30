@@ -134,56 +134,56 @@ struct IAllocatorFunctor {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* a1, Struct_14092d3d0_a2* entryList /* src: GUESS (low) */) {
+extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* favoritesMenu /* src: GUESS (medium) */, Struct_14092d3d0_a2* entryList /* src: GUESS (low) */) {
     void** inv = TESObjectREFR_GetInventoryChanges(g_pPlayer);
-    ll* v4 = InventoryChanges_GetInventoryItemAt(inv, 0);
+    ll* entry = InventoryChanges_GetInventoryItemAt(inv, 0);
     unsigned int i = 1;
-    if (!v4)
-        return v4;
+    if (!entry)
+        return entry;
 
     char Buffer[1024];
     do {
-        void* favoriteExtraList = InventoryEntryData_GetFavoriteExtraList((char*)v4);
-        void* formByNumericID = TESForm_GetFormByNumericID(((Struct_14092d3d0_a0*)(*(char**)v4))->unk14);
+        void* favoriteExtraList = InventoryEntryData_GetFavoriteExtraList((char*)entry);
+        void* formByNumericID = TESForm_GetFormByNumericID(((Struct_14092d3d0_a0*)(*(char**)entry))->unk14);
         bool ok = (favoriteExtraList && formByNumericID);
         if (ok) {
-            ll v11 = *v4;
-            char* v12 = Buffer;
-            GFxValue v28;
-            GFxValue v25;
+            ll savedEntry = *entry;
+            char* labelText = Buffer;
+            GFxValue itemValue;
+            GFxValue scratchValue;
 
-            void* view = a1->unk10;
+            void* view = favoritesMenu->unk10;
             (*(void(__fastcall**)(void*, GFxValue*, void*, void*, unsigned int))(*(char**)view + 0x68))(
-                view, &v28, nullptr, nullptr, 0);
+                view, &itemValue, nullptr, nullptr, 0);
 
-            if ((int)InventoryEntryData_GetCountDelta((char*)v4) > 1) {
-                unsigned int count = InventoryEntryData_GetCountDelta((char*)v4);
-                char* name = ItemChange_GetDisplayFullName((void**)v4);
+            if ((int)InventoryEntryData_GetCountDelta((char*)entry) > 1) {
+                unsigned int count = InventoryEntryData_GetCountDelta((char*)entry);
+                char* name = ItemChange_GetDisplayFullName((void**)entry);
                 crt_sprintf_s_18990(Buffer, 0x400, "%s (%d)", name, count);
             } else {
-                v12 = ItemChange_GetDisplayFullName((void**)v4);
+                labelText = ItemChange_GetDisplayFullName((void**)entry);
             }
 
-            GFxMovieView_CreateString(a1->unk10, &v25, v12);
-            v28.SetMember("text", &v25);
+            GFxMovieView_CreateString(favoritesMenu->unk10, &scratchValue, labelText);
+            itemValue.SetMember("text", &scratchValue);
 
-            v25.SetNumber(a1->unk68);
-            v28.SetMember("index", &v25);
+            scratchValue.SetNumber(favoritesMenu->unk68);
+            itemValue.SetMember("index", &scratchValue);
 
-            char* form = *(char**)v4;
+            char* form = *(char**)entry;
             char* favMgr = g_pPlayer;
-            long long r1 = (long long)InventoryEntryData_GetWornExtra((char*)v4, 1);
-            long long r0 = (long long)InventoryEntryData_GetWornExtra((char*)v4, 0);
+            long long r1 = (long long)InventoryEntryData_GetWornExtra((char*)entry, 1);
+            long long r0 = (long long)InventoryEntryData_GetWornExtra((char*)entry, 0);
             double equipState = (double)(int)Actor_GetEquipState(favMgr, form, r0, r1);
-            v25.SetNumber(equipState);
-            v28.SetMember("equipState", &v25);
+            scratchValue.SetNumber(equipState);
+            itemValue.SetMember("equipState", &scratchValue);
 
-            void* exList = InventoryEntryData_GetFavoriteExtraList((char*)v4);
+            void* exList = InventoryEntryData_GetFavoriteExtraList((char*)entry);
             signed char hotkey = ExtraDataList_GetHotkeyIndex(exList);
-            v25.SetNumber((double)(int)hotkey);
-            v28.SetMember("hotkey", &v25);
+            scratchValue.SetNumber((double)(int)hotkey);
+            itemValue.SetMember("hotkey", &scratchValue);
 
-            Struct_14092d3d0_arr* arr = (Struct_14092d3d0_arr*)&a1->favorites;
+            Struct_14092d3d0_arr* arr = (Struct_14092d3d0_arr*)&favoritesMenu->favorites;
             unsigned int idx;
             {
                 IAllocatorFunctor functor(((char*)arr));
@@ -191,19 +191,19 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* a1, Struct_14092d3d0_a2* entry
             }
             if (idx != 0xFFFFFFFF) {
                 ll* elem = (ll*)&((Struct_14092d3d0_arr_el*)(*(char**)arr))[(unsigned long long)idx];
-                elem[0] = v11;
-                elem[1] = (ll)v4;
+                elem[0] = savedEntry;
+                elem[1] = (ll)entry;
             }
 
-            GFxValue_ObjectInterface_PushBack((void**)entryList->unk00, (char*)entryList->unk10, &v28);
+            GFxValue_ObjectInterface_PushBack((void**)entryList->unk00, (char*)entryList->unk10, &itemValue);
         } else {
-            InventoryEntryData_dtor((Owner*)v4);
-            operator_delete_sized(v4, 0x18);
+            InventoryEntryData_dtor((Owner*)entry);
+            operator_delete_sized(entry, 0x18);
         }
 
-        v4 = InventoryChanges_GetInventoryItemAt(inv, i);
+        entry = InventoryChanges_GetInventoryItemAt(inv, i);
         ++i;
-    } while (v4);
+    } while (entry);
 
-    return v4;
+    return entry;
 }

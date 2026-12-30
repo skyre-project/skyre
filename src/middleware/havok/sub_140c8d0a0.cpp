@@ -10,6 +10,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
 // hkBaseObject init/teardown: set vtable, optional free via sub_141177a80 or TLS manager vcall.
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpConvexListAgent* sub_140c8d0a0(hkpConvexListAgent* self, char flags) {
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -19,9 +20,9 @@ extern "C" hkpConvexListAgent* sub_140c8d0a0(hkpConvexListAgent* self, char flag
         return self;
     }
     unsigned short sz = self->memSizeAndFlags;
-    unsigned v4 = (sz == 0xFFFF) ? 0xA0u : (unsigned)sz;
+    unsigned allocSize = (sz == 0xFFFF) ? 0xA0u : (unsigned)sz;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

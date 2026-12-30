@@ -18,15 +18,16 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" void GASIme_BroadcastOnIMEComposition(Struct_140d192f0* p, long long* out);  // 140dd1d80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd5790(GASFnCall* self /* src: GUESS (medium) */) {
     long long unk30 = (long long)(Struct_140d192f0*)self->Env;
     if (unk30) {
-        char* v3 = (char*)GASFnCall_Arg(self, 0);
-        long long v6;
-        GASValue_ToStringImpl(v3, &v6, unk30, -1, 0);
-        GASIme_BroadcastOnIMEComposition((Struct_140d192f0*)self->Env, &v6);
-        Struct_140dd5790_v4* v4 = (Struct_140dd5790_v4*)v6;
-        if (--v4->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v4);
+        char* argValue = (char*)GASFnCall_Arg(self, 0);
+        long long stringResult;
+        GASValue_ToStringImpl(argValue, &stringResult, unk30, -1, 0);
+        GASIme_BroadcastOnIMEComposition((Struct_140d192f0*)self->Env, &stringResult);
+        Struct_140dd5790_v4* stringNode = (Struct_140dd5790_v4*)stringResult;
+        if (--stringNode->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)stringNode);
     }
 }

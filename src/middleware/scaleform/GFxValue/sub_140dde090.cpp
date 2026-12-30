@@ -42,21 +42,21 @@ extern "C" char* GASFilterParams_Copy(char* a, char* b);  // 140dde680
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dde090(GASFnCall* self) {
     if (GASFnCall_CheckThisPtr(self, 0x26)) {
-        char* v2 = (char*)(*(int64_t*)&self->ThisPtr);
-        Struct_140dde090_v3* v3 = (Struct_140dde090_v3*)(v2 - 0x20);
-        if (!v2)
-            v3 = 0;
-        if (v3) {
+        char* thisBase = (char*)(*(int64_t*)&self->ThisPtr);
+        Struct_140dde090_v3* filterBase = (Struct_140dde090_v3*)(thisBase - 0x20);
+        if (!thisBase)
+            filterBase = 0;
+        if (filterBase) {
             GASEnvironment* ctx = (GASEnvironment*)(*(void**)&self->Env);
             GASGlobalContext* p = ctx->StringContext_pContext;
-            GASObject* v4 = GASEnvironment_OperatorNew_2c5e0(ctx, (char*)(void*)p->FlashFiltersPackage, ((Struct_140dde090_p*)p)->unk140, 0, 0xFFFFFFFF);
-            GASFilterParams_Copy((char*)&(((Struct_140dde090_v4*)v4)->unk68), (char*)&v3->unk68);
-            GASValue_SetAsObject((char*)(*(int64_t*)&self->Result), (char*)v4);
-            if (v4) {
-                int refCount = v4->RefCount;
+            GASObject* newFilter = GASEnvironment_OperatorNew_2c5e0(ctx, (char*)(void*)p->FlashFiltersPackage, ((Struct_140dde090_p*)p)->unk140, 0, 0xFFFFFFFF);
+            GASFilterParams_Copy((char*)&(((Struct_140dde090_v4*)newFilter)->unk68), (char*)&filterBase->unk68);
+            GASValue_SetAsObject((char*)(*(int64_t*)&self->Result), (char*)newFilter);
+            if (newFilter) {
+                int refCount = newFilter->RefCount;
                 if (refCount & 0x3ffffff) {
-                    v4->RefCount = refCount - 1;
-                    GRefCountBaseGC_323_ReleaseInternal((char*)v4);
+                    newFilter->RefCount = refCount - 1;
+                    GRefCountBaseGC_323_ReleaseInternal((char*)newFilter);
                 }
             }
         }

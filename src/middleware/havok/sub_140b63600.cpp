@@ -29,15 +29,15 @@ static_assert(sizeof(Struct_140b63600_a1) == 0xAC, "Struct_140b63600_a1 layout")
 }
 extern "C" void QuantizeFloatToByte(void* self, float* v);  // 140aa4190
 
-extern "C" char* sub_140b63600(Struct_140b63600_a1* a1) {
+extern "C" char* sub_140b63600(Struct_140b63600_a1* self /* src: GUESS (high) */) {
     float v = 1.0f;
-    a1->unk00 = 2;
-    a1->unk90 = 0x17;
-    a1->setupStabilization_enabled = 0;
-    a1->setupStabilization_maxAngle = 0x5F7FFFF0u;
-    a1->unkA0 = 0xC;
-    a1->unkA4 = 0x10005u;
-    QuantizeFloatToByte(&a1->unkA8, &v);
-    *(long long*)((Struct_140b63600_a1_2*)a1)->unkAC = 0x7F7FFFEELL;
-    return (char*)a1;
+    self->unk00 = 2;
+    self->unk90 = 0x17;
+    self->setupStabilization_enabled = 0;
+    self->setupStabilization_maxAngle = 0x5F7FFFF0u;
+    self->unkA0 = 0xC;
+    self->unkA4 = 0x10005u;
+    QuantizeFloatToByte(&self->unkA8, &v);
+    *(long long*)((Struct_140b63600_a1_2*)self)->unkAC = 0x7F7FFFEELL;
+    return (char*)self;
 }

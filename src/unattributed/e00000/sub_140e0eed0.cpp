@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_140e0eed0_up) == 0x8, "Struct_140e0eed0_up layout");
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_1420ce310[];  // 0x1420ce360 (the u16 table) is DAT_1420ce310 + 0x50
-extern "C" void GArrayDataBase_Reserve_653a0(void** a1, void* a2, unsigned long long a3);  // 140d653a0
+extern "C" void GArrayDataBase_Reserve_653a0(void** arrayData, void* a2, unsigned long long a3);  // 140d653a0
 
 namespace {
 struct Buf {

@@ -46,9 +46,9 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
-extern "C" void* sub_140e03bd0(GFxFillStyle* a1, GFxFillStyle* a2) {
-    GFxFillStyle* d = a1;
-    GFxFillStyle* s = a2;
+extern "C" void* sub_140e03bd0(GFxFillStyle* destFill /* src: GUESS (medium) */, GFxFillStyle* srcFill /* src: GUESS (medium) */) {
+    GFxFillStyle* d = destFill;
+    GFxFillStyle* s = srcFill;
     if (((*(unsigned char*)s) & 0x10) != 0) {
         void* v = (s->RawColor);
         if (v)
@@ -80,5 +80,5 @@ extern "C" void* sub_140e03bd0(GFxFillStyle* a1, GFxFillStyle* a2) {
     d->unk2C = s->unk2C;
     d->unk30 = s->unk30;
     d->unk34 = s->unk34;
-    return a1;
+    return destFill;
 }

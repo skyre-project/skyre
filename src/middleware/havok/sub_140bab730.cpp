@@ -56,19 +56,20 @@ extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M,
 extern "C" unsigned int hkpBallSocketChainData_addConstraintInfoInBodySpace(char* self, __m128* pivotInA, __m128* pivotInB);  // 140b76920
 extern "C" void hkpConstraintChainInstance_addEntity(hkpConstraintChainInstance* self, char* obj);
 
-extern "C" void sub_140bab730(hkpConstraintChainInstance* a1, hkpEntity* a2, const __m128* a3) {
-    char* subObj = (char*)(void*)a1->data;
-    Struct_140bab730_lastElem* lastElem = (Struct_140bab730_lastElem*)((char**)a1->chainedEntities.data)[a1->chainedEntities.size - 1];
-    Struct_140bab730_p1* p1 = (Struct_140bab730_p1*)&lastElem->unk20;
-    Struct_140bab730_t1* t1 = (Struct_140bab730_t1*)((p1->unk28 == 1) ? ((char*)p1 + p1->unk20) : nullptr);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140bab730(hkpConstraintChainInstance* chain /* src: GUESS (medium) */, hkpEntity* entity /* src: GUESS (medium) */, const __m128* pivotPt /* src: GUESS (medium) */) {
+    char* subObj = (char*)(void*)chain->data;
+    Struct_140bab730_lastElem* lastElem = (Struct_140bab730_lastElem*)((char**)chain->chainedEntities.data)[chain->chainedEntities.size - 1];
+    Struct_140bab730_p1* tailBase = (Struct_140bab730_p1*)&lastElem->unk20;
+    Struct_140bab730_t1* t1 = (Struct_140bab730_t1*)((tailBase->unk28 == 1) ? ((char*)tailBase + tailBase->unk20) : nullptr);
 
-    hkpLinkedCollidable* p2 = &a2->collidable;
-    Struct_140bab730_t2* t2 = (Struct_140bab730_t2*)(((unsigned char)a2->collidable.broadPhaseHandle.type == 1) ? ((char*)p2 + (signed char)p2->ownerOffset) : nullptr);
+    hkpLinkedCollidable* entityColl = &entity->collidable;
+    Struct_140bab730_t2* t2 = (Struct_140bab730_t2*)(((unsigned char)entity->collidable.broadPhaseHandle.type == 1) ? ((char*)entityColl + (signed char)entityColl->ownerOffset) : nullptr);
 
     __m128 out1;
     __m128 out2;
-    hkVector4_setTransformedInversePos(&out1, (const __m128*)&t1->unk170, a3);
-    hkVector4_setTransformedInversePos(&out2, (const __m128*)&t2->unk170, a3);
+    hkVector4_setTransformedInversePos(&out1, (const __m128*)&t1->unk170, pivotPt);
+    hkVector4_setTransformedInversePos(&out2, (const __m128*)&t2->unk170, pivotPt);
     hkpBallSocketChainData_addConstraintInfoInBodySpace(subObj, &out1, &out2);
-    hkpConstraintChainInstance_addEntity(a1, (char*)a2);
+    hkpConstraintChainInstance_addEntity(chain, (char*)entity);
 }

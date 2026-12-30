@@ -61,14 +61,15 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, Struct_140d3db60* pqueueEntry, char* pmovieRoot) {
-    unsigned long long v22;
+    unsigned long long fileName;
     char buffer[32];
     void* unkC0;
     void* memory;
     GFxLoadStates* newStates;
     Struct_140d3db60_v13* styleSheetLoader;
-    void* v18;
+    void* taskInterface;
 
     *(void**)&self->pMovieRoot = pmovieRoot;
     *(void**)&self->pQueueEntry = pqueueEntry;
@@ -92,13 +93,13 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
         RefCountImpl_Release(self->pLoadStates);
     self->pLoadStates = newStates;
 
-    GString_ctor_fc9d0(&v22);
+    GString_ctor_fc9d0(&fileName);
     {
         GFxMovieRoot* r11 = self->pMovieRoot;
-        if (!(void*)r11->pLevel0Movie || (BSFixedString_Set(&v22,
+        if (!(void*)r11->pLevel0Movie || (BSFixedString_Set(&fileName,
                                                             (const char*)((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)r11->pLevel0Def)->vfC)(r11->pLevel0Def)),
-                                          !StripFilenameFromPath(&v22))) {
-            GString_Clear(&v22);
+                                          !StripFilenameFromPath(&fileName))) {
+            GString_Clear(&fileName);
         }
     }
 
@@ -120,7 +121,7 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
         if (loadStates)
             RefCountImpl_AddRef(loadStates);
         styleSheetLoader->unk18 = loadStates;
-        GString_ctor_fc640(&styleSheetLoader->unk20, &v22);
+        GString_ctor_fc640(&styleSheetLoader->unk20, &fileName);
         GString_ctor_fc640(&styleSheetLoader->unk28, &pqueueEntry->unk10);
         if (unkC0)
             RefCountImpl_AddRef(unkC0);
@@ -137,12 +138,12 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
         RefCountImpl_Release(self->pTask);
     *(void**)&self->pTask = styleSheetLoader;
 
-    v18 = (*(void* (**)(void*, unsigned))(((char*)self->pMovieRoot->unk10) + 0x18))(&self->pMovieRoot->unk10, 0x17);
-    (*(void (**)(void*, void*))(*(char**)v18 + 8))(v18, self->pTask);
-    RefCountImpl_Release(v18);
+    taskInterface = (*(void* (**)(void*, unsigned))(((char*)self->pMovieRoot->unk10) + 0x18))(&self->pMovieRoot->unk10, 0x17);
+    (*(void (**)(void*, void*))(*(char**)taskInterface + 8))(taskInterface, self->pTask);
+    RefCountImpl_Release(taskInterface);
 
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3db60_xFFFFFFFFFFFFFFFCull*)(v22 & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v22 & 0xFFFFFFFFFFFFFFFCull));
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3db60_xFFFFFFFFFFFFFFFCull*)(fileName & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(fileName & 0xFFFFFFFFFFFFFFFCull));
 
     return (unsigned long long*)self;
 }

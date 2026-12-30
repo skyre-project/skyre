@@ -13,11 +13,11 @@ extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void std_vector_0xA0_Emplace_reallocate(void* extra, void* a2);  // 1413f4b50
+extern "C" void std_vector_0xA0_Emplace_reallocate(void* extra, void* place);  // 1413f4b50
 extern "C" long long std_vector_Emplace_reallocate_f7700(long long* self, long long place, void* value);  // 1413f7700
 extern "C" void* FixedString_FixedString_Move_f99c0(void* dst, void* a2);  // 1413f99c0
-extern "C" void* bnet_FixedVector_0xA0_Destroy_Inline(char* a1);  // 1413fc720
-extern "C" char* std_vector_0xA0_Reallocate(long long* a1, long long a2);  // 141402ee0
+extern "C" void* bnet_FixedVector_0xA0_Destroy_Inline(char* self);  // 1413fc720
+extern "C" char* std_vector_0xA0_Reallocate(long long* items, long long capacity);  // 141402ee0
 
 namespace {
 

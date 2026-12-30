@@ -36,8 +36,8 @@ struct Guard {
 };
 }
 
-extern "C" long long sub_141255bd0(Struct_141255bd0_a1* self /* src: GUESS (medium) */, void* a2, unsigned int a3, Struct_141255bd0_a4* a4) {
-    Guard g{(char*)a4};
+extern "C" long long sub_141255bd0(Struct_141255bd0_a1* self /* src: GUESS (medium) */, void* queryContext /* src: GUESS (medium) */, unsigned int providerMask /* src: GUESS (medium) */, Struct_141255bd0_a4* callbackHolder /* src: GUESS (medium) */) {
+    Guard g{(char*)callbackHolder};
     long long allProviders = -1;
     if (((char*)self)[9]) {
         void* unkC8 = self->unkC8;
@@ -51,12 +51,12 @@ extern "C" long long sub_141255bd0(Struct_141255bd0_a1* self /* src: GUESS (medi
             slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
             static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v14 overruns its retail slot");
             copy = 0;
-            void* obj = a4->unk38;
+            void* obj = callbackHolder->unk38;
             if (obj) {
                 copy = (*(long long (**)(void*, void*))(*(char**)obj))(obj, buf);
                 unkC8 = self->unkC8;
             }
-            allProviders = BSPlatform_BNet_UserContentManager_QueryAllProviders(unkC8, a2, a3, buf);
+            allProviders = BSPlatform_BNet_UserContentManager_QueryAllProviders(unkC8, queryContext, providerMask, buf);
         }
     }
     return allProviders;

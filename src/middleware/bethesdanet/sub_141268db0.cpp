@@ -21,13 +21,13 @@ static_assert(sizeof(Struct_141268db0_a3) == 0x18, "Struct_141268db0_a3 layout")
 }
 extern "C" void FixedString_Append_71270(void* a, void* b, long long c);  // 141271270
 
-extern "C" long long sub_141268db0(long long a1, Struct_141268db0_a2* a2, Struct_141268db0_a3* a3) {
+extern "C" long long sub_141268db0(long long a1, Struct_141268db0_a2* dest /* src: GUESS (medium) */, Struct_141268db0_a3* source /* src: GUESS (medium) */) {
     try {
-        a2->unk08 = 0;
-        ((char*)a2)[0x10] = 0;
-        FixedString_Append_71270(a2, &a3->unk10, a3->unk08);
-        a3->unk08 = 0;
-        *(char*)&a3->unk10 = 0;
+        dest->unk08 = 0;
+        ((char*)dest)[0x10] = 0;
+        FixedString_Append_71270(dest, &source->unk10, source->unk08);
+        source->unk08 = 0;
+        *(char*)&source->unk10 = 0;
     } catch (...) {
         throw;
     }

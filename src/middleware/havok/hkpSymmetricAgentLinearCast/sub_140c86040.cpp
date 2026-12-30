@@ -32,19 +32,20 @@ static_assert(sizeof(Struct_140c86040_s) == 0x3050, "Struct_140c86040_s layout")
 extern "C" char hkpCapsuleTriangleAgent_processCollision(long long, long long, long long, long long, void*);  // 140c86170
 extern "C" char DAT_1418ea790[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140c86040(long long a1, long long bodyB /* src: GUESS (medium) */, long long bodyA /* src: GUESS (medium) */, long long input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     Struct_140c86040_s_2* s = (Struct_140c86040_s_2*)output;
-    __m128* v5 = *(__m128**)s;
+    __m128* oldEnd = *(__m128**)s;
     float v6 = s->unk3030;
     unsigned char res = hkpCapsuleTriangleAgent_processCollision(a1, bodyA, bodyB, input, output);
-    if ((unsigned long long)v5 < *(unsigned long long*)s) {
-        __m128* v8 = v5 + 1;
+    if ((unsigned long long)oldEnd < *(unsigned long long*)s) {
+        __m128* cursor = oldEnd + 1;
         do {
-            v8[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*v8, *v8, 0xFF), *v8), v8[-1]);
-            *v8 = _mm_xor_ps(*v8, *(const __m128*)kMask_SSS0);
-            v8 += 3;
-            res = (unsigned long long)v8 - 0x10;
-        } while ((unsigned long long)((char*)v8 - 0x10) < *(unsigned long long*)s);
+            cursor[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*cursor, *cursor, 0xFF), *cursor), cursor[-1]);
+            *cursor = _mm_xor_ps(*cursor, *(const __m128*)kMask_SSS0);
+            cursor += 3;
+            res = (unsigned long long)cursor - 0x10;
+        } while ((unsigned long long)((char*)cursor - 0x10) < *(unsigned long long*)s);
     }
     if (v6 != s->unk3030) {
         *(__m128*)s->unk3020 = _mm_xor_ps(*(__m128*)s->unk3020, *(const __m128*)kMask_SSS0);

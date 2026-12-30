@@ -19,6 +19,7 @@ extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 
 extern "C" void GFxLogBase_LogParse_634c0(char* self, void* p, unsigned hi, unsigned lo);  // 140d634c0
 extern "C" char DAT_141a2db10[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_140d78420(Struct_140d271d0* self) {
     unsigned unk4C = self->unk4C;
     int bytesAvailable = self->unk50 - (int)unk4C;
@@ -33,9 +34,9 @@ extern "C" unsigned int sub_140d78420(Struct_140d271d0* self) {
     int lowByte = (unsigned char)unk60[unk4C];
     self->unk4C = position;
     unsigned tagHeader = lowByte | highByte;
-    int v10 = tagHeader & 0x3F;
+    int tagLength = tagHeader & 0x3F;
     unsigned pfmt = tagHeader >> 6;
-    if (v10 == 0x3F) {
+    if (tagLength == 0x3F) {
         int bytesLeft = self->unk50 - (int)position;
         self->unk29 = 0;
         if (bytesLeft < 4) {
@@ -47,16 +48,16 @@ extern "C" unsigned int sub_140d78420(Struct_140d271d0* self) {
         t = (t << 8) | (unsigned char)unk60[position + 2];
         t = (t << 8) | (unsigned char)unk60[position + 1];
         t = (t << 8) | (unsigned char)unk60[position];
-        v10 = t;
+        tagLength = t;
         position += 4;
         self->unk4C = position;
     }
     if ((self->unk18 & 1) != 0) {
-        GFxLogBase_LogParse_634c0((char*)self, str_TagTypeTagLength, pfmt, v10);
+        GFxLogBase_LogParse_634c0((char*)self, str_TagTypeTagLength, pfmt, tagLength);
         position = self->unk4C;
     }
     unsigned idx = self->unk48;
-    ((int*)(((Struct_140d78420_a1*)self)->unk40))[(size_t)idx] = v10 + (int)position + self->unk54 - self->unk50;
+    ((int*)(((Struct_140d78420_a1*)self)->unk40))[(size_t)idx] = tagLength + (int)position + self->unk54 - self->unk50;
     self->unk48 = idx + 1;
     return pfmt;
 }

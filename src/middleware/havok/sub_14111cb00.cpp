@@ -63,15 +63,15 @@ struct Opaque_14111cb00_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_14111cb00_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_14111cb00_a7;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14111cb00(Struct_14111b210* tolerances /* src: GUESS (medium) */, Opaque_14111cb00_a2* vertices /* src: GUESS (medium) */, Opaque_14111cb00_a3* referenceNormal /* src: GUESS (medium) */, short a4, void* a5, Opaque_14111cb00_a6* segmentEnd /* src: GUESS (medium) */, Opaque_14111cb00_a7* segmentStart /* src: GUESS (medium) */, RefSlot* a8, RefSlot* a9) {
-    if (a8->st == 1 && a9->st == 1) {
-        Pair5* pr = (Pair5*)a5;
+extern "C" void sub_14111cb00(Struct_14111b210* tolerances /* src: GUESS (medium) */, Opaque_14111cb00_a2* vertices /* src: GUESS (medium) */, Opaque_14111cb00_a3* referenceNormal /* src: GUESS (medium) */, short refVert /* src: GUESS (medium) */, void* pairPtr /* src: GUESS (medium) */, Opaque_14111cb00_a6* segmentEnd /* src: GUESS (medium) */, Opaque_14111cb00_a7* segmentStart /* src: GUESS (medium) */, RefSlot* slotA /* src: GUESS (medium) */, RefSlot* slotB /* src: GUESS (medium) */) {
+    if (slotA->st == 1 && slotB->st == 1) {
+        Pair5* pr = (Pair5*)pairPtr;
         unsigned short* key = pr->lo;
-        Struct_14111cb00_v11* v11 = pr->ref;
-        if (v11 && a4 != (short)0xFFFF && *(unsigned short*)v11->unk08 == a4)
+        Struct_14111cb00_v11* refRec = pr->ref;
+        if (refRec && refVert != (short)0xFFFF && *(unsigned short*)refRec->unk08 == refVert)
             key = pr->hi;
-        Struct_14111cb00_pa* pa = (Struct_14111cb00_pa*)a8->p;
-        Struct_14111cb00_pb* pb = (Struct_14111cb00_pb*)a9->p;
+        Struct_14111cb00_pa* pa = (Struct_14111cb00_pa*)slotA->p;
+        Struct_14111cb00_pb* pb = (Struct_14111cb00_pb*)slotB->p;
         float angle = pb->unk08;
         if (fabsf(pa->unk08 - angle) < tolerances->unk0C) {
             struct Vec {
@@ -90,10 +90,10 @@ extern "C" void sub_14111cb00(Struct_14111b210* tolerances /* src: GUESS (medium
             v.size = 2;
             _mm_storeu_ps(v.inl + 4, x1);
             sub_14111c8a0(vertices, tolerances, angle, referenceNormal, key, segmentEnd, segmentStart, &v);
-            if (*(void**)v.data == *(void**)a8->p)
-                ((Struct_14111cb00_p*)a8->p)->unk08 *= 0.5f;
+            if (*(void**)v.data == *(void**)slotA->p)
+                ((Struct_14111cb00_p*)slotA->p)->unk08 *= 0.5f;
             else
-                ((Struct_14111cb00_p*)a9->p)->unk08 *= 0.5f;
+                ((Struct_14111cb00_p*)slotB->p)->unk08 *= 0.5f;
             int cap = v.cap;
             v.size = 0;
             if (cap >= 0)

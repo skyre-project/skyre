@@ -227,7 +227,7 @@ extern "C" unsigned int GFxGlyphFitter_MoveTo(unsigned long long* self, short a2
 extern "C" unsigned long long GFxGlyphFitter_LineTo(unsigned long long* self, short packedLo, short packedHi);  // 140eab240
 extern "C" long long sub_140eab040(int* self, int a2, int a3, int lowerCaseTop, int upperCaseTop);
 extern "C" long long GRasterizer_LineTo(void* self, float a2, float a3);  // 140e859d0
-extern "C" long long GRasterizer_MoveTo(void* a1, float a2, float a3);  // 140e85a30
+extern "C" long long GRasterizer_MoveTo(void* a1, float posX, float posY);  // 140e85a30
 extern "C" int GRasterizer_ClosePolygon(char* self);  // 140e85950
 extern "C" long long GRasterizer_AddShapeScaled(char* self, char* shape, float scaleX, float scaleY, float transX, float transY, int activeStyle);  // 140e85480
 extern "C" char GRasterizer_SortCells(char* self);  // 140e85c20
@@ -235,18 +235,18 @@ extern "C" void* GFxGlyphSlotQueue_findSpaceInSlots(char* self, unsigned int gly
 extern "C" long long GFxGlyphSlotQueue_allocateNewSlot(char* self, unsigned int glyphWidth, unsigned int slot);  // 140e9fc80
 extern "C" long long GFxGlyphSlotQueue_extrudeOldSlot(char* self, unsigned int glyphWidth, unsigned int glyphHeight);  // 140e9ff40
 extern "C" long long GFxGlyphRasterCache_GlyphTable_Get(long long* self, long long* glyph);  // 140e9efb0
-extern "C" Struct_140e9ebb0* GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(void* self, void* pheapAddr, void* a3, unsigned long long a4);  // 140e9d440
+extern "C" Struct_140e9ebb0* GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(void* self, void* pheapAddr, void* entrySource, unsigned long long hashKey);  // 140e9d440
 extern "C" bool GFxGlyphRasterCache_initTextureIfRequired(unsigned int* self, void* renderer, unsigned int index);  // 140ea06c0
 extern "C" void GFxGlyphRasterCache_UpdateTextures(unsigned int* self, void* ren);  // 140e9f7c0
 extern "C" void GRasterizer_SetGamma(char* self, float a2);  // 140e85ad0
 extern "C" void GRasterizer_SweepScanline(char* self, unsigned int line, char* raster, unsigned int numChannels);  // 140e85ed0
 extern "C" void* GImage_ctor(void* self, int fmt, unsigned w, unsigned h);  // 140e696f0
-extern "C" void GFxGlyphRasterCache_stackBlur(Struct_140ea0760* a1, Struct_140ea29b0* a2, unsigned a3, int a4, unsigned a5, unsigned a6, unsigned a7, unsigned a8);
+extern "C" void GFxGlyphRasterCache_stackBlur(Struct_140ea0760* blurCtx, Struct_140ea29b0* bitmap, unsigned startOffset, int rowStart, unsigned width, unsigned height, unsigned radiusX, unsigned radiusY);
 extern "C" void GFxGlyphRasterCache_strengthenImage(long long a1, Struct_140ea29b0* img, unsigned int a3, int a4, unsigned int width, unsigned int height, float ratio, int bias);  // 140ea2f30
 extern "C" void GFxGlyphCache_KnockOutRows(Struct_140ea0760* cache, Struct_140ea29b0* dst, unsigned a3, int a4, unsigned a5, unsigned a6);
-extern "C" void sub_140e9c300(void* a1, float a2, void* a3, void* a4);
-extern "C" void sub_140e9cad0(void* a1, float a2, void* a3, void* a4);
-extern "C" long long GArrayPagedBase_allocatePage_9fe10(unsigned long long* a1, unsigned long long a2);  // 140e9fe10
+extern "C" void sub_140e9c300(void* a1, float blurRadius, void* floatBuf, void* byteBuf);
+extern "C" void sub_140e9cad0(void* a1, float blurRadius, void* floatBuf, void* byteBuf);
+extern "C" long long GArrayPagedBase_allocatePage_9fe10(unsigned long long* a1, unsigned long long index);  // 140e9fe10
 extern "C" void GRefCountNTSImpl_Release(void* o);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
@@ -269,6 +269,7 @@ struct BlurArgs {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, GFxGlyphParam* glyphParam, char canUseRaster, GFxShapeBase* shape, int subpixelSize, GFxLog* log) {
     Struct_140ea11b0_v141* glyphImage = 0;
     char* imageState = 0;
@@ -472,9 +473,9 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
         if (unk14 < curUnk0C) *unkA88 = unk14;
         Struct_140ea11b0_v131* freeSlot = (Struct_140ea11b0_v131*)GFxGlyphSlotQueue_findSpaceInSlots((char*)((Struct_140ea11b0_a1*)self)->unkA88, unk14, unk0C);
         result = (Struct_140ea11b0_v73*)freeSlot;
-        long long v140[2];
+        long long entrySource[2];
         if (freeSlot || (freeSlot = (Struct_140ea11b0_v131*)GFxGlyphSlotQueue_allocateNewSlot((char*)((Struct_140ea11b0_a1*)self)->unkA88, unk14, unk0C), (result = (Struct_140ea11b0_v73*)freeSlot) != 0) ||
-            (v140[0] = GFxGlyphSlotQueue_extrudeOldSlot((char*)((Struct_140ea11b0_a1*)self)->unkA88, unk14, unk0C), result = (Struct_140ea11b0_v73*)v140[0], (freeSlot = (Struct_140ea11b0_v131*)v140[0]) != 0)) {
+            (entrySource[0] = GFxGlyphSlotQueue_extrudeOldSlot((char*)((Struct_140ea11b0_a1*)self)->unkA88, unk14, unk0C), result = (Struct_140ea11b0_v73*)entrySource[0], (freeSlot = (Struct_140ea11b0_v131*)entrySource[0]) != 0)) {
             ((unsigned long long*)result)[0] = ((unsigned long long*)glyphParam)[0];
             ((unsigned long long*)result)[1] = ((unsigned long long*)glyphParam)[1];
             ((Struct_140e9e430_unk18*)freeSlot)->unk30 = 0;
@@ -490,14 +491,14 @@ extern "C" GFxGlyphNode* sub_140ea11b0(Struct_140ea0760* self, GRenderer* ren, G
             if (!GFxGlyphRasterCache_GlyphTable_Get((long long*)((Struct_140ea11b0_a1*)self)->unkB70, (long long*)glyphParam)) {
                 unsigned long long shadowOffsetByte = *(unsigned char*)&glyphParam->FlagsEx;
                 unsigned long long combinedOffset = *(unsigned char*)&glyphParam->BlurStrength ^ shadowOffsetByte;
-                v140[0] = (long long)glyphParam;
-                v140[1] = (long long)&freeSlot;
-                GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(((Struct_140ea11b0_a1*)self)->unkB70, ((Struct_140ea11b0_a1*)self)->unkB70, v140,
+                entrySource[0] = (long long)glyphParam;
+                entrySource[1] = (long long)&freeSlot;
+                GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(((Struct_140ea11b0_a1*)self)->unkB70, ((Struct_140ea11b0_a1*)self)->unkB70, entrySource,
                                                                       *(unsigned long long*)glyphParam ^ *(unsigned char*)&glyphParam->BlurX ^ *(unsigned char*)&glyphParam->Flags ^ (*(unsigned long long*)glyphParam >> 6) ^
                                                                           (2LL * *(unsigned char*)&glyphParam->BlurY) ^ *(unsigned short*)&glyphParam->GlyphIndex ^ *(unsigned char*)&glyphParam->FontSize ^ combinedOffset);
             }
             result = (Struct_140ea11b0_v73*)freeSlot;
-            v140[0] = (long long)freeSlot;
+            entrySource[0] = (long long)freeSlot;
         }
     }
     if (fail152 || !result) {

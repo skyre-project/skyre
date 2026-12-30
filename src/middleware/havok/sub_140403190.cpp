@@ -9,11 +9,11 @@ struct Struct_140403190_obj {
 };
 static_assert(sizeof(Struct_140403190_obj) == 0xC, "Struct_140403190_obj layout");
 }
-// Release ref-counted object held at *a1: atomic decrement of +8; if last ref, call vtbl[1](obj).
-extern "C" long long sub_140403190(void** a1) {
+// Release ref-counted object held at *refSlot: atomic decrement of +8; if last ref, call vtbl[1](obj).
+extern "C" long long sub_140403190(void** refSlot /* src: GUESS (high) */) {
     long long result = 0;
     try {
-        Struct_140403190_obj* obj = (Struct_140403190_obj*)*a1;
+        Struct_140403190_obj* obj = (Struct_140403190_obj*)*refSlot;
         if (obj) {
             result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
             if ((int)result == 1)

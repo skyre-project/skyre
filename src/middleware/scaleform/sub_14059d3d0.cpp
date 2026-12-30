@@ -35,7 +35,7 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" void** FindContentFileByFullName(void** dest, const char* src);  // 1405889f0
 extern "C" char* sub_140588d90(const char* name);
 extern "C" void DownloadQueue_AddByName(char* src, char a2, int a3, int a4);  // 14059ce50
-extern "C" unsigned DownloadQueue_Add(void* a1, void* a2);  // 14059df30
+extern "C" unsigned DownloadQueue_Add(void* arrayOwner, void* sourceEntry);  // 14059df30
 extern "C" unsigned long long BNETRequester_StartRequest_f63a0(long long self, unsigned requestCode, unsigned char* srcName, unsigned a4, unsigned a5, void** a6);  // 1405f63a0
 
 extern "C" float DAT_1418f2de0;

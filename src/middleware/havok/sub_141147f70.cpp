@@ -31,9 +31,9 @@ extern "C" __m128 xmmword_141B5C730;
 extern "C" void** DAT_1420bce08;
 
 struct Opaque_141147f70_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float a2, __m128* a3, int a4) {
+extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float targetDist /* src: GUESS (medium) */, __m128* pos /* src: GUESS (medium) */, int iterCount /* src: GUESS (medium) */) {
     int count = 0;
-    int64_t iters = a4;
+    int64_t iters = iterCount;
     __m128 dir = _mm_setzero_ps();
     ArrData arr;
     bool neg = false;
@@ -42,19 +42,19 @@ extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float a2, __m128* a3, in
     arr.size = 0;
     arr.capAndFlags = 0x80000020;
 
-    if (a4 > 32) {
-        int newCap = a4 < 64 ? 64 : a4;
+    if (iterCount > 32) {
+        int newCap = iterCount < 64 ? 64 : iterCount;
         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &arr, newCap, 16);
         count = arr.size;
     }
 
     __m128 signMask = _mm_load_ss(reinterpret_cast<const float*>(&xmmword_141B5C730));
-    __m128 target = _mm_set_ss(a2);
+    __m128 target = _mm_set_ss(targetDist);
 
-    if (a4 > 0) {
+    if (iterCount > 0) {
         float half = kFloat_0p5_copy3;
         do {
-            float d2 = hkgpMesh_squaredDistanceToPoint(a1, a3, &dir, &neg);
+            float d2 = hkgpMesh_squaredDistanceToPoint(a1, pos, &dir, &neg);
             __m128 d = _mm_sqrt_ss(_mm_set_ss(d2));
             if (neg) {
                 d = _mm_xor_ps(d, signMask);
@@ -63,8 +63,8 @@ extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float a2, __m128* a3, in
             __m128 step = _mm_sub_ss(target, d);
             step = _mm_mul_ss(step, _mm_set_ss(half));
             __m128 step4 = _mm_shuffle_ps(step, step, 0);
-            __m128 nextPos = _mm_add_ps(_mm_mul_ps(step4, dir), *a3);
-            *a3 = nextPos;
+            __m128 nextPos = _mm_add_ps(_mm_mul_ps(step4, dir), *pos);
+            *pos = nextPos;
             arr.data[idx] = nextPos;
             count = arr.size + 1;
             arr.size = count;
@@ -72,22 +72,22 @@ extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float a2, __m128* a3, in
         } while (iters);
     }
 
-    *a3 = xmmword_1419BA670;
+    *pos = xmmword_1419BA670;
     if (count > 0) {
         __m128* p = arr.data;
         uint64_t n = static_cast<uint32_t>(count);
         do {
             __m128 v = *p++;
-            *a3 = _mm_add_ps(v, *a3);
+            *pos = _mm_add_ps(v, *pos);
             --n;
         } while (n);
     }
 
     __m128 inv = _mm_div_ss(_mm_set_ss(kFloat_1_copy10), _mm_cvtsi32_ss(_mm_setzero_ps(), count));
     __m128 inv4 = _mm_shuffle_ps(inv, inv, 0);
-    *a3 = _mm_mul_ps(inv4, *a3);
+    *pos = _mm_mul_ps(inv4, *pos);
 
-    float finalD2 = hkgpMesh_squaredDistanceToPoint(a1, a3, &dir, &neg);
+    float finalD2 = hkgpMesh_squaredDistanceToPoint(a1, pos, &dir, &neg);
     __m128 finalD = _mm_sqrt_ss(_mm_set_ss(finalD2));
     if (neg) {
         finalD = _mm_xor_ps(finalD, signMask);

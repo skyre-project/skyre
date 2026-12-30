@@ -40,6 +40,7 @@ extern "C" char DAT_141b58020[];
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_14125c7a0(Struct_14125c7a0_a1* self /* src: GUESS (medium) */, Struct_14125c7a0_a2* object /* src: GUESS (low) */) {
     try {
         if ((unsigned int*)self != (unsigned int*)object) {
@@ -66,12 +67,12 @@ extern "C" unsigned int* sub_14125c7a0(Struct_14125c7a0_a1* self /* src: GUESS (
             if (heldText != unk38) {
                 void* movedText = *unk38;
                 *unk38 = nullptr;
-                void* v12 = *heldText;
+                void* oldText = *heldText;
                 *heldText = movedText;
-                if (v12) {
+                if (oldText) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v12, 0);
+                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(oldText, 0);
                 }
             }
         }

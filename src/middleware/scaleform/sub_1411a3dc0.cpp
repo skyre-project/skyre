@@ -30,15 +30,16 @@ extern "C" char DAT_141ab9528[];
 extern "C" char DAT_141ab9490[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_1411a3dc0(Struct_1411a3dc0_s* self) {
     Struct_1411a3dc0_s* s = self;
-    void** v1 = (void**)s->unk30;
+    void** ownedRows = (void**)s->unk30;
     s->unk00 = DAT_141ab9528;
-    if (v1 && s->unk28) {
+    if (ownedRows && s->unk28) {
         GMemoryHeap* g = GMemory_pGlobalHeap;
-        g->vtbl->Free(g, *v1);
+        g->vtbl->Free(g, *ownedRows);
         g = GMemory_pGlobalHeap;
-        g->vtbl->Free(g, v1);
+        g->vtbl->Free(g, ownedRows);
     }
     if (s->unk18) {
         s->unk10->unk08 = s->unk18;

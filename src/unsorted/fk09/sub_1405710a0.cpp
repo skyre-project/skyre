@@ -61,7 +61,7 @@ struct VObj;
 
 extern "C" void ContentMenu_SetDetailImageLoadState_Thunk(__int64 aw1, __int64 aw2, __int64 aw3, __int64 aw4);  // 140574450
 extern "C" void sub_140576420(void* a);
-extern "C" char* ImageLoader_FindSlotByName(void* a1, const char* a2);  // 140576d30
+extern "C" char* ImageLoader_FindSlotByName(void* list, const char* wantedName);  // 140576d30
 extern "C" void* sub_140576f50(void* a1, void* a2, const char* a3, const char* a4, unsigned int a5, void* a6, void* a7);
 extern "C" unsigned long long BNETRequester_StartRequest_f6070(void* self, unsigned int requestCode, void* srcName, void* src, void* fileRequest, void* a6, unsigned int a7);  // 1405f6070
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40

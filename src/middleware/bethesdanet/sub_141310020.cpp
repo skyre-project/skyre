@@ -21,17 +21,17 @@ struct PairRef {
 };
 }
 
-extern "C" void* sub_141310020(void** a1, void* preview /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_141310020(void** source /* src: GUESS (medium) */, void* preview /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* alloc = g_bnet_ModDetails_dtor_pItem(0x23040);
     PairRef v;
     v.p = 0;
     v.q = 0;
-    Struct_141310020_q* q = (Struct_141310020_q*)a1[1];
+    Struct_141310020_q* q = (Struct_141310020_q*)source[1];
     if (q) {
         _InterlockedIncrement((volatile long*)&q->unk08);
-        q = (Struct_141310020_q*)a1[1];
+        q = (Struct_141310020_q*)source[1];
     }
-    void* p = a1[0];
+    void* p = source[0];
     v.q = q;
     v.p = p;
     return PurchasePreviewRequest_ctor(alloc, &v, preview, callback);

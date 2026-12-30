@@ -45,20 +45,21 @@ typedef char*(__fastcall* StrStrFn)(const char*, const char*);
 typedef char*(__fastcall* StrChrFn)(const char*, char, unsigned int);
 }
 
-extern "C" void sub_1413d5330(Struct_1413d5330_a1* a1, char* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413d5330(Struct_1413d5330_a1* self /* src: GUESS (medium) */, char* dest /* src: GUESS (medium) */) {
     FixedStr2000 fs;
     fs.len = 0;
     fs.buf[0] = 0;
 
-    const char* bodyPtr = (*(const char*(__fastcall**)(char*))(*(uintptr_t*)a1 + 0x48))((char*)a1);
-    unsigned int bodyLen = (*(unsigned int(__fastcall**)(char*))(*(uintptr_t*)a1 + 0x50))((char*)a1);
+    const char* bodyPtr = (*(const char*(__fastcall**)(char*))(*(uintptr_t*)self + 0x48))((char*)self);
+    unsigned int bodyLen = (*(unsigned int(__fastcall**)(char*))(*(uintptr_t*)self + 0x50))((char*)self);
 
     FixedString_ctor_d7180((__int64)&fs, "\n\tBody: %.*s", bodyLen, bodyPtr);
 
-    if (((char*)a1)[0x217c0] && bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) > 0) {
-        char* p1 = (char*)&a1->unk21800;
-        const char* s1 = (char*)&a1->unk21810;
-        while ((uintptr_t)p1 < (uintptr_t)((char*)&a1->unk21800 + a1->unk217F8 * 0x30)) {
+    if (((char*)self)[0x217c0] && bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) > 0) {
+        char* cursor = (char*)&self->unk21800;
+        const char* s1 = (char*)&self->unk21810;
+        while ((uintptr_t)cursor < (uintptr_t)((char*)&self->unk21800 + self->unk217F8 * 0x30)) {
             char* found = ((StrStrFn)&bnet_StrStr)(fs.buf, s1);
             if (found) {
                 size_t keyLen = s1 ? strnlen(s1, fs.len) : 0;
@@ -77,14 +78,14 @@ extern "C" void sub_1413d5330(Struct_1413d5330_a1* a1, char* a2) {
                 }
                 ((StrStrFn)&bnet_StrStr)(afterKey + 1, s1);
             }
-            p1 += 0x30;
+            cursor += 0x30;
             s1 += 0x30;
         }
 
-        char* p2 = (char*)&a1->unk219E8;
-        const char* s2 = (char*)&a1->unk219F8;
+        char* p2 = (char*)&self->unk219E8;
+        const char* s2 = (char*)&self->unk219F8;
     loop2:
-        if ((uintptr_t)p2 < (uintptr_t)((char*)&a1->unk219E8 + a1->unk219E0 * 0x30)) {
+        if ((uintptr_t)p2 < (uintptr_t)((char*)&self->unk219E8 + self->unk219E0 * 0x30)) {
             char* found = ((StrStrFn)&bnet_StrStr)(fs.buf, s2);
             if (!found)
                 goto next2;
@@ -140,5 +141,5 @@ extern "C" void sub_1413d5330(Struct_1413d5330_a1* a1, char* a2) {
     }
 
 done:
-    FixedString_Append_d4ab0(a2, fs.buf, fs.len);
+    FixedString_Append_d4ab0(dest, fs.buf, fs.len);
 }

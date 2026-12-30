@@ -36,10 +36,10 @@ struct Pool32 {
 };
 }  // namespace
 
-extern "C" void sub_141137d80(Pool32* a1, uint16_t a2, char** a3, uint16_t* a4) {
+extern "C" void sub_141137d80(Pool32* a1, uint16_t reqSize /* src: GUESS (medium) */, char** slotOut /* src: GUESS (medium) */, uint16_t* idxIn /* src: GUESS (medium) */) {
     int oldSize = a1->items.size;
     int cap = a1->items.cap & 0x3FFFFFFF;
-    int newSize = a2;
+    int newSize = reqSize;
     if (cap < newSize) {
         int newCap = cap * 2;
         if (newSize >= newCap) {
@@ -76,8 +76,8 @@ extern "C" void sub_141137d80(Pool32* a1, uint16_t a2, char** a3, uint16_t* a4) 
         *((uint16_t*)a1->freeList.data + a1->freeList.size) = i--;
     }
 
-    uint16_t idx = *a4;
+    uint16_t idx = *idxIn;
     if (idx != 0x7FFF) {
-        *a3 = (char*)&((Struct_141137d80_items_data_el*)a1->items.data)[(uintptr_t)idx];
+        *slotOut = (char*)&((Struct_141137d80_items_data_el*)a1->items.data)[(uintptr_t)idx];
     }
 }

@@ -50,17 +50,18 @@ struct LockRec {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1417abcf0() {
     {
         LockRec g9;
         BSAutoLock_BSSpinLock_ctor((void**)&g9.p, (volatile unsigned long*)g_FlushDeferredReleaseQueue_data);
         for (;;) {
-            void* v8;
-            BSAutoLock_BSSpinLock_ctor((void**)&v8, (volatile unsigned long*)g_FlushDeferredReleaseQueue_data);
+            void* lockedNode;
+            BSAutoLock_BSSpinLock_ctor((void**)&lockedNode, (volatile unsigned long*)g_FlushDeferredReleaseQueue_data);
             bool isEmpty = !DAT_143258bd0 || *(void**)DAT_143258bd0 == DAT_143258bd0;
-            void* v1 = v8;
-            if (v1)
-                ReleaseRec(v1);
+            void* pendingNode = lockedNode;
+            if (pendingNode)
+                ReleaseRec(pendingNode);
             if (isEmpty)
                 break;
             UIMessageQueueNode* message = (UIMessageQueueNode*)ConsoleCommandQueue_Pop((void*)g_FlushDeferredReleaseQueue_data);

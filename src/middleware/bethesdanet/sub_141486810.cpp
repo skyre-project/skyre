@@ -12,18 +12,19 @@ extern "C" unsigned long long DAT_1420da488;
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" long long sub_141486810(void** a1, long long error /* src: GUESS (low) */, long long text /* src: GUESS (medium) */) {
-    unsigned long long v6[68];
-    unsigned long long ck = security_cookie ^ (unsigned long long)v6;
-    if (!((unsigned long long*)a1)[1]) {
-        FixedString_ctor_90280(v6, text);
-        FixedString_assign_79d10((char*)a1[0x32] + 0x98, v6);
-        if (v6[0]) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141486810(void** self /* src: GUESS (medium) */, long long error /* src: GUESS (low) */, long long text /* src: GUESS (medium) */) {
+    unsigned long long textBuf[68];
+    unsigned long long ck = security_cookie ^ (unsigned long long)textBuf;
+    if (!((unsigned long long*)self)[1]) {
+        FixedString_ctor_90280(textBuf, text);
+        FixedString_assign_79d10((char*)self[0x32] + 0x98, textBuf);
+        if (textBuf[0]) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(unsigned long long))g_bnet_ModDetails_dtor_ptr)(v6[0]);
+                ((void (*)(unsigned long long))g_bnet_ModDetails_dtor_ptr)(textBuf[0]);
         }
     }
-    long long r = (*(long long (**)(void*, long long))(*(char**)a1 + 0x28))(a1, error);
-    crt_security_check_cookie(ck ^ (unsigned long long)v6);
+    long long r = (*(long long (**)(void*, long long))(*(char**)self + 0x28))(self, error);
+    crt_security_check_cookie(ck ^ (unsigned long long)textBuf);
     return r;
 }

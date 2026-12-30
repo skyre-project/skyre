@@ -269,31 +269,31 @@ unsigned char BSOcclusionShape::TestQuadVisible(Struct_140fdb980* volume /* src:
             float centerOffsetX = ((halfX * rayT) + ctrX) - ((((quad[3] + quad[0]) + quad[6]) + quad[9]) * 0.25f);
             float centerOffsetY = ((halfY * rayT) + ctrY) - ((((quad[4] + quad[1]) + quad[7]) + quad[10]) * 0.25f);
             float secondEdgeLength = sqrt_ss((edge12Y * edge12Y + edge12X * edge12X) + edge12Z * edge12Z);
-            float secondEdgeUnitX, v103, v104;
+            float secondEdgeUnitX, secondEdgeUnitY, secondEdgeUnitZ;
             if (secondEdgeLength <= 0.000001f) {
                 secondEdgeUnitX = 0.0f;
-                v103 = 0.0f;
-                v104 = 0.0f;
+                secondEdgeUnitY = 0.0f;
+                secondEdgeUnitZ = 0.0f;
                 secondEdgeLength = 0.0f;
             } else {
                 secondEdgeUnitX = (1.0f / secondEdgeLength) * edge12X;
-                v103 = (1.0f / secondEdgeLength) * edge12Y;
-                v104 = (1.0f / secondEdgeLength) * edge12Z;
+                secondEdgeUnitY = (1.0f / secondEdgeLength) * edge12Y;
+                secondEdgeUnitZ = (1.0f / secondEdgeLength) * edge12Z;
             }
-            float secondEdgeProjection = fabsf((secondEdgeUnitX * centerOffsetX + v103 * centerOffsetY) + v104 * centerOffsetZ);
+            float secondEdgeProjection = fabsf((secondEdgeUnitX * centerOffsetX + secondEdgeUnitY * centerOffsetY) + secondEdgeUnitZ * centerOffsetZ);
             float firstEdgeLength = sqrt_ss((edge01Y * edge01Y + edge01X * edge01X) + edge01Z * edge01Z);
-            float firstEdgeUnitX, v108, v109;
+            float firstEdgeUnitX, firstEdgeUnitY, firstEdgeUnitZ;
             if (firstEdgeLength <= 0.000001f) {
                 firstEdgeUnitX = 0.0f;
-                v108 = 0.0f;
-                v109 = 0.0f;
+                firstEdgeUnitY = 0.0f;
+                firstEdgeUnitZ = 0.0f;
                 firstEdgeLength = 0.0f;
             } else {
                 firstEdgeUnitX = edge01X * (1.0f / firstEdgeLength);
-                v108 = edge01Y * (1.0f / firstEdgeLength);
-                v109 = edge01Z * (1.0f / firstEdgeLength);
+                firstEdgeUnitY = edge01Y * (1.0f / firstEdgeLength);
+                firstEdgeUnitZ = edge01Z * (1.0f / firstEdgeLength);
             }
-            if (!(secondEdgeProjection > secondEdgeLength * 0.5f) && !(fabsf((firstEdgeUnitX * centerOffsetX + v108 * centerOffsetY) + v109 * centerOffsetZ) > firstEdgeLength * 0.5f))
+            if (!(secondEdgeProjection > secondEdgeLength * 0.5f) && !(fabsf((firstEdgeUnitX * centerOffsetX + firstEdgeUnitY * centerOffsetY) + firstEdgeUnitZ * centerOffsetZ) > firstEdgeLength * 0.5f))
                 return 1;
         }
     }

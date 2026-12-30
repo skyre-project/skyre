@@ -12,16 +12,16 @@ struct ArrData {
 
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
-extern "C" void* sub_140b32930(hkResourceContainer* a1, ArrData* resourcesOut);
+extern "C" void* sub_140b32930(hkResourceContainer* self, ArrData* resourcesOut);
 
-extern "C" void* sub_140b32930(hkResourceContainer* a1 /* src: FO4_PDB */, ArrData* resourcesOut /* name src: FO4_PDB */) {
+extern "C" void* sub_140b32930(hkResourceContainer* self /* src: FO4_PDB */, ArrData* resourcesOut /* name src: FO4_PDB */) {
     if (resourcesOut->size == (int)(resourcesOut->cap & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, resourcesOut, 8);
-    resourcesOut->data[resourcesOut->size++] = a1;
-    hkResourceContainer* result = a1->findContainerByName(0, 0);
+    resourcesOut->data[resourcesOut->size++] = self;
+    hkResourceContainer* result = self->findContainerByName(0, 0);
     for (void* i = result; result; i = result) {
         sub_140b32930((hkResourceContainer*)i, resourcesOut);
-        result = a1->findContainerByName(0, (hkResourceContainer*)i);
+        result = self->findContainerByName(0, (hkResourceContainer*)i);
     }
     return result;
 }

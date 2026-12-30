@@ -32,8 +32,8 @@ extern "C" JsonNode* std_Tree_Json_Value_CZString_Json_Value_Buyheadnode(void* s
 extern "C" void* Json_Value_at_7d520(void* self, unsigned int index);  // 140a7d520
 extern "C" char* Deque_Back(void* self);  // 140a819c0
 extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* valuePtr);  // 140a89100
-extern "C" unsigned long long std_deque_Json_OurReader_ErrorInfo_push_back(void* a1p, void* a2p);  // 140a89830
-extern "C" char Json_OurReader_readToken(Struct_140a848d0* a1, char* a2);  // 140a8bb80
+extern "C" unsigned long long std_deque_Json_OurReader_ErrorInfo_push_back(void* a1p, void* record);  // 140a89830
+extern "C" char Json_OurReader_readToken(Struct_140a848d0* self, char* token);  // 140a8bb80
 extern "C" char Json_OurReader_readValue(void* self);  // 140a8c4e0
 extern "C" char Json_OurReader_recoverFromError(char* self, int skipUntilToken);  // 140a8d0e0
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
@@ -123,22 +123,23 @@ struct ErrorInfo {
 
 }  // namespace
 
-extern "C" char sub_140a899b0(Struct_140a848d0* self /* src: GUESS (medium) */, Struct_140a899b0_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140a899b0(Struct_140a848d0* self /* src: GUESS (medium) */, Struct_140a899b0_a2* token /* src: GUESS (medium) */) {
     JsonValue initVal;
-    unsigned int v4 = initVal.bits;
-    void* v6 = initVal.value;
+    unsigned int initBits = initVal.bits;
+    void* payload = initVal.value;
 
     Struct_140a899b0_cur* cur = (Struct_140a899b0_cur*)Deque_Back(self);
-    int v8 = (signed char)*(char*)&cur->unk08;
+    int oldType = (signed char)*(char*)&cur->unk08;
     *(char*)&cur->unk08 = initVal.bits;
-    void* v9 = cur->unk00;
-    cur->unk00 = v6;
-    initVal.value = v9;
-    unsigned int v10 = cur->unk08;
-    cur->unk08 = v10 & 0xFFFFFEFFu;
-    initVal.bits = ((v10 & 0x100u) | v4) ^ (unsigned char)(v8 ^ v4);
+    void* previousPayload = cur->unk00;
+    cur->unk00 = payload;
+    initVal.value = previousPayload;
+    unsigned int slotBits = cur->unk08;
+    cur->unk08 = slotBits & 0xFFFFFEFFu;
+    initVal.bits = ((slotBits & 0x100u) | initBits) ^ (unsigned char)(oldType ^ initBits);
 
-    uint64_t offset = a2->unk08 - (uint64_t)self->unk70;
+    uint64_t offset = token->unk08 - (uint64_t)self->unk70;
     *(uint64_t*)(Deque_Back(self) + 0x18) = offset;
 
     const unsigned char* p = (const unsigned char*)self->unk80;

@@ -4,13 +4,13 @@
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(long long);
 
-extern "C" __int64 sub_14142af60(__int64* a1, __int64 newBuffer /* src: GUESS (medium) */, __int64 size /* src: GUESS (medium) */, __int64 capacity /* src: GUESS (medium) */) {
-    __int64 oldBuffer = *a1;
+extern "C" __int64 sub_14142af60(__int64* items /* src: GUESS (medium) */, __int64 newBuffer /* src: GUESS (medium) */, __int64 size /* src: GUESS (medium) */, __int64 capacity /* src: GUESS (medium) */) {
+    __int64 oldBuffer = *items;
     if (oldBuffer && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
         g_bnet_ModDetails_dtor_ptr(oldBuffer);
-    *a1 = newBuffer;
-    a1[1] = newBuffer + 8 * size;
+    *items = newBuffer;
+    items[1] = newBuffer + 8 * size;
     __int64 result = newBuffer + 8 * capacity;
-    a1[2] = result;
+    items[2] = result;
     return result;
 }

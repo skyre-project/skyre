@@ -29,7 +29,7 @@ struct Struct_140b09690_v5 {
 static_assert(sizeof(Struct_140b09690_v5) == 0x38, "Struct_140b09690_v5 layout");
 }
 extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
-extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* from, __m128* a3, float fraction);  // 140aa4ee0
+extern "C" void hkQuaternion_setSlerp(__m128* outQuat, __m128* from, __m128* toQuat, float fraction);  // 140aa4ee0
 extern "C" void hkbHandle_getWorldFromHandleTransform(char* self, char* worldFromHandle, __m128* worldFromModel, char* pose, int numBones);  // 140b1e440
 extern "C" void hkbHandle_getExtrapolatedWorldFromHandle(char* a1, char* a2, float t);  // 140b1e810
 extern "C" unsigned char hkbHandle_areHandlesSame(char* a, char* b);  // 140b1e980
@@ -62,28 +62,28 @@ void hkbEvaluateHandleModifier::Activate_140b095a0() {
 // sub_140b09690  name: hkbEvaluateHandleModifier::modify  // src: LE_MAP (?modify@hkbEvaluateHandleModifier@@UAEXABVhkbContext@@AAVhkbGeneratorOutput@@@Z, matched by vtable slot 0x17 of hkbEvaluateHandleModifier)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Updates and interpolates a cached Havok transform from a target handle/bone.
-void hkbEvaluateHandleModifier::modify_140b09690(u64* a2, void* a3__p) {
+void hkbEvaluateHandleModifier::modify_140b09690(u64* characterRef /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(140b09690);
-    Struct_140b09690_a3* a3 = (Struct_140b09690_a3*)a3__p;
-    hkbHandle* v4 = this->handle;
-    if (v4 && (v4->rigidBody || v4->character)) {
+    Struct_140b09690_a3* output = (Struct_140b09690_a3*)a3__p;
+    hkbHandle* handleRef = this->handle;
+    if (handleRef && (handleRef->rigidBody || handleRef->character)) {
         __m128 zero = _mm_setzero_ps();
         TransformBuf tf;
         float t;
 
-        if (v4->rigidBody && (t = this->extrapolationTimeStep, _mm_comigt_ss(_mm_set_ss(t), zero))) {
-            hkbHandle_getExtrapolatedWorldFromHandle((char*)v4, (char*)&tf, t);
-        } else if ((uint64_t)v4->character == *a2) {
-            Struct_140b09690_v5* v5 = (Struct_140b09690_v5*)a3->unk00;
-            int numBones = (v5->unk04 <= 2) ? 0 : (int16_t)v5->unk32;
+        if (handleRef->rigidBody && (t = this->extrapolationTimeStep, _mm_comigt_ss(_mm_set_ss(t), zero))) {
+            hkbHandle_getExtrapolatedWorldFromHandle((char*)handleRef, (char*)&tf, t);
+        } else if ((uint64_t)handleRef->character == *characterRef) {
+            Struct_140b09690_v5* poseData = (Struct_140b09690_v5*)output->unk00;
+            int numBones = (poseData->unk04 <= 2) ? 0 : (int16_t)poseData->unk32;
             hkbHandle_getWorldFromHandleTransform(
-                (char*)v4,
+                (char*)handleRef,
                 (char*)&tf,
-                (__m128*)((char*)v5 + (int16_t)v5->unk14),
-                (char*)v5 + (int16_t)v5->unk34,
+                (__m128*)((char*)poseData + (int16_t)poseData->unk14),
+                (char*)poseData + (int16_t)poseData->unk34,
                 numBones);
         } else {
-            hkbHandle_getWorldFromHandleTransform((char*)v4, (char*)&tf, nullptr, nullptr, 0);
+            hkbHandle_getWorldFromHandleTransform((char*)handleRef, (char*)&tf, nullptr, nullptr, 0);
         }
 
         __m128* rotOut = (__m128*)&this->handleRotationOut;
@@ -99,14 +99,14 @@ void hkbEvaluateHandleModifier::modify_140b09690(u64* a2, void* a3__p) {
         } else {
             hkbHandle* rsi = &this->oldHandle;
             if (rsi->rigidBody == nullptr && rsi->character == nullptr) {
-                hkbHandle* v9 = (hkbHandle*)(*(void**)&this->handle);
-                rsi->frame = v9->frame;
-                rsi->rigidBody = v9->rigidBody;
-                rsi->character = v9->character;
-                rsi->animationBoneIndex = (unsigned short)v9->animationBoneIndex;
+                hkbHandle* handleCopy = (hkbHandle*)(*(void**)&this->handle);
+                rsi->frame = handleCopy->frame;
+                rsi->rigidBody = handleCopy->rigidBody;
+                rsi->character = handleCopy->character;
+                rsi->animationBoneIndex = (unsigned short)handleCopy->animationBoneIndex;
             }
-            unsigned char v10 = hkbHandle_areHandlesSame((char*)rsi, (char*)*(void**)&this->handle);
-            if (v10 && *(unsigned char*)&this->smoothlyChangingHandles == 0) {
+            unsigned char sameHandle = hkbHandle_areHandlesSame((char*)rsi, (char*)*(void**)&this->handle);
+            if (sameHandle && *(unsigned char*)&this->smoothlyChangingHandles == 0) {
                 *(__m128*)&this->handlePositionOut = tf.pos;
                 hkQuaternion_set((unsigned*)rotOut, (float*)&tf);
             } else {
@@ -144,12 +144,12 @@ void hkbEvaluateHandleModifier::modify_140b09690(u64* a2, void* a3__p) {
                     hkQuaternion_set((unsigned*)rotOut, (float*)&tf);
                     *(unsigned char*)&this->smoothlyChangingHandles = 0;
                 }
-                if (!v10) {
-                    hkbHandle* v22 = (hkbHandle*)(*(void**)&this->handle);
-                    rsi->frame = v22->frame;
-                    rsi->rigidBody = v22->rigidBody;
-                    rsi->character = v22->character;
-                    rsi->animationBoneIndex = (unsigned short)v22->animationBoneIndex;
+                if (!sameHandle) {
+                    hkbHandle* newHandle = (hkbHandle*)(*(void**)&this->handle);
+                    rsi->frame = newHandle->frame;
+                    rsi->rigidBody = newHandle->rigidBody;
+                    rsi->character = newHandle->character;
+                    rsi->animationBoneIndex = (unsigned short)newHandle->animationBoneIndex;
                 }
             }
         }

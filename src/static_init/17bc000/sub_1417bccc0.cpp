@@ -13,14 +13,15 @@ static_assert(sizeof(Struct_1417bccc0_v0) == 0x10, "Struct_1417bccc0_v0 layout")
 
 extern "C" void* DAT_143359bf8;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1417bccc0() {
-    volatile Struct_1417bccc0_v0* v0 = (Struct_1417bccc0_v0*)DAT_143359bf8;
-    if (v0) {
-        if (_InterlockedExchangeAdd((volatile long*)v0->unk08, -1) == 1) {
-            void* o = (void*)v0;
+    volatile Struct_1417bccc0_v0* stdRef = (Struct_1417bccc0_v0*)DAT_143359bf8;
+    if (stdRef) {
+        if (_InterlockedExchangeAdd((volatile long*)stdRef->unk08, -1) == 1) {
+            void* o = (void*)stdRef;
             void** vt = *(void***)o;
             ((void (*)(void *))(*(const StdRefCountBase_vtbl**)o)->Destroy)(o);  // class: GUESS (confidence: low) (read, not recorded)
-            if (_InterlockedExchangeAdd((volatile long*)v0 + 3, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)stdRef + 3, -1) == 1) {
                 void** vt2 = *(void***)o;
                 ((void (*)(void *))(*(const StdRefCountBase_vtbl**)o)->DeleteThis)(o);  // class: GUESS (confidence: low) (read, not recorded)
             }

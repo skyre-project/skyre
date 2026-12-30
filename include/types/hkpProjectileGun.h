@@ -55,7 +55,7 @@ struct hkpProjectileGun : public hkpFirstPersonGun {
     void* destructionWorld;                   // 60
 
     // ---- class methods ----
-    SKD_METHOD uint64_t stepGun_140ba8ce0(float value /* src: GUESS (low) */, uint64_t a3, uint64_t a4, int a5, bool a6, bool a7); // sub_140ba8ce0
+    SKD_METHOD uint64_t stepGun_140ba8ce0(float value /* src: GUESS (low) */, uint64_t transformIn /* src: GUESS (medium) */, uint64_t bodyIn /* src: GUESS (medium) */, int modeIn /* src: GUESS (medium) */, bool forceFlag /* src: GUESS (medium) */, bool resetFlag /* src: GUESS (medium) */); // sub_140ba8ce0
     SKD_METHOD void fireGun_140ba8d20();                // sub_140ba8d20
     SKD_METHOD void clearHitProjectiles();              // sub_140ba8f70
 };

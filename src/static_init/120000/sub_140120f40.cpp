@@ -17,23 +17,23 @@ static_assert(sizeof(Struct_140120f40_p) == 0x28, "Struct_140120f40_p layout");
 
 extern "C" char DAT_141a9aed0[];
 
-extern "C" long long sub_140120f40(GMemoryFile* self, int a2, int a3) {
+extern "C" long long sub_140120f40(GMemoryFile* self, int operand /* src: GUESS (low) */, int opMode /* src: GUESS (low) */) {
     Struct_140120f40_p* p = (Struct_140120f40_p*)self;
     char* vt = p->unk00;
     int (*fn)(void*, int, int) = *(int (**)(void*, int, int))(vt + 0x70);
     if (vt != GMemoryFile_vftable) {
-        return (long long)fn(self, a2, a3);
+        return (long long)fn(self, operand, opMode);
     }
-    if (a3 == 0) {
-        p->unk24 = a2;
+    if (opMode == 0) {
+        p->unk24 = operand;
         return (long long)p->unk24;
     }
-    if (a3 == 1) {
-        p->unk24 += a2;
+    if (opMode == 1) {
+        p->unk24 += operand;
         return (long long)p->unk24;
     }
-    if (a3 == 2) {
-        int r = p->unk20 - a2;
+    if (opMode == 2) {
+        int r = p->unk20 - operand;
         p->unk24 = r;
         return (long long)r;
     }

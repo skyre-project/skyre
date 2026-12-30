@@ -4,7 +4,7 @@
 #include <windows.h>
 #include "d3d11_slots.h"
 
-extern "C" long long sub_14118ffc0(GVClass_141ab7768* a1) {
-    void* obj = a1->unk498;
-    return ((long long (*)(void*, void*, int, int, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->UpdateSubresource)(obj, a1->unk1B8, 0, 0, &a1->unk1C0, 0, 0);
+extern "C" long long sub_14118ffc0(GVClass_141ab7768* renderer /* src: GUESS (medium) */) {
+    void* obj = renderer->unk498;
+    return ((long long (*)(void*, void*, int, int, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->UpdateSubresource)(obj, renderer->unk1B8, 0, 0, &renderer->unk1C0, 0, 0);
 }

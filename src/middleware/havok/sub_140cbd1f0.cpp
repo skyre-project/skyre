@@ -15,34 +15,35 @@ extern "C" void hkDataClass_dtor(char* a);  // 140c5b3e0
 extern "C" char** hkClassMember_getAttribute(char* a, const char* attribute);  // 140ab1130: retail passes rdx = "hk.DataObjectType" (2026-11-12)
 extern "C" unsigned int hkString_strCmp(char* a, char* b);  // 140aa58f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkClass* sub_140cbd1f0(void** self, hkClassMember* member /* name src: FO4_PDB */, hkDataObject* obj /* name src: FO4_PDB */) {
     union {
-        char v14;
+        char classHandle;
         char v14_room[0x8];
     };  // stackobj: retail rsp0+0x20 next 0x8 room 0x8; sub_140c5ae00 touches 0x8 through it
     if (hkDataObject_isNull((char*)obj))
         return nullptr;
     char* result = (char*)hkClassMember_getClass((char*)member);
-    char* dataClass = hkDataObject_getClass((char*)obj, &v14);
+    char* dataClass = hkDataObject_getClass((char*)obj, &classHandle);
     char* dataClassName = hkDataClass_getName(dataClass);
-    hkDataClass_dtor(&v14);
-    char* v10 = 0;
+    hkDataClass_dtor(&classHandle);
+    char* registryClass = 0;
     if (dataClassName)
-        v10 = (char*)(*(void* (**)(void*, void*))(*(char**)*self + 0x20))(*self, dataClassName);
+        registryClass = (char*)(*(void* (**)(void*, void*))(*(char**)*self + 0x20))(*self, dataClassName);
     if (!result)
-        return (hkClass*)v10;
-    if (!v10)
+        return (hkClass*)registryClass;
+    if (!registryClass)
         return nullptr;
     char* nativeClassName = (char*)hkClass_getName(result);
     if (!hkString_strCmp(nativeClassName, dataClassName))
         return (hkClass*)result;
-    if (*hkClass_isSuperClass(result, &v14, v10))
-        return (hkClass*)v10;
+    if (*hkClass_isSuperClass(result, &classHandle, registryClass))
+        return (hkClass*)registryClass;
     char** typeAttribute = hkClassMember_getAttribute((char*)member, "hk.DataObjectType");
     if (!typeAttribute)
         return (hkClass*)result;
     result = (char*)(*(void* (**)(void*, void*))(*(char**)*self + 0x20))(*self, *(char**)*typeAttribute);
-    if (*hkClass_isSuperClass(result, &v14, v10) == 0)
+    if (*hkClass_isSuperClass(result, &classHandle, registryClass) == 0)
         return (hkClass*)result;
-    return (hkClass*)v10;
+    return (hkClass*)registryClass;
 }

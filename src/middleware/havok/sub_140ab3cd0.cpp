@@ -36,33 +36,34 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
 
 }  // namespace
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140ab3cd0() {
     ArrData a;
-    Struct_140ab3cd0_v0* v0 = (Struct_140ab3cd0_v0*)hkSingletonInitList;
+    Struct_140ab3cd0_v0* node = (Struct_140ab3cd0_v0*)hkSingletonInitList;
     a.data = (void**)a.inl;
     a.count = 0;
     a.cap = 0x80000080;
-    for (; v0; v0 = (Struct_140ab3cd0_v0*)v0->unk10) {
+    for (; node; node = (Struct_140ab3cd0_v0*)node->unk10) {
         if (a.count == (int)(a.cap & 0x3fffffff)) {
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &a, 8);
         }
-        a.data[a.count] = v0;
+        a.data[a.count] = node;
         a.count++;
     }
     void* result = (void*)(unsigned long long)(unsigned)(a.count - 1);
-    long long v4 = a.count - 1;
-    if (v4 >= 0) {
+    long long index = a.count - 1;
+    if (index >= 0) {
         do {
-            void** p = (void**)((Struct_140ab3cd0_v4*)a.data[v4])->unk18;
+            void** p = (void**)((Struct_140ab3cd0_v4*)a.data[index])->unk18;
             result = p;
             if (*p) {
                 RefCountedObject_Release(*p);
-                p = (void**)((Struct_140ab3cd0_v4*)a.data[v4])->unk18;
+                p = (void**)((Struct_140ab3cd0_v4*)a.data[index])->unk18;
                 result = p;
                 *p = 0;
             }
-            --v4;
-        } while (v4 >= 0);
+            --index;
+        } while (index >= 0);
     }
     a.count = 0;
     if ((int)a.cap >= 0) {

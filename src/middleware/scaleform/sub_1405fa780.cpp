@@ -29,16 +29,17 @@ struct Guard4 {
 };
 }
 
-extern "C" void sub_1405fa780(int a1, void* key /* src: GUESS (medium) */, void* a3) {
-    // retail: ONE record at rsp+0x28 {tag +0, holder +8 (3 slots), holder +0x20 (4 slots)}; sub_1405fbe40 constructs all of it through &v7
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1405fa780(int requestKind /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* responseCtx /* src: GUESS (medium) */) {
+    // retail: ONE record at rsp+0x28 {tag +0, holder +8 (3 slots), holder +0x20 (4 slots)}; sub_1405fbe40 constructs all of it through &recordTag
     struct {
         int v7;
         Guard3 v8;
         Guard4 v9;
     } rec7;
-    int& v7 = rec7.v7;
-    BSStringRecord_InitEmpty(&v7);
-    if (BNETRequestList_Take(((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk00 == 0 ? (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0] : (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0], key, &v7)) {
-        sub_1405f95e0(*(void**)g_pRequester, a1, &v7, a3);
+    int& recordTag = rec7.v7;
+    BSStringRecord_InitEmpty(&recordTag);
+    if (BNETRequestList_Take(((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk00 == 0 ? (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0] : (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0], key, &recordTag)) {
+        sub_1405f95e0(*(void**)g_pRequester, requestKind, &recordTag, responseCtx);
     }
 }

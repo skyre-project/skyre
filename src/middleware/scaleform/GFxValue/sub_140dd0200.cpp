@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140dd0200_a1) == 0x70, "Struct_140dd0200_a1 layout")
 extern "C" void GArray_GFxStaticTextSnapshotData_CharRef_dtor(void*);  // 140dcfdc0
 extern "C" long long GASObject_Finalize_GC(void*);  // 140d125c0
 
-extern "C" long long sub_140dd0200(Struct_140dd0200_a1* a1) {
-    GArray_GFxStaticTextSnapshotData_CharRef_dtor(&a1->unk68);
-    return GASObject_Finalize_GC(a1);
+extern "C" long long sub_140dd0200(Struct_140dd0200_a1* finalizedObject /* src: GUESS (high) */) {
+    GArray_GFxStaticTextSnapshotData_CharRef_dtor(&finalizedObject->unk68);
+    return GASObject_Finalize_GC(finalizedObject);
 }

@@ -6,8 +6,8 @@ extern "C" void* DAT_143356370;
 
 typedef void (*ReleaseFn)(void*);
 
-extern "C" void sub_141450310(void** a1, void** a2) {
-    if (a1 != a2) {
+extern "C" void sub_141450310(void** a1, void** last /* src: GUESS (high) */) {
+    if (a1 != last) {
         void** v = a1;
         do {
             if (v && *v) {
@@ -21,6 +21,6 @@ extern "C" void sub_141450310(void** a1, void** a2) {
                 v[2] = 0;
             }
             v += 0xE;
-        } while (v != a2);
+        } while (v != last);
     }
 }

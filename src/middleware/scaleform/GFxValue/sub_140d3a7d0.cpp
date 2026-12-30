@@ -59,65 +59,66 @@ struct Cxf {  // sub_140d03aa0 constructs this 24-byte object (&v22 is passed on
 };
 }  // namespace
 
-extern "C" void sub_140d3a7d0(GFxDisplayList* a1, GFxDisplayContext* a2) {
-    unsigned long long count = a1->DisplayObjectArray_Size;
-    int v3 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d3a7d0(GFxDisplayList* displayList /* src: GUESS (medium) */, GFxDisplayContext* displayCtx /* src: GUESS (medium) */) {
+    unsigned long long count = displayList->DisplayObjectArray_Size;
+    int prevMaskDepth = 0;
     int depth = 0;
     unsigned long long i = 0;
-    char* renderer = (char*)((GFxRenderConfig*)((void*)a2->pRenderConfig))->pRenderer;
+    char* renderer = (char*)((GFxRenderConfig*)((void*)displayCtx->pRenderConfig))->pRenderer;
     if (!count)
         return;
     do {
-        Struct_140d3a7d0_child* child = (Struct_140d3a7d0_child*)((char**)a1->DisplayObjectArray)[i];
+        Struct_140d3a7d0_child* child = (Struct_140d3a7d0_child*)((char**)displayList->DisplayObjectArray)[i];
         if ((child->unk96 & 0x100) == 0 && child->unk24 >= -1) {
             if (((unsigned char (*)(void*, int))VFN(child, 0x20))(child, 0x100) &&
                 !((unsigned char (*)(void*))VFN(child, 0x168))(child) &&
                 !((*(unsigned char*)&child->unk96 >> 1) & 1)) {
-                if (depth && child->unk24 > v3) {
+                if (depth && child->unk24 > prevMaskDepth) {
                     --depth;
-                    GFxDisplayContext_PopMask(a2);
+                    GFxDisplayContext_PopMask(displayCtx);
                 }
-                unsigned int d = a2->MaskStackIndexMax;
-                if (d > a2->MaskStackIndex && !a2->MaskRenderCount) {
-                    void* save8 = (void*)a2->pParentMatrix;
-                    void* save0 = (void*)a2->pParentCxform;
-                    a2->MaskRenderCount = 1;
+                unsigned int d = displayCtx->MaskStackIndexMax;
+                if (d > displayCtx->MaskStackIndex && !displayCtx->MaskRenderCount) {
+                    void* save8 = (void*)displayCtx->pParentMatrix;
+                    void* save0 = (void*)displayCtx->pParentCxform;
+                    displayCtx->MaskRenderCount = 1;
                     do {
                         if (d <= 0x40) {
-                            char* node = ((Struct_140d3a7d0_xf8*)(*ARRAY_ELEMENT(char*, ((Struct_140d3a7d0_a2_hh*)a2)->unkF8, (d - 1))))->unk30;
-                            Cxf v22;
-                            GFxMatrix2D_SetIdentity(&v22);
+                            char* node = ((Struct_140d3a7d0_xf8*)(*ARRAY_ELEMENT(char*, ((Struct_140d3a7d0_a2_hh*)displayCtx)->unkF8, (d - 1))))->unk30;
+                            Cxf maskMatrix;
+                            GFxMatrix2D_SetIdentity(&maskMatrix);
                             void* sel;
-                            if (GFxASCharacter_IsUsedAsMask(node, 0) || a2->Is3D) {
+                            if (GFxASCharacter_IsUsedAsMask(node, 0) || displayCtx->Is3D) {
                                 sel = g_MapMenu_GetVisibleRect_vector;
                             } else {
-                                GFxCharacter_GetWorldMatrix_35960(node, &v22);
-                                sel = &v22;
+                                GFxCharacter_GetWorldMatrix_35960(node, &maskMatrix);
+                                sel = &maskMatrix;
                             }
-                            *(void**)&a2->pParentMatrix = sel;
+                            *(void**)&displayCtx->pParentMatrix = sel;
                             ((void (*)(void*, int))VFN(renderer, 0x140))(renderer, 2);
-                            char* top = *ARRAY_ELEMENT(char*, ((Struct_140d3a7d0_a2_h*)a2)->unkF8, (a2->MaskStackIndexMax - 1));
-                            ((void (*)(void*, void*))VFN(top, 0xe8))(top, a2);
+                            char* top = *ARRAY_ELEMENT(char*, ((Struct_140d3a7d0_a2_h*)displayCtx)->unkF8, (displayCtx->MaskStackIndexMax - 1));
+                            ((void (*)(void*, void*))VFN(top, 0xe8))(top, displayCtx);
                             ((void (*)(void*))VFN(renderer, 0x148))(renderer);
-                            *ARRAY_ELEMENT(unsigned long long, ((Struct_140d3a7d0_a2_h*)a2)->unkF8, (a2->MaskStackIndexMax - 1)) = 0;
-                            d = a2->MaskStackIndexMax;
+                            *ARRAY_ELEMENT(unsigned long long, ((Struct_140d3a7d0_a2_h*)displayCtx)->unkF8, (displayCtx->MaskStackIndexMax - 1)) = 0;
+                            d = displayCtx->MaskStackIndexMax;
                         }
                         --d;
-                        a2->MaskStackIndexMax = d;
-                    } while (d > a2->MaskStackIndex);
-                    --a2->MaskRenderCount;
-                    *(void**)&a2->pParentMatrix = save8;
-                    *(void**)&a2->pParentCxform = save0;
+                        displayCtx->MaskStackIndexMax = d;
+                    } while (d > displayCtx->MaskStackIndex);
+                    --displayCtx->MaskRenderCount;
+                    *(void**)&displayCtx->pParentMatrix = save8;
+                    *(void**)&displayCtx->pParentCxform = save0;
                 }
-                if (child->unk94 == 0 || a2->MaskRenderCount) {
+                if (child->unk94 == 0 || displayCtx->MaskRenderCount) {
                     void** rvt = *(void***)renderer;
                     unsigned int e = ((unsigned int (*)(void*))VFN(child, 0x28))(child);
                     ((void (*)(void*, unsigned int))rvt[0x88 / 8])(renderer, e);
-                    ((void (*)(void*, void*))VFN(child, 0xe8))(child, a2);
+                    ((void (*)(void*, void*))VFN(child, 0xe8))(child, displayCtx);
                     ((void (*)(void*))VFN(renderer, 0x90))(renderer);
                 } else {
-                    GFxDisplayContext_PushAndDrawMask((char*)a2, (char*)child);
-                    v3 = child->unk94;
+                    GFxDisplayContext_PushAndDrawMask((char*)displayCtx, (char*)child);
+                    prevMaskDepth = child->unk94;
                     ++depth;
                 }
             }
@@ -125,5 +126,5 @@ extern "C" void sub_140d3a7d0(GFxDisplayList* a1, GFxDisplayContext* a2) {
         ++i;
     } while (i < count);
     for (; depth; --depth)
-        GFxDisplayContext_PopMask(a2);
+        GFxDisplayContext_PopMask(displayCtx);
 }

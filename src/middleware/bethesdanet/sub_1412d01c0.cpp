@@ -8,12 +8,12 @@ extern "C" char DAT_141acd3e0[];
 extern "C" char DAT_141acd460[];
 extern "C" char DAT_141acd488[];
 
-extern "C" __int64* sub_1412d01c0(__int64* self, __int64 a2, __int64 a3) {
-    *self = a2;
-    self[1] = a3;
-    if (a2 && !a3 &&
+extern "C" __int64* sub_1412d01c0(__int64* self, __int64 managed /* src: GUESS (high) */, __int64 deleter /* src: GUESS (high) */) {
+    *self = managed;
+    self[1] = deleter;
+    if (managed && !deleter &&
         bnet_ReportAssert(str_mPtrNullptrMDeleterNullptr, str_ExpectedNoDeleterWithNullPointer, str_eBuildagentWorkF683c548f9575350Scripts,
-                          (unsigned)a3 + 0x6b)) {
+                          (unsigned)deleter + 0x6b)) {
         __debugbreak();
     }
     return self;

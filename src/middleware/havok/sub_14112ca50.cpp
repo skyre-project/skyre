@@ -61,9 +61,9 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned sub_14112ca50(hkpMoppDefaultAssembler* self, hkpMoppTreeNode* a2, unsigned a3, unsigned a4);
 
-extern "C" unsigned sub_14112ca50(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, hkpMoppTreeNode* node /* src: GUESS (low) */, unsigned chunkId /* src: GUESS (low) */, unsigned a4) {
+extern "C" unsigned sub_14112ca50(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, hkpMoppTreeNode* node /* src: GUESS (low) */, unsigned chunkId /* src: GUESS (low) */, unsigned startCode /* src: GUESS (low) */) {
     Struct_14112ca50_n* n = (Struct_14112ca50_n*)node;
-    unsigned unk28 = a4, result = a4, chunkIndex = chunkId, copy = chunkId;
+    unsigned unk28 = startCode, result = startCode, chunkIndex = chunkId, copy = chunkId;
     n->unk3C = 0;
     int k = n->unk44;
     if (k >= 0) {
@@ -90,7 +90,7 @@ extern "C" unsigned sub_14112ca50(hkpMoppDefaultAssembler* self /* src: GUESS (m
         unsigned nextTerminalId = sub_14112ca50(self, (hkpMoppTreeNode*)(n->unk88), chunkIndex, unk28);
         unk28 = sub_14112ca50(self, (hkpMoppTreeNode*)(n->unk80), chunkIndex, nextTerminalId);
     }
-    result = a4;
+    result = startCode;
 L12:
     if (((Struct_14112ca50_a1_unk28*)self->unk28)->unk28) {
         n->unk28 = 0;

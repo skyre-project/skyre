@@ -31,14 +31,14 @@ static_assert(sizeof(Struct_140c30a10_p) == 0x10, "Struct_140c30a10_p layout");
 }
 extern "C" void hkAgent1nMachine_Create(void*);  // 140c9caf0
 
-extern "C" __int64 sub_140c30a10(__int64 a1, hkpAgent3Input* a2, Struct_140c30a10_a3* a3) {
-    Struct_140c30a10_p* p = (Struct_140c30a10_p*)&a3->unk08;
+extern "C" __int64 sub_140c30a10(__int64 a1, hkpAgent3Input* a2, Struct_140c30a10_a3* agentEntry /* src: GUESS (low) */) {
+    Struct_140c30a10_p* p = (Struct_140c30a10_p*)&agentEntry->unk08;
     if (p != 0) {
         p->unk08 = 0;
         p->unk00 = 0;
         *(unsigned int*)&p->unk08 = 0;
         ((Struct_140c30a10_p_2*)p)->unk0C = 0x80000000u;
     }
-    hkAgent1nMachine_Create(&a3->unk08);
-    return (long long)&a3->unk20;
+    hkAgent1nMachine_Create(&agentEntry->unk08);
+    return (long long)&agentEntry->unk20;
 }

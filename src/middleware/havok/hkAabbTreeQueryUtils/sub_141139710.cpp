@@ -29,10 +29,10 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 extern "C" const float DAT_141b5be28;
 
-extern "C" float sub_141139710(Struct_141139710_a1* a1, Struct_141139710_a2* a2) {
-    ArrData* d = (ArrData*)&a1->unk08;
-    void* v = a2->unk20;
-    if ((unsigned)d->size == (a1->unk14 & 0x3fffffffu))
+extern "C" float sub_141139710(Struct_141139710_a1* self /* src: GUESS (medium) */, Struct_141139710_a2* item /* src: GUESS (medium) */) {
+    ArrData* d = (ArrData*)&self->unk08;
+    void* v = item->unk20;
+    if ((unsigned)d->size == (self->unk14 & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 8);
     d->data[d->size] = v;
     float r = kFloat_1_copy10;

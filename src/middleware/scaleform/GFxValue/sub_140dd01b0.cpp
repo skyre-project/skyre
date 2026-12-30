@@ -16,11 +16,12 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GArray_GFxStaticTextSnapshotData_CharRef_dtor(void*);  // 140dcfdc0
 extern "C" long long GASObject_Finalize_GC(void*);  // 140d125c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140dd01b0(Struct_140dd01b0_p* p) {
-    char* v1 = p->unkC8;
-    if (v1) {
+    char* bufferBlock = p->unkC8;
+    if (bufferBlock) {
         GMemoryHeap* o = GMemory_pGlobalHeap;
-        o->vtbl->Free(o, *(void**)v1);
+        o->vtbl->Free(o, *(void**)bufferBlock);
         o = GMemory_pGlobalHeap;
         o->vtbl->Free(o, p->unkC8);
     }

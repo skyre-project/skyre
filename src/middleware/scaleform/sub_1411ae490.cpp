@@ -40,6 +40,7 @@ extern "C" unsigned int DAT_141ab8120[];
 extern "C" unsigned int DAT_141ab8180[];
 extern "C" unsigned int DAT_141ab8160[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1411ae490(Struct_1411ae490_self* self) {
     unsigned long long result;
     unsigned int cnt = ++self->unk1F0;
@@ -57,9 +58,9 @@ extern "C" long long sub_1411ae490(Struct_1411ae490_self* self) {
                     break;
                 unsigned long long idx = passIndex;
                 unsigned int unk1D8 = self->unk1D8;
-                unsigned int v7 = (kInt32_8[idx] - kInt32_0_copy2[idx] + self->unk1D4 - 1) / kInt32_8[idx];
-                self->unk1E0 = v7;
-                unsigned int passWidth = v7;
+                unsigned int colCount = (kInt32_8[idx] - kInt32_0_copy2[idx] + self->unk1D4 - 1) / kInt32_8[idx];
+                self->unk1E0 = colCount;
+                unsigned int passWidth = colCount;
                 unsigned int r = (unk1D8 - kInt32_0_copy3[idx] + kInt32_8_copy2[idx] - 1) / kInt32_8_copy2[idx];
                 self->unk1DC = r;
                 result = r;

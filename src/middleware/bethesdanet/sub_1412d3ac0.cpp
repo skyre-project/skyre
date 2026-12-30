@@ -133,37 +133,37 @@ __forceinline TempFixedString ComputeChunkHash(void* buf, unsigned long long siz
 
 }  // namespace
 
-extern "C" bool sub_1412d3ac0(StreamChunkReader* a1, OutputRecord* a2) {
-    bool hasMore = a1->currentChunk < a1->totalChunks;
+extern "C" bool sub_1412d3ac0(StreamChunkReader* reader /* src: GUESS (medium) */, OutputRecord* chunkRecord /* src: GUESS (medium) */) {
+    bool hasMore = reader->currentChunk < reader->totalChunks;
     if (!hasMore) {
         return hasMore;
     }
 
-    unsigned long long rem = a1->totalSize - (unsigned long long)a1->offset;
-    unsigned long long chunkSize = a1->maxChunkSize;
+    unsigned long long rem = reader->totalSize - (unsigned long long)reader->offset;
+    unsigned long long chunkSize = reader->maxChunkSize;
     if (rem <= chunkSize) {
         chunkSize = rem;
     }
-    a1->currentChunkSize = chunkSize;
+    reader->currentChunkSize = chunkSize;
 
-    int err = BSSystemFileStorage_Read_c36a0(a1->stream, chunkSize, a1->buffer);
+    int err = BSSystemFileStorage_Read_c36a0(reader->stream, chunkSize, reader->buffer);
     bool ok = (err == 0);
     if (!err) {
-        TempFixedString hashStr = ComputeChunkHash(a1->buffer, a1->currentChunkSize);
-        a2->index = a1->currentChunk + 1;
+        TempFixedString hashStr = ComputeChunkHash(reader->buffer, reader->currentChunkSize);
+        chunkRecord->index = reader->currentChunk + 1;
         const char* s = hashStr.c_str();
-        a2->strLen = 0;
-        a2->strInline[0] = 0;
-        a2->strEnd = a2->strData;
+        chunkRecord->strLen = 0;
+        chunkRecord->strInline[0] = 0;
+        chunkRecord->strEnd = chunkRecord->strData;
         if (s) {
             unsigned long long n = bnet_StringLength(s);
-            FixedString_Append_d24d0(&a2->strData, s, n);
+            FixedString_Append_d24d0(&chunkRecord->strData, s, n);
         } else {
             LogNullFixedStringWarning();
         }
-        BSSystemFileStorage_GetPosition_c3460(a1->stream, &a1->offset);
+        BSSystemFileStorage_GetPosition_c3460(reader->stream, &reader->offset);
     }
 
-    ++a1->currentChunk;
+    ++reader->currentChunk;
     return ok;
 }

@@ -15,8 +15,8 @@ struct UserContent;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 14125d0f0
 
-extern "C" void sub_1405fda50(Struct_1405fda50_a1* a1) {
-    BSPlatform_BSUserContent_dtor_5d0f0((UserContent*)&a1->unk48);
-    FreeBlockAndNull((void**)&a1->unk38);
-    FreeBlockAndNull((void**)&a1->unk18);
+extern "C" void sub_1405fda50(Struct_1405fda50_a1* self /* src: GUESS (medium) */) {
+    BSPlatform_BSUserContent_dtor_5d0f0((UserContent*)&self->unk48);
+    FreeBlockAndNull((void**)&self->unk38);
+    FreeBlockAndNull((void**)&self->unk18);
 }

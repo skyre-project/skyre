@@ -26,8 +26,8 @@ static void* body(char* self, float a2, void* a3) {
     DecalCaster_Init(self, a2, a3);  // retail 0x14105dc32: xmm1/r8 = this function's args, untouched
     return self;
 }
-extern "C" void* sub_14105dbf0(char* self, float lifetime /* src: GUESS (medium) */, void* a3) {
+extern "C" void* sub_14105dbf0(char* self, float lifetime /* src: GUESS (medium) */, void* extraArg /* src: GUESS (low) */) {
     try {
-        return body(self, lifetime, a3);
+        return body(self, lifetime, extraArg);
     } catch (...) { throw; }
 }

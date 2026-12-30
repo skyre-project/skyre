@@ -14,7 +14,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" long long* std_string_ctor_0cb60(long long* self, const char* s);  // 14010cb60
 extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" char Json_Value_asBool(char* a1);  // 140a80060
+extern "C" char Json_Value_asBool(char* self);  // 140a80060
 extern "C" long long* Json_Value_asString(char* self, long long* result);  // 140a80c60
 extern "C" long long* Json_Value_find(long long** self, const char* key, const char* end);  // 140a844e0
 extern "C" __declspec(noreturn) void Json_throwLogicError(void* a1);
@@ -134,8 +134,8 @@ __forceinline char* getSetting(long long** settings, const char* beg, const char
 
 }  // namespace
 
-extern "C" void* sub_140a88210(Json__StreamWriterBuilder* a1) {
-    long long** settings = (long long**)((long long)a1 + 8);
+extern "C" void* sub_140a88210(Json__StreamWriterBuilder* builder /* src: GUESS (medium) */) {
+    long long** settings = (long long**)((long long)builder + 8);
 
     static const char s_indentation[] = "indentation";
     StdString indentation((StdString::NoInit()));

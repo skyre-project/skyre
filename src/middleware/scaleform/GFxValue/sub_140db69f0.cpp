@@ -4,7 +4,7 @@
 #include "types/GASBooleanObject.h"
 #include <windows.h>
 
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 
 extern "C" char sub_140db69f0(GASBooleanObject* self, GASEnvironment* environment, GASValue* value) {
     char result = GASValue_ToBool((char*)value, (long long)environment);

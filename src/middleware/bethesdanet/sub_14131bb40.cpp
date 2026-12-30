@@ -9,10 +9,10 @@ extern "C" void* DAT_143356368;
 extern "C" void* bnet_AnonymousLoginOperation_ctor(void*, void*, long long, long long, long long, long long);  // 1413b04f0
 extern "C" void* bnet_DeleteObject_1d470(void* p);  // 14131d470
 
-extern "C" void* sub_14131bb40(void** a1, long long* a2, long long* a3, long long* a4, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" void* sub_14131bb40(void** out /* src: GUESS (medium) */, long long* sharedSession /* src: GUESS (medium) */, long long* serviceRef /* src: GUESS (medium) */, long long* parentRef /* src: GUESS (medium) */, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* memory = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x1b8);
-    long long controlBlock = a2[1];
-    long long p = *a4;
+    long long controlBlock = sharedSession[1];
+    long long p = *parentRef;
     long long ownerBase = p ? p + 8 : 0;
     __m128i z = _mm_setzero_si128();
     struct Pair {
@@ -22,12 +22,12 @@ extern "C" void* sub_14131bb40(void** a1, long long* a2, long long* a3, long lon
     _mm_storeu_si128((__m128i*)&pair, z);
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a2[1];
+        controlBlock = sharedSession[1];
     }
-    long long service = *a3;
-    pair.lo = a2[0];
+    long long service = *serviceRef;
+    pair.lo = sharedSession[0];
     pair.hi = controlBlock;
-    a1[0] = bnet_AnonymousLoginOperation_ctor(memory, &pair, service, ownerBase, list, callback);
-    a1[1] = (void*)bnet_DeleteObject_1d470;
-    return a1;
+    out[0] = bnet_AnonymousLoginOperation_ctor(memory, &pair, service, ownerBase, list, callback);
+    out[1] = (void*)bnet_DeleteObject_1d470;
+    return out;
 }

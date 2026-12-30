@@ -5,9 +5,9 @@
 extern "C" char DAT_141a23598[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140cf3620(GASFunctionRef* a1, char a2) {
-    *(void**)&a1->Function = GASObjectInterface_MemberVisitor_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void* sub_140cf3620(GASFunctionRef* self /* src: GUESS (high) */, char deleteFlag /* src: GUESS (high) */) {
+    *(void**)&self->Function = GASObjectInterface_MemberVisitor_vftable;
+    if ((deleteFlag & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 8);
+    return self;
 }

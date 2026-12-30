@@ -12,8 +12,8 @@ extern "C" char DAT_141acd380[];
 extern "C" char DAT_141acfa70[];
 extern "C" char DAT_141ae7c10[];
 
-extern "C" void sub_1413e27d0(long long a1, unsigned long long a2) {
-    if (a2 > 4) {
+extern "C" void sub_1413e27d0(long long a1, unsigned long long length /* src: GUESS (medium) */) {
+    if (length > 4) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
                 bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_FixedStringSizeExceededOriginalCapacity);

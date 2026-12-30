@@ -18,10 +18,10 @@ struct BackoutC0 {
 };
 }  // namespace
 
-extern "C" ElemC0* sub_141268ca0(void* a1, const ElemC0* a2, const ElemC0* a3, ElemC0* a4) {
-    BackoutC0 guard(a4, a1);
+extern "C" ElemC0* sub_141268ca0(void* owner /* src: GUESS (medium) */, const ElemC0* sourceFirst /* src: GUESS (medium) */, const ElemC0* sourceLast /* src: GUESS (medium) */, ElemC0* destBegin /* src: GUESS (medium) */) {
+    BackoutC0 guard(destBegin, owner);
     try {
-        for (const ElemC0* i = a2; i != a3; ++i) {
+        for (const ElemC0* i = sourceFirst; i != sourceLast; ++i) {
             unknown_copy_constructor(guard.curr, i);
             ++guard.curr;
         }

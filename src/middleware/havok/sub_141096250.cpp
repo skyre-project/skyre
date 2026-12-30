@@ -51,6 +51,7 @@ extern "C" struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce00[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_141096250(hkpAllCdBodyPairTempCollector* self /* src: GUESS (medium) */, hkpCdBody* cdBody, hkpCdBody* object /* src: GUESS (low) */) {
     int unk1C = self->unk1C;
     Struct_141096250_v4* unk10 = (Struct_141096250_v4*)&self->unk10;
@@ -68,10 +69,10 @@ extern "C" unsigned int sub_141096250(hkpAllCdBodyPairTempCollector* self /* src
         unk00 = (char*)i;
     entry->unk00 = unk00;
     entry->unk08 = cdBody->shapeKey;
-    char* v13 = (char*)object;
+    char* parentObj = (char*)object;
     for (Struct_141096250_j* j = (Struct_141096250_j*)object->parent; j; j = (Struct_141096250_j*)j->unk18)
-        v13 = (char*)j;
-    entry->unk10 = v13;
+        parentObj = (char*)j;
+    entry->unk10 = parentObj;
     unsigned int result = object->shapeKey;
     entry->unk18 = result;
     return result;

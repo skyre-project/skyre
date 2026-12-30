@@ -130,8 +130,8 @@ __forceinline It begin9(long long* slot) {
 }
 }
 
-extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* collector /* src: GUESS (low) */) {
-    It it = begin6((long long*)&p1->Members);
+extern "C" void sub_140d10210(Struct_140d10210_p1* owner /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (low) */) {
+    It it = begin6((long long*)&owner->Members);
     for (;;) {
         Struct_140d10210_tbl* tbl;
         if (it.slot == 0 || (tbl = (Struct_140d10210_tbl*)*it.slot) == 0 || *(long long*)&tbl->unk08 < it.idx)
@@ -148,9 +148,9 @@ extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* c
         }
     }
 
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)&p1->unk40, (long long)collector);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)&owner->unk40, (long long)collector);
 
-    long long* slot2 = (long long*)p1->pWatchpoints;
+    long long* slot2 = (long long*)owner->pWatchpoints;
     if (slot2) {  // swapfixA: retail skips the second table when the slot pointer at +0x58 is null
         It it2 = begin9(slot2);
         for (;;) {
@@ -172,7 +172,7 @@ extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* c
         }
     }
 
-    Struct_140d10210_o* o = (Struct_140d10210_o*)p1->pProto;
+    Struct_140d10210_o* o = (Struct_140d10210_o*)owner->pProto;
     if (o != 0) {
         unsigned uVar3 = (int)o->unk10 + 1;
         o->unk10 = uVar3;

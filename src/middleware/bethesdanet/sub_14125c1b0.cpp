@@ -24,9 +24,9 @@ extern "C" bool sub_14125c1b0(void* self, unsigned want) {
             p->unk10 = want;
             return result;
         }
-        unsigned v6 = p->unk08;
-        if (want > v6) {
-            if (v6)
+        unsigned capacity = p->unk08;
+        if (want > capacity) {
+            if (capacity)
                 result = BSTArrayHeapAllocator_Reallocate((void**)self, want, front, 0, 0, 4);
             else
                 result = BSTArrayHeapAllocator_Allocate((void**)self, want, 4);

@@ -159,11 +159,11 @@ static_assert(sizeof(Struct_141335430_s6) == 0x61, "Struct_141335430_s6 layout")
 
 extern "C" void FixedString_Append_59dd0(char* self, const char* text, unsigned long long length);  // 141259dd0
 extern "C" void FixedString_Append_5a110(void* a1, const char* from, size_t len);  // 14125a110
-extern "C" long long* std_vector_vector_Copy_6cb90(long long* a1, long long* other);  // 14126cb90
+extern "C" long long* std_vector_vector_Copy_6cb90(long long* dest, long long* other);  // 14126cb90
 extern "C" unsigned long long* FixedString_ctor_34ca0(unsigned long long* self, unsigned long long* other);  // 141334ca0
 
 extern "C" void std_vector_assign_6f950(void* self, const void* other);  // 14126f950
-extern "C" void* std_vector_vector_Copy_35190(void* a1, const void* a2);  // 141335190
+extern "C" void* std_vector_vector_Copy_35190(void* dest, const void* source);  // 141335190
 extern "C" void std_vector_8byte_operator_assign(void* self, const void* other);  // 1413375d0
 
 namespace {
@@ -174,37 +174,37 @@ struct Guard {
 
 }  // namespace
 
-extern "C" void* sub_141335430(Struct_141335430_a1* a1, const Struct_141335430_a2* other /* src: GUESS (medium) */) {
-    a1->unk04 = other->unk04;
+extern "C" void* sub_141335430(Struct_141335430_a1* dest /* src: GUESS (medium) */, const Struct_141335430_a2* other /* src: GUESS (medium) */) {
+    dest->unk04 = other->unk04;
     if (other->unk04) {
-        a1->unk00 = other->unk00;
+        dest->unk00 = other->unk00;
     }
 
-    Struct_141335430_f1* f1 = (Struct_141335430_f1*)&a1->unk08;
+    Struct_141335430_f1* f1 = (Struct_141335430_f1*)&dest->unk08;
     f1->unk04 = other->unk0C;
     if (other->unk0C) {
         f1->unk00 = other->unk08;
     }
 
-    Struct_141335430_f2* f2 = (Struct_141335430_f2*)&a1->unk10;
+    Struct_141335430_f2* f2 = (Struct_141335430_f2*)&dest->unk10;
     f2->unk08 = other->unk18;
     if (other->unk18) {
         f2->unk00 = other->unk10;
     }
 
-    Struct_141335430_f3* f3 = (Struct_141335430_f3*)&a1->unk20;
+    Struct_141335430_f3* f3 = (Struct_141335430_f3*)&dest->unk20;
     f3->unk08 = other->unk28;
     if (other->unk28) {
         f3->unk00 = other->unk20;
     }
 
-    Struct_141335430_f4* f4 = (Struct_141335430_f4*)&a1->unk30;
+    Struct_141335430_f4* f4 = (Struct_141335430_f4*)&dest->unk30;
     f4->unk08 = other->unk38;
     if (other->unk38) {
         f4->unk00 = other->unk30;
     }
 
-    Struct_141335430_f5* f5 = (Struct_141335430_f5*)&a1->unk40;
+    Struct_141335430_f5* f5 = (Struct_141335430_f5*)&dest->unk40;
     f5->unk110 = other->unk150;
     if (other->unk150) {
         f5->unk08 = 0;
@@ -212,16 +212,16 @@ extern "C" void* sub_141335430(Struct_141335430_a1* a1, const Struct_141335430_a
         FixedString_Append_59dd0((char*)f5, (const char*)&other->unk50, other->unk48);
     }
 
-    a1->unk158 = other->unk158;
+    dest->unk158 = other->unk158;
 
-    Struct_141335430_f6* f6 = (Struct_141335430_f6*)&a1->unk160;
+    Struct_141335430_f6* f6 = (Struct_141335430_f6*)&dest->unk160;
     const Struct_141335430_s6* s6 = (Struct_141335430_s6*)(&other->unk160);
     f6->unk60 = s6->unk60;
     if (s6->unk60) {
         FixedString_ctor_34ca0((unsigned long long*)f6, (unsigned long long*)s6);
     }
 
-    Struct_141335430_f7* f7 = (Struct_141335430_f7*)&a1->unk1C8;
+    Struct_141335430_f7* f7 = (Struct_141335430_f7*)&dest->unk1C8;
     f7->unkD8 = other->unk2A0;
     if (other->unk2A0) {
         f7->unk08 = 0;
@@ -229,13 +229,13 @@ extern "C" void* sub_141335430(Struct_141335430_a1* a1, const Struct_141335430_a
         FixedString_Append_5a110(f7, (const char*)&other->unk1D8, *(const size_t*)&other->unk1D0);
     }
 
-    Struct_141335430_f8* f8 = (Struct_141335430_f8*)&a1->unk2A8;
+    Struct_141335430_f8* f8 = (Struct_141335430_f8*)&dest->unk2A8;
     f8->unk01 = other->unk2A9;
     if (other->unk2A9) {
         f8->unk00 = other->unk2A8;
     }
 
-    uint64_t* c1 = (uint64_t*)&a1->unk2B0;
+    uint64_t* c1 = (uint64_t*)&dest->unk2B0;
     const uint64_t* sc1 = (const uint64_t*)&other->unk2B0;
     std_vector_vector_Copy_6cb90((long long*)c1, (long long*)sc1);
     c1[3] = 0;
@@ -258,7 +258,7 @@ extern "C" void* sub_141335430(Struct_141335430_a1* a1, const Struct_141335430_a
     }
     c1[3] = sc1[3];
 
-    uint64_t* c2 = (uint64_t*)&a1->unk318;
+    uint64_t* c2 = (uint64_t*)&dest->unk318;
     const uint64_t* sc2 = (const uint64_t*)&other->unk318;
     std_vector_vector_Copy_35190(c2, sc2);
     c2[3] = 0;
@@ -281,5 +281,5 @@ extern "C" void* sub_141335430(Struct_141335430_a1* a1, const Struct_141335430_a
     }
     c2[3] = sc2[3];
 
-    return a1;
+    return dest;
 }

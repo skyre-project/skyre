@@ -45,12 +45,12 @@ extern "C" void** GASStringManager_CreateStringNode_09c80(long long self, char* 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" GFxSprite* GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
-extern "C" GFxASCharacter* GASEnvironment_FindTarget(GASEnvironment* self, char*** a2, char a3, long long a4);  // 140d24cb0
+extern "C" GFxASCharacter* GASEnvironment_FindTarget(GASEnvironment* self, char*** pathRef, char quiet, long long a4);  // 140d24cb0
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
 extern "C" void* GFxCharacter_GetVersion(void* self);  // 140d35710
 extern "C" long long GFxMovieRoot_AddMovieLoadQueueEntry(Struct_140d3ddb0* self, Struct_140d3db60* pentry);  // 140d42820
-extern "C" int GFxMovieRoot_ParseLevelName(char* a1, char** a2, char isCaseSensitive);  // 140d4c9c0
+extern "C" int GFxMovieRoot_ParseLevelName(char* textCursor, char** endOut, char isCaseSensitive);  // 140d4c9c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium) */, Opaque_140d42010_a2* path /* src: GUESS (medium) */, const char* url /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, int method /* src: GUESS (low) */, Opaque_140d42010_a6* listener /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: environment -> GASEnvironment)

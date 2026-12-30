@@ -25,13 +25,13 @@ struct Struct_140df2150_obj {
 };
 static_assert(sizeof(Struct_140df2150_obj) == 0x68, "Struct_140df2150_obj layout");
 }
-extern "C" void sub_140df2150(GFxMeshCacheLimit* self, Struct_140df2150_obj* obj, unsigned long long a3) {
+extern "C" void sub_140df2150(GFxMeshCacheLimit* self, Struct_140df2150_obj* obj, unsigned long long amount /* src: GUESS (medium) */) {
     unsigned long long v = (unsigned long long)obj->unk60;
-    if (v <= a3)
+    if (v <= amount)
         return;
     GFxMeshCache* owner = self->CachePtr;
-    v -= a3;
+    v -= amount;
     if (v < (unsigned long long)owner->MemLimit)
         return;
-    (*(void (**)(void*, unsigned long long, unsigned long long))(obj->unk00)->unk30)(obj, v, a3);
+    (*(void (**)(void*, unsigned long long, unsigned long long))(obj->unk00)->unk30)(obj, v, amount);
 }

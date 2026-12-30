@@ -33,15 +33,15 @@ static_assert(sizeof(Struct_141150b90_v2) == 0x618, "Struct_141150b90_v2 layout"
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_141150b90(long long* a1) {
-    while (*a1) {
-        Struct_141150b90_v2* block = (Struct_141150b90_v2*)*a1;
+extern "C" void sub_141150b90(long long* listHead /* src: GUESS (medium) */) {
+    while (*listHead) {
+        Struct_141150b90_v2* block = (Struct_141150b90_v2*)*listHead;
         Struct_141150b90_v3* unk608 = (Struct_141150b90_v3*)block->unk608;
         long long unk610 = block->unk610;
         if (unk608)
             unk608->unk610 = unk610;
         else
-            *a1 = unk610;
+            *listHead = unk610;
         Struct_141150b90_v5* nextBlock = (Struct_141150b90_v5*)block->unk610;
         if (nextBlock)
             nextBlock->unk608 = block->unk608;

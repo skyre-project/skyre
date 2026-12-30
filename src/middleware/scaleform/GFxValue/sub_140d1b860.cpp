@@ -136,21 +136,22 @@ struct Obj;
 extern "C" void GHash_GASString_GASFunctionRef_SetRawCapacity(long long* t, long long key, long long n);  // 140d2f520
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(void* a, void* b);  // 140d1c150
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d1b860(long long* self, long long heapOwner /* src: GUESS (medium) */, Struct_140d1b860_a3* pmemAddr /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     Struct_140d1b860_v4* tableData = (Struct_140d1b860_v4*)*self;
-    long long v8;
+    long long newCap;
     if (tableData) {
         long long unk08 = tableData->unk08;
         if (5ULL * (unsigned long long)tableData->unk00 <= (unsigned long long)(4 * unk08 + 4))
             goto LABEL_6;
-        v8 = 2 * unk08 + 2;
+        newCap = 2 * unk08 + 2;
     } else {
-        v8 = 8;
+        newCap = 8;
     }
-    GHash_GASString_GASFunctionRef_SetRawCapacity(self, heapOwner, v8);
+    GHash_GASString_GASFunctionRef_SetRawCapacity(self, heapOwner, newCap);
 LABEL_6: {
     unsigned long long slotIndex = (unsigned long long)(((long long*)*self)[1]) & key;
     ++((long long*)*self)[0];
@@ -163,10 +164,10 @@ LABEL_6: {
         ++keyNode->unk10;
         Struct_140d1b860_v14* unk08 = (Struct_140d1b860_v14*)pmemAddr->unk08;
         unk00->unk30 = 0;
-        Struct_140d1b860_v15* v15 = (Struct_140d1b860_v15*)unk08->unk00;
-        unk00->unk20 = (long long)v15;
-        if (v15)
-            v15->unk10 = (v15->unk10 + 1) & 0x8fffffffu;
+        Struct_140d1b860_v15* sharedRef = (Struct_140d1b860_v15*)unk08->unk00;
+        unk00->unk20 = (long long)sharedRef;
+        if (sharedRef)
+            sharedRef->unk10 = (sharedRef->unk10 + 1) & 0x8fffffffu;
         unk00->unk28 = 0;
         long long localFrame = unk08->unk08;
         if (localFrame)

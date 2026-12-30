@@ -118,8 +118,8 @@ __forceinline It begin9(long long* slot) {
 }
 }
 
-extern "C" void sub_140d0fee0(Struct_140d0fee0_p1* p1, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
-    It it = begin6((long long*)&p1->Members);
+extern "C" void sub_140d0fee0(Struct_140d0fee0_p1* owner /* src: GUESS (medium) */, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
+    It it = begin6((long long*)&owner->Members);
     for (;;) {
         Struct_140d0fee0_tbl* tbl;
         if (it.slot == 0 || (tbl = (Struct_140d0fee0_tbl*)*it.slot) == 0 || *(long long*)&tbl->unk08 < it.idx)
@@ -136,9 +136,9 @@ extern "C" void sub_140d0fee0(Struct_140d0fee0_p1* p1, GRefCountCollector_323* p
         }
     }
 
-    GASFunctionRefBase_ForEachChild_GC_159d0((long long)&p1->unk40, (long long)prcc);
+    GASFunctionRefBase_ForEachChild_GC_159d0((long long)&owner->unk40, (long long)prcc);
 
-    It it2 = begin9((long long*)p1->pWatchpoints);
+    It it2 = begin9((long long*)owner->pWatchpoints);
     for (;;) {
         Struct_140d0fee0_tbl* tbl;
         if (it2.slot == 0 || (tbl = (Struct_140d0fee0_tbl*)*it2.slot) == 0 || *(long long*)&tbl->unk08 < it2.idx)
@@ -157,7 +157,7 @@ extern "C" void sub_140d0fee0(Struct_140d0fee0_p1* p1, GRefCountCollector_323* p
         }
     }
 
-    Struct_140d0fee0_o* o = (Struct_140d0fee0_o*)p1->pProto;
+    Struct_140d0fee0_o* o = (Struct_140d0fee0_o*)owner->pProto;
     if (o != 0) {
         o->unk10 = (int)o->unk10 - 1;
         if ((o->unk10 & 0x3ffffff) == 0) {

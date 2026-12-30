@@ -38,37 +38,38 @@ struct Struct_140e91e80_v41_el {
 
 extern "C" void GArrayUnsafeBase_Reserve_8df70(unsigned long long* self, unsigned long long capacity, unsigned long long extraTail);  // 140e8df70
 
-extern "C" void sub_140e91e80(Struct_140e8db10* a1) {
-    float v3 = a1->unk1BC - a1->unk1B4;
-    float v4 = a1->unk1B8 - a1->unk1B0;
-    a1->unk08 = 0;
-    if (!(v4 > 0.0f && v3 > 0.0f && a1->unk58 > 0x40)) return;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e91e80(Struct_140e8db10* tessellator /* src: GUESS (medium) */) {
+    float spanX = tessellator->unk1BC - tessellator->unk1B4;
+    float spanY = tessellator->unk1B8 - tessellator->unk1B0;
+    tessellator->unk08 = 0;
+    if (!(spanY > 0.0f && spanX > 0.0f && tessellator->unk58 > 0x40)) return;
 
-    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)&a1->unk28, 0x42, 0);
-    a1->unk30 = 0x42;
-    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)&a1->unk10, 0x42, 0);
-    a1->unk18 = 0x42;
-    memset(a1->unk28, 0, 4 * a1->unk30);
-    memset(a1->unk10, 0, 4 * a1->unk18);
+    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)&tessellator->unk28, 0x42, 0);
+    tessellator->unk30 = 0x42;
+    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)&tessellator->unk10, 0x42, 0);
+    tessellator->unk18 = 0x42;
+    memset(tessellator->unk28, 0, 4 * tessellator->unk30);
+    memset(tessellator->unk10, 0, 4 * tessellator->unk18);
 
-    unsigned v5 = 0, v6 = 0;
-    float v7 = 64.0f / v4;
-    float v8 = 64.0f / v3;
-    if (a1->unk78) {
-        unsigned long long v9 = 0;
+    unsigned flipCount = 0, recIdx = 0;
+    float scaleX = 64.0f / spanY;
+    float scaleY = 64.0f / spanX;
+    if (tessellator->unk78) {
+        unsigned long long recPos = 0;
         do {
-            int* rec = (int*)&((Struct_140e91e80_v9_el*)(((char**)a1->unk90)[v9 >> 6]))[(v9 & 0x3F)];
+            int* rec = (int*)&((Struct_140e91e80_v9_el*)(((char**)tessellator->unk90)[recPos >> 6]))[(recPos & 0x3F)];
             for (int i = rec[0] + 1; i <= rec[1]; ++i) {
-                char** vp = (char**)a1->unk70;
+                char** vp = (char**)tessellator->unk70;
                 unsigned im1 = i - 1;
-                unsigned long long v14 = im1 & 0x3FF;
-                unsigned long long v15 = (unsigned)i & 0x3FF;
-                char* v16 = vp[im1 >> 10];
-                char* v17 = vp[(unsigned)i >> 10];
+                unsigned long long prevSlot = im1 & 0x3FF;
+                unsigned long long curSlot = (unsigned)i & 0x3FF;
+                char* prevPage = vp[im1 >> 10];
+                char* curPage = vp[(unsigned)i >> 10];
 
-                float base = a1->unk1B0;
-                unsigned a = (unsigned)(long long)((((Struct_140e91e80_v16_el*)v16)[v14].unk00 - base) * v7 + 0.5f);
-                unsigned b = (unsigned)(long long)((((Struct_140e91e80_v17_el*)v17)[v15].unk00 - base) * v7 + 0.5f);
+                float base = tessellator->unk1B0;
+                unsigned a = (unsigned)(long long)((((Struct_140e91e80_v16_el*)prevPage)[prevSlot].unk00 - base) * scaleX + 0.5f);
+                unsigned b = (unsigned)(long long)((((Struct_140e91e80_v17_el*)curPage)[curSlot].unk00 - base) * scaleX + 0.5f);
                 unsigned lo = a, hi = a;
                 if (a <= b) {
                     hi = b;
@@ -77,11 +78,11 @@ extern "C" void sub_140e91e80(Struct_140e8db10* a1) {
                     hi = a;
                     lo = b;
                 }
-                for (; lo < hi; ++lo) ++((unsigned*)a1->unk10)[lo];
+                for (; lo < hi; ++lo) ++((unsigned*)tessellator->unk10)[lo];
 
-                float base2 = a1->unk1B4;
-                unsigned c = (unsigned)(long long)((((Struct_140e91e80_v16_el*)v16)[v14].unk04 - base2) * v8 + 0.5f);
-                unsigned d = (unsigned)(long long)((((Struct_140e91e80_v17_el*)v17)[v15].unk04 - base2) * v8 + 0.5f);
+                float base2 = tessellator->unk1B4;
+                unsigned c = (unsigned)(long long)((((Struct_140e91e80_v16_el*)prevPage)[prevSlot].unk04 - base2) * scaleY + 0.5f);
+                unsigned d = (unsigned)(long long)((((Struct_140e91e80_v17_el*)curPage)[curSlot].unk04 - base2) * scaleY + 0.5f);
                 unsigned lo2, hi2;
                 if (c <= d) {
                     hi2 = d;
@@ -90,40 +91,40 @@ extern "C" void sub_140e91e80(Struct_140e8db10* a1) {
                     hi2 = c;
                     lo2 = d;
                 }
-                for (; lo2 < hi2; ++lo2) ++((unsigned*)a1->unk28)[lo2];
+                for (; lo2 < hi2; ++lo2) ++((unsigned*)tessellator->unk28)[lo2];
             }
-            v9 = ++v6;
-        } while ((unsigned long long)v6 < a1->unk78);
+            recPos = ++recIdx;
+        } while ((unsigned long long)recIdx < tessellator->unk78);
     }
 
-    unsigned* A = (unsigned int*)a1->unk10;
-    unsigned* B = (unsigned int*)a1->unk28;
+    unsigned* A = (unsigned int*)tessellator->unk10;
+    unsigned* B = (unsigned int*)tessellator->unk28;
     unsigned sumA = 0, sumB = 0;
     for (int k = 0; k < 64; ++k) {
         sumA += A[k];
         sumB += B[k];
     }
     if (sumA < sumB) {
-        if (a1->unk58) {
-            unsigned long long v41 = 0;
+        if (tessellator->unk58) {
+            unsigned long long flipPos = 0;
             do {
-                float* p = (float*)&((Struct_140e91e80_v41_el*)(((char**)a1->unk70)[v41 >> 10]))[(v41 & 0x3FF)];
-                ++v5;
+                float* p = (float*)&((Struct_140e91e80_v41_el*)(((char**)tessellator->unk70)[flipPos >> 10]))[(flipPos & 0x3FF)];
+                ++flipCount;
                 float x = p[0];
                 float y = p[1];
                 p[0] = -y;
                 p[1] = x;
-                v41 = v5;
-            } while ((unsigned long long)v5 < a1->unk58);
+                flipPos = flipCount;
+            } while ((unsigned long long)flipCount < tessellator->unk58);
         }
-        float nb4 = -a1->unk1B4;
-        float nbc = -a1->unk1BC;
-        float b0 = a1->unk1B0;
-        float b8 = a1->unk1B8;
-        a1->unk1B0 = nbc;
-        a1->unk1B8 = nb4;
-        a1->unk1B4 = b0;
-        a1->unk1BC = b8;
-        a1->unk08 = 1;
+        float nb4 = -tessellator->unk1B4;
+        float nbc = -tessellator->unk1BC;
+        float b0 = tessellator->unk1B0;
+        float b8 = tessellator->unk1B8;
+        tessellator->unk1B0 = nbc;
+        tessellator->unk1B8 = nb4;
+        tessellator->unk1B4 = b0;
+        tessellator->unk1BC = b8;
+        tessellator->unk08 = 1;
     }
 }

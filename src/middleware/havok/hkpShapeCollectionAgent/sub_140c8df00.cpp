@@ -109,53 +109,54 @@ struct CdBody {  // hkpCdBody, 0x20
 static_assert(sizeof(CdBody) == 0x20, "CdBody");
 }
 
-extern "C" void* sub_140c8df00(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c8df00(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, hkpCdBodyPairCollector* collector /* src: GUESS (medium) */) {
     Struct_140c8df00_Value* Value = (Struct_140c8df00_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8df00_v10* v10 = (Struct_140c8df00_v10*)Value->unk08;
-    if ((unsigned long long)v10 < Value->unk18) {
-        v10->unk00 = str_TtShapeCollection;
+    Struct_140c8df00_v10* eventRec = (Struct_140c8df00_v10*)Value->unk08;
+    if ((unsigned long long)eventRec < Value->unk18) {
+        eventRec->unk00 = str_TtShapeCollection;
         unsigned long long t = __rdtsc();
-        v10->unk08 = t;
-        Value->unk08 = (unsigned long long)&v10->unk10;
+        eventRec->unk08 = t;
+        Value->unk08 = (unsigned long long)&eventRec->unk10;
     }
-    hkpShape* obj = a1->shape;
-    void** v12 = (void**)obj->getContainer();
+    hkpShape* obj = bodyA->shape;
+    void** container = (void**)obj->getContainer();
 
     CdBody p;
-    p.motion = (long long)a1->motion;
-    p.parent = a1;
-    hkpShape* v13 = a2->shape;
-    long long v14 = *(int*)&v13->type;
+    p.motion = (long long)bodyA->motion;
+    p.parent = bodyA;
+    hkpShape* shapeB = bodyB->shape;
+    long long shapeBType = *(int*)&shapeB->type;
 
-    unsigned i = (*(unsigned (**)(void*))((char*)*v12 + 0x10))(v12);
-    for (; i != 0xFFFFFFFF; i = (*(unsigned (**)(void*, unsigned))((char*)*v12 + 0x18))(v12, i)) {
-        char* o = (char*)((Struct_140c8df00_filter*)a3->filter)->unk18;
+    unsigned i = (*(unsigned (**)(void*))((char*)*container + 0x10))(container);
+    for (; i != 0xFFFFFFFF; i = (*(unsigned (**)(void*, unsigned))((char*)*container + 0x18))(container, i)) {
+        char* o = (char*)((Struct_140c8df00_filter*)input->filter)->unk18;
         long long hit;
         char* cond = (*(char* (**)(void*, void*, void*, void*, void*, void*, unsigned))(*(char**)o + 0x8))(
-            o, &hit, a3, a2, a1, v12, i);
+            o, &hit, input, bodyB, bodyA, container, i);
         if (*cond) {
-            char v25[512];
-            Struct_140c8df00_rec* rec = (Struct_140c8df00_rec*)(*(long long (**)(void*, unsigned, void*))((char*)*v12 + 0x28))(v12, i, v25);
-            char* v17 = (char*)a3->dispatcher;
+            char childBuf[512];
+            Struct_140c8df00_rec* rec = (Struct_140c8df00_rec*)(*(long long (**)(void*, unsigned, void*))((char*)*container + 0x28))(container, i, childBuf);
+            char* dispatchTbl = (char*)input->dispatcher;
             p.shape = (long long)rec;
             p.key = i;
             long long idx = rec->unk18;
-            unsigned char k = *(unsigned char*)(v17 + v14 + (idx << 5) + 0x2b0);
-            (*(void (**)(void*, void*, void*, void*))(v17 + 0x28 * (long long)k + 0xab8))(&p, a2, a3, a4);
-            if (a4->earlyOut)
+            unsigned char k = *(unsigned char*)(dispatchTbl + shapeBType + (idx << 5) + 0x2b0);
+            (*(void (**)(void*, void*, void*, void*))(dispatchTbl + 0x28 * (long long)k + 0xab8))(&p, bodyB, input, collector);
+            if (collector->earlyOut)
                 break;
         }
     }
 
     void* result = TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8df00_v19* v19 = (Struct_140c8df00_v19*)result;
-    Struct_140c8df00_v20* v20 = (Struct_140c8df00_v20*)v19->unk08;
-    if ((unsigned long long)v20 < v19->unk18) {
-        v20->unk00 = desc_1419c09c0;
+    Struct_140c8df00_v19* monStream = (Struct_140c8df00_v19*)result;
+    Struct_140c8df00_v20* monEntry = (Struct_140c8df00_v20*)monStream->unk08;
+    if ((unsigned long long)monEntry < monStream->unk18) {
+        monEntry->unk00 = desc_1419c09c0;
         unsigned long long t2 = __rdtsc();
         result = (void*)t2;
-        v20->unk08 = t2;
-        v19->unk08 = (unsigned long long)&v20->unk10;
+        monEntry->unk08 = t2;
+        monStream->unk08 = (unsigned long long)&monEntry->unk10;
     }
     return result;
 }

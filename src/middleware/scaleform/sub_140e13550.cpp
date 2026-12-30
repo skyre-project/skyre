@@ -18,7 +18,7 @@ struct Table {
 };
 }  // namespace
 
-extern "C" uint64_t sub_140e13550(void** table /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, const unsigned long long* a3, uint64_t hash /* src: GUESS (low) */) {
+extern "C" uint64_t sub_140e13550(void** table /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, const unsigned long long* newKey /* src: GUESS (medium) */, uint64_t hash /* src: GUESS (low) */) {
     Table* t = (Table*)*table;
     uint64_t newCap;
     if (!t) {
@@ -43,7 +43,7 @@ extern "C" uint64_t sub_140e13550(void** table /* src: GUESS (medium) */, void* 
 
     if (next == (uint64_t)-2) {
         e->nextInChain = -1;
-        val = *a3;
+        val = *newKey;
     } else {
         uint64_t emptyIdx = index;
         do {
@@ -56,7 +56,7 @@ extern "C" uint64_t sub_140e13550(void** table /* src: GUESS (medium) */, void* 
             emptyEntry->nextInChain = next;
             emptyEntry->hashValue = e->hashValue;
             emptyEntry->key = e->key;
-            val = *a3;
+            val = *newKey;
             e->nextInChain = emptyIdx;
         } else {
             uint64_t curr = naturalIdx;
@@ -68,7 +68,7 @@ extern "C" uint64_t sub_140e13550(void** table /* src: GUESS (medium) */, void* 
             emptyEntry->hashValue = e->hashValue;
             emptyEntry->key = e->key;
             *pNext = emptyIdx;
-            val = *a3;
+            val = *newKey;
             e->nextInChain = -1;
         }
     }

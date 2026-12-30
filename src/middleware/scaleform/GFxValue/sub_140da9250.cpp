@@ -39,6 +39,7 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 extern "C" void GASRectangleCtorFunction_GlobalCtor(char* fnCall);  // 140da9060
 extern "C" char* GASRectangleProto_ctor(void* self, void* keyp, unsigned long long k, char* out);  // 140da7f30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASFunctionRef* sub_140da9250(GASFunctionRef* constructor, GASGlobalContext* globalContext) {
     struct Arg {
         long long* p;
@@ -48,17 +49,17 @@ extern "C" GASFunctionRef* sub_140da9250(GASFunctionRef* constructor, GASGlobalC
     stringContext.p = (long long*)globalContext;
     GMemoryHeap* o = (GMemoryHeap*)globalContext->pHeap;
     stringContext.f = 8;
-    void** v7 = (void**)o->vtbl->Alloc_A(o, 0x70, 0);
+    void** ctorObject = (void**)o->vtbl->Alloc_A(o, 0x70, 0);
     Struct_140da9250_v6* rectangleProto = 0;
-    if (v7) {
-        GASCFunctionObject_ctor_16080(v7, (void**)&stringContext, (void*)GASRectangleCtorFunction_GlobalCtor);
-        v7[0] = DAT_141a31c30;
-        v7[4] = DAT_141a31cb8;
+    if (ctorObject) {
+        GASCFunctionObject_ctor_16080(ctorObject, (void**)&stringContext, (void*)GASRectangleCtorFunction_GlobalCtor);
+        ctorObject[0] = DAT_141a31c30;
+        ctorObject[4] = DAT_141a31cb8;
     } else {
-        v7 = 0;
+        ctorObject = 0;
     }
     constructor->Flags = 0;
-    *(void**)&constructor->Function = v7;
+    *(void**)&constructor->Function = ctorObject;
     constructor->LocalFrame = 0;
     GMemoryHeap* o2 = (GMemoryHeap*)globalContext->pHeap;
     char* prototypeMemory = (char*)o2->vtbl->Alloc_A(o2, 0xA8, 0);
@@ -72,13 +73,13 @@ extern "C" GASFunctionRef* sub_140da9250(GASFunctionRef* constructor, GASGlobalC
     }
     char* savedRectangleProto = (char*)rectangleProto;
     int propertyFlags = 0xF;
-    void* v20[7];
-    v20[0] = &propertyFlags;
-    v20[1] = &savedRectangleProto;
+    void* keyValues[7];
+    keyValues[0] = &propertyFlags;
+    keyValues[1] = &savedRectangleProto;
     unsigned char* kb = (unsigned char*)&propertyFlags;
     unsigned long long P = 0x1003f;
     unsigned long long h = 0xB8908FFCB768F005ULL + ((((unsigned long long)kb[3] * P + kb[2]) * P + kb[1]) * P) + kb[0];
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((long long*)globalContext + 0xA0), (long long*)globalContext + 0xA0, v20, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((long long*)globalContext + 0xA0), (long long*)globalContext + 0xA0, keyValues, h);
     Struct_140da9250_v11* heldPrototype = (Struct_140da9250_v11*)savedRectangleProto;
     if (heldPrototype) {
         unsigned unk10 = heldPrototype->unk10;
@@ -90,10 +91,10 @@ extern "C" GASFunctionRef* sub_140da9250(GASFunctionRef* constructor, GASGlobalC
     GASObject* flashGeomPackage = globalContext->FlashGeomPackage;
     *(unsigned char*)&propertyFlags = 0;
     char* vt = (char*)flashGeomPackage->objectInterfaceVtable;
-    unsigned char* value = GASValue_ctor_0baa0((unsigned char*)v20, constructor);
+    unsigned char* value = GASValue_ctor_0baa0((unsigned char*)keyValues, constructor);
     (*(void (**)(void*, void*, void*, void*, void*))(vt + 0x50))(
         (char*)&globalContext->FlashGeomPackage->objectInterfaceVtable, &stringContext, (long long*)globalContext + 0x11, value, &propertyFlags);
-    GASValue_dtor((char*)v20);
+    GASValue_dtor((char*)keyValues);
     if (rectangleProto) {
         unsigned unk10 = rectangleProto->unk10;
         if ((unk10 & 0x3FFFFFF) != 0) {

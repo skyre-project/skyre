@@ -21,20 +21,21 @@ static_assert(sizeof(Struct_141255b10_a3) == 0x40, "Struct_141255b10_a3 layout")
 }
 extern "C" long long sub_1412be910(void*, unsigned int, void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsigned int flags /* src: GUESS (low) */, Struct_141255b10_a3* copy) {
     long long result = -1;
     if (((char*)bethesdaPlatform)[9]) {
         void* p = bethesdaPlatform->unkC8;
         if (p) {
-            alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,v12), class 25
+            alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,callbackResult), class 25
             typedef char v11_ff_t[56];
             v11_ff_t& buffer = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
             typedef long long v12_ff_t;
-            v12_ff_t& v12 = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
-            v12 = 0;
+            v12_ff_t& callbackResult = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
+            callbackResult = 0;
             void** unk38 = (void**)copy->unk38;
             if (unk38) {
-                v12 = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
+                callbackResult = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
                 p = bethesdaPlatform->unkC8;
             }
             result = sub_1412be910(p, flags, buffer);

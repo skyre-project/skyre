@@ -3,13 +3,14 @@
 #include <intrin.h>
 // Release global refcounted singleton DAT_14335a2a8 (strong at +8 -> vtbl[0], weak at +0xC -> vtbl[1]).
 extern "C" void* DAT_14335a2a8;
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1417bed90() {
-    NiRefObject* v0 = (NiRefObject*)DAT_14335a2a8;  // src: GUESS (confidence: low) (read off the code: v0 -> NiRefObject)
-    if (v0) {
-        if (_InterlockedExchangeAdd((volatile long*)&v0->_refCount, -1) == 1) {
-            ((void (*)(void*))(*(NiRefObject_vtbl**)v0)->__vecDelDtor)(v0);
-            if (_InterlockedExchangeAdd((volatile long*)&v0->unk0C, -1) == 1)
-                ((NiRefObject*)v0)->DeleteThis();
+    NiRefObject* refBase = (NiRefObject*)DAT_14335a2a8;  // src: GUESS (confidence: low) (read off the code: refBase -> NiRefObject)
+    if (refBase) {
+        if (_InterlockedExchangeAdd((volatile long*)&refBase->_refCount, -1) == 1) {
+            ((void (*)(void*))(*(NiRefObject_vtbl**)refBase)->__vecDelDtor)(refBase);
+            if (_InterlockedExchangeAdd((volatile long*)&refBase->unk0C, -1) == 1)
+                ((NiRefObject*)refBase)->DeleteThis();
         }
     }
 }

@@ -142,67 +142,68 @@ struct TaskParams {
 };
 }
 
-extern "C" char* sub_141470200(Struct_141470200_a1* a1, long long* a2, int a3, long long* a4) {
-    bnet_TaskList_ctor(a1);
-    a1->unk00 = vtbl_141ae8860;
-    a1->unk18 = vtbl_141ae88b0;
-    a1->unkE0 = vtbl_141ae8830;
-    a1->unkE8 = 0;
-    EHVectorConstructorIterator(&a1->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
-    a1->unk00 = vtbl_141ae88c0;
-    a1->unk18 = vtbl_141ae8910;
-    bnet_AsyncOperation_ctor(&a1->unk120);
-    a1->unk120 = vtbl_141ae8920;
-    a1->unk130 = 0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_141470200(Struct_141470200_a1* self /* src: GUESS (low) */, long long* config /* src: GUESS (low) */, int flags /* src: GUESS (low) */, long long* pairRef /* src: GUESS (low) */) {
+    bnet_TaskList_ctor(self);
+    self->unk00 = vtbl_141ae8860;
+    self->unk18 = vtbl_141ae88b0;
+    self->unkE0 = vtbl_141ae8830;
+    self->unkE8 = 0;
+    EHVectorConstructorIterator(&self->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
+    self->unk00 = vtbl_141ae88c0;
+    self->unk18 = vtbl_141ae8910;
+    bnet_AsyncOperation_ctor(&self->unk120);
+    self->unk120 = vtbl_141ae8920;
+    self->unk130 = 0;
     Struct_141470200_cs* cs = (Struct_141470200_cs*)g_bnet_ModDetails_dtor_pItem(0x38);
     cs->unk08 = 1;
     cs->unk00 = vtbl_141ae87c8;
     bnet_CriticalSection_ctor(&cs->unk10);
-    a1->unk138 = (char*)cs;
-    a1->unk140 = 0;
-    a1->unk00 = vtbl_141b1e0f0;
-    a1->unk18 = vtbl_141b1e140;
-    a1->unk120 = vtbl_141b1e150;
+    self->unk138 = (char*)cs;
+    self->unk140 = 0;
+    self->unk00 = vtbl_141b1e0f0;
+    self->unk18 = vtbl_141b1e140;
+    self->unk120 = vtbl_141b1e150;
 
-    Struct_141470200_sub* sub = (Struct_141470200_sub*)&a1->unk148;
+    Struct_141470200_sub* sub = (Struct_141470200_sub*)&self->unk148;
     sub->unk00 = vtbl_141ae7a98;
     _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
     sub->unk00 = vtbl_141ae7aa0;
     sub->unk08 = 0;
     sub->unk10 = 0;
-    if (a2[2])
-        _InterlockedIncrement((volatile long*)(a2[2] + 8));
-    sub->unk08 = a2[1];
-    sub->unk10 = a2[2];
+    if (config[2])
+        _InterlockedIncrement((volatile long*)(config[2] + 8));
+    sub->unk08 = config[1];
+    sub->unk10 = config[2];
     sub->unk18 = 0;
     sub->unk20 = 0;
-    if (a2[4])
-        _InterlockedIncrement((volatile long*)(a2[4] + 8));
-    sub->unk18 = a2[3];
-    sub->unk20 = a2[4];
-    a1->unk170 = a4[0];
-    a1->unk178 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    if (config[4])
+        _InterlockedIncrement((volatile long*)(config[4] + 8));
+    sub->unk18 = config[3];
+    sub->unk20 = config[4];
+    self->unk170 = pairRef[0];
+    self->unk178 = pairRef[1];
+    pairRef[0] = 0;
+    pairRef[1] = 0;
 
     long long mgr = *(long long*)(bnet_GetGlobalContext() + 0x1A70);
-    a1->unk180 = mgr ? mgr + 8 : 0;
-    a1->unk188 = *(long long*)(bnet_GetGlobalContext() + 0x1A70) + 0x6B0;
-    a1->unk190 = 0;
-    a1->unk194 = a3;
-    a1->unk198 = 0;
+    self->unk180 = mgr ? mgr + 8 : 0;
+    self->unk188 = *(long long*)(bnet_GetGlobalContext() + 0x1A70) + 0x6B0;
+    self->unk190 = 0;
+    self->unk194 = flags;
+    self->unk198 = 0;
     long long freq = crt_Query_perf_frequency();
     long long counter = crt_Query_perf_counter();
-    a1->unk1A0 = 1000000000LL * (counter / freq) + 1000000000LL * (counter % freq) / freq;
-    ((Struct_141470200_unk170*)a1->unk170)->unk78 = a1->unk128;
+    self->unk1A0 = 1000000000LL * (counter / freq) + 1000000000LL * (counter % freq) / freq;
+    ((Struct_141470200_unk170*)self->unk170)->unk78 = self->unk128;
 
-    long long v18 = 0;
-    long long ctx = a1->unk180;
+    long long topicId = 0;
+    long long ctx = self->unk180;
     void* mem = g_bnet_ModDetails_dtor_pItem(0x368);
     void* task;
     {
-        TaskParams params(((char*)a1));
-        task = ListenOperation_ctor(mem, sub, (void*)ctx, &v18, &params);
+        TaskParams params(((char*)self));
+        task = ListenOperation_ctor(mem, sub, (void*)ctx, &topicId, &params);
     }
     struct {
         void* t;
@@ -210,6 +211,6 @@ extern "C" char* sub_141470200(Struct_141470200_a1* a1, long long* a2, int a3, l
     } pair;
     pair.t = task;
     pair.f = bnet_DeleteObject_8be50;
-    bnet_TaskList_AddTask(&a1->unk18, &pair);
-    return (char*)a1;
+    bnet_TaskList_AddTask(&self->unk18, &pair);
+    return (char*)self;
 }

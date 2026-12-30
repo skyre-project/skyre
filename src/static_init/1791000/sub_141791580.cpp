@@ -5,8 +5,9 @@ extern "C" void* DAT_143210e88;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void std_Tree_erase_8fef0(void*, long long*, void*, void*);  // 14058fef0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_141791580() {
-  long long v1;
-  std_Tree_erase_8fef0((void*)&g_pNode, &v1, *(void**)g_pNode, g_pNode);
+  long long eraseOut;
+  std_Tree_erase_8fef0((void*)&g_pNode, &eraseOut, *(void**)g_pNode, g_pNode);
   return ((long long (*)(void*, int))operator_delete_sized)(g_pNode, 0x48);
 }

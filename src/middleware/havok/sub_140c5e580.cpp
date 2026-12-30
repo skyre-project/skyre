@@ -24,6 +24,7 @@ extern "C" void hkDataClassDict_selfDestruct(void* self);  // 140c62960
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140c5e580(hkDataClassDict* self, char flags) {
     hkDataClassDict* p = self;
     (*(void**)p) = hkDataClassDict_vftable;
@@ -46,9 +47,9 @@ extern "C" void* sub_140c5e580(hkDataClassDict* self, char flags) {
         return self;
     }
     unsigned short w = p->memSize;
-    unsigned int v8 = (w == 0xFFFF) ? 0x60u : (unsigned int)w;
+    unsigned int blockBytes = (w == 0xFFFF) ? 0x60u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* h = tls->heap;
-    h->blockFree(self, v8);
+    h->blockFree(self, blockBytes);
     return self;
 }

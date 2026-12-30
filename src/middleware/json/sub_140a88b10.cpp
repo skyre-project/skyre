@@ -44,6 +44,7 @@ struct Str {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 #pragma strict_gs_check(on)
 extern "C" unsigned char sub_140a88b10(long long* object /* src: GUESS (low) */, std::istream* stream /* src: GUESS (medium) */, long long root /* src: GUESS (medium) */, char collectComments /* src: GUESS (medium) */) {
     Str s;
@@ -54,10 +55,10 @@ extern "C" unsigned char sub_140a88b10(long long* object /* src: GUESS (low) */,
         const void* src = (s.cap >= 0x10) ? (const void*)s.p : (const void*)&s;
         std_string_assign_0d1b0(object + 0xA, src, s.size);
     }
-    char* v7 = (char*)(object + 0xA);
+    char* text = (char*)(object + 0xA);
     if ((unsigned long long)object[0xD] >= 0x10)
-        v7 = *(char**)v7;
-    unsigned char result = Json_Reader_parse_88ca0(object, v7, v7 + object[0xC], root, collectComments);
+        text = *(char**)text;
+    unsigned char result = Json_Reader_parse_88ca0(object, text, text + object[0xC], root, collectComments);
     return result;
 }
 #pragma strict_gs_check(off)

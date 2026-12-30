@@ -19,11 +19,12 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1420bce08[];
 extern "C" DWORD DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1411516b0(Struct_1411516b0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    int v2 = self->unk0C;
+    int capWord = self->unk0C;
     self->unk08 = 0;
-    if (v2 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk00, (unsigned)((v2 & 0x3fffffff) << 6));
+    if (capWord >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk00, (unsigned)((capWord & 0x3fffffff) << 6));
     }
     self->unk00 = 0;
     self->unk0C = 0x80000000u;

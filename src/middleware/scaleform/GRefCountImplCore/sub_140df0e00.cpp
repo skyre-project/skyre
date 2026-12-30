@@ -13,8 +13,8 @@ struct Struct_140df0e00_self {
 };
 static_assert(sizeof(Struct_140df0e00_self) == 0x100, "Struct_140df0e00_self layout");
 }
-extern "C" long long sub_140df0e00(GFxDisplayContext* a1, GFxCharacter* pmask) {
-    GFxDisplayContext* self = a1;
+extern "C" long long sub_140df0e00(GFxDisplayContext* displayContext /* src: GUESS (medium) */, GFxCharacter* pmask) {
+    GFxDisplayContext* self = displayContext;
     GRenderer* unk18 = (GRenderer*)(((GFxRenderConfig*)((void*)self->pRenderConfig))->pRenderer);
     // retail xor edx,edx; setne dl: the whole edx is 0/1 (callee type unknown, so pass it widened)
     ((void (*)(GRenderer*, unsigned int))unk18->vtbl->BeginSubmitMask)(unk18, (int)self->MaskStackIndex != 0);
@@ -29,7 +29,7 @@ extern "C" long long sub_140df0e00(GFxDisplayContext* a1, GFxCharacter* pmask) {
     char* vt = *(char**)unk18;
     unsigned r = ((unsigned (*)(GFxCharacter*))pmask->vtbl->Unk_05)(pmask);
     (*(void (**)(void*, unsigned))(vt + 0x88))(unk18, r);
-    ((void (*)(GFxCharacter*, void*))pmask->vtbl->Unk_1D)(pmask, a1);
+    ((void (*)(GFxCharacter*, void*))pmask->vtbl->Unk_1D)(pmask, displayContext);
     unk18->vtbl->PopBlendMode(unk18);
     --self->MaskRenderCount;
     return ((long long (*)(GRenderer*))unk18->vtbl->EndSubmitMask)(unk18);

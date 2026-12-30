@@ -6,13 +6,13 @@ extern "C" long long hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_queryAabbInter
 
 // sub_14113bf30  name: hkAabbTreeQueryUtils::queryAabb  // src: GUESS (confidence: high) (null check, copies the box and calls queryAabbInternal with a collector)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14113bf30(void* a1, void* a2, long long customFilter /* src: GUESS (medium) */) {
-    if (!a1)
+extern "C" long long sub_14113bf30(void* tree /* src: GUESS (medium) */, void* boxIn /* src: GUESS (medium) */, long long customFilter /* src: GUESS (medium) */) {
+    if (!tree)
         return 0;
     __m128i queryAabb[2];
-    __m128i hi = ((__m128i*)a2)[1];
-    __m128i lo = ((__m128i*)a2)[0];
+    __m128i hi = ((__m128i*)boxIn)[1];
+    __m128i lo = ((__m128i*)boxIn)[0];
     queryAabb[1] = hi;
     queryAabb[0] = lo;
-    return hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_queryAabbInternal(a1, queryAabb, customFilter, 0, 0LL, 0);
+    return hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_queryAabbInternal(tree, queryAabb, customFilter, 0, 0LL, 0);
 }

@@ -8,7 +8,7 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void* Pair_ctor(void* dst, const void* src);  // 141418e50
 extern "C" void* std_Uninitialized_copy_1aa60(char* first, char* last, char* dst, void* vec);  // 14141aa60
 extern "C" char* std_vector_Change_array_16f50(char* self, char* records, __int64 size, __int64 capacity);  // 141416f50
-extern "C" void* std_Destroy_range_bnet_TransferEntry(void* a1, char* a2, char* a3);  // 141417000
+extern "C" void* std_Destroy_range_bnet_TransferEntry(void* a1, char* a2, char* last);  // 141417000
 extern "C" void sub_1414171d0(char* a, char* b);
 extern "C" __declspec(noreturn) void std_vector_Xlen_17110();
 

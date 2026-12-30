@@ -59,8 +59,8 @@ extern "C" int hkpSaveContactPointsUtil_serializeCollisionEntry(void* a1, uint8_
 extern "C" RefObj* hkpSerializedAgentNnEntry_ctor(void* mem);  // 140baae60
 extern "C" __int64 sub_140bab020(void* a1, void* a2, int a3, __int64 a4, int a5);
 
-extern "C" void sub_140ba9390(hkpSaveContactPointsUtil__SavePointsInput* a1, hkpWorld* a2, hkpPhysicsSystemWithContacts* a3) {
-    int count = a2->activeSimulationIslands.size;
+extern "C" void sub_140ba9390(hkpSaveContactPointsUtil__SavePointsInput* saveIn /* src: GUESS (medium) */, hkpWorld* world /* src: GUESS (medium) */, hkpPhysicsSystemWithContacts* physSys /* src: GUESS (medium) */) {
+    int count = world->activeSimulationIslands.size;
     uint64_t* data = nullptr;
     HkArray arr;
     arr.data = nullptr;
@@ -76,9 +76,9 @@ extern "C" void sub_140ba9390(hkpSaveContactPointsUtil__SavePointsInput* a1, hkp
         arr.capacityAndFlags = allocBytes / 8;
     }
 
-    int64_t n = a2->activeSimulationIslands.size;
+    int64_t n = world->activeSimulationIslands.size;
     int64_t idx = 0;
-    uint64_t* src = (uint64_t*)a2->activeSimulationIslands.data;
+    uint64_t* src = (uint64_t*)world->activeSimulationIslands.data;
     arr.size = n;
     if ((int32_t)n > 0) {
         do {
@@ -88,7 +88,7 @@ extern "C" void sub_140ba9390(hkpSaveContactPointsUtil__SavePointsInput* a1, hkp
         n = arr.size;
     }
 
-    sub_140bab020(&arr, &hkContainerHeapAllocator_s_alloc, n, (int64_t)a2->inactiveSimulationIslands.data, a2->inactiveSimulationIslands.size);
+    sub_140bab020(&arr, &hkContainerHeapAllocator_s_alloc, n, (int64_t)world->inactiveSimulationIslands.data, world->inactiveSimulationIslands.size);
 
     allocBytes = 0;
     if (arr.size > 0) {
@@ -123,8 +123,8 @@ extern "C" void sub_140ba9390(hkpSaveContactPointsUtil__SavePointsInput* a1, hkp
                                 hkpSerializedAgentNnEntry* raw = (hkpSerializedAgentNnEntry*)allocObj->blockAlloc(0x170);
                                 raw->memSizeAndFlags = 0x170;
                                 RefObj* obj = hkpSerializedAgentNnEntry_ctor(raw);
-                                if (!hkpSaveContactPointsUtil_serializeCollisionEntry(a1, ptr, (uint64_t)(void*)a2->collisionInput, obj)) {
-                                    hkpPhysicsSystemWithContacts_addContact((char*)a3, (char*)obj);
+                                if (!hkpSaveContactPointsUtil_serializeCollisionEntry(saveIn, ptr, (uint64_t)(void*)world->collisionInput, obj)) {
+                                    hkpPhysicsSystemWithContacts_addContact((char*)physSys, (char*)obj);
                                 }
                                 hkReferencedObject_RemoveReference(obj);
                                 ptr += ptr[3];

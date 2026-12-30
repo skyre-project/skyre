@@ -118,7 +118,7 @@ extern "C" void GLock_ctor(void* cs, int a);  // 140d6eb10
 extern "C" void* GFxTextAllocator_ctor(void* p, void* heap, int a);  // 140d8dbe0
 extern "C" void* GFxFontManager_ctor(void* p, void* a, void* b);  // 140df9d30
 extern "C" void* GFxFontCacheManager_ctor_6d8d0(void* p, int a, int b);  // 140e6d8d0
-extern "C" void* GFxResourceWeakLib_ctor(void* self, void* a2);  // 140d06ac0
+extern "C" void* GFxResourceWeakLib_ctor(void* self, void* ownerLib);  // 140d06ac0
 extern "C" void* GRefCountImplCore_derived_ctor2(void* p, void* a, void* b);  // 140df9dd0
 extern "C" void* GFxMeshCacheManager_ctor(void* p, int a);  // 140df1160
 
@@ -144,6 +144,7 @@ static __forceinline void SetState(char* holder, long long idx, void* obj) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14117ff60_a2* object /* src: GUESS (low) */, char* pheap) {
     (*(void**)self) = vtbl_1418ef390;
     char* meshCacheManager = 0;
@@ -179,8 +180,8 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
     managerImpl->unk08 = object;
     if (object) {
         (*(void (**)(void*, int))(object->__vftable)->unk68)(object, 0);
-        void* v12 = GAlloc(0x60);
-        void* delegateStateBag = v12 ? GFxStateBagImpl_ctor(v12, object->unk20) : 0;
+        void* stateBagMem = GAlloc(0x60);
+        void* delegateStateBag = stateBagMem ? GFxStateBagImpl_ctor(stateBagMem, object->unk20) : 0;
         void** impl = (void**)self->pImpl;
         if (*impl) RefCountImpl_Release(*impl);
         *impl = delegateStateBag;
@@ -213,13 +214,13 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
         SetState(*(char**)self->pImpl, 4, parseControl);
         if (parseControl) RefCountImpl_Release(parseControl);
     }
-    char* v21 = *(char**)self->pImpl;
-    if (v21) {
+    char* implState = *(char**)self->pImpl;
+    if (implState) {
         // state 0x11 is CLEARED: retail passes r8 = 0 (xor r8d,r8d; lea edx,[r8+0x11]) -- the 2-arg form left
         // r8 as garbage and the state holder stored/AddRef'd it as an object pointer
-        SetState(v21, 0x11, 0);
-        void* v22 = HeapAlloc_((char*)self->pHeap, 0x88);
-        void* ownAllocator = v22 ? GFxTextAllocator_ctor(v22, self->pHeap, 0) : 0;
+        SetState(implState, 0x11, 0);
+        void* allocatorMem = HeapAlloc_((char*)self->pHeap, 0x88);
+        void* ownAllocator = allocatorMem ? GFxTextAllocator_ctor(allocatorMem, self->pHeap, 0) : 0;
         Struct_14117f8a0* impl = (Struct_14117f8a0*)self->pImpl;
         void* unk10 = impl->unk10;
         if (unk10) GRefCountNTSImpl_Release(unk10);
@@ -231,25 +232,25 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
             newFontManager->unk08 = 1;
             newFontManager->unk00 = vtbl_141a2ac20;
             newFontManager->unk10 = vtbl_141a2ac28;
-            char* v29 = (char*)&stateBagOwner->unk10;
+            char* ownerSlotPtr = (char*)&stateBagOwner->unk10;
             newFontManager->unk18 = 0;
-            if (!stateBagOwner) v29 = 0;
+            if (!stateBagOwner) ownerSlotPtr = 0;
             newFontManager->unk20 = 0;
             newFontManager->unk28 = 0;
             newFontManager->unk30 = 0;
-            newFontManager->unk38 = v29;
+            newFontManager->unk38 = ownerSlotPtr;
         }
         Struct_14117f8a0* reloadedImpl = (Struct_14117f8a0*)self->pImpl;
         void* unk20 = reloadedImpl->unk20;
         if (unk20) GRefCountNTSImpl_Release(unk20);
         reloadedImpl->unk20 = newFontManager;
         if (((Struct_14117ff60_pImpl*)self->pImpl)->unk08) {
-            void* v32 = HeapAlloc_((char*)self->pHeap, 0x58);
-            void* v33 = v32 ? GFxFontManager_ctor(v32, object, ((Struct_14117ff60_pImpl*)self->pImpl)->unk20) : 0;
+            void* fontMgrMem = HeapAlloc_((char*)self->pHeap, 0x58);
+            void* fontManagerRef = fontMgrMem ? GFxFontManager_ctor(fontMgrMem, object, ((Struct_14117ff60_pImpl*)self->pImpl)->unk20) : 0;
             Struct_14117f8a0* reloadedManager = (Struct_14117f8a0*)self->pImpl;
             GFxFontManager* fontManager = reloadedManager->unk18;
             if (fontManager) GRefCountNTSImpl_Release(fontManager);
-            reloadedManager->unk18 = (GFxFontManager*)v33;
+            reloadedManager->unk18 = (GFxFontManager*)fontManagerRef;
             Struct_14117ff60_v36* unk28 = object->unk28;
             Struct_14117f8a0* resourceOwner = (Struct_14117f8a0*)self->pImpl;
             void* unk30 = unk28->unk30;
@@ -270,10 +271,10 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
                 }
             }
         } else {
-            void* v49 = GAlloc(0x60);
-            void* v50 = v49 ? GFxFontCacheManager_ctor_6d8d0(v49, 1, 0) : 0;
-            SetState(*(char**)self->pImpl, 0x12, v50);
-            if (v50) RefCountImpl_Release(v50);
+            void* cacheMem = GAlloc(0x60);
+            void* fontCacheObj = cacheMem ? GFxFontCacheManager_ctor_6d8d0(cacheMem, 1, 0) : 0;
+            SetState(*(char**)self->pImpl, 0x12, fontCacheObj);
+            if (fontCacheObj) RefCountImpl_Release(fontCacheObj);
             void* weakLibMemory = GAlloc(0x50);
             void* newWeakLib = weakLibMemory ? GFxResourceWeakLib_ctor(weakLibMemory, 0) : 0;
             Struct_14117f8a0* libraryOwner = (Struct_14117f8a0*)self->pImpl;
@@ -281,11 +282,11 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
             if (unk28) RefCountImpl_Release(unk28);
             libraryOwner->unk28 = newWeakLib;
             void* fontManagerMemory = HeapAlloc_((char*)self->pHeap, 0x58);
-            void* v56 = fontManagerMemory ? GRefCountImplCore_derived_ctor2(fontManagerMemory, ((Struct_14117ff60_pImpl*)self->pImpl)->unk28, ((Struct_14117ff60_pImpl*)self->pImpl)->unk20) : 0;
+            void* fontManagerObj = fontManagerMemory ? GRefCountImplCore_derived_ctor2(fontManagerMemory, ((Struct_14117ff60_pImpl*)self->pImpl)->unk28, ((Struct_14117ff60_pImpl*)self->pImpl)->unk20) : 0;
             Struct_14117f8a0* fontManagerOwner = (Struct_14117f8a0*)self->pImpl;
             GFxFontManager* fontManager = fontManagerOwner->unk18;
             if (fontManager) GRefCountNTSImpl_Release(fontManager);
-            fontManagerOwner->unk18 = (GFxFontManager*)v56;
+            fontManagerOwner->unk18 = (GFxFontManager*)fontManagerObj;
         }
         void* meshCacheMemory = GAlloc(0x38);
         if (meshCacheMemory) meshCacheManager = (char*)GFxMeshCacheManager_ctor(meshCacheMemory, 0);

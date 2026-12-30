@@ -20,28 +20,29 @@ extern "C" void ModManager_SaveLoadOrder(char flag);  // 1405b4af0
 extern "C" const char* DAT_1420b4760;
 extern "C" char DAT_141b58020[];
 
-extern "C" char sub_14037fbf0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_14037fbf0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* scriptRef /* src: GUESS (low) */, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     char buffer[520];
-    // splitlocal_fix: retail stack record rsp+0x50..0x164 {v13 +0x0, v15 +0x110} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x50..0x164 {manifestBuffer +0x0, v15 +0x110} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x0 + 0x120];
     using slf_v13_t0 = char[264];
-    slf_v13_t0& v13 = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v13_t0) <= 0x110, "splitlocal_fix: v13 overruns its retail slot");
+    slf_v13_t0& manifestBuffer = *reinterpret_cast<slf_v13_t0*>(slf_v13 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v13_t0) <= 0x110, "splitlocal_fix: manifestBuffer overruns its retail slot");
     using slf_v13_t1 = volatile int;
     slf_v13_t1& nameLength = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x0 + 0x110);
     static_assert(sizeof(slf_v13_t1) <= 0x4, "splitlocal_fix: v15 overruns its retail slot");
-    // retail: v14 is the record's data pointer, rsp+0x158 = v13+0x108 (+0x5d mov [rsp+0x158],rax; read back at +0xa7 after
+    // retail: v14 is the record's data pointer, rsp+0x158 = manifestBuffer+0x108 (+0x5d mov [rsp+0x158],rax; read back at +0xa7 after
     // sub_1401c9390 pointed it at the text). As a separate local it stayed null and the empty string was passed on.
     const char* volatile& nameChars = *reinterpret_cast<const char* volatile*>(slf_v13 + 0x108);
     nameChars = nullptr;
     nameLength = 0;
-    char result = Script_ParseParameters((char*)scriptparameter, (char*)scriptfunctionScriptData, (unsigned*)off, (int)reference, (long long)a4, (char*)script, (long long)scriptLocals, buffer);
+    char result = Script_ParseParameters((char*)scriptparameter, (char*)scriptfunctionScriptData, (unsigned*)off, (int)reference, (long long)scriptRef, (char*)script, (long long)scriptLocals, buffer);
     if (result) {
         nameChars = nullptr;
         nameLength = 0;
         const char* folderName = g_pszMods;
         BSWin32GameDataSystemUtility* lazyStaticSingleton = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-        BSString_Format_c9390(v13, "%s%s/%s.manifest", (const char*)&lazyStaticSingleton->modsStagingDirectory, folderName, buffer);
+        BSString_Format_c9390(manifestBuffer, "%s%s/%s.manifest", (const char*)&lazyStaticSingleton->modsStagingDirectory, folderName, buffer);
         const char* curNameChars = str_Empty_19;
         if (nameChars)
             curNameChars = nameChars;

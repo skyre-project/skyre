@@ -36,24 +36,25 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
-extern "C" void* bnet_Request_AddHeader_d4890(void* a1, void* token);  // 1413d4890
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
+extern "C" void* bnet_Request_AddHeader_d4890(void* self, void* token);  // 1413d4890
 
-extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, Struct_141487cb0_a3* object /* src: GUESS (low) */, void** a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, Struct_141487cb0_a3* object /* src: GUESS (low) */, void** tokenPair /* src: GUESS (medium) */) {
     void* unk10;
-    const wchar_t* v10;
+    const wchar_t* headerText;
 
     bnet_Request_ctor_d39a0(self, 0x13, "/fulfillment/update_first_party_entitlements", 1, 0, 1);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a4[0];
-    self->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    self->unk23028 = tokenPair[0];
+    self->unk23030 = tokenPair[1];
+    tokenPair[0] = 0;
+    tokenPair[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
-    v10 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&v10);
+    headerText = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&headerText);
     self->unk00 = DAT_141b214f8;
     bnet_Request_AddMaskedField_d4330((long long)self, "token");
     bnet_Request_AddStandardHeaders(self);

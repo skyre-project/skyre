@@ -393,7 +393,7 @@ extern "C" void* BGSCraftItemEvent_ctor(void* self, TESObjectREFR* ref, long lon
 extern "C" __int64 BGSCreatedObjectManager_AddWeaponEnchantment(__int64 self, __int64 a2);  // 14063f130
 extern "C" __int64 BGSCreatedObjectManager_AddArmorEnchantment(char* self, __int64 arEffectDataA);  // 14063f1d0
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* self, unsigned* out);  // 140725300
-extern "C" void CraftingSubMenus_EnchantConstructMenu_RebuildList(char* self, bool a2);  // 1409212b0
+extern "C" void CraftingSubMenus_EnchantConstructMenu_RebuildList(char* self, bool refreshFlag);  // 1409212b0
 extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* self, void* a2);  // 1409242d0
 extern "C" char* ItemCrafted_GetEventSource();  // 140924920
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60

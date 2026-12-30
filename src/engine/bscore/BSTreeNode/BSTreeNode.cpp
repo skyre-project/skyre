@@ -193,7 +193,7 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
         do {
             unsigned idx = *(unsigned*)particleSlot;
             float* M = (float*)&((Struct_140440330_matrixTable_el*)matrixTable)[idx];
-            float coeffRow[4], v79[4];
+            float coeffRow[4], axis[4];
             coeffRow[0] = ((K0 * M[0]) + (K1 * M[1])) + (K2 * M[2]);
             coeffRow[1] = ((K1 * M[4]) + (K0 * M[3])) + (K2 * M[5]);
             coeffRow[2] = ((K1 * M[7]) + (K0 * M[6])) + (K2 * M[8]);
@@ -209,9 +209,9 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
                 nx = 0.0f;
                 ny = 0.0f;
             }
-            v79[0] = (negRotatedDirX * M[0]) + (rotatedDirY * M[1]);
-            v79[1] = (rotatedDirY * M[4]) + (negRotatedDirX * M[3]);
-            v79[2] = (rotatedDirY * M[7]) + (negRotatedDirX * M[6]);
+            axis[0] = (negRotatedDirX * M[0]) + (rotatedDirY * M[1]);
+            axis[1] = (rotatedDirY * M[4]) + (negRotatedDirX * M[3]);
+            axis[2] = (rotatedDirY * M[7]) + (negRotatedDirX * M[6]);
             float d = (rotatedDirY * nx) + (rotatedDirX * ny);
             float t;
             if (!(params[4] < params[3]) && !(params[4] > params[3])) {
@@ -230,7 +230,7 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
             float noiseA = GetWindNoise(phase * sel, 2);
             float noiseB = GetWindNoise(phase * params[8], 2);
             Vec4 outA, outB;
-            NiQuaternion_ctor_f8a60(outA.f, noiseA * t, v79);
+            NiQuaternion_ctor_f8a60(outA.f, noiseA * t, axis);
             NiQuaternion_ctor_f8a60(outB.f, noiseB * scaleMax, coeffRow);
             __m128 quat;
             NiQuaternion_Slerp(&quat, _mm_cvtss_f32(_mm_andnot_ps(_mm_set_ss(-0.0f), _mm_set_ss(d))), outB.f, outA.f);

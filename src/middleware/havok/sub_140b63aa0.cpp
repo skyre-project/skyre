@@ -24,18 +24,18 @@ static_assert(sizeof(Struct_140b63aa0_v9) == 0x38, "Struct_140b63aa0_v9 layout")
 }
 
 extern "C" char* hkpConstraintPivotsUtil_getPivotA(char* data);  // 140b88300
-extern "C" char* hkpConstraintDataUtils_getPivotTransform_Address(char* a1);  // 140b883d0
+extern "C" char* hkpConstraintDataUtils_getPivotTransform_Address(char* self);  // 140b883d0
 extern "C" void hkVector4_setTransformedPos_a71c0(void* a, void* b, void* c);  // 140aa71c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b63aa0(hkpConstraintInstance* self, clib::hkVector4f* pivotAinW, clib::hkVector4f* pivotBinW) {
     hkpConstraintInstance* c = self;
-    __m128 v13 = *(__m128*)hkpConstraintPivotsUtil_getPivotA((char*)(void*)c->data);
+    __m128 pivotA = *(__m128*)hkpConstraintPivotsUtil_getPivotA((char*)(void*)c->data);
     __m128 pivotInB = *(__m128*)hkpConstraintDataUtils_getPivotTransform_Address((char*)(void*)c->data);
     Struct_140b63aa0_v9* unk28 = (Struct_140b63aa0_v9*)(void*)c->entities[0];
     char* p = unk28->unk30;
     Struct_140b63aa0_v6* unk30 = (Struct_140b63aa0_v6*)(void*)c->entities[1];
     char* mat = unk30->unk30;
-    hkVector4_setTransformedPos_a71c0(pivotAinW, p, &v13);
+    hkVector4_setTransformedPos_a71c0(pivotAinW, p, &pivotA);
     hkVector4_setTransformedPos_a71c0(pivotBinW, mat, &pivotInB);
 }

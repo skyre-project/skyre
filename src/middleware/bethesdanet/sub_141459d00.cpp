@@ -19,24 +19,24 @@ extern "C" uint32_t DAT_1420d5024;
 extern "C" char str_141acf9a0[];
 extern "C" char str_141acf9f0[];
 
-extern "C" void sub_141459d00(long long* a1, long long a2) {
-    long long end_ptr = a1[1];
-    if (a1[0] != end_ptr) {
-        if (a1[2] != end_ptr) {
-            bnet_CustomData_Entry_Entry_Move(reinterpret_cast<void*>(end_ptr), reinterpret_cast<void*>(a2));
-            a1[1] += 0x50;
+extern "C" void sub_141459d00(long long* items /* src: GUESS (medium) */, long long entry /* src: GUESS (medium) */) {
+    long long end_ptr = items[1];
+    if (items[0] != end_ptr) {
+        if (items[2] != end_ptr) {
+            bnet_CustomData_Entry_Entry_Move(reinterpret_cast<void*>(end_ptr), reinterpret_cast<void*>(entry));
+            items[1] += 0x50;
         } else {
-            std_vector_Emplace_reallocate_58060(a1, end_ptr, a2);
+            std_vector_Emplace_reallocate_58060(items, end_ptr, entry);
         }
-        a1[3] = (a1[1] - a1[0]) / 0x50;
+        items[3] = (items[1] - items[0]) / 0x50;
         return;
     }
 
-    uint64_t new_size = static_cast<uint64_t>(a1[3]) + 1;
+    uint64_t new_size = static_cast<uint64_t>(items[3]) + 1;
     if (new_size <= 0x80) {
-        char* slot = reinterpret_cast<char*>(a1) - 0x30 + new_size * 0x50;
-        bnet_CustomData_Entry_Entry_Move(slot, reinterpret_cast<void*>(a2));
-        ++a1[3];
+        char* slot = reinterpret_cast<char*>(items) - 0x30 + new_size * 0x50;
+        bnet_CustomData_Entry_Entry_Move(slot, reinterpret_cast<void*>(entry));
+        ++items[3];
         return;
     }
 
@@ -49,45 +49,45 @@ extern "C" void sub_141459d00(long long* a1, long long a2) {
         }
     }
 
-    uint64_t cap = (a1[2] - a1[0]) / 0x50;
+    uint64_t cap = (items[2] - items[0]) / 0x50;
     if (new_size > cap) {
         if (new_size > 0x333333333333333ULL)
             std_vector_Xlen_59c20();
-        std_vector_Reallocate_59ab0(a1, new_size);
+        std_vector_Reallocate_59ab0(items, new_size);
     }
 
-    uint64_t count = a1[3];
+    uint64_t count = items[3];
     uint64_t j = 0;
     uint64_t i = 0;
     if (count) {
-        char* inline_elem = reinterpret_cast<char*>(a1 + 4);
+        char* inline_elem = reinterpret_cast<char*>(items + 4);
         do {
-            if (a1[2] != a1[1]) {
-                bnet_CustomData_Entry_Entry_Move(reinterpret_cast<void*>(a1[1]), inline_elem);
-                a1[1] += 0x50;
+            if (items[2] != items[1]) {
+                bnet_CustomData_Entry_Entry_Move(reinterpret_cast<void*>(items[1]), inline_elem);
+                items[1] += 0x50;
             } else {
-                std_vector_Emplace_reallocate_58060(a1, a1[1], reinterpret_cast<long long>(inline_elem));
+                std_vector_Emplace_reallocate_58060(items, items[1], reinterpret_cast<long long>(inline_elem));
             }
-            count = a1[3];
+            count = items[3];
             ++i;
             inline_elem += 0x50;
         } while (i < count);
     }
 
     if (count) {
-        char* inline_elem = reinterpret_cast<char*>(a1 + 4);
+        char* inline_elem = reinterpret_cast<char*>(items + 4);
         do {
             bnet_CustomData_Entry_dtor(reinterpret_cast<void**>(inline_elem));
             ++j;
             inline_elem += 0x50;
-        } while (j < static_cast<uint64_t>(a1[3]));
+        } while (j < static_cast<uint64_t>(items[3]));
     }
 
-    if (a1[2] != a1[1]) {
-        bnet_CustomData_Entry_Entry_Move(reinterpret_cast<void*>(a1[1]), reinterpret_cast<void*>(a2));
-        a1[1] += 0x50;
+    if (items[2] != items[1]) {
+        bnet_CustomData_Entry_Entry_Move(reinterpret_cast<void*>(items[1]), reinterpret_cast<void*>(entry));
+        items[1] += 0x50;
     } else {
-        std_vector_Emplace_reallocate_58060(a1, a1[1], a2);
+        std_vector_Emplace_reallocate_58060(items, items[1], entry);
     }
-    a1[3] = (a1[1] - a1[0]) / 0x50;
+    items[3] = (items[1] - items[0]) / 0x50;
 }

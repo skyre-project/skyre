@@ -36,7 +36,7 @@ extern "C" char DAT_141ad18c8[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_DeleteObject_7f180(void* p);  // 14127f180
 
-extern "C" long long* sub_14127e600(long long* a1, long long* a2) {
+extern "C" long long* sub_14127e600(long long* outSlot /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
     long long movedCallable[2];
     long long saved[2];
     long long* movedPair;
@@ -44,7 +44,7 @@ extern "C" long long* sub_14127e600(long long* a1, long long* a2) {
     long long unk08;
     Struct_14127e600_v4* newCallback = (Struct_14127e600_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
-    long long callable = a2[1];
+    long long callable = source[1];
     if (callable) {
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned int, int))(*(char**)callable + 0x10))((void*)callable, saved, &newCallback->unk18, 0x60, 0);
         cleanupFlags = 2;
@@ -77,10 +77,10 @@ extern "C" long long* sub_14127e600(long long* a1, long long* a2) {
     newCallback->unk2C0 = 0;
     newCallback->unk4C0 = 0;
     newCallback->unk4C8 = 0;
-    newCallback->unk78 = a2[0xF];
-    newCallback->unk4C0 = a2[0x98];
+    newCallback->unk78 = source[0xF];
+    newCallback->unk4C0 = source[0x98];
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
-    *a1 = (long long)newCallback;
-    a1[1] = (long long)bnet_DeleteObject_7f180;
-    return a1;
+    *outSlot = (long long)newCallback;
+    outSlot[1] = (long long)bnet_DeleteObject_7f180;
+    return outSlot;
 }

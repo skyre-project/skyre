@@ -5,7 +5,7 @@
 
 extern "C" char vtbl_1417efb40[];
 
-extern "C" long long BSTArray_FindInsertPlace_ByFloat(Struct_1409177f0* sortedArray, unsigned int* itemEffectPtr, long long* a3, unsigned char* out);
+extern "C" long long BSTArray_FindInsertPlace_ByFloat(Struct_1409177f0* sortedArray, unsigned int* itemEffectPtr, long long* itemRef, unsigned char* out);
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 
 namespace {
@@ -19,8 +19,8 @@ struct ScrapAllocFunctor {
 
 }  // namespace
 
-extern "C" void sub_140918650(Struct_1409177f0* self, unsigned int* item, long long* a3, unsigned char flag) {
-    unsigned int idx = BSTArray_FindInsertPlace_ByFloat(self, item, a3, &flag);
+extern "C" void sub_140918650(Struct_1409177f0* self, unsigned int* item, long long* sortKey /* src: GUESS (medium) */, unsigned char flag) {
+    unsigned int idx = BSTArray_FindInsertPlace_ByFloat(self, item, sortKey, &flag);
     if (idx != 0xFFFFFFFF) {
         ScrapAllocFunctor fn(((char*)self));
         if (BSTArrayBase_InsertUninitialized(&self->unk18, &fn.vftable, (char*)self->unk08, self->unk10, idx, 8)) {

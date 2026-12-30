@@ -26,23 +26,23 @@ static_assert(offsetof(RayOut, fraction) == 0x10 && offsetof(RayOut, keys) == 0x
 static_assert(offsetof(RayOut, keyIndex) == 0x40 && sizeof(RayOut) == 0x50, "layout");
 }
 
-extern "C" __int64 sub_140b37720(hkpConvexShape* a1, __int64 a2, hkpCdBody* a3, hkpRayHitCollector* a4) {
+extern "C" __int64 sub_140b37720(hkpConvexShape* shape /* src: GUESS (medium) */, __int64 rayIn /* src: GUESS (medium) */, hkpCdBody* body /* src: GUESS (medium) */, hkpRayHitCollector* collector /* src: GUESS (medium) */) {
     RayOut out;
     unsigned char ok;
-    out.fraction = a4->earlyOutHitFraction;
+    out.fraction = collector->earlyOutHitFraction;
     out.extra = -1;
     out.pad18 = -1;
     out.keyIndex = 0;
     out.keys[0] = -1;
-    __int64 result = ((__int64 (*)(void*, void*, __int64, RayOut*))(*(hkpConvexShape_vtbl**)a1)->castRayImpl)(a1, &ok, a2, &out);
+    __int64 result = ((__int64 (*)(void*, void*, __int64, RayOut*))(*(hkpConvexShape_vtbl**)shape)->castRayImpl)(shape, &ok, rayIn, &out);
     if (ok) {
         __m128 v = out.normal;
-        __m128* m = (__m128*)a3->motion;
+        __m128* m = (__m128*)body->motion;
         __m128 c0 = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), m[1]);
         __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), m[0]);
         __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), m[2]);
         out.normal = _mm_add_ps(_mm_add_ps(c0, c1), c2);
-        return ((__int64 (*)(void*, void*, RayOut*))(*(hkpRayHitCollector_vtbl**)a4)->addRayHit)((void*)a4, (void*)a3, &out);
+        return ((__int64 (*)(void*, void*, RayOut*))(*(hkpRayHitCollector_vtbl**)collector)->addRayHit)((void*)collector, (void*)body, &out);
     }
     return result;
 }

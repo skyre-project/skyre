@@ -17,14 +17,14 @@ struct Struct_140aec4e0_base {
 };
 static_assert(sizeof(Struct_140aec4e0_base) == 0x8, "Struct_140aec4e0_base layout");
 }
-extern "C" void sub_140aec4e0(float a1, long long* a2) {
-    Struct_140aec4e0_base* base = (Struct_140aec4e0_base*)*a2;
+extern "C" void sub_140aec4e0(float scale /* src: GUESS (high) */, long long* poseRef /* src: GUESS (high) */) {
+    Struct_140aec4e0_base* base = (Struct_140aec4e0_base*)*poseRef;
     int i = 3;
     if (3 < base->unk04) {
         long long off = 0x30;
         do {
             ++i;
-            ((Struct_140aec4e0_base_b*)((char*)base + off))->unk18 = a1 * ((Struct_140aec4e0_base_b*)((char*)base + off))->unk18;
+            ((Struct_140aec4e0_base_b*)((char*)base + off))->unk18 = scale * ((Struct_140aec4e0_base_b*)((char*)base + off))->unk18;
             off += 0x10;
         } while (i < base->unk04);
     }

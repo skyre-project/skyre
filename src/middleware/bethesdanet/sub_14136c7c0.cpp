@@ -76,7 +76,7 @@ extern "C" void* bnet_Mods_MediaInfo_ctor(char* author);  // 14134ddb0
 extern "C" void* bnet_Mods_DeleteContentResponse(char* content);  // 14134f2d0
 extern "C" char* std_vector_ctor_4f4c0(char* a);  // 14134f4c0
 extern "C" char* bnet_Mods_ContentBase_ctor(char* self);  // 14134f4e0
-extern "C" void* bnet_Mods_ContentRequest_StoreErrorMessage(unsigned long long* a1, char* response);  // 141350950
+extern "C" void* bnet_Mods_ContentRequest_StoreErrorMessage(unsigned long long* self, char* response);  // 141350950
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
@@ -106,12 +106,12 @@ struct Guard {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_14136c7c0(unsigned long long* a1, void** a2, char* response /* src: GUESS (medium) */) {
-    char* jsonNode = (char*)a2;
-    bnet_Mods_ContentRequest_StoreErrorMessage(a1, response);
-    long long v6 = bnet_Mods_MapError(((Struct_14136c7c0_a3*)response)->unk0C, ((Struct_14136c7c0_a3*)response)->unk10, ((Struct_14136c7c0_a3*)response)->unk1E30);
+extern "C" void** sub_14136c7c0(unsigned long long* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, char* response /* src: GUESS (medium) */) {
+    char* jsonNode = (char*)out;
+    bnet_Mods_ContentRequest_StoreErrorMessage(self, response);
+    long long mappedError = bnet_Mods_MapError(((Struct_14136c7c0_a3*)response)->unk0C, ((Struct_14136c7c0_a3*)response)->unk10, ((Struct_14136c7c0_a3*)response)->unk1E30);
     if (bnet_HttpResponse_HasError(response)) {
-        (*(void (**)(unsigned long long*, void**, long long))(*a1 + 0x20))(a1, a2, v6);
+        (*(void (**)(unsigned long long*, void**, long long))(*self + 0x20))(self, out, mappedError);
     } else {
         Struct_14136c7c0_v7* content = (Struct_14136c7c0_v7*)g_bnet_ModDetails_dtor_pItem(0xAB58);
         memset(content, 0, 0xAB58);
@@ -154,7 +154,7 @@ extern "C" void** sub_14136c7c0(unsigned long long* a1, void** a2, char* respons
         char* json = bnet_HttpResponse_GetJson(response);
         int findRes = ((int (*)(char*, const char*, char**))(void*)FindJsonMemberDefault)(json, "platform.response", &jsonNode);
         if (findRes) {
-            (*(void (**)(unsigned long long*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+            (*(void (**)(unsigned long long*, const char*))(*self + 0x30))(self, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in UnpublishContentRequest: \"platform.response\" not found");
@@ -163,33 +163,33 @@ extern "C" void** sub_14136c7c0(unsigned long long* a1, void** a2, char* respons
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in UnpublishContentRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(unsigned long long*, void**, long long))(*a1 + 0x20))(a1, a2, 0x1000000010001LL);
+            (*(void (**)(unsigned long long*, void**, long long))(*self + 0x20))(self, out, 0x1000000010001LL);
             bnet_Mods_DeleteContentResponse((char*)content);
             g.deleter = nullptr;
         } else {
             ((void (*)(char*, char*, int64_t*, ErrBuf*))(void*)sub_141401df0)(jsonNode, (char*)content, &errCode, &errBuf);
             if (errCode) {
-                (*(void (**)(unsigned long long*, char*))(*a1 + 0x30))(a1, errBuf.msg);
-                (*(void (**)(unsigned long long*, void**, int64_t))(*a1 + 0x20))(a1, a2, errCode);
+                (*(void (**)(unsigned long long*, char*))(*self + 0x30))(self, errBuf.msg);
+                (*(void (**)(unsigned long long*, void**, int64_t))(*self + 0x20))(self, out, errCode);
                 bnet_Mods_DeleteContentResponse((char*)content);
                 g.deleter = nullptr;
             } else {
-                Struct_14136c7c0_v9* v9 = (Struct_14136c7c0_v9*)a1[0x4605];
-                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136c7c0_v9_2*)v9)->unk88;
-                *(void* (**)(char*))((Struct_14136c7c0_v9_2*)v9)->unk88 = bnet_Mods_DeleteContentResponse;
+                Struct_14136c7c0_v9* targetState = (Struct_14136c7c0_v9*)self[0x4605];
+                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136c7c0_v9_2*)targetState)->unk88;
+                *(void* (**)(char*))((Struct_14136c7c0_v9_2*)targetState)->unk88 = bnet_Mods_DeleteContentResponse;
                 g.deleter = oldDel;
-                char* oldPtr = v9->unk80;
-                v9->unk80 = (char*)content;
+                char* oldPtr = targetState->unk80;
+                targetState->unk80 = (char*)content;
                 g.p = oldPtr;
                 if (oldDel) {
                     oldDel(oldPtr);
                 }
-                v9->unk4C8 = 1;
-                *(long long*)((char*)a1[0x4605] + 0x90) = v6;
-                unsigned long long v12 = a1[0x4605];
-                a1[0x4605] = 0;
-                a2[0] = (void*)v12;
-                a2[1] = (void*)bnet_DeleteObject_09e30;
+                targetState->unk4C8 = 1;
+                *(long long*)((char*)self[0x4605] + 0x90) = mappedError;
+                unsigned long long resultObject = self[0x4605];
+                self[0x4605] = 0;
+                out[0] = (void*)resultObject;
+                out[1] = (void*)bnet_DeleteObject_09e30;
                 if (oldDel) {
                     oldDel(nullptr);
                 }
@@ -197,5 +197,5 @@ extern "C" void** sub_14136c7c0(unsigned long long* a1, void** a2, char* respons
             }
         }
     }
-    return a2;
+    return out;
 }

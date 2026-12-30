@@ -25,18 +25,19 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void hkRefPtr_Release(void*);  // 140c5aa10
 extern "C" long long hkMapBase_clearAndDeallocate_6baa0(void*, void*);  // 140c6baa0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c6acb0(Struct_140c6acb0_a1* self) {
     int index = 0;
     if (self->unk20 > 0) {
         long long offset = 0;
         do {
             char* unk18 = (char*)self->unk18;
-            void* v5 = *(void**)(unk18 + offset);
-            if (v5) {
+            void* slotPtr = *(void**)(unk18 + offset);
+            if (slotPtr) {
                 hkRefPtr_Release(*(void**)((char*)self->unk18 + offset));
                 hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 hkMemoryAllocator* obj = Value->heap;
-                obj->blockFree(v5, 8);
+                obj->blockFree(slotPtr, 8);
             }
             ++index;
             offset += 8;

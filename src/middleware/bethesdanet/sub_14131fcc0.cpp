@@ -9,10 +9,10 @@ struct ClearSlot {
 };
 }
 
-extern "C" void* sub_14131fcc0(void** a1) {
-    ClearSlot g{a1};
-    void* (*fn)(void*) = (void* (*)(void*))a1[1];
+extern "C" void* sub_14131fcc0(void** self /* src: GUESS (high) */) {
+    ClearSlot g{self};
+    void* (*fn)(void*) = (void* (*)(void*))self[1];
     if (fn)
-        return fn(*a1);
+        return fn(*self);
     return 0;
 }

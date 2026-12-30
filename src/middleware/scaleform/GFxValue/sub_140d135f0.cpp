@@ -90,16 +90,16 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
         int off;
     } c;
     unsigned char buffer[32];
-    unsigned char v37[32];
-    alignas(8) unsigned char v34_ff[0x20];  // frame_fix: retail frame object v34 (v34,v35), class 20
+    unsigned char oldValue[32];
+    alignas(8) unsigned char v34_ff[0x20];  // frame_fix: retail frame object nameRecord (nameRecord,v35), class 20
     typedef unsigned char v34_ff_t[8];
-    v34_ff_t& v34 = *reinterpret_cast<v34_ff_t*>(v34_ff + 0x0);
+    v34_ff_t& nameRecord = *reinterpret_cast<v34_ff_t*>(v34_ff + 0x0);
     typedef long long v35_ff_t;
     v35_ff_t& propertyNode = *reinterpret_cast<v35_ff_t*>(v34_ff + 0x8);
     long long* unk20 = (long long*)&self->objectInterfaceVtable;
     unsigned char result;
-    v37[0] = 0;
-    (*(void (**)(void*, void*, void*, void*))(self->objectInterfaceVtable)->unk20)(&self->objectInterfaceVtable, environment, prop, v37);
+    oldValue[0] = 0;
+    (*(void (**)(void*, void*, void*, void*))(self->objectInterfaceVtable)->unk20)(&self->objectInterfaceVtable, environment, prop, oldValue);
     long long* unk58 = (long long*)self->pWatchpoints;
     char caseSensitive = (unsigned char)(char)environment->StringContext_SWFVersion > 6;
     buffer[0] = 0;
@@ -114,21 +114,21 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
         }
         GASValue_ctor_0b700((char*)stack, (char*)((long long*)caseCheck + 3));
         *stackPtr += 0x20;
-        unsigned long long v16 = *stackPtr;
+        unsigned long long newSlot = *stackPtr;
         if ((unsigned long long)environment->Stack >= environment->Stack_pPageEnd) {
             GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
-            v16 = *stackPtr;
+            newSlot = *stackPtr;
         }
-        GASValue_ctor_0b700((char*)v16, newVal);
+        GASValue_ctor_0b700((char*)newSlot, newVal);
         *stackPtr += 0x20;
         unsigned long long oldValueSlot = *stackPtr;
         if ((unsigned long long)environment->Stack >= environment->Stack_pPageEnd) {
             GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
             oldValueSlot = *stackPtr;
         }
-        GASValue_ctor_0b700((char*)oldValueSlot, (char*)v37);
+        GASValue_ctor_0b700((char*)oldValueSlot, (char*)oldValue);
         Struct_140d135f0_v18* nameNode = (Struct_140d135f0_v18*)*prop;
-        v34[0] = 5;
+        nameRecord[0] = 5;
         propertyNode = (long long)nameNode;
         ++nameNode->unk10;
         *stackPtr += 0x20;
@@ -137,8 +137,8 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
             GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
             newValueSlot = *stackPtr;
         }
-        GASValue_ctor_0b700((char*)newValueSlot, (char*)v34);
-        GASValue_dtor((char*)v34);
+        GASValue_ctor_0b700((char*)newValueSlot, (char*)nameRecord);
+        GASValue_dtor((char*)nameRecord);
         Struct_140d135f0_v20* targetCharacter = (Struct_140d135f0_v20*)(*(void* (**)(void*))(self->__vftable)->unk38)(self);
         long long heldCharacter = (long long)targetCharacter;
         if (targetCharacter) {
@@ -174,6 +174,6 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
         result = 0;
     }
     GASValue_dtor((char*)buffer);
-    GASValue_dtor((char*)v37);
+    GASValue_dtor((char*)oldValue);
     return result;
 }

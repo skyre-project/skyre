@@ -16,9 +16,9 @@ struct CbGuard {
 };
 }
 
-extern "C" void* sub_1412b0db0(__int64 a1, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" void* sub_1412b0db0(__int64 self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CbGuard g;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a98a0(&g, (void*)(a1 + 8), buffer, room);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a98a0(&g, (void*)(self + 8), buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

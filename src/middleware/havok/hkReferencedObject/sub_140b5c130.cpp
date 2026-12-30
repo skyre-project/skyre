@@ -41,6 +41,7 @@ extern "C" void hkpSimulationIsland_RemoveAction(char* self, char* item);  // 14
 extern "C" void hkpSimulationIsland_addAction(char* self, char* item);  // 140b7bda0
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140b5c130(hkpWorld* self, hkpAction* action, hkpEntity* entity) {
     int index = 0;
     int cnt = entity->actions.size;
@@ -65,8 +66,8 @@ extern "C" __int64 sub_140b5c130(hkpWorld* self, hkpAction* action, hkpEntity* e
         data[index] = data[nc];
     }
     {
-        hkpSimulationIsland* p130 = entity->simulationIsland;
-        *(unsigned char*)&p130->actionListCleanupNeeded = (*(unsigned char*)&p130->actionListCleanupNeeded & 0xFD) | 1;
+        hkpSimulationIsland* entityIsland = entity->simulationIsland;
+        *(unsigned char*)&entityIsland->actionListCleanupNeeded = (*(unsigned char*)&entityIsland->actionListCleanupNeeded & 0xFD) | 1;
     }
     InplaceArr arr;
     arr.data = arr.inl;
@@ -74,7 +75,7 @@ extern "C" __int64 sub_140b5c130(hkpWorld* self, hkpAction* action, hkpEntity* e
     arr.capAndFlags = 0x80000004u;
     __int64 result = (*(__int64 (**)(void*, void*))(*(char**)action + 0x20))(action, &arr);
     int entityIndex = 0;
-    void** v12 = arr.data;
+    void** actionBuf = arr.data;
     hkpSimulationIsland* island = 0;
     if (arr.size > 0) {
         char** p = (char**)arr.data;
@@ -92,10 +93,10 @@ extern "C" __int64 sub_140b5c130(hkpWorld* self, hkpAction* action, hkpEntity* e
     if ((char*)island != unk18) {
         hkpSimulationIsland_RemoveAction(unk18, (char*)action);
         hkpSimulationIsland_addAction((char*)island, (char*)action);
-        v12 = arr.data;
+        actionBuf = arr.data;
     }
     arr.size = 0;
     if (arr.capAndFlags >= 0)
-        return ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, v12, (((unsigned int)arr.capAndFlags) & 0x3fffffffu) * 8);
+        return ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, actionBuf, (((unsigned int)arr.capAndFlags) & 0x3fffffffu) * 8);
     return result;
 }

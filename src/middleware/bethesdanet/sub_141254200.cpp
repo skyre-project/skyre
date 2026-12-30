@@ -37,8 +37,8 @@ struct Guard {
 };
 }
 
-extern "C" long long sub_141254200(Struct_141254200_a1* self /* src: GUESS (medium) */, char* a2, Struct_141254200_a3* a3) {
-    Guard g{(char*)a3};
+extern "C" long long sub_141254200(Struct_141254200_a1* self /* src: GUESS (medium) */, char* contentKey /* src: GUESS (medium) */, Struct_141254200_a3* callbackHolder /* src: GUESS (medium) */) {
+    Guard g{(char*)callbackHolder};
     long long result = -1;
     if (((char*)self)[9] && ((char*)self)[0xA]) {
         alignas(8) unsigned char v10_ff[0x40];  // frame_fix: retail frame object v10 (v10,v11), class 25
@@ -47,10 +47,10 @@ extern "C" long long sub_141254200(Struct_141254200_a1* self /* src: GUESS (medi
         typedef volatile long long v11_ff_t;
         v11_ff_t& copy = *reinterpret_cast<v11_ff_t*>(v10_ff + 0x38);
         copy = 0;
-        char* unk38 = a3->unk38;
+        char* unk38 = callbackHolder->unk38;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
-        result = BSPlatform_Mods_CreateContent(self->unkE0, a2, buffer);
+        result = BSPlatform_Mods_CreateContent(self->unkE0, contentKey, buffer);
     }
     return result;
 }

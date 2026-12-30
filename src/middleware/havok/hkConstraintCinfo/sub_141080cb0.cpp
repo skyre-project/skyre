@@ -9,10 +9,10 @@ struct Obj_sub_141080cb0 {
     void* __vftable;
 };
 }
-extern "C" void sub_141080cb0(Obj_sub_141080cb0* a1) {
+extern "C" void sub_141080cb0(Obj_sub_141080cb0* self /* src: GUESS (high) */) {
     try {
-        a1->__vftable = hkConstraintCinfo_vftable;
-        hkConstraintCinfo_SetData((char*)a1, 0);
+        self->__vftable = hkConstraintCinfo_vftable;
+        hkConstraintCinfo_SetData((char*)self, 0);
     } catch (...) {
         throw;
     }

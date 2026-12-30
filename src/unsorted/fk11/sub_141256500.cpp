@@ -17,7 +17,7 @@ struct Struct_141256500_a1 {
 };
 static_assert(sizeof(Struct_141256500_a1) == 0xD8, "Struct_141256500_a1 layout");
 }
-extern "C" unsigned int BSPlatform_CategoryList_CopyTo(void* a1, void* a2);  // 14129ba70
+extern "C" unsigned int BSPlatform_CategoryList_CopyTo(void* self, void* dest);  // 14129ba70
 
 extern "C" unsigned sub_141256500(Struct_141256500_a1* object /* src: GUESS (low) */, Opaque_141256500_a2* dst /* src: GUESS (medium) */) {
     if (object->unk09 == 0)

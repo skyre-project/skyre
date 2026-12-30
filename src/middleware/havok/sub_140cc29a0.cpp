@@ -56,6 +56,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char str_141a199c8[];
 extern "C" char DAT_1419c09c0[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140cc29a0(hkpGskBaseAgent* self, void** bodyA, void** bodyB, hkpCollisionInput* input, void** collector) {
     Struct_140cc29a0_Value* Value = (Struct_140cc29a0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140cc29a0_v10* unk08 = (Struct_140cc29a0_v10*)Value->unk08;
@@ -65,8 +66,8 @@ extern "C" void* sub_140cc29a0(hkpGskBaseAgent* self, void** bodyA, void** bodyB
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
-    __m128 v24[4];
-    hkTransform_setMulInverseMul_a4460(v24, (const __m128*)bodyA[2], (const __m128*)bodyB[2]);
+    __m128 relXf[4];
+    hkTransform_setMulInverseMul_a4460(relXf, (const __m128*)bodyA[2], (const __m128*)bodyB[2]);
     float tolerance = input->tolerance;
     // splitlocal_fix: retail stack record rsp+0x20..0x44 {v17 +0x0, v18 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x30];
@@ -90,7 +91,7 @@ extern "C" void* sub_140cc29a0(hkpGskBaseAgent* self, void** bodyA, void** bodyB
     static_assert(sizeof(slf_v21_t2) <= 0x8, "splitlocal_fix: v23 overruns its retail slot");
     gskInput[2] = *bodyA;
     gskInput[3] = *bodyB;
-    gskInput[0] = v24;
+    gskInput[0] = relXf;
     gskInput[1] = bodyA[2];
     curTolerance = tolerance;
     if (!hkpGsk_getClosestPoint(gskInput, &self->cache, &separatingNormalOut, &pointOnBOut)) {

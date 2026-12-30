@@ -57,7 +57,7 @@ struct Struct_140dd8690_v9 {
 };
 static_assert(sizeof(Struct_140dd8690_v9) == 0xF8, "Struct_140dd8690_v9 layout");
 }
-extern "C" char GFxASCharacter_GetStandardMember(char* self, int a2, unsigned char* a3, char a4);  // 140d346e0
+extern "C" char GFxASCharacter_GetStandardMember(char* self, int propIndex, unsigned char* outValue, char logErrors);  // 140d346e0
 extern "C" char* GASRectangleObject_ctor(char* self, char* obj);  // 140da7eb0
 extern "C" void GASRectangleObject_SetProperties_a9780(char* self, char* obj, double* out);  // 140da9780
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -87,10 +87,10 @@ extern "C" char sub_140dd8690(GFxButtonCharacter* self, int member, unsigned cha
     if (self->unk118) {
         Struct_140dd8690_v9* environment = (Struct_140dd8690_v9*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
         char* obj = environment->unkF0->unk520;
-        char* v10 = (*(char* (**)(char*, int, int))(*(char**)obj + 0x50))(obj, 0x68, 0);
+        char* rectBuffer = (*(char* (**)(char*, int, int))(*(char**)obj + 0x50))(obj, 0x68, 0);
         Struct_140dd8690_v11* rectangleObject;
-        if (v10)
-            rectangleObject = (Struct_140dd8690_v11*)GASRectangleObject_ctor(v10, (char*)environment);
+        if (rectBuffer)
+            rectangleObject = (Struct_140dd8690_v11*)GASRectangleObject_ctor(rectBuffer, (char*)environment);
         else
             rectangleObject = 0;
         float* p = (float*)self->unk118;

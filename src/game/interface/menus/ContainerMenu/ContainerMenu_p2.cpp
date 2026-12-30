@@ -187,7 +187,7 @@ extern "C" void sub_1407416b0(Actor* self);
 extern "C" void ItemList_ClearItems(char* self);  // 140904f70
 extern "C" void ContainerMenu_SetCategoriesList(IMenu* self);  // 1409126e0
 extern "C" void ContainerMenu_RefreshItemList_12a80(void* self);  // 140912a80
-extern "C" bool BSTArray_BinarySearch_U64(void* a1, void* a2);  // 140914640
+extern "C" bool BSTArray_BinarySearch_U64(void* table, void* key);  // 140914640
 extern "C" bool Inventory3DManager_ToggleItemZoom(char* self);  // 14093e2a0
 extern "C" unsigned char ItemMenu_InvokeSelectCategory(void* a1, double category);  // 140942370
 extern "C" double GetItemCategoryIndex(void* filterName);  // 140942450
@@ -464,8 +464,8 @@ extern "C" int AiFormulas_ComputePickpocketSuccess(float a1, float a2, unsigned 
 extern "C" float ActorValueOwner_GetClampedActorValue(char* self, int idx);  // 140447180
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
 extern "C" unsigned Actor_RequestDetectionLevel(char* self, Actor* b, int c);  // 1406a2520
-extern "C" __int64 ItemList_GetSelectedItem(char* a1);  // 140905290
-extern "C" unsigned int ItemList_Item_GetFilterFlag(char* a1);  // 140915090
+extern "C" __int64 ItemList_GetSelectedItem(char* itemList);  // 140905290
+extern "C" unsigned int ItemList_Item_GetFilterFlag(char* entry);  // 140915090
 extern "C" bool sub_140940f40(char* a);
 extern "C" void ItemCard_SetItem(void* self, void* a2, unsigned char a3);  // 1409472c0
 extern "C" long long FxDelegateArgs_Respond(long long self, long long* fxResponseArgs);  // 14117a8a0
@@ -618,7 +618,7 @@ extern "C" void BSTEventSource_Event_SendEvent_151a0(void* src, void* evt);  // 
 extern "C" void BSTEventSource_Event_SendEvent_153e0(void* source, void* event);  // 1409153e0
 extern "C" void* ChestsLooted_GetEventSource();  // 140915620
 extern "C" void* ItemsPickpocketed_GetEventSource();  // 140915710
-extern "C" void* InventoryListUtils_GetTransferExtra(void* a1, unsigned int a2, bool a3);  // 140941290
+extern "C" void* InventoryListUtils_GetTransferExtra(void* entry, unsigned int requiredCount, bool allowUnequip);  // 140941290
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -724,13 +724,13 @@ extern "C" void sub_140913150(void* self);
 extern "C" void ContainerMenu_UpdateDroppedItems(void* self);  // 1409132f0
 extern "C" void InventoryListUtils_AddAllItems(void* a1, void* changes, void* a3);  // 140913eb0
 extern "C" long long ItemList_SetStealingFlags(char* itemArray, char* handle);  // 1409143f0
-extern "C" void ItemList_Update_ByFilter(void* a1, void* compare);  // 1409146d0
+extern "C" void ItemList_Update_ByFilter(void* list, void* compare);  // 1409146d0
 extern "C" long long InventoryListUtils_ItemChangeComparator_dtor(char* self);  // 1409149e0
-extern "C" void ItemList_CalcItemWeight(char* a1, char* a2);  // 1409401d0
-extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
-extern "C" void ItemList_FindSelectedItem(void* a1, void* a2, void* a3);  // 1409402c0
-extern "C" void* InventoryListUtils_ItemChangeComparator_ctor(void* a1);  // 1409413c0
-extern "C" void* InventoryListUtils_TheBestFunctor_ctor(void* a1);  // 140941ce0
+extern "C" void ItemList_CalcItemWeight(char* a1, char* weightRec);  // 1409401d0
+extern "C" void ItemList_CalcItemValue(void* a1, char* valueRec);  // 140940240
+extern "C" void ItemList_FindSelectedItem(void* search, void* menuView, void* itemList);  // 1409402c0
+extern "C" void* InventoryListUtils_ItemChangeComparator_ctor(void* storage);  // 1409413c0
+extern "C" void* InventoryListUtils_TheBestFunctor_ctor(void* comparator);  // 140941ce0
 extern "C" long long BestInClass_AddItem(long long self, long long item);  // 140941da0
 extern "C" void BestInClassEquipment_MarkItems(char* player);  // 140941f20
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0

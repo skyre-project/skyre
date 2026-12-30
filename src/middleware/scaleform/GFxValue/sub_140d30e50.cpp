@@ -49,6 +49,7 @@ __forceinline void MgrCall60(void* arg) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d30e50(GFxASCharacter* self, char flags) {
     void** a = (void**)self;
     a[0] = GFxASCharacter_vftable;
@@ -90,9 +91,9 @@ extern "C" void* sub_140d30e50(GFxASCharacter* self, char flags) {
         }
     }
 
-    void* v12 = a[0x19];
-    if (v12)
-        GFxResource_Release_07fb0((void**)v12);
+    void* resourceRef = a[0x19];
+    if (resourceRef)
+        GFxResource_Release_07fb0((void**)resourceRef);
 
     GASObjectInterface_dtor(&self->unk98);
     GFxCharacter_dtor(self);

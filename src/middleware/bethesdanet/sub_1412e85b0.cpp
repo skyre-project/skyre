@@ -143,18 +143,18 @@ struct OutGuard {
 
 }  // namespace
 
-extern "C" void* sub_1412e85b0(void* object /* src: GUESS (low) */, unsigned long long a2, const char** change /* src: GUESS (medium) */, ObjA4* a4) {
+extern "C" void* sub_1412e85b0(void* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, const char** change /* src: GUESS (medium) */, ObjA4* factory /* src: GUESS (medium) */) {
     bool ok = bnet_Library_IsRunning();
-    VTableA4* vt = a4->vtbl;
+    VTableA4* vt = factory->vtbl;
     if (!ok) {
         UniquePtr uniquePtr;
-        UniquePtr* res = vt->clone(a4, &uniquePtr);
+        UniquePtr* res = vt->clone(factory, &uniquePtr);
         bnet_MakeOperation_AndQueueCallback_da600(object, (void*)0x1000000000006ULL, (long long*)res);
     } else {
         UniquePtr uniquePtr;
-        vt->clone(a4, &uniquePtr);
-        ((Struct_1412e85b0_ptr*)uniquePtr.ptr)->unk4C0 = a2;
-        OutGuard outGuard(a2);
+        vt->clone(factory, &uniquePtr);
+        ((Struct_1412e85b0_ptr*)uniquePtr.ptr)->unk4C0 = key;
+        OutGuard outGuard(key);
         if (std_shared_ptr_ReleaseAndTest(&SP(outGuard.o))) {
             if (*change && **change) {
                 long long* mem = g_bnet_ModDetails_dtor_pItem(0x23040);

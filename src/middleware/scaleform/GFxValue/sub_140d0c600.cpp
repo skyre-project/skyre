@@ -42,15 +42,16 @@ struct Var {
 #define RC(p) (((Struct_RC_p*)p)->unk10)
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d0c600(GASValue* self, GASEnvironment* environment, int amount /* src: GUESS (low) */) {
-    Var var, v20;
-    long long v16, amountText, valueText;
+    Var var, primitive;
+    long long combinedText, amountText, valueText;
 
     var.tag = 0;
-    long long r = GASValue_ToPrimitive(self, &v20, (long long)environment, 0);
+    long long r = GASValue_ToPrimitive(self, &primitive, (long long)environment, 0);
     GASValue_assign(&var.tag, (unsigned char*)r);
-    if (v20.tag >= 5u)
-        GASValue_DropRefs((GASValue*)(&v20.tag));
+    if (primitive.tag >= 5u)
+        GASValue_DropRefs((GASValue*)(&primitive.tag));
     if (var.tag == 5) {
         GASValue_ToStringImpl((char*)&var.tag, &valueText, (long long)environment, -1, 0);
         GASValue_DropRefs((GASValue*)(&var.tag));
@@ -61,24 +62,24 @@ extern "C" void sub_140d0c600(GASValue* self, GASEnvironment* environment, int a
         RC(valueNode) = c;
         if (!c)
             GASStringNode_ReleaseNode(valueNode);
-        v20.tag = 4;
-        *(int*)&v20.pl = amount;
-        GASValue_ToStringImpl((char*)&v20.tag, &amountText, (long long)environment, -1, 0);
+        primitive.tag = 4;
+        *(int*)&primitive.pl = amount;
+        GASValue_ToStringImpl((char*)&primitive.tag, &amountText, (long long)environment, -1, 0);
         GASValue_ToStringImpl((char*)&var.tag, &valueText, (long long)environment, -1, 0);
-        GASString_plus_08f30(&valueText, &v16, &amountText);
+        GASString_plus_08f30(&valueText, &combinedText, &amountText);
         Obj* resultNode = (Obj*)valueText;
         if (RC(resultNode)-- == 1)
             GASStringNode_ReleaseNode(resultNode);
         GASValue_DropRefs((GASValue*)(&var.tag));
         var.tag = 5;
-        var.pl = v16;
-        ++RC(v16);
-        if (RC(v16)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v16);
+        var.pl = combinedText;
+        ++RC(combinedText);
+        if (RC(combinedText)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)combinedText);
         if (RC(amountText)-- == 1)
             GASStringNode_ReleaseNode((Obj*)amountText);
-        if (v20.tag >= 5u)
-            GASValue_DropRefs((GASValue*)(&v20.tag));
+        if (primitive.tag >= 5u)
+            GASValue_DropRefs((GASValue*)(&primitive.tag));
         GASValue_ToStringImpl((char*)&var.tag, &valueText, (long long)environment, -1, 0);
         if (self->T >= 5u)
             GASValue_DropRefs(self);

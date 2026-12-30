@@ -13,16 +13,16 @@ static_assert(sizeof(Struct_140ca4300_a1) == 0x20, "Struct_140ca4300_a1 layout")
 }
 extern "C" long long hkxMeshSection_collectVertexPositions(long long, long long);  // 140cc7630
 
-extern "C" long long sub_140ca4300(Struct_140ca4300_a1* a1, long long verticesInOut /* name src: FO4_PDB */) {
+extern "C" long long sub_140ca4300(Struct_140ca4300_a1* sectionList /* src: GUESS (medium) */, long long verticesInOut /* name src: FO4_PDB */) {
     int i = 0;
     long long result;
-    if (a1->unk18 > 0) {
+    if (sectionList->unk18 > 0) {
         long long off = 0;
         do {
-            result = hkxMeshSection_collectVertexPositions(*(long long*)(a1->sections + off), verticesInOut);
+            result = hkxMeshSection_collectVertexPositions(*(long long*)(sectionList->sections + off), verticesInOut);
             ++i;
             off += 8;
-        } while (i < a1->unk18);
+        } while (i < sectionList->unk18);
     }
     return result;
 }

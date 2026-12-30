@@ -54,20 +54,20 @@ __forceinline void SetMember(char* a1, const char* name, GFxVal& val) {
 }
 }
 
-extern "C" void sub_140926f90(char* a1, Struct_140926f90_a2* a2) {
+extern "C" void sub_140926f90(char* itemMovie /* src: GUESS (medium) */, Struct_140926f90_a2* entry /* src: GUESS (medium) */) {
     {
-        GFxVal v((double)(a2->unk0C != 0));
-        SetMember(a1, "equipState", v);
+        GFxVal v((double)(entry->unk0C != 0));
+        SetMember(itemMovie, "equipState", v);
     }
     {
-        int count = InventoryEntryData_GetCountDelta(a2->unk00);
+        int count = InventoryEntryData_GetCountDelta(entry->unk00);
         GFxVal v((double)count);
-        SetMember(a1, "count", v);
+        SetMember(itemMovie, "count", v);
     }
     {
-        bool en = a2->unk0D != 0;
+        bool en = entry->unk0D != 0;
         GFxVal v(en);
-        v.bval = a2->unk0D;
-        SetMember(a1, "enabled", v);
+        v.bval = entry->unk0D;
+        SetMember(itemMovie, "enabled", v);
     }
 }

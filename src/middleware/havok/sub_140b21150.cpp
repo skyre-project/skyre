@@ -23,7 +23,7 @@ extern "C" bool hkbCompiledExpressionSet_getNextOperatorToken(void* self, const 
 extern "C" char hkbCompiledExpressionSet_getNextNumberToken(void* self, Struct_140b21150* expression, void* token, int* currIndex);  // 140b217f0
 extern "C" char hkbCompiledExpressionSet_getNextFunctionOperatorToken(void* self, Struct_140b21150* expression, char* token, int* currIndex);  // 140b21700
 extern "C" bool hkbCompiledExpressionSet_isNextCharacterOperand(void* a1, Struct_140b21150* a2, int a3);  // 140b21940
-extern "C" char* hkStringBuf_ctor_ad4d0(char* self, const void* a2, int length);  // 140aad4d0
+extern "C" char* hkStringBuf_ctor_ad4d0(char* self, const void* source, int length);  // 140aad4d0
 extern "C" int hkCachedHashMap_getWithDefault(void* a, const char* s, unsigned long long n);  // 140ab5ab0
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
 
@@ -50,6 +50,7 @@ inline void freeMem(char* ptr, unsigned n) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* expression, Struct_140b21150_a3* token, int* currIndex, char* varNameToIdMap, char* characterPropertyNameToIdMap, const char* previousToken) {
     int nextIndex;
     if (*currIndex < expression->unk08 - 1) {
@@ -103,7 +104,7 @@ extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* 
         if (variableId == -1) {
             int propertyId = hkCachedHashMap_getWithDefault(characterPropertyNameToIdMap, tok.p, 0xFFFFFFFFFFFFFFFFull);
             if (propertyId == -1) {
-                const char* v20 = tok.p;
+                const char* tokenText = tok.p;
                 *(int*)token = 0xBF800000;
                 const char* unk00 = (const char*)expression->unk00;
                 HkStringBuf buf;
@@ -111,7 +112,7 @@ extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* 
                 buf.cap = 0x80000080;
                 buf.len = 1;
                 buf.inl[0] = 0;
-                hkStringBuf_printf((char*)&buf, "Invalid token (%s) in expression %s", v20, unk00);
+                hkStringBuf_printf((char*)&buf, "Invalid token (%s) in expression %s", tokenText, unk00);
                 void** vt = *(void***)hkSingleton_hkError_s_instance;
                 ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0x6A4F2A8C, buf.p, "Utils\\hkbCompiledExpressionSet.cpp", 0x368);  // FIX badescape: doubled backslashes; the corrected string is in the retail exe
                 buf.len = 0;

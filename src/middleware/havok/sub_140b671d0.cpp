@@ -8,11 +8,12 @@ struct RefObj;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140b671d0(hkpKeyframedRigidMotion* self, hkpMaxSizeMotion* savedMotion) {
     if ((char*)savedMotion)
         savedMotion->AddReference();
-    RefObj* v4 = (RefObj*)self->savedMotion;
-    if (v4)
-        hkReferencedObject_RemoveReference(v4);
+    RefObj* oldRef = (RefObj*)self->savedMotion;
+    if (oldRef)
+        hkReferencedObject_RemoveReference(oldRef);
     *(char**)&self->savedMotion = (char*)savedMotion;
 }

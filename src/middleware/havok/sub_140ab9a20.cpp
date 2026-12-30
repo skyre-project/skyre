@@ -9,18 +9,19 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkTrackerScanSnapshot* sub_140ab9a20(hkTrackerScanSnapshot* a1, char a2) {
-    hkTrackerScanSnapshot_dtor_b9340(a1);
-    if (!(a2 & 1))
-        return a1;
-    if (a2 & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x118);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkTrackerScanSnapshot* sub_140ab9a20(hkTrackerScanSnapshot* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    hkTrackerScanSnapshot_dtor_b9340(self);
+    if (!(flags & 1))
+        return self;
+    if (flags & 4) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x118);
+        return self;
     }
-    unsigned short v = a1->memSizeAndFlags;
-    unsigned int v5 = (v == 0xFFFF) ? 0x118u : (unsigned int)v;
+    unsigned short v = self->memSizeAndFlags;
+    unsigned int allocSize = (v == 0xFFFF) ? 0x118u : (unsigned int)v;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v5);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

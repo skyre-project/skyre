@@ -65,24 +65,24 @@ struct FunctorScope : IAllocatorFunctor {
 };
 }  // namespace
 
-extern "C" Rec* sub_1412761d0(Struct_1412761d0_a1* a1, Struct_1412761d0_a2* a2) {
+extern "C" Rec* sub_1412761d0(Struct_1412761d0_a1* source /* src: GUESS (medium) */, Struct_1412761d0_a2* dest /* src: GUESS (medium) */) {
     Rec* cur = nullptr;
-    if (a1->unk148 != 0)
-        cur = (Rec*)a1->unk138;
+    if (source->unk148 != 0)
+        cur = (Rec*)source->unk138;
 
     while (true) {
-        uint32_t count = a1->unk148;
-        Rec* end = count ? ((Rec*)a1->unk138 + count) : nullptr;
+        uint32_t count = source->unk148;
+        Rec* end = count ? ((Rec*)source->unk138 + count) : nullptr;
         if (cur == end)
             return end;
 
         unsigned idx;
         {
-            FunctorScope func(((char*)a2));
-            idx = BSTArrayBase_AddUninitialized((unsigned*)&a2->unk10, &func, a2->unk08, 0x40u);
+            FunctorScope func(((char*)dest));
+            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->unk10, &func, dest->unk08, 0x40u);
         }
         if (idx != 0xFFFFFFFFu) {
-            Rec* dst = *(Rec**)a2 + (uint64_t)idx;
+            Rec* dst = *(Rec**)dest + (uint64_t)idx;
             BSPlatform_ContentId_ContentId_Copy(dst, cur);
             dst->f28 = cur->f28;
             dst->f30.data = nullptr;

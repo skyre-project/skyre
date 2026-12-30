@@ -17,8 +17,8 @@ struct Struct_1413e7450_p {
 };
 static_assert(sizeof(Struct_1413e7450_p) == 0x48, "Struct_1413e7450_p layout");
 }
-extern "C" long long sub_1413e7450(long long* a1, long long count /* src: GUESS (low) */) {
-    char* obj = (char*)*a1;
+extern "C" long long sub_1413e7450(long long* allocator /* src: GUESS (medium) */, long long count /* src: GUESS (low) */) {
+    char* obj = (char*)*allocator;
     long long result = (*(long long (**)(void*, long long))(*(char**)obj))(obj, 0x48 * count);
     long long remaining = count;
     if (remaining) {

@@ -73,13 +73,13 @@ __forceinline void Release(char* p) {
 }
 }
 
-extern "C" void sub_140d11e50(Struct_140d11e50_a1* a1, char* a2, int a3, Struct_140d11e50_a4* a4) {
-    unsigned long long n = (unsigned long long)(long long)a3;
-    if (a1->unk38 == nullptr && a4 == 0) {
-        char* mgr = ((Struct_140d11e50_a2*)(*(char**)a2))->unk520;
+extern "C" void sub_140d11e50(Struct_140d11e50_a1* owner /* src: GUESS (medium) */, char* environment /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, Struct_140d11e50_a4* sourceNode /* src: GUESS (medium) */) {
+    unsigned long long n = (unsigned long long)(long long)index;
+    if (owner->unk38 == nullptr && sourceNode == 0) {
+        char* mgr = ((Struct_140d11e50_a2*)(*(char**)environment))->unk520;
         Struct_140d11e50* arr = (Struct_140d11e50*)(*(long long (**)(void*, long long, int))(*(char**)mgr + 0x50))(mgr, 0x18, 0);
         if (!arr) {
-            a1->unk38 = 0;
+            owner->unk38 = 0;
             return;
         }
         arr->unk08 = 0;
@@ -112,18 +112,18 @@ extern "C" void sub_140d11e50(Struct_140d11e50_a1* a1, char* a2, int a3, Struct_
             if (extra)
                 memset((char*)&((Struct_140d11e50_unk00_el*)data)[oldSize], 0, 8 * extra);
         }
-        a1->unk38 = arr;
+        owner->unk38 = arr;
         return;
     }
 
     char tmp[56];
-    char* holder = (char*)&a4->unk20;
+    char* holder = (char*)&sourceNode->unk20;
     tmp[0] = 0;
-    if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)holder + 0x58))(holder, a2, *(char**)a2 + 0x278, tmp)) {
+    if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)holder + 0x58))(holder, environment, *(char**)environment + 0x278, tmp)) {
         Struct_140d11e50_obj* obj = (Struct_140d11e50_obj*)GASValue_ToObject(tmp, 0);
         if (obj)
             obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFF;
-        char** slot = (char**)(*(char**)a1->unk38) + n;
+        char** slot = (char**)(*(char**)owner->unk38) + n;
         if (obj)
             obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFF;
         Release(*slot);

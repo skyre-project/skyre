@@ -66,9 +66,10 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
-extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(char* self, char* environment, char a3, int blurMode);  // 140ddd540
+extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(char* self, char* environment, char filterFlags, int blurMode);  // 140ddd540
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140de2560(GASFnCall* fnCall) {
     GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
     Struct_140de2560_v4* object;
@@ -79,10 +80,10 @@ extern "C" char sub_140de2560(GASFnCall* fnCall) {
         if (object) object->unk10 = (object->unk10 + 1) & 0x8fffffff;
     } else {
         GMemoryHeap* contextHeap = (GMemoryHeap*)(*(char**)&fnCall->Env->StringContext_pContext->pHeap);
-        char* v6 = (char*)contextHeap->vtbl->Alloc_A(contextHeap, 0x108, 0);
-        object = (Struct_140de2560_v4*)v6;
-        if (v6) {
-            GASBitmapFilterObject_ctor(v6, (char*)fnCall->Env, 1, 1);
+        char* allocMem = (char*)contextHeap->vtbl->Alloc_A(contextHeap, 0x108, 0);
+        object = (Struct_140de2560_v4*)allocMem;
+        if (allocMem) {
+            GASBitmapFilterObject_ctor(allocMem, (char*)fnCall->Env, 1, 1);
             object->unk00 = GASBlurFilterObject_vftable;
             object->unk20 = GASBlurFilterObject_vftable_GASObjectInterface;
         } else {
@@ -95,8 +96,8 @@ extern "C" char sub_140de2560(GASFnCall* fnCall) {
     *(unsigned int*)&object->unk78 = 0x40800000;
     object->unk90 = 0x3f800000;
     if (fnCall->NArgs > 0) {
-        char* v7 = GASFnCall_Arg((char*)fnCall, 0);
-        float unk74 = GASValue_ToNumber((Val*)v7, (char*)fnCall->Env);
+        char* argValue = GASFnCall_Arg((char*)fnCall, 0);
+        float unk74 = GASValue_ToNumber((Val*)argValue, (char*)fnCall->Env);
         object->unk74 = unk74;
         if (fnCall->NArgs > 1) {
             char* blurXArgument = GASFnCall_Arg((char*)fnCall, 1);

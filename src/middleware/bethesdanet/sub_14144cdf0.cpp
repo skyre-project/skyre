@@ -11,10 +11,10 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned bnet_Json_CollectElements_8(long long root, char* path, unsigned long long* a3);  // 1413f14f0
+extern "C" unsigned bnet_Json_CollectElements_8(long long root, char* path, unsigned long long* members);  // 1413f14f0
 extern "C" long long sub_141456560(long long* buffer);
 extern "C" long long FixedVector_emplace_back_56860(long long* self);  // 141456860
-extern "C" void std_vector_reserve_57650(long long* a1, size_t a2);  // 141457650
+extern "C" void std_vector_reserve_57650(long long* items, size_t capacity);  // 141457650
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;

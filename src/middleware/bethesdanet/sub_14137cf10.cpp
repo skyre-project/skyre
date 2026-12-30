@@ -6,17 +6,18 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_14137cf10(void** a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14137cf10(void** ownedSlot /* src: GUESS (medium) */) {
     try {
-        void* v2 = a1[0];
-        if (v2) {
+        void* heldObject = ownedSlot[0];
+        if (heldObject) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
-                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v2);
+                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(heldObject);
             }
-            a1[0] = 0;
-            a1[1] = 0;
-            a1[2] = 0;
+            ownedSlot[0] = 0;
+            ownedSlot[1] = 0;
+            ownedSlot[2] = 0;
         }
     } catch (...) {
         throw;

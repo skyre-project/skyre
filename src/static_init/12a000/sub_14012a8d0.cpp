@@ -19,7 +19,7 @@ struct Struct_14012a8d0_a2 {
 };
 static_assert(sizeof(Struct_14012a8d0_a2) == 0x40, "Struct_14012a8d0_a2 layout");
 }
-extern "C" void std_Func_class_Reset_move(void* a1, void* other);  // 14012a9a0
+extern "C" void std_Func_class_Reset_move(void* dest, void* other);  // 14012a9a0
 
 extern "C" long long sub_14012a8d0(Struct_14012a8d0_a1* object /* src: GUESS (low) */, Struct_14012a8d0_a2* other /* src: GUESS (medium) */) {
     char* unk38 = object->unk38;

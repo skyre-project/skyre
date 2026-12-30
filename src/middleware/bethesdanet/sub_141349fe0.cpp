@@ -38,8 +38,8 @@ struct SrcReset {
 };
 }
 
-extern "C" void* sub_141349fe0(void* a1, Struct_141349fe0_q* q) {
-    Struct_141349fe0_p* p = (Struct_141349fe0_p*)a1;
+extern "C" void* sub_141349fe0(void* dest /* src: GUESS (medium) */, Struct_141349fe0_q* q) {
+    Struct_141349fe0_p* p = (Struct_141349fe0_p*)dest;
     SrcReset g = {(char*)q};
     p->unk00 = 0;
     p->unk08 = 0;
@@ -60,5 +60,5 @@ extern "C" void* sub_141349fe0(void* a1, Struct_141349fe0_q* q) {
     } else {
         FixedStringW_Append(p, &q->unk20, q->unk18);
     }
-    return a1;
+    return dest;
 }

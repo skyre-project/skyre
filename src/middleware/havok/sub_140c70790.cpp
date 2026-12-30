@@ -52,8 +52,9 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" int hkMapBase_hkDataObject_Handle_int_HandleOps_insert(void* self, void* alloc, unsigned long long* key, int val);  // 140c71320
 
-extern "C" void* sub_140c70790(Struct_140c70790_self* a1, void* listener /* name src: FO4_PDB */) {
-    Struct_140c70790_self* self = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c70790(Struct_140c70790_self* table /* src: GUESS (medium) */, void* listener /* name src: FO4_PDB */) {
+    Struct_140c70790_self* self = table;
     self->unk0C = -1;
     self->unk00 = 0;
     self->unk08 = 0;
@@ -78,7 +79,7 @@ extern "C" void* sub_140c70790(Struct_140c70790_self* a1, void* listener /* name
     if (unk00)
         _mm_storeu_si128((__m128i*)unk00, _mm_setzero_si128());
     ++self->unk18;
-    __m128i v5 = _mm_setzero_si128();
-    hkMapBase_hkDataObject_Handle_int_HandleOps_insert(self, hkContainerHeapAllocator_s_alloc, (unsigned long long*)&v5, 0);
-    return a1;
+    __m128i zeroKey = _mm_setzero_si128();
+    hkMapBase_hkDataObject_Handle_int_HandleOps_insert(self, hkContainerHeapAllocator_s_alloc, (unsigned long long*)&zeroKey, 0);
+    return table;
 }

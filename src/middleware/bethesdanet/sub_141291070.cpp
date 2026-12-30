@@ -38,6 +38,7 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_141291070(unsigned long long key /* src: GUESS (medium) */) {
     Pair pair;
     bnet_UserRegistry_Find((Out*)&pair, key);
@@ -47,13 +48,13 @@ extern "C" unsigned long long sub_141291070(unsigned long long key /* src: GUESS
     if (DAT_143351550 == (unsigned long long)pair.a) {
         result = 0x3000000000000ULL;
     } else {
-        Pair v5;
-        v5.a = 0;
-        v5.b = 0;
+        Pair heldPair;
+        heldPair.a = 0;
+        heldPair.b = 0;
         if (pair.b)
             _InterlockedIncrement((volatile long*)((Struct_141291070_b*)pair.b)->unk08);
-        v5 = pair;
-        bnet_User_Destroy(&v5);
+        heldPair = pair;
+        bnet_User_Destroy(&heldPair);
         result = 0;
     }
     return result;

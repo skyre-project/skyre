@@ -11,11 +11,12 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a3fbe8[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140e69ab0(GImage* self, char flags) {
-    Opaque_140e69ab0_v3* v3 = (Opaque_140e69ab0_v3*)(*(void**)&self->pData);
+    Opaque_140e69ab0_v3* pixelBuffer = (Opaque_140e69ab0_v3*)(*(void**)&self->pData);
     ((void**)self)[0] = DAT_141a3fbe8;
-    if (v3)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v3);
+    if (pixelBuffer)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, pixelBuffer);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *(void**)self->ColorMap);
     GRefCountImplCore_dtor_f3100((void**)self);
     if (flags & 1) {

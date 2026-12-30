@@ -6,17 +6,18 @@
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_140b1ecb0* sub_1410d1520(hkbCharacterSteppedInfo* self) {
-    int v1 = self->rigidAttachmentTransforms.capacityAndFlags;
+    int rigidCapFlags = self->rigidAttachmentTransforms.capacityAndFlags;
     self->rigidAttachmentTransforms.size = 0;
-    if (v1 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->rigidAttachmentTransforms.data, 0x30u * ((unsigned)v1 & 0x3FFFFFFFu));
+    if (rigidCapFlags >= 0)
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->rigidAttachmentTransforms.data, 0x30u * ((unsigned)rigidCapFlags & 0x3FFFFFFFu));
     self->rigidAttachmentTransforms.data = 0;
     self->rigidAttachmentTransforms.capacityAndFlags = 0x80000000;
-    int v3 = self->poseModelSpace.capacityAndFlags;
+    int poseCapFlags = self->poseModelSpace.capacityAndFlags;
     self->poseModelSpace.size = 0;
-    if (v3 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->poseModelSpace.data, 0x30u * ((unsigned)v3 & 0x3FFFFFFFu));
+    if (poseCapFlags >= 0)
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->poseModelSpace.data, 0x30u * ((unsigned)poseCapFlags & 0x3FFFFFFFu));
     self->poseModelSpace.data = 0;
     self->poseModelSpace.capacityAndFlags = 0x80000000;
     Struct_140b1ecb0* vt = (Struct_140b1ecb0*)hkBaseObject_vftable;

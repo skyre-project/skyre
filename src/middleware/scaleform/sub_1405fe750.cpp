@@ -50,7 +50,7 @@ extern "C" void FileStreamRequests_AddEntry(long long, void* a, void* b, void* c
 extern "C" void ProcessTaskCompletion();  // 1405fef20
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_1405fe750(__int64 a1, Struct_1405fe750_a2* object /* src: GUESS (low) */) {
+extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, Struct_1405fe750_a2* object /* src: GUESS (low) */) {
     unsigned long long exceptionState = 0xFFFFFFFFFFFFFFFEull;
     (void)exceptionState;
     __int64 size = sub_141257e50(g_pBSPlatform_BSBethesdaPlatform);
@@ -74,21 +74,21 @@ extern "C" __int64 sub_1405fe750(__int64 a1, Struct_1405fe750_a2* object /* src:
     (void)dataPointer;
     (void)heldCounter;
     unsigned char contentIdStorage[40];
-    // (fix 2026-10-27 split-local: retail v19 @rsp+0xc0 .. 0x40 bytes incl. v20 @+0x38 as ONE object)
+    // (fix 2026-10-27 split-local: retail v19 @rsp+0xc0 .. 0x40 bytes incl. copyTarget @+0x38 as ONE object)
     alignas(16) unsigned char copy[0x40];
-    __int64& v20 = *(__int64*)&((Struct_1405fe750_copy*)copy)->unk38;
+    __int64& copyTarget = *(__int64*)&((Struct_1405fe750_copy*)copy)->unk38;
     void* completionFunction[8];
     completionFunction[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BNetStreamStatus_unsigned_ch;
     completionFunction[1] = (void*)ProcessTaskCompletion;
     completionFunction[7] = completionFunction;
-    __int64 requestMarketplaceById = BSPlatform_BSBethesdaPlatform_RequestMarketplace_ById(g_pBSPlatform_BSBethesdaPlatform, a1, unk10, size, completionFunction);
+    __int64 requestMarketplaceById = BSPlatform_BSBethesdaPlatform_RequestMarketplace_ById(g_pBSPlatform_BSBethesdaPlatform, requestId, unk10, size, completionFunction);
     if (requestMarketplaceById != -1) {
         BSPlatform_ContentId_ctor_5ac80(contentIdStorage);
-        sub_141257a20((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)a1, (char*)contentIdStorage);
-        v20 = 0;
+        sub_141257a20((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)requestId, (char*)contentIdStorage);
+        copyTarget = 0;
         char** unk38 = (char**)object->unk38;
         if (unk38)
-            v20 = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, copy);
+            copyTarget = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, copy);
         struct {
             __int64 a;
             volatile signed __int32* b;

@@ -112,11 +112,11 @@ struct HkAllocObj {
 };
 }
 
-extern "C" void sub_141092690(hkPrismaticConstraintCinfo* a1, char* a2, Struct_141092690_a3* a3) {
+extern "C" void sub_141092690(hkPrismaticConstraintCinfo* cinfoIn /* src: GUESS (medium) */, char* dataOut /* src: GUESS (medium) */, Struct_141092690_a3* cloneOpts /* src: GUESS (medium) */) {
     TagScope scope(0x32);
-    Struct_141092690_src* src = (Struct_141092690_src*)a1->unk08;
-    Struct_141092690_dst* dst = (Struct_141092690_dst*)a2;
-    if (!a2) {
+    Struct_141092690_src* src = (Struct_141092690_src*)cinfoIn->unk08;
+    Struct_141092690_dst* dst = (Struct_141092690_dst*)dataOut;
+    if (!dataOut) {
         dst = (Struct_141092690_dst*)(new HkAllocObj());
     }
 
@@ -132,7 +132,7 @@ extern "C" void sub_141092690(hkPrismaticConstraintCinfo* a1, char* a2, Struct_1
     dst->unkE0 = src->unkE0;
     dst->unkCC = src->unkCC;
 
-    float scale = a3->unk68;
+    float scale = cloneOpts->unk68;
     if (scale != kFloat_1_copy10) {
         __m128 vScale = _mm_set_ss(scale);
         __m128 vShuf = _mm_shuffle_ps(vScale, vScale, 0);
@@ -150,5 +150,5 @@ extern "C" void sub_141092690(hkPrismaticConstraintCinfo* a1, char* a2, Struct_1
         dst->unkB2 = src->unkB2;
     }
 
-    hkConstraintCinfo_CloneData((char*)a1, (char*)dst);
+    hkConstraintCinfo_CloneData((char*)cinfoIn, (char*)dst);
 }

@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_140d6aeb0_dst) == 0x38, "Struct_140d6aeb0_dst layout
 }
 
 extern "C" void GArrayData_GASArraySortFunctor_Resize(long long* self, void* heapOwner, unsigned long long size);  // 140d6d750
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
 namespace {
@@ -87,28 +87,28 @@ struct TempItem {
 }
 
 extern "C" long long* sub_140d6aeb0(
-    Struct_140d6aeb0_a1* a1,
+    Struct_140d6aeb0_a1* self /* src: GUESS (low) */,
     long long arrayInterface /* src: GUESS (low) */,
     long long a3,
     Struct_140d6aeb0_a4* options /* src: GUESS (low) */,
     long long environment /* src: GUESS (low) */,
     long long log /* src: GUESS (low) */) {
-    a1->unk00 = arrayInterface;
-    a1->unk08 = a3;
-    a1->unk10 = environment;
-    a1->unk18 = log;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    a1->unk30 = 0;
+    self->unk00 = arrayInterface;
+    self->unk08 = a3;
+    self->unk10 = environment;
+    self->unk18 = log;
+    self->unk20 = 0;
+    self->unk28 = 0;
+    self->unk30 = 0;
 
     unsigned long long count = options->unk08;
-    unsigned long long oldSize = a1->unk28;
-    GArrayData_GASArraySortFunctor_Resize(&a1->unk20, &a1->unk20, count);
+    unsigned long long oldSize = self->unk28;
+    GArrayData_GASArraySortFunctor_Resize(&self->unk20, &self->unk20, count);
 
     if (count > oldSize) {
         unsigned long long diff = count - oldSize;
         if (diff != 0) {
-            Struct_140d6aeb0_p* p = (Struct_140d6aeb0_p*)((Struct_140d6aeb0_unk20_el*)a1->unk20)[oldSize].unk18;
+            Struct_140d6aeb0_p* p = (Struct_140d6aeb0_p*)((Struct_140d6aeb0_unk20_el*)self->unk20)[oldSize].unk18;
             do {
                 p->unk08 = 0;
                 *(long long*)((char*)p - 8) = 0;
@@ -120,10 +120,10 @@ extern "C" long long* sub_140d6aeb0(
     }
 
     unsigned int i = 0;
-    if ((unsigned long long)a1->unk28 > 0) {
+    if ((unsigned long long)self->unk28 > 0) {
         unsigned long long idx = 0;
         do {
-            Struct_140d6aeb0_dst* dst = &((Struct_140d6aeb0_dst*)a1->unk20)[idx];
+            Struct_140d6aeb0_dst* dst = &((Struct_140d6aeb0_dst*)self->unk20)[idx];
             int val = ((int*)options->unk00)[idx];
 
             TempItem tmp;
@@ -166,8 +166,8 @@ extern "C" long long* sub_140d6aeb0(
             }
             ++i;
             idx = i;
-        } while (idx < (unsigned long long)a1->unk28);
+        } while (idx < (unsigned long long)self->unk28);
     }
 
-    return (long long*)a1;
+    return (long long*)self;
 }

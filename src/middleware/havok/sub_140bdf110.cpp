@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140bdf110_v5) == 0x50, "Struct_140bdf110_v5 layout")
 }
 
 extern "C" void* BShkbHkxDB_NameContext_ctor(char* self, void* name);  // 140bc4f00
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, char* outPath);  // 140ec0e50
 extern "C" bool BSResource_NormalizePath(const char* src, char* dst, char flag);  // 140ec1280
 extern "C" void* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
 
@@ -89,6 +89,7 @@ struct Vec3 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bdf110(const char* object /* src: GUESS (low) */, hkbCharacter* character, Struct_140bdf110_a3* animationIds /* src: GUESS (medium) */) {
     Struct_140bdf110_v4* unk40 = (Struct_140bdf110_v4*)*(char**)&character->setup;
     hkbCharacterStringData* unk98;
@@ -169,8 +170,8 @@ extern "C" void sub_140bdf110(const char* object /* src: GUESS (low) */, hkbChar
                             } nameContext;  // one object: sub_140bc4f00 stores +0x108
                             BShkbHkxDB_NameContext_ctor(nameContext.buf, text);
                             char* unk00 = (char*)animationIds->unk00;
-                            long long v23[3];
-                            Vec3* id = (Vec3*)BSResource_ID_ctor(v23, nameContext.path);
+                            long long idStorage[3];
+                            Vec3* id = (Vec3*)BSResource_ID_ctor(idStorage, nameContext.path);
                             Struct_140bdf110_dst* dst = (Struct_140bdf110_dst*)&((Struct_140bdf110_unk00_el*)unk00)[i];
                             dst->unk08 = id->z;
                             unsigned long long xy = ((unsigned long long)id->y << 32) | id->x;

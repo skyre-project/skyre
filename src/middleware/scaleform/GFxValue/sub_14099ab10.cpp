@@ -32,7 +32,7 @@ struct GFxVal {
 };
 }  // namespace
 
-extern "C" void sub_14099ab10(Struct_14099ab10_a1* descriptions /* src: GUESS (medium) */, char* a2, void* a3, void* movieView /* src: GUESS (medium) */) {
+extern "C" void sub_14099ab10(Struct_14099ab10_a1* descriptions /* src: GUESS (medium) */, char* label /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, void* movieView /* src: GUESS (medium) */) {
     if (movieView && (descriptions->unk08 & 0x8F) == 7) {
         GFxVal obj;
         obj.mgr = nullptr;
@@ -42,10 +42,10 @@ extern "C" void sub_14099ab10(Struct_14099ab10_a1* descriptions /* src: GUESS (m
             GFxVal itemVal;
             itemVal.mgr = nullptr;
             itemVal.type = 4;
-            itemVal.data = a2;
+            itemVal.data = label;
             GFxValue_ObjectInterface_SetMember(obj.mgr, obj.data, "Item", &itemVal, (obj.type & 0x8F) == 8);
         }
-        GFxValue_ObjectInterface_SetMember(obj.mgr, obj.data, "Value", a3, (obj.type & 0x8F) == 8);
+        GFxValue_ObjectInterface_SetMember(obj.mgr, obj.data, "Value", payload, (obj.type & 0x8F) == 8);
         GFxValue_ObjectInterface_PushBack((void**)descriptions->unk00, (char*)descriptions->unk10, &obj);
     }
 }

@@ -8,8 +8,8 @@ extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
 // Lazy-init MM singleton guard, then aligned allocate/register call.
-extern "C" void sub_141050b30(void* a1) {
+extern "C" void sub_141050b30(void* memBlock /* src: GUESS (high) */) {
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(a1, true);
+    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(memBlock, true);
 }

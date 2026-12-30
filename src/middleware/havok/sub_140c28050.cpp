@@ -17,33 +17,34 @@ extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 typedef int (*Fn3)(char*, char*, int);
 
 struct Opaque_140c28050_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140c28050(hkTraceStream* a1, Opaque_140c28050_a2* a2, const char* a3, ...) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140c28050(hkTraceStream* traceStream /* src: GUESS (medium) */, Opaque_140c28050_a2* title /* src: GUESS (medium) */, const char* fmt /* src: GUESS (medium) */, ...) {
     char Buffer[0x420];
-    char* ap = (char*)&a3 + 8;
-    int v3 = 0;
+    char* ap = (char*)&fmt + 8;
+    int titleIdx = 0;
     int result;
-    if (a1->titles.size > 0) {
+    if (traceStream->titles.size > 0) {
         while (1) {
-            result = hkString_strCmp((char*)&((Struct_140c28050_titles_data_el*)a1->titles.data)[(long long)v3], a2);
+            result = hkString_strCmp((char*)&((Struct_140c28050_titles_data_el*)traceStream->titles.data)[(long long)titleIdx], title);
             if (!result)
                 return result;
-            if (++v3 >= a1->titles.size)
+            if (++titleIdx >= traceStream->titles.size)
                 break;
         }
     }
-    unsigned v7 = ++*(unsigned int*)&a1->counter;
-    unsigned e = (v7 == 0x803) ? 0x803u : v7;
-    a1->counter = e;
-    if (a1->stream != nullptr) {
-        if (*a3 == '#') {
-            hkString_sprintf_a5880(Buffer, "%4i\t\t", v7);
+    unsigned seqNo = ++*(unsigned int*)&traceStream->counter;
+    unsigned e = (seqNo == 0x803) ? 0x803u : seqNo;
+    traceStream->counter = e;
+    if (traceStream->stream != nullptr) {
+        if (*fmt == '#') {
+            hkString_sprintf_a5880(Buffer, "%4i\t\t", seqNo);
             int n0 = hkString_strLen(Buffer);
-            ((Fn3)hkOstream_write_af340)((char*)a1->stream, Buffer, n0);
+            ((Fn3)hkOstream_write_af340)((char*)traceStream->stream, Buffer, n0);
         }
-        int n1 = hkString_vsnprintf(Buffer, 0x400, a3 + 1, ap);
+        int n1 = hkString_vsnprintf(Buffer, 0x400, fmt + 1, ap);
         (void)n1;
         int n = hkString_strLen(Buffer);
-        return ((Fn3)hkOstream_write_af340)((char*)a1->stream, Buffer, n);
+        return ((Fn3)hkOstream_write_af340)((char*)traceStream->stream, Buffer, n);
     }
     return e;
 }

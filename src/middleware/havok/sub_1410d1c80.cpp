@@ -11,22 +11,23 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkbCharacterSteppedInfo* sub_1410d1c80(hkbCharacterSteppedInfo* a1, char a2) {
-    hkbCharacterSteppedInfo_dtor_d1520(a1);
-    if (!(a2 & 1))
-        return a1;
-    if (a2 & 4) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x70);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbCharacterSteppedInfo* sub_1410d1c80(hkbCharacterSteppedInfo* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+    hkbCharacterSteppedInfo_dtor_d1520(self);
+    if (!(freeFlags & 1))
+        return self;
+    if (freeFlags & 4) {
+        ((void (*)(void*, int))crt_global_delete)(self, 0x70);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v5;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v5 = 0x70;
+        allocSize = 0x70;
     else
-        v5 = w;
+        allocSize = w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(a1, v5);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

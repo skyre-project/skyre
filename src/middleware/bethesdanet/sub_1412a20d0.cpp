@@ -16,12 +16,13 @@ extern "C" long long bnet_Catalog_BundlePreview_dtor(void* self);  // 1412a1d30
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412a20d0(Struct_1412a20d0_a1* item /* src: GUESS (medium) */) {
     try {
-        void* v2 = item->unk5618;
-        if (v2) {
+        void* ownedPtr = item->unk5618;
+        if (ownedPtr) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(v2);
+                g_bnet_ModDetails_dtor_ptr(ownedPtr);
             item->unk5618 = 0;
             item->unk5620 = 0;
             item->unk5628 = 0;

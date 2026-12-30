@@ -68,7 +68,7 @@ extern "C" long long GHashSetBase_GASString_findIndex_LocalFrame(void* self, voi
 extern "C" void GHashSetBase_GHashNode_GASString_GASValue_add(void* a, void* b, void* c, long long);  // 140d1ba40
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140d1dac0(GASEnvironment* object /* src: GUESS (low) */, uint64_t* a2, uint64_t src /* src: GUESS (medium) */) {
+extern "C" char sub_140d1dac0(GASEnvironment* object /* src: GUESS (low) */, uint64_t* nameRef /* src: GUESS (medium) */, uint64_t src /* src: GUESS (medium) */) {
     uint64_t unk190 = object->LocalFrames_Size;
     uint64_t unk188 = (uint64_t)object->LocalFrames;
     unsigned int ret = unk188;
@@ -80,10 +80,10 @@ extern "C" char sub_140d1dac0(GASEnvironment* object /* src: GUESS (low) */, uin
         if (heldFrame) {
             long long entryIndex;
             if (object->StringContext_SWFVersion > 6) {
-                entryIndex = GHashSetBase_GASString_findIndex_LocalFrame(&heldFrame->unk20, a2);
+                entryIndex = GHashSetBase_GASString_findIndex_LocalFrame(&heldFrame->unk20, nameRef);
             } else {
-                uint64_t* nameNode = (uint64_t*)*a2;
-                uint64_t* namePtr = a2;
+                uint64_t* nameNode = (uint64_t*)*nameRef;
+                uint64_t* namePtr = nameRef;
                 if (!nameNode[1])
                     GASString_ResolveLowercase_Impl(nameNode);
                 entryIndex = GHashSetBase_GHashNode_GASString_GASValue_findIndex_NoCase(&heldFrame->unk20, &namePtr);
@@ -102,8 +102,8 @@ extern "C" char sub_140d1dac0(GASEnvironment* object /* src: GUESS (low) */, uin
                 GASValue_assign((unsigned char*)&((Struct_140d1dac0_unk20_el*)(((Struct_140d1dac0_v12_2*)tableData)->unk20))[key[1]],
                                 (unsigned char*)src);
             } else {
-                Struct_140d1dac0_v11* keyNode = (Struct_140d1dac0_v11*)*a2;
-                key[0] = (uint64_t)a2;
+                Struct_140d1dac0_v11* keyNode = (Struct_140d1dac0_v11*)*nameRef;
+                key[0] = (uint64_t)nameRef;
                 key[1] = src;
                 GHashSetBase_GHashNode_GASString_GASValue_add(&heldFrame->unk20, &heldFrame->unk20, key, keyNode->unk14);
             }

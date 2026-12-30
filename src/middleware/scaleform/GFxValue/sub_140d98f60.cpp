@@ -15,6 +15,7 @@ static_assert(sizeof(Struct_140d98f60_a1) == 0x18, "Struct_140d98f60_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d98f60(Struct_140d98f60_a1* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
     void* unk00 = self->unk00;
     unsigned long long unk10 = 0;
@@ -24,8 +25,8 @@ extern "C" void sub_140d98f60(Struct_140d98f60_a1* self, long long pheapAddr /* 
         if (unk00) {
             self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, unk10 * 16);
         } else {
-            int v6 = 2;
-            self->unk00 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, unk10 * 16, &v6);
+            int statId = 2;
+            self->unk00 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, unk10 * 16, &statId);
         }
     } else if (unk00) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);

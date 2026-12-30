@@ -53,13 +53,13 @@ struct StrPtr {
 };
 }  // namespace
 
-extern "C" void sub_140da0a80(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0xF)) {
-        GASFnCall_ThisPtrError((char*)a1, "Matrix", 0, 0);
+extern "C" void sub_140da0a80(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0xF)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Matrix", 0, 0);
         return;
     }
 
-    char* obj = (char*)a1->ThisPtr;
+    char* obj = (char*)fnCall->ThisPtr;
     char* m = obj ? (obj - 0x20) : nullptr;
     if (!m)
         return;
@@ -72,42 +72,42 @@ extern "C" void sub_140da0a80(GASFnCall* a1) {
     vals[4].flags = 0;
     vals[5].flags = 0;
 
-    sub_140da2da0(m, (long long)a1->Env + 0xF0, vals);
+    sub_140da2da0(m, (long long)fnCall->Env + 0xF0, vals);
 
     StrPtr strs[6];
 
     {
-        char* ctx = (char*)a1->Env;
+        char* ctx = (char*)fnCall->Env;
         Value tmp;
         Value* v = GASValue_ToPrimitive(&vals[0], &tmp, ctx, 0);
         GASValue_ToStringImpl((char*)v, (long long*)&strs[0].p, (long long)ctx, 6, 0);
     }
     {
-        char* ctx = (char*)a1->Env;
+        char* ctx = (char*)fnCall->Env;
         Value tmp;
         Value* v = GASValue_ToPrimitive(&vals[1], &tmp, ctx, 0);
         GASValue_ToStringImpl((char*)v, (long long*)&strs[1].p, (long long)ctx, 6, 0);
     }
     {
-        char* ctx = (char*)a1->Env;
+        char* ctx = (char*)fnCall->Env;
         Value tmp;
         Value* v = GASValue_ToPrimitive(&vals[2], &tmp, ctx, 0);
         GASValue_ToStringImpl((char*)v, (long long*)&strs[2].p, (long long)ctx, 6, 0);
     }
     {
-        char* ctx = (char*)a1->Env;
+        char* ctx = (char*)fnCall->Env;
         Value tmp;
         Value* v = GASValue_ToPrimitive(&vals[3], &tmp, ctx, 0);
         GASValue_ToStringImpl((char*)v, (long long*)&strs[3].p, (long long)ctx, 6, 0);
     }
     {
-        char* ctx = (char*)a1->Env;
+        char* ctx = (char*)fnCall->Env;
         Value tmp;
         Value* v = GASValue_ToPrimitive(&vals[4], &tmp, ctx, 0);
         GASValue_ToStringImpl((char*)v, (long long*)&strs[4].p, (long long)ctx, 6, 0);
     }
     {
-        char* ctx = (char*)a1->Env;
+        char* ctx = (char*)fnCall->Env;
         Value tmp;
         Value* v = GASValue_ToPrimitive(&vals[5], &tmp, ctx, 0);
         GASValue_ToStringImpl((char*)v, (long long*)&strs[5].p, (long long)ctx, 6, 0);
@@ -130,11 +130,11 @@ extern "C" void sub_140da0a80(GASFnCall* a1) {
     GString_AppendString_fdd30(&strBuf, ")", -1);
 
     unsigned long long raw = strBuf & ~3ULL;
-    long long mgr = *(long long*)&a1->Env->StringContext_pContext->StringManager;
+    long long mgr = *(long long*)&fnCall->Env->StringContext_pContext->StringManager;
     Obj* resStr = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)raw)->Data[0], *(unsigned long long*)raw & 0x7FFFFFFFFFFFFFFFULL);
     resStr->refCount++;
 
-    GASValue* retVal = a1->Result;
+    GASValue* retVal = fnCall->Result;
     if (retVal->T >= 5)
         GASValue_DropRefs(retVal);
     retVal->T = 5;

@@ -2320,7 +2320,7 @@ char MovementAgentPathFollowerStandard::GetMinTurningRadius(float* minRadius /* 
     int count = this->unkA0;
     bool probe = (count != 0);
     float dt = 1.0f / (float)(unsigned long long)iFindMaxSpeedMinIterationCount_Pathfinding;
-    float v40c = dt;
+    float foundParam = dt;
     float step = dt;
     float minStep = fFindMaxSpeedMinParamIncrementPercent_Pathfinding * dt;
 
@@ -2332,8 +2332,8 @@ char MovementAgentPathFollowerStandard::GetMinTurningRadius(float* minRadius /* 
         BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)self, pathT, samplePosition);
         float* ptrs[1];
         ptrs[0] = samplePosition;
-        probe = (unsigned char)BSPathingSolution_FindPointOnPathImpl_dae00(self, ptrs, pathT, maxLen, true, &v40c, (uint32_t*)position, 1.0f) != 0;
-        step = v40c;
+        probe = (unsigned char)BSPathingSolution_FindPointOnPathImpl_dae00(self, ptrs, pathT, maxLen, true, &foundParam, (uint32_t*)position, 1.0f) != 0;
+        step = foundParam;
     }
     if (probe) {
         step = (step - pathT) * dt;

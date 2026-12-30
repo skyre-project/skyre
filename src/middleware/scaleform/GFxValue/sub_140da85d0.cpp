@@ -14,11 +14,12 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long GASObject_Finalize_GC(void* self);  // 140d125c0
 
 // Releases the two sub-objects at this+0xa0 via global vtable slot 0x60, then tail-calls sub_140d125c0.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140da85d0(void* self) {
     Struct_140da85d0_p* p = (Struct_140da85d0_p*)self;
-    char* v1 = (char*)p->unkA0;
-    if (v1) {
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *(void**)v1);
+    char* sharedBlock = (char*)p->unkA0;
+    if (sharedBlock) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *(void**)sharedBlock);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p->unkA0);
     }
     return GASObject_Finalize_GC(self);

@@ -23,7 +23,7 @@ struct Struct_140ad6f80_a1 {
 static_assert(sizeof(Struct_140ad6f80_a1) == 0x50, "Struct_140ad6f80_a1 layout");
 }
 extern "C" char DAT_1420bce08[];
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 
 typedef long long (*FreeFn)(void*, void*, unsigned int);
 

@@ -54,29 +54,29 @@ extern "C" void GASFnCall_ThisPtrError(char* a, char* b, void* c, void* d);  // 
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140dadbe0(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x10)) {
-        GASFnCall_ThisPtrError((char*)a1, "Point", 0, 0);
+extern "C" void sub_140dadbe0(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x10)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Point", 0, 0);
         return;
     }
-    char* p = (char*)a1->ThisPtr;
-    Struct_140dadbe0_v3* v3 = (Struct_140dadbe0_v3*)(p ? (p - 0x20) : 0);
-    if (!v3)
+    char* p = (char*)fnCall->ThisPtr;
+    Struct_140dadbe0_v3* pointBase = (Struct_140dadbe0_v3*)(p ? (p - 0x20) : 0);
+    if (!pointBase)
         return;
 
     Val32 vals[2];
     vals[0].data[0] = 0;
     vals[1].data[0] = 0;
 
-    GASEnvironment* env = a1->Env;
-    char* obj = (char*)&v3->unk20;
+    GASEnvironment* env = fnCall->Env;
+    char* obj = (char*)&pointBase->unk20;
     typedef void(__fastcall * GetPropFn)(void*, void*, long long, void*);
     (*(GetPropFn*)(*(char**)obj + 0x58))(obj, (Struct_140d67a50**)&env->StringContext_pContext, (unsigned long long)&((Struct_140d67a50*)((Struct_140d67a50*)env->StringContext_pContext))->unk418, &vals[0]);
     (*(GetPropFn*)(*(char**)obj + 0x58))(obj, (Struct_140d67a50**)&env->StringContext_pContext, (long long)(Struct_140d67a50*)env->StringContext_pContext + 0x420LL, &vals[1]);
 
     Obj* strs[2];
-    GASValue_ToStringImpl(vals[0].data, (long long*)&strs[0], (long long)a1->Env, 6, 0);
-    GASValue_ToStringImpl(vals[1].data, (long long*)&strs[1], (long long)a1->Env, 6, 0);
+    GASValue_ToStringImpl(vals[0].data, (long long*)&strs[0], (long long)fnCall->Env, 6, 0);
+    GASValue_ToStringImpl(vals[1].data, (long long*)&strs[1], (long long)fnCall->Env, 6, 0);
 
     unsigned long long s19;
     GString_ctor_fc9d0(&s19);
@@ -87,20 +87,20 @@ extern "C" void sub_140dadbe0(GASFnCall* a1) {
     GString_AppendString_fdd30(&s19, ")", -1LL);
 
     unsigned long long buf = s19 & ~3ULL;
-    long long mgr = *(long long*)&a1->Env->StringContext_pContext->StringManager;
-    Obj* v5 = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)buf)->Data[0], *(unsigned long long*)buf & 0x7FFFFFFFFFFFFFFFULL);
-    ++v5->rc;
+    long long mgr = *(long long*)&fnCall->Env->StringContext_pContext->StringManager;
+    Obj* resultNode = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)buf)->Data[0], *(unsigned long long*)buf & 0x7FFFFFFFFFFFFFFFULL);
+    ++resultNode->rc;
 
-    GASValue* v6 = a1->Result;
-    if (v6->T >= 5u)
-        GASValue_DropRefs(v6);
-    v6->T = 5;
-    v6->unk08 = v5;
+    GASValue* resultValue = fnCall->Result;
+    if (resultValue->T >= 5u)
+        GASValue_DropRefs(resultValue);
+    resultValue->T = 5;
+    resultValue->unk08 = resultNode;
 
-    int rc = v5->rc;
-    v5->rc = rc;
+    int rc = resultNode->rc;
+    resultNode->rc = rc;
     if (!rc)
-        GASStringNode_ReleaseNode(v5);
+        GASStringNode_ReleaseNode(resultNode);
 
     unsigned long long buf2 = s19 & ~3ULL;
     if (_InterlockedExchangeAdd(&((GString__DataDesc*)buf2)->RefCount, -1) == 1) {

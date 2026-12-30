@@ -17,10 +17,11 @@ extern "C" char* hkpSimulation_ctor(char* a, void* b);  // 140b6cc90
 extern "C" unsigned int DAT_14325a844;
 
 struct Opaque_140b6ccf0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140b6ccf0(Opaque_140b6ccf0_a1* a1) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    Struct_140b6ccf0_v3* v3 = (Struct_140b6ccf0_v3*)(char*)obj->blockAlloc(0x40);
-    v3->unk08 = 0x40;
-    return hkpSimulation_ctor((char*)v3, a1);
+    Struct_140b6ccf0_v3* simMem = (Struct_140b6ccf0_v3*)(char*)obj->blockAlloc(0x40);
+    simMem->unk08 = 0x40;
+    return hkpSimulation_ctor((char*)simMem, a1);
 }

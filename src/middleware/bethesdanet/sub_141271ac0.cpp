@@ -27,17 +27,18 @@ extern "C" char DAT_141acd328[];
 extern "C" char str_141acd350[];
 extern "C" char DAT_141acd380[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141271ac0(Struct_141271ac0_a1* self /* src: GUESS (medium) */, const char* object /* src: GUESS (low) */) {
     if (object) {
         unsigned long long n = bnet_StringLength(object);
         if (n) {
             FixedString_WarnUnless_5a520(self, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
             unsigned long long unk08 = self->unk08;
-            unsigned long long v8 = 0xC7 - unk08;
-            if (n < v8)
-                v8 = n;
-            crt_memcpy_s_74d70((char*)self + unk08 + 0x10, v8, object, v8);
-            self->unk08 += v8;
+            unsigned long long freeSpace = 0xC7 - unk08;
+            if (n < freeSpace)
+                freeSpace = n;
+            crt_memcpy_s_74d70((char*)self + unk08 + 0x10, freeSpace, object, freeSpace);
+            self->unk08 += freeSpace;
             *(char*)((char*)self + self->unk08 + 0x10) = 0;
         }
     } else {

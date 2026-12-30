@@ -71,7 +71,7 @@ struct hkpSimpleShapePhantom : public hkpShapePhantom {
     unsigned char _pad_1B1[0xF];
 
     // ---- class methods ----
-    SKD_METHOD uint8_t* isOverlappingCollidableAdded_140b62990(uint8_t* a2, unsigned long long a3); // sub_140b62990
+    SKD_METHOD uint8_t* isOverlappingCollidableAdded_140b62990(uint8_t* found /* src: GUESS (high) */, unsigned long long collidable /* src: GUESS (high) */); // sub_140b62990
     SKD_METHOD void removeOverlappingCollidable_140b629d0(void** item); // sub_140b629d0
 };
 

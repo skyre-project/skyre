@@ -56,7 +56,7 @@ struct hkPooledAllocator : public hkMemoryAllocator {
     clib::hkArrayOf<void*> blockAllocs;       // 50
 
     // ---- class methods ----
-    SKD_METHOD uint64_t getAllocatedSize_140c76f20(void* a2__p, int a3); // sub_140c76f20
+    SKD_METHOD uint64_t getAllocatedSize_140c76f20(void* a2__p, int numBytes /* src: GUESS (medium) */); // sub_140c76f20
 };
 
 static_assert(sizeof(hkPooledAllocator) == 0x60, "hkPooledAllocator layout");

@@ -73,7 +73,7 @@ extern "C" int hkpGskCache_initTriangle(char* a1, long long* shapeA, __m128* sha
 extern "C" int hkpGsk_getClosestFeature(void* ctx, void* shapeA, void* shapeB, __m128* transform, __m128* sepOut);  // 140c95a90
 extern "C" void GetClosestPoint(void* ctx, __m128* sep, void* out);  // 140c968b0
 extern "C" void hkVector4_setRotatedDir(__m128* out, const __m128* transform, const void* in);  // 140aa7180
-extern "C" long long hkpGsk_exitAndExportCacheImpl(int* a1, char* a2);  // 140c980d0
+extern "C" long long hkpGsk_exitAndExportCacheImpl(int* keyCounts, char* a2);  // 140c980d0
 
 namespace {
 

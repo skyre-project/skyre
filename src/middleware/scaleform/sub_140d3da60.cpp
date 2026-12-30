@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140d3da60_self) == 0xD0, "Struct_140d3da60_self layo
 extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
 extern "C" void GString_assign_fd1f0(void* dst, void* src);  // 140cfd1f0
 
-extern "C" char* sub_140d3da60(Struct_140d3da60_self* self, int index, unsigned long long* name, int prio, bool a5, bool a6) {
+extern "C" char* sub_140d3da60(Struct_140d3da60_self* self, int index, unsigned long long* name, int prio, bool isLiteral /* src: GUESS (medium) */, bool keepAfterLoad /* src: GUESS (medium) */) {
     GString_ctor_fc9d0(&self->unk10);
     self->unk20 = 0;
     self->unk30 = 0;
@@ -44,7 +44,7 @@ extern "C" char* sub_140d3da60(Struct_140d3da60_self* self, int index, unsigned 
     self->unkA0 = 0;
     self->unkC0 = 0;
     unsigned int flags;
-    if (a5)
+    if (isLiteral)
         flags = 4;
     else
         flags = ((*name & 0xFFFFFFFFFFFFFFFCull) + 0xc) == 0;
@@ -54,7 +54,7 @@ extern "C" char* sub_140d3da60(Struct_140d3da60_self* self, int index, unsigned 
     self->unk18 = index;
     self->unk00 = 0;
     GString_assign_fd1f0(&self->unk10, name);
-    self->unk28 = a6;
+    self->unk28 = keepAfterLoad;
     self->unk70 = -1;
     self->unkC8 = 0;
     return (char*)self;

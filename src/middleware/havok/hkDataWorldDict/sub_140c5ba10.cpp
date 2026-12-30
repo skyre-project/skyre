@@ -99,24 +99,24 @@ extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* dat
     hkDataClassDict* obj = (hkDataClassDict*)alloc->blockAlloc(0x60);
     obj->memSize = 0x60;
     Struct_140c5ba10_v8* klass = (Struct_140c5ba10_v8*)hkDataClassDict_ctor(obj, dataWorldDict, cinfo->unk00, cinfo->unk08);
-    void* v7 = cinfo->unk10;
-    if (v7) {
-        hkReferencedObject* v9 = (hkReferencedObject*)hkCachedHashMap_getWithDefault(((Struct_140c5ba10_tracker*)dataWorldDict->tracker)->unk08, v7, 0);
-        if (v9)
-            ++((Struct_140c5ba10_v9*)v9)->unk0C;
-        Struct_140c5ba10_v11* v11 = (Struct_140c5ba10_v11*)klass->parent;
-        if (v11) {
-            if (--v11->unk0C == 0)
-                (*(void (**)(void*, int))(v11->unk00))(v11, 1);
+    void* parentName = cinfo->unk10;
+    if (parentName) {
+        hkReferencedObject* parentClass = (hkReferencedObject*)hkCachedHashMap_getWithDefault(((Struct_140c5ba10_tracker*)dataWorldDict->tracker)->unk08, parentName, 0);
+        if (parentClass)
+            ++((Struct_140c5ba10_v9*)parentClass)->unk0C;
+        Struct_140c5ba10_v11* oldParent = (Struct_140c5ba10_v11*)klass->parent;
+        if (oldParent) {
+            if (--oldParent->unk0C == 0)
+                (*(void (**)(void*, int))(oldParent->unk00))(oldParent, 1);
         }
-        klass->parent = v9;
+        klass->parent = parentClass;
     }
     ++klass->unk0C;
     hkDataWorldDict_ObjectTracker_trackClass(dataWorldDict->tracker, klass);
     int i = 0;
     if (cinfo->unk20 > 0) {
         __int64 off = 0;
-        RefObj* v22;
+        RefObj* nameRef;
         do {
             Struct_140c5ba10_r15* r15 = (Struct_140c5ba10_r15*)((char*)cinfo->unk18 + off);
             void* rdi = r15->unk00;
@@ -131,12 +131,12 @@ extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* dat
             } else {
                 rbx = 0;
             }
-            long long v19 = hkDataWorldDict_ObjectTracker_internClassNameHandle(dataWorldDict->tracker, &v22, r15->unk10);
-            hkDataClassDict_addMember(klass, rbx, r15->unk08, v19, r15->unk0C, 0);
-            if (v22)
-                hkReferencedObject_RemoveReference(v22);
+            long long nameHandle = hkDataWorldDict_ObjectTracker_internClassNameHandle(dataWorldDict->tracker, &nameRef, r15->unk10);
+            hkDataClassDict_addMember(klass, rbx, r15->unk08, nameHandle, r15->unk0C, 0);
+            if (nameRef)
+                hkReferencedObject_RemoveReference(nameRef);
             ++i;
-            v22 = 0;
+            nameRef = 0;
             off += 0x20;
         } while (i < cinfo->unk20);
     }

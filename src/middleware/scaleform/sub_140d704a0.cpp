@@ -31,6 +31,7 @@ static_assert(sizeof(Struct_140d704a0_self) == 0x48, "Struct_140d704a0_self layo
 
 extern "C" char DAT_141a2d200[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d704a0(GResourceFormatter* self, GMsgFormat* msgFormat, Struct_140d704a0_a3* resourceName /* src: GUESS (medium) */) {
     self->pParentFmt = msgFormat;
     *(void**)self = DAT_141a2d200;
@@ -41,9 +42,9 @@ extern "C" void* sub_140d704a0(GResourceFormatter* self, GMsgFormat* msgFormat, 
     self->Value_RC_Provider = unk10;
     self->Result_pStr = 0;
     self->Result_Size = 0;
-    unsigned long long v5 = resourceName->unk10;
-    *(unsigned long long*)&self->pRP = v5;
-    if (!v5) {
+    unsigned long long providerRef = resourceName->unk10;
+    *(unsigned long long*)&self->pRP = providerRef;
+    if (!providerRef) {
         char* localeProvider = (char*)msgFormat->pLocaleProvider;
         if (localeProvider)
             *(unsigned long long*)&self->pRP =

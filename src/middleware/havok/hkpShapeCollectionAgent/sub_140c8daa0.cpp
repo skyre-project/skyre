@@ -49,17 +49,18 @@ struct ProfGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c8daa0(hkpShapeCollectionAgent* self, hkpCdBody* bodyA, long long bodyB, long long input, long long pointDetails) {
     ProfGuard g;
     volatile hkpCdBody* cdBody = bodyA;
     Struct_140c8daa0_v13* data = (Struct_140c8daa0_v13*)self->agents.data;
-    void* v14 = (void*)((long long (*)(void*))(*(hkpShape_vtbl**)bodyA->shape)->getContainer)(bodyA->shape);
+    void* container = (void*)((long long (*)(void*))(*(hkpShape_vtbl**)bodyA->shape)->getContainer)(bodyA->shape);
     int remaining = self->agents.size - 1;
     volatile long long i = (long long)bodyA->motion;
     unsigned char shapeBuffer[512];
     while (remaining >= 0) {
         unsigned int shapeKey = *(unsigned int*)data;
-        long long childShape = (*(long long (**)(void*, unsigned int, void*))(*(char**)v14 + 0x28))(v14, shapeKey, shapeBuffer);
+        long long childShape = (*(long long (**)(void*, unsigned int, void*))(*(char**)container + 0x28))(container, shapeKey, shapeBuffer);
         // splitlocal_fix: retail stack record rsp+0x30..0x3c {v22 +0x0, v23 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v22[0x0 + 0x10];
         using slf_v22_t0 = long long;

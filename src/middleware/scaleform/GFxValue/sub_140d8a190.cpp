@@ -53,8 +53,8 @@ extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
     Struct_140d8a190_v3* textField = (Struct_140d8a190_v3*)(void*)self->ThisPtr;
     if ((*(int*)(uint32_t*)&self->NArgs) < 1)
         return;
-    char* v4 = GASFnCall_Arg(self, 0);
-    unsigned int indexOfChar = ((unsigned long long (*)(char*, char*))GASValue_ToUInt32)(v4, (char*)(Struct_140d192f0*)self->Env);
+    char* indexArgument = GASFnCall_Arg(self, 0);
+    unsigned int indexOfChar = ((unsigned long long (*)(char*, char*))GASValue_ToUInt32)(indexArgument, (char*)(Struct_140d192f0*)self->Env);
     char* p = (char*)&textField->unk80;
     float charRect[4];
     charRect[0] = 0.0f;
@@ -65,10 +65,10 @@ extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
         p = (char*)(uintptr_t)0x118;
     if (Scaleform_Render_Text_DocView_GetExactCharBoundaries(*(char**)p, charRect, indexOfChar)) {
         char* heap = ((Struct_140d8a190_unkF0*)((Struct_140d192f0*)self->Env)->unkF0)->unk520;
-        char* v8 = (*(char* (**)(char*, unsigned int, unsigned int))(*(char**)heap + 0x50))(heap, 0x68u, 0u);
+        char* rectMemory = (*(char* (**)(char*, unsigned int, unsigned int))(*(char**)heap + 0x50))(heap, 0x68u, 0u);
         Struct_140d8a190_v9* rectangleObject;
-        if (v8)
-            rectangleObject = (Struct_140d8a190_v9*)GASRectangleObject_ctor(v8, (char*)(Struct_140d192f0*)self->Env);
+        if (rectMemory)
+            rectangleObject = (Struct_140d8a190_v9*)GASRectangleObject_ctor(rectMemory, (char*)(Struct_140d192f0*)self->Env);
         else
             rectangleObject = 0;
         char* unk30 = (char*)(Struct_140d192f0*)self->Env;

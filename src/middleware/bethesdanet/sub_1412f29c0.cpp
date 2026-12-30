@@ -27,12 +27,12 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" char DAT_141b58020[];
 
-extern "C" unsigned long long* sub_1412f29c0(unsigned long long* a1, unsigned long long* a2, unsigned long long* a3) {
-    unsigned long long* result = a3;
-    if (a1 != a2) {
-        Struct_1412f29c0_s* s = (Struct_1412f29c0_s*)a1;
-        char* d = (char*)a3;
-        char* end = (char*)a2;
+extern "C" unsigned long long* sub_1412f29c0(unsigned long long* source /* src: GUESS (medium) */, unsigned long long* sourceEnd /* src: GUESS (medium) */, unsigned long long* dest /* src: GUESS (medium) */) {
+    unsigned long long* result = dest;
+    if (source != sourceEnd) {
+        Struct_1412f29c0_s* s = (Struct_1412f29c0_s*)source;
+        char* d = (char*)dest;
+        char* end = (char*)sourceEnd;
         do {
             *(unsigned long long*)d = *(unsigned long long*)s;
             const char* p = str_Empty_19;

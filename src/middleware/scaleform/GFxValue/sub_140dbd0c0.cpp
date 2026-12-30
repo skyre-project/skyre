@@ -22,11 +22,12 @@ static_assert(sizeof(Struct_140dbd0c0_v1) == 0x8, "Struct_140dbd0c0_v1 layout");
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" __int64 GASObject_Finalize_GC(void* self);  // 140d125c0
 
-extern "C" __int64 sub_140dbd0c0(Struct_140dbd0c0_a1* a1) {
-    Struct_140dbd0c0_v1* v1 = (Struct_140dbd0c0_v1*)a1->unkD0;
-    if (v1) {
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v1->unk00);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->unkD0);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140dbd0c0(Struct_140dbd0c0_a1* finalizedObject /* src: GUESS (high) */) {
+    Struct_140dbd0c0_v1* bufferBlock = (Struct_140dbd0c0_v1*)finalizedObject->unkD0;
+    if (bufferBlock) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, bufferBlock->unk00);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, finalizedObject->unkD0);
     }
-    return GASObject_Finalize_GC(a1);
+    return GASObject_Finalize_GC(finalizedObject);
 }
